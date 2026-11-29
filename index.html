@@ -1221,7 +1221,7 @@
               </button>
             </div>
             <button id="btn-settings-preview-farm-intro" type="button" class="w-full py-2 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-extrabold active:scale-95 transition">
-              ☁️ 10日目・お披露目ストーリー（雲の上のベースキャンプ）をテスト再生
+              ☁️ 11日目・お披露目ストーリー（雲の上のベースキャンプ）をテスト再生
             </button>
           </div>
 
@@ -2938,12 +2938,12 @@
 
           <!-- Highlighted "Wait until tomorrow" Box -->
           <div class="rounded-2xl px-3.5 py-3 bg-gradient-to-br from-sky-50 via-amber-50 to-lime-50 border-2 border-amber-300 shadow-sm space-y-0.5">
-            <p class="text-base font-black text-amber-900">🌱 あしたまで 待ってね！</p>
-            <p class="text-[11px] font-extrabold text-amber-700">つぎの国に ついたら、いっしょに おりてみよう！</p>
+            <p class="text-base font-black text-amber-900">🌱 もうすぐ オープン！</p>
+            <p class="text-[11px] font-extrabold text-amber-700">もう少し 旅をつづけたら、いっしょに おりてみよう！</p>
           </div>
 
           <button id="btn-farm-teaser-close" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-500 via-teal-500 to-emerald-500 text-white font-black text-sm shadow-md border-b-[3px] border-teal-700 active:translate-y-[1px] transition">
-            ✨ ワクワク！あしたまで待つよ ▶
+            ✨ ワクワク！たのしみだな ▶
           </button>
         </div>
       </div>
@@ -6691,7 +6691,7 @@
       }
 
       function isWorldFarmPubliclyOpen() {
-        return Array.isArray(appState.stamps) && appState.stamps.length >= 10;
+        return Array.isArray(appState.stamps) && appState.stamps.length >= 11;
       }
 
       function renderHome() {
@@ -14975,7 +14975,7 @@
         } catch (e) {}
         setTimeout(() => {
           try {
-            speakJapanese('ニュースだよ！雲のむこうに、キラキラ光るふしぎな島をみつけたみたい！あしたまで待ってね！');
+            speakJapanese('ニュースだよ！雲のむこうに、キラキラ光るふしぎな島をみつけたみたい！もうすぐオープンするから、たのしみに待っててね！');
           } catch (e) {}
         }, 320);
       }
