@@ -141,15 +141,21 @@
       animation: evo-shake 0.55s ease-in-out infinite;
       box-shadow: 0 0 36px 10px rgba(251, 191, 36, 0.85);
     }
+    .evo-hidden-silhouette {
+      filter: brightness(0) contrast(1.6) !important;
+      opacity: 0 !important;
+      transform: scale(0.82);
+    }
     @keyframes evo-slow-reveal {
-      0%   { filter: brightness(0) contrast(1.4); transform: scale(0.82); opacity: 0.25; }
-      30%  { filter: brightness(0.08) contrast(1.3); transform: scale(0.92); opacity: 0.75; }
-      62%  { filter: brightness(0.28) contrast(1.15); transform: scale(1.0); opacity: 0.95; }
-      84%  { filter: brightness(3.6) saturate(0.2); transform: scale(1.14); opacity: 1; box-shadow: 0 0 60px 24px rgba(255,255,255,0.95); }
+      0%   { filter: brightness(0) contrast(1.6); transform: scale(0.82); opacity: 0; }
+      18%  { filter: brightness(0) contrast(1.6); transform: scale(0.90); opacity: 0.92; box-shadow: 0 0 28px 8px rgba(251,191,36,0.45); }
+      48%  { filter: brightness(0) contrast(1.6); transform: scale(0.98); opacity: 1; box-shadow: 0 0 42px 14px rgba(251,191,36,0.65); }
+      72%  { filter: brightness(0) contrast(1.6); transform: scale(1.04); opacity: 1; box-shadow: 0 0 54px 20px rgba(255,255,255,0.85); }
+      86%  { filter: brightness(5) saturate(0); transform: scale(1.14); opacity: 1; box-shadow: 0 0 70px 28px rgba(255,255,255,1); }
       100% { filter: brightness(1) saturate(1); transform: scale(1.02); opacity: 1; box-shadow: 0 0 36px 10px rgba(251,191,36,0.75); }
     }
     .evo-slow-revealing {
-      animation: evo-slow-reveal 3.8s cubic-bezier(0.22, 0.72, 0.28, 1) forwards;
+      animation: evo-slow-reveal 3.8s cubic-bezier(0.22, 0.72, 0.28, 1) both;
     }
     @keyframes evo-fade-out {
       0% { filter: brightness(1); transform: scale(1); opacity: 1; }
@@ -692,7 +698,292 @@
 
   
     #f25-btn-bike.riding { background: linear-gradient(180deg, #dcfce7, #bbf7d0); border-color: #16a34a; color: #14532d; }
-  </style>
+  
+    /* === Traveler's Note & Wooden Pachinko Modal (Scoped .tp-*) === */
+    .tp-shell {
+      position: relative;
+      width: min(100vw - 12px, 428px);
+      height: min(100dvh - 12px, 840px);
+      border-radius: 28px;
+      background: #e9d6b5;
+      border: 4px solid #593518;
+      box-shadow: 0 24px 56px rgba(48, 28, 10, 0.42), 0 6px 16px rgba(48, 28, 10, 0.22), inset 0 0 0 1.5px rgba(244, 214, 160, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Nunito", system-ui, -apple-system, sans-serif;
+      user-select: none; -webkit-user-select: none;
+    }
+    .tp-hdr {
+      padding: 8px 10px;
+      background: linear-gradient(180deg, #7c4c27 0%, #5e3719 100%);
+      border-bottom: 2px solid #42250e;
+      box-shadow: inset 0 1px 0 rgba(255, 232, 190, 0.22);
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      flex-shrink: 0;
+    }
+    .tp-hdr-title {
+      font-size: 11.5px; font-weight: 900; color: #fdf1da; letter-spacing: 0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+      text-shadow: 0 1px 1px rgba(34, 18, 6, 0.45);
+    }
+    .tp-hdr-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .tp-pill-best {
+      padding: 3px 7px; border-radius: 999px;
+      background: rgba(54, 30, 12, 0.72); border: 1.5px solid rgba(232, 194, 126, 0.75);
+      color: #fde68a; font-size: 10px; font-weight: 900; white-space: nowrap;
+    }
+    .tp-pill-prog {
+      padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(180deg, #fdf3d8 0%, #f1d9a4 100%);
+      border: 1.5px solid #8a5a30;
+      color: #4a2a10; font-size: 10px; font-weight: 900; white-space: nowrap;
+    }
+    .tp-icon-btn {
+      width: 26px; height: 26px; border-radius: 999px;
+      border: 1.5px solid #e2c18a;
+      background: linear-gradient(180deg, #fffaf0 0%, #f4e4c2 100%);
+      color: #5a3416; font-weight: 900; font-size: 11.5px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 1.5px 0 rgba(54, 30, 12, 0.35);
+      transition: transform 0.1s;
+    }
+    .tp-icon-btn:active { transform: scale(0.9); }
+    .tp-qbar {
+      padding: 9px 13px 8px;
+      background: linear-gradient(180deg, #fdf9f0 0%, #f5e8ce 100%);
+      border-bottom: 2px solid #bc9059;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0; z-index: 5;
+    }
+    .tp-q-meta { display: flex; align-items: center; gap: 7px; }
+    .tp-tag-neutral {
+      padding: 2px 9px; border-radius: 999px;
+      background: #f5e8ce; border: 1.5px solid #b58852; color: #5e3718;
+      font-size: 9.5px; font-weight: 900; white-space: nowrap;
+    }
+    .tp-score-lbl {
+      font-size: 11.5px; font-weight: 900; color: #9a3d12; white-space: nowrap;
+      padding: 1.5px 8px; border-radius: 999px; background: rgba(180, 83, 9, 0.08);
+    }
+    .tp-word-row { display: flex; align-items: baseline; gap: 7px; margin-top: 3px; }
+    .tp-word-en { font-size: 29px; font-weight: 900; color: #361f0d; line-height: 1; letter-spacing: -0.025em; }
+    .tp-word-ja { font-size: 12.5px; font-weight: 800; color: #7a5c3e; }
+    .tp-btn-spk {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f5e6c8 100%);
+      border: 1.8px solid #b58852; border-bottom: 3px solid #8c6030;
+      color: #5c3618; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 5px rgba(72, 42, 16, 0.12);
+      transition: transform 0.1s;
+    }
+    .tp-btn-spk:active { transform: scale(0.92); }
+    .tp-arena {
+      position: relative; flex: 1; min-height: 0; width: 100%;
+      background: #e1c391; touch-action: none; overflow: hidden;
+    }
+    #tp-sling-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .tp-live-mult {
+      position: absolute; top: 15px; left: 50%; transform: translateX(-50%);
+      padding: 4px 14px; border-radius: 999px;
+      background: rgba(255, 250, 238, 0.96); border: 2px solid #9b6432;
+      color: #5e3614; font-size: 11.5px; font-weight: 900;
+      box-shadow: 0 5px 14px rgba(56, 32, 10, 0.26);
+      pointer-events: none; white-space: nowrap; z-index: 8;
+      transition: transform 0.14s ease;
+    }
+    .tp-round-card {
+      position: absolute; inset: 0; z-index: 18;
+      background: rgba(48, 28, 10, 0.42); backdrop-filter: blur(2px);
+      display: flex; align-items: center; justify-content: center; padding: 18px; cursor: pointer;
+    }
+    .tp-round-box {
+      width: 100%; max-width: 296px; border-radius: 22px;
+      background: linear-gradient(180deg, #fffdf7 0%, #f6e7c7 100%);
+      border: 3px solid #7c4d27;
+      box-shadow: 0 18px 40px rgba(38, 20, 6, 0.42), inset 0 0 0 2px rgba(255, 250, 238, 0.85);
+      padding: 15px 16px 13px; text-align: center;
+    }
+    .tp-rb-head { font-size: 15px; font-weight: 900; margin: 0 0 7px; }
+    .tp-rb-verb {
+      display: inline-block; padding: 4px 15px; border-radius: 999px;
+      background: #fff; border: 1.8px solid #d4ae74;
+      font-size: 16.5px; font-weight: 900; color: #3b220e; margin-bottom: 9px;
+    }
+    .tp-rb-rows {
+      background: rgba(255, 253, 247, 0.86); border-radius: 14px; border: 1.5px solid #e0c18e;
+      padding: 8px 11px; display: flex; flex-direction: column; gap: 4.5px;
+      font-size: 12px; font-weight: 800; color: #5a371c; margin-bottom: 8px;
+    }
+    .tp-rb-row { display: flex; justify-content: space-between; align-items: center; }
+    .tp-rb-total { font-size: 23px; font-weight: 900; color: #b45309; margin: 2px 0 4px; }
+    .tp-rb-tap { font-size: 10.5px; font-weight: 800; color: #8c6a48; margin: 0; }
+    .tp-clear-ov {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(255, 252, 244, 0.97), rgba(246, 232, 203, 0.97));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 8px; padding: 22px; text-align: center; z-index: 25;
+    }
+    .tp-clear-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 248px; margin-top: 6px; }
+    .tp-clear-btn {
+      padding: 11px 22px; border-radius: 999px;
+      background: linear-gradient(180deg, #62a858 0%, #3d7a36 100%);
+      border: 2px solid #fffaf0; border-bottom: 4px solid #244d1f;
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .tp-clear-btn-sec {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 999px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f1ddb6 100%);
+      border: 2px solid #9c6a38; border-bottom: 3.5px solid #6e4520;
+      color: #4f2d11; font-size: 12.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .tp-ftr {
+      padding: 7px 12px 9px;
+      background: linear-gradient(180deg, #f0e1c2 0%, #e2cca2 100%);
+      border-top: 2px solid #ba8e57;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .tp-fb { font-size: 10.8px; font-weight: 800; color: #4e2f15; margin: 0; line-height: 1.35; text-align: center; }
+
+    .tp-ov {
+      position: absolute; inset: 0; z-index: 35;
+      background: rgba(42, 24, 9, 0.74); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .tp-wood-box {
+      position: relative; width: 100%; max-width: 346px; border-radius: 22px;
+      background: repeating-linear-gradient(90deg, rgba(116, 70, 30, 0.05) 0 1px, transparent 1px 64px),
+                  linear-gradient(180deg, #ecd8b4 0%, #dfc290 100%);
+      border: 3.5px solid #5e3718; padding: 13px 14px 14px;
+      display: flex; flex-direction: column; gap: 10px; text-align: center;
+      box-shadow: 0 24px 52px rgba(30, 16, 5, 0.52), inset 0 0 0 1.5px rgba(255, 245, 220, 0.55);
+    }
+    .tp-rivet {
+      position: absolute; width: 8px; height: 8px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fffbeb 0%, #e5b85c 45%, #784c1e 100%);
+      border: 1px solid #47280e; box-shadow: 0 1px 1px rgba(40, 20, 6, 0.35); pointer-events: none;
+    }
+    .tp-rivet.tl { top: 7px; left: 7px; } .tp-rivet.tr { top: 7px; right: 7px; }
+    .tp-rivet.bl { bottom: 7px; left: 7px; } .tp-rivet.br { bottom: 7px; right: 7px; }
+    .tp-g-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 2px 2px 0; }
+    .tp-g-title { font-size: 12px; font-weight: 900; color: #543114; letter-spacing: 0.03em; white-space: nowrap; }
+    .tp-skip {
+      background: rgba(255, 250, 238, 0.78); border: 1.2px solid #b58852;
+      border-radius: 999px; padding: 3px 10px;
+      font-size: 10.5px; font-weight: 900; color: #6e4520; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    }
+    .tp-g-card {
+      position: relative; border-radius: 16px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f8eed8 100%);
+      border: 2px solid #9c6a38;
+      box-shadow: 0 4px 12px rgba(64, 36, 12, 0.14), inset 0 0 0 4px rgba(255, 253, 248, 0.9), inset 0 0 0 5.5px rgba(156, 106, 56, 0.22);
+      padding: 18px 14px 15px; min-height: 204px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+    }
+    .tp-tape {
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%) rotate(-1.5deg);
+      width: 60px; height: 14px; border-radius: 2px;
+      background: rgba(226, 189, 122, 0.8);
+      border-left: 1px dashed rgba(120, 74, 30, 0.35); border-right: 1px dashed rgba(120, 74, 30, 0.35);
+      pointer-events: none;
+    }
+    .tp-ex-list { width: 100%; margin-top: 3px; display: flex; flex-direction: column; gap: 6px; }
+    .tp-ex-tag {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 6px 12px; border-radius: 10px;
+      background: linear-gradient(180deg, #fffcf4 0%, #f4e3c0 100%);
+      border: 1.6px solid #a6723c; box-shadow: 0 2px 0 rgba(92, 54, 24, 0.18);
+      font-size: 13px; font-weight: 900; color: #3d220d; white-space: nowrap;
+    }
+    .tp-dots { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: -2px; }
+    .tp-dot { width: 7px; height: 7px; border-radius: 999px; background: rgba(116, 70, 34, 0.28); border: 1px solid rgba(92, 54, 24, 0.35); transition: all 0.16s ease; }
+    .tp-dot.on { width: 18px; background: #c97d22; border-color: #6e3d0a; }
+    .tp-g-btn {
+      width: 100%; padding: 11px; border-radius: 15px;
+      background: linear-gradient(180deg, #5ea354 0%, #3b7634 100%);
+      border: 2px solid #fff8e8; border-bottom: 3.5px solid #244b1f;
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .tp-g-dict-btn {
+      width: 100%; padding: 9.5px 12px; border-radius: 14px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f1ddb6 100%);
+      border: 1.8px solid #9c6a38; border-bottom: 3px solid #6e4520;
+      color: #4f2d11; font-size: 12px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap;
+    }
+    .tp-dict-box {
+      position: relative; width: 100%; max-width: 376px; height: min(92%, 660px);
+      border-radius: 22px;
+      background: repeating-linear-gradient(90deg, rgba(116, 70, 30, 0.05) 0 1px, transparent 1px 64px),
+                  linear-gradient(180deg, #ecd8b4 0%, #dfc290 100%);
+      border: 3.5px solid #5e3718; padding: 12px;
+      display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 24px 52px rgba(28, 14, 4, 0.55), inset 0 0 0 1.5px rgba(255, 245, 220, 0.55);
+    }
+    .tp-dict-tabs { display: flex; gap: 5px; justify-content: center; }
+    .tp-dict-tab {
+      flex: 1; padding: 5px 6px; border-radius: 999px;
+      background: rgba(255, 250, 238, 0.65); border: 1.5px solid #b58852;
+      color: #6b4223; font-size: 10.8px; font-weight: 900; cursor: pointer; white-space: nowrap;
+    }
+    .tp-dict-tab.on { background: linear-gradient(180deg, #7c4c27 0%, #5c3618 100%); border-color: #42250e; color: #fdf1da; }
+    .tp-dict-list {
+      flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      border-radius: 15px;
+      background: linear-gradient(90deg, transparent calc(50% - 1px), rgba(138, 90, 48, 0.16) 50%, transparent calc(50% + 1px)),
+                  linear-gradient(180deg, #fdf8ec 0%, #f4e6c8 100%);
+      border: 2px solid #8c5c30; box-shadow: inset 0 2px 8px rgba(64, 36, 12, 0.14);
+      padding: 8px 7px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px 9px; align-content: start;
+    }
+    .tp-dict-item {
+      position: relative; min-width: 0; width: 100%; border-radius: 10px;
+      background: repeating-linear-gradient(180deg, rgba(138, 90, 48, 0.035) 0 1px, transparent 1px 7px),
+                  linear-gradient(180deg, #fffcf4 0%, #f2dfb8 100%);
+      border: 1.7px solid #8a5a30; border-bottom: 3px solid #613a18;
+      box-shadow: 0 2px 4px rgba(54, 30, 10, 0.12), inset 0 0 0 1.5px rgba(255, 252, 244, 0.72);
+      padding: 10px 7px 6px; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .tp-dict-item::before {
+      content: ''; position: absolute; top: 3.5px; left: 50%; transform: translateX(-50%);
+      width: 5px; height: 5px; border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #fffbeb 0%, #e5b85c 50%, #784c1e 100%);
+      border: 0.8px solid #4a280e;
+    }
+    .tp-dict-item.open {
+      border-color: #b45309; border-bottom-color: #78350f;
+      background: linear-gradient(180deg, #fffef9 0%, #fbe4b4 100%);
+      box-shadow: 0 3px 9px rgba(146, 64, 14, 0.22);
+    }
+    .tp-dict-badge {
+      position: absolute; top: -5px; right: 5px; padding: 0.5px 5px; border-radius: 999px;
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%); border: 1px solid #92400e;
+      color: #4a2006; font-size: 8.5px; font-weight: 900; white-space: nowrap;
+    }
+    .tp-dict-past {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      width: 100%; padding: 3px 6px; border-radius: 7px; font-size: 12px; font-weight: 900;
+      border: 1.2px dashed #a6723c; background: rgba(255, 253, 246, 0.82); color: #3b210d; white-space: nowrap;
+    }
+    .tp-dict-past.ed { border-color: #6b9e63; color: #245020; background: rgba(235, 246, 232, 0.85); }
+    .tp-dict-past.rare { border-color: #c97d22; color: #9a3d0a; background: rgba(254, 243, 206, 0.85); }
+    .tp-dict-preview {
+      position: relative; flex-shrink: 0; border-radius: 13px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f7ead0 100%);
+      border: 1.8px solid #8c5c30; padding: 10px 11px 9px;
+      display: flex; flex-direction: column; gap: 3px; text-align: left;
+    }
+    .tp-dict-preview::before {
+      content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%) rotate(-1deg);
+      width: 46px; height: 11px; border-radius: 2px;
+      background: rgba(226, 189, 122, 0.82);
+      border-left: 1px dashed rgba(120, 74, 30, 0.35); border-right: 1px dashed rgba(120, 74, 30, 0.35);
+    }
+</style>
 </head>
 <body class="h-dvh text-slate-800 antialiased overflow-hidden">
   <!-- Full-Screen Living World Backdrop (active during Flight, Conversation, Feedback & Arrival) -->
@@ -2622,6 +2913,7 @@
                       <div class="f25-pill" id="f25-discovery-pill" style="font-size:9px; padding:2px 6px;">🔍 0/15</div>
                       <div class="f25-pill" id="f25-elev-pill" style="font-size:9px; padding:2px 6px; color:#b45309;">⛰️ 0m</div>
                       <div class="f25-pill" id="f25-clover-pill" style="font-size:9px; padding:2px 6px; color:#15803d;">🍀 0</div>
+                      <button id="f25-stroll-pill" type="button" class="f25-pill f25-btn-pill" style="font-size:9px; padding:2px 7px; color:#be185d;">🐾 Stroll</button>
                     </div>
                     <button id="btn-farm-hud-request" type="button" class="hidden pointer-events-auto px-2.5 py-0.5 rounded-full bg-[#FFFDF5]/95 hover:bg-sky-50 text-[#4A2E19] text-[10px] font-black shadow border-2 border-sky-300/90 whitespace-nowrap max-w-[235px] truncate active:scale-95 transition"></button>
                     <div id="farm-plot-info-card" class="hidden pointer-events-auto px-2.5 py-1.5 rounded-xl bg-[#FFFDF4]/95 border-2 border-[#C99B62] shadow-md text-left max-w-[190px]">
@@ -2872,6 +3164,186 @@
     </div>
 
     <!-- 🪧 Old Wooden Signboard Modal (Message from the mysterious former traveler) -->
+    <!-- 🎯 Daily Spot Stroll: Monster-Strike-Style Pull & Shoot Past-Tense Quiz Modal -->
+    
+    <!-- Handcrafted Traveler's Note Modal (3-Stage Island Treasure Hunt) -->
+    <div id="modal-traveler-note" class="hidden fixed inset-0 z-[67] bg-[#2a1809]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="tp-wood-box" style="max-width:352px;">
+        <span class="tp-rivet tl"></span><span class="tp-rivet tr"></span>
+        <span class="tp-rivet bl"></span><span class="tp-rivet br"></span>
+        <div class="tp-g-top">
+          <span id="tn-step-pill" class="tp-pill-prog">メモ 1 / 3</span>
+          <span id="tn-title" class="tp-g-title">✦ 旅人の木のメモ ✦</span>
+          <button id="btn-tn-close" type="button" class="tp-skip">とじる ✕</button>
+        </div>
+        <div class="tp-g-card" style="min-height:190px; padding:18px 15px 15px;">
+          <div class="tp-tape"></div>
+          <div id="tn-icon" style="font-size:38px; line-height:1;">🪵</div>
+          <p id="tn-headline" style="font-size:15px; font-weight:900; color:#42240d; margin:0;"></p>
+          <p id="tn-body" style="font-size:12.5px; font-weight:700; color:#5e3718; line-height:1.65; margin:0; text-wrap:balance;"></p>
+          <div id="tn-hint-box" class="hidden" style="margin-top:4px; padding:7px 11px; border-radius:11px; background:#fff7e2; border:1.5px dashed #c99248; font-size:11.5px; font-weight:900; color:#9a3d0a;"></div>
+        </div>
+        <button id="btn-tn-ok" type="button" class="tp-g-btn">わかった！探しにいこう！</button>
+      </div>
+    </div>
+
+    <!-- Handcrafted Traveler's Wooden Pachinko Game Modal -->
+    <div id="modal-traveler-pachinko" class="hidden fixed inset-0 z-[68] bg-[#2a1809]/80 backdrop-blur-sm flex items-center justify-center p-1.5">
+      <div class="tp-shell">
+        <div class="tp-hdr">
+          <div class="tp-hdr-title">🪵 旅人の木パチンコ</div>
+          <div class="tp-hdr-right">
+            <span id="tp-best-pill" class="tp-pill-best">🏆 0</span>
+            <span id="tp-prog-pill" class="tp-pill-prog">1 / 5</span>
+            <button id="btn-tp-guide" type="button" class="tp-icon-btn" title="きのうことばメモ">?</button>
+            <button id="btn-tp-reset" type="button" class="tp-icon-btn" title="やり直す">↻</button>
+            <button id="btn-tp-close" type="button" class="tp-icon-btn" title="牧場へもどる">✕</button>
+          </div>
+        </div>
+
+        <div class="tp-qbar">
+          <div style="min-width:0; flex:1;">
+            <div class="tp-q-meta">
+              <span class="tp-tag-neutral">🪵 きのうことば</span>
+              <span id="tp-score-tag" class="tp-score-lbl">Score 0</span>
+            </div>
+            <div class="tp-word-row">
+              <span id="tp-word-en" class="tp-word-en">go</span>
+              <span id="tp-word-ja" class="tp-word-ja">（行く）</span>
+            </div>
+          </div>
+          <button id="btn-tp-speak" type="button" class="tp-btn-spk" aria-label="発音を聞く">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#d9a86c" stroke="#5c3618"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#5c3618"/>
+              <path d="M18.8 5.8a9 9 0 0 1 0 12.4" stroke="#9c6a38"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="tp-arena" id="tp-arena-wrap">
+          <canvas id="tp-sling-canvas"></canvas>
+          <div id="tp-live-mult" class="tp-live-mult hidden">🪵 カベカン ×1.5!</div>
+          <div id="tp-round-card" class="tp-round-card hidden"></div>
+          <div id="tp-clear-ov" class="tp-clear-ov hidden"></div>
+        </div>
+
+        <div class="tp-ftr">
+          <p id="tp-feedback" class="tp-fb">🌰 木の玉を引っ張って木札を狙おう！</p>
+        </div>
+
+        <div id="tp-guide-ov" class="tp-ov hidden">
+          <div class="tp-wood-box">
+            <span class="tp-rivet tl"></span><span class="tp-rivet tr"></span>
+            <span class="tp-rivet bl"></span><span class="tp-rivet br"></span>
+            <div class="tp-g-top">
+              <span id="tp-guide-step" class="tp-pill-prog">1 / 3</span>
+              <span class="tp-g-title">✦ 旅人のメモ ✦</span>
+              <button id="btn-tp-guide-skip" type="button" class="tp-skip">スキップ</button>
+            </div>
+            <div id="tp-guide-body" class="tp-g-card"></div>
+            <div id="tp-guide-dots" class="tp-dots">
+              <span class="tp-dot on"></span><span class="tp-dot"></span><span class="tp-dot"></span>
+            </div>
+            <button id="btn-tp-guide-next" type="button" class="tp-g-btn">つぎのメモへ ▶</button>
+            <button id="btn-tp-guide-dict" type="button" class="tp-g-dict-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" fill="#f7ebd2" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" fill="#eed6a8" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 8h2.5M7.5 11.5h2.5M14 8h2.5M14 11.5h2.5" stroke="#9c6a38" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <span>きのうことば図鑑（30語）をのぞく</span>
+            </button>
+            <div id="tp-guide-dict-lock" class="hidden" style="font-size:10.5px; font-weight:800; color:#8c6642; padding:4px 8px; border-radius:999px; background:rgba(116,70,34,0.08);">🔒 図鑑は 遊ぶ前か クリア後に見られるよ</div>
+          </div>
+        </div>
+
+        <div id="tp-dict-ov" class="tp-ov hidden" style="z-index:42; padding:10px;">
+          <div class="tp-dict-box">
+            <span class="tp-rivet tl"></span><span class="tp-rivet tr"></span>
+            <span class="tp-rivet bl"></span><span class="tp-rivet br"></span>
+            <div class="tp-g-top" style="padding:3px 4px 0;">
+              <span style="display:inline-flex; align-items:center; gap:6px; font-size:12.8px; font-weight:900; color:#4a2a10; white-space:nowrap;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" fill="#f7ebd2" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" fill="#eed6a8" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 8h2.5M7.5 11.5h2.5M14 8h2.5M14 11.5h2.5" stroke="#9c6a38" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span>きのうことば図鑑 (30)</span>
+              </span>
+              <button id="btn-tp-dict-close" type="button" class="tp-skip">とじる ✕</button>
+            </div>
+            <p style="font-size:10px; font-weight:800; color:#7a5634; text-align:center; margin:-3px 0 0;">ことばをタップすると 発音と ミニ例文が出るよ！</p>
+            <div class="tp-dict-tabs" id="tp-dict-tabs">
+              <button type="button" class="tp-dict-tab on" data-f="all">ぜんぶ (30)</button>
+              <button type="button" class="tp-dict-tab" data-f="ed">🌿 +ed (12)</button>
+              <button type="button" class="tp-dict-tab" data-f="rare">★ レア (18)</button>
+            </div>
+            <div id="tp-dict-list" class="tp-dict-list"></div>
+            <div id="tp-dict-preview" class="tp-dict-preview hidden"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-farm-stroll-game" class="hidden fixed inset-0 z-[66] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2" style="touch-action: manipulation;">
+      <div class="relative w-full max-w-md max-h-[95dvh] rounded-[28px] bg-gradient-to-b from-[#1e293b] via-[#0f172a] to-[#1e293b] border-[3px] border-amber-400 shadow-[0_18px_50px_rgba(0,0,0,0.65)] overflow-hidden flex flex-col pop-in">
+        <!-- Compact Vibrant Arcade Header -->
+        <div class="px-3 py-2 bg-gradient-to-r from-[#312e81] via-[#4c1d95] to-[#7c2d12] border-b-2 border-amber-400/70 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0">
+            <p id="stroll-game-spot-badge" class="text-[9.5px] font-black text-amber-200 leading-tight truncate">🐾 Daily Stroll</p>
+            <h3 id="stroll-game-title" class="text-[13px] font-black text-white leading-tight truncate drop-shadow">🎯 ひっぱり過去形ショット！</h3>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="stroll-game-best" class="px-2 py-0.5 rounded-full bg-slate-900/70 border border-amber-300/70 text-[10px] font-black text-amber-300">🏆 0</span>
+            <span id="stroll-game-progress" class="px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10.5px] font-black shadow">1 / 5</span>
+            <button id="btn-stroll-game-guide" type="button" title="過去形ガイド" class="w-7 h-7 rounded-full bg-sky-400/25 border border-sky-300/70 text-sky-100 font-black text-xs flex items-center justify-center active:scale-95">?</button>
+            <button id="btn-close-stroll-game" type="button" class="w-7 h-7 rounded-full bg-white/15 border border-white/30 text-white font-black text-xs flex items-center justify-center active:scale-95">✕</button>
+          </div>
+        </div>
+
+        <!-- Crisp Question & Spice-Charge Bar -->
+        <div class="px-3 py-2 bg-gradient-to-r from-[#FFFDF7] via-[#FFF8E6] to-[#FFFDF7] border-b-2 border-amber-300 flex items-center justify-between gap-2 shrink-0">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="stroll-game-source-tag" class="hidden px-1.5 py-0.5 rounded-full bg-orange-100 border border-orange-300 text-orange-900 text-[9px] font-black whitespace-nowrap">🍳 料理で聞いた！</span>
+              <span id="stroll-game-type-tag" class="px-1.5 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 text-[9px] font-black whitespace-nowrap">✨ +ed変身</span>
+              <span id="stroll-game-score-tag" class="text-[10.5px] font-black text-amber-800 whitespace-nowrap">Score 0</span>
+            </div>
+            <div class="flex items-baseline gap-1.5 mt-0.5 flex-wrap">
+              <span id="stroll-game-word" class="text-[26px] font-black text-slate-900 tracking-tight leading-none">go</span>
+              <span id="stroll-game-ja" class="text-xs font-extrabold text-slate-500">（行く）</span>
+              <p id="stroll-game-prompt" class="hidden"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-stroll-game-speak" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 border border-sky-300 text-sky-900 text-xs font-black active:scale-95">🔊</button>
+            <button id="btn-stroll-spice-charge" type="button" class="px-2.5 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 via-orange-400 to-rose-500 text-white border-2 border-white shadow-md text-[10.5px] font-black active:scale-90 transition whitespace-nowrap">🌶️ Spice!</button>
+          </div>
+        </div>
+
+        <!-- Tall Dramatic Slingshot Arena (Long Distance & Rich Biome Scenery!) -->
+        <div id="stroll-game-stage" class="relative w-full h-[58dvh] min-h-[410px] max-h-[520px] overflow-hidden select-none bg-[#0f172a]" style="touch-action: none;">
+          <canvas id="stroll-sling-canvas" class="block w-full h-full" style="touch-action: none;"></canvas>
+          <div id="stroll-game-clear-overlay" class="hidden absolute inset-0 bg-[#FFFDF7]/96 flex flex-col items-center justify-center gap-2.5 p-5 text-center pop-in"></div>
+        </div>
+
+        <!-- Feedback / Footer -->
+        <div class="px-3.5 py-2 bg-[#1e293b] border-t border-amber-400/40 flex items-center justify-between gap-2 shrink-0">
+          <p id="stroll-game-feedback" class="text-[11px] font-extrabold text-amber-100 leading-snug flex-1">👆 うしろに引っ張って発射！カベ反射もねらえるよ！</p>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-stroll-game-retry" type="button" class="hidden px-3 py-1.5 rounded-full bg-amber-400 text-amber-950 border-2 border-white text-xs font-black shadow active:scale-95">🔄 Retry</button>
+            <button id="btn-stroll-game-done" type="button" class="hidden px-4 py-1.5 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 text-white border-2 border-white text-xs font-black shadow-md active:scale-95">Done! ✨</button>
+          </div>
+        </div>
+
+        <!-- 📖 3-Card Kid-Friendly Past-Tense Guide Overlay -->
+        <div id="stroll-guide-overlay" class="hidden absolute inset-0 z-30 bg-[#0f172a]/90 backdrop-blur-sm flex items-center justify-center p-4">
+          <div class="w-full max-w-sm rounded-3xl bg-gradient-to-b from-[#FFFDF7] to-[#FFF4DC] border-[3px] border-amber-400 p-4 shadow-2xl flex flex-col gap-3 text-center pop-in">
+            <div class="flex items-center justify-between">
+              <span id="stroll-guide-step" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10.5px] font-black">1 / 3</span>
+              <span class="text-[11px] font-black text-amber-900">⏰ かこ形（Past Tense）ガイド</span>
+              <button id="btn-stroll-guide-skip" type="button" class="text-[10.5px] font-black text-slate-500 px-1.5 py-0.5 rounded-full hover:bg-amber-100">スキップ</button>
+            </div>
+            <div id="stroll-guide-body" class="rounded-2xl bg-white border-2 border-[#EAD2A2] p-3.5 min-h-[168px] flex flex-col items-center justify-center gap-2"></div>
+            <button id="btn-stroll-guide-next" type="button" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-amber-950 font-black text-sm shadow-md border-b-[3px] border-orange-700 active:translate-y-[1px] transition">つぎへ ▶</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="modal-farm-signboard" class="hidden fixed inset-0 z-[65] bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
       <div class="w-full max-w-xs sm:max-w-sm rounded-[26px] bg-[#FFF9EC] border-4 border-[#9C6B3B] shadow-2xl overflow-hidden pop-in">
         <div class="px-4 py-2.5 bg-gradient-to-r from-[#7B4F2B] via-[#946239] to-[#6E4423] text-[#FFF8E7] flex items-center justify-between gap-2">
@@ -2892,6 +3364,7 @@
               <p class="text-[10px] font-bold text-[#A57E56] italic">（さいごの名前のところは かすれて 読めない…！）</p>
             </div>
           </div>
+          <div id="signboard-traveler-memo" class="hidden rounded-2xl bg-[#FFFDF6] border-2 border-dashed border-[#C99A5B] px-3 py-2.5 text-left space-y-1"></div>
           <div class="flex items-center gap-2">
             <button id="btn-farm-signboard-read" type="button" class="flex-1 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-[#D4A968] text-[#5C3A21] text-xs font-black active:scale-95 transition">
               🔊 よみあげる
@@ -2912,8 +3385,10 @@
           <div class="relative h-16 flex items-center justify-center">
             <div id="farm-simmer-ings" class="absolute inset-x-0 top-0 flex items-center justify-center gap-2 pointer-events-none"></div>
             <div class="text-5xl leading-none farm-pot-simmer select-none">🍲</div>
-            <span class="absolute top-0 left-10 text-lg animate-bounce">💨</span>
-            <span class="absolute top-0 right-10 text-base animate-pulse">✨</span>
+            <span class="absolute top-0 left-8 text-lg animate-bounce">💨</span>
+            <button id="btn-farm-cook-spice" type="button" class="absolute right-1 top-1/2 -translate-y-1/2 px-2.5 py-1.5 rounded-full bg-gradient-to-b from-amber-300 to-orange-400 text-amber-950 border-2 border-white shadow-md text-[10px] font-black active:scale-90 transition flex items-center gap-1">
+              <span>🌶️</span><span id="farm-cook-spice-label">Spice! 🔊</span>
+            </button>
           </div>
 
           <div class="space-y-1">
@@ -7823,7 +8298,7 @@
           setCompleteNavLocked(true, '🎯 クイズに こたえてね！', false);
           const displayBuddy = didEvolve ? prevBuddy : newBuddy;
           if ($('complete-quiz-buddy-img')) $('complete-quiz-buddy-img').src = displayBuddy.img;
-          if ($('complete-quiz-result-buddy')) $('complete-quiz-result-buddy').src = newBuddy.img;
+          if ($('complete-quiz-result-buddy')) $('complete-quiz-result-buddy').src = displayBuddy.img;
           if ($('complete-quiz-score-pill')) $('complete-quiz-score-pill').textContent = `★ せいかい ${appState.quizCorrectCount || 0}もん`;
           if ($('complete-quiz-q')) $('complete-quiz-q').textContent = `Q. ${quizData.q}`;
           if ($('btn-country-quiz-a')) $('btn-country-quiz-a').innerHTML = `<span class="w-6 h-6 rounded-full bg-sky-500 text-white text-xs font-black flex items-center justify-center shrink-0">A</span><span class="flex-1">${quizData.opts[0]}</span>`;
@@ -9258,9 +9733,7 @@
         }
 
         const rewardBanner = $('complete-reward-banner');
-        if (rewardBanner && st.didEvolve && !st.newWorldAnimal) {
-          rewardBanner.classList.remove('hidden');
-        }
+        // Keep evolution reward banner hidden until after the evolution reveal overlay finishes (zero spoilers!)
         if ($('btn-complete-leo-duel') && st.country && (st.country.step === 12 || st.country.step === 30 || st.country.step === 40)) {
           const isPrev = Boolean(session && session.isPreviewEvent);
           const alreadyDone = !isPrev && (
@@ -9302,6 +9775,8 @@
             setCompleteNavLocked(true, '✨ しんかタイム！', false);
             setTimeout(() => {
               triggerEvolutionOverlay(st.prevBuddy, st.newBuddy, () => {
+                if ($('complete-quiz-result-buddy') && st.newBuddy) $('complete-quiz-result-buddy').src = st.newBuddy.img;
+                if (rewardBanner) rewardBanner.classList.remove('hidden');
                 setCompleteNavLocked(false, 'ホームへ', true);
                 setTimeout(runPartyRecruitment, 350);
               });
@@ -9760,7 +10235,7 @@
 
         const img = $('evo-img');
         img.src = oldStage.img;
-        img.classList.remove('evo-fading-out', 'evo-slow-revealing');
+        img.classList.remove('evo-fading-out', 'evo-slow-revealing', 'evo-hidden-silhouette');
         img.classList.add('evo-shaking');
 
         $('evo-new-badge').classList.add('hidden');
@@ -9787,12 +10262,19 @@
         img.classList.add('evo-fading-out');
         playSfx('evo_suspense');
 
-        // Step 1 (0.50s): Swap to dark silhouette of the new dragon & slowly emerge over 3.8s
+        // Step 1 (0.50s): Lock pitch-black & invisible BEFORE swapping src so iPad Safari never flashes the new form!
         setTimeout(() => {
+          img.classList.add('evo-hidden-silhouette');
+          img.classList.remove('evo-fading-out', 'evo-slow-revealing');
+          void img.offsetWidth;
           img.src = stage.img;
-          img.classList.remove('evo-fading-out');
-          void img.offsetWidth; // trigger reflow for clean animation restart
-          img.classList.add('evo-slow-revealing');
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              img.classList.remove('evo-hidden-silhouette');
+              void img.offsetWidth;
+              img.classList.add('evo-slow-revealing');
+            });
+          });
         }, 500);
 
         // Step 2 (1.9s): Build anticipation mid-reveal
@@ -15941,6 +16423,26 @@
       function openFarmSignboardModal() {
         const modal = $('modal-farm-signboard');
         if (!modal) return;
+        const memoEl = $('signboard-traveler-memo');
+        if (memoEl) {
+          const fs = getFarmState();
+          const step = (fs.travelerToy25d && fs.travelerToy25d.step) || 0;
+          if (step === 1) {
+            memoEl.innerHTML = '<p class="text-[11px] font-black text-[#9A3D0A]">📌 ひろった 旅人のメモ①</p><p class="text-[11px] font-bold text-[#5C3A21] leading-relaxed">「まずは <b>東の『そよ風ふうしゃ』</b> で きもちいい風を 感じてみて。そこに つぎの目印があるよ。」</p>';
+            memoEl.classList.remove('hidden');
+          } else if (step === 2) {
+            memoEl.innerHTML = '<p class="text-[11px] font-black text-[#9A3D0A]">📌 ひろった 旅人のメモ②</p><p class="text-[11px] font-bold text-[#5C3A21] leading-relaxed">「つぎは <b>北のたかい山の上『木の展望デッキ』</b> へ行ってみて。島ぜんぶが見える 一番すきな場所だよ。」</p>';
+            memoEl.classList.remove('hidden');
+          } else if (step === 3) {
+            memoEl.innerHTML = '<p class="text-[11px] font-black text-[#9A3D0A]">📌 ひろった 旅人のメモ③</p><p class="text-[11px] font-bold text-[#5C3A21] leading-relaxed">「さいごは <b>『西の深い森の ひみつ広場』</b> へ。静かな森の奥に てづくりのおもちゃ箱を そっと置いてあるよ。」</p>';
+            memoEl.classList.remove('hidden');
+          } else if (step >= 4) {
+            memoEl.innerHTML = '<p class="text-[11px] font-black text-[#2D6A4F]">🪵 旅人の木パチンコを おうちの軒先へ持ち帰ったよ！</p>';
+            memoEl.classList.remove('hidden');
+          } else {
+            memoEl.classList.add('hidden');
+          }
+        }
         playSfx('page_open');
         modal.classList.remove('hidden');
       }
@@ -16183,6 +16685,16 @@
         if (!Array.isArray(fs.foundSecrets25d.ids)) fs.foundSecrets25d.ids = [];
         if (typeof fs.foundSecrets25d.clovers !== 'number' || !Number.isFinite(fs.foundSecrets25d.clovers)) fs.foundSecrets25d.clovers = 0;
         if (!Array.isArray(fs.discoveredSpots25d)) fs.discoveredSpots25d = [];
+        if (!fs.travelerToy25d || typeof fs.travelerToy25d !== 'object') fs.travelerToy25d = { step: 0, bestScore: 0, playedDate: '', guideSeen: false };
+        if (typeof fs.travelerToy25d.step !== 'number' || !Number.isFinite(fs.travelerToy25d.step)) fs.travelerToy25d.step = 0;
+        if (typeof fs.travelerToy25d.bestScore !== 'number' || !Number.isFinite(fs.travelerToy25d.bestScore)) fs.travelerToy25d.bestScore = 0;
+        if (typeof fs.travelerToy25d.playedDate !== 'string') fs.travelerToy25d.playedDate = '';
+        if (typeof fs.travelerToy25d.guideSeen !== 'boolean') fs.travelerToy25d.guideSeen = false;
+        if (!fs.stroll25d || typeof fs.stroll25d !== 'object') fs.stroll25d = { playedDate: '', bestScore: 0, guideSeen: false };
+        if (typeof fs.stroll25d.playedDate !== 'string') fs.stroll25d.playedDate = '';
+        if (typeof fs.stroll25d.bestScore !== 'number' || !Number.isFinite(fs.stroll25d.bestScore)) fs.stroll25d.bestScore = 0;
+        if (typeof fs.stroll25d.guideSeen !== 'boolean') fs.stroll25d.guideSeen = false;
+        if (!Array.isArray(fs.recentCookVerbs)) fs.recentCookVerbs = [];
         return fs;
       }
 
@@ -19736,6 +20248,8 @@
           closeFarmCookReveal();
           closeFarmDiningModal();
           closeFarmSignboardModal();
+          if ($('modal-traveler-note')) $('modal-traveler-note').classList.add('hidden');
+          if (typeof closeTravelerPachinkoGame === 'function') closeTravelerPachinkoGame();
           stopFarmBgm();
           if (window.Farm25D) window.Farm25D.pause();
           $('modal-world-farm').classList.add('hidden');
@@ -19991,6 +20505,37 @@
         const quizMissedMap = new Map();
         const quizDeck = [...FARM_COOK_PAST_VERBS].sort(() => Math.random() - 0.5);
         let quizIdx = 0;
+        let currentCookQuizItem = null;
+        let cookSpiceCount = 0;
+        const spiceBtnEl = $('btn-farm-cook-spice');
+        const spiceLblEl = $('farm-cook-spice-label');
+        if (spiceLblEl) spiceLblEl.textContent = 'Spice! 🔊';
+        const recordCookVerb = (baseWord, prioritizeFront) => {
+          if (!baseWord) return;
+          const fsV = getFarmState();
+          const arr = fsV.recentCookVerbs.filter((w) => w !== baseWord);
+          arr.unshift(baseWord);
+          fsV.recentCookVerbs = arr.slice(0, 18);
+          if (prioritizeFront) saveState();
+        };
+        if (spiceBtnEl) {
+          spiceBtnEl.onclick = () => {
+            if (!farmCookIsSimmering) return;
+            cookSpiceCount += 1;
+            if (spiceLblEl) spiceLblEl.textContent = `Spice ×${cookSpiceCount} 🔊`;
+            playFarmSfx('pot_drop');
+            if (ingsEl) {
+              const sp = document.createElement('span');
+              sp.className = 'text-xl farm-ing-drop';
+              sp.textContent = cookSpiceCount % 2 === 0 ? '🌿' : '🌶️';
+              ingsEl.appendChild(sp);
+              setTimeout(() => sp.remove(), 650);
+            }
+            if (currentCookQuizItem && typeof speakEnglish === 'function') {
+              speakEnglish(currentCookQuizItem.base);
+            }
+          };
+        }
 
         const qWordEl = $('farm-cook-quiz-word');
         const qJaEl = $('farm-cook-quiz-ja');
@@ -20017,6 +20562,8 @@
             quizIdx = 0;
           }
           const item = quizDeck[quizIdx++];
+          currentCookQuizItem = item;
+          recordCookVerb(item.base, false);
           if (qWordEl) qWordEl.textContent = item.base;
           if (qJaEl) qJaEl.textContent = `（${item.ja}）`;
           const opts = [item.past, item.wrong[0], item.wrong[1]].sort(() => Math.random() - 0.5);
@@ -20054,6 +20601,7 @@
                 quizMiss += 1;
                 quizCombo = 0;
                 quizMissedMap.set(item.base, item.past);
+                recordCookVerb(item.base, true);
                 btn.className = 'py-2.5 px-1.5 rounded-xl bg-rose-500 border-2 border-rose-600 text-white text-sm font-black shadow-sm anim-hit';
                 Array.from(qChoicesEl.querySelectorAll('button')).forEach((b) => {
                   b.disabled = true;
@@ -20406,6 +20954,1114 @@
       } else {
         maybeAutoOpenMorningProfCall();
       }
+      // =========================================================================
+      // === DAILY SPOT STROLL: SLINGSHOT PULL-AND-SHOOT PAST-TENSE VERB QUIZ ===
+      // =========================================================================
+      let strollGameTimer = null;
+      let strollSlingRaf = null;
+      let strollGameState = null;
+
+      function isRegularPastVerb(item) {
+        if (!item) return true;
+        const b = item.base, p = item.past;
+        if (p === b + 'ed') return true;
+        if (b.endsWith('e') && p === b + 'd') return true;
+        if (b.endsWith('y') && p === b.slice(0, -1) + 'ied') return true;
+        return false;
+      }
+
+      function closeFarmStrollMiniGame() {
+        if (strollGameTimer) { clearTimeout(strollGameTimer); strollGameTimer = null; }
+        if (strollSlingRaf) { cancelAnimationFrame(strollSlingRaf); strollSlingRaf = null; }
+        strollGameState = null;
+        if ($('modal-farm-stroll-game')) $('modal-farm-stroll-game').classList.add('hidden');
+        if ($('stroll-guide-overlay')) $('stroll-guide-overlay').classList.add('hidden');
+        if (window.Farm25D && activeFarmTab === 'field' && !$('modal-world-farm').classList.contains('hidden')) {
+          window.Farm25D.resume();
+        }
+      }
+
+      function buildStrollPastVerbDeck(count) {
+        const fs = getFarmState();
+        const recentBases = Array.isArray(fs.recentCookVerbs) ? fs.recentCookVerbs : [];
+        const byBase = new Map(FARM_COOK_PAST_VERBS.map((v) => [v.base, v]));
+        const deck = [];
+        const used = new Set();
+        // A. Prioritize verbs recently heard during Cooking!
+        for (const b of recentBases) {
+          const item = byBase.get(b);
+          if (item && !used.has(item.base)) {
+            deck.push({ ...item, fromCook: true, isRegular: isRegularPastVerb(item) });
+            used.add(item.base);
+            if (deck.length >= count) break;
+          }
+        }
+        // Fill remaining from full past-tense verb pool (mix of +ed & irregular)
+        const rest = FARM_COOK_PAST_VERBS.filter((v) => !used.has(v.base)).sort(() => Math.random() - 0.5);
+        for (const item of rest) {
+          if (deck.length >= count) break;
+          deck.push({ ...item, fromCook: false, isRegular: isRegularPastVerb(item) });
+        }
+        return deck;
+      }
+
+      const STROLL_GUIDE_PAGES = [
+        {
+          icon: '⏰',
+          title: '過去形（かこけい）って なに？',
+          body: '「きのう〜した！」を つたえる<b class="text-orange-600">タイムマシンことば</b>だよ！',
+          example: '<div class="mt-1 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-[#5A371E]">あそぶ → あそん<span class="text-rose-600">だ</span> ／ たべる → たべ<span class="text-rose-600">た</span><br/>英語も「まえのこと」は ことばが<span class="text-orange-600">へんしん</span>するよ！</div>'
+        },
+        {
+          icon: '✨',
+          title: 'ひみつのルール：うしろに「ed」！',
+          body: 'ほとんどの 英語のことばは、うしろに <b class="text-sky-600 text-base">+ ed</b> をつけるだけ！',
+          example: '<div class="mt-1 flex items-center justify-center gap-2 text-xs font-black"><span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-900">play → play<span class="text-rose-600">ed</span></span><span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-900">cook → cook<span class="text-rose-600">ed</span></span></div>'
+        },
+        {
+          icon: '⚡',
+          title: 'でも「レアへんしん（例外）」もある！',
+          body: 'ガラッと すがたが変わる <b class="text-amber-600">特別なことば</b> もいるよ！<br/>金ピカの的を見たら「レアへんしん！」と思ってね🎯',
+          example: '<div class="mt-1 flex items-center justify-center gap-2 text-xs font-black"><span class="px-2.5 py-1 rounded-xl bg-amber-100 border border-amber-300 text-amber-950">go → <span class="text-rose-600">went</span></span><span class="px-2.5 py-1 rounded-xl bg-amber-100 border border-amber-300 text-amber-950">eat → <span class="text-rose-600">ate</span></span></div>'
+        }
+      ];
+      let strollGuideIdx = 0;
+
+      function openStrollPastGuide(onFinish) {
+        const ov = $('stroll-guide-overlay');
+        if (!ov) { if (onFinish) onFinish(); return; }
+        strollGuideIdx = 0;
+        ov.classList.remove('hidden');
+
+        const renderPage = () => {
+          const p = STROLL_GUIDE_PAGES[strollGuideIdx];
+          if ($('stroll-guide-step')) $('stroll-guide-step').textContent = `${strollGuideIdx + 1} / ${STROLL_GUIDE_PAGES.length}`;
+          if ($('stroll-guide-body')) {
+            $('stroll-guide-body').innerHTML = `
+              <div class="text-4xl leading-none">${p.icon}</div>
+              <h4 class="text-sm font-black text-[#4A2B13]">${p.title}</h4>
+              <p class="text-xs font-bold text-[#6B4423] leading-relaxed">${p.body}</p>
+              ${p.example}
+            `;
+          }
+          if ($('btn-stroll-guide-next')) {
+            $('btn-stroll-guide-next').textContent = strollGuideIdx >= STROLL_GUIDE_PAGES.length - 1
+              ? '🎯 ゲーム スタート！'
+              : 'つぎへ ▶';
+          }
+        };
+        const finishGuide = () => {
+          const fs = getFarmState();
+          if (!fs.stroll25d || typeof fs.stroll25d !== 'object') fs.stroll25d = { playedDate: '', bestScore: 0, guideSeen: true };
+          fs.stroll25d.guideSeen = true;
+          saveState();
+          ov.classList.add('hidden');
+          if (onFinish) onFinish();
+        };
+        if ($('btn-stroll-guide-next')) {
+          $('btn-stroll-guide-next').onclick = () => {
+            if (typeof playSfx === 'function') playSfx('tap');
+            if (strollGuideIdx < STROLL_GUIDE_PAGES.length - 1) {
+              strollGuideIdx += 1;
+              renderPage();
+            } else {
+              finishGuide();
+            }
+          };
+        }
+        if ($('btn-stroll-guide-skip')) {
+          $('btn-stroll-guide-skip').onclick = () => {
+            if (typeof playSfx === 'function') playSfx('tap');
+            finishGuide();
+          };
+        }
+        renderPage();
+      }
+
+      // Crisp synthesized slingshot SFX (launch whoosh, wall clack, rubbery boing, smash!)
+      function playSlingSfx(kind) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!window.__slingAudioCtx) window.__slingAudioCtx = new AC();
+          const ctx = window.__slingAudioCtx;
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          if (kind === 'launch') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(640, now + 0.12);
+            g.gain.setValueAtTime(0.16, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.15);
+          } else if (kind === 'wall') {
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1174.66];
+            const idx = Math.min(notes.length - 1, Math.max(0, (arguments[1] || 1) - 1));
+            const f = notes[idx];
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.18, now + 0.08);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.12);
+          } else if (kind === 'star') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.09);
+            g.gain.setValueAtTime(0.13, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.13);
+          } else if (kind === 'boing') {
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(160, now);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.09);
+            osc.frequency.exponentialRampToValueAtTime(130, now + 0.28);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.31);
+          } else if (kind === 'smash') {
+            [523, 659, 784, 1046].forEach((f, i) => {
+              const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+              o2.type = 'triangle';
+              o2.frequency.setValueAtTime(f, now + i * 0.045);
+              g2.gain.setValueAtTime(0.14, now + i * 0.045);
+              g2.gain.exponentialRampToValueAtTime(0.001, now + i * 0.045 + 0.22);
+              o2.connect(g2); g2.connect(ctx.destination);
+              o2.start(now + i * 0.045); o2.stop(now + i * 0.045 + 0.24);
+            });
+          }
+        } catch (_) {}
+      }
+
+      function openFarmStrollMiniGame(opts) {
+        const modal = $('modal-farm-stroll-game');
+        const canvas = $('stroll-sling-canvas');
+        const clearOv = $('stroll-game-clear-overlay');
+        if (!modal || !canvas) return;
+        if (strollGameTimer) { clearTimeout(strollGameTimer); strollGameTimer = null; }
+        if (strollSlingRaf) { cancelAnimationFrame(strollSlingRaf); strollSlingRaf = null; }
+        if (window.Farm25D) window.Farm25D.pause();
+
+        const fsInit = getFarmState();
+        const prevBest = Number((fsInit.stroll25d && fsInit.stroll25d.bestScore) || 0);
+        const buddyName = opts.buddyName || '相棒';
+        const spot = opts.spot || { id: 'deep_forest', icon: '🌲', label: '🌲 西の深い森の ひみつ広場' };
+        const goal = 5;
+        const deck = buildStrollPastVerbDeck(goal);
+
+        let buddyImgObj = null;
+        if (opts.buddyImg) {
+          const im = new Image();
+          im.onload = () => { buddyImgObj = im; };
+          im.src = opts.buddyImg;
+        }
+
+        const W = 360, H = 520;
+        const LAUNCH_X = W / 2, LAUNCH_Y = H - 62;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        const ctx = canvas.getContext('2d');
+
+        const bgClouds = Array.from({ length: 6 }, (_, i) => ({
+          x: (i * 75) % (W + 80) - 40,
+          y: 35 + (i % 3) * 58,
+          r: 22 + (i % 3) * 9,
+          spd: 0.14 + (i % 3) * 0.06
+        }));
+        const bgMotes = Array.from({ length: 16 }, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          r: 1.5 + Math.random() * 2.4, ph: Math.random() * Math.PI * 2
+        }));
+
+        strollGameState = {
+          opts, buddyName, spot, goal, deck, idx: 0,
+          correct: 0, combo: 0, score: 0, maxBounce: 0,
+          spiceCharged: false, locked: false, finished: false, currentEn: '',
+          onWin: opts.onWin || null,
+          ball: { x: LAUNCH_X, y: LAUNCH_Y, vx: 0, vy: 0, r: 23, state: 'ready', bounces: 0, trail: [], spin: 0 },
+          pull: { active: false, pointerId: null, sx: 0, sy: 0, cx: 0, cy: 0 },
+          targets: [],
+          bumpers: [],
+          stars: [],
+          particles: [],
+          rings: [],
+          popups: [],
+          wallFlash: { l: 0, r: 0, t: 0 },
+          hitstop: 0,
+          shake: 0,
+          tick: 0
+        };
+
+        $('stroll-game-spot-badge').textContent = `🐾 ${spot.label}`;
+        $('stroll-game-title').textContent = `🎯 ひっぱり反射ショット！`;
+        $('stroll-game-best').textContent = `🏆 ${prevBest}`;
+        $('stroll-game-progress').textContent = `1 / ${goal}`;
+        $('btn-stroll-game-done').classList.add('hidden');
+        $('btn-stroll-game-retry').classList.add('hidden');
+        if (clearOv) { clearOv.classList.add('hidden'); clearOv.innerHTML = ''; }
+        $('stroll-game-feedback').textContent = '✨ カベや雲バンパーで反射するほど倍率UP（最大×3.0）！';
+        modal.classList.remove('hidden');
+        if (typeof playSfx === 'function') playSfx('page_open');
+
+        function spawnParticles(x, y, colors, count) {
+          const st = strollGameState;
+          if (!st) return;
+          for (let i = 0; i < count; i++) {
+            const ang = (i / count) * Math.PI * 2 + Math.random() * 0.45;
+            const spd = 2.6 + Math.random() * 6.4;
+            st.particles.push({
+              x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+              r: 3 + Math.random() * 5, life: 32 + Math.floor(Math.random() * 18),
+              maxLife: 50, color: colors[i % colors.length], star: i % 2 === 0
+            });
+          }
+        }
+
+        function spawnRing(x, y, maxR, color) {
+          if (!strollGameState) return;
+          strollGameState.rings.push({ x, y, r: 10, maxR, color, life: 22, maxLife: 22 });
+        }
+
+        function spawnPopup(x, y, text, color) {
+          if (!strollGameState) return;
+          strollGameState.popups.push({ x, y, text, color, life: 54, maxLife: 54 });
+        }
+
+        function getRicochetInfo(bounces) {
+          if (bounces >= 3) return { mult: 3.0, label: '🌈 ミラクル ×3.0!', color: '#f43f5e', aura: 'rainbow' };
+          if (bounces === 2) return { mult: 2.0, label: '⚡ ダブル反射 ×2.0!', color: '#f59e0b', aura: 'gold' };
+          if (bounces === 1) return { mult: 1.5, label: '✨ カベカン ×1.5!', color: '#38bdf8', aura: 'blue' };
+          return { mult: 1.0, label: '', color: '#10b981', aura: 'none' };
+        }
+
+        function finishQuiz() {
+          const st = strollGameState;
+          if (!st || st.finished) return;
+          st.finished = true;
+          if (strollSlingRaf) { cancelAnimationFrame(strollSlingRaf); strollSlingRaf = null; }
+
+          const fs = getFarmState();
+          const today = getTodayKey();
+          const firstTimeToday = !(fs.stroll25d && fs.stroll25d.playedDate === today);
+          const prevB = Number((fs.stroll25d && fs.stroll25d.bestScore) || 0);
+          const isNewBest = st.score > prevB;
+          if (!fs.stroll25d || typeof fs.stroll25d !== 'object') fs.stroll25d = { playedDate: '', bestScore: 0, guideSeen: true };
+          if (firstTimeToday) {
+            fs.stroll25d.playedDate = today;
+            fs.coins = (fs.coins || 0) + 25;
+            fs.friendship = (fs.friendship || 0) + 1;
+          }
+          if (isNewBest) {
+            fs.stroll25d.bestScore = st.score;
+            $('stroll-game-best').textContent = `🏆 ${fs.stroll25d.bestScore}`;
+          }
+          saveState();
+
+          $('stroll-game-progress').textContent = `${goal} / ${goal} ✨`;
+          $('stroll-game-score-tag').textContent = `Score ${st.score}`;
+          $('stroll-game-feedback').textContent = firstTimeToday
+            ? `やったー！${buddyName}とあそんで ＋25🪙＆なかよし＋1❤️！`
+            : (isNewBest ? `🏆 ハイスコアこうしん！反射マスターだ！` : `ナイス反射！もっと高得点めざして もう1回あそべるよ！`);
+          $('btn-stroll-game-done').classList.remove('hidden');
+          $('btn-stroll-game-retry').classList.remove('hidden');
+
+          if (clearOv) {
+            clearOv.innerHTML = `
+              <div class="text-6xl animate-bounce">${isNewBest ? '🏆' : '🎯'}</div>
+              <p class="text-xl font-black text-[#4A2B13]">${st.correct} / ${goal} ヒット！</p>
+              <p class="text-lg font-black text-amber-700">Score ${st.score} pts</p>
+              <p class="text-xs font-extrabold text-sky-700">さいだい反射：${st.maxBounce}回${st.maxBounce >= 3 ? '（🌈 ミラクル級！）' : (st.maxBounce >= 2 ? '（⚡ ダブル名人！）' : '')}</p>
+              <div class="flex flex-wrap items-center justify-center gap-1.5 mt-1">
+                ${firstTimeToday ? '<span class="px-3.5 py-1.5 rounded-full bg-amber-300 text-amber-950 font-black text-xs shadow">🪙 +25 Coins &amp; ❤️ +1</span>' : '<span class="px-3.5 py-1.5 rounded-full bg-sky-100 text-sky-900 font-black text-xs border border-sky-300">✨ れんしゅうモード</span>'}
+                ${isNewBest ? '<span class="px-3.5 py-1.5 rounded-full bg-rose-500 text-white font-black text-xs shadow">🏆 NEW BEST!</span>' : ''}
+              </div>
+            `;
+            clearOv.classList.remove('hidden');
+          }
+          if (typeof speakEnglish === 'function') speakEnglish('Awesome! Great shot!');
+          try { if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 80, origin: { y: 0.55 } }); } catch (_) {}
+          if (st.onWin) st.onWin(firstTimeToday);
+        }
+
+        function setupRound(shouldSpeak) {
+          const st = strollGameState;
+          if (!st || st.finished) return;
+          if (st.idx >= st.deck.length) { finishQuiz(); return; }
+
+          st.locked = false;
+          st.spiceCharged = false;
+          const item = st.deck[st.idx];
+          st.currentEn = item.base;
+
+          if ($('stroll-game-word')) $('stroll-game-word').textContent = item.base;
+          if ($('stroll-game-ja')) $('stroll-game-ja').textContent = `（${item.ja}）`;
+          if ($('stroll-game-progress')) $('stroll-game-progress').textContent = `${st.idx + 1} / ${goal}`;
+          if ($('stroll-game-score-tag')) $('stroll-game-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
+          if ($('stroll-game-source-tag')) $('stroll-game-source-tag').classList.toggle('hidden', !item.fromCook);
+          const typeTag = $('stroll-game-type-tag');
+          if (typeTag) {
+            if (item.isRegular) {
+              typeTag.textContent = '✨ +ed変身';
+              typeTag.className = 'px-1.5 py-0.5 rounded-full bg-sky-100 border border-sky-300 text-sky-900 text-[9px] font-black whitespace-nowrap';
+            } else {
+              typeTag.textContent = '⚡ レア変身！';
+              typeTag.className = 'px-1.5 py-0.5 rounded-full bg-amber-200 border border-amber-400 text-amber-950 text-[9px] font-black whitespace-nowrap';
+            }
+          }
+          const spBtn = $('btn-stroll-spice-charge');
+          if (spBtn) spBtn.textContent = '🌶️ Spice!';
+
+          st.ball = { x: LAUNCH_X, y: LAUNCH_Y, vx: 0, vy: 0, r: 22, state: 'ready', bounces: 0, trail: [], spin: 0 };
+          st.pull.active = false;
+
+          // Targets far at top; Q3-Q5 move gently
+          const opts3 = [item.past, item.wrong[0], item.wrong[1]].sort(() => Math.random() - 0.5);
+          const moving = st.idx >= 2;
+          const ys = [68, 128, 68];
+          const xs = [72, 180, 288];
+          st.targets = opts3.map((word, i) => ({
+            word,
+            isCorrect: word === item.past,
+            isRegular: item.isRegular,
+            baseX: xs[i],
+            baseY: ys[i],
+            x: xs[i],
+            y: ys[i],
+            r: 31,
+            amp: moving ? (i === 1 ? 52 : 30) : 0,
+            spd: moving ? (0.025 + i * 0.008) : 0,
+            ph: i * 2.1,
+            hitState: 'idle',
+            wobble: 0
+          }));
+
+          // 3) & 4) Cloud Bumpers + Center Guard Cloud (Q3-Q5) + Bonus Route Stars!
+          if (st.idx < 2) {
+            // Q1-Q2: Two side Cloud Bumpers inviting fun bank shots + 2 bonus stars along angled routes!
+            st.bumpers = [
+              { x: 64,  y: 268, baseX: 64,  r: 22, amp: 0, spd: 0, ph: 0, flash: 0, guard: false },
+              { x: 296, y: 268, baseX: 296, r: 22, amp: 0, spd: 0, ph: 1, flash: 0, guard: false }
+            ];
+            st.stars = [
+              { x: 52,  y: 175, r: 14, got: false, ph: 0 },
+              { x: 308, y: 175, r: 14, got: false, ph: 1.5 }
+            ];
+          } else {
+            // Q3-Q5: Center Guard Cloud blocks easy straight-up shots -> bank around walls/bumpers for BIG points!
+            st.bumpers = [
+              { x: 180, y: 245, baseX: 180, r: 28, amp: st.idx >= 3 ? 28 : 0, spd: 0.022, ph: 0.5, flash: 0, guard: true },
+              { x: 58,  y: 318, baseX: 58,  r: 20, amp: 0, spd: 0, ph: 0, flash: 0, guard: false },
+              { x: 302, y: 318, baseX: 302, r: 20, amp: 0, spd: 0, ph: 2, flash: 0, guard: false }
+            ];
+            st.stars = [
+              { x: 46,  y: 185, r: 14, got: false, ph: 0 },
+              { x: 314, y: 185, r: 14, got: false, ph: 1.8 }
+            ];
+          }
+
+          $('stroll-game-feedback').textContent = moving
+            ? '☁️ 中央のじゃま雲をよけて、カベ＆雲バンパー反射で裏から狙おう！'
+            : '✨ 反射1回で×1.5、2回で×2.0、3回で×3.0！星も通ると＋30点！';
+
+          if (shouldSpeak && typeof speakEnglish === 'function') speakEnglish(item.base);
+        }
+
+        if ($('btn-stroll-spice-charge')) {
+          $('btn-stroll-spice-charge').onclick = () => {
+            const st = strollGameState;
+            if (!st || st.finished || st.locked) return;
+            st.spiceCharged = true;
+            st.ball.r = 25;
+            if ($('btn-stroll-spice-charge')) $('btn-stroll-spice-charge').textContent = '🔥 Charged!';
+            if (typeof playFarmSfx === 'function') playFarmSfx('pot_drop');
+            if (st.currentEn && typeof speakEnglish === 'function') speakEnglish(st.currentEn);
+            spawnRing(st.ball.x, st.ball.y, 58, '#f97316');
+            spawnParticles(st.ball.x, st.ball.y, ['#f59e0b', '#ef4444', '#fde047', '#ffffff'], 16);
+            spawnPopup(st.ball.x, st.ball.y - 32, '🌶️ Power UP! +20', '#fb923c');
+            $('stroll-game-feedback').textContent = `🌶️ スパイスチャージ！声に出して「${st.currentEn}」→ 反射ねらいで発射！`;
+          };
+        }
+
+        const getCanvasPt = (ev) => {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: ((ev.clientX - rect.left) / Math.max(1, rect.width)) * W,
+            y: ((ev.clientY - rect.top) / Math.max(1, rect.height)) * H
+          };
+        };
+
+        canvas.onpointerdown = (ev) => {
+          const st = strollGameState;
+          if (!st || st.finished || st.locked || st.ball.state !== 'ready') return;
+          if (!$('stroll-guide-overlay').classList.contains('hidden')) return;
+          ev.preventDefault();
+          const pt = getCanvasPt(ev);
+          st.pull = { active: true, pointerId: ev.pointerId, sx: pt.x, sy: pt.y, cx: pt.x, cy: pt.y };
+          try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
+        };
+        canvas.onpointermove = (ev) => {
+          const st = strollGameState;
+          if (!st || !st.pull.active || ev.pointerId !== st.pull.pointerId) return;
+          ev.preventDefault();
+          const pt = getCanvasPt(ev);
+          st.pull.cx = pt.x; st.pull.cy = pt.y;
+        };
+        const releasePull = (ev) => {
+          const st = strollGameState;
+          if (!st || !st.pull.active || ev.pointerId !== st.pull.pointerId) return;
+          st.pull.active = false;
+          const dx = st.pull.sx - st.pull.cx;
+          const dy = st.pull.sy - st.pull.cy;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 18) return;
+          const maxPull = 115;
+          const power = Math.min(dist, maxPull) / maxPull;
+          const speed = 10.5 + power * 14.5; // Crisp lively speed for multi-bounces!
+          st.ball.vx = (dx / dist) * speed;
+          st.ball.vy = (dy / dist) * speed;
+          st.ball.state = 'flying';
+          st.ball.bounces = 0;
+          st.ball.trail = [];
+          spawnRing(LAUNCH_X, LAUNCH_Y, 44, st.spiceCharged ? '#fb923c' : '#38bdf8');
+          playSlingSfx('launch');
+        };
+        canvas.onpointerup = releasePull;
+        canvas.onpointercancel = releasePull;
+
+        function registerBounce(bx, by, color) {
+          const st = strollGameState;
+          if (!st) return;
+          const b = st.ball;
+          b.bounces += 1;
+          if (b.bounces > st.maxBounce) st.maxBounce = b.bounces;
+          const info = getRicochetInfo(b.bounces);
+          playSlingSfx('wall', b.bounces);
+          spawnRing(bx, by, 34 + b.bounces * 6, info.color || color);
+          spawnParticles(bx, by, [info.color || '#38bdf8', '#fde047', '#ffffff'], 8);
+          if (b.bounces <= 3) {
+            spawnPopup(Math.max(58, Math.min(W - 58, bx)), Math.max(36, by - 14), info.label, info.color);
+          } else {
+            spawnPopup(Math.max(58, Math.min(W - 58, bx)), Math.max(36, by - 14), `🌈 ${b.bounces}反射!!`, '#f43f5e');
+          }
+        }
+
+        function stepSling() {
+          const st = strollGameState;
+          if (!st || st.finished) { strollSlingRaf = null; return; }
+          strollSlingRaf = requestAnimationFrame(stepSling);
+
+          if (st.hitstop > 0) {
+            st.hitstop -= 1;
+            drawArena();
+            return;
+          }
+
+          st.tick += 1;
+          if (st.shake > 0) st.shake = Math.max(0, st.shake - 0.85);
+          if (st.wallFlash.l > 0) st.wallFlash.l -= 0.08;
+          if (st.wallFlash.r > 0) st.wallFlash.r -= 0.08;
+          if (st.wallFlash.t > 0) st.wallFlash.t -= 0.08;
+
+          bgClouds.forEach((c) => {
+            c.x += c.spd;
+            if (c.x > W + 50) c.x = -50;
+          });
+
+          st.targets.forEach((tg, i) => {
+            if (tg.wobble > 0) tg.wobble = Math.max(0, tg.wobble - 0.12);
+            if (tg.hitState === 'idle') {
+              tg.y = tg.baseY + Math.sin(st.tick * 0.055 + i * 1.6) * 4.5;
+              if (tg.amp > 0) {
+                tg.x = tg.baseX + Math.sin(st.tick * tg.spd + tg.ph) * tg.amp;
+                tg.x = Math.max(tg.r + 14, Math.min(W - tg.r - 14, tg.x));
+              }
+            }
+          });
+
+          st.bumpers.forEach((bp) => {
+            if (bp.flash > 0) bp.flash = Math.max(0, bp.flash - 0.09);
+            if (bp.amp > 0) bp.x = bp.baseX + Math.sin(st.tick * bp.spd + bp.ph) * bp.amp;
+          });
+
+          const b = st.ball;
+          if (b.state === 'flying' || b.state === 'bounced') {
+            b.trail.push({ x: b.x, y: b.y, bounces: b.bounces });
+            if (b.trail.length > 18) b.trail.shift();
+
+            // Sub-step physics (2 steps/frame) for rock-solid bumper & target collisions at high speeds
+            for (let sub = 0; sub < 2; sub++) {
+              b.x += b.vx * 0.5;
+              b.y += b.vy * 0.5;
+
+              // Wall Reflections
+              if (b.x - b.r < 10) { b.x = 10 + b.r; b.vx = Math.abs(b.vx) * 0.96; st.wallFlash.l = 1; if (b.state === 'flying') registerBounce(10, b.y); }
+              if (b.x + b.r > W - 10) { b.x = W - 10 - b.r; b.vx = -Math.abs(b.vx) * 0.96; st.wallFlash.r = 1; if (b.state === 'flying') registerBounce(W - 10, b.y); }
+              if (b.y - b.r < 10) { b.y = 10 + b.r; b.vy = Math.abs(b.vy) * 0.96; st.wallFlash.t = 1; if (b.state === 'flying') registerBounce(b.x, 10); }
+              if (b.y + b.r > H - 10) { b.y = H - 10 - b.r; b.vy = -Math.abs(b.vy) * 0.96; if (b.state === 'flying') registerBounce(b.x, H - 10); }
+
+              // Cloud Bumper Reflections (give a lively 1.04x kick so ricochets feel awesome!)
+              for (const bp of st.bumpers) {
+                const dxB = b.x - bp.x, dyB = b.y - bp.y;
+                const distB = Math.hypot(dxB, dyB);
+                const minDist = b.r + bp.r;
+                if (distB < minDist && distB > 0.001) {
+                  const nx = dxB / distB, ny = dyB / distB;
+                  b.x = bp.x + nx * (minDist + 1);
+                  b.y = bp.y + ny * (minDist + 1);
+                  const dot = b.vx * nx + b.vy * ny;
+                  if (dot < 0) {
+                    b.vx = (b.vx - 2 * dot * nx) * 1.04;
+                    b.vy = (b.vy - 2 * dot * ny) * 1.04;
+                    // Clamp max speed so it stays controllable
+                    const spdNow = Math.hypot(b.vx, b.vy);
+                    if (spdNow > 24) { b.vx = (b.vx / spdNow) * 24; b.vy = (b.vy / spdNow) * 24; }
+                    bp.flash = 1.0;
+                    if (b.state === 'flying') registerBounce(bp.x + nx * bp.r, bp.y + ny * bp.r);
+                  }
+                }
+              }
+
+              // Bonus Route Stars (+30 pts on pass-through!)
+              if (b.state === 'flying') {
+                for (const sr of st.stars) {
+                  if (!sr.got && Math.hypot(b.x - sr.x, b.y - sr.y) < b.r + sr.r) {
+                    sr.got = true;
+                    st.score += 30;
+                    if ($('stroll-game-score-tag')) $('stroll-game-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
+                    playSlingSfx('star');
+                    spawnRing(sr.x, sr.y, 44, '#fde047');
+                    spawnParticles(sr.x, sr.y, ['#fde047', '#ffffff', '#f59e0b'], 10);
+                    spawnPopup(sr.x, sr.y - 12, '⭐ +30!', '#fbbf24');
+                  }
+                }
+              }
+
+              // Target Collisions
+              if (b.state === 'flying' && !st.locked) {
+                for (const tg of st.targets) {
+                  const dist = Math.hypot(b.x - tg.x, b.y - tg.y);
+                  if (dist < b.r + tg.r - 2) {
+                    st.locked = true;
+                    const item = st.deck[st.idx];
+                    if (tg.isCorrect) {
+                      tg.hitState = 'correct';
+                      b.state = 'done';
+                      st.hitstop = b.bounces >= 2 ? 8 : 5;
+                      st.shake = b.bounces >= 2 ? 12 : 8;
+                      st.correct += 1;
+                      st.combo += 1;
+
+                      const rInfo = getRicochetInfo(b.bounces);
+                      const basePts = Math.round(100 * rInfo.mult);
+                      const comboBonus = Math.max(0, st.combo - 1) * 20;
+                      const spiceBonus = st.spiceCharged ? 20 : 0;
+                      const gain = basePts + comboBonus + spiceBonus;
+                      st.score += gain;
+                      if ($('stroll-game-score-tag')) $('stroll-game-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
+
+                      playSlingSfx('smash');
+                      spawnRing(tg.x, tg.y, 104, rInfo.color);
+                      spawnRing(tg.x, tg.y, 70, '#fde047');
+                      spawnParticles(tg.x, tg.y, ['#f59e0b', '#10b981', '#38bdf8', '#fde047', '#f43f5e', '#ffffff'], b.bounces >= 2 ? 40 : 28);
+                      spawnPopup(tg.x, tg.y - 8, `${b.bounces >= 1 ? `×${rInfo.mult} ` : ''}SMASH! +${gain}`, '#10b981');
+                      if (b.bounces >= 1) spawnPopup(tg.x, tg.y - 34, rInfo.label, rInfo.color);
+                      $('stroll-game-feedback').textContent = `🎯 せいかい！ ${item.base} → ${item.past}！（+${gain} pts）`;
+                      if (typeof speakEnglish === 'function') speakEnglish(`${item.base}, ${item.past}!`);
+
+                      st.idx += 1;
+                      strollGameTimer = setTimeout(() => setupRound(true), 1080);
+                    } else {
+                      tg.hitState = 'wrong';
+                      tg.wobble = 1.0;
+                      st.targets.forEach((other) => { if (other.isCorrect) other.hitState = 'reveal'; });
+                      b.state = 'bounced';
+                      const nx = (b.x - tg.x) / Math.max(1, dist);
+                      const ny = (b.y - tg.y) / Math.max(1, dist);
+                      b.vx = nx * 11.5;
+                      b.vy = ny * 11.5;
+                      st.shake = 6;
+                      st.combo = 0;
+
+                      playSlingSfx('boing');
+                      spawnRing(tg.x, tg.y, 68, '#f43f5e');
+                      spawnParticles(tg.x, tg.y, ['#f43f5e', '#fda4af', '#ffffff'], 16);
+                      spawnPopup(tg.x, tg.y - 12, 'ボヨ〜ン！ 0点', '#f43f5e');
+                      $('stroll-game-feedback').textContent = `💡 ざんねん（0点）！せいかいは「${item.base} → ${item.past}」！`;
+                      if (typeof speakEnglish === 'function') speakEnglish(item.past);
+
+                      st.idx += 1;
+                      strollGameTimer = setTimeout(() => setupRound(true), 1400);
+                    }
+                    break;
+                  }
+                }
+              }
+              if (st.locked) break;
+            }
+
+            b.vx *= 0.993;
+            b.vy *= 0.993;
+            b.spin += Math.hypot(b.vx, b.vy) * 0.035;
+
+            if (b.state === 'flying' && Math.hypot(b.vx, b.vy) < 1.15) {
+              b.x = LAUNCH_X; b.y = LAUNCH_Y; b.vx = 0; b.vy = 0; b.state = 'ready'; b.bounces = 0; b.trail = [];
+              $('stroll-game-feedback').textContent = 'もうちょっと強く 引っ張ってみよう！';
+            }
+          }
+
+          for (let i = st.particles.length - 1; i >= 0; i--) {
+            const p = st.particles[i];
+            p.x += p.vx; p.y += p.vy; p.vx *= 0.94; p.vy *= 0.94; p.life -= 1;
+            if (p.life <= 0) st.particles.splice(i, 1);
+          }
+          for (let i = st.rings.length - 1; i >= 0; i--) {
+            const r = st.rings[i];
+            r.r += (r.maxR - r.r) * 0.22; r.life -= 1;
+            if (r.life <= 0) st.rings.splice(i, 1);
+          }
+          for (let i = st.popups.length - 1; i >= 0; i--) {
+            const p = st.popups[i];
+            p.y -= 1.05; p.life -= 1;
+            if (p.life <= 0) st.popups.splice(i, 1);
+          }
+
+          drawArena();
+        }
+
+        function drawStar(cx, cy, r) {
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) {
+            const rad = i % 2 === 0 ? r : r * 0.45;
+            const ang = (i * Math.PI) / 5 - Math.PI / 2;
+            if (i === 0) ctx.moveTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+            else ctx.lineTo(cx + Math.cos(ang) * rad, cy + Math.sin(ang) * rad);
+          }
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        function drawArena() {
+          const st = strollGameState;
+          if (!st) return;
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          if (st.shake > 0) {
+            ctx.translate((Math.random() - 0.5) * st.shake * 2, (Math.random() - 0.5) * st.shake * 2);
+          }
+
+          // 1. Rich Biome Scenery Background
+          const isFire = st.spot.id === 'campfire_hill';
+          const isLake = st.spot.id === 'lake_spring';
+          const isSummit = st.spot.id === 'summit';
+          const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+          if (isFire) {
+            bgGrad.addColorStop(0, '#1e1b4b'); bgGrad.addColorStop(0.52, '#7c2d12'); bgGrad.addColorStop(0.82, '#fb923c'); bgGrad.addColorStop(1, '#365314');
+          } else if (isLake) {
+            bgGrad.addColorStop(0, '#0284c7'); bgGrad.addColorStop(0.45, '#7dd3fc'); bgGrad.addColorStop(0.75, '#bae6fd'); bgGrad.addColorStop(1, '#0ea5e9');
+          } else if (isSummit) {
+            bgGrad.addColorStop(0, '#1d4ed8'); bgGrad.addColorStop(0.48, '#60a5fa'); bgGrad.addColorStop(0.82, '#e0f2fe'); bgGrad.addColorStop(1, '#86efac');
+          } else {
+            bgGrad.addColorStop(0, '#1d4ed8'); bgGrad.addColorStop(0.35, '#38bdf8'); bgGrad.addColorStop(0.72, '#bae6fd'); bgGrad.addColorStop(1, '#4ade80');
+          }
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          ctx.fillStyle = isFire ? 'rgba(254, 215, 170, 0.22)' : 'rgba(255, 255, 255, 0.38)';
+          bgClouds.forEach((c) => {
+            ctx.beginPath();
+            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+            ctx.arc(c.x + c.r * 0.75, c.y + 4, c.r * 0.78, 0, Math.PI * 2);
+            ctx.arc(c.x - c.r * 0.7, c.y + 5, c.r * 0.72, 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          ctx.fillStyle = isFire ? 'rgba(54, 83, 20, 0.65)' : (isLake ? 'rgba(14, 165, 233, 0.35)' : 'rgba(34, 197, 94, 0.32)');
+          ctx.beginPath();
+          ctx.moveTo(0, H - 125);
+          ctx.quadraticCurveTo(W * 0.25, H - 175, W * 0.55, H - 135);
+          ctx.quadraticCurveTo(W * 0.82, H - 105, W, H - 148);
+          ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath();
+          ctx.fill();
+
+          const meadowGrad = ctx.createLinearGradient(0, H - 115, 0, H);
+          meadowGrad.addColorStop(0, isFire ? '#4d7c0f' : '#4ade80');
+          meadowGrad.addColorStop(1, isFire ? '#1a2e05' : '#15803d');
+          ctx.fillStyle = meadowGrad;
+          ctx.beginPath();
+          ctx.ellipse(W / 2, H + 18, W * 0.72, 118, 0, Math.PI, Math.PI * 2);
+          ctx.fill();
+
+          ctx.strokeStyle = 'rgba(255,255,255,0.20)';
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 8]);
+          [190, 290, 385].forEach((ly) => {
+            ctx.beginPath(); ctx.moveTo(22, ly); ctx.lineTo(W - 22, ly); ctx.stroke();
+          });
+          ctx.setLineDash([]);
+
+          bgMotes.forEach((m) => {
+            const a = 0.25 + Math.sin(st.tick * 0.06 + m.ph) * 0.25;
+            ctx.fillStyle = isFire ? `rgba(253, 224, 71, ${a})` : `rgba(255, 255, 255, ${a})`;
+            ctx.beginPath(); ctx.arc(m.x, m.y + Math.sin(st.tick * 0.03 + m.ph) * 6, m.r, 0, Math.PI * 2); ctx.fill();
+          });
+
+          // 2. Glowing Fantasy Bumper Rails
+          const drawRail = (x1, y1, x2, y2, flash) => {
+            ctx.strokeStyle = flash > 0 ? `rgba(253, 224, 71, ${0.5 + flash * 0.5})` : 'rgba(255, 255, 255, 0.6)';
+            ctx.lineWidth = flash > 0 ? 7.5 : 4.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          };
+          drawRail(8, 12, 8, H - 12, st.wallFlash.l);
+          drawRail(W - 8, 12, W - 8, H - 12, st.wallFlash.r);
+          drawRail(12, 8, W - 12, 8, st.wallFlash.t);
+
+          // 3. Bonus Route Stars (+30 pts)
+          st.stars.forEach((sr) => {
+            if (sr.got) return;
+            ctx.save();
+            const bob = Math.sin(st.tick * 0.09 + sr.ph) * 4;
+            ctx.translate(sr.x, sr.y + bob);
+            ctx.rotate(Math.sin(st.tick * 0.05 + sr.ph) * 0.25);
+            ctx.shadowColor = 'rgba(253, 224, 71, 0.85)';
+            ctx.shadowBlur = 12;
+            ctx.fillStyle = '#fde047';
+            drawStar(0, 0, sr.r);
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = '#ffffff';
+            drawStar(0, 0, sr.r * 0.45);
+            ctx.restore();
+          });
+
+          // 4. Bouncy Cloud Bumpers (Side bumpers + Q3-Q5 Center Guard Cloud!)
+          st.bumpers.forEach((bp) => {
+            ctx.save();
+            const sc = 1 + bp.flash * 0.22;
+            ctx.translate(bp.x, bp.y);
+            ctx.scale(sc, sc);
+            ctx.shadowColor = bp.flash > 0 ? 'rgba(253, 224, 71, 0.95)' : (bp.guard ? 'rgba(56, 189, 248, 0.55)' : 'rgba(255,255,255,0.6)');
+            ctx.shadowBlur = bp.flash > 0 ? 18 : 10;
+
+            const cGrad = ctx.createRadialGradient(-5, -6, 3, 0, 0, bp.r);
+            cGrad.addColorStop(0, '#ffffff');
+            cGrad.addColorStop(1, bp.guard ? '#bae6fd' : '#e0f2fe');
+            ctx.fillStyle = cGrad;
+            ctx.strokeStyle = bp.flash > 0 ? '#fde047' : (bp.guard ? '#0284c7' : '#38bdf8');
+            ctx.lineWidth = 3;
+
+            // Fluffy cloud silhouette around physics circle
+            ctx.beginPath();
+            ctx.arc(0, 0, bp.r, 0, Math.PI * 2);
+            ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = 'rgba(255,255,255,0.85)';
+            ctx.beginPath();
+            ctx.arc(-bp.r * 0.48, 2, bp.r * 0.46, 0, Math.PI * 2);
+            ctx.arc(bp.r * 0.48, 2, bp.r * 0.46, 0, Math.PI * 2);
+            ctx.arc(0, -bp.r * 0.35, bp.r * 0.52, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.font = '900 11px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = bp.guard ? '#0369a1' : '#0284c7';
+            ctx.fillText(bp.guard ? '☁️ 反射' : '☁️', 0, 1);
+            ctx.restore();
+          });
+
+          // 5. Glossy 3D Gem-Orb Targets
+          st.targets.forEach((tg) => {
+            if (tg.hitState === 'correct') return;
+            ctx.save();
+            const wobScaleX = 1 + Math.sin(tg.wobble * 24) * tg.wobble * 0.16;
+            const wobScaleY = 1 - Math.sin(tg.wobble * 24) * tg.wobble * 0.14;
+            ctx.translate(tg.x, tg.y);
+            ctx.scale(wobScaleX, wobScaleY);
+
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
+            ctx.beginPath(); ctx.ellipse(0, tg.r + 7, tg.r * 0.72, 6, 0, 0, Math.PI * 2); ctx.fill();
+
+            const orbG = ctx.createRadialGradient(-10, -12, 4, 0, 0, tg.r);
+            let rim = '#0284c7', textCol = '#ffffff';
+            if (tg.hitState === 'wrong') {
+              orbG.addColorStop(0, '#fda4af'); orbG.addColorStop(0.55, '#f43f5e'); orbG.addColorStop(1, '#9f1239');
+              rim = '#ffe4e6';
+            } else if (tg.hitState === 'reveal') {
+              orbG.addColorStop(0, '#6ee7b7'); orbG.addColorStop(0.55, '#10b981'); orbG.addColorStop(1, '#047857');
+              rim = '#fef08a';
+            } else if (tg.isRegular) {
+              orbG.addColorStop(0, '#7dd3fc'); orbG.addColorStop(0.55, '#0284c7'); orbG.addColorStop(1, '#1e3a8a');
+              rim = '#e0f2fe';
+            } else {
+              orbG.addColorStop(0, '#fef08a'); orbG.addColorStop(0.52, '#f59e0b'); orbG.addColorStop(1, '#b45309');
+              rim = '#fffbeb';
+            }
+
+            if (!tg.isRegular || tg.hitState === 'reveal') {
+              ctx.shadowColor = tg.hitState === 'reveal' ? 'rgba(16,185,129,0.85)' : 'rgba(251,191,36,0.75)';
+              ctx.shadowBlur = 16;
+            }
+            ctx.fillStyle = orbG;
+            ctx.strokeStyle = rim;
+            ctx.lineWidth = 3.5;
+            ctx.beginPath(); ctx.arc(0, 0, tg.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+            ctx.beginPath(); ctx.ellipse(-5, -tg.r * 0.48, tg.r * 0.52, tg.r * 0.24, -0.25, 0, Math.PI * 2); ctx.fill();
+
+            if (!tg.isRegular && tg.hitState === 'idle') {
+              const sa = st.tick * 0.08 + tg.ph;
+              ctx.fillStyle = '#fef08a';
+              drawStar(Math.cos(sa) * (tg.r + 5), Math.sin(sa) * (tg.r + 5), 5.5);
+            }
+
+            ctx.font = '900 14.5px "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.lineWidth = 3.5;
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
+            ctx.strokeText(tg.word, 0, 1);
+            ctx.fillStyle = textCol;
+            ctx.fillText(tg.word, 0, 1);
+
+            if (tg.hitState === 'wrong') {
+              ctx.font = '900 15px sans-serif'; ctx.fillStyle = '#ffffff';
+              ctx.fillText('✕', 0, -tg.r + 10);
+            } else if (tg.hitState === 'reveal') {
+              ctx.font = '900 12px "Hiragino Maru Gothic ProN", sans-serif';
+              ctx.strokeText('⭕ せいかい!', 0, -tg.r - 11);
+              ctx.fillStyle = '#fde047';
+              ctx.fillText('⭕ せいかい!', 0, -tg.r - 11);
+            }
+            ctx.restore();
+          });
+
+          // 6. Twin Slingshot Posts + 1st-Reflection Aiming Guide!
+          const b = st.ball;
+          const postL = { x: LAUNCH_X - 38, y: LAUNCH_Y - 6 };
+          const postR = { x: LAUNCH_X + 38, y: LAUNCH_Y - 6 };
+          let drawBallX = b.x, drawBallY = b.y;
+          let pullPower = 0;
+
+          if (st.pull.active && b.state === 'ready') {
+            const dx = st.pull.sx - st.pull.cx;
+            const dy = st.pull.sy - st.pull.cy;
+            const dist = Math.hypot(dx, dy);
+            const clamped = Math.min(dist, 115);
+            pullPower = clamped / 115;
+            if (dist > 4) {
+              drawBallX = LAUNCH_X - (dx / dist) * Math.min(clamped * 0.42, 42);
+              drawBallY = LAUNCH_Y - (dy / dist) * Math.min(clamped * 0.42, 42);
+            }
+            // ② Show dotted guide up to & just past the 1st bounce (wall OR cloud bumper); hide 2nd+ bounce!
+            if (dist >= 18) {
+              let px = LAUNCH_X, py = LAUNCH_Y;
+              let vx = (dx / dist) * 14, vy = (dy / dist) * 14;
+              let simBounces = 0;
+              let postBounceSteps = 0;
+              const maxPostBounce = 7;
+              const maxTotalDots = Math.floor(14 + pullPower * 12);
+              for (let d = 1; d <= maxTotalDots; d++) {
+                // Sub-step 2x for crisp bumper prediction
+                for (let s = 0; s < 2; s++) {
+                  px += vx * 0.5; py += vy * 0.5;
+                  if (px - b.r < 10) { px = 10 + b.r; vx = Math.abs(vx); simBounces += 1; }
+                  else if (px + b.r > W - 10) { px = W - 10 - b.r; vx = -Math.abs(vx); simBounces += 1; }
+                  if (py - b.r < 10) { py = 10 + b.r; vy = Math.abs(vy); simBounces += 1; }
+                  for (const bp of st.bumpers) {
+                    const dxB = px - bp.x, dyB = py - bp.y;
+                    const dB = Math.hypot(dxB, dyB);
+                    if (dB < b.r + bp.r && dB > 0.001) {
+                      const nx = dxB / dB, ny = dyB / dB;
+                      px = bp.x + nx * (b.r + bp.r + 1);
+                      py = bp.y + ny * (b.r + bp.r + 1);
+                      const dot = vx * nx + vy * ny;
+                      if (dot < 0) { vx -= 2 * dot * nx; vy -= 2 * dot * ny; simBounces += 1; }
+                    }
+                  }
+                }
+                if (simBounces >= 2) break; // Hide 2nd+ bounce so big combos stay thrilling!
+                if (simBounces === 1) {
+                  postBounceSteps += 1;
+                  if (postBounceSteps > maxPostBounce) break;
+                }
+                ctx.fillStyle = simBounces === 1 ? '#fde047' : (pullPower > 0.78 ? '#fb7185' : '#38bdf8');
+                ctx.globalAlpha = simBounces === 1 ? Math.max(0.2, 1 - postBounceSteps / (maxPostBounce + 1)) : 0.88;
+                ctx.beginPath(); ctx.arc(px, py, simBounces === 1 ? 4.4 : 4.0, 0, Math.PI * 2); ctx.fill();
+              }
+              ctx.globalAlpha = 1;
+            }
+          }
+
+          [postL, postR].forEach((pt) => {
+            ctx.fillStyle = '#78350f';
+            ctx.strokeStyle = '#fde68a';
+            ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.roundRect(pt.x - 5, pt.y, 10, 32, 4); ctx.fill(); ctx.stroke();
+          });
+
+          if (b.state === 'ready') {
+            ctx.strokeStyle = pullPower > 0.75 ? '#f97316' : '#f59e0b';
+            ctx.lineWidth = 4.5 - pullPower * 1.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.moveTo(postL.x, postL.y + 4); ctx.lineTo(drawBallX, drawBallY); ctx.lineTo(postR.x, postR.y + 4); ctx.stroke();
+          }
+
+          // 7. Evolved Motion Trail (Blue -> Gold -> Rainbow as bounces climb!)
+          b.trail.forEach((tp, idx) => {
+            const frac = idx / b.trail.length;
+            let col = `rgba(56, 189, 248, ${frac * 0.35})`;
+            if (tp.bounces >= 3) col = `hsla(${(st.tick * 12 + idx * 24) % 360}, 95%, 62%, ${frac * 0.55})`;
+            else if (tp.bounces === 2) col = `rgba(251, 191, 36, ${frac * 0.52})`;
+            else if (tp.bounces === 1) col = `rgba(56, 189, 248, ${frac * 0.52})`;
+            else if (st.spiceCharged) col = `rgba(251, 146, 60, ${frac * 0.48})`;
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.arc(tp.x, tp.y, b.r * (0.32 + frac * 0.62), 0, Math.PI * 2);
+            ctx.fill();
+          });
+
+          // 8. Real Buddy Medallion with Ricochet Evolution Aura!
+          if (b.state !== 'done') {
+            ctx.save();
+            ctx.translate(drawBallX, drawBallY);
+            const rInfoNow = getRicochetInfo(b.bounces);
+            if (b.bounces >= 3) {
+              ctx.shadowColor = `hsl(${(st.tick * 14) % 360}, 95%, 62%)`;
+              ctx.shadowBlur = 22;
+            } else if (b.bounces === 2) {
+              ctx.shadowColor = 'rgba(251, 191, 36, 0.95)';
+              ctx.shadowBlur = 18;
+            } else if (b.bounces === 1) {
+              ctx.shadowColor = 'rgba(56, 189, 248, 0.95)';
+              ctx.shadowBlur = 16;
+            } else if (st.spiceCharged) {
+              ctx.shadowColor = 'rgba(249, 115, 22, 0.9)';
+              ctx.shadowBlur = 16;
+            } else {
+              ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+              ctx.shadowBlur = 8;
+            }
+
+            const rimCol = b.bounces >= 1 ? rInfoNow.color : (st.spiceCharged ? '#f97316' : '#f59e0b');
+            const rimGrad = ctx.createRadialGradient(-6, -6, 4, 0, 0, b.r);
+            rimGrad.addColorStop(0, '#fffdf6');
+            rimGrad.addColorStop(1, rimCol);
+            ctx.fillStyle = rimGrad;
+            ctx.strokeStyle = b.bounces >= 3 ? '#fef08a' : '#ffffff';
+            ctx.lineWidth = b.bounces >= 1 ? 4 : 3.5;
+            ctx.beginPath(); ctx.arc(0, 0, b.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            if (buddyImgObj) {
+              ctx.save();
+              ctx.beginPath(); ctx.arc(0, 0, b.r - 3.5, 0, Math.PI * 2); ctx.clip();
+              ctx.rotate(b.state === 'flying' ? b.spin * 0.25 : 0);
+              ctx.drawImage(buddyImgObj, -(b.r - 3), -(b.r - 3), (b.r - 3) * 2, (b.r - 3) * 2);
+              ctx.restore();
+            } else {
+              ctx.font = '24px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+              ctx.fillText('🐉', 0, 1);
+            }
+            ctx.fillStyle = 'rgba(255,255,255,0.28)';
+            ctx.beginPath(); ctx.ellipse(-4, -b.r * 0.45, b.r * 0.48, b.r * 0.2, -0.2, 0, Math.PI * 2); ctx.fill();
+
+            if (b.bounces >= 1) {
+              ctx.font = '900 11px "Hiragino Maru Gothic ProN", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = '#0f172a';
+              const multTxt = `×${rInfoNow.mult}`;
+              ctx.strokeText(multTxt, 0, -b.r - 9);
+              ctx.fillStyle = '#fde047';
+              ctx.fillText(multTxt, 0, -b.r - 9);
+            }
+
+            if (b.state === 'ready' && !st.pull.active && st.idx === 0) {
+              const bobY = 34 + Math.sin(st.tick * 0.12) * 5;
+              ctx.font = '900 11px "Hiragino Maru Gothic ProN", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.fillStyle = '#ffffff';
+              ctx.strokeStyle = 'rgba(15,23,42,0.7)'; ctx.lineWidth = 3;
+              ctx.strokeText('👇 ひっぱる！', 0, bobY);
+              ctx.fillText('👇 ひっぱる！', 0, bobY);
+            }
+            ctx.restore();
+          }
+
+          // 9. Shockwave Rings, Star Shards & Popups
+          st.rings.forEach((rg) => {
+            ctx.globalAlpha = Math.max(0, rg.life / rg.maxLife);
+            ctx.strokeStyle = rg.color;
+            ctx.lineWidth = 4 * (rg.life / rg.maxLife);
+            ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+          });
+          ctx.globalAlpha = 1;
+
+          st.particles.forEach((p) => {
+            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            ctx.fillStyle = p.color;
+            if (p.star) drawStar(p.x, p.y, p.r * 1.25);
+            else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill(); }
+          });
+          ctx.globalAlpha = 1;
+
+          st.popups.forEach((p) => {
+            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            ctx.font = '900 15px "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = '#0f172a';
+            ctx.strokeText(p.text, p.x, p.y);
+            ctx.fillStyle = p.color;
+            ctx.fillText(p.text, p.x, p.y);
+          });
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        }
+
+        const needGuide = !(fsInit.stroll25d && fsInit.stroll25d.guideSeen);
+        setupRound(!needGuide);
+        stepSling();
+        if (needGuide) {
+          openStrollPastGuide(() => {
+            if (strollGameState && strollGameState.currentEn && typeof speakEnglish === 'function') {
+              speakEnglish(strollGameState.currentEn);
+            }
+          });
+        }
+      }
+
+      if ($('btn-stroll-game-guide')) {
+        $('btn-stroll-game-guide').addEventListener('click', () => {
+          if (typeof playSfx === 'function') playSfx('tap');
+          openStrollPastGuide(null);
+        });
+      }
+      if ($('btn-close-stroll-game')) $('btn-close-stroll-game').addEventListener('click', closeFarmStrollMiniGame);
+      if ($('btn-stroll-game-done')) $('btn-stroll-game-done').addEventListener('click', closeFarmStrollMiniGame);
+      if ($('btn-stroll-game-retry')) {
+        $('btn-stroll-game-retry').addEventListener('click', () => {
+          if (strollGameState && strollGameState.opts) openFarmStrollMiniGame(strollGameState.opts);
+        });
+      }
+      if ($('btn-stroll-game-speak')) {
+        $('btn-stroll-game-speak').addEventListener('click', () => {
+          if (strollGameState && strollGameState.currentEn && typeof speakEnglish === 'function') {
+            speakEnglish(strollGameState.currentEn);
+          }
+        });
+      }
+
       // =========================================================================
       // === 2.5D HYBRID WATERCOLOR CLOUD CONTINENT CONTROLLER (window.Farm25D) ===
       // =========================================================================
@@ -22012,6 +23668,7 @@
         syncPlacedDecors25D();
         syncBicycleVisibility();
         if (typeof syncCompanions25D === 'function') syncCompanions25D();
+        syncTravelerQuest25D();
         if (typeof syncLivestock25D === 'function') syncLivestock25D();
         syncAudioMuteFromState();
         updateBagUI();
@@ -22996,6 +24653,30 @@
             show25DToast(aMsg);
             if (typeof setFarmBubble === 'function') setFarmBubble(aMsg);
           }
+        } else if (activeFarmTarget.kind === 'stroll') {
+          const c = activeFarmTarget.item;
+          const sp = c.strollSpot || STROLL_SPOTS_25D[0];
+          const fs = getFarmState();
+          const today = getTodayKey();
+          const firstTimeToday = !(fs.stroll25d && fs.stroll25d.playedDate === today);
+          if (firstTimeToday) {
+            if (!fs.stroll25d) fs.stroll25d = { playedDate: '', bestScore: 0, guideSeen: false };
+            fs.stroll25d.playedDate = today;
+            fs.coins = (fs.coins || 0) + 25;
+            fs.friendship = (fs.friendship || 0) + 1;
+            saveState();
+          }
+          c.joyTimer = 135;
+          spawnHeartBurst(c.x, getTerrainY(c.x, c.z) + 0.6, c.z);
+          playChime([523, 659, 784, 1046, 1318]);
+          if (typeof speakEnglish === 'function' && sp && sp.enGreet) speakEnglish(sp.enGreet);
+          updateStrollUI();
+          const winMsg = firstTimeToday
+            ? `🐾 ${c.name} と「${sp.short}」でおさんぽ！＋25🪙＆なかよし＋1❤️`
+            : `✨ ${c.name} と「${sp.short}」でのんびりおさんぽしたよ！`;
+          show25DToast(winMsg);
+          if (typeof setFarmBubble === 'function') setFarmBubble(winMsg);
+          if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
         } else if (activeFarmTarget.kind === 'buddy') {
           const c = activeFarmTarget.item;
           if (bag.clover > 0) {
@@ -23021,6 +24702,28 @@
             spawnHeartBurst(c.x, getTerrainY(c.x, c.z), c.z);
             show25DToast(`✋ ${matched.name || c.name}を なでなでしたよ！💕`);
           }
+        } else if (activeFarmTarget.kind === 'traveler_note') {
+          const qn = activeFarmTarget.item;
+          playChime([523, 659, 784]);
+          spawnHeartBurst(qn.x, qn.baseY + 0.4, qn.z);
+          if (typeof openTravelerNoteModal === 'function') {
+            openTravelerNoteModal(qn.noteIdx, () => {
+              syncTravelerQuest25D();
+            });
+          }
+        } else if (activeFarmTarget.kind === 'traveler_box') {
+          const qn = activeFarmTarget.item;
+          playChime([523, 659, 784, 1046, 1318]);
+          spawnHeartBurst(qn.x, qn.baseY + 0.8, qn.z);
+          if (typeof openTravelerNoteModal === 'function') {
+            openTravelerNoteModal(4, () => {
+              syncTravelerQuest25D();
+              if (typeof openTravelerPachinkoGame === 'function') openTravelerPachinkoGame();
+            });
+          }
+        } else if (activeFarmTarget.kind === 'traveler_home') {
+          playChime([440, 587, 784]);
+          if (typeof openTravelerPachinkoGame === 'function') openTravelerPachinkoGame();
         } else if (activeFarmTarget.kind === 'ladder') {
           if (player.mode === 'walk') {
             if (player.onBike) setCyclingMode(false, true);
@@ -23130,6 +24833,37 @@
           tapNdc.x = ((ev.clientX - _tr.left) / Math.max(1, _tr.width)) * 2 - 1;
           tapNdc.y = -((ev.clientY - _tr.top) / Math.max(1, _tr.height)) * 2 + 1;
           raycaster.setFromCamera(tapNdc, camera);
+          // Direct tap on Traveler's Note or Wooden Toy Box!
+          {
+            const fsTap = getFarmState();
+            const curStepTap = Math.min(4, Math.max(0, (fsTap.travelerToy25d && fsTap.travelerToy25d.step) || 0));
+            const activeTapNode = TRAVELER_NODES_25D[curStepTap];
+            if (activeTapNode && activeTapNode.mesh.visible) {
+              const hitsQ = raycaster.intersectObject(activeTapNode.mesh, true);
+              if (hitsQ.length > 0) {
+                const distQ = Math.hypot(player.x - activeTapNode.x, player.z - activeTapNode.z);
+                if (distQ < 7.5) {
+                  joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+                  if (joyBase) joyBase.classList.add('hidden');
+                  if (activeTapNode.kind === 'traveler_note') {
+                    playChime([523, 659, 784]);
+                    spawnHeartBurst(activeTapNode.x, activeTapNode.baseY + 0.4, activeTapNode.z);
+                    if (typeof openTravelerNoteModal === 'function') openTravelerNoteModal(activeTapNode.noteIdx, () => syncTravelerQuest25D());
+                  } else if (activeTapNode.kind === 'traveler_box') {
+                    playChime([523, 659, 784, 1046, 1318]);
+                    spawnHeartBurst(activeTapNode.x, activeTapNode.baseY + 0.8, activeTapNode.z);
+                    if (typeof openTravelerNoteModal === 'function') openTravelerNoteModal(4, () => { syncTravelerQuest25D(); if (typeof openTravelerPachinkoGame === 'function') openTravelerPachinkoGame(); });
+                  } else if (activeTapNode.kind === 'traveler_home') {
+                    playChime([440, 587, 784]);
+                    if (typeof openTravelerPachinkoGame === 'function') openTravelerPachinkoGame();
+                  }
+                  return;
+                } else {
+                  show25DToast('🪵 もう少し近づいて タップしてみよう！');
+                }
+              }
+            }
+          }
           if (_isDecorNow) {
             const tHits = raycaster.intersectObject(terrainMesh, false);
             if (tHits.length > 0) {
@@ -23348,6 +25082,155 @@
       ];
       companions.forEach((c) => { c.obj.group.visible = false; });
 
+      // === Daily Spot Stroll (日替わりスポット散歩) ===
+      const STROLL_SPOTS_25D = [
+        { id: 'lake_spring',   icon: '💧', short: '桟橋',      label: '💧 雲の泉と 木の桟橋',       x: pierX2 - 1.4, z: pierZ,     game: 'bubbles',  enGreet: "Let's pop bubbles!" },
+        { id: 'deep_forest',   icon: '🌲', short: '深い森',    label: '🌲 西の深い森の ひみつ広場', x: -41.5,        z: -15.5,     game: 'catch',    enGreet: "Let's catch items!" },
+        { id: 'sw_glade',      icon: '🌼', short: '花ばたけ',  label: '🌼 ひみつの森の 花ばたけ',   x: -102.5,       z: 45.5,      game: 'catch',    enGreet: "Let's play in the flowers!" },
+        { id: 'summit',        icon: '🔭', short: '展望デッキ', label: '🔭 山頂の 木の展望デッキ',   x: deckX + 1.0,  z: deckZ + 0.3, game: 'highfive', enGreet: 'High five! Look at the view!' },
+        { id: 'east_windmill', icon: '🌬️', short: 'ふうしゃ',  label: '🌬️ 大草原の そよ風ふうしゃ', x: 47.0,         z: 3.5,       game: 'catch',    enGreet: 'The wind feels great!' },
+        { id: 'campfire_hill', icon: '🔥', short: 'たき火の丘', label: '🔥 たき火とハンモックの丘',   x: cfX - 3.2,    z: cfZ + 2.8, game: 'highfive', enGreet: "Let's play by the fire!" }
+      ];
+
+      // Floating music/sparkle badge above the strolling buddy
+      const strollBadgeMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(0.95, 0.95),
+        getEmojiPropMat('🎵', true)
+      );
+      strollBadgeMesh.rotation.x = -0.10;
+      strollBadgeMesh.visible = false;
+      scene.add(strollBadgeMesh);
+
+      let activeStrollComp = null;
+      let activeStrollSpot = null;
+      let strollDateApplied = '';
+
+      function getTodayStrollPlan() {
+        const today = getTodayKey();
+        const unlocked = companions.filter((c) => c.unlocked);
+        if (!unlocked.length) return null;
+        let h = 17;
+        for (let i = 0; i < today.length; i++) h = (h * 37 + today.charCodeAt(i)) % 9973;
+        const comp = unlocked[Math.abs(h) % unlocked.length];
+        const spot = STROLL_SPOTS_25D[Math.abs(Math.floor(h / 7) + 3) % STROLL_SPOTS_25D.length];
+        return { today, comp, spot };
+      }
+
+      const strollPillEl = document.getElementById('f25-stroll-pill');
+      if (strollPillEl) {
+        strollPillEl.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (!activeStrollComp || !activeStrollSpot) return;
+          const fs = getFarmState();
+          const played = fs.stroll25d && fs.stroll25d.playedDate === getTodayKey();
+          const msg = played
+            ? `🐾 きょうは ${activeStrollComp.name} と「${activeStrollSpot.label}」であそんだよ！（もう1回あそべるよ）`
+            : `🐾 ${activeStrollComp.name} が「${activeStrollSpot.label}」でお散歩中！地図のピンクの目印をさがそう！`;
+          show25DToast(msg);
+          if (typeof setFarmBubble === 'function') setFarmBubble(msg);
+        });
+      }
+
+            // === 3-Stage Traveler's Quest (Hidden Wooden Notes -> Forest Toy Box -> Cottage Porch) ===
+      function makeTravelerNoteSprite() {
+        const cv = document.createElement('canvas');
+        cv.width = 160; cv.height = 160;
+        const g = cv.getContext('2d');
+        const halo = g.createRadialGradient(80, 82, 12, 80, 82, 68);
+        halo.addColorStop(0, 'rgba(254, 240, 138, 0.72)');
+        halo.addColorStop(0.55, 'rgba(245, 158, 11, 0.22)');
+        halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        g.fillStyle = halo; g.beginPath(); g.arc(80, 82, 68, 0, Math.PI * 2); g.fill();
+        g.save(); g.translate(80, 84); g.rotate(-0.08);
+        g.fillStyle = 'rgba(54, 30, 10, 0.28)';
+        g.beginPath(); g.roundRect(-42, -28, 88, 62, 12); g.fill();
+        const bg = g.createLinearGradient(0, -32, 0, 30);
+        bg.addColorStop(0, '#fffdf5'); bg.addColorStop(1, '#efd7a8');
+        g.fillStyle = bg; g.strokeStyle = '#6b3e19'; g.lineWidth = 5;
+        g.beginPath(); g.roundRect(-44, -32, 88, 62, 12); g.fill(); g.stroke();
+        g.strokeStyle = '#b58852'; g.lineWidth = 3; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(-26, -8); g.lineTo(26, -8); g.moveTo(-26, 5); g.lineTo(18, 5); g.moveTo(-26, 17); g.lineTo(10, 17); g.stroke();
+        g.fillStyle = '#d97706'; g.strokeStyle = '#5c3415'; g.lineWidth = 2.5;
+        g.beginPath(); g.arc(0, -24, 6.5, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.restore();
+        const tex = new THREE.CanvasTexture(cv);
+        const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false });
+        const sp = new THREE.Sprite(mat);
+        sp.scale.set(2.05, 2.05, 1);
+        return sp;
+      }
+
+      function makeTravelerToyBoxGroup() {
+        const grp = new THREE.Group();
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x8d572a, roughness: 0.82 });
+        const lidMat  = new THREE.MeshStandardMaterial({ color: 0xa66b38, roughness: 0.78 });
+        const brassMat = new THREE.MeshStandardMaterial({ color: 0xe8b954, roughness: 0.35, metalness: 0.5 });
+        const base = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.85, 1.05), woodMat);
+        base.position.y = 0.43; base.castShadow = true; base.receiveShadow = true;
+        grp.add(base);
+        const lid = new THREE.Mesh(new THREE.BoxGeometry(1.54, 0.22, 1.14), lidMat);
+        lid.position.y = 0.94; lid.castShadow = true;
+        grp.add(lid);
+        const clasp = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, 0.10), brassMat);
+        clasp.position.set(0, 0.82, 0.56);
+        grp.add(clasp);
+        const cv = document.createElement('canvas');
+        cv.width = 128; cv.height = 128;
+        const g = cv.getContext('2d');
+        const halo = g.createRadialGradient(64, 64, 10, 64, 64, 56);
+        halo.addColorStop(0, 'rgba(254, 243, 199, 0.85)');
+        halo.addColorStop(1, 'rgba(254, 243, 199, 0)');
+        g.fillStyle = halo; g.beginPath(); g.arc(64, 64, 56, 0, Math.PI * 2); g.fill();
+        g.font = 'bold 54px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText('🪵', 64, 66);
+        const badge = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+        badge.scale.set(1.35, 1.35, 1);
+        badge.position.y = 1.75;
+        grp.add(badge);
+        grp.userData.badge = badge;
+        return grp;
+      }
+
+      const TRAVELER_NODES_25D = [
+        { step: 0, kind: 'traveler_note', noteIdx: 1, x: pierX2 - 0.8, z: pierZ + 0.5, mesh: makeTravelerNoteSprite() },
+        { step: 1, kind: 'traveler_note', noteIdx: 2, x: 47.2,         z: 4.6,         mesh: makeTravelerNoteSprite() },
+        { step: 2, kind: 'traveler_note', noteIdx: 3, x: deckX + 1.1,  z: deckZ + 1.1, mesh: makeTravelerNoteSprite() },
+        { step: 3, kind: 'traveler_box',  noteIdx: 4, x: -41.2,        z: -16.8,       mesh: makeTravelerToyBoxGroup() },
+        { step: 4, kind: 'traveler_home', noteIdx: 5, x: -5.6,         z: -0.9,        mesh: makeTravelerToyBoxGroup() }
+      ];
+      TRAVELER_NODES_25D.forEach((n) => {
+        const yBase = n.step === 0 ? pierY + 0.85 : (n.step === 2 ? deckY + 1.15 : getTerrainY(n.x, n.z) + (n.kind === 'traveler_note' ? 1.0 : 0.02));
+        n.baseY = yBase;
+        n.mesh.position.set(n.x, yBase, n.z);
+        if (n.kind !== 'traveler_note') n.mesh.rotation.y = n.step === 4 ? 0.35 : -0.45;
+        n.mesh.visible = false;
+        scene.add(n.mesh);
+      });
+
+      function syncTravelerQuest25D() {
+        const fs = getFarmState();
+        const curStep = Math.min(4, Math.max(0, (fs.travelerToy25d && fs.travelerToy25d.step) || 0));
+        TRAVELER_NODES_25D.forEach((n) => {
+          n.mesh.visible = (n.step === curStep);
+        });
+      }
+      syncTravelerQuest25D();
+
+      function updateStrollUI() {
+        if (!strollPillEl) return;
+        if (!activeStrollComp || !activeStrollSpot) {
+          strollPillEl.classList.add('hidden');
+          return;
+        }
+        const fs = getFarmState();
+        const played = fs.stroll25d && fs.stroll25d.playedDate === getTodayKey();
+        strollPillEl.classList.remove('hidden');
+        strollPillEl.textContent = played
+          ? `🐾 ${activeStrollComp.name} ✨`
+          : `🐾 ${activeStrollComp.name}→${activeStrollSpot.icon}${activeStrollSpot.short}`;
+        strollBadgeMesh.material = getEmojiPropMat(played ? '✨' : '🎵', true);
+      }
+
       function syncCompanions25D() {
         const list = typeof getFarmCompanionsList === 'function' ? getFarmCompanionsList() : [];
         companions.forEach((c) => {
@@ -23355,7 +25238,29 @@
           c.unlocked = Boolean(realComp);
           c.obj.group.visible = c.unlocked;
           if (realComp && realComp.name) c.name = realComp.name;
+          c.isStrolling = false;
+          c.strollSpot = null;
         });
+        const plan = getTodayStrollPlan();
+        if (plan) {
+          activeStrollComp = plan.comp;
+          activeStrollSpot = plan.spot;
+          plan.comp.isStrolling = true;
+          plan.comp.strollSpot = plan.spot;
+          if (strollDateApplied !== plan.today || Math.hypot(plan.comp.x - plan.spot.x, plan.comp.z - plan.spot.z) > 6) {
+            plan.comp.x = plan.spot.x;
+            plan.comp.z = plan.spot.z;
+            plan.comp.tx = plan.spot.x;
+            plan.comp.tz = plan.spot.z;
+            strollDateApplied = plan.today;
+          }
+          strollBadgeMesh.visible = true;
+        } else {
+          activeStrollComp = null;
+          activeStrollSpot = null;
+          strollBadgeMesh.visible = false;
+        }
+        updateStrollUI();
       }
 
       // Unlocked Ranch Livestock Actors in Pasture (Chicken / Cow / Pig — strictly hidden until unlocked, zero spoilers!)
@@ -23404,6 +25309,14 @@
           mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2;
           mmCtx.beginPath(); mmCtx.arc(sx, sy, 4.6, 0, Math.PI*2); mmCtx.fill(); mmCtx.stroke();
         });
+        if (activeStrollComp && activeStrollComp.unlocked) {
+          const [bx, by] = toM(activeStrollComp.x, activeStrollComp.z);
+          const pulseR = 7.5 + Math.sin(t * 2.4) * 2.4;
+          mmCtx.strokeStyle = 'rgba(236, 72, 153, 0.78)'; mmCtx.lineWidth = 2.4;
+          mmCtx.beginPath(); mmCtx.arc(bx, by, pulseR, 0, Math.PI * 2); mmCtx.stroke();
+          mmCtx.fillStyle = '#ec4899'; mmCtx.strokeStyle = '#fef08a'; mmCtx.lineWidth = 2.2;
+          mmCtx.beginPath(); mmCtx.arc(bx, by, 5.2, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
+        }
         const [plx, ply] = toM(player.x, player.z);
         mmCtx.fillStyle = '#ef4444'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 3;
         mmCtx.beginPath(); mmCtx.arc(plx, ply, 6.8, 0, Math.PI*2); mmCtx.fill(); mmCtx.stroke();
@@ -23807,15 +25720,18 @@
           });
           if (nearLv) bestTarget = { kind: 'livestock', item: nearLv };
         }
-        // Check Companions (always pettable, or gift Clover if holding one!)
+        // Check Companions (strolling buddy triggers Play Together mini-game; others Pet / Clover!)
         if (player.mode === 'walk' && !bestTarget) {
-          let nearBuddy = null, nearBuddyD = 4.0;
+          let nearBuddy = null, nearBuddyD = 4.6;
           companions.forEach((c) => {
             if (!c.unlocked) return;
+            const maxD = c.isStrolling ? 4.8 : 4.0;
             const d = Math.hypot(player.x - c.x, player.z - c.z);
-            if (d < nearBuddyD) { nearBuddyD = d; nearBuddy = c; }
+            if (d < maxD && d < nearBuddyD) { nearBuddyD = d; nearBuddy = c; }
           });
-          if (nearBuddy) bestTarget = { kind: 'buddy', item: nearBuddy };
+          if (nearBuddy) {
+            bestTarget = { kind: nearBuddy.isStrolling ? 'stroll' : 'buddy', item: nearBuddy };
+          }
         }
         // Check Apple Trees (NE Apple Orchard + any placed apple_tree decor!)
         if (player.mode === 'walk' && !bestTarget) {
@@ -23826,6 +25742,33 @@
             if (d < nearApD) { nearApD = d; nearAp = ap; }
           }
           if (nearAp) bestTarget = { kind: 'apple', item: nearAp };
+        }
+
+        if (!bestTarget && player.mode === 'walk') {
+          const fsQ = getFarmState();
+          const curStepQ = Math.min(4, Math.max(0, (fsQ.travelerToy25d && fsQ.travelerToy25d.step) || 0));
+          for (let qi = 0; qi < TRAVELER_NODES_25D.length; qi++) {
+            const qn = TRAVELER_NODES_25D[qi];
+            if (qn.step !== curStepQ || !qn.mesh.visible) continue;
+            const dq = Math.hypot(player.x - qn.x, player.z - qn.z);
+            if (dq < 4.2) {
+              bestTarget = { kind: qn.kind, item: qn };
+              break;
+            }
+          }
+        }
+
+        {
+          const fsQb = getFarmState();
+          const curStepQb = Math.min(4, Math.max(0, (fsQb.travelerToy25d && fsQb.travelerToy25d.step) || 0));
+          const activeNode = TRAVELER_NODES_25D[curStepQb];
+          if (activeNode && activeNode.mesh.visible) {
+            if (activeNode.kind === 'traveler_note') {
+              activeNode.mesh.position.y = activeNode.baseY + Math.sin(t * 2.6) * 0.16;
+            } else if (activeNode.mesh.userData && activeNode.mesh.userData.badge) {
+              activeNode.mesh.userData.badge.position.y = 1.72 + Math.sin(t * 2.4) * 0.12;
+            }
+          }
         }
 
         activeFarmTarget = bestTarget;
@@ -23845,12 +25788,23 @@
           } else if (activeFarmTarget.kind === 'apple') {
             const done = fsNow.applePickedDate === todayNow;
             btnFarmAct.textContent = done ? '🍃 Shake Tree (ゆらす)' : '🍎 Pick Apple! (リンゴをとる)';
+          } else if (activeFarmTarget.kind === 'stroll') {
+            const played = fsNow.stroll25d && fsNow.stroll25d.playedDate === todayNow;
+            btnFarmAct.textContent = played
+              ? `🎮 Play Again! (${activeFarmTarget.item.name})`
+              : `🎮 Play! (${activeFarmTarget.item.name}とあそぶ)`;
           } else if (activeFarmTarget.kind === 'buddy') {
             if (bag.clover > 0) {
               btnFarmAct.textContent = `🍀 Give Clover! (${activeFarmTarget.item.name}へ)`;
             } else {
               btnFarmAct.textContent = `✋ Pet! (${activeFarmTarget.item.name}をなでる)`;
             }
+          } else if (activeFarmTarget.kind === 'traveler_note') {
+            btnFarmAct.textContent = '🪵 Read Note! (旅人のメモをよむ)';
+          } else if (activeFarmTarget.kind === 'traveler_box') {
+            btnFarmAct.textContent = '🎁 Open Toy Box! (木箱をあける)';
+          } else if (activeFarmTarget.kind === 'traveler_home') {
+            btnFarmAct.textContent = '🪵 Play Pachinko! (木パチンコ)';
           } else {
             const st = activeFarmTarget.item.state;
             if (st === 'weeds') btnFarmAct.textContent = '🧹 Clear Weeds (くさかり)';
@@ -23885,8 +25839,14 @@
             c.obj.sprite.position.y = 1.02 + Math.abs(Math.sin(t * 2.2 + idx)) * 0.22;
           } else if (--c.pause <= 0) {
             c.pause = 100 + Math.floor(Math.random() * 140);
-            const rx = c.pasture ? (5.6 + Math.random() * 9.5) : (-10 + Math.random() * 11), rz = c.pasture ? (18.8 + Math.random() * 10.2) : (4 + Math.random() * 14);
-            if (canStepTo(rx, rz)) { c.tx = rx; c.tz = rz; }
+            if (c.isStrolling && c.strollSpot) {
+              const rx = c.strollSpot.x + (Math.random() - 0.5) * 2.4;
+              const rz = c.strollSpot.z + (Math.random() - 0.5) * 2.4;
+              if (canStepTo(rx, rz)) { c.tx = rx; c.tz = rz; }
+            } else {
+              const rx = c.pasture ? (5.6 + Math.random() * 9.5) : (-10 + Math.random() * 11), rz = c.pasture ? (18.8 + Math.random() * 10.2) : (4 + Math.random() * 14);
+              if (canStepTo(rx, rz)) { c.tx = rx; c.tz = rz; }
+            }
           } else {
             c.obj.sprite.position.y = 1.02 + Math.sin(t + idx * 2) * 0.05;
           }
@@ -23894,7 +25854,12 @@
             c.joyTimer -= 1;
             c.obj.sprite.position.y = 1.05 + Math.abs(Math.sin(t * 6.5)) * 0.65;
           }
-          c.obj.group.position.set(c.x, getTerrainY(c.x, c.z), c.z);
+          const cyNow = getTerrainY(c.x, c.z);
+          c.obj.group.position.set(c.x, cyNow, c.z);
+          if (c.isStrolling) {
+            strollBadgeMesh.visible = true;
+            strollBadgeMesh.position.set(c.x, cyNow + 2.45 + Math.sin(t * 2.6) * 0.16, c.z);
+          }
         });
 
         livestock25D.forEach((lv, idx) => {
@@ -24139,6 +26104,9 @@
         playPlotFx(idx, type, icon) {
           syncPlotsFromState();
           spawnPlotFx(idx, type, icon);
+        },
+        getWatercolorAsset(k) {
+          return (extra && extra[k]) || '';
         }
       };
 
@@ -24180,8 +26148,1089 @@
           },
           playPlotFx(idx, type, icon) {
             if (instance && instance.playPlotFx) instance.playPlotFx(idx, type, icon);
+          },
+          getWatercolorAsset(k) {
+            const inst = this.ensureInit();
+            return (inst && inst.getWatercolorAsset) ? inst.getWatercolorAsset(k) : '';
           }
         };
+      })();
+
+
+      // =====================================================================
+      // 3-Stage Traveler's Quest Note Modal & Handcrafted Wooden Pachinko Game
+      // =====================================================================
+      const TRAVELER_NOTE_DATA = {
+        1: {
+          pill: 'メモ 1 / 3',
+          icon: '🪵',
+          headline: 'つぎに この島へ 来た きみへ',
+          body: 'ぼくが てづくりした 大切なおもちゃを この島に 残していくよ。<br/>まずは <b>東の『そよ風ふうしゃ』</b> で きもちいい風を 感じてみて。<br/>そこに つぎの目印があるよ。',
+          hint: '💡 つぎの行き先：東の大草原『そよ風ふうしゃ』',
+          btn: 'ふうしゃを 探しにいこう！'
+        },
+        2: {
+          pill: 'メモ 2 / 3',
+          icon: '🌬️',
+          headline: 'いい風だったでしょ？',
+          body: 'つぎは <b>北のたかい山の上『木の展望デッキ』</b> へ行ってみて。<br/>雲の島ぜんぶが 見わたせる、ぼくの一番すきな場所だよ。',
+          hint: '💡 つぎの行き先：北の山頂『木の展望デッキ』',
+          btn: '山頂デッキを めざそう！'
+        },
+        3: {
+          pill: 'メモ 3 / 3',
+          icon: '🔭',
+          headline: 'ここまで来てくれて ありがとう！',
+          body: 'さいごは <b>『西の深い森の ひみつ広場』</b> へ。<br/>どんぐりを拾って おもちゃを作った 静かな森の奥に、<br/>木箱を そっと置いてあるよ。',
+          hint: '💡 さいごの行き先：『西の深い森の ひみつ広場』',
+          btn: '深い森の奥へ むかおう！'
+        },
+        4: {
+          pill: '発見！',
+          icon: '🎁',
+          headline: '旅人のおくりものを 見つけた！',
+          body: 'むかし この島に住んでいた 旅人のてづくりおもちゃ<br/><b>『旅人の木パチンコ』</b> を 見つけたよ！<br/>おうちの軒先へ 持って帰ったから、これからは いつでも遊べるよ！',
+          hint: '🏡 おうちの軒先に 木箱を飾ったよ！',
+          btn: '🪵 さっそく遊んでみる！'
+        }
+      };
+
+      function openTravelerNoteModal(noteIdx, onDone) {
+        const modal = $('modal-traveler-note');
+        const info = TRAVELER_NOTE_DATA[noteIdx];
+        if (!modal || !info) return;
+        const fs = getFarmState();
+        if (!fs.travelerToy25d) fs.travelerToy25d = { step: 0, bestScore: 0, playedDate: '', guideSeen: false };
+        if (fs.travelerToy25d.step < noteIdx) {
+          fs.travelerToy25d.step = noteIdx;
+          saveState();
+        }
+        if ($('tn-step-pill')) $('tn-step-pill').textContent = info.pill;
+        if ($('tn-icon')) $('tn-icon').textContent = info.icon;
+        if ($('tn-headline')) $('tn-headline').textContent = info.headline;
+        if ($('tn-body')) $('tn-body').innerHTML = info.body;
+        const hintEl = $('tn-hint-box');
+        if (hintEl) { hintEl.textContent = info.hint; hintEl.classList.remove('hidden'); }
+        if ($('btn-tn-ok')) $('btn-tn-ok').textContent = info.btn;
+        modal.classList.remove('hidden');
+
+        const finish = (runCb) => {
+          modal.classList.add('hidden');
+          if (runCb && typeof onDone === 'function') onDone();
+          else if (window.Farm25D && window.Farm25D.syncFromState) window.Farm25D.syncFromState();
+        };
+        if ($('btn-tn-ok')) $('btn-tn-ok').onclick = () => { playSfx('tap'); finish(true); };
+        if ($('btn-tn-close')) $('btn-tn-close').onclick = () => { playSfx('tap'); finish(false); };
+      }
+      window.openTravelerNoteModal = openTravelerNoteModal;
+
+      const TP_VERBS = [
+        { base: 'play',   past: 'played',   ja: '遊ぶ',         wrong: ['plaid', 'playing'],    exEn: 'I played soccer after school.',       exJa: 'ほうかごに サッカーをして 遊んだよ。' },
+        { base: 'cook',   past: 'cooked',   ja: '料理する',     wrong: ['coke', 'cooking'],     exEn: 'My dad cooked curry for dinner.',     exJa: 'パパが ばんごはんに カレーを 料理したよ。' },
+        { base: 'watch',  past: 'watched',  ja: '見る',         wrong: ['waught', 'watching'],  exEn: 'We watched a fun movie together.',    exJa: 'みんなで たのしい えいがを 見たよ。' },
+        { base: 'like',   past: 'liked',    ja: '好き',         wrong: ['loke', 'liking'],      exEn: 'She liked the strawberry cake.',      exJa: 'かのじょは いちごケーキが 好きだったよ。' },
+        { base: 'walk',   past: 'walked',   ja: '歩く',         wrong: ['woke', 'walking'],     exEn: 'I walked to school with my friend.',  exJa: 'ともだちと がっこうまで 歩いたよ。' },
+        { base: 'help',   past: 'helped',   ja: '手伝う',       wrong: ['halp', 'helping'],     exEn: 'I helped my mom in the kitchen.',     exJa: 'キッチンで ママを 手伝ったよ。' },
+        { base: 'wash',   past: 'washed',   ja: '洗う',         wrong: ['wosh', 'washing'],     exEn: 'He washed his hands before lunch.',   exJa: 'おひるごはんの まえに 手を 洗ったよ。' },
+        { base: 'clean',  past: 'cleaned',  ja: 'そうじする',   wrong: ['clen', 'cleaning'],    exEn: 'I cleaned my room on Sunday.',        exJa: 'にちようびに へやを そうじしたよ。' },
+        { base: 'open',   past: 'opened',   ja: '開ける',       wrong: ['opent', 'opening'],    exEn: 'She opened the wooden box.',          exJa: 'かのじょは 木の はこを 開けたよ。' },
+        { base: 'visit',  past: 'visited',  ja: 'たずねる',     wrong: ['visat', 'visiting'],   exEn: 'We visited grandma last weekend.',    exJa: 'せんしゅうまつに おばあちゃんを たずねたよ。' },
+        { base: 'jump',   past: 'jumped',   ja: 'ジャンプする', wrong: ['jamp', 'jumping'],     exEn: 'The rabbit jumped over the log.',     exJa: 'うさぎが まるたを ジャンプして こえたよ。' },
+        { base: 'listen', past: 'listened', ja: 'きく',         wrong: ['listent', 'listening'],exEn: 'I listened to my favorite song.',     exJa: 'お気に入りの うたを きいたよ。' },
+        { base: 'go',     past: 'went',     ja: '行く',         wrong: ['goed', 'going'],       exEn: 'I went to the park yesterday.',       exJa: 'きのう、こうえんへ 行ったよ。' },
+        { base: 'eat',    past: 'ate',      ja: '食べる',       wrong: ['eated', 'eating'],     exEn: 'I ate a big apple this morning.',     exJa: 'けさ、大きな りんごを 食べたよ。' },
+        { base: 'drink',  past: 'drank',    ja: '飲む',         wrong: ['drinked', 'drunk'],    exEn: 'He drank cold milk after running.',   exJa: 'はしった あとに 牛乳を 飲んだよ。' },
+        { base: 'see',    past: 'saw',      ja: '見る',         wrong: ['seed', 'seen'],        exEn: 'We saw a rainbow in the sky.',        exJa: 'そらに きれいな にじを 見たよ。' },
+        { base: 'make',   past: 'made',     ja: '作る',         wrong: ['maked', 'making'],     exEn: 'I made a wooden boat by hand.',       exJa: 'てづくりで 木の ふねを 作ったよ。' },
+        { base: 'have',   past: 'had',      ja: 'もつ・する',   wrong: ['haved', 'having'],     exEn: 'We had a picnic on the island.',      exJa: '島で たのしく ピクニックをしたよ。' },
+        { base: 'do',     past: 'did',      ja: 'する',         wrong: ['doed', 'doing'],       exEn: 'I did my homework before dinner.',    exJa: 'ばんごはんの まえに しゅくだいを したよ。' },
+        { base: 'come',   past: 'came',     ja: '来る',         wrong: ['comed', 'coming'],     exEn: 'My best friend came to my house.',    exJa: 'なかよしの ともだちが おうちに 来たよ。' },
+        { base: 'run',    past: 'ran',      ja: '走る',         wrong: ['runned', 'running'],   exEn: 'The puppy ran fast in the grass.',    exJa: 'こいぬが くさはらを 速く 走ったよ。' },
+        { base: 'swim',   past: 'swam',     ja: '泳ぐ',         wrong: ['swimed', 'swum'],      exEn: 'I swam in the blue pool today.',      exJa: 'きょう、あおい プールで 泳いだよ。' },
+        { base: 'buy',    past: 'bought',   ja: '買う',         wrong: ['buyed', 'buying'],     exEn: 'Mom bought fresh bread today.',       exJa: 'ママが やきたての パンを 買ったよ。' },
+        { base: 'meet',   past: 'met',      ja: '会う',         wrong: ['meeted', 'meeting'],   exEn: 'I met a cute cat on my walk.',        exJa: 'おさんぽで かわいい ねこに 会ったよ。' },
+        { base: 'give',   past: 'gave',     ja: 'あげる',       wrong: ['gived', 'given'],      exEn: 'He gave me a shiny acorn.',           exJa: 'かれが ピカピカの どんぐりを くれたよ。' },
+        { base: 'take',   past: 'took',     ja: 'とる',         wrong: ['taked', 'taken'],      exEn: 'I took a photo of the sunset.',       exJa: 'ゆうやけの しゃしんを とったよ。' },
+        { base: 'get',    past: 'got',      ja: '手に入れる',   wrong: ['getted', 'getting'],   exEn: 'I got a high score in the game!',     exJa: 'ゲームで ハイスコアを とったよ！' },
+        { base: 'read',   past: 'read',     ja: '読む',         wrong: ['readed', 'reading'],   exEn: 'I read a detective book last night.', exJa: 'きのうの よる、たんていの 本を 読んだよ。' },
+        { base: 'write',  past: 'wrote',    ja: '書く',         wrong: ['writed', 'written'],   exEn: 'She wrote a letter to her friend.',   exJa: 'かのじょは ともだちに てがみを 書いたよ。' },
+        { base: 'sleep',  past: 'slept',    ja: 'ねむる',       wrong: ['sleeped', 'sleeping'], exEn: 'The bear slept under the big tree.',  exJa: 'くまが 大きな 木の したで ねむったよ。' }
+      ];
+
+      const TP_STAGE_NAMES = [
+        'Stage 1：カベ反射コース',
+        'Stage 2：サイド金スズ (+80)',
+        'Stage 3：わた雲バンパー',
+        'Stage 4：風車＆天井金スズ',
+        'Stage 5：フィナーレ盤！'
+      ];
+
+      const TP_GUIDE_SVGS = [
+        `<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><circle cx="32" cy="34" r="24" fill="#ecd6ae" stroke="#6e401c" stroke-width="3.2"/><circle cx="32" cy="34" r="19" fill="#fffdf6" stroke="#b58852" stroke-width="1.6" stroke-dasharray="2.5 2.5"/><rect x="27" y="5" width="10" height="5" rx="2.5" fill="#d4a04a" stroke="#5e3718" stroke-width="2"/><path d="M32 34 L32 22" stroke="#5e3718" stroke-width="3" stroke-linecap="round"/><path d="M32 34 L41 38" stroke="#c25918" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="34" r="3" fill="#d98b26" stroke="#5e3718" stroke-width="1.6"/></svg>`,
+        `<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><rect x="10" y="18" width="44" height="30" rx="8" fill="#f7ebd2" stroke="#6e401c" stroke-width="3"/><rect x="14" y="22" width="36" height="22" rx="5" fill="#fffdf8" stroke="#c49a62" stroke-width="1.3"/><text x="32" y="38" text-anchor="middle" font-size="16" font-weight="900" fill="#2d6a4f" font-family="sans-serif">+ed</text><path d="M44 18 C46 8 56 8 56 16 C56 22 48 22 44 18 Z" fill="#74b368" stroke="#355e2e" stroke-width="2"/></svg>`,
+        `<svg width="58" height="58" viewBox="0 0 64 64" fill="none"><line x1="32" y1="6" x2="32" y2="18" stroke="#8f6438" stroke-width="2.2" stroke-linecap="round"/><circle cx="32" cy="6" r="3" fill="#e5b85c" stroke="#5e3718" stroke-width="1.5"/><g transform="rotate(-4 32 36)"><rect x="9" y="18" width="46" height="32" rx="8" fill="#fef3cc" stroke="#9e5a16" stroke-width="3"/><text x="32" y="40" text-anchor="middle" font-size="13.5" font-weight="900" fill="#4a260a" font-family="sans-serif">went</text><polygon points="50,14 52,18.5 57,19 53.3,22.2 54.4,27 50,24.5 45.6,27 46.7,22.2 43,19 48,18.5" fill="#f59e0b" stroke="#78350f" stroke-width="1.3"/></g></svg>`
+      ];
+
+      const TP_GUIDE_PAGES = [
+        {
+          title: '「きのうことば」って なに？',
+          body: '「きのう〜した！」をつたえる<br/><b style="color:#b45309;">タイムマシンことば</b>だよ。',
+          rows: ['<span>あそぶ</span><span style="color:#b58852;">➜</span><span>あそん<b style="color:#c2410c;">だ</b></span>', '<span>たべる</span><span style="color:#b58852;">➜</span><span>たべ<b style="color:#c2410c;">た</b></span>'],
+          note: '英語も「きのうのこと」は変身するよ'
+        },
+        {
+          title: 'きほんルール：うしろに「ed」',
+          body: 'たくさんの英語は、うしろに<br/><b style="color:#2d6a4f;">+ ed</b> をつけるだけで変身！',
+          rows: ['<span>play</span><span style="color:#b58852;">➜</span><span>play<b style="color:#2d6a4f;">ed</b></span>', '<span>cook</span><span style="color:#b58852;">➜</span><span>cook<b style="color:#2d6a4f;">ed</b></span>'],
+          note: '迷ったらまず「ed」をさがそう'
+        },
+        {
+          title: '★ レア変身もあるよ！',
+          body: 'すがたが変わる特別なことば！<br/>あそぶ前に<b style="color:#b45309;">図鑑</b>をのぞいてみよう。',
+          rows: ['<span>go</span><span style="color:#b58852;">➜</span><span style="color:#c2410c;">went</span>', '<span>eat</span><span style="color:#b58852;">➜</span><span style="color:#c2410c;">ate</span>'],
+          note: 'あそびながら少しずつおぼえよう！'
+        }
+      ];
+
+      let tpState = null, tpRaf = null, tpNextTimer = null, tpBoardCache = null;
+      let tpW = 380, tpH = 540, tpLaunchX = 190, tpLaunchY = 466, tpDpr = 2;
+      let tpMushImg = null, tpCloverImg = null, tpDictFilter = 'all', tpDictOpenBase = null;
+
+      function tpIsRegular(v) {
+        return v.past === v.base + 'ed' || (v.base.endsWith('e') && v.past === v.base + 'd');
+      }
+      function tpSpeak(txt) {
+        if (typeof speakEnglish === 'function') { speakEnglish(txt); return; }
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-US'; u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+      function tpTone(kind, val) {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!window.__tpAc) window.__tpAc = new AC();
+          const ac = window.__tpAc;
+          if (ac.state === 'suspended') ac.resume();
+          const now = ac.currentTime;
+          if (kind === 'tick') {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(220 + (val || 0) * 140, now);
+            g.gain.setValueAtTime(0.04, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.04);
+          } else if (kind === 'launch') {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(160, now); o.frequency.exponentialRampToValueAtTime(420, now + 0.11);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.15);
+          } else if (kind === 'wood' || kind === 'peg' || kind === 'pin') {
+            const freqs = [340, 440, 560, 680, 820];
+            const baseF = freqs[Math.min(Math.max(0, (val || 1) - 1), freqs.length - 1)] * (kind === 'pin' ? 1.45 : 1);
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = kind === 'pin' ? 'sine' : 'triangle';
+            o.frequency.setValueAtTime(baseF, now); o.frequency.exponentialRampToValueAtTime(baseF * 0.72, now + 0.08);
+            g.gain.setValueAtTime(0.11, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.095);
+          } else if (kind === 'bell') {
+            const f1 = val ? 1175 : 880, f2 = val ? 1760 : 1318;
+            [f1, f2].forEach((f, i) => {
+              const o = ac.createOscillator(), g = ac.createGain();
+              o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.035);
+              g.gain.setValueAtTime(0.08, now + i * 0.035); g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+              o.connect(g); g.connect(ac.destination); o.start(now + i * 0.035); o.stop(now + 0.36);
+            });
+          } else if (kind === 'win') {
+            [523, 659, 784, 1046].forEach((f, i) => {
+              const o = ac.createOscillator(), g = ac.createGain();
+              o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.06);
+              g.gain.setValueAtTime(0.11, now + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.24);
+              o.connect(g); g.connect(ac.destination); o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.26);
+            });
+          } else if (kind === 'miss') {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = 'sawtooth'; o.frequency.setValueAtTime(210, now); o.frequency.exponentialRampToValueAtTime(115, now + 0.19);
+            g.gain.setValueAtTime(0.08, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.22);
+          }
+        } catch (_) {}
+      }
+
+      if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+        CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+          const rad = Math.min(typeof r === 'number' ? r : (Array.isArray(r) ? r[0] : 0), Math.abs(w) / 2, Math.abs(h) / 2);
+          this.moveTo(x + rad, y);
+          this.arcTo(x + w, y, x + w, y + h, rad);
+          this.arcTo(x + w, y + h, x, y + h, rad);
+          this.arcTo(x, y + h, x, y, rad);
+          this.arcTo(x, y, x + w, y, rad);
+          this.closePath();
+          return this;
+        };
+      }
+      function tpEnsureAssets() {
+        if (!tpMushImg && window.Farm25D && window.Farm25D.getWatercolorAsset) {
+          const ms = window.Farm25D.getWatercolorAsset('wc_mushroom');
+          if (ms) { const i = new Image(); i.onload = () => { tpMushImg = i; }; i.src = ms; }
+        }
+        if (!tpCloverImg && window.Farm25D && window.Farm25D.getWatercolorAsset) {
+          const cs = window.Farm25D.getWatercolorAsset('wc_clover');
+          if (cs) { const i = new Image(); i.onload = () => { tpCloverImg = i; }; i.src = cs; }
+        }
+      }
+
+      function tpBuildWoodBoard(w, h) {
+        const c = document.createElement('canvas');
+        c.width = Math.round(w * tpDpr); c.height = Math.round(h * tpDpr);
+        const b = c.getContext('2d'); b.scale(tpDpr, tpDpr);
+        const plankTones = [['#efe0be', '#e2c798'], ['#ead6ae', '#dcbe8b'], ['#f0e2c2', '#e4ca9b'], ['#e8d3aa', '#d9ba86']];
+        const pw = w / 4;
+        for (let i = 0; i < 4; i++) {
+          const pg = b.createLinearGradient(i * pw, 0, i * pw, h);
+          pg.addColorStop(0, plankTones[i][0]); pg.addColorStop(1, plankTones[i][1]);
+          b.fillStyle = pg; b.fillRect(i * pw, 0, pw + 1, h);
+        }
+        for (let i = 0; i < 64; i++) {
+          const gx = (i / 64) * w + Math.sin(i * 2.7) * 5;
+          b.strokeStyle = i % 3 === 0 ? 'rgba(128,80,36,0.065)' : 'rgba(255,249,234,0.14)';
+          b.lineWidth = 0.9 + (i % 3) * 0.55;
+          b.beginPath(); b.moveTo(gx, 0);
+          b.bezierCurveTo(gx + Math.sin(i * 1.3) * 10, h * 0.32, gx - Math.cos(i * 1.1) * 10, h * 0.68, gx + Math.sin(i * 2.1) * 6, h);
+          b.stroke();
+        }
+        for (let i = 1; i < 4; i++) {
+          const sx = i * pw;
+          b.strokeStyle = 'rgba(98,58,22,0.22)'; b.lineWidth = 1.4;
+          b.beginPath(); b.moveTo(sx, 0); b.lineTo(sx, h); b.stroke();
+          b.strokeStyle = 'rgba(255,248,232,0.36)'; b.lineWidth = 1;
+          b.beginPath(); b.moveTo(sx + 1.5, 0); b.lineTo(sx + 1.5, h); b.stroke();
+        }
+        const sun = b.createRadialGradient(w * 0.18, h * 0.14, 10, w * 0.28, h * 0.28, Math.max(w, h) * 0.72);
+        sun.addColorStop(0, 'rgba(255,252,238,0.34)'); sun.addColorStop(0.55, 'rgba(255,248,226,0.08)'); sun.addColorStop(1, 'rgba(110,68,28,0.08)');
+        b.fillStyle = sun; b.fillRect(0, 0, w, h);
+
+        b.save(); b.translate(w * 0.50, h * 0.59);
+        b.strokeStyle = 'rgba(112,68,28,0.10)'; b.lineWidth = 1.3;
+        b.beginPath(); b.arc(0, 0, 44, 0, Math.PI * 2); b.stroke();
+        b.setLineDash([3, 4]); b.beginPath(); b.arc(0, 0, 36, 0, Math.PI * 2); b.stroke(); b.setLineDash([]);
+        b.fillStyle = 'rgba(112,68,28,0.09)'; b.beginPath();
+        for (let k = 0; k < 8; k++) {
+          const a = (k * Math.PI) / 4 - Math.PI / 2, rr = k % 2 === 0 ? 22 : 6;
+          if (k === 0) b.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); else b.lineTo(Math.cos(a) * rr, Math.sin(a) * rr);
+        }
+        b.closePath(); b.fill(); b.restore();
+
+        b.fillStyle = 'rgba(102,60,24,0.28)'; b.font = '800 9.5px "Hiragino Maru Gothic ProN", sans-serif'; b.textAlign = 'right';
+        b.fillText('✦ たびびとの おもちゃ箱', w - 24, h - 18);
+
+        const sTop = b.createLinearGradient(0, 14, 0, 42); sTop.addColorStop(0, 'rgba(62,34,12,0.28)'); sTop.addColorStop(1, 'rgba(62,34,12,0)');
+        b.fillStyle = sTop; b.fillRect(14, 14, w - 28, 28);
+        const sLeft = b.createLinearGradient(14, 0, 38, 0); sLeft.addColorStop(0, 'rgba(62,34,12,0.24)'); sLeft.addColorStop(1, 'rgba(62,34,12,0)');
+        b.fillStyle = sLeft; b.fillRect(14, 14, 24, h - 28);
+        const sRight = b.createLinearGradient(w - 14, 0, w - 38, 0); sRight.addColorStop(0, 'rgba(62,34,12,0.22)'); sRight.addColorStop(1, 'rgba(62,34,12,0)');
+        b.fillStyle = sRight; b.fillRect(w - 38, 14, 24, h - 28);
+        tpBoardCache = c;
+      }
+
+      function tpResize() {
+        const wrap = $('tp-arena-wrap'), cv = $('tp-sling-canvas');
+        if (!wrap || !cv) return;
+        const rect = wrap.getBoundingClientRect();
+        tpW = Math.max(300, Math.round(rect.width));
+        tpH = Math.max(380, Math.round(rect.height));
+        tpLaunchX = tpW / 2; tpLaunchY = tpH - 72;
+        tpDpr = Math.min(window.devicePixelRatio || 1, 2);
+        cv.width = Math.round(tpW * tpDpr); cv.height = Math.round(tpH * tpDpr);
+        tpBuildWoodBoard(tpW, tpH);
+        if (tpState && tpState.ball && tpState.ball.state === 'ready') { tpState.ball.x = tpLaunchX; tpState.ball.y = tpLaunchY; }
+      }
+
+      function tpGetRicochet(b) {
+        if (b >= 3) return { mult: 3.0, label: '🌈 ミラクル反射 ×3.0!!', color: '#c2410c' };
+        if (b === 2) return { mult: 2.0, label: '✨ ダブル反射 ×2.0!', color: '#b45309' };
+        if (b === 1) return { mult: 1.5, label: '🪵 カベカン ×1.5!', color: '#2d6a4f' };
+        return { mult: 1.0, label: '', color: '#5c381c' };
+      }
+
+      function tpRenderDictPreview() {
+        const prevEl = $('tp-dict-preview');
+        if (!prevEl) return;
+        const v = TP_VERBS.find((item) => item.base === tpDictOpenBase);
+        if (!v) { prevEl.classList.add('hidden'); return; }
+        const reg = tpIsRegular(v), hiCol = reg ? '#2d6a4f' : '#c2410c';
+        const hiEx = v.exEn.replace(new RegExp(`\\b(${v.past})\\b`, 'i'), `<span style="color:${hiCol}; text-decoration:underline; text-underline-offset:2px;">$1</span>`);
+        prevEl.classList.remove('hidden');
+        prevEl.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <span style="font-size:11.5px; font-weight:900; color:#7a4b26;">${v.base}（${v.ja}）➜ <b style="color:${hiCol};">${v.past}</b></span>
+            <button type="button" id="btn-tp-dict-spk" style="display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; background:#f5e6c8; border:1.2px solid #b58852; color:#593416; font-size:10px; font-weight:900; cursor:pointer;"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#d9a86c" stroke="#5c3618"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#5c3618"/></svg><span>もう1回きく</span></button>
+          </div>
+          <div style="font-size:12.6px; font-weight:900; color:#3b210d; line-height:1.35;">${hiEx}</div>
+          <div style="font-size:11px; font-weight:800; color:#755334; line-height:1.35;">${v.exJa}</div>
+        `;
+        if ($('btn-tp-dict-spk')) $('btn-tp-dict-spk').onclick = () => { tpTone('tick', 0.7); tpSpeak(v.exEn); };
+      }
+
+      function tpRenderDict() {
+        const listEl = $('tp-dict-list');
+        if (!listEl) return;
+        const recentSet = new Set(tpState && tpState.finished && tpState.deck ? tpState.deck.map((d) => d.base) : []);
+        const filtered = TP_VERBS.filter((v) => {
+          const reg = tpIsRegular(v);
+          return tpDictFilter === 'ed' ? reg : (tpDictFilter === 'rare' ? !reg : true);
+        });
+        filtered.sort((a, b) => (recentSet.has(b.base) ? 1 : 0) - (recentSet.has(a.base) ? 1 : 0));
+        listEl.innerHTML = filtered.map((v) => {
+          const reg = tpIsRegular(v), isOpen = tpDictOpenBase === v.base, isRecent = recentSet.has(v.base);
+          return `
+            <div class="tp-dict-item ${isOpen ? 'open' : ''}" data-base="${v.base}">
+              ${isRecent ? '<span class="tp-dict-badge">出た!</span>' : ''}
+              <div style="display:flex; align-items:baseline; justify-content:center; gap:4px; width:100%; min-width:0; overflow:hidden;">
+                <span style="font-size:13px; font-weight:900; color:#3b210d; white-space:nowrap;">${v.base}</span>
+                <span style="font-size:9.8px; font-weight:800; color:#7a5c3e; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${v.ja}</span>
+              </div>
+              <div class="tp-dict-past ${reg ? 'ed' : 'rare'}">${reg ? '✦' : '★'} ${v.past}</div>
+            </div>`;
+        }).join('');
+        tpRenderDictPreview();
+      }
+
+      function tpOpenDict() {
+        if (tpState && !tpState.preGame && !tpState.finished) return;
+        if ($('tp-dict-ov')) $('tp-dict-ov').classList.remove('hidden');
+        tpRenderDict();
+      }
+
+      function tpOpenGuide(onDone) {
+        const ov = $('tp-guide-ov');
+        if (!ov) return;
+        let gIdx = 0;
+        ov.classList.remove('hidden');
+        const render = () => {
+          const p = TP_GUIDE_PAGES[gIdx];
+          if ($('tp-guide-step')) $('tp-guide-step').textContent = `${gIdx + 1} / 3`;
+          document.querySelectorAll('#tp-guide-dots .tp-dot').forEach((d, idx) => d.classList.toggle('on', idx === gIdx));
+          if ($('tp-guide-body')) {
+            $('tp-guide-body').innerHTML = `
+              <div class="tp-tape"></div>
+              <div style="line-height:0;">${TP_GUIDE_SVGS[gIdx]}</div>
+              <div style="font-size:15px; font-weight:900; color:#42240d;">${p.title}</div>
+              <div style="font-size:12px; font-weight:700; color:#6b4423; line-height:1.6; text-wrap:balance;">${p.body}</div>
+              <div class="tp-ex-list">${p.rows.map((r) => `<div class="tp-ex-tag">${r}</div>`).join('')}</div>
+              <div style="font-size:11px; font-weight:800; color:#7a5634; margin-top:2px;">${p.note}</div>`;
+          }
+          if ($('btn-tp-guide-next')) $('btn-tp-guide-next').textContent = gIdx >= 2 ? 'パチンコ盤で あそぶ！' : 'つぎのメモへ ▶';
+        };
+        const canDict = !tpState || tpState.preGame || tpState.finished;
+        if ($('btn-tp-guide-dict')) {
+          $('btn-tp-guide-dict').classList.toggle('hidden', !canDict);
+          $('btn-tp-guide-dict').onclick = () => { tpTone('tick', 0.7); tpOpenDict(); };
+        }
+        if ($('tp-guide-dict-lock')) $('tp-guide-dict-lock').classList.toggle('hidden', canDict);
+        const doneGuide = () => {
+          ov.classList.add('hidden');
+          const fs = getFarmState();
+          if (fs.travelerToy25d && !fs.travelerToy25d.guideSeen) { fs.travelerToy25d.guideSeen = true; saveState(); }
+          if (tpState) tpState.preGame = false;
+          if (onDone) onDone();
+        };
+        if ($('btn-tp-guide-next')) $('btn-tp-guide-next').onclick = () => { tpTone('tick', 0.6); if (gIdx < 2) { gIdx += 1; render(); } else doneGuide(); };
+        if ($('btn-tp-guide-skip')) $('btn-tp-guide-skip').onclick = doneGuide;
+        render();
+      }
+
+      function closeTravelerPachinkoGame() {
+        if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+        if (tpRaf) { cancelAnimationFrame(tpRaf); tpRaf = null; }
+        tpState = null;
+        if ($('modal-traveler-pachinko')) $('modal-traveler-pachinko').classList.add('hidden');
+        if ($('tp-dict-ov')) $('tp-dict-ov').classList.add('hidden');
+        if ($('tp-guide-ov')) $('tp-guide-ov').classList.add('hidden');
+      }
+
+      function tpBuildDeck() {
+        const fs = getFarmState();
+        const recent = Array.isArray(fs.recentCookVerbs) ? fs.recentCookVerbs : [];
+        const picked = [];
+        recent.forEach((base) => {
+          const hit = TP_VERBS.find((v) => v.base === base);
+          if (hit && picked.length < 3 && !picked.some((p) => p.base === hit.base)) picked.push(hit);
+        });
+        const rest = TP_VERBS.filter((v) => !picked.some((p) => p.base === v.base)).sort(() => Math.random() - 0.5);
+        return [...picked, ...rest].slice(0, 5).sort(() => Math.random() - 0.5).map((v) => ({ ...v, reg: tpIsRegular(v) }));
+      }
+
+      function openTravelerPachinkoGame(forceGuide) {
+        const modal = $('modal-traveler-pachinko');
+        if (!modal) return;
+        tpEnsureAssets();
+        modal.classList.remove('hidden');
+        tpResize();
+        if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+        if (tpRaf) { cancelAnimationFrame(tpRaf); tpRaf = null; }
+
+        const fs = getFarmState();
+        if (!fs.travelerToy25d) fs.travelerToy25d = { step: 4, bestScore: 0, playedDate: '', guideSeen: false };
+        const showGuide = forceGuide !== undefined ? Boolean(forceGuide) : !fs.travelerToy25d.guideSeen;
+        if ($('tp-best-pill')) $('tp-best-pill').textContent = `🏆 ${fs.travelerToy25d.bestScore || 0}`;
+
+        tpState = {
+          deck: tpBuildDeck(), idx: 0, correct: 0, combo: 0, score: 0, displayScore: 0, maxBounce: 0,
+          preGame: showGuide, locked: false, finished: false, curEn: '', roundBellPts: 0,
+          ball: { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0 },
+          pull: { active: false, pid: null, sx: 0, sy: 0, cx: 0, cy: 0, lastTickBin: 0 },
+          bandSnap: 0, targets: [], splitHalves: [], bumpers: [], pins: [], spinners: [], bells: [], shards: [], rings: [], popups: [],
+          wf: { l: 0, r: 0, t: 0 }, flashAlpha: 0, hitstop: 0, shake: 0, tick: 0
+        };
+        if ($('tp-clear-ov')) $('tp-clear-ov').classList.add('hidden');
+        if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
+        if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
+        if ($('tp-dict-ov')) $('tp-dict-ov').classList.add('hidden');
+
+        tpSetupRound(!showGuide);
+        tpLoop();
+        if (showGuide) tpOpenGuide(() => { if (tpState && tpState.curEn) tpSpeak(tpState.curEn); });
+      }
+      window.openTravelerPachinkoGame = openTravelerPachinkoGame;
+
+      function tpSetupRound(speak) {
+        const st = tpState; if (!st || st.finished) return;
+        if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+        if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
+        if (st.idx >= 5) { tpFinishGame(); return; }
+
+        st.locked = false; st.roundBellPts = 0; st.splitHalves = [];
+        if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
+        const item = st.deck[st.idx];
+        st.curEn = item.base;
+        if ($('tp-word-en')) $('tp-word-en').textContent = item.base;
+        if ($('tp-word-ja')) $('tp-word-ja').textContent = `（${item.ja}）`;
+        if ($('tp-prog-pill')) $('tp-prog-pill').textContent = `${st.idx + 1} / 5`;
+        if ($('tp-score-tag')) $('tp-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
+
+        st.ball = { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0 };
+        const opts = [item.past, item.wrong[0], item.wrong[1]].sort(() => Math.random() - 0.5);
+        const moving = st.idx >= 2;
+        const xs = [tpW * 0.22, tpW * 0.50, tpW * 0.78], ys = [tpH * 0.155, tpH * 0.27, tpH * 0.155];
+        st.targets = opts.map((w, i) => ({
+          word: w, ok: w === item.past, reg: item.reg,
+          bx: xs[i], by: ys[i], x: xs[i], y: ys[i], hw: 42, hh: 23,
+          amp: moving ? (i === 1 ? tpW * 0.12 : tpW * 0.07) : 0,
+          spd: moving ? (0.021 + i * 0.007) : 0, ph: i * 2.1,
+          tilt: (i - 1) * 0.05, hit: 'idle', wobble: 0
+        }));
+
+        st.bumpers = []; st.pins = []; st.spinners = []; st.bells = [];
+        if (st.idx === 0) {
+          st.bumpers = [
+            { x: tpW * 0.14, y: tpH * 0.58, bx: tpW * 0.14, r: 22, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'mushroom' },
+            { x: tpW * 0.86, y: tpH * 0.58, bx: tpW * 0.86, r: 22, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'clover' }
+          ];
+          st.bells = [
+            { x: tpW * 0.12, y: tpH * 0.36, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.88, y: tpH * 0.36, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 1.6 }
+          ];
+        } else if (st.idx === 1) {
+          st.bumpers = [
+            { x: tpW * 0.14, y: tpH * 0.62, bx: tpW * 0.14, r: 21, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'clover' },
+            { x: tpW * 0.86, y: tpH * 0.62, bx: tpW * 0.86, r: 21, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'mushroom' }
+          ];
+          st.pins = [
+            { x: tpW * 0.18, y: tpH * 0.47, r: 6.5, flash: 0 },
+            { x: tpW * 0.82, y: tpH * 0.47, r: 6.5, flash: 0 }
+          ];
+          st.bells = [
+            { x: tpW * 0.12, y: tpH * 0.35, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.88, y: tpH * 0.35, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 1.5 }
+          ];
+        } else if (st.idx === 2) {
+          st.bumpers = [
+            { x: tpW * 0.14, y: tpH * 0.55, bx: tpW * 0.14, r: 24, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'cotton' },
+            { x: tpW * 0.86, y: tpH * 0.55, bx: tpW * 0.86, r: 24, amp: 0, spd: 0, ph: 2, flash: 0, kind: 'cotton' }
+          ];
+          st.bells = [
+            { x: tpW * 0.12, y: tpH * 0.35, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.88, y: tpH * 0.35, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 1.8 }
+          ];
+        } else if (st.idx === 3) {
+          st.spinners = [
+            { x: tpW * 0.14, y: tpH * 0.55, len: 28, ang: 0,   spd:  0.036, flash: 0 },
+            { x: tpW * 0.86, y: tpH * 0.55, len: 28, ang: 1.2, spd: -0.036, flash: 0 }
+          ];
+          st.bells = [
+            { x: tpW * 0.50, y: tpH * 0.085, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 0.7 },
+            { x: tpW * 0.12, y: tpH * 0.35,  r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.88, y: tpH * 0.35,  r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 2 }
+          ];
+        } else {
+          st.bumpers = [
+            { x: tpW * 0.14, y: tpH * 0.62, bx: tpW * 0.14, r: 21, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'mushroom' },
+            { x: tpW * 0.86, y: tpH * 0.62, bx: tpW * 0.86, r: 21, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'clover' }
+          ];
+          st.pins = [
+            { x: tpW * 0.18, y: tpH * 0.45, r: 6.5, flash: 0 },
+            { x: tpW * 0.82, y: tpH * 0.45, r: 6.5, flash: 0 }
+          ];
+          st.bells = [
+            { x: tpW * 0.50, y: tpH * 0.085, r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 0.7 },
+            { x: tpW * 0.12, y: tpH * 0.35,  r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.88, y: tpH * 0.35,  r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 1.5 }
+          ];
+        }
+        if ($('tp-feedback')) $('tp-feedback').textContent = `${TP_STAGE_NAMES[st.idx]} ｜ 端の反射＆スズで高得点！`;
+        if (speak) tpSpeak(item.base);
+      }
+
+      function tpShowRoundCard(data) {
+        const rc = $('tp-round-card'); if (!rc || !tpState) return;
+        const rowsHtml = data.ok ? `
+          <div class="tp-rb-rows">
+            <div class="tp-rb-row"><span>🎯 基本ヒット</span><span>+100</span></div>
+            <div class="tp-rb-row"><span>🪵 反射ボーナス（${data.bounces}回）</span><span style="color:#c2410c;">×${data.mult}</span></div>
+            ${data.bellPts > 0 ? `<div class="tp-rb-row"><span>🔔 スズボーナス</span><span style="color:#b45309;">+${data.bellPts}</span></div>` : ''}
+            ${data.comboPts > 0 ? `<div class="tp-rb-row"><span>🔥 ${data.combo}連続コンボ</span><span style="color:#e11d48;">+${data.comboPts}</span></div>` : ''}
+          </div>
+          <div class="tp-rb-total">合計 +${data.total} pts!</div>
+        ` : `
+          <div class="tp-rb-rows">
+            <div class="tp-rb-row"><span>💨 ハズレ木札</span><span style="color:#be123c;">0 pts</span></div>
+            ${data.bellPts > 0 ? `<div class="tp-rb-row"><span>🔔 とちゅうのスズ</span><span style="color:#b45309;">+${data.bellPts}</span></div>` : ''}
+          </div>
+          <div class="tp-rb-total" style="color:#be123c;">${data.bellPts > 0 ? `+${data.bellPts} pts` : '0 pts'}</div>
+        `;
+        rc.innerHTML = `
+          <div class="tp-round-box">
+            <p class="tp-rb-head" style="color:${data.ok ? '#15803d' : '#be123c'};">${data.ok ? '🎉 ナイスショット！' : '💥 ボヨ〜ン！ハズレ…'}</p>
+            <div class="tp-rb-verb">${data.base} → <span style="color:#c2410c;">${data.past}</span></div>
+            ${rowsHtml}
+            <p class="tp-rb-tap">👆 タップでつぎの問題へ ▶</p>
+          </div>`;
+        rc.classList.remove('hidden');
+        const adv = () => {
+          if (!tpState || tpState.finished) return;
+          rc.onclick = null;
+          if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+          tpState.idx += 1; tpSetupRound(true);
+        };
+        rc.onclick = adv;
+        tpNextTimer = setTimeout(adv, data.ok ? 2400 : 2600);
+      }
+
+      function tpFinishGame() {
+        const st = tpState; if (!st) return;
+        st.finished = true;
+        if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
+        if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
+        const fs = getFarmState(), today = getTodayKey();
+        if (!fs.travelerToy25d) fs.travelerToy25d = { step: 4, bestScore: 0, playedDate: '', guideSeen: true };
+        const isNew = st.score > (fs.travelerToy25d.bestScore || 0);
+        if (isNew) { fs.travelerToy25d.bestScore = st.score; if ($('tp-best-pill')) $('tp-best-pill').textContent = `🏆 ${st.score}`; }
+        let dailyBonus = false;
+        if (st.correct >= 1 && fs.travelerToy25d.playedDate !== today) {
+          fs.travelerToy25d.playedDate = today;
+          fs.coins = (fs.coins || 0) + 25;
+          fs.friendship = (fs.friendship || 0) + 1;
+          dailyBonus = true;
+        }
+        saveState();
+        if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
+
+        const titleBadge = st.maxBounce >= 3 ? '🌈 伝説のパチンコ名人！' : (st.maxBounce >= 2 ? '🔔 木釘反射マスター！' : (st.maxBounce >= 1 ? '🪵 カベカン上手！' : '🌰 ナイスショット！'));
+        const ov = $('tp-clear-ov');
+        if (ov) {
+          ov.innerHTML = `
+            <div style="font-size:52px; line-height:1;">${isNew ? '🏆' : '🪵'}</div>
+            <div style="padding:4px 14px; border-radius:999px; background:#fef3c7; border:2px solid #b45309; color:#6b3e19; font-size:12px; font-weight:900;">${titleBadge}</div>
+            <div style="font-size:21px; font-weight:900; color:#4a2b13;">${st.correct} / 5 命中！</div>
+            <div style="font-size:20px; font-weight:900; color:#b45309;">Score ${st.score} pts</div>
+            <div style="font-size:12px; font-weight:800; color:#2d6a4f;">さいだい反射：${st.maxBounce}回</div>
+            ${dailyBonus ? '<span style="padding:4px 13px; border-radius:999px; background:#dcfce7; border:1.5px solid #15803d; color:#14532d; font-size:11.5px; font-weight:900;">🎁 きょうのごほうび ＋25🪙＆❤️＋1</span>' : ''}
+            ${isNew ? '<span style="padding:4px 13px; border-radius:999px; background:#d97706; color:#fff; font-size:11.5px; font-weight:900;">🏆 NEW BEST!</span>' : ''}
+            <div class="tp-clear-actions">
+              <button id="btn-tp-again" type="button" class="tp-clear-btn">🪵 もう1回あそぶ！</button>
+              <button id="btn-tp-clear-dict" type="button" class="tp-clear-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" fill="#f7ebd2" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" fill="#eed6a8" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 8h2.5M7.5 11.5h2.5M14 8h2.5M14 11.5h2.5" stroke="#9c6a38" stroke-width="1.6" stroke-linecap="round"/></svg><span>きのうことば図鑑（30語）</span></button>
+              <button id="btn-tp-clear-back" type="button" class="tp-clear-btn-sec" style="background:#f5e6c8;">🏡 牧場へもどる</button>
+            </div>`;
+          ov.classList.remove('hidden');
+          if ($('btn-tp-again')) $('btn-tp-again').onclick = () => openTravelerPachinkoGame(false);
+          if ($('btn-tp-clear-dict')) $('btn-tp-clear-dict').onclick = () => { tpTone('tick', 0.7); tpOpenDict(); };
+          if ($('btn-tp-clear-back')) $('btn-tp-clear-back').onclick = closeTravelerPachinkoGame;
+        }
+        tpSpeak('Awesome! Great shot!');
+      }
+
+      function tpSpawnChips(x, y, cols, n, isWood) {
+        if (!tpState) return;
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + Math.random() * 0.5, spd = 2.6 + Math.random() * 6.0;
+          tpState.shards.push({
+            x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - (isWood ? 1.8 : 0.6),
+            rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.28,
+            r: 4 + Math.random() * 5, life: 44 + Math.floor(Math.random() * 14), max: 58,
+            col: cols[i % cols.length], wood: isWood && i % 2 === 0, grav: isWood ? 0.14 : 0.04
+          });
+        }
+      }
+      function tpSpawnR(x, y, maxR, col, lw) { if (tpState) tpState.rings.push({ x, y, r: 10, maxR, col, lw: lw || 3.5, life: 22, max: 22 }); }
+      function tpSpawnPop(x, y, txt, col, sz) { if (tpState) tpState.popups.push({ x, y, txt, col, sz: sz || 15.5, life: 60, max: 60 }); }
+
+      function tpRegBounce(x, y, kind) {
+        const b = tpState.ball; b.bounces += 1; b.squash = 1.0;
+        if (b.bounces > tpState.maxBounce) tpState.maxBounce = b.bounces;
+        const ri = tpGetRicochet(b.bounces);
+        tpTone(kind === 'wood' ? 'wood' : (kind === 'pin' ? 'pin' : 'peg'), b.bounces);
+        tpSpawnR(x, y, 34 + b.bounces * 7, ri.color, 3.5);
+        tpSpawnChips(x, y, ['#e7c68c', '#82b366', '#f59e0b'], 6, false);
+        tpSpawnPop(Math.max(70, Math.min(tpW - 70, x)), Math.max(40, y - 16), b.bounces <= 3 ? ri.label : `🌈 ${b.bounces}反射!!`, ri.color, 14.5);
+        const lm = $('tp-live-mult');
+        if (lm) {
+          lm.textContent = b.bounces <= 3 ? ri.label : `🌈 ${b.bounces}反射 ×3.0!!`;
+          lm.style.borderColor = ri.color; lm.style.color = ri.color;
+          lm.classList.remove('hidden'); lm.style.transform = 'translateX(-50%) scale(1.16)';
+          setTimeout(() => { if (lm) lm.style.transform = 'translateX(-50%) scale(1)'; }, 120);
+        }
+      }
+
+      function tpDrawNail(c, x, y, rad, glow) {
+        c.save();
+        c.fillStyle = 'rgba(54,30,10,0.28)'; c.beginPath(); c.arc(x + 1.2, y + 1.8, rad * 1.05, 0, Math.PI * 2); c.fill();
+        if (glow > 0) { c.shadowColor = '#fbbf24'; c.shadowBlur = 14; }
+        const r = rad * (1 + (glow || 0) * 0.22);
+        const ng = c.createRadialGradient(x - r * 0.34, y - r * 0.36, r * 0.08, x, y, r);
+        ng.addColorStop(0, '#fffbeb'); ng.addColorStop(0.32, glow > 0 ? '#fde047' : '#f3cf7a');
+        ng.addColorStop(0.75, glow > 0 ? '#f59e0b' : '#b88236'); ng.addColorStop(1, '#5e3914');
+        c.fillStyle = ng; c.strokeStyle = '#47280e'; c.lineWidth = 1.1;
+        c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); c.stroke(); c.shadowBlur = 0;
+        c.fillStyle = 'rgba(255,255,255,0.85)'; c.beginPath(); c.arc(x - r * 0.32, y - r * 0.32, Math.max(0.8, r * 0.22), 0, Math.PI * 2); c.fill();
+        c.restore();
+      }
+
+      function tpDraw() {
+        const st = tpState, cv = $('tp-sling-canvas'); if (!st || !cv) return;
+        const c = cv.getContext('2d');
+        c.save(); c.scale(tpDpr, tpDpr);
+        if (st.shake > 0) c.translate((Math.random() - 0.5) * st.shake * 2, (Math.random() - 0.5) * st.shake * 2);
+        if (tpBoardCache) c.drawImage(tpBoardCache, 0, 0, tpW, tpH);
+
+        const drawRail = (x, y, w, h, vert, flash) => {
+          c.save();
+          const g = vert ? c.createLinearGradient(x, y, x + w, y) : c.createLinearGradient(x, y, x, y + h);
+          if (flash > 0) { g.addColorStop(0, '#fef08a'); g.addColorStop(0.5, '#eab308'); g.addColorStop(1, '#a16207'); }
+          else { g.addColorStop(0, '#a26b3c'); g.addColorStop(0.45, '#7c4c26'); g.addColorStop(1, '#543015'); }
+          c.fillStyle = g; c.strokeStyle = '#3d210c'; c.lineWidth = 1.8;
+          c.beginPath(); c.roundRect(x, y, w, h, 4); c.fill(); c.stroke();
+          c.restore();
+        };
+        drawRail(5, 7, 12, tpH - 14, true, st.wf.l);
+        drawRail(tpW - 17, 7, 12, tpH - 14, true, st.wf.r);
+        drawRail(7, 5, tpW - 14, 12, false, st.wf.t);
+        const drawCorner = (cx, cy, sx, sy) => {
+          c.save(); c.translate(cx, cy); c.scale(sx, sy);
+          const bg = c.createLinearGradient(0, 0, 18, 18);
+          bg.addColorStop(0, '#f3d485'); bg.addColorStop(0.5, '#c7933e'); bg.addColorStop(1, '#7c5019');
+          c.fillStyle = bg; c.strokeStyle = '#47280e'; c.lineWidth = 1.3;
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(22, 0); c.lineTo(22, 10); c.lineTo(10, 10); c.lineTo(10, 22); c.lineTo(0, 22); c.closePath();
+          c.fill(); c.stroke(); c.restore();
+        };
+        drawCorner(5, 5, 1, 1); drawCorner(tpW - 5, 5, -1, 1);
+        [[11, 11], [tpW - 11, 11], [11, tpH * 0.36], [tpW - 11, tpH * 0.36], [11, tpH * 0.70], [tpW - 11, tpH * 0.70], [11, tpH - 12], [tpW - 11, tpH - 12]]
+          .forEach(([nx, ny]) => tpDrawNail(c, nx, ny, 3.4, 0));
+
+        st.pins.forEach((pn) => tpDrawNail(c, pn.x, pn.y, pn.r, pn.flash));
+        st.spinners.forEach((sp) => {
+          c.save(); c.translate(sp.x, sp.y); c.rotate(sp.ang);
+          c.fillStyle = 'rgba(54,30,10,0.22)'; c.beginPath(); c.roundRect(-sp.len + 2, -5.5, sp.len * 2, 14, 6); c.fill();
+          const pg = c.createLinearGradient(0, -7, 0, 7);
+          pg.addColorStop(0, sp.flash > 0 ? '#fde047' : '#e6bd82'); pg.addColorStop(0.5, sp.flash > 0 ? '#f59e0b' : '#b8763c'); pg.addColorStop(1, '#6e3f18');
+          c.fillStyle = pg; c.strokeStyle = '#45260d'; c.lineWidth = 1.9;
+          c.beginPath(); c.roundRect(-sp.len, -6.5, sp.len * 2, 13, 6.5); c.fill(); c.stroke();
+          tpDrawNail(c, 0, 0, 5.4, sp.flash); c.restore();
+        });
+        st.bells.forEach((bl) => {
+          c.save(); tpDrawNail(c, bl.x, bl.y - 23, 3.0, 0);
+          const sw = bl.swing > 0 ? Math.sin(bl.swing * 28) * bl.swing * 0.44 : Math.sin(st.tick * 0.055 + bl.ph) * 0.06;
+          c.translate(bl.x, bl.y - 21); c.rotate(sw);
+          c.strokeStyle = '#8f6438'; c.lineWidth = 1.6; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 10); c.stroke();
+          c.translate(0, 18);
+          if (bl.gold) {
+            const halo = c.createRadialGradient(0, 0, 4, 0, 0, 26);
+            halo.addColorStop(0, 'rgba(251,191,36,0.45)'); halo.addColorStop(1, 'rgba(251,191,36,0)');
+            c.fillStyle = halo; c.beginPath(); c.arc(0, 0, 26, 0, Math.PI * 2); c.fill();
+          }
+          c.fillStyle = '#6e4117'; c.beginPath(); c.arc(0, 10.5, 3.2, 0, Math.PI * 2); c.fill();
+          const bw = bl.gold ? 13.5 : 12, bg = c.createLinearGradient(-bw, -6, bw, 4);
+          if (bl.gold) { bg.addColorStop(0, '#fffbeb'); bg.addColorStop(0.28, '#fcd34d'); bg.addColorStop(0.68, '#d97706'); bg.addColorStop(1, '#78350f'); }
+          else { bg.addColorStop(0, '#fef9e7'); bg.addColorStop(0.30, '#e8c468'); bg.addColorStop(0.72, '#b88332'); bg.addColorStop(1, '#6b4316'); }
+          c.fillStyle = bg; c.strokeStyle = bl.gold ? '#78350f' : '#5e3814'; c.lineWidth = 1.8;
+          c.beginPath(); c.moveTo(0, -12); c.bezierCurveTo(bw * 0.72, -12, bw * 0.78, 1, bw, 8.5);
+          c.quadraticCurveTo(0, 11.5, -bw, 8.5); c.bezierCurveTo(-bw * 0.78, 1, -bw * 0.72, -12, 0, -12); c.closePath();
+          c.fill(); c.stroke();
+          c.font = '900 9.5px sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#3d1f07';
+          c.fillText(`+${bl.pts}`, 0.5, 2.5); c.restore();
+        });
+        st.bumpers.forEach((bp) => {
+          c.save(); const sc = 1 + Math.sin(bp.flash * Math.PI) * 0.22;
+          c.translate(bp.x, bp.y); c.scale(sc, sc);
+          c.fillStyle = 'rgba(54,30,10,0.24)'; c.beginPath(); c.ellipse(2.5, 5, bp.r * 0.96, bp.r * 0.88, 0, 0, Math.PI * 2); c.fill();
+          if (bp.kind === 'cotton') {
+            const cg = c.createRadialGradient(-bp.r * 0.25, -bp.r * 0.28, 3, 0, 0, bp.r * 1.15);
+            cg.addColorStop(0, '#ffffff'); cg.addColorStop(0.65, bp.flash > 0 ? '#fef3c7' : '#f7f1e1'); cg.addColorStop(1, '#dfd1b6');
+            c.fillStyle = cg; c.strokeStyle = '#8f6840'; c.lineWidth = 2.2;
+            c.beginPath(); c.arc(-bp.r * 0.42, 3, bp.r * 0.55, 0, Math.PI * 2); c.arc(bp.r * 0.42, 3, bp.r * 0.55, 0, Math.PI * 2); c.arc(0, -bp.r * 0.22, bp.r * 0.64, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.fillStyle = cg; c.beginPath(); c.ellipse(0, 1, bp.r * 0.72, bp.r * 0.50, 0, 0, Math.PI * 2); c.fill();
+            c.strokeStyle = 'rgba(130,82,38,0.38)'; c.lineWidth = 1.3; c.setLineDash([3.5, 3.5]);
+            c.beginPath(); c.ellipse(0, 1, bp.r * 0.60, bp.r * 0.41, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+            tpDrawNail(c, 0, -bp.r * 0.34, 2.8, bp.flash);
+          } else {
+            const r = bp.r, isClover = bp.kind === 'clover', img = isClover ? tpCloverImg : tpMushImg;
+            const barkG = c.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.4, 0, 0, r + 1.5);
+            barkG.addColorStop(0, bp.flash > 0 ? '#eab308' : (isClover ? '#6b4724' : '#7a4921')); barkG.addColorStop(1, '#3b1f0b');
+            c.fillStyle = barkG; c.strokeStyle = '#361b08'; c.lineWidth = 1.8;
+            c.beginPath(); c.arc(0, 0, r, 0, Math.PI * 2); c.fill(); c.stroke();
+            const innerG = c.createRadialGradient(-3, -3, 2, 0, 0, r - 3.6);
+            innerG.addColorStop(0, '#fffdf6'); innerG.addColorStop(0.78, isClover ? '#eef3dc' : '#f1dec0'); innerG.addColorStop(1, isClover ? '#d5dfb8' : '#d8b786');
+            c.fillStyle = innerG; c.beginPath(); c.arc(0, 0, r - 3.6, 0, Math.PI * 2); c.fill();
+            if (img) {
+              c.save(); c.beginPath(); c.arc(0, 0, r - 4.2, 0, Math.PI * 2); c.clip();
+              const pad = isClover ? 3.2 : 4.2; c.drawImage(img, -(r - pad), -(r - pad), (r - pad) * 2, (r - pad) * 2); c.restore();
+            } else tpDrawNail(c, 0, 0, 4.2, bp.flash);
+            c.fillStyle = '#5e8f48'; const mx = isClover ? r * 0.56 : -r * 0.56;
+            c.beginPath(); c.arc(mx, r * 0.64, 3.4, 0, Math.PI * 2); c.arc(mx * 0.62, r * 0.78, 2.7, 0, Math.PI * 2); c.fill();
+          }
+          c.restore();
+        });
+
+        st.splitHalves.forEach((h) => {
+          c.save(); c.globalAlpha = Math.max(0, h.life / 55); c.translate(h.x, h.y); c.rotate(h.rot);
+          c.fillStyle = h.col; c.strokeStyle = '#6e4220'; c.lineWidth = 2.6;
+          c.beginPath(); c.roundRect(-h.hw, -h.hh, h.hw * 2, h.hh * 2, 8); c.fill(); c.stroke(); c.restore();
+        });
+
+        st.targets.forEach((tg) => {
+          if (tg.hit === 'ok') return;
+          c.save(); tpDrawNail(c, tg.x, 11, 3.0, 0);
+          c.strokeStyle = '#9c7143'; c.lineWidth = 1.9; c.beginPath(); c.moveTo(tg.x, 12); c.lineTo(tg.x, tg.y - tg.hh + 2); c.stroke();
+          const wx = 1 + Math.sin(tg.wobble * 24) * tg.wobble * 0.16, wy = 1 - Math.sin(tg.wobble * 24) * tg.wobble * 0.13;
+          c.translate(tg.x, tg.y); c.rotate(tg.tilt); c.scale(wx, wy);
+          c.fillStyle = 'rgba(52,28,10,0.22)'; c.beginPath(); c.roundRect(-tg.hw + 3, -tg.hh + 6, tg.hw * 2, tg.hh * 2, 11); c.fill();
+          let topCol = '#fffdf7', botCol = '#f4e4c2', bdCol = '#744622', txtCol = '#361e0c';
+          if (tg.hit === 'ng') { topCol = '#fff1f2'; botCol = '#fecdd3'; bdCol = '#be123c'; txtCol = '#881337'; }
+          else if (tg.hit === 'rev') { topCol = '#f0fdf4'; botCol = '#bbf7d0'; bdCol = '#15803d'; txtCol = '#14532d'; }
+          const pg = c.createLinearGradient(0, -tg.hh, 0, tg.hh); pg.addColorStop(0, topCol); pg.addColorStop(1, botCol);
+          c.fillStyle = pg; c.strokeStyle = bdCol; c.lineWidth = 3.2;
+          c.beginPath(); c.roundRect(-tg.hw, -tg.hh, tg.hw * 2, tg.hh * 2, 11); c.fill(); c.stroke();
+          c.strokeStyle = 'rgba(116,70,34,0.22)'; c.lineWidth = 1.2;
+          c.beginPath(); c.roundRect(-tg.hw + 4.5, -tg.hh + 4.5, tg.hw * 2 - 9, tg.hh * 2 - 9, 7.5); c.stroke();
+          tpDrawNail(c, 0, -tg.hh + 5.5, 2.7, 0);
+          c.font = '900 16.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txtCol;
+          c.fillText(tg.word, 0, 3.5); c.restore();
+        });
+
+        const b = st.ball, forkL = { x: tpLaunchX - 33, y: tpLaunchY - 7 }, forkR = { x: tpLaunchX + 33, y: tpLaunchY - 7 };
+        let dbx = b.x, dby = b.y, pp = 0;
+        if (st.pull.active && b.state === 'ready') {
+          const dx = st.pull.sx - st.pull.cx, dy = st.pull.sy - st.pull.cy, dist = Math.hypot(dx, dy);
+          pp = Math.min(dist, 125) / 125;
+          if (dist > 4) { dbx = tpLaunchX - (dx / dist) * Math.min(dist * 0.44, 46); dby = tpLaunchY - (dy / dist) * Math.min(dist * 0.44, 46); }
+          if (dist >= 20) {
+            let px = tpLaunchX, py = tpLaunchY, vx = (dx / dist) * 14, vy = (dy / dist) * 14, sb = 0, post = 0;
+            const maxDots = Math.floor(15 + pp * 15);
+            for (let d = 1; d <= maxDots; d++) {
+              for (let s = 0; s < 2; s++) {
+                px += vx * 0.5; py += vy * 0.5;
+                if (px - b.r < 17) { px = 17 + b.r; vx = Math.abs(vx); sb += 1; } else if (px + b.r > tpW - 17) { px = tpW - 17 - b.r; vx = -Math.abs(vx); sb += 1; }
+                if (py - b.r < 17) { py = 17 + b.r; vy = Math.abs(vy); sb += 1; }
+                for (const bp of st.bumpers) {
+                  const dB = Math.hypot(px - bp.x, py - bp.y);
+                  if (dB < b.r + bp.r && dB > 0.001) {
+                    const nx = (px - bp.x) / dB, ny = (py - bp.y) / dB;
+                    px = bp.x + nx * (b.r + bp.r + 1); py = bp.y + ny * (b.r + bp.r + 1);
+                    const dot = vx * nx + vy * ny; if (dot < 0) { vx -= 2 * dot * nx; vy -= 2 * dot * ny; sb += 1; }
+                  }
+                }
+              }
+              if (sb >= 2) break; if (sb === 1 && ++post > 9) break;
+              c.save(); c.globalAlpha = sb === 1 ? Math.max(0.28, 1 - post / 10) : 0.88;
+              c.fillStyle = sb === 1 ? '#d97706' : '#fffdf7'; c.strokeStyle = sb === 1 ? '#78350f' : 'rgba(92,54,24,0.45)'; c.lineWidth = 1.2;
+              c.beginPath(); c.arc(px, py, sb === 1 ? 4.2 : 3.4, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+            }
+          }
+        }
+
+        c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+        c.strokeStyle = '#47280f'; c.lineWidth = 15;
+        c.beginPath(); c.moveTo(tpLaunchX, tpH - 5); c.lineTo(tpLaunchX, tpLaunchY + 25);
+        c.quadraticCurveTo(tpLaunchX - 4, tpLaunchY + 7, forkL.x, forkL.y);
+        c.moveTo(tpLaunchX, tpLaunchY + 25); c.quadraticCurveTo(tpLaunchX + 4, tpLaunchY + 7, forkR.x, forkR.y); c.stroke();
+        c.strokeStyle = '#8c572d'; c.lineWidth = 10.5; c.stroke();
+        c.strokeStyle = '#d4a362'; c.lineWidth = 4.2;
+        c.beginPath(); c.moveTo(forkL.x - 4.5, forkL.y + 3); c.lineTo(forkL.x + 4.5, forkL.y + 3);
+        c.moveTo(forkR.x - 4.5, forkR.y + 3); c.lineTo(forkR.x + 4.5, forkR.y + 3);
+        c.moveTo(tpLaunchX - 5.5, tpH - 22); c.lineTo(tpLaunchX + 5.5, tpH - 20);
+        c.moveTo(tpLaunchX - 5.5, tpH - 14); c.lineTo(tpLaunchX + 5.5, tpH - 12); c.stroke(); c.restore();
+
+        if (b.state === 'ready' || st.bandSnap > 0) {
+          const bxBand = b.state === 'ready' ? dbx : tpLaunchX, byBand = b.state === 'ready' ? dby : tpLaunchY + Math.sin(st.bandSnap * 26) * st.bandSnap * 14;
+          c.strokeStyle = '#573113'; c.lineWidth = 6.2 - pp * 1.4; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(forkL.x, forkL.y + 2); c.lineTo(bxBand, byBand); c.lineTo(forkR.x, forkR.y + 2); c.stroke();
+          c.strokeStyle = pp > 0.72 ? '#e08e24' : '#cf974c'; c.lineWidth = 3.2 - pp * 0.7; c.stroke();
+        }
+
+        b.trail.forEach((tp, idx) => {
+          const f = idx / b.trail.length;
+          c.fillStyle = tp.bounces >= 3 ? `hsla(${(st.tick * 12 + idx * 24) % 360},82%,56%,${f * 0.42})`
+            : (tp.bounces === 2 ? `rgba(194,88,12,${f * 0.34})` : (tp.bounces === 1 ? `rgba(45,106,79,${f * 0.34})` : `rgba(255,250,238,${f * 0.44})`));
+          c.beginPath(); c.arc(tp.x, tp.y, b.r * (0.26 + f * 0.48), 0, Math.PI * 2); c.fill();
+        });
+
+        if (b.state !== 'done') {
+          const ri = tpGetRicochet(b.bounces);
+          c.save(); c.translate(dbx, dby);
+          const sq = 1 + Math.sin(b.squash * Math.PI) * 0.18; c.scale(sq, 2 - sq);
+          if (b.bounces >= 1) { c.shadowColor = b.bounces >= 3 ? `hsl(${(st.tick * 14) % 360},90%,58%)` : ri.color; c.shadowBlur = 14; }
+          c.rotate(b.state === 'flying' ? b.spin * 0.35 : 0);
+          const ag = c.createRadialGradient(-b.r * 0.28, -b.r * 0.05, 2, 0, 3, b.r * 0.95);
+          if (b.bounces >= 2) { ag.addColorStop(0, '#fef08a'); ag.addColorStop(0.45, '#f59e0b'); ag.addColorStop(1, '#92400e'); }
+          else { ag.addColorStop(0, '#e3a864'); ag.addColorStop(0.52, '#b3672b'); ag.addColorStop(1, '#633412'); }
+          c.fillStyle = ag; c.strokeStyle = '#47260d'; c.lineWidth = 2.2;
+          c.beginPath(); c.ellipse(0, 3, b.r * 0.76, b.r * 0.86, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.shadowBlur = 0;
+          const capG = c.createLinearGradient(0, -b.r * 0.78, 0, -b.r * 0.18); capG.addColorStop(0, '#854e24'); capG.addColorStop(1, '#4f2b10');
+          c.fillStyle = capG; c.strokeStyle = '#3b1e0a'; c.lineWidth = 2;
+          c.beginPath(); c.ellipse(0, -b.r * 0.34, b.r * 0.84, b.r * 0.39, 0, Math.PI, Math.PI * 2); c.closePath(); c.fill(); c.stroke();
+          c.strokeStyle = '#47260d'; c.lineWidth = 2.6; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(0, -b.r * 0.72); c.quadraticCurveTo(1, -b.r * 0.90, 3, -b.r * 0.98); c.stroke();
+          c.fillStyle = 'rgba(255,252,240,0.56)'; c.beginPath(); c.ellipse(-b.r * 0.27, 2.5, b.r * 0.15, b.r * 0.35, -0.25, 0, Math.PI * 2); c.fill();
+          c.restore();
+
+          if (b.state === 'ready' && !st.pull.active && st.idx === 0) {
+            const bob = dby + 37 + Math.sin(st.tick * 0.1) * 3;
+            c.save(); c.fillStyle = 'rgba(255,250,238,0.92)'; c.strokeStyle = '#9c6a38'; c.lineWidth = 1.6;
+            c.beginPath(); c.roundRect(dbx - 62, bob - 11, 124, 22, 11); c.fill(); c.stroke();
+            c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#593416';
+            c.fillText('↓ 下にひっぱってね', dbx, bob + 0.5); c.restore();
+          }
+        }
+
+        st.rings.forEach((r) => { c.globalAlpha = Math.max(0, r.life / r.max); c.strokeStyle = r.col; c.lineWidth = r.lw * (r.life / r.max); c.beginPath(); c.arc(r.x, r.y, r.r, 0, Math.PI * 2); c.stroke(); });
+        c.globalAlpha = 1;
+        st.shards.forEach((p) => {
+          c.save(); c.globalAlpha = Math.max(0, p.life / p.max); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col;
+          if (p.wood) { c.beginPath(); c.roundRect(-p.r, -p.r * 0.45, p.r * 2, p.r * 0.9, 2); c.fill(); }
+          else { c.beginPath(); c.ellipse(0, 0, p.r * 1.15, p.r * 0.55, 0, 0, Math.PI * 2); c.fill(); }
+          c.restore();
+        });
+        st.popups.forEach((p) => {
+          c.globalAlpha = Math.max(0, p.life / p.max);
+          c.font = `900 ${p.sz}px "Hiragino Maru Gothic ProN", sans-serif`; c.textAlign = 'center';
+          c.strokeStyle = '#fffdf7'; c.lineWidth = 4.2; c.strokeText(p.txt, p.x, p.y);
+          c.fillStyle = p.col; c.fillText(p.txt, p.x, p.y);
+        });
+        c.globalAlpha = 1;
+        if (st.flashAlpha > 0) { c.fillStyle = `rgba(255,252,242,${st.flashAlpha})`; c.fillRect(0, 0, tpW, tpH); }
+        c.restore();
+      }
+
+      function tpLoop() {
+        const st = tpState; if (!st || st.finished) return;
+        tpRaf = requestAnimationFrame(tpLoop);
+        if (st.hitstop > 0) { st.hitstop -= 1; tpDraw(); return; }
+        st.tick += 1;
+
+        if (st.displayScore < st.score) {
+          st.displayScore = Math.min(st.score, st.displayScore + Math.max(4, Math.ceil((st.score - st.displayScore) * 0.18)));
+          if ($('tp-score-tag')) $('tp-score-tag').textContent = `Score ${st.displayScore}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
+        }
+        if (st.shake > 0) st.shake = Math.max(0, st.shake - 0.85);
+        if (st.flashAlpha > 0) st.flashAlpha = Math.max(0, st.flashAlpha - 0.08);
+        if (st.bandSnap > 0) st.bandSnap = Math.max(0, st.bandSnap - 0.09);
+        st.wf.l = Math.max(0, st.wf.l - 0.07); st.wf.r = Math.max(0, st.wf.r - 0.07); st.wf.t = Math.max(0, st.wf.t - 0.07);
+
+        st.targets.forEach((tg, i) => {
+          if (tg.wobble > 0) tg.wobble = Math.max(0, tg.wobble - 0.10);
+          if (tg.hit === 'idle') {
+            tg.y = tg.by + Math.sin(st.tick * 0.045 + i * 1.7) * 4;
+            tg.tilt = Math.sin(st.tick * 0.04 + i * 2.1) * 0.065;
+            if (tg.amp > 0) tg.x = Math.max(tg.hw + 22, Math.min(tpW - tg.hw - 22, tg.bx + Math.sin(st.tick * tg.spd + tg.ph) * tg.amp));
+          }
+        });
+        st.splitHalves.forEach((h) => { h.x += h.vx; h.y += h.vy; h.vy += 0.28; h.rot += h.vrot; h.life -= 1; });
+        st.splitHalves = st.splitHalves.filter((h) => h.life > 0);
+        st.bumpers.forEach((bp) => { if (bp.flash > 0) bp.flash = Math.max(0, bp.flash - 0.08); });
+        st.pins.forEach((pn) => { if (pn.flash > 0) pn.flash = Math.max(0, pn.flash - 0.1); });
+        st.spinners.forEach((sp) => { sp.ang += sp.spd; if (sp.flash > 0) sp.flash = Math.max(0, sp.flash - 0.1); });
+        st.bells.forEach((bl) => { if (bl.swing > 0) bl.swing = Math.max(0, bl.swing - 0.035); if (bl.cd > 0) bl.cd -= 1; });
+
+        const b = st.ball;
+        if (b.squash > 0) b.squash = Math.max(0, b.squash - 0.12);
+        if (b.state === 'flying' || b.state === 'bounced') {
+          b.trail.push({ x: b.x, y: b.y, bounces: b.bounces });
+          if (b.trail.length > 16) b.trail.shift();
+          for (let sub = 0; sub < 2; sub++) {
+            b.x += b.vx * 0.5; b.y += b.vy * 0.5;
+            if (b.x - b.r < 17) { b.x = 17 + b.r; b.vx = Math.abs(b.vx) * 0.96; st.wf.l = 1; if (b.state === 'flying') tpRegBounce(17, b.y, 'wood'); }
+            if (b.x + b.r > tpW - 17) { b.x = tpW - 17 - b.r; b.vx = -Math.abs(b.vx) * 0.96; st.wf.r = 1; if (b.state === 'flying') tpRegBounce(tpW - 17, b.y, 'wood'); }
+            if (b.y - b.r < 17) { b.y = 17 + b.r; b.vy = Math.abs(b.vy) * 0.96; st.wf.t = 1; if (b.state === 'flying') tpRegBounce(b.x, 17, 'wood'); }
+            if (b.y + b.r > tpH - 17) { b.y = tpH - 17 - b.r; b.vy = -Math.abs(b.vy) * 0.96; if (b.state === 'flying') tpRegBounce(b.x, tpH - 17, 'wood'); }
+
+            for (const bp of st.bumpers) {
+              const dxB = b.x - bp.x, dyB = b.y - bp.y, dB = Math.hypot(dxB, dyB), minD = b.r + bp.r;
+              if (dB < minD && dB > 0.001) {
+                const nx = dxB / dB, ny = dyB / dB;
+                b.x = bp.x + nx * (minD + 1); b.y = bp.y + ny * (minD + 1);
+                const dot = b.vx * nx + b.vy * ny;
+                if (dot < 0) {
+                  b.vx = (b.vx - 2 * dot * nx) * 1.06; b.vy = (b.vy - 2 * dot * ny) * 1.06;
+                  const sN = Math.hypot(b.vx, b.vy); if (sN > 25) { b.vx = (b.vx / sN) * 25; b.vy = (b.vy / sN) * 25; }
+                  bp.flash = 1; if (b.state === 'flying') tpRegBounce(bp.x + nx * bp.r, bp.y + ny * bp.r, 'peg');
+                }
+              }
+            }
+            for (const pn of st.pins) {
+              const dxP = b.x - pn.x, dyP = b.y - pn.y, dP = Math.hypot(dxP, dyP), minD = b.r + pn.r;
+              if (dP < minD && dP > 0.001) {
+                const nx = dxP / dP, ny = dyP / dP;
+                b.x = pn.x + nx * (minD + 0.8); b.y = pn.y + ny * (minD + 0.8);
+                const dot = b.vx * nx + b.vy * ny;
+                if (dot < 0) {
+                  b.vx = (b.vx - 2 * dot * nx) * 1.03; b.vy = (b.vy - 2 * dot * ny) * 1.03;
+                  pn.flash = 1; if (b.state === 'flying') tpRegBounce(pn.x, pn.y, 'pin');
+                }
+              }
+            }
+            for (const sp of st.spinners) {
+              const cosA = Math.cos(sp.ang), sinA = Math.sin(sp.ang);
+              const relX = b.x - sp.x, relY = b.y - sp.y;
+              const cl = Math.max(-sp.len, Math.min(sp.len, relX * cosA + relY * sinA));
+              const cX = sp.x + cl * cosA, cY = sp.y + cl * sinA;
+              const dxS = b.x - cX, dyS = b.y - cY, dS = Math.hypot(dxS, dyS), padR = 7 + b.r;
+              if (dS < padR && dS > 0.001) {
+                const nx = dxS / dS, ny = dyS / dS;
+                b.x = cX + nx * (padR + 1.2); b.y = cY + ny * (padR + 1.2);
+                const dot = b.vx * nx + b.vy * ny;
+                if (dot < 0) {
+                  b.vx = (b.vx - 2 * dot * nx) * 1.08 + (-sinA * sp.spd * cl * 0.45);
+                  b.vy = (b.vy - 2 * dot * ny) * 1.08 + (cosA * sp.spd * cl * 0.45);
+                  sp.flash = 1; if (b.state === 'flying') tpRegBounce(cX, cY, 'wood');
+                }
+              }
+            }
+            if (b.state === 'flying') {
+              for (const bl of st.bells) {
+                if (bl.cd <= 0 && Math.hypot(b.x - bl.x, b.y - bl.y) < b.r + bl.r) {
+                  bl.cd = 28; bl.swing = 1.0; st.score += bl.pts; st.roundBellPts += bl.pts;
+                  tpTone('bell', bl.gold);
+                  tpSpawnR(bl.x, bl.y, bl.gold ? 52 : 38, bl.gold ? '#d97706' : '#b45309', 3.5);
+                  tpSpawnPop(bl.x, bl.y - 16, bl.gold ? `🌟 金スズ +${bl.pts}!` : `🔔 チリン +${bl.pts}!`, bl.gold ? '#c2410c' : '#b45309', 15);
+                }
+              }
+            }
+            if (b.state === 'flying' && !st.locked) {
+              for (const tg of st.targets) {
+                const cx = Math.max(tg.x - tg.hw, Math.min(b.x, tg.x + tg.hw));
+                const cy = Math.max(tg.y - tg.hh, Math.min(b.y, tg.y + tg.hh));
+                if (Math.hypot(b.x - cx, b.y - cy) < b.r) {
+                  st.locked = true;
+                  const item = st.deck[st.idx];
+                  if (tg.ok) {
+                    tg.hit = 'ok'; b.state = 'done';
+                    st.hitstop = b.bounces >= 2 ? 8 : 5; st.shake = b.bounces >= 2 ? 12 : 8; st.flashAlpha = b.bounces >= 2 ? 0.35 : 0.18;
+                    st.correct += 1; st.combo += 1;
+                    st.splitHalves.push(
+                      { x: tg.x - 16, y: tg.y, vx: -3.2, vy: -3.5, rot: -0.1, vrot: -0.12, hw: tg.hw * 0.52, hh: tg.hh, life: 55, col: '#fbf0d4' },
+                      { x: tg.x + 16, y: tg.y, vx:  3.2, vy: -3.2, rot:  0.1, vrot:  0.13, hw: tg.hw * 0.52, hh: tg.hh, life: 55, col: '#fbf0d4' }
+                    );
+                    const ri = tpGetRicochet(b.bounces), baseMultPts = Math.round(100 * ri.mult), comboPts = Math.max(0, st.combo - 1) * 20;
+                    const shotPts = baseMultPts + comboPts;
+                    st.score += shotPts;
+                    tpTone('win'); tpSpeak(item.past);
+                    tpSpawnR(tg.x, tg.y, 76, '#15803d', 5);
+                    tpSpawnChips(tg.x, tg.y, ['#e7c68c', '#c88c4b', '#82b366', '#f59e0b'], 22, true);
+                    tpShowRoundCard({ ok: true, base: item.base, past: item.past, bounces: b.bounces, mult: ri.mult, bellPts: st.roundBellPts, combo: st.combo, comboPts, total: shotPts + st.roundBellPts });
+                  } else {
+                    tg.hit = 'ng'; tg.wobble = 1.0; b.state = 'bounced'; b.vx *= -0.5; b.vy = Math.abs(b.vy) * 0.55 + 4;
+                    st.combo = 0; st.shake = 7; tpTone('miss'); tpSpeak(item.past);
+                    st.targets.forEach((o) => { if (o.ok) o.hit = 'rev'; });
+                    tpShowRoundCard({ ok: false, base: item.base, past: item.past, bellPts: st.roundBellPts });
+                  }
+                  break;
+                }
+              }
+            }
+          }
+          b.vx *= 0.992; b.vy *= 0.992; b.spin += Math.hypot(b.vx, b.vy) * 0.05;
+          if (b.state === 'flying' && Math.hypot(b.vx, b.vy) < 1.15) {
+            b.state = 'ready'; b.x = tpLaunchX; b.y = tpLaunchY; b.vx = 0; b.vy = 0; b.bounces = 0; b.trail = [];
+            if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
+            if ($('tp-feedback')) $('tp-feedback').textContent = 'もうちょっと強く ゴムを引っ張ってみよう！';
+          }
+        }
+        st.rings.forEach((r) => { r.r += (r.maxR - r.r) * 0.22; r.life -= 1; }); st.rings = st.rings.filter((r) => r.life > 0);
+        st.shards.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += p.grav; p.rot += p.vrot; p.life -= 1; }); st.shards = st.shards.filter((p) => p.life > 0);
+        st.popups.forEach((p) => { p.y -= 0.72; p.life -= 1; }); st.popups = st.popups.filter((p) => p.life > 0);
+        tpDraw();
+      }
+
+      (() => {
+        const cv = $('tp-sling-canvas');
+        if (cv) {
+          const getPt = (ev) => {
+            const r = cv.getBoundingClientRect();
+            return { x: ((ev.clientX - r.left) / Math.max(1, r.width)) * tpW, y: ((ev.clientY - r.top) / Math.max(1, r.height)) * tpH };
+          };
+          cv.onpointerdown = (ev) => {
+            if (!tpState || tpState.finished || tpState.locked || tpState.ball.state !== 'ready') return;
+            ev.preventDefault(); const pt = getPt(ev);
+            tpState.pull = { active: true, pid: ev.pointerId, sx: pt.x, sy: pt.y, cx: pt.x, cy: pt.y, lastTickBin: 0 };
+            try { cv.setPointerCapture(ev.pointerId); } catch (_) {}
+          };
+          cv.onpointermove = (ev) => {
+            if (!tpState || !tpState.pull.active || ev.pointerId !== tpState.pull.pid) return;
+            ev.preventDefault(); const pt = getPt(ev);
+            tpState.pull.cx = pt.x; tpState.pull.cy = pt.y;
+            const d = Math.hypot(tpState.pull.sx - pt.x, tpState.pull.sy - pt.y), bin = Math.min(5, Math.floor(d / 24));
+            if (bin > tpState.pull.lastTickBin && bin >= 1) { tpTone('tick', bin / 5); tpState.pull.lastTickBin = bin; }
+            else if (bin < tpState.pull.lastTickBin) tpState.pull.lastTickBin = bin;
+          };
+          const rel = (ev) => {
+            if (!tpState || !tpState.pull.active || ev.pointerId !== tpState.pull.pid) return;
+            tpState.pull.active = false;
+            const dx = tpState.pull.sx - tpState.pull.cx, dy = tpState.pull.sy - tpState.pull.cy, d = Math.hypot(dx, dy);
+            if (d < 20) return;
+            const pwr = Math.min(d, 125) / 125, spd = 13.2 + pwr * 14.8;
+            tpState.ball.vx = (dx / d) * spd; tpState.ball.vy = (dy / d) * spd;
+            tpState.ball.state = 'flying'; tpState.ball.bounces = 0; tpState.ball.trail = []; tpState.bandSnap = 1.0;
+            tpSpawnR(tpLaunchX, tpLaunchY, 44, '#5c381c', 3); tpTone('launch');
+          };
+          cv.onpointerup = rel; cv.onpointercancel = rel;
+        }
+        if ($('btn-tp-speak')) $('btn-tp-speak').onclick = () => tpState && tpState.curEn && tpSpeak(tpState.curEn);
+        if ($('btn-tp-guide')) $('btn-tp-guide').onclick = () => tpOpenGuide(null);
+        if ($('btn-tp-reset')) $('btn-tp-reset').onclick = () => openTravelerPachinkoGame(false);
+        if ($('btn-tp-close')) $('btn-tp-close').onclick = closeTravelerPachinkoGame;
+        if ($('btn-tp-dict-close')) $('btn-tp-dict-close').onclick = () => { tpTone('tick', 0.4); if ($('tp-dict-ov')) $('tp-dict-ov').classList.add('hidden'); };
+        if ($('tp-dict-tabs')) {
+          $('tp-dict-tabs').onclick = (ev) => {
+            const btn = ev.target.closest('.tp-dict-tab'); if (!btn) return;
+            tpTone('tick', 0.5); tpDictFilter = btn.dataset.f;
+            document.querySelectorAll('#tp-dict-tabs .tp-dict-tab').forEach((t) => t.classList.toggle('on', t === btn));
+            tpRenderDict();
+          };
+        }
+        if ($('tp-dict-list')) {
+          $('tp-dict-list').onclick = (ev) => {
+            const item = ev.target.closest('.tp-dict-item'); if (!item) return;
+            const v = TP_VERBS.find((x) => x.base === item.dataset.base); if (!v) return;
+            tpTone('tick', 0.65);
+            tpDictOpenBase = v.base;
+            tpRenderDict();
+            tpSpeak(`${v.past}. ${v.exEn}`);
+          };
+        }
+        window.addEventListener('resize', () => {
+          if ($('modal-traveler-pachinko') && !$('modal-traveler-pachinko').classList.contains('hidden')) tpResize();
+        });
       })();
 
     })();
