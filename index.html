@@ -768,7 +768,7 @@
     #f25-btn-inspect:active { transform: scale(0.95); }
     #f25-btn-act { pointer-events: auto; background: linear-gradient(180deg,#fb923c,#ea580c); color: #fff; border: 2px solid #fffdf6; border-radius: 999px; padding: 6px 14px; font-size: 11.5px; font-weight: 900; box-shadow: 0 4px 12px rgba(234,88,12,0.36); cursor: pointer; }
     #f25-btn-act:active { transform: scale(0.95); }
-    #f25-toast-pill { position: absolute; top: 94px; left: 50%; transform: translateX(-50%); z-index: 42; pointer-events: none; background: rgba(66,38,18,0.94); color: #fffdf6; border: 2px solid #f5d08a; border-radius: 16px; padding: 7px 14px; font-size: 11.5px; font-weight: 900; line-height: 1.4; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,0.28); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; max-width: 92%; min-width: 170px; }
+    #f25-toast-pill { position: absolute; top: 90px; left: 50%; transform: translateX(-50%); z-index: 42; pointer-events: none; background: rgba(58,32,14,0.96); color: #fffdf6; border: 2.5px solid #fbbf24; border-radius: 18px; padding: 9px 16px; font-size: 13.5px; font-weight: 900; line-height: 1.4; text-align: center; box-shadow: 0 8px 22px rgba(0,0,0,0.34); white-space: normal; word-break: keep-all; overflow-wrap: anywhere; max-width: 92%; min-width: 190px; }
     #f25-hide-tracker { pointer-events: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; background: rgba(255,253,244,0.92); border: 1.5px solid #c4b5fd; border-radius: 12px; padding: 3px 7px; box-shadow: 0 3px 10px rgba(91,33,182,0.14); max-width: 100%; }
     #f25-hide-tracker.hidden { display: none; }
     .f25-ht-lbl { font-size: 9.5px; font-weight: 900; color: #5b21b6; white-space: nowrap; }
@@ -3032,28 +3032,27 @@
     <!-- 🌾 World Farm Modal (Storybook Watercolor Isometric Farm: Clear -> Grow -> Cook -> Share) -->
     <div id="modal-world-farm" class="hidden fixed inset-0 z-[45] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-3">
       <div class="w-full max-w-md md:max-w-5xl h-[94dvh] max-h-[94dvh] flex flex-col rounded-[26px] overflow-hidden bg-[#FDF8EC] border-[3px] border-[#B68952] shadow-[0_20px_50px_rgba(45,28,12,0.45)] pop-in">
-        <!-- Carved Wooden Storybook Header -->
-        <div class="px-2.5 py-2 bg-gradient-to-b from-[#8F603C] via-[#7C5030] to-[#694125] text-[#FFF9EC] flex items-center justify-between gap-1.5 shrink-0 border-b-2 border-[#4F2F18] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="w-6 h-6 rounded-full bg-[#FFF6DF]/20 border border-[#FFE9B8]/35 flex items-center justify-center text-sm leading-none shrink-0 shadow-inner">🌾</span>
-            <h2 id="farm-modal-title" class="text-[13px] font-black tracking-tight drop-shadow-sm truncate">☁️ 雲の島</h2>
+        <!-- Carved Wooden Storybook Header (Slim & Full-Title Friendly) -->
+        <div class="px-2 sm:px-3 py-1.5 bg-gradient-to-b from-[#8F603C] via-[#7C5030] to-[#694125] text-[#FFF9EC] flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-1.5 gap-y-1 shrink-0 border-b-2 border-[#4F2F18] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
+          <div class="flex items-center gap-1 min-w-0 flex-1 basis-auto">
+            <h2 id="farm-modal-title" class="text-[12.5px] sm:text-[13px] font-black tracking-tight drop-shadow-sm leading-tight whitespace-nowrap">☁️ 雲の島</h2>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <span id="farm-coin-pill" class="px-2 py-0.5 rounded-full bg-gradient-to-b from-amber-300/35 to-amber-500/30 border border-amber-200/55 text-[#FFF8DC] text-[10.5px] font-black shadow-inner whitespace-nowrap">🪙 0</span>
-            <span id="farm-heart-pill" class="px-2 py-0.5 rounded-full bg-gradient-to-b from-rose-400/30 to-rose-600/25 border border-rose-200/40 text-[#FFF5F5] text-[10.5px] font-black shadow-inner whitespace-nowrap">❤️ 0</span>
-            <span id="farm-recipe-pill" class="px-2 py-0.5 rounded-full bg-gradient-to-b from-emerald-400/25 to-emerald-600/25 border border-emerald-200/40 text-[#ECFDF5] text-[10.5px] font-black shadow-inner whitespace-nowrap">📖 0/12</span>
-            <button id="btn-farm-bgm" type="button" aria-label="BGM" class="w-6 h-6 rounded-full bg-gradient-to-b from-emerald-200 to-emerald-400 border border-emerald-100 text-[#1F4A34] text-[11px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">🎵</button>
-            <button id="btn-farm-help" type="button" aria-label="あそびかた" class="w-6 h-6 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 border border-amber-100 text-[#5C3A1D] text-[11px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">?</button>
-            <button id="btn-close-world-farm" type="button" aria-label="Close" class="w-6 h-6 rounded-full bg-gradient-to-b from-[#FFFDF7] to-[#F2E1BE] border border-[#FFFDF7] text-[#6B4423] text-xs font-black flex items-center justify-center active:scale-95 transition shadow-sm">✕</button>
+          <div class="flex items-center gap-1 shrink-0 ml-auto">
+            <span id="farm-coin-pill" class="px-1.5 py-0.5 rounded-full bg-gradient-to-b from-amber-300/35 to-amber-500/30 border border-amber-200/55 text-[#FFF8DC] text-[10px] font-black shadow-inner whitespace-nowrap leading-none">🪙 0</span>
+            <span id="farm-heart-pill" class="px-1.5 py-0.5 rounded-full bg-gradient-to-b from-rose-400/30 to-rose-600/25 border border-rose-200/40 text-[#FFF5F5] text-[10px] font-black shadow-inner whitespace-nowrap leading-none">❤️ 0</span>
+            <span id="farm-recipe-pill" class="px-1.5 py-0.5 rounded-full bg-gradient-to-b from-emerald-400/25 to-emerald-600/25 border border-emerald-200/40 text-[#ECFDF5] text-[10px] font-black shadow-inner whitespace-nowrap leading-none">📖 0/12</span>
+            <button id="btn-farm-bgm" type="button" aria-label="BGM" class="w-6 h-6 rounded-full bg-gradient-to-b from-emerald-200 to-emerald-400 border border-emerald-100 text-[#1F4A34] text-[10.5px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">🎵</button>
+            <button id="btn-farm-help" type="button" aria-label="あそびかた" class="w-6 h-6 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 border border-amber-100 text-[#5C3A1D] text-[10.5px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">?</button>
+            <button id="btn-close-world-farm" type="button" aria-label="Close" class="w-6 h-6 rounded-full bg-gradient-to-b from-[#FFFDF7] to-[#F2E1BE] border border-[#FFFDF7] text-[#6B4423] text-[11px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">✕</button>
           </div>
         </div>
 
-        <!-- Tactile 3D Storybook 4-Tab Switcher -->
-        <div class="grid grid-cols-4 gap-1.5 bg-gradient-to-b from-[#F5E8CC] to-[#ECDCB8] px-2 py-1.5 border-b-2 border-[#D8BE8F] shrink-0">
-          <button id="btn-farm-tab-field" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[11px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
-          <button id="btn-farm-tab-cook" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
-          <button id="btn-farm-tab-recipes" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipes</button>
-          <button id="btn-farm-tab-shop" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🛒 Shop</button>
+        <!-- Tactile 3D Storybook 4-Tab Switcher (Slim) -->
+        <div class="grid grid-cols-4 gap-1 bg-gradient-to-b from-[#F5E8CC] to-[#ECDCB8] px-2 py-1 border-b-2 border-[#D8BE8F] shrink-0">
+          <button id="btn-farm-tab-field" type="button" class="py-1 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[10.5px] sm:text-[11px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
+          <button id="btn-farm-tab-cook" type="button" class="py-1 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10.5px] sm:text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
+          <button id="btn-farm-tab-recipes" type="button" class="py-1 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10.5px] sm:text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipes</button>
+          <button id="btn-farm-tab-shop" type="button" class="py-1 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10.5px] sm:text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🛒 Shop</button>
         </div>
 
         <!-- Main Scroll-Safe Body -->
@@ -3181,6 +3180,14 @@
                   <p id="farm-char-callout-text" class="font-black leading-snug" style="font-size:11.5px; color:#FFFDF7; margin:0;"></p>
                 </div>
               </div>
+
+              <!-- 💬 Auto-Fade Floating Farm Message Toast (replaces static bottom strip) -->
+              <div id="farm-bubble-toast" class="hidden pointer-events-none absolute left-2.5 right-2.5 bottom-3 z-[46] flex justify-center transition-all duration-300 opacity-0 translate-y-1.5" aria-live="polite">
+                <div class="inline-flex items-center gap-1.5 max-w-[92%] sm:max-w-md px-3 py-1.5 rounded-2xl bg-[#FFFDF5]/95 border-2 border-[#DEC293] shadow-[0_8px_22px_rgba(45,28,12,0.28)] backdrop-blur-sm">
+                  <span class="w-5 h-5 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-[11px] leading-none shrink-0">💬</span>
+                  <p id="farm-buddy-bubble" class="text-[11px] font-extrabold text-[#5A371E] leading-snug min-w-0 break-words"></p>
+                </div>
+              </div>
             </div>
 
             <!-- 🎓 Interactive First-Time Farm Tutorial Banner (Hands-on Step 1-3) -->
@@ -3190,14 +3197,6 @@
                 <p id="farm-tutorial-text" class="text-[11px] font-black text-amber-950 leading-tight truncate">🧹 草や石をタップして畑をつくろう！</p>
               </div>
               <button id="btn-farm-tutorial-skip" type="button" class="shrink-0 px-2 py-0.5 rounded-full bg-white/90 border border-amber-300 text-[9.5px] font-black text-amber-900 active:scale-95 whitespace-nowrap">Skip</button>
-            </div>
-
-            <!-- Storybook Parchment Dialogue Strip -->
-            <div class="px-2.5 py-1.5 bg-gradient-to-r from-[#FFFDF7] via-[#FFF8E6] to-[#FFFDF7] border-t-2 border-b border-[#DEC293] flex items-center gap-2 shrink-0">
-              <span class="w-5 h-5 rounded-full bg-amber-100 border border-amber-300 flex items-center justify-center text-[11px] leading-none shrink-0">💬</span>
-              <p id="farm-buddy-bubble" class="text-[11px] font-extrabold text-[#5A371E] leading-snug flex-1 min-w-0 break-words">
-                草や石をタップして、まっさらから畑を開拓しよう！
-              </p>
             </div>
 
             <!-- Compact Seed Pouch Dock (auto-shown only when near farm plots) -->
@@ -7396,7 +7395,7 @@
       }
 
       let speechPrimed = false;
-      function unlockSpeech() {
+      function unlockSpeech(skipPrimer = false) {
         getAudioCtx();
         try {
           if (!('speechSynthesis' in window)) return;
@@ -7407,10 +7406,12 @@
           // iPadOS / iOS Safari requires a synchronous speak() inside a direct tap to unlock TTS
           if (!speechPrimed) {
             speechPrimed = true;
-            const primer = new SpeechSynthesisUtterance('');
-            primer.volume = 0;
-            primer.lang = 'en-US';
-            window.speechSynthesis.speak(primer);
+            if (!skipPrimer) {
+              const primer = new SpeechSynthesisUtterance('');
+              primer.volume = 0;
+              primer.lang = 'en-US';
+              window.speechSynthesis.speak(primer);
+            }
           }
         } catch (e) {}
       }
@@ -11730,6 +11731,7 @@
 
       let profSpeechSeq = 0;
       let profSpeechSafetyTimer = null;
+      let activeProfUtterance = null;
 
       function speakProfessorJa(text, onEnd) {
         const seq = ++profSpeechSeq;
@@ -11742,6 +11744,7 @@
         const done = () => {
           if (finished || seq !== profSpeechSeq) return;
           finished = true;
+          activeProfUtterance = null;
           if (profSpeechSafetyTimer) {
             clearTimeout(profSpeechSafetyTimer);
             profSpeechSafetyTimer = null;
@@ -11752,12 +11755,31 @@
           done();
           return;
         }
-        const safetyMs = Math.max(2600, Math.min(11500, cleanText.length * 170 + 1400));
-        profSpeechSafetyTimer = setTimeout(done, safetyMs);
+        // Generous Japanese reading safety timer (kanji takes longer at 0.90x); extend while still speaking
+        const safetyMs = Math.max(5500, Math.min(28000, cleanText.length * 360 + 3500));
+        let safetyExtends = 0;
+        const onSafetyTimeout = () => {
+          if (finished || seq !== profSpeechSeq) return;
+          try {
+            if ('speechSynthesis' in window && window.speechSynthesis.speaking && safetyExtends < 3) {
+              safetyExtends++;
+              profSpeechSafetyTimer = setTimeout(onSafetyTimeout, 3000);
+              return;
+            }
+          } catch (_) {}
+          done();
+        };
+        profSpeechSafetyTimer = setTimeout(onSafetyTimeout, safetyMs);
         if (!('speechSynthesis' in window)) return;
         try {
-          window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+          if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+            window.speechSynthesis.cancel();
+          }
           const u = new SpeechSynthesisUtterance(cleanText);
+          activeProfUtterance = u;
           u.lang = 'ja-JP';
           const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
           const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
@@ -11770,7 +11792,20 @@
           }
           u.rate = 0.90;
           u.onend = done;
-          u.onerror = done;
+          u.onerror = (ev) => {
+            if (finished || seq !== profSpeechSeq) return;
+            const errType = ev && ev.error ? String(ev.error) : '';
+            // Do not auto-skip lines/screens if Safari cancels or interrupts TTS
+            if (errType === 'canceled' || errType === 'interrupted') {
+              finished = true;
+              activeProfUtterance = null;
+              if (profSpeechSafetyTimer) { clearTimeout(profSpeechSafetyTimer); profSpeechSafetyTimer = null; }
+              setProfVoiceWave(false);
+              if ($('prof-call-status-hint')) $('prof-call-status-hint').textContent = '💬 タップでつぎへすすめるよ';
+              return;
+            }
+            done();
+          };
           window.speechSynthesis.speak(u);
         } catch (e) {
           done();
@@ -12174,8 +12209,9 @@
         return `${m}:${s}`;
       }
 
-      function stopProfessorCallTimers() {
+      function stopProfessorCallTimers(skipSpeechCancel = false) {
         profSpeechSeq++;
+        activeProfUtterance = null;
         stopProfRepeatMic();
         if (profSpeechSafetyTimer) { clearTimeout(profSpeechSafetyTimer); profSpeechSafetyTimer = null; }
         if (profCallRingTimer) { clearInterval(profCallRingTimer); profCallRingTimer = null; }
@@ -12185,8 +12221,12 @@
         if (navigator.vibrate) {
           try { navigator.vibrate(0); } catch (_) {}
         }
-        if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
+        if (!skipSpeechCancel && 'speechSynthesis' in window) {
+          try {
+            if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+              window.speechSynthesis.cancel();
+            }
+          } catch (e) {}
         }
       }
 
@@ -12644,8 +12684,8 @@
           showProfessorIncomingScreen(unread[unread.length - 1]);
         } else {
           playSfx('call_connect');
-          unlockSpeech();
-          stopProfessorCallTimers();
+          unlockSpeech(true);
+          stopProfessorCallTimers(true);
           startProfCallDurationTimer();
           renderProfessorCallModal(null, true, 'recording');
         }
@@ -12700,8 +12740,8 @@
       if ($('btn-prof-answer')) {
         $('btn-prof-answer').addEventListener('click', () => {
           const targetId = pendingIncomingProfCall ? pendingIncomingProfCall.id : null;
-          stopProfessorCallTimers();
-          unlockSpeech();
+          stopProfessorCallTimers(true);
+          unlockSpeech(true);
           playSfx('call_connect');
           startProfCallDurationTimer();
           renderProfessorCallModal(targetId, true, 'live');
@@ -12744,15 +12784,15 @@
         if (profCallLineIdx >= profCallLines.length - 1) {
           if (activeProfOnePoint) {
             playSfx('tap');
-            unlockSpeech();
-            stopProfessorCallTimers();
+            unlockSpeech(true);
+            stopProfessorCallTimers(true);
             if (!profCallDurationTimer) startProfCallDurationTimer();
             showProfessorOnePointLesson();
           }
           return;
         }
         playSfx('tap');
-        unlockSpeech();
+        unlockSpeech(true);
         if (profCallNextLineTimer) { clearTimeout(profCallNextLineTimer); profCallNextLineTimer = null; }
         showProfessorCallLine(profCallLineIdx + 1, true);
       };
@@ -18303,8 +18343,39 @@
         }
       }
 
-      function setFarmBubble(msg) {
-        if ($('farm-buddy-bubble')) $('farm-buddy-bubble').textContent = msg;
+      let farmBubbleHideTimer = null;
+      let farmBubbleFadeTimer = null;
+      function setFarmBubble(msg, durationMs = 3400) {
+        const textEl = $('farm-buddy-bubble');
+        const toastWrap = $('farm-bubble-toast');
+        if (!textEl) return;
+        const cleanMsg = String(msg || '').trim();
+        textEl.textContent = cleanMsg;
+        if (!toastWrap) return;
+        clearTimeout(farmBubbleFadeTimer);
+        clearTimeout(farmBubbleHideTimer);
+        if (!cleanMsg) {
+          toastWrap.classList.add('opacity-0', 'translate-y-1.5', 'hidden');
+          toastWrap.classList.remove('opacity-100', 'translate-y-0');
+          return;
+        }
+        // Avoid showing a duplicate floating toast if the top 2.5D toast pill is already displaying the exact same message
+        const topPill = $('f25-toast-pill');
+        if (topPill && !topPill.classList.contains('hidden') && topPill.textContent.trim() === cleanMsg) {
+          return;
+        }
+        toastWrap.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          toastWrap.classList.remove('opacity-0', 'translate-y-1.5');
+          toastWrap.classList.add('opacity-100', 'translate-y-0');
+        });
+        farmBubbleFadeTimer = setTimeout(() => {
+          toastWrap.classList.remove('opacity-100', 'translate-y-0');
+          toastWrap.classList.add('opacity-0', 'translate-y-1.5');
+          farmBubbleHideTimer = setTimeout(() => {
+            toastWrap.classList.add('hidden');
+          }, 320);
+        }, Math.max(1600, durationMs));
       }
 
       let farmHarvestBursts = [];
@@ -18948,7 +19019,7 @@
         if (bgEl && !String(bgEl.getAttribute('src') || '').startsWith('data:image/')) {
           bgEl.src = WORLD_FARM_BG;
         }
-        if ($('farm-modal-title')) $('farm-modal-title').textContent = `${buddyName}の雲の島`;
+        if ($('farm-modal-title')) $('farm-modal-title').textContent = `☁️ ${buddyName}の雲の島`;
         if ($('farm-coin-pill')) $('farm-coin-pill').textContent = `🪙 ${fs.coins || 0}`;
         if ($('farm-heart-pill')) $('farm-heart-pill').textContent = `❤️ ${fs.friendship}`;
         const unlockedRecipes = getUnlockedFarmRecipes();
@@ -25899,6 +25970,46 @@
               }
             }
           }
+          if (!_isDecorNow && typeof hideGame !== 'undefined' && hideGame.active && hideGame.hiders.length) {
+            let tappedHider = null;
+            let bestTapScore = Infinity;
+            const rectH = renderer.domElement.getBoundingClientRect();
+            const tapPxX = ev.clientX - rectH.left;
+            const tapPxY = ev.clientY - rectH.top;
+            const projV = new THREE.Vector3();
+            for (let hi = 0; hi < hideGame.hiders.length; hi++) {
+              const h = hideGame.hiders[hi];
+              if (!h || h.found || !h.comp) continue;
+              const c = h.comp;
+              const distP = Math.hypot(player.x - c.x, player.z - c.z);
+              const hitTargets = [];
+              if (h.cloth && h.cloth.visible) hitTargets.push(h.cloth);
+              if (h.bush && h.bush.visible) hitTargets.push(h.bush);
+              if (c.obj && c.obj.sprite && c.obj.sprite.visible) hitTargets.push(c.obj.sprite);
+              let hit = false;
+              if (hitTargets.length && raycaster.intersectObjects(hitTargets, true).length > 0) {
+                hit = true;
+              } else if (hitTargets.length && distP <= 26.0) {
+                projV.set(c.x, getTerrainY(c.x, c.z) + 0.85, c.z).project(camera);
+                if (projV.z >= -1 && projV.z <= 1) {
+                  const sx = (projV.x * 0.5 + 0.5) * rectH.width;
+                  const sy = (-projV.y * 0.5 + 0.5) * rectH.height;
+                  const pxDist = Math.hypot(tapPxX - sx, tapPxY - sy);
+                  if (pxDist <= 56) hit = true;
+                }
+              }
+              if (hit && distP < bestTapScore) {
+                bestTapScore = distP;
+                tappedHider = h;
+              }
+            }
+            if (tappedHider) {
+              joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+              if (joyBase) { joyBase.classList.remove('dragging'); joyBase.classList.add('hidden'); }
+              catchHideBuddy(tappedHider);
+              return;
+            }
+          }
           if (_isDecorNow) {
             const tHits = raycaster.intersectObject(terrainMesh, false);
             if (tHits.length > 0) {
@@ -26291,6 +26402,8 @@
         chaser: null,
         endAt: 0,
         phaseEndAt: 0,
+        fleeGraceUntil: 0,
+        fleeStunUntil: 0,
         score: 0,
         lastSec: -1,
         cx: 0,
@@ -26339,14 +26452,14 @@
         c.tagReactUntil = performance.now() + (durMs || 1850);
       }
 
-      // 3 Handcrafted Cedar Log/Stump Obstacles inside the Tag Arena
+      // 5 Handcrafted Cedar Log/Stump Obstacles inside the Tag Arena
       const tagLogGroup = new THREE.Group();
       tagLogGroup.visible = false;
       const tagLogMeshes = [];
       const stumpBarkMat = new THREE.MeshStandardMaterial({ color: 0x6e411d, roughness: 0.9 });
       const stumpTopMat  = new THREE.MeshStandardMaterial({ color: 0xe6c794, roughness: 0.85 });
       const stumpMossMat = new THREE.MeshStandardMaterial({ color: 0x5d8f46, roughness: 0.9 });
-      for (let li = 0; li < 3; li++) {
+      for (let li = 0; li < 5; li++) {
         const lg = new THREE.Group();
         const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.92, 0.82, 10), stumpBarkMat);
         cyl.position.y = 0.41; cyl.castShadow = true; cyl.receiveShadow = true;
@@ -26476,11 +26589,13 @@
         const rem = Math.max(0, Math.ceil((tagGame.endAt - performance.now()) / 1000));
         if (tagGame.phase === 'flee') {
           const fleeRem = Math.max(0, Math.ceil((tagGame.phaseEndAt - performance.now()) / 1000));
-          tagPillEl.textContent = `💨 Run! ${fleeRem}s · ${tagGame.score}`;
+          tagPillEl.textContent = `👹 にげろ！ ${fleeRem}s · ${tagGame.score}点`;
           tagPillEl.style.color = '#be123c';
+          tagPillEl.style.background = 'rgba(255, 228, 230, 0.96)';
         } else {
-          tagPillEl.textContent = `🏃 ${rem}s · ${tagGame.score} Tag`;
+          tagPillEl.textContent = `🏃 おいかけて！ ${rem}s · ${tagGame.score}点`;
           tagPillEl.style.color = '#b45309';
+          tagPillEl.style.background = '';
         }
       }
 
@@ -26545,18 +26660,25 @@
         tagGame.radius = 16.0;
         positionTagArena(tagGame.cx, tagGame.cz, tagGame.radius, 0xf59e0b, 0xfef3c7);
 
-        // Place 3 handcrafted cedar stumps inside the ring for juking & ambushes!
+        // Place 5 handcrafted cedar stumps (2 inner + 3 mid-ring) for real obstacle juking!
         tagGame.logs = [];
         const baseLogAng = Math.random() * Math.PI * 2;
-        for (let li = 0; li < 3; li++) {
-          const a = baseLogAng + (li * Math.PI * 2) / 3;
-          const lr = 4.6 + (li % 2) * 0.9;
+        const logLayout = [
+          { ang: baseLogAng, r: 5.0 },
+          { ang: baseLogAng + Math.PI, r: 5.4 },
+          { ang: baseLogAng + 0.95, r: 9.6 },
+          { ang: baseLogAng + 3.05, r: 9.8 },
+          { ang: baseLogAng + 5.15, r: 9.4 }
+        ];
+        for (let li = 0; li < logLayout.length; li++) {
+          const a = logLayout[li].ang;
+          const lr = logLayout[li].r;
           const lx = tagGame.cx + Math.cos(a) * lr;
           const lz = tagGame.cz + Math.sin(a) * lr;
           const ly = getTerrainY(lx, lz);
           tagLogMeshes[li].position.set(lx, ly, lz);
           tagLogMeshes[li].rotation.y = a;
-          tagGame.logs.push({ x: lx, z: lz, r: 0.95 });
+          tagGame.logs.push({ x: lx, z: lz, r: 0.98 });
         }
         tagLogGroup.visible = true;
         tagGame.berry.active = false;
@@ -26594,6 +26716,8 @@
         tagGame.participants = pool;
         tagGame.endAt = performance.now() + 30000;
         tagGame.phaseEndAt = 0;
+        tagGame.fleeGraceUntil = 0;
+        tagGame.fleeStunUntil = 0;
         tagBadgeMesh.material = getEmojiPropMat('💨', true);
         updateTagUI();
 
@@ -27046,6 +27170,39 @@
         }
       }
 
+      function catchHideBuddy(hEntry) {
+        if (!hEntry || hEntry.found || !hideGame.active) return;
+        const c = hEntry.comp;
+        const hy = getTerrainY(c.x, c.z);
+        hEntry.found = true;
+        hideGame.lastHintAt = performance.now();
+        c.isHiding = false;
+        if (hEntry.bush) { scene.remove(hEntry.bush); hEntry.bush = null; }
+        if (hEntry.cloth) { scene.remove(hEntry.cloth); hEntry.cloth = null; }
+        c.obj.sprite.visible = true;
+        c.obj.sprite.scale.set(c.obj.sprite.scale.x >= 0 ? 1 : -1, 1, 1);
+        c.joyTimer = 115;
+        spawnHeartBurst(c.x, hy + 0.9, c.z);
+        playChime([523, 659, 784, 1046]);
+        updateHideUI();
+        const foundCnt = hideGame.hiders.filter((h) => h.found).length;
+        const remCnt = hideGame.hiders.length - foundCnt;
+        const lines = hEntry.hideStyle === 'cloth'
+          ? ['布かぶってたのに〜！', 'ばれた〜！えへへ！', 'カモフラ見ぬかれた〜！']
+          : ['見つかっちゃった〜！', 'ばれた〜！えへへ！', 'みつかっちゃった！'];
+        const line = lines[foundCnt % lines.length];
+        spawnHideSpeech(c.x, hy, c.z, line);
+        if (foundCnt >= hideGame.hiders.length) {
+          stopHideGame(true, false);
+        } else {
+          if (typeof speakEnglish === 'function') speakEnglish('You found me!');
+          const remNames = hideGame.hiders.filter((h) => !h.found).map((h) => h.comp.name).join('・');
+          const foundMsg = `🙈 ${c.name}「${line}」（あと${remCnt}人：${remNames}）`;
+          show25DToast(foundMsg, 4400);
+          if (typeof setFarmBubble === 'function') setFarmBubble(foundMsg);
+        }
+      }
+
       function startHideGame(chosenPool) {
         const unlockedList = companions.filter((c) => c.unlocked);
         if (!unlockedList.length) {
@@ -27122,7 +27279,7 @@
         playChime([440, 587, 784]);
         if (typeof speakEnglish === 'function') speakEnglish('Ready or not, here I come!');
         const names = hideGame.hiders.map((h) => h.comp.name).join('・');
-        const msg = `🙈 Hide & Seek! Find ${names} (${hideGame.hiders.length}) inside the green ring!`;
+        const msg = `🙈 Hide & Seek! Find ${names} (${hideGame.hiders.length})! Tap or walk close to catch!`;
         show25DToast(msg, 4800);
         if (typeof setFarmBubble === 'function') setFarmBubble(msg);
       }
@@ -27136,7 +27293,7 @@
           } else {
             const remNames = hideGame.hiders.filter((h) => !h.found).map((h) => h.comp.name).join('・');
             const remCnt = hideGame.hiders.filter((h) => !h.found).length;
-            const msg = `🙈 ${remCnt} left (${remNames})! Walk closer and look carefully!`;
+            const msg = `🙈 ${remCnt} left (${remNames})! Tap them or walk closer to catch!`;
             show25DToast(msg, 4400);
             if (typeof setFarmBubble === 'function') setFarmBubble(msg);
           }
@@ -27315,9 +27472,9 @@
           const spdNow = Math.hypot(player.vx, player.vz);
           if (spdNow > 0.004) {
             const nx = player.x + player.vx, nz = player.z + player.vz;
-            if (canStepTo(nx, nz)) { player.x = nx; player.z = nz; }
-            else if (canStepTo(nx, player.z)) { player.x = nx; player.vz *= 0.3; }
-            else if (canStepTo(player.x, nz)) { player.z = nz; player.vx *= 0.3; }
+            if (canStepTo(nx, nz) && !hitsTagLog(nx, nz, 0.1)) { player.x = nx; player.z = nz; }
+            else if (canStepTo(nx, player.z) && !hitsTagLog(nx, player.z, 0.1)) { player.x = nx; player.vz *= 0.3; }
+            else if (canStepTo(player.x, nz) && !hitsTagLog(player.x, nz, 0.1)) { player.z = nz; player.vx *= 0.3; }
             else { player.vx *= 0.2; player.vz *= 0.2; }
             if (Math.abs(player.vx) > 0.015) player.facing = player.vx > 0 ? 1 : -1;
             player.wheelRot -= spdNow * 1.65;
@@ -27351,8 +27508,8 @@
           player.lastMoveX = sx; player.lastMoveZ = sz;
           const nx = player.x + sx, nz = player.z + sz;
           if (canStepTo(nx, nz) && !hitsTagLog(nx, nz, 0.1)) { player.x = nx; player.z = nz; }
-          else if (canStepTo(nx, player.z)) { player.x = nx; }
-          else if (canStepTo(player.x, nz)) { player.z = nz; }
+          else if (canStepTo(nx, player.z) && !hitsTagLog(nx, player.z, 0.1)) { player.x = nx; }
+          else if (canStepTo(player.x, nz) && !hitsTagLog(player.x, nz, 0.1)) { player.z = nz; }
           if (Math.abs(sx) > Math.abs(sz) * 0.72) {
             player.dir = 'side';
             player.facing = sx >= 0 ? 1 : -1;
@@ -27840,7 +27997,7 @@
               playChime([587, 784, 1046]);
               spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.1, player.z);
               if (typeof speakEnglish === 'function') speakEnglish('Nice dodge! Now chase!');
-              show25DToast(`✨ Nice Dodge! +1 (${tagGame.score} Tags) Now chase!`);
+              show25DToast(`✨ にげきった！ ＋1点（いま ${tagGame.score}点）こんどは おいかけて！ 🏃`, 4200);
             }
           }
         }
@@ -27854,79 +28011,150 @@
             const nowAi = performance.now();
             const dxP = c.x - player.x, dzP = c.z - player.z, dP = Math.hypot(dxP, dzP);
             if (tagGame.phase === 'flee' && tagGame.chaser === c) {
-              // Buddy sprints after Keigo! (Scales up if Keigo is on the bicycle!)
-              const spd = player.onBike ? 0.158 : 0.104;
-              const ang = Math.atan2(-dzP, -dxP);
-              const nx = c.x + Math.cos(ang) * spd, nz = c.z + Math.sin(ang) * spd;
-              if (canStepTo(nx, nz)) { c.x = nx; c.z = nz; }
-              c.obj.sprite.scale.x = (-dxP) >= 0 ? 1 : -1;
-              c.obj.sprite.position.y = 1.02 + Math.abs(Math.sin(t * 5.4 + idx)) * 0.36;
-              if (dP < 1.50 && player.mode === 'walk') {
-                tagGame.phase = 'chase';
-                tagGame.chaser = null;
-                c.tagCd = 65;
-                tagBadgeMesh.material = getEmojiPropMat('💨', true);
-                tagRingMat.color.setHex(0xf59e0b); tagFlagMat.color.setHex(0xfef3c7);
-                updateTagUI();
-                playChime([392, 523, 659]);
-                spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.0, player.z);
-                if (typeof speakEnglish === 'function') speakEnglish("Tag! You're it!");
-                const caughtMsg = `😂 ${c.name} に つかまったー！こんどは けいごが鬼だよ！`;
-                show25DToast(caughtMsg, 4600);
-                if (typeof setFarmBubble === 'function') setFarmBubble(caughtMsg);
+              // Buddy is IT! Brief 0.55s surprised hop, then actively chases Keigo around stumps!
+              const rMax = tagGame.radius - 0.70;
+              if (nowAi < tagGame.fleeStunUntil) {
+                c.obj.sprite.scale.x = (-dxP) >= 0 ? 1 : -1;
+                c.obj.sprite.position.y = 1.08 + Math.abs(Math.sin(t * 9.5 + idx)) * 0.48;
+              } else {
+                if (c.tagReactLabel !== '👹 まてー！' || nowAi > (c.tagReactUntil || 0)) {
+                  setBuddyTagReact(c, '👹 まてー！', 1600, '#fff1f2', '#e11d48', '#be123c');
+                }
+                const spd = player.onBike ? 0.146 : 0.091;
+                const toPlayerAng = Math.atan2(-dzP, -dxP);
+                const chaseOffsets = [0, 0.35, -0.35, 0.75, -0.75, 1.25, -1.25, 1.8, -1.8];
+                let bestX = c.x, bestZ = c.z, bestScore = -1e9, bestA = toPlayerAng;
+                for (let oi = 0; oi < chaseOffsets.length; oi++) {
+                  const a = toPlayerAng + chaseOffsets[oi];
+                  const nx = c.x + Math.cos(a) * spd, nz = c.z + Math.sin(a) * spd;
+                  if (Math.hypot(nx - tagGame.cx, nz - tagGame.cz) <= rMax && canStepTo(nx, nz) && !hitsTagLog(nx, nz, 0.06)) {
+                    // Reward closing distance to Keigo while steering smoothly around stumps
+                    const sc = -Math.hypot(nx - player.x, nz - player.z) - Math.abs(chaseOffsets[oi]) * 0.18;
+                    if (sc > bestScore) { bestScore = sc; bestX = nx; bestZ = nz; bestA = a; }
+                  }
+                }
+                c.x = bestX; c.z = bestZ;
+                c.obj.sprite.scale.x = Math.cos(bestA) >= 0 ? 1 : -1;
+                c.obj.sprite.position.y = 1.02 + Math.abs(Math.sin(t * 6.0 + idx)) * 0.36;
+                // Only allow reverse-tag AFTER the 1.25s head-start grace period!
+                if (nowAi >= tagGame.fleeGraceUntil && dP < 1.38 && player.mode === 'walk') {
+                  tagGame.phase = 'chase';
+                  tagGame.chaser = null;
+                  c.tagCd = 75;
+                  tagBadgeMesh.material = getEmojiPropMat('💨', true);
+                  tagRingMat.color.setHex(0xf59e0b); tagFlagMat.color.setHex(0xfef3c7);
+                  updateTagUI();
+                  playChime([392, 523, 659]);
+                  spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.0, player.z);
+                  setBuddyTagReact(c, '😆 つかまえた！', 1800, '#fef3c7', '#d97706', '#92400e');
+                  if (typeof speakEnglish === 'function') speakEnglish("Tag! You're it!");
+                  const caughtMsg = `😂 ${c.name} に つかまった！ こんどは おいかけて！ 🏃`;
+                  show25DToast(caughtMsg, 4400);
+                  if (typeof setFarmBubble === 'function') setFarmBubble(caughtMsg);
+                }
               }
             } else {
-              // Nimble, cheeky evasive AI with sudden feint-jukes & smart rim-cutbacks!
+              // Smart evasive AI: uses cedar stumps as shields, cuts through the center, avoids rim-looping!
               if (!c.nextJukeAt || nowAi > c.nextJukeAt) {
                 c.jukeSign = Math.random() < 0.5 ? 1 : -1;
-                c.jukeUntil = nowAi + 460;
-                c.nextJukeAt = nowAi + 1350 + Math.random() * 850;
+                c.jukeUntil = nowAi + 550;
+                c.nextJukeAt = nowAi + 1500 + Math.random() * 1100;
+                if (dP < 5.5 && nowAi > (c.tagReactUntil || 0)) {
+                  setBuddyTagReact(c, '💨 フェイント！', 1100, '#fffdf6', '#d97706', '#92400e');
+                }
               }
-              const isPanic = dP < 4.8;
+              const isPanic = dP < 5.0;
               const isJuking = nowAi < (c.jukeUntil || 0);
-              const baseRunSpd = player.onBike ? 0.152 : 0.096;
-              const spd = isPanic ? (baseRunSpd * (isJuking ? 1.15 : 1.06)) : (dP < 10 ? baseRunSpd * 0.96 : baseRunSpd * 0.72);
-              const rMax = tagGame.radius - 0.80;
+              const buddyBoost = (c.tagBoostUntil && nowAi < c.tagBoostUntil) ? 1.22 : 1.0;
+              const baseRunSpd = (player.onBike ? 0.140 : 0.088) * buddyBoost;
+              const spd = isPanic ? (baseRunSpd * (isJuking ? 1.10 : 1.04)) : (dP < 10.5 ? baseRunSpd * 0.96 : baseRunSpd * 0.78);
+              const rMax = tagGame.radius - 0.85;
               const dcX = c.x - tagGame.cx, dcZ = c.z - tagGame.cz, dcD = Math.hypot(dcX, dcZ);
               const awayAng = Math.atan2(dzP, dxP);
-              let baseAng = awayAng + (isPanic && isJuking ? (c.jukeSign || 1) * 1.18 : Math.sin(t * 1.9 + idx * 2.3) * 0.52);
+              let baseAng = awayAng + (isPanic && isJuking ? (c.jukeSign || 1) * 1.15 : Math.sin(t * 1.8 + idx * 2.3) * 0.45);
 
-              // Near rim: pick whichever cutback tangent moves FARTHER from Keigo!
-              if (dcD > rMax - 1.9) {
-                const radAng = Math.atan2(dcZ, dcX);
-                const t1 = radAng + 1.48, t2 = radAng - 1.48;
-                const d1 = Math.hypot((c.x + Math.cos(t1) * 1.6) - player.x, (c.z + Math.sin(t1) * 1.6) - player.z);
-                const d2 = Math.hypot((c.x + Math.cos(t2) * 1.6) - player.x, (c.z + Math.sin(t2) * 1.6) - player.z);
-                baseAng = d1 >= d2 ? t1 : t2;
+              // Pick an interior target: either a Speed Berry or the far side of a cedar stump!
+              let goalX = null, goalZ = null, goalWeight = 0;
+              if (tagGame.berry.active) {
+                const dBerryB = Math.hypot(tagGame.berry.x - c.x, tagGame.berry.z - c.z);
+                const dBerryP = Math.hypot(tagGame.berry.x - player.x, tagGame.berry.z - player.z);
+                if (dBerryB < dBerryP + 1.5 && dBerryB < 10.5) {
+                  goalX = tagGame.berry.x; goalZ = tagGame.berry.z; goalWeight = 1.45;
+                }
+              }
+              if (goalX === null && tagGame.logs.length) {
+                // Find the best stump to put between Keigo and this buddy
+                let bestLog = null, bestLogScore = -1e9;
+                for (let li = 0; li < tagGame.logs.length; li++) {
+                  const lg = tagGame.logs[li];
+                  const dBL = Math.hypot(lg.x - c.x, lg.z - c.z);
+                  const dPL = Math.hypot(lg.x - player.x, lg.z - player.z);
+                  // Prefer a nearby stump that is closer to the buddy or slightly ahead of Keigo
+                  const lsc = -dBL * 0.75 + Math.min(dPL, 8.0) * 0.45;
+                  if (dBL < 9.5 && lsc > bestLogScore) { bestLogScore = lsc; bestLog = lg; }
+                }
+                if (bestLog) {
+                  // Target the opposite side of the stump from Keigo (distance ~2.1 from stump center)
+                  const angPtoL = Math.atan2(bestLog.z - player.z, bestLog.x - player.x);
+                  goalX = bestLog.x + Math.cos(angPtoL) * 2.15;
+                  goalZ = bestLog.z + Math.sin(angPtoL) * 2.15;
+                  goalWeight = isPanic ? 0.95 : 1.15;
+                }
               }
 
-              const offsets = [0, 0.45, -0.45, 0.95, -0.95, 1.5, -1.5, 2.1, -2.1];
+              // If pushed too close to the outer rim, cut decisively inward through the stumps!
+              if (dcD > rMax * 0.74) {
+                const inwardAng = Math.atan2(tagGame.cz - c.z, tagGame.cx - c.x);
+                baseAng = inwardAng + (c.jukeSign || 1) * 0.55;
+              }
+
+              const offsets = [0, 0.4, -0.4, 0.85, -0.85, 1.35, -1.35, 1.9, -1.9, 2.5, -2.5];
               let bestX = c.x, bestZ = c.z, bestScore = -1e9, bestA = baseAng;
               for (let oi = 0; oi < offsets.length; oi++) {
                 const a = baseAng + offsets[oi];
                 const nx = c.x + Math.cos(a) * spd, nz = c.z + Math.sin(a) * spd;
-                if (Math.hypot(nx - tagGame.cx, nz - tagGame.cz) <= rMax && canStepTo(nx, nz)) {
-                  const sc = Math.hypot(nx - player.x, nz - player.z) - Math.abs(offsets[oi]) * 0.35;
+                const nDistCenter = Math.hypot(nx - tagGame.cx, nz - tagGame.cz);
+                if (nDistCenter <= rMax && canStepTo(nx, nz) && !hitsTagLog(nx, nz, 0.08)) {
+                  const nDistP = Math.hypot(nx - player.x, nz - player.z);
+                  // Strong anti-rim penalty so buddies actively play inside the obstacle zone instead of circling the edge!
+                  const rimRatio = nDistCenter / rMax;
+                  const rimPenalty = rimRatio > 0.68 ? (rimRatio - 0.68) * 10.5 : 0;
+                  let sc = Math.min(nDistP, 11.5) * 1.15 - rimPenalty - Math.abs(offsets[oi]) * 0.14;
+                  if (goalX !== null) {
+                    sc -= Math.hypot(nx - goalX, nz - goalZ) * (0.28 * goalWeight);
+                  }
                   if (sc > bestScore) { bestScore = sc; bestX = nx; bestZ = nz; bestA = a; }
                 }
               }
               c.x = bestX; c.z = bestZ;
+              // Buddy can also snatch the Speed Berry if they reach it first!
+              if (tagGame.berry.active && Math.hypot(c.x - tagGame.berry.x, c.z - tagGame.berry.z) < 1.35) {
+                tagGame.berry.active = false;
+                tagBerryGroup.visible = false;
+                tagGame.nextBerryAt = nowAi + 7200;
+                c.tagBoostUntil = nowAi + 2600;
+                setBuddyTagReact(c, '⚡ はやいぞ！', 1600, '#fef9c3', '#ca8a04', '#854d0e');
+                playChime([659, 880]);
+              }
               c.obj.sprite.scale.x = Math.cos(bestA) >= 0 ? 1 : -1;
               c.obj.sprite.position.y = 1.02 + Math.abs(Math.sin(t * 5.2 + idx)) * 0.35;
-              if (tagGame.phase === 'chase' && dP < 1.35 && c.tagCd <= 0 && player.mode === 'walk') {
+              if (tagGame.phase === 'chase' && dP < 1.42 && c.tagCd <= 0 && player.mode === 'walk') {
                 tagGame.score += 1;
                 tagGame.phase = 'flee';
                 tagGame.chaser = c;
-                tagGame.phaseEndAt = performance.now() + 5000;
+                tagGame.fleeStunUntil = nowAi + 550;
+                tagGame.fleeGraceUntil = nowAi + 1250;
+                tagGame.phaseEndAt = nowAi + 6250;
                 c.joyTimer = 30;
                 tagBadgeMesh.material = getEmojiPropMat('👹', true);
                 tagRingMat.color.setHex(0xe11d48); tagFlagMat.color.setHex(0xfecdd3);
                 updateTagUI();
                 playChime([523, 659, 784, 1046]);
                 spawnHeartBurst(c.x, getTerrainY(c.x, c.z) + 0.8, c.z);
+                setBuddyTagReact(c, '😲 おにだ！', 700, '#fff1f2', '#e11d48', '#be123c');
                 if (typeof speakEnglish === 'function') speakEnglish('Tag! Run away!');
-                const catchMsg = `🎉 ${c.name} にタッチ！（${tagGame.score}回）5秒間 おいかけてくるよ！にげろー！`;
-                show25DToast(catchMsg, 4800);
+                const catchMsg = `🎉 ${c.name} にタッチ！（${tagGame.score}点） 👹 つぎは にげろー！`;
+                show25DToast(catchMsg, 4400);
                 if (typeof setFarmBubble === 'function') setFarmBubble(catchMsg);
               }
             }
@@ -27969,33 +28197,7 @@
                 }
               }
               if (dHide < 2.6 && player.mode === 'walk') {
-                hEntry.found = true;
-                hideGame.lastHintAt = performance.now();
-                c.isHiding = false;
-                if (hEntry.bush) { scene.remove(hEntry.bush); hEntry.bush = null; }
-                if (hEntry.cloth) { scene.remove(hEntry.cloth); hEntry.cloth = null; }
-                c.obj.sprite.visible = true;
-                c.obj.sprite.scale.set(c.obj.sprite.scale.x >= 0 ? 1 : -1, 1, 1);
-                c.joyTimer = 115;
-                spawnHeartBurst(c.x, hy + 0.9, c.z);
-                playChime([523, 659, 784, 1046]);
-                updateHideUI();
-                const foundCnt = hideGame.hiders.filter((h) => h.found).length;
-                const remCnt = hideGame.hiders.length - foundCnt;
-                const lines = hEntry.hideStyle === 'cloth'
-                  ? ['布かぶってたのに〜！', 'ばれた〜！えへへ！', 'カモフラ見ぬかれた〜！']
-                  : ['見つかっちゃった〜！', 'ばれた〜！えへへ！', 'みつかっちゃった！'];
-                const line = lines[foundCnt % lines.length];
-                spawnHideSpeech(c.x, hy, c.z, line);
-                if (foundCnt >= hideGame.hiders.length) {
-                  stopHideGame(true, false);
-                } else {
-                  if (typeof speakEnglish === 'function') speakEnglish('You found me!');
-                  const remNames = hideGame.hiders.filter((h) => !h.found).map((h) => h.comp.name).join('・');
-                  const foundMsg = `🙈 ${c.name}「${line}」（あと${remCnt}人：${remNames}）`;
-                  show25DToast(foundMsg, 4400);
-                  if (typeof setFarmBubble === 'function') setFarmBubble(foundMsg);
-                }
+                catchHideBuddy(hEntry);
               }
             }
           } else {
