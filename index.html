@@ -2946,7 +2946,7 @@
                 <div id="f25-tag-banner" class="hidden" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:32; pointer-events:none; text-align:center; padding:12px 22px; border-radius:24px; border:3px solid #fffdf6; box-shadow:0 14px 36px rgba(15,23,42,0.36); color:#fff; font-weight:900; max-width:88%;"></div>
                 <div id="f25-tag-result" class="hidden items-center justify-center p-3.5" style="position:absolute; inset:0; z-index:34; background:rgba(15,23,42,0.48); backdrop-filter:blur(3px);">
                   <div style="width:min(100%,300px); background:linear-gradient(180deg,#fffdf7,#fef3c7); border:3px solid #f59e0b; border-radius:26px; padding:18px 16px; text-align:center; box-shadow:0 16px 40px rgba(15,23,42,0.4);">
-                    <div style="font-size:12px; font-weight:900; color:#b45309; letter-spacing:0.04em;">🏁 TIME'S UP!</div>
+                    <div style="font-size:12px; font-weight:900; color:#b45309; letter-spacing:0.04em;">📣 ピーッ！ TIME'S UP!</div>
                     <div style="font-size:21px; font-weight:900; color:#451a03; margin-top:2px;">おにごっこ おしまい！</div>
                     <div id="f25-tag-result-score" style="font-size:30px; font-weight:900; color:#ea580c; margin:8px 0 4px;">🎯 0回 タッチ！</div>
                     <div id="f25-tag-result-sub" style="font-size:12px; font-weight:800; color:#78350f; margin-bottom:12px;">たのしかったね！</div>
@@ -2982,7 +2982,7 @@
 
               <!-- Legacy HUD placeholders kept hidden (request & plot info live inside 2.5D HUD) -->
               <div id="farm-legacy-hud" class="hidden absolute top-2 left-2 z-20 flex items-center gap-1.5">
-                <button id="farm-hud-season" type="button" class="px-2.5 py-1 rounded-full bg-[#FFFDF6]/92 text-[#5A381C] border-2 border-[#E1C18A] text-[10.5px] font-black shadow-md">☀️ Sunny! 🔊</button>
+                <button id="farm-hud-season" type="button" class="hidden" style="display:none !important;" aria-hidden="true"></button>
                 <span id="farm-next-decor-text" class="hidden px-2 py-0.5 rounded-full bg-[#FFFDF5]/90 text-[#5C3A21] text-[9.5px] font-extrabold shadow"></span>
               </div>
 
@@ -14675,6 +14675,13 @@
             <span class="bg-white/10 rounded-lg py-1">🧠 賢さ ${s.int}</span>
           `;
         }
+        const isPartyFull = Array.isArray(appState.partyAnimalIds) && appState.partyAnimalIds.length >= 2;
+        if ($('btn-dq-yes')) {
+          $('btn-dq-yes').textContent = isPartyFull ? '▶ はい（強さを見てから決める）' : '▶ はい！（なかまにする）';
+        }
+        if ($('btn-dq-reconsider')) {
+          $('btn-dq-reconsider').textContent = isPartyFull ? '▶ やっぱり 強さを見てから決める！' : '▶ やっぱり なかまにする！';
+        }
         if ($('dq-recruit-msg')) {
           $('dq-recruit-msg').textContent = `おや……！？\n「${animal.name}」が なかまになりたそうに こちらを じっと みている……！\nなかまに してあげますか？`;
         }
@@ -23249,6 +23256,110 @@
           osc.start(now + i * 0.075); osc.stop(now + i * 0.075 + 0.24);
         });
       }
+      function playTagWhistle(kind = 'end') {
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
+        let ctx = null;
+        try {
+          if (typeof getAudioCtx === 'function') ctx = getAudioCtx();
+        } catch (_) {}
+        if (!ctx && soundOn && audioCtx) ctx = audioCtx;
+        if (!ctx) return;
+        try {
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          const now = ctx.currentTime + 0.01;
+          const blasts = kind === 'start'
+            ? [{ at: 0.0, dur: 0.24, freq: 2040, vol: 0.13 }]
+            : [
+                { at: 0.00, dur: 0.12, freq: 2080, vol: 0.13 },
+                { at: 0.18, dur: 0.12, freq: 2080, vol: 0.13 },
+                { at: 0.37, dur: 0.56, freq: 2120, vol: 0.15 }
+              ];
+          blasts.forEach((b) => {
+            const t0 = now + b.at;
+            const t1 = t0 + b.dur;
+            const mainOsc = ctx.createOscillator();
+            const subOsc = ctx.createOscillator();
+            const lfo = ctx.createOscillator();
+            const lfoFreqGain = ctx.createGain();
+            const lfoAmpGain = ctx.createGain();
+            const mainGain = ctx.createGain();
+            const subGain = ctx.createGain();
+            const master = ctx.createGain();
+
+            mainOsc.type = 'sine';
+            mainOsc.frequency.setValueAtTime(b.freq * 0.90, t0);
+            mainOsc.frequency.exponentialRampToValueAtTime(b.freq, t0 + 0.025);
+            mainOsc.frequency.setValueAtTime(b.freq, Math.max(t0 + 0.03, t1 - 0.055));
+            mainOsc.frequency.exponentialRampToValueAtTime(b.freq * 0.94, t1);
+
+            subOsc.type = 'triangle';
+            subOsc.frequency.setValueAtTime(b.freq + 52, t0);
+
+            // Pea-whistle rolling ball trill (~36Hz) — authentic without piercing highs
+            lfo.type = 'sine';
+            lfo.frequency.setValueAtTime(36, t0);
+            lfoFreqGain.gain.setValueAtTime(48, t0);
+            lfo.connect(lfoFreqGain);
+            lfoFreqGain.connect(mainOsc.frequency);
+
+            mainGain.gain.setValueAtTime(0.82, t0);
+            subGain.gain.setValueAtTime(0.18, t0);
+            lfoAmpGain.gain.setValueAtTime(0.14, t0);
+            lfo.connect(lfoAmpGain);
+            lfoAmpGain.connect(mainGain.gain);
+
+            master.gain.setValueAtTime(0.0008, t0);
+            master.gain.linearRampToValueAtTime(b.vol, t0 + 0.016);
+            master.gain.setValueAtTime(b.vol, Math.max(t0 + 0.02, t1 - 0.04));
+            master.gain.exponentialRampToValueAtTime(0.0008, t1);
+
+            mainOsc.connect(mainGain); mainGain.connect(master);
+            subOsc.connect(subGain); subGain.connect(master);
+            master.connect(ctx.destination);
+
+            mainOsc.start(t0); mainOsc.stop(t1 + 0.02);
+            subOsc.start(t0); subOsc.stop(t1 + 0.02);
+            lfo.start(t0); lfo.stop(t1 + 0.02);
+
+            // Subtle airy breath layer using noise buffer
+            const nLen = Math.max(1, Math.floor(ctx.sampleRate * (b.dur + 0.02)));
+            const nBuf = ctx.createBuffer(1, nLen, ctx.sampleRate);
+            const nd = nBuf.getChannelData(0);
+            for (let i = 0; i < nLen; i++) nd[i] = Math.random() * 2 - 1;
+            const nSrc = ctx.createBufferSource();
+            nSrc.buffer = nBuf;
+            const bp = ctx.createBiquadFilter();
+            bp.type = 'bandpass';
+            bp.frequency.setValueAtTime(b.freq, t0);
+            bp.Q.setValueAtTime(3.6, t0);
+            const nGain = ctx.createGain();
+            nGain.gain.setValueAtTime(0.0005, t0);
+            nGain.gain.linearRampToValueAtTime(0.024, t0 + 0.016);
+            nGain.gain.exponentialRampToValueAtTime(0.0005, t1);
+            nSrc.connect(bp); bp.connect(nGain); nGain.connect(ctx.destination);
+            nSrc.start(t0); nSrc.stop(t1 + 0.02);
+          });
+        } catch (_) {}
+      }
+      function playTagCountdownTick(sec) {
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
+        let ctx = null;
+        try { if (typeof getAudioCtx === 'function') ctx = getAudioCtx(); } catch (_) {}
+        if (!ctx && soundOn && audioCtx) ctx = audioCtx;
+        if (!ctx) return;
+        try {
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(sec === 1 ? 880 : 660, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.08, now + 0.01);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.13);
+        } catch (_) {}
+      }
       function playWaterSplash() {
         if (!soundOn || !audioCtx || audioCtx.state !== 'running') return;
         playChime([523, 698, 987]);
@@ -25527,13 +25638,12 @@
       const tagResultSubEl = $('f25-tag-result-sub');
       const tagResultOkEl = $('f25-tag-result-ok');
       let tagBannerTimer = null;
-      function showTagBanner(title, sub, bgCss, durMs) {
-        if (!tagBannerEl) return;
-        if (tagBannerTimer) clearTimeout(tagBannerTimer);
-        tagBannerEl.style.background = bgCss || 'linear-gradient(180deg,#f59e0b,#d97706)';
-        tagBannerEl.innerHTML = `<div style="font-size:19px; line-height:1.2;">${title}</div>` + (sub ? `<div style="font-size:12px; opacity:0.95; margin-top:3px;">${sub}</div>` : '');
-        tagBannerEl.classList.remove('hidden');
-        tagBannerTimer = setTimeout(() => { tagBannerEl.classList.add('hidden'); }, durMs || 1400);
+      function showTagBanner() {
+        if (tagBannerEl) tagBannerEl.classList.add('hidden');
+      }
+      if (tagResultEl) {
+        tagResultEl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        tagResultEl.addEventListener('click', (ev) => ev.stopPropagation());
       }
       if (tagResultOkEl) {
         tagResultOkEl.addEventListener('click', (ev) => {
@@ -25544,10 +25654,9 @@
 
       const tagGame = {
         active: false,
-        phase: 'chase', // 'chase' (Keigo is IT) | 'flee' (Buddy chases Keigo for 5s!)
+        phase: 'chase', // 'chase' (Keigo is IT) | 'flee' (Buddy stays IT until tagging Keigo back!)
         chaser: null,
         endAt: 0,
-        phaseEndAt: 0,
         fleeGraceUntil: 0,
         score: 0,
         lastSec: -1,
@@ -25660,7 +25769,6 @@
         tagBerryGroup.position.set(bx, tagGame.berry.baseY, bz);
         tagBerryGroup.visible = true;
         playChime([784, 1046]);
-        show25DToast('⚡ コートに「元気の木の実」が落ちた！とると3秒スピードUP！');
       }
 
       function hitsTagLog(x, z, pad) {
@@ -25724,41 +25832,31 @@
       }
 
       function updateTagUI() {
+        if (tagStatusEl) {
+          tagStatusEl.classList.add('hidden');
+          tagStatusEl.classList.remove('flex');
+        }
         if (tagPillEl) {
           if (!tagGame.active) {
             tagPillEl.textContent = '🏃 Tag!';
             tagPillEl.style.color = '#c2410c';
             tagPillEl.style.background = '';
           } else {
-            tagPillEl.textContent = '⏹ Stop';
-            tagPillEl.style.color = '#be123c';
+            const rem = Math.max(0, Math.ceil((tagGame.endAt - performance.now()) / 1000));
+            const roleTag = tagGame.phase === 'flee' ? '🏃にげろ' : '👹オニ';
+            tagPillEl.textContent = `⏹ ${rem}s · ${roleTag} · 🎯${tagGame.score}`;
+            tagPillEl.style.color = tagGame.phase === 'flee' ? '#be123c' : '#b45309';
           }
-        }
-        if (!tagStatusEl) return;
-        if (!tagGame.active) {
-          tagStatusEl.classList.add('hidden');
-          tagStatusEl.classList.remove('flex');
-          return;
-        }
-        const rem = Math.max(0, Math.ceil((tagGame.endAt - performance.now()) / 1000));
-        const child = (appState && appState.childName) ? appState.childName : 'けいご';
-        tagStatusEl.classList.remove('hidden');
-        tagStatusEl.classList.add('flex');
-        if (tagGame.phase === 'flee' && tagGame.chaser) {
-          const fleeRem = Math.max(1, Math.ceil((tagGame.phaseEndAt - performance.now()) / 1000));
-          tagStatusEl.style.background = 'linear-gradient(180deg,#f43f5e,#be123c)';
-          tagStatusEl.innerHTML = `<span>🏃 にげろ！ <b>${tagGame.chaser.name}</b>がオニ (あと${fleeRem}秒)</span><span style="opacity:0.85;">|</span><span>⏱ ${rem}秒</span>`;
-        } else {
-          tagStatusEl.style.background = 'linear-gradient(180deg,#f59e0b,#d97706)';
-          tagStatusEl.innerHTML = `<span>👹 <b>${child}</b>がオニ！タッチしよう</span><span style="opacity:0.85;">|</span><span>⏱ ${rem}秒</span><span>🎯 ${tagGame.score}回</span>`;
         }
       }
 
       function stopTagGame(finishedNormally) {
         if (!tagGame.active) return;
+        const endedAsRunner = tagGame.phase === 'flee';
         tagGame.active = false;
         tagGame.chaser = null;
         tagGame.participants = [];
+        tagGame.fleeGraceUntil = 0;
         tagBadgeMesh.visible = false;
         tagItRingMesh.visible = false;
         if (tagBannerEl) tagBannerEl.classList.add('hidden');
@@ -25772,6 +25870,13 @@
         updateTagUI();
 
         if (finishedNormally) {
+          // Stop joystick/keyboard movement cleanly when time's up card opens
+          keys.clear();
+          joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+          if (joyBase) joyBase.classList.add('hidden');
+          if (toastEl) toastEl.classList.add('hidden');
+          clearTimeout(toastTimer);
+
           const fs = getFarmState();
           const today = getTodayKey();
           if (!fs.tag25d) fs.tag25d = { playedDate: '', bestTags: 0 };
@@ -25786,25 +25891,46 @@
           }
           saveState();
           if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
-          playChime([523, 659, 784, 1046, 1318]);
-          if (typeof speakEnglish === 'function') speakEnglish(tagGame.score >= 1 ? 'Awesome! Fun game of tag!' : 'Good try! Let us play tag again!');
+
+          // Blow crisp sports finish whistle ("ピッ！ピッ！ピーーーッ！") + sparkle fx
+          playTagWhistle('end');
+          spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.1, player.z);
+          if (typeof confetti === 'function') {
+            try {
+              confetti({ particleCount: endedAsRunner ? 55 : 32, spread: 68, origin: { y: 0.52 }, colors: ['#f59e0b', '#fb7185', '#34d399', '#38bdf8'] });
+            } catch (_) {}
+          }
+          // Delay voice so it never drowns out the finish whistle
+          setTimeout(() => {
+            if (typeof speakEnglish === 'function') {
+              const line = endedAsRunner
+                ? "Time's up! Awesome! You got away!"
+                : (tagGame.score >= 1 ? "Time's up! Fun game of tag!" : "Time's up! Good try!");
+              speakEnglish(line);
+            }
+          }, 980);
+
+          const endStatusText = endedAsRunner
+            ? '🏃 さいごまで にげきり！'
+            : (tagGame.score >= 1 ? '👹 さいごは オニだったよ！' : 'つぎは タッチしよう！');
           const msg = bonus
-            ? `🎉 Time's up! ${tagGame.score} Tags${isNew ? ' (NEW BEST!)' : ''} +15🪙 & ❤️+1!`
-            : `🎉 Time's up! ${tagGame.score} Tags${isNew ? ' (🏆 NEW BEST!)' : ''}! Great job!`;
-          show25DToast(msg);
+            ? `📣 ピーッ！おしまい！${tagGame.score}回タッチ${isNew ? ' (NEW BEST!)' : ''} ＋15🪙 ＆ ❤️＋1！`
+            : `📣 ピーッ！おしまい！${tagGame.score}回タッチ（${endStatusText}）`;
           if (typeof setFarmBubble === 'function') setFarmBubble(msg);
           if (tagResultEl && tagResultScoreEl && tagResultSubEl) {
             tagResultScoreEl.textContent = `🎯 ${tagGame.score}回 タッチ！`;
-            const parts = [];
+            const parts = [endStatusText];
             if (isNew) parts.push('🏆 NEW BEST!');
             if (bonus) parts.push('🎁 ＋15🪙 ＆ ❤️＋1');
-            if (!parts.length) parts.push(`ベストきろく：${fs.tag25d.bestTags || 0}回`);
-            tagResultSubEl.textContent = parts.join('  ');
+            else parts.push(`ベスト：${fs.tag25d.bestTags || 0}回`);
+            tagResultSubEl.innerHTML = parts.join('<br />');
             tagResultEl.classList.remove('hidden');
             tagResultEl.classList.add('flex');
+          } else {
+            show25DToast(msg);
           }
         } else {
-          show25DToast('🏃 Tag stopped!');
+          show25DToast('🏃 おにごっこを とめたよ！');
         }
       }
 
@@ -25877,18 +26003,16 @@
         tagGame.lastSec = 45;
         tagGame.participants = pool;
         tagGame.endAt = performance.now() + 45000;
-        tagGame.phaseEndAt = 0;
         tagBadgeMesh.material = getEmojiPropMat('👹', true);
         if (tagResultEl) { tagResultEl.classList.add('hidden'); tagResultEl.classList.remove('flex'); }
         updateTagUI();
 
-        playChime([440, 554, 659, 880]);
+        playTagWhistle('start');
         const childStart = (appState && appState.childName) ? appState.childName : 'けいご';
-        showTagBanner('🏃 おにごっこ スタート！', `👹 ${childStart}が オニ！（45秒）おいかけてタッチ！`, 'linear-gradient(180deg,#f59e0b,#d97706)', 1600);
+        show25DToast(`📣 ピーッ！${childStart}が オニ！（45秒）おいかけてタッチ！`);
         if (typeof speakEnglish === 'function') speakEnglish("Let's play tag! Ready, go!");
         const names = pool.map((c) => c.name).join('・');
         const msg = `🏃 Tag with ${names}! Catch them in 45s! (おいかけてタッチ!)`;
-        show25DToast(msg);
         if (typeof setFarmBubble === 'function') setFarmBubble(msg);
       }
 
@@ -25896,6 +26020,7 @@
         tagPillEl.addEventListener('click', (ev) => {
           ev.stopPropagation();
           initAudio();
+          try { if (typeof getAudioCtx === 'function') getAudioCtx(); } catch (_) {}
           if (tagGame.active) { stopTagGame(false); return; }
           if (hideGame.active) stopHideGame(false, false);
           startTagGame();
@@ -25995,20 +26120,154 @@
         hideArenaGroup.visible = true;
       }
 
-      // Cozy Leafy Hiding Bush Mesh for Hide & Seek
-      function makeHidingBush() {
+      // 5 Storybook Hiding Spot Variations for Hide & Seek (shared mats/geos for iPad Safari performance!)
+      const HIDE_PROP_META = [
+        { kind: 'bush',   label: '🌿 ふわふわ茂み' },
+        { kind: 'hay',    label: '🌾 ほし草の山' },
+        { kind: 'barrel', label: '🪵 木のタル' },
+        { kind: 'rock',   label: '🪨 コケ岩' },
+        { kind: 'flower', label: '🌼 お花ばたけ' }
+      ];
+      let _hidePropCache = null;
+      function getHidePropCache() {
+        if (_hidePropCache) return _hidePropCache;
+        _hidePropCache = {
+          shadowGeo: new THREE.CircleGeometry(1.18, 14),
+          shadowMat: new THREE.MeshBasicMaterial({ color: 0x264123, transparent: true, opacity: 0.24, depthWrite: false }),
+          sphLo: new THREE.SphereGeometry(1, 10, 8),
+          sphDot: new THREE.SphereGeometry(0.14, 7, 6),
+          cylBarrel: new THREE.CylinderGeometry(0.68, 0.62, 1.24, 12),
+          cylHoop: new THREE.CylinderGeometry(0.71, 0.71, 0.10, 12),
+          cylLid: new THREE.CylinderGeometry(0.70, 0.70, 0.11, 12),
+          boxCrate: new THREE.BoxGeometry(0.72, 0.58, 0.66),
+          cylHay: new THREE.CylinderGeometry(0.76, 0.94, 0.96, 11),
+          cylTwine: new THREE.CylinderGeometry(0.84, 0.87, 0.08, 11),
+          coneTuft: new THREE.ConeGeometry(0.16, 0.42, 6),
+          rockGeo: new THREE.DodecahedronGeometry(0.85, 0),
+          fernGeo: new THREE.ConeGeometry(0.24, 0.68, 5),
+          matLeaf1: new THREE.MeshStandardMaterial({ color: 0x4f9142, roughness: 0.90 }),
+          matLeaf2: new THREE.MeshStandardMaterial({ color: 0x67ad54, roughness: 0.88 }),
+          matLeaf3: new THREE.MeshStandardMaterial({ color: 0x7dc463, roughness: 0.86 }),
+          matBerryR: new THREE.MeshStandardMaterial({ color: 0xf43f5e, roughness: 0.55 }),
+          matBerryC: new THREE.MeshStandardMaterial({ color: 0xfef3c7, roughness: 0.60 }),
+          matHay1: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.92 }),
+          matHay2: new THREE.MeshStandardMaterial({ color: 0xe8bd5b, roughness: 0.90 }),
+          matTwine: new THREE.MeshStandardMaterial({ color: 0x8c5a2b, roughness: 0.92 }),
+          matWood1: new THREE.MeshStandardMaterial({ color: 0x9c6234, roughness: 0.86 }),
+          matWood2: new THREE.MeshStandardMaterial({ color: 0xb47946, roughness: 0.84 }),
+          matIron: new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.65, metalness: 0.25 }),
+          matRock1: new THREE.MeshStandardMaterial({ color: 0x7c868d, roughness: 0.94 }),
+          matRock2: new THREE.MeshStandardMaterial({ color: 0x949ea5, roughness: 0.92 }),
+          matMoss: new THREE.MeshStandardMaterial({ color: 0x5c9b4c, roughness: 0.90 }),
+          matFlwP: new THREE.MeshStandardMaterial({ color: 0xf472b6, roughness: 0.60 }),
+          matFlwY: new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.60 }),
+          matFlwW: new THREE.MeshStandardMaterial({ color: 0xfffdf6, roughness: 0.65 }),
+          matFlwB: new THREE.MeshStandardMaterial({ color: 0x60a5fa, roughness: 0.60 })
+        };
+        return _hidePropCache;
+      }
+
+      function makeHidingBush(kind = 'bush') {
+        const C = getHidePropCache();
         const g = new THREE.Group();
-        const m1 = new THREE.MeshStandardMaterial({ color: 0x4f9142, roughness: 0.9 });
-        const m2 = new THREE.MeshStandardMaterial({ color: 0x67ad54, roughness: 0.88 });
-        const b1 = new THREE.Mesh(new THREE.SphereGeometry(0.95, 10, 8), m1);
-        b1.position.set(0, 0.65, 0); b1.scale.set(1.18, 0.82, 1.08);
-        const b2 = new THREE.Mesh(new THREE.SphereGeometry(0.68, 9, 8), m2);
-        b2.position.set(-0.62, 0.55, 0.22);
-        const b3 = new THREE.Mesh(new THREE.SphereGeometry(0.65, 9, 8), m2);
-        b3.position.set(0.60, 0.52, -0.18);
-        const b4 = new THREE.Mesh(new THREE.SphereGeometry(0.55, 9, 8), m2);
-        b4.position.set(0.05, 1.08, 0.10);
-        g.add(b1, b2, b3, b4);
+        const sh = new THREE.Mesh(C.shadowGeo, C.shadowMat);
+        sh.rotation.x = -Math.PI / 2;
+        sh.position.y = 0.04;
+        g.add(sh);
+
+        if (kind === 'hay') {
+          const base = new THREE.Mesh(C.cylHay, C.matHay1);
+          base.position.set(0, 0.48, 0);
+          base.scale.set(1.12, 1.0, 1.02);
+          const cap = new THREE.Mesh(C.sphLo, C.matHay2);
+          cap.position.set(0, 0.92, 0);
+          cap.scale.set(0.86, 0.48, 0.82);
+          const side = new THREE.Mesh(C.sphLo, C.matHay1);
+          side.position.set(0.68, 0.36, 0.16);
+          side.scale.set(0.55, 0.40, 0.50);
+          const twine = new THREE.Mesh(C.cylTwine, C.matTwine);
+          twine.position.set(0, 0.50, 0);
+          twine.scale.set(1.12, 1.0, 1.02);
+          g.add(base, cap, side, twine);
+          [[-0.36, 1.25, 0.12, 0.35], [0.24, 1.32, -0.08, -0.28], [0.02, 1.36, 0.14, 0.10]].forEach(([tx, ty, tz, rz]) => {
+            const tf = new THREE.Mesh(C.coneTuft, C.matHay2);
+            tf.position.set(tx, ty, tz);
+            tf.rotation.z = rz;
+            g.add(tf);
+          });
+        } else if (kind === 'barrel') {
+          const body = new THREE.Mesh(C.cylBarrel, C.matWood1);
+          body.position.set(-0.14, 0.62, 0);
+          const h1 = new THREE.Mesh(C.cylHoop, C.matIron);
+          h1.position.set(-0.14, 0.32, 0);
+          const h2 = new THREE.Mesh(C.cylHoop, C.matIron);
+          h2.position.set(-0.14, 0.94, 0);
+          const lid = new THREE.Mesh(C.cylLid, C.matWood2);
+          lid.position.set(-0.08, 1.29, 0.04);
+          lid.rotation.set(0.10, 0.2, -0.18);
+          const crate = new THREE.Mesh(C.boxCrate, C.matWood2);
+          crate.position.set(0.58, 0.30, 0.22);
+          crate.rotation.y = 0.28;
+          g.add(body, h1, h2, lid, crate);
+        } else if (kind === 'rock') {
+          const r1 = new THREE.Mesh(C.rockGeo, C.matRock1);
+          r1.position.set(-0.08, 0.58, 0);
+          r1.scale.set(1.18, 0.88, 1.02);
+          r1.rotation.set(0.25, 0.6, 0.12);
+          const r2 = new THREE.Mesh(C.rockGeo, C.matRock2);
+          r2.position.set(0.62, 0.38, 0.22);
+          r2.scale.set(0.68, 0.58, 0.64);
+          r2.rotation.set(-0.2, 1.1, 0.3);
+          const moss = new THREE.Mesh(C.sphLo, C.matMoss);
+          moss.position.set(-0.10, 1.06, 0.05);
+          moss.scale.set(0.68, 0.26, 0.60);
+          g.add(r1, r2, moss);
+          [[-0.78, 0.34, 0.30, 0.62], [-0.52, 0.36, 0.56, 0.36], [0.22, 0.32, 0.62, -0.42]].forEach(([fx, fy, fz, rz]) => {
+            const fn = new THREE.Mesh(C.fernGeo, C.matLeaf1);
+            fn.position.set(fx, fy, fz);
+            fn.rotation.set(0.32, 0, rz);
+            g.add(fn);
+          });
+        } else if (kind === 'flower') {
+          const mMain = new THREE.Mesh(C.sphLo, C.matLeaf1);
+          mMain.position.set(0, 0.56, 0); mMain.scale.set(1.16, 0.72, 1.06);
+          const mL = new THREE.Mesh(C.sphLo, C.matLeaf2);
+          mL.position.set(-0.62, 0.48, 0.24); mL.scale.set(0.66, 0.54, 0.62);
+          const mR = new THREE.Mesh(C.sphLo, C.matLeaf2);
+          mR.position.set(0.62, 0.46, 0.16); mR.scale.set(0.62, 0.50, 0.58);
+          const mTop = new THREE.Mesh(C.sphLo, C.matLeaf3);
+          mTop.position.set(0.02, 0.96, 0.08); mTop.scale.set(0.62, 0.48, 0.58);
+          g.add(mMain, mL, mR, mTop);
+          const fMats = [C.matFlwP, C.matFlwY, C.matFlwW, C.matFlwB];
+          [
+            [-0.58, 0.88, 0.42], [-0.22, 1.18, 0.36], [0.28, 1.14, 0.32],
+            [0.64, 0.82, 0.38], [0.02, 0.86, 0.84], [-0.42, 0.64, 0.78],
+            [0.44, 0.68, 0.72], [0.04, 1.38, 0.08]
+          ].forEach(([bx, by, bz], fi) => {
+            const fl = new THREE.Mesh(C.sphDot, fMats[fi % fMats.length]);
+            fl.position.set(bx, by, bz);
+            fl.scale.set(1.18, 0.85, 1.18);
+            g.add(fl);
+          });
+        } else {
+          // Default: 'bush' (ふわふわ茂み + tiny woodland berries)
+          const b1 = new THREE.Mesh(C.sphLo, C.matLeaf1);
+          b1.position.set(0, 0.65, 0); b1.scale.set(1.12, 0.78, 1.04);
+          const b2 = new THREE.Mesh(C.sphLo, C.matLeaf2);
+          b2.position.set(-0.62, 0.55, 0.22); b2.scale.set(0.68, 0.64, 0.66);
+          const b3 = new THREE.Mesh(C.sphLo, C.matLeaf2);
+          b3.position.set(0.60, 0.52, -0.18); b3.scale.set(0.65, 0.62, 0.64);
+          const b4 = new THREE.Mesh(C.sphLo, C.matLeaf3);
+          b4.position.set(0.05, 1.08, 0.10); b4.scale.set(0.55, 0.52, 0.54);
+          g.add(b1, b2, b3, b4);
+          [[-0.45, 0.82, 0.62, 0], [0.32, 0.86, 0.68, 1], [-0.08, 1.24, 0.48, 0], [0.58, 0.68, 0.38, 0]].forEach(([bx, by, bz, cIdx]) => {
+            const br = new THREE.Mesh(C.sphDot, cIdx === 0 ? C.matBerryR : C.matBerryC);
+            br.position.set(bx, by, bz);
+            br.scale.setScalar(0.68);
+            g.add(br);
+          });
+        }
+
         g.visible = false;
         scene.add(g);
         return g;
@@ -26091,7 +26350,7 @@
           const dirs = remaining.map((h) => {
             const dx = h.comp.x - player.x, dz = h.comp.z - player.z;
             const dStr = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? '東（みぎ）' : '西（ひだり）') : (dz > 0 ? '南（した）' : '北（うえ）');
-            return `${h.comp.name}は${dStr}の茂み`;
+            return `${h.comp.name}は${dStr}の${h.propLabel || '🌿 ふわふわ茂み'}`;
           }).join('、');
           const msg = dirs ? `🏳️ まいった！ ${dirs} に かくれてたよ！` : '🏳️ かくれんぼを おわったよ！';
           show25DToast(msg);
@@ -26118,6 +26377,7 @@
         }).sort(() => Math.random() - 0.5);
 
         const used = [];
+        const propPool = [...HIDE_PROP_META].sort(() => Math.random() - 0.5);
         hideGame.hiders = unlockedList.map((comp, i) => {
           let spot = inRingNamed[i] || null;
           if (!spot) {
@@ -26141,8 +26401,14 @@
           comp.tx = spot.x;
           comp.tz = spot.z;
           comp.isHiding = true;
+          comp.obj.sprite.visible = false;
           comp.obj.sprite.scale.y = 0.84;
-          return { comp, spot, found: false };
+          const propMeta = propPool[i % propPool.length];
+          const bush = makeHidingBush(propMeta.kind);
+          const hy0 = getTerrainY(spot.x, spot.z);
+          bush.position.set(spot.x, hy0, spot.z + 0.24);
+          bush.visible = true;
+          return { comp, spot, found: false, bush, propKind: propMeta.kind, propLabel: propMeta.label };
         });
 
         hideGame.active = true;
@@ -26163,7 +26429,7 @@
             startHideGame();
           } else {
             const remCnt = hideGame.hiders.filter((h) => !h.found).length;
-            show25DToast(`🙈 緑の枠の中にあと ${remCnt}人 かくれているよ！茂みがガサガサ動くよ！`);
+            show25DToast(`🙈 緑の枠の中にあと ${remCnt}人 かくれているよ！かくれ場所がガサガサ動くよ！`);
           }
         });
       }
@@ -26845,21 +27111,9 @@
             if (secNow !== tagGame.lastSec) {
               tagGame.lastSec = secNow;
               updateTagUI();
+              if (secNow >= 1 && secNow <= 3) playTagCountdownTick(secNow);
             }
-            if (tagGame.phase === 'flee' && nowTag >= tagGame.phaseEndAt) {
-              const prevChaser = tagGame.chaser;
-              tagGame.phase = 'chase';
-              tagGame.chaser = null;
-              tagGame.score += 1;
-              if (prevChaser) setBuddyTagReact(prevChaser, '⚡ はやいぞ！', 1300, '#ecfdf5', '#059669', '#065f46');
-              tagBadgeMesh.material = getEmojiPropMat('👹', true);
-              tagRingMat.color.setHex(0xf59e0b); tagFlagMat.color.setHex(0xfef3c7);
-              updateTagUI();
-              playChime([587, 784, 1046]);
-              spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.1, player.z);
-              showTagBanner('✨ にげきった！ ＋1点！', '👹 こんどは オニだよ！おいかけて！', 'linear-gradient(180deg,#10b981,#059669)', 1150);
-              if (typeof speakEnglish === 'function') speakEnglish('Nice dodge! Now chase!');
-            }
+            // Buddy stays IT until they actually tag Keigo back (no auto-revert on timer)!
           }
         }
 
@@ -26899,31 +27153,36 @@
                   updateTagUI();
                   playChime([392, 523, 659]);
                   spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.0, player.z);
-                  showTagBanner('😂 つかまったー！', '👹 こんどは オニだよ！おいかけて！', 'linear-gradient(180deg,#f59e0b,#d97706)', 1150);
+                  show25DToast(`😂 ${c.name} に つかまったー！こんどは オニだよ！`);
                   if (typeof speakEnglish === 'function') speakEnglish("Tag! You're it!");
                 }
               }
             } else {
+              // Flee from whoever is currently IT (Keigo when phase==='chase', or tagGame.chaser when phase==='flee')!
+              const threatX = (tagGame.phase === 'flee' && tagGame.chaser) ? tagGame.chaser.x : player.x;
+              const threatZ = (tagGame.phase === 'flee' && tagGame.chaser) ? tagGame.chaser.z : player.z;
+              const dxT = c.x - threatX, dzT = c.z - threatZ, dT = Math.hypot(dxT, dzT);
+
               // Distinct, playful evasive AI: buddies split apart (separation), cut across center, and juke around logs!
               if (!c.nextJukeAt || nowAi > c.nextJukeAt) {
                 if (Math.random() < 0.45) c.orbitDir = -(c.orbitDir || 1);
                 c.jukeSign = (Math.random() < 0.65 ? (c.orbitDir || 1) : -(c.orbitDir || 1));
                 c.jukeUntil = nowAi + 520;
                 c.nextJukeAt = nowAi + 1250 + Math.random() * 950;
-                if (dP < 5.8 && (!c.tagLastPanicAt || nowAi - c.tagLastPanicAt > 2400)) {
+                if (dT < 5.8 && (!c.tagLastPanicAt || nowAi - c.tagLastPanicAt > 2400)) {
                   c.tagLastPanicAt = nowAi;
                   setBuddyTagReact(c, idx % 2 === 0 ? '💨 フェイント！' : '💦 あっ！', 1000, '#fffdf6', '#d97706', '#92400e');
                 }
               }
-              const isPanic = dP < 5.2;
+              const isPanic = dT < 5.2;
               const isJuking = nowAi < (c.jukeUntil || 0);
               const buddyEscapeBoost = nowAi < (c.tagBoostUntil || 0) ? 1.24 : 1.0;
               const baseRunSpd = player.onBike ? 0.156 : 0.106;
               // Slightly slower than Keigo (0.132) so Keigo can genuinely catch them with smart angles!
-              const spd = (isPanic ? (baseRunSpd * (isJuking ? 1.12 : 1.06)) : (dP < 10.5 ? baseRunSpd * 0.94 : baseRunSpd * 0.78)) * buddyEscapeBoost;
+              const spd = (isPanic ? (baseRunSpd * (isJuking ? 1.12 : 1.06)) : (dT < 10.5 ? baseRunSpd * 0.94 : baseRunSpd * 0.78)) * buddyEscapeBoost;
               const rMax = tagGame.radius - 1.1;
               const dcX = c.x - tagGame.cx, dcZ = c.z - tagGame.cz, dcD = Math.hypot(dcX, dcZ);
-              const awayAng = Math.atan2(dzP, dxP);
+              const awayAng = Math.atan2(dzT, dxT);
               const orbitBias = (c.orbitDir || 1) * (idx % 2 === 0 ? 0.48 : 0.72);
               let baseAng = awayAng + (isPanic && isJuking ? (c.jukeSign || 1) * 1.12 : orbitBias + Math.sin(t * 2.1 + idx * 2.7) * 0.38);
 
@@ -26931,12 +27190,12 @@
               if (dcD > rMax - 2.3) {
                 const toCenter = Math.atan2(-dcZ, -dcX);
                 const cut1 = toCenter + 0.78, cut2 = toCenter - 0.78;
-                const d1 = Math.hypot((c.x + Math.cos(cut1) * 2.4) - player.x, (c.z + Math.sin(cut1) * 2.4) - player.z);
-                const d2 = Math.hypot((c.x + Math.cos(cut2) * 2.4) - player.x, (c.z + Math.sin(cut2) * 2.4) - player.z);
+                const d1 = Math.hypot((c.x + Math.cos(cut1) * 2.4) - threatX, (c.z + Math.sin(cut1) * 2.4) - threatZ);
+                const d2 = Math.hypot((c.x + Math.cos(cut2) * 2.4) - threatX, (c.z + Math.sin(cut2) * 2.4) - threatZ);
                 baseAng = d1 >= d2 ? cut1 : cut2;
               }
 
-              // Sample 12 directions around baseAng and score by: distance from player + separation from other buddies + center playability
+              // Sample 12 directions around baseAng and score by: distance from IT + separation from other buddies + center playability
               const offsets = [0, 0.35, -0.35, 0.75, -0.75, 1.2, -1.2, 1.7, -1.7, 2.3, -2.3, Math.PI];
               let bestX = c.x, bestZ = c.z, bestScore = -1e9, bestA = baseAng;
               for (let oi = 0; oi < offsets.length; oi++) {
@@ -26944,7 +27203,7 @@
                 const nx = c.x + Math.cos(a) * spd, nz = c.z + Math.sin(a) * spd;
                 const distFromCenter = Math.hypot(nx - tagGame.cx, nz - tagGame.cz);
                 if (distFromCenter <= rMax && canStepTo(nx, nz) && !hitsTagLog(nx, nz, 0.25)) {
-                  let sc = Math.hypot(nx - player.x, nz - player.z) * 1.15 - Math.abs(offsets[oi]) * 0.32;
+                  let sc = Math.hypot(nx - threatX, nz - threatZ) * 1.15 - Math.abs(offsets[oi]) * 0.32;
                   // Buddy-to-buddy separation: keep buddies spread across opposite sides of the arena!
                   for (let pi = 0; pi < tagGame.participants.length; pi++) {
                     const other = tagGame.participants[pi];
@@ -26965,7 +27224,6 @@
                 tagGame.phase = 'flee';
                 tagGame.chaser = c;
                 tagGame.fleeGraceUntil = nowAi + 1250;
-                tagGame.phaseEndAt = nowAi + 5750;
                 tagGame.playerBoostUntil = Math.max(tagGame.playerBoostUntil, nowAi + 950);
                 c.joyTimer = 36;
                 setBuddyTagReact(c, '👹 まてー！', 1600, '#ffe4e6', '#e11d48', '#9f1239');
@@ -26974,7 +27232,7 @@
                 updateTagUI();
                 playChime([523, 659, 784, 1046]);
                 spawnHeartBurst(c.x, getTerrainY(c.x, c.z) + 0.8, c.z);
-                showTagBanner(`🎉 ${c.name} にタッチ！`, `🏃 にげろー！ ${c.name}が オニだよ！`, 'linear-gradient(180deg,#f43f5e,#be123c)', 1150);
+                show25DToast(`🎉 ${c.name} にタッチ！にげろー！`);
                 if (typeof speakEnglish === 'function') speakEnglish('Tag! Run away!');
               }
             }
@@ -26985,13 +27243,16 @@
               const hy = getTerrainY(c.x, c.z);
               if (hEntry.bush) {
                 hEntry.bush.visible = true;
-                hEntry.bush.position.set(c.x, hy, c.z);
-                hEntry.bush.rotation.z = dHide < 9.5 ? Math.sin(t * 9.0 + idx) * 0.11 : Math.sin(t * 1.4 + idx) * 0.015;
+                hEntry.bush.position.set(c.x, hy, c.z + 0.24);
+                const nearRustle = dHide < 9.5;
+                hEntry.bush.rotation.z = nearRustle ? Math.sin(t * 9.2 + idx) * 0.11 : Math.sin(t * 1.4 + idx) * 0.016;
+                const sy = nearRustle ? (1 + Math.abs(Math.sin(t * 9.2 + idx)) * 0.06) : 1;
+                hEntry.bush.scale.set(1 / Math.sqrt(sy), sy, 1);
               }
               if (dHide < 6.5) {
                 c.obj.sprite.visible = true;
-                c.obj.sprite.scale.set(c.obj.sprite.scale.x >= 0 ? 0.58 : -0.58, 0.58, 1);
-                c.obj.sprite.position.y = 0.65 + Math.sin(t * 5.5 + idx) * 0.05;
+                c.obj.sprite.scale.set(c.obj.sprite.scale.x >= 0 ? 0.66 : -0.66, 0.66, 1);
+                c.obj.sprite.position.y = 1.08 + Math.sin(t * 5.5 + idx) * 0.08;
               } else {
                 c.obj.sprite.visible = false;
               }
