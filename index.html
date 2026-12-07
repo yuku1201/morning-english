@@ -11381,6 +11381,8 @@
 
       let profSpeechSeq = 0;
       let profSpeechSafetyTimer = null;
+      let profSpeechDelayTimer = null;
+      let profActiveUtterance = null;
 
       function speakProfessorJa(text, onEnd) {
         const seq = ++profSpeechSeq;
@@ -11388,8 +11390,14 @@
           clearTimeout(profSpeechSafetyTimer);
           profSpeechSafetyTimer = null;
         }
+        if (profSpeechDelayTimer) {
+          clearTimeout(profSpeechDelayTimer);
+          profSpeechDelayTimer = null;
+        }
         const cleanText = String(text || '').replace(/\n/g, ' ').trim();
         let finished = false;
+        let speechStarted = false;
+        const callStartedAt = Date.now();
         const done = () => {
           if (finished || seq !== profSpeechSeq) return;
           finished = true;
@@ -11397,32 +11405,101 @@
             clearTimeout(profSpeechSafetyTimer);
             profSpeechSafetyTimer = null;
           }
+          if (profSpeechDelayTimer) {
+            clearTimeout(profSpeechDelayTimer);
+            profSpeechDelayTimer = null;
+          }
+          profActiveUtterance = null;
           if (typeof onEnd === 'function') onEnd();
         };
         if (!cleanText) {
           done();
           return;
         }
-        const safetyMs = Math.max(2600, Math.min(11500, cleanText.length * 170 + 1400));
-        profSpeechSafetyTimer = setTimeout(done, safetyMs);
-        if (!('speechSynthesis' in window)) return;
+        // Generous speaking-rate-aware estimate (kanji = ~2-3 mora, rate = 0.90, punctuation pauses)
+        const punctCnt = (cleanText.match(/[、。！？…,.!?「」『』]/g) || []).length;
+        const kanjiCnt = (cleanText.match(/[\u4E00-\u9FFF]/g) || []).length;
+        const rate = 0.90;
+        const estMs = Math.max(5500, Math.round((cleanText.length * 240 + kanjiCnt * 130 + punctCnt * 380 + 2800) / rate));
+        const hardCapMs = Math.max(24000, Math.min(52000, estMs + 18000));
+
+        const scheduleSafety = (waitMs) => {
+          if (profSpeechSafetyTimer) clearTimeout(profSpeechSafetyTimer);
+          profSpeechSafetyTimer = setTimeout(() => {
+            if (finished || seq !== profSpeechSeq) return;
+            const elapsed = Date.now() - callStartedAt;
+            let stillTalking = false;
+            try {
+              const s = window.speechSynthesis;
+              stillTalking = Boolean(s && (s.speaking || s.pending));
+            } catch (_) {}
+            // Never cut off Professor Earth while iPad/Safari TTS is actively reading!
+            if (stillTalking && elapsed < hardCapMs) {
+              scheduleSafety(2000);
+              return;
+            }
+            done();
+          }, waitMs);
+        };
+
+        if (!('speechSynthesis' in window)) {
+          profSpeechSafetyTimer = setTimeout(done, Math.min(estMs, 12000));
+          return;
+        }
+        scheduleSafety(estMs + 3500);
         try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(cleanText);
-          u.lang = 'ja-JP';
-          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
-          const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
-          const maleVoice = jaVoices.find((v) => /ichiro|keita|otoya|hattori|takumi|kenji|daichi|naoki|male|男性|男|ja-jp-x-jad|ja-jp-x-jac/i.test(`${v.name} ${v.voiceURI || ''}`));
-          if (maleVoice) {
-            u.voice = maleVoice;
-            u.pitch = 0.82;
+          const synth = window.speechSynthesis;
+          const hadActive = Boolean(synth.speaking || synth.pending);
+          if (hadActive) synth.cancel();
+
+          const runSpeak = () => {
+            if (finished || seq !== profSpeechSeq) return;
+            try {
+              const u = new SpeechSynthesisUtterance(cleanText);
+              // Hold strong refs to prevent Safari/Chrome GC mid-utterance!
+              profActiveUtterance = u;
+              if (typeof activeUtterance !== 'undefined') activeUtterance = u;
+              u.lang = 'ja-JP';
+              const voices = synth.getVoices ? synth.getVoices() : [];
+              const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+              const maleVoice = jaVoices.find((v) => /ichiro|keita|otoya|hattori|takumi|kenji|daichi|naoki|male|男性|男|ja-jp-x-jad|ja-jp-x-jac/i.test(`${v.name} ${v.voiceURI || ''}`));
+              if (maleVoice) {
+                u.voice = maleVoice;
+                u.pitch = 0.82;
+              } else {
+                u.pitch = 0.68;
+              }
+              u.rate = rate;
+              u.onstart = () => {
+                if (finished || seq !== profSpeechSeq) return;
+                speechStarted = true;
+                scheduleSafety(estMs);
+              };
+              u.onend = () => {
+                if (finished || seq !== profSpeechSeq) return;
+                done();
+              };
+              u.onerror = (ev) => {
+                if (finished || seq !== profSpeechSeq) return;
+                const errType = ev && ev.error ? String(ev.error) : '';
+                // Ignore stale cancel events fired right before audio starts on iOS Safari
+                if ((errType === 'canceled' || errType === 'interrupted') && !speechStarted && (Date.now() - callStartedAt) < 400) {
+                  return;
+                }
+                done();
+              };
+              synth.speak(u);
+              try { if (synth.paused) synth.resume(); } catch (_) {}
+            } catch (_) {
+              done();
+            }
+          };
+
+          if (hadActive) {
+            profSpeechDelayTimer = setTimeout(runSpeak, 85);
           } else {
-            u.pitch = 0.68;
+            runSpeak();
           }
-          u.rate = 0.90;
-          u.onend = done;
-          u.onerror = done;
-          window.speechSynthesis.speak(u);
         } catch (e) {
           done();
         }
@@ -11829,6 +11906,8 @@
         profSpeechSeq++;
         stopProfRepeatMic();
         if (profSpeechSafetyTimer) { clearTimeout(profSpeechSafetyTimer); profSpeechSafetyTimer = null; }
+        if (profSpeechDelayTimer) { clearTimeout(profSpeechDelayTimer); profSpeechDelayTimer = null; }
+        profActiveUtterance = null;
         if (profCallRingTimer) { clearInterval(profCallRingTimer); profCallRingTimer = null; }
         if (profCallDurationTimer) { clearInterval(profCallDurationTimer); profCallDurationTimer = null; }
         if (profCallNextLineTimer) { clearTimeout(profCallNextLineTimer); profCallNextLineTimer = null; }
@@ -12037,7 +12116,7 @@
                 if (activeProfCallId === curCallId && profCallLineIdx === curIdx) {
                   showProfessorCallLine(curIdx + 1, true);
                 }
-              }, 520);
+              }, 750);
             } else if (activeProfOnePoint && !profOnePointShown) {
               if ($('prof-call-status-hint')) $('prof-call-status-hint').textContent = '🎓 ワンポイント英語へ…';
               profCallNextLineTimer = setTimeout(() => {
@@ -22531,7 +22610,8 @@
       let camIdx = 0;
 
       const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const isAppleTouch25D = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isAppleTouch25D ? 1.5 : 2));
       renderer.setSize(initW, initH);
       renderer.outputEncoding = THREE.sRGBEncoding;
       wrap.appendChild(renderer.domElement);
@@ -27012,10 +27092,16 @@
 
       let isRunning25D = false;
       let rafId25D = null;
-      function animate() {
+      let lastFrameMs25D = 0;
+      function animate(nowMs) {
         if (!isRunning25D) { rafId25D = null; return; }
         rafId25D = requestAnimationFrame(animate);
-        t += 0.035;
+        const curFrameMs = (typeof nowMs === 'number' && nowMs > 0) ? nowMs : performance.now();
+        const rawDtMs = lastFrameMs25D > 0 ? (curFrameMs - lastFrameMs25D) : 16.6667;
+        lastFrameMs25D = curFrameMs;
+        // 60fps reference scale (120Hz -> 0.5, 60Hz -> 1.0, 30fps -> 2.0, clamped to prevent resume jumps)
+        const dtScale = Math.min(2.5, Math.max(0.25, rawDtMs / 16.6667));
+        t += 0.035 * dtScale;
 
         // FIXED: Negative offset scrolls water unmistakably DOWNWARD from high North Mountain -> low South Lake!
         waterFlowTex.offset.y = -(t * 0.14) % 1;
@@ -27052,17 +27138,20 @@
             const uphillSlope = Math.max(0, (aheadH - curH) / 0.7);
             const slopeFactor = Math.max(0.64, 1 / (1 + uphillSlope * 0.85));
             const tagBoostB = (tagGame.active && performance.now() < tagGame.playerBoostUntil) ? 1.28 : 1.0;
-            const targetSpd = 0.185 * capped * slopeFactor * tagBoostB;
-            player.vx += (dirX * targetSpd - player.vx) * 0.22;
-            player.vz += (dirZ * targetSpd - player.vz) * 0.22;
+            const targetSpd = 0.205 * capped * slopeFactor * tagBoostB;
+            const bikeAccel = 1 - Math.pow(1 - 0.22, dtScale);
+            player.vx += (dirX * targetSpd - player.vx) * bikeAccel;
+            player.vz += (dirZ * targetSpd - player.vz) * bikeAccel;
           } else {
-            player.vx *= 0.84;
-            player.vz *= 0.84;
+            const bikeDrag = Math.pow(0.84, dtScale);
+            player.vx *= bikeDrag;
+            player.vz *= bikeDrag;
             if (Math.hypot(player.vx, player.vz) < 0.003) { player.vx = 0; player.vz = 0; }
           }
           const spdNow = Math.hypot(player.vx, player.vz);
           if (spdNow > 0.004) {
-            const nx = player.x + player.vx, nz = player.z + player.vz;
+            const stepVx = player.vx * dtScale, stepVz = player.vz * dtScale;
+            const nx = player.x + stepVx, nz = player.z + stepVz;
             if (canStepTo(nx, nz) && !hitsTagLog(nx, nz, 0.08)) {
               player.x = nx; player.z = nz;
             } else {
@@ -27083,7 +27172,7 @@
                   if (dot < 0) {
                     const tvx = (player.vx - dot * unx) * 0.90;
                     const tvz = (player.vz - dot * unz) * 0.90;
-                    const sxT = player.x + tvx, szT = player.z + tvz;
+                    const sxT = player.x + tvx * dtScale, szT = player.z + tvz * dtScale;
                     const keepR = (hitLg.r || TAG_LOG_BASE_COLLIDE_R) + 0.09;
                     const srx = sxT - hitLg.x, srz = szT - hitLg.z, srl = Math.hypot(srx, srz) || 1;
                     const fx = srl < keepR ? (hitLg.x + (srx / srl) * keepR) : sxT;
@@ -27103,12 +27192,12 @@
               }
             }
             if (Math.abs(player.vx) > 0.015) player.facing = player.vx > 0 ? 1 : -1;
-            player.wheelRot -= spdNow * 1.65;
+            player.wheelRot -= spdNow * 1.65 * dtScale;
             bikeWheelRear.rotation.z = player.wheelRot;
             bikeWheelFront.rotation.z = player.wheelRot;
             keigoBikeGroup.position.y = Math.sin(t * 7.5) * 0.045;
             keigoBikeGroup.rotation.z = -player.vx * 0.55;
-            player.phase += spdNow * 2.1;
+            player.phase += spdNow * 2.1 * dtScale;
             const rollIdx = Math.floor(player.phase / (Math.PI * 0.85));
             if (rollIdx !== lastStepIdx) {
               lastStepIdx = rollIdx;
@@ -27129,7 +27218,7 @@
           const uphillSlope = Math.max(0, (aheadH - curH) / 0.5);
           const slopeFactor = Math.max(0.62, 1 / (1 + uphillSlope * 0.75));
           const tagBoostW = (tagGame.active && performance.now() < tagGame.playerBoostUntil) ? 1.34 : 1.0;
-          const speed = 0.132 * capped * slopeFactor * tagBoostW;
+          const speed = 0.148 * capped * slopeFactor * tagBoostW * dtScale;
           const sx = dirX * speed, sz = dirZ * speed;
           player.lastMoveX = sx; player.lastMoveZ = sz;
           const nx = player.x + sx, nz = player.z + sz;
@@ -27146,7 +27235,7 @@
             player.dir = 'front';
             player.facing = 1;
           }
-          player.phase += 0.15 * capped;
+          player.phase += 0.16 * capped * dtScale;
           keigoObj.sprite.position.y = 1.12 + Math.abs(Math.sin(player.phase)) * 0.28;
           keigoObj.sprite.rotation.z = Math.sin(player.phase * (player.dir === 'side' ? 2 : 1)) * 0.045;
           const stepIdx = Math.floor(player.phase / Math.PI);
@@ -27165,9 +27254,9 @@
         }
         for (let di = bikeDustFX.length - 1; di >= 0; di--) {
           const d = bikeDustFX[di];
-          d.mesh.position.y += d.vy;
-          d.mesh.scale.multiplyScalar(1.03);
-          d.life -= 1;
+          d.mesh.position.y += d.vy * dtScale;
+          d.mesh.scale.multiplyScalar(Math.pow(1.03, dtScale));
+          d.life -= dtScale;
           d.mesh.material.opacity = Math.max(0, (d.life / 24) * 0.55);
           if (d.life <= 0) { scene.remove(d.mesh); bikeDustFX.splice(di, 1); }
         }
@@ -27233,8 +27322,9 @@
         else if (isOnPier(player.x, player.z)) py = pierY + 0.14;
         else if (isOnDeck(player.x, player.z)) py = deckY + 0.42;
         if (player.mode === 'climbUp') {
-          player.climbT = Math.min(1, player.climbT + 0.0040);
-          if (Math.floor(player.climbT * 20) !== Math.floor((player.climbT - 0.0040) * 20)) playFootstep('wood');
+          const prevClimbUp = player.climbT;
+          player.climbT = Math.min(1, player.climbT + 0.0040 * dtScale);
+          if (Math.floor(player.climbT * 20) !== Math.floor(prevClimbUp * 20)) playFootstep('wood');
           py = thY + player.climbT * 26.2;
           keigoObj.sprite.position.y = 1.12 + Math.sin(player.climbT * Math.PI * 24) * 0.08;
           keigoObj.group.position.set(thX - 0.8 + Math.sin(player.climbT * Math.PI * 18) * 0.12, py, thZ + 1.55 - player.climbT * 0.75);
@@ -27250,8 +27340,9 @@
           keigoObj.sprite.position.y = 1.12 + Math.sin(t * 1.1) * 0.05;
           keigoObj.group.position.set(thX - 0.4, py, thZ + 0.85);
         } else if (player.mode === 'climbDown') {
-          player.climbT = Math.max(0, player.climbT - 0.0055);
-          if (Math.floor(player.climbT * 20) !== Math.floor((player.climbT + 0.0055) * 20)) playFootstep('wood');
+          const prevClimbDn = player.climbT;
+          player.climbT = Math.max(0, player.climbT - 0.0055 * dtScale);
+          if (Math.floor(player.climbT * 20) !== Math.floor(prevClimbDn * 20)) playFootstep('wood');
           py = thY + player.climbT * 26.2;
           keigoObj.group.position.set(thX - 0.8 + Math.sin(player.climbT * Math.PI * 16) * 0.14, py, thZ + 1.55 - player.climbT * 0.75);
           if (player.climbT <= 0) {
@@ -27613,8 +27704,8 @@
         // Animate floating Heart FX bursts
         for (let hi = heartFX.length - 1; hi >= 0; hi--) {
           const h = heartFX[hi];
-          h.mesh.position.x += h.vx; h.mesh.position.y += h.vy; h.mesh.position.z += h.vz;
-          h.life -= 1;
+          h.mesh.position.x += h.vx * dtScale; h.mesh.position.y += h.vy * dtScale; h.mesh.position.z += h.vz * dtScale;
+          h.life -= dtScale;
           h.mesh.material.opacity = Math.max(0, h.life / 65);
           if (h.life <= 0) { scene.remove(h.mesh); heartFX.splice(hi, 1); }
         }
@@ -27640,7 +27731,7 @@
           if (!c.unlocked) return;
           const inTag = tagGame.active && tagGame.participants.includes(c);
           if (inTag) {
-            if (c.tagCd > 0) c.tagCd -= 1;
+            if (c.tagCd > 0) c.tagCd = Math.max(0, c.tagCd - dtScale);
             const nowAi = performance.now();
             const dxP = c.x - player.x, dzP = c.z - player.z, dP = Math.hypot(dxP, dzP);
             const statSpd = typeof c.statSpd === 'number' ? c.statSpd : 55;
@@ -27666,7 +27757,7 @@
                   }
                 }
                 const chaseMult = 0.88 + normSpd * 0.24;
-                const spd = (player.onBike ? 0.162 : 0.114) * chaseMult;
+                const spd = (player.onBike ? 0.178 : 0.126) * chaseMult * dtScale;
                 const toX = targetX - c.x, toZ = targetZ - c.z;
                 const ang = Math.atan2(toZ, toX);
                 const tryAngs = [ang, ang + 0.52, ang - 0.52, ang + 1.05, ang - 1.05, ang + 1.55, ang - 1.55];
@@ -27737,9 +27828,9 @@
               const isJuking = nowAi < (c.jukeUntil || 0);
               const buddyEscapeBoost = nowAi < (c.tagBoostUntil || 0) ? 1.24 : 1.0;
               const spdMult = 0.80 + normSpd * 0.34;
-              const baseRunSpd = (player.onBike ? 0.154 : 0.104) * spdMult;
+              const baseRunSpd = (player.onBike ? 0.170 : 0.116) * spdMult;
               // Scaled by encyclopedia SPD stat (heavy animals are easier, fast beasts like Tiger/Snow Leopard are thrilling!)
-              const spd = (isPanic ? (baseRunSpd * (isJuking ? 1.10 : 1.05)) : (dT < 10.5 ? baseRunSpd * 0.94 : baseRunSpd * 0.78)) * buddyEscapeBoost;
+              const spd = (isPanic ? (baseRunSpd * (isJuking ? 1.10 : 1.05)) : (dT < 10.5 ? baseRunSpd * 0.94 : baseRunSpd * 0.78)) * buddyEscapeBoost * dtScale;
               const rMax = tagGame.radius - 1.1;
               const dcX = c.x - tagGame.cx, dcZ = c.z - tagGame.cz, dcD = Math.hypot(dcX, dcZ);
               const awayAng = Math.atan2(dzT, dxT);
@@ -27842,13 +27933,13 @@
           } else {
             const cdx = c.tx - c.x, cdz = c.tz - c.z, cd = Math.hypot(cdx, cdz);
             if (cd > 0.35) {
-              const stepSpd = Math.max(c.speed || 0.042, 0.046);
+              const stepSpd = Math.max(c.speed || 0.042, 0.046) * dtScale;
               const nx = c.x + (cdx / cd) * stepSpd, nz = c.z + (cdz / cd) * stepSpd;
               if (canStepTo(nx, nz)) { c.x = nx; c.z = nz; }
               else { c.tx = c.x; c.tz = c.z; c.pause = 40; }
               c.obj.sprite.scale.x = cdx >= 0 ? 1 : -1;
               c.obj.sprite.position.y = 1.02 + Math.abs(Math.sin(t * 2.2 + idx)) * 0.22;
-            } else if (--c.pause <= 0) {
+            } else if ((c.pause -= dtScale) <= 0) {
               c.pause = 90 + Math.floor(Math.random() * 140);
               const wp = ISLAND_ROAM_SPOTS[Math.floor(Math.random() * ISLAND_ROAM_SPOTS.length)];
               const rx = wp.x + (Math.random() - 0.5) * 6.5;
@@ -27859,7 +27950,7 @@
             }
           }
           if (c.joyTimer > 0) {
-            c.joyTimer -= 1;
+            c.joyTimer = Math.max(0, c.joyTimer - dtScale);
             c.obj.sprite.position.y = 1.05 + Math.abs(Math.sin(t * 6.5)) * 0.65;
           }
           const cyNow = getTerrainY(c.x, c.z);
@@ -27942,8 +28033,8 @@
         if (!hidePeekPlaced) hidePeekMesh.visible = false;
         for (let bi = hideGame.popBubbles.length - 1; bi >= 0; bi--) {
           const pb = hideGame.popBubbles[bi];
-          pb.life -= 1;
-          pb.mesh.position.y += 0.01;
+          pb.life -= dtScale;
+          pb.mesh.position.y += 0.01 * dtScale;
           if (pb.life < 28) pb.mesh.material.opacity = Math.max(0, pb.life / 28);
           if (pb.life <= 0) {
             scene.remove(pb.mesh);
@@ -27970,12 +28061,13 @@
           if (!lv.unlocked) return;
           const ldx = lv.tx - lv.x, ldz = lv.tz - lv.z, ld = Math.hypot(ldx, ldz);
           if (ld > 0.25) {
-            const nx = lv.x + (ldx / ld) * lv.speed, nz = lv.z + (ldz / ld) * lv.speed;
+            const lvStep = lv.speed * dtScale;
+            const nx = lv.x + (ldx / ld) * lvStep, nz = lv.z + (ldz / ld) * lvStep;
             if (nx > 5.4 && nx < 15.6 && nz > 18.6 && nz < 29.4 && canStepTo(nx, nz)) { lv.x = nx; lv.z = nz; }
             else { lv.tx = lv.x; lv.tz = lv.z; }
             lv.body.scale.x = ldx >= 0 ? 1 : -1;
             lv.body.position.y = 1.02 + Math.abs(Math.sin(t * 2.5 + idx)) * 0.14;
-          } else if (--lv.pause <= 0) {
+          } else if ((lv.pause -= dtScale) <= 0) {
             lv.pause = 110 + Math.floor(Math.random() * 140);
             lv.tx = 5.8 + Math.random() * 9.4;
             lv.tz = 19.2 + Math.random() * 9.6;
@@ -27983,7 +28075,7 @@
             lv.body.position.y = 1.02 + Math.sin(t * 1.4 + idx) * 0.04;
           }
           if (lv.joyTimer > 0) {
-            lv.joyTimer -= 1;
+            lv.joyTimer = Math.max(0, lv.joyTimer - dtScale);
             lv.body.position.y = 1.05 + Math.abs(Math.sin(t * 7.0)) * 0.55;
           }
           if (lv.badge.visible) lv.badge.position.y = 2.25 + Math.sin(t * 3.2 + idx) * 0.14;
@@ -27998,7 +28090,7 @@
           o.orb.position.y = o.y0 + 1.55 + Math.sin(t * 1.4 + i) * 0.16;
           o.orb.material.color.setHex(discoveredSet.has(o.sp.id) ? 0x6ee7b7 : 0xfde047);
         });
-        wmBlades.rotation.z -= 0.0085;
+        wmBlades.rotation.z -= 0.0085 * dtScale;
         swayingTrees.forEach((tr) => { tr.mesh.rotation.z = Math.sin(t * 0.75 + tr.phase) * tr.amp; });
         butterflies.forEach((b) => {
           const ang = t * b.spd + b.ph;
@@ -28086,7 +28178,7 @@
           if (thMesh) thMesh.visible = false;
           crownPerch.visible = true;
           panoCyl.visible = false; // Pure open sky & sea of clouds on the far side of the island!
-          skyBirdT = Math.min(1, skyBirdT + 0.032);
+          skyBirdT = Math.min(1, skyBirdT + 0.032 * dtScale);
           const ease = 1 - Math.pow(1 - skyBirdT, 3);
           skyBird.visible = true;
           // Place the Sky-Blue Songbird clearly in front-LEFT of the 360° camera (away from the bottom-right Mini-Map!) right beside Keigo!
@@ -28167,9 +28259,10 @@
           targetLookZ = pivZ - Math.cos(look360.yaw) * 42.0;
         }
         const lerpF = atCrown ? 0.14 : 0.07;
-        camera.position.x += (targetCamX - camera.position.x) * lerpF;
-        camera.position.y += (targetCamY - camera.position.y) * lerpF;
-        camera.position.z += (targetCamZ - camera.position.z) * lerpF;
+        const camLerp = 1 - Math.pow(1 - lerpF, dtScale);
+        camera.position.x += (targetCamX - camera.position.x) * camLerp;
+        camera.position.y += (targetCamY - camera.position.y) * camLerp;
+        camera.position.z += (targetCamZ - camera.position.z) * camLerp;
         camera.lookAt(targetLookX, targetLookY, targetLookZ);
         panoCyl.position.set(camera.position.x * 0.35, 30, camera.position.z * 0.35);
         scene.fog.far += ((atCrown ? 520 : 175) - scene.fog.far) * 0.06;
@@ -28186,11 +28279,13 @@
           resize25D();
           if (!isRunning25D) {
             isRunning25D = true;
-            animate();
+            lastFrameMs25D = 0;
+            animate(performance.now());
           }
         },
         pause() {
           isRunning25D = false;
+          lastFrameMs25D = 0;
           if (tagEndVoiceTimer) { clearTimeout(tagEndVoiceTimer); tagEndVoiceTimer = null; }
           if (tagGame.active) stopTagGame(false);
           if (hideGame.active) stopHideGame(false, false);
