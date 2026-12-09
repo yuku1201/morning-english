@@ -3563,12 +3563,9 @@
             </div>
           </div>
 
-          <!-- TAB 3: Mystery World Recipe Book -->
-          <div id="farm-panel-recipes" class="hidden p-2.5 space-y-2">
-            <p class="text-[10.5px] font-extrabold text-emerald-900 bg-emerald-50 border border-emerald-200 rounded-xl px-2.5 py-1.5 leading-snug">
-              📖 「？」の材料を考えて料理すると、レシピが開いて新しいタネが増えるよ！
-            </p>
-            <div id="farm-recipes-grid" class="grid grid-cols-2 md:grid-cols-4 gap-2"></div>
+          <!-- TAB 3: Refined Storybook World Recipe Book -->
+          <div id="farm-panel-recipes" class="hidden p-3 space-y-2.5">
+            <div id="farm-recipes-grid" class="grid grid-cols-2 md:grid-cols-4 gap-2.5"></div>
           </div>
 
           <!-- TAB 4: Coin Shop (Sell Vegetables & Buy Decorations) -->
@@ -14502,7 +14499,7 @@
         { log: '🏃 まさかの決着！{loser}は「きょうはこれくらいにしてやる！」と帰ってしまった！！', reason: '{loser}がなぜか満足して自分から帰ってしまった！' }
       ];
 
-      const TOURNAMENT_MIN_FIGHTERS = 4;
+      const TOURNAMENT_MIN_FIGHTERS = 2;
       const TOURNAMENT_MAX_FIGHTERS = 8;
 
       function isAsiaCleared() {
@@ -19880,31 +19877,32 @@
           triggerFarmActionFx('🦋✨', x, y - 30);
           setFarmBubble('🦋 お花畑から チョウチョが ふわっと飛びたったよ！きれい〜！');
           if (typeof speakEnglish === 'function') speakEnglish('Look! A butterfly!');
-        } else if (decorId === 'apple_tree') {
+        } else if (decorId === 'apple_tree' || decorId === 'orange_tree' || decorId === 'peach_tree' || decorId === 'cherry_tree') {
           const fs = getFarmState();
           const today = getTodayKey();
-          if (fs.applePickedDate !== today) {
-            if (Math.random() < 0.35) {
-              fs.applePickedDate = today;
-              fs.inventory.apple = (fs.inventory.apple || 0) + 1;
-              saveState();
-              playSfx('clear');
-              triggerFarmActionFx('🍎🎉', x, y - 38);
-              setFarmBubble('🍎 やったー！りんごの木から 真っ赤な Apple が ポロッと落ちてきたよ！りょうりにつかえるよ！');
-              showToast('🍎 ラッキー！食材に「Apple」が 1こ 追加されたよ！');
-              if (typeof speakEnglish === 'function') speakEnglish('Lucky! Apple!');
-              renderWorldFarm();
-              return;
-            } else {
-              playSfx('tap');
-              triggerFarmActionFx('🍃✨', x, y - 34);
-              setFarmBubble('🍎 Apple Tree が さらさら揺れたよ！💬 "Shake, shake!"');
-              if (typeof speakEnglish === 'function') speakEnglish('Shake, shake!');
-            }
+          if (!fs.treePickedDates || typeof fs.treePickedDates !== 'object') fs.treePickedDates = {};
+          const treeDec = FARM_DECORATIONS.find((d) => d.id === decorId) || {};
+          const fId = treeDec.fruitId || 'apple';
+          const fIcon = treeDec.fruitIcon || '🍎';
+          const fName = treeDec.fruitName || 'Apple';
+          const jpName = treeDec.jpFruitName || 'リンゴ';
+          const alreadyPicked = fs.treePickedDates[key] === today;
+          if (!alreadyPicked) {
+            fs.treePickedDates[key] = today;
+            fs.inventory[fId] = (fs.inventory[fId] || 0) + 1;
+            saveState();
+            playSfx('clear');
+            triggerFarmActionFx(`${fIcon}🎉`, x, y - 38);
+            setFarmBubble(`${fIcon} やったー！${jpName}の木から とれたての ${fName} を 1こ とったよ！りょうりや おみせで つかえるよ！`);
+            showToast(`${fIcon} 食材に「${fName}」が 1こ 追加されたよ！`);
+            if (typeof speakEnglish === 'function') speakEnglish(treeDec.pickEn || `Yummy! ${fName}!`);
+            renderWorldFarm();
+            return;
           } else {
             playSfx('tap');
-            triggerFarmActionFx('🍃🍎', x, y - 34);
-            setFarmBubble('🌳 きょうの りんごは もうとったよ！またあした 揺らしてみよう♪');
+            triggerFarmActionFx(`🍃${fIcon}`, x, y - 34);
+            setFarmBubble(`🌳 きょうの ${jpName}は もうとったよ！またあした とりにこよう♪`);
+            if (typeof speakEnglish === 'function') speakEnglish('Shake, shake!');
           }
         } else if (decorId === 'lantern') {
           farmDecorFxState.lanternLit[key] = !farmDecorFxState.lanternLit[key];
@@ -20324,7 +20322,10 @@
             flowers_blue: ['💠', 'Blue'],
             flowers_pink: ['🌸', 'Pink'],
             flowers_white: ['🌼', 'White'],
-            apple_tree: ['🍎', 'Shake'],
+            apple_tree: ['🍎', 'Pick'],
+            orange_tree: ['🍊', 'Pick'],
+            peach_tree: ['🍑', 'Pick'],
+            cherry_tree: ['🍒', 'Pick'],
             lantern: ['🏮', 'Light'],
             windmill: ['🌬️', 'Spin'],
             tent: ['🎪', 'Play'],
@@ -20692,7 +20693,7 @@
         const buddyName = getBuddyDisplayName(buddy, true) || 'そよ風ドラゴン';
 
         const bgEl = $('farm-scene-bg');
-        if (bgEl && !String(bgEl.getAttribute('src') || '').startsWith('data:image/')) {
+        if (bgEl && !String(bgEl.getAttribute('src') || '').trim() && WORLD_FARM_BG) {
           bgEl.src = WORLD_FARM_BG;
         }
         if ($('farm-modal-title')) $('farm-modal-title').textContent = `${buddyName}の雲の島`;
@@ -20745,7 +20746,10 @@
         flowers_pink:   { w: 72,  h: 62,  ox: -36, oy: -46 },
         flowers_white:  { w: 72,  h: 62,  ox: -36, oy: -46 },
         bench:      { w: 86,  h: 91,  ox: -43, oy: -66 },
-        apple_tree: { w: 108, h: 121, ox: -54, oy: -102 },
+        apple_tree:  { w: 108, h: 121, ox: -54, oy: -102 },
+        orange_tree: { w: 108, h: 121, ox: -54, oy: -102 },
+        peach_tree:  { w: 108, h: 121, ox: -54, oy: -102 },
+        cherry_tree: { w: 108, h: 121, ox: -54, oy: -102 },
         lantern:    { w: 54,  h: 105, ox: -22, oy: -90 },
         windmill:   { w: 104, h: 125, ox: -52, oy: -104 },
         tent:       { w: 110, h: 128, ox: -55, oy: -102 },
@@ -22285,22 +22289,44 @@
         grid.innerHTML = '';
         const stageNow = getFarmProgressStage(fs);
         const foundCnt = Array.isArray(fs.discoveredRecipes) ? fs.discoveredRecipes.length : 0;
-        const stage1Left = FARM_STAGE1_RECIPE_IDS.filter((id) => !(fs.discoveredRecipes || []).includes(id)).length;
+        const stage1Done = FARM_STAGE1_RECIPE_IDS.filter((id) => (fs.discoveredRecipes || []).includes(id)).length;
+        const stage1Left = FARM_STAGE1_RECIPE_IDS.length - stage1Done;
+        let goalTag = 'NEXT GOAL';
         let milestoneMsg = '';
+        let progressPct = 100;
         if (stageNow === 1) {
-          milestoneMsg = `🎁 はじめの4レシピをひらくと → 🌶️ 新レシピ4種（マーボー・キムチ・カレー等）解放！（あと ${stage1Left}コ）`;
+          goalTag = `あと ${stage1Left}コ`;
+          milestoneMsg = `はじめの4レシピをひらくと、🌶️ 新レシピ4種（マーボー・キムチ等）解放！`;
+          progressPct = Math.round((stage1Done / FARM_STAGE1_RECIPE_IDS.length) * 100);
         } else if (stageNow === 2) {
-          milestoneMsg = `🎁 レシピ6コ（いま${foundCnt}）＆ ❤️8（いま${fs.friendship || 0}）で → 🐔 ニワトリ（🥚タマゴ）が雲の島にやってくる！`;
+          goalTag = `${foundCnt}/6`;
+          milestoneMsg = `レシピ6コ ＆ ❤️8（いま${fs.friendship || 0}）で 🐔 ニワトリが雲の島にやってくる！`;
+          progressPct = Math.min(100, Math.round((foundCnt / 6) * 100));
         } else if (stageNow === 3) {
-          milestoneMsg = `🎁 レシピ8コ（いま${foundCnt}）＆ ❤️14（いま${fs.friendship || 0}）で → 🐄 ウシ（🥛ミルク）が雲の島にやってくる！`;
+          goalTag = `${foundCnt}/8`;
+          milestoneMsg = `レシピ8コ ＆ ❤️14（いま${fs.friendship || 0}）で 🐄 ウシが雲の島にやってくる！`;
+          progressPct = Math.min(100, Math.round((foundCnt / 8) * 100));
         } else if (stageNow === 4) {
-          milestoneMsg = `🎁 レシピ10コ（いま${foundCnt}）＆ ❤️20（いま${fs.friendship || 0}）で → 🐷 ブタ（🥩おにく）が雲の島にやってくる！`;
+          goalTag = `${foundCnt}/10`;
+          milestoneMsg = `レシピ10コ ＆ ❤️20（いま${fs.friendship || 0}）で 🐷 ブタが雲の島にやってくる！`;
+          progressPct = Math.min(100, Math.round((foundCnt / 10) * 100));
         } else {
-          milestoneMsg = `🌟 全ステージ解放ずみ！りんご🍎やマンゴー🥭をまぜて、ひみつレシピ（初発見 🪙+30）をコンプリートしよう！`;
+          goalTag = 'COMPLETE!';
+          milestoneMsg = `全ステージ解放ずみ！ひみつレシピ（初発見 🪙+30）をさがそう！`;
+          progressPct = 100;
         }
         const milestoneBanner = document.createElement('div');
-        milestoneBanner.className = 'col-span-2 md:col-span-4 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-300 px-3 py-2 text-[10.5px] font-black text-amber-950 shadow-sm leading-snug';
-        milestoneBanner.textContent = milestoneMsg;
+        milestoneBanner.className = 'col-span-2 md:col-span-4 rounded-2xl bg-gradient-to-br from-[#FFFDF7] via-[#FFF6DE] to-[#F7E7C0] border-2 border-[#D9B57A] px-3.5 py-2.5 shadow-sm space-y-1.5';
+        milestoneBanner.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] font-black text-[#6B4423] tracking-wide flex items-center gap-1"><span>📖</span><span>レシピ図鑑の目標</span></span>
+            <span class="px-2 py-0.5 rounded-full bg-[#7C5030] text-[#FFF8E6] text-[9.5px] font-black shadow-sm whitespace-nowrap">${goalTag}</span>
+          </div>
+          <p class="text-[11px] font-extrabold text-[#4E2E14] leading-snug">${milestoneMsg}</p>
+          <div class="w-full h-1.5 rounded-full bg-[#E6D0A7] overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-500 transition-all duration-300" style="width:${Math.max(4, progressPct)}%"></div>
+          </div>
+        `;
         grid.appendChild(milestoneBanner);
         const list = getUnlockedFarmRecipes();
         const sortedList = [
@@ -22314,24 +22340,20 @@
           const card = document.createElement('div');
           card.setAttribute('role', 'button');
           card.className = isSecret
-            ? 'w-full h-full text-left rounded-2xl p-2 bg-gradient-to-br from-amber-50 via-rose-50 to-yellow-50 border-2 border-amber-400 shadow-md flex flex-col justify-between gap-1 active:scale-[0.98] transition cursor-pointer'
+            ? 'w-full h-full text-left rounded-2xl p-2.5 bg-gradient-to-b from-[#FFFBF0] to-[#FFF0F3] border-2 border-amber-400 shadow-md flex flex-col justify-between gap-2 active:scale-[0.98] transition cursor-pointer'
             : isEarly
-              ? 'w-full h-full text-left rounded-2xl p-2 bg-gradient-to-br from-sky-50 via-amber-50 to-emerald-50 border-2 border-amber-400 shadow-sm flex flex-col justify-between gap-1 active:scale-[0.98] transition cursor-pointer'
+              ? 'w-full h-full text-left rounded-2xl p-2.5 bg-gradient-to-b from-[#F4FAFF] to-[#ECFDF5] border-2 border-teal-400 shadow-sm flex flex-col justify-between gap-2 active:scale-[0.98] transition cursor-pointer'
               : found
-                ? 'w-full h-full text-left rounded-2xl p-2 bg-gradient-to-br from-amber-50/70 to-emerald-50/90 border border-emerald-300 shadow-sm flex flex-col justify-between gap-1 active:scale-[0.98] transition cursor-pointer'
-                : 'w-full h-full text-left rounded-2xl p-2 bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-1 active:scale-[0.98] transition cursor-pointer';
+                ? 'w-full h-full text-left rounded-2xl p-2.5 bg-gradient-to-b from-[#FFFDF9] to-[#EDFBF3] border-2 border-emerald-300/90 shadow-sm flex flex-col justify-between gap-2 active:scale-[0.98] transition cursor-pointer'
+                : 'w-full h-full text-left rounded-2xl p-2.5 bg-[#FFFDF8] border border-[#E2CAA1] shadow-[0_2px_8px_rgba(107,68,35,0.08)] flex flex-col justify-between gap-2 active:scale-[0.98] transition cursor-pointer';
+
+          // Zero ingredient hints before discovery; show full ingredients only once discovered!
           const ingHtml = found
-            ? r.ingredients.map((cid) => {
+            ? `<div class="flex items-center flex-wrap gap-1">${r.ingredients.map((cid) => {
                 const item = getFarmIngredientById(cid);
-                return item ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-white border ${item.isRanchItem ? 'border-amber-300' : 'border-emerald-200'} text-[9.5px] font-black text-slate-800 whitespace-nowrap">${item.icon}${item.name}</span>` : '';
-              }).join('')
-            : r.ingredients.map((cid, idx) => {
-                const item = getFarmIngredientById(cid);
-                if (item && (item.isRanchItem || (r.stage === 1 && idx === 0))) {
-                  return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-50 border border-amber-300 text-[9.5px] font-black text-amber-900 whitespace-nowrap">${item.icon}${item.name}</span>`;
-                }
-                return '<span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-100 border border-slate-300 text-[10px] font-black text-slate-500">？</span>';
-              }).join('<span class="text-[9px] font-black text-slate-400">+</span>');
+                return item ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white border ${item.isRanchItem ? 'border-amber-300' : 'border-emerald-200'} text-[9.5px] font-black text-slate-800 whitespace-nowrap shadow-2xs">${item.icon}${item.name}</span>` : '';
+              }).join('')}</div>`
+            : '';
 
           const badgeCls = isSecret
             ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white'
@@ -22339,13 +22361,13 @@
               ? 'bg-gradient-to-r from-sky-500 to-emerald-500 text-white'
               : found
                 ? 'bg-emerald-500 text-white'
-                : 'bg-slate-100 text-slate-500 border border-slate-200';
+                : 'bg-[#F5E8CC] text-[#7A5230] border border-[#DFC496]';
           const badgeTxt = isSecret
             ? '🌟 Secret'
             : isEarly
               ? '🌟 Early'
               : found
-                ? '✓ Done'
+                ? '✓ 完成'
                 : `${r.ingredients.length} items`;
 
           let makeBtnHtml = '';
@@ -22357,29 +22379,31 @@
             const dishesNow = Array.isArray(fs.cookedDishes) ? fs.cookedDishes : [];
             canMakeNow = dishesNow.length < 12 && Object.keys(needCounts).every((cid) => Number(fs.inventory[cid] || 0) >= needCounts[cid]);
             const unlockedSeedNote = rewardCrop
-              ? `<div class="mt-1 px-1.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[8.5px] font-black text-emerald-800 text-center truncate">🌱 ${rewardCrop.icon}${rewardCrop.name}のタネ 解放ずみ</div>`
+              ? `<div class="mt-1 px-2 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[8.5px] font-black text-emerald-800 text-center truncate">🌱 ${rewardCrop.icon}${rewardCrop.name} 解放ずみ</div>`
               : '';
             makeBtnHtml = unlockedSeedNote + (canMakeNow
-              ? `<button type="button" class="farm-recipe-make-btn mt-1 w-full py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-[10px] font-black shadow-sm border-b-2 border-emerald-800 active:translate-y-[1px] transition">🍲 Make!（つくる）</button>`
-              : `<button type="button" disabled class="farm-recipe-make-btn mt-1 w-full py-1 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-[9.5px] font-extrabold cursor-default">Need items（不足）</button>`);
+              ? `<button type="button" class="farm-recipe-make-btn mt-1.5 w-full py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-[10px] font-black shadow-sm border-b-2 border-emerald-800 active:translate-y-[1px] transition">🍲 つくる！</button>`
+              : `<button type="button" disabled class="farm-recipe-make-btn mt-1.5 w-full py-1 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-[9.5px] font-extrabold cursor-default">材料が不足</button>`);
           } else {
             makeBtnHtml = rewardCrop
-              ? `<div class="mt-1.5 px-1.5 py-1 rounded-xl bg-gradient-to-r from-amber-100 to-emerald-100 border border-amber-300 text-[9px] font-black text-amber-950 text-center leading-tight">🎁 完成で「${rewardCrop.icon}${rewardCrop.name}のタネ」解放！</div>`
-              : `<div class="mt-1.5 px-2 py-1 rounded-xl bg-amber-50 border border-amber-200 text-[9px] font-black text-amber-800 text-center">🎁 初発見：🪙+30 ＆ ❤️+3</div>`;
+              ? `<div class="px-2 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF6DC] to-[#EBF9F0] border border-[#DFC08B] text-[9.5px] font-black text-[#5C3A1D] text-center leading-tight">🎁 ${rewardCrop.icon}${rewardCrop.name}のタネ</div>`
+              : `<div class="px-2 py-1.5 rounded-xl bg-[#FFF7E2] border border-[#DFC08B] text-[9.5px] font-black text-[#7A5230] text-center">🎁 🪙+30 ＆ ❤️+3</div>`;
           }
 
           card.innerHTML = `
-            <div class="space-y-0.5">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xl leading-none shrink-0">${r.icon}</span>
-                <span class="px-1.5 py-0.5 rounded-full text-[8.5px] font-black shrink-0 whitespace-nowrap ${badgeCls}">${badgeTxt}</span>
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-1.5">
+                <span class="w-10 h-10 rounded-2xl ${found ? 'bg-emerald-50 border-emerald-200' : 'bg-[#FBF1DA] border-[#E5CCA0]'} border flex items-center justify-center text-2xl leading-none shrink-0 shadow-inner">${r.icon}</span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black shrink-0 whitespace-nowrap ${badgeCls}">${badgeTxt}</span>
               </div>
-              <p class="text-[11.5px] font-black text-slate-900 leading-snug">${r.name}</p>
-              ${r.enName ? `<p class="text-[10px] font-black text-sky-700 leading-tight flex items-center gap-0.5"><span class="truncate">${r.enName}</span><span class="text-[9.5px] shrink-0">🔊</span></p>` : ''}
-              <p class="text-[9.5px] font-bold text-slate-500 leading-snug line-clamp-2">${r.desc}</p>
+              <div class="space-y-0.5">
+                <p class="text-[12px] font-black text-[#3F2410] leading-snug">${r.name}</p>
+                ${r.enName ? `<p class="text-[10px] font-extrabold text-teal-700 leading-tight flex items-center gap-0.5"><span class="truncate">${r.enName}</span><span class="text-[9px] opacity-80 shrink-0">🔊</span></p>` : ''}
+              </div>
+              <p class="text-[9.5px] font-bold text-[#7A5C3E] leading-relaxed line-clamp-2">${r.desc}</p>
             </div>
-            <div class="pt-1">
-              <div class="flex items-center flex-wrap gap-1">${ingHtml}</div>
+            <div class="pt-1 space-y-1">
+              ${ingHtml}
               ${makeBtnHtml}
             </div>
           `;
