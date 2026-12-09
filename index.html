@@ -1843,9 +1843,6 @@
                 🔄 雲の島初期化
               </button>
             </div>
-            <button id="btn-settings-preview-farm-intro" type="button" class="w-full py-2 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-extrabold active:scale-95 transition">
-              ☁️ 11日目・お披露目ストーリー（雲の上のひみつのおうち）をテスト再生
-            </button>
           </div>
 
           <!-- 7-Day Weekly Schedule Selector -->
@@ -1889,6 +1886,15 @@
               <button id="btn-preview-tomorrow" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 👀 あしたのレッスンをテストプレイ（記録は増えません）
               </button>
+              <div class="rounded-xl bg-white border border-sky-200 p-2.5 space-y-1.5">
+                <p class="text-[11px] font-extrabold text-sky-900">📅 任意の日の英会話パートを確認（記録は増えません）</p>
+                <div class="flex gap-1.5">
+                  <select id="select-preview-day" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-sky-300 bg-sky-50/40 text-xs font-bold text-slate-800"></select>
+                  <button id="btn-preview-any-day" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-black shadow-sm active:scale-95 transition whitespace-nowrap shrink-0">
+                    ▶ 確認
+                  </button>
+                </div>
+              </div>
               <button id="btn-rollback-one-day" type="button" class="w-full py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold active:scale-95 transition">
                 ⏪ 1日だけもどす（テストプレイ取り消し）
               </button>
@@ -9184,6 +9190,23 @@
             ? `👀 あしたのレッスン確認（${nextStep}日目 ${nextC.flag} ${nextC.jp}／記録は増えません）`
             : '👀 あしたのレッスンをテストプレイ（記録は増えません）';
         }
+        const daySel = $('select-preview-day');
+        if (daySel) {
+          const prevVal = daySel.value;
+          const nextStepDef = Math.min(ALL_COUNTRIES.length, (appState.stamps ? appState.stamps.length : 0) + 1);
+          if (daySel.options.length !== ALL_COUNTRIES.length) {
+            daySel.innerHTML = '';
+            ALL_COUNTRIES.forEach((c) => {
+              const opt = document.createElement('option');
+              opt.value = String(c.step);
+              const hasEv = Boolean(typeof getSpecialCountryEvent === 'function' && getSpecialCountryEvent(c.step));
+              const areaTag = c.step > ASIA_COUNTRIES.length ? ' [欧州]' : '';
+              opt.textContent = `${c.step}日目 ${c.flag} ${c.jp}${areaTag}${hasEv ? ' ⭐イベント' : ''}`;
+              daySel.appendChild(opt);
+            });
+          }
+          daySel.value = prevVal || String(nextStepDef);
+        }
         const todayTheme = getTodayTheme();
         const activeTheme = activeThemeId === BONUS_DRAGON_THEME.id
           ? BONUS_DRAGON_THEME
@@ -9316,6 +9339,7 @@
         if (typeof stopChildCallLoop === 'function') stopChildCallLoop(true);
         unlockSpeech();
         const isFullTomorrow = Boolean(opts && opts.fullTomorrowPreview);
+        const isFullDayPreview = Boolean(opts && opts.fullDayPreview);
         const tomorrowTheme = WEEKLY_THEMES[(new Date().getDay() + 1) % 7] || getTodayTheme();
         const theme = isFullTomorrow
           ? tomorrowTheme
@@ -9340,7 +9364,8 @@
 
         session.theme = theme;
         session.isPreviewEvent = Boolean(previewCountry);
-        session.isFullTomorrowPreview = isFullTomorrow;
+        session.isFullTomorrowPreview = isFullTomorrow || isFullDayPreview;
+        session.isFullDayPreview = isFullDayPreview;
         session.targetCountry = destCountry;
         session.turns = buildSessionTurns(theme, destCountry);
         session.index = 0;
@@ -9362,11 +9387,13 @@
         $('flight-from-name').textContent = fromCountry.jp;
         $('flight-to-flag').textContent = destCountry.flag;
         $('flight-to-name').textContent = destCountry.jp;
-        $('flight-sub-label').textContent = isFullTomorrow
-          ? `👀 あしたの確認（記録は増えません）：${destCountry.step}カ国目`
-          : (previewCountry
-            ? `🧪 体験テスト：${destCountry.region}・${destCountry.step}カ国目`
-            : `${destCountry.region}・${destCountry.step}カ国目へ しゅっぱつ！`);
+        $('flight-sub-label').textContent = isFullDayPreview
+          ? `📅 ${destCountry.step}日目の確認（記録は増えません）：${destCountry.flag} ${destCountry.jp}`
+          : (isFullTomorrow
+            ? `👀 あしたの確認（記録は増えません）：${destCountry.step}カ国目`
+            : (previewCountry
+              ? `🧪 体験テスト：${destCountry.region}・${destCountry.step}カ国目`
+              : `${destCountry.region}・${destCountry.step}カ国目へ しゅっぱつ！`));
 
         const evBanner = $('flight-event-banner');
         const flightCard = $('flight-card');
@@ -10190,7 +10217,7 @@
           if (resBanner) resBanner.classList.add('hidden');
         }
 
-        breakfastPendingAfterComplete = Boolean(!session || !session.isPreviewEvent || session.isFullTomorrowPreview);
+        breakfastPendingAfterComplete = Boolean(!session || !session.isPreviewEvent || (session.isFullTomorrowPreview && !session.isFullDayPreview));
         switchView('view-complete');
         if (typeof setWorldSceneBackdrop === 'function') {
           const compScene = getCountrySceneInfo(country, null);
@@ -12766,6 +12793,15 @@
           playSfx('tap');
           const nextStep = Math.min(ALL_COUNTRIES.length, (appState.stamps ? appState.stamps.length : 0) + 1);
           startSession(nextStep, { fullTomorrowPreview: true });
+        });
+      }
+
+      if ($('btn-preview-any-day')) {
+        $('btn-preview-any-day').addEventListener('click', () => {
+          playSfx('tap');
+          const sel = $('select-preview-day');
+          const chosenStep = Math.max(1, Math.min(ALL_COUNTRIES.length, Number(sel ? sel.value : 1) || 1));
+          startSession(chosenStep, { fullDayPreview: true });
         });
       }
 
@@ -18610,13 +18646,6 @@
             } catch (e) {}
             openWorldFarmModal(farmIntroState.targetTab || 'field', farmIntroState.isParentPreview, true);
           }
-        });
-      }
-
-      if ($('btn-settings-preview-farm-intro')) {
-        $('btn-settings-preview-farm-intro').addEventListener('click', () => {
-          playSfx('tap');
-          openFarmIntroModal('field', true);
         });
       }
 
