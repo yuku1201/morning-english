@@ -1246,6 +1246,40 @@
         inset 0 1px 0 rgba(255, 251, 235, 0.7);
       text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
     }
+    .tourn-tab-bar {
+      background: rgba(9, 13, 22, 0.88);
+      border: 1.5px solid rgba(148, 163, 184, 0.32);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .tourn-tab-btn {
+      color: #94a3b8;
+      border: 1px solid transparent;
+      transition: all 0.16s ease;
+    }
+    .tourn-tab-btn.active {
+      background: linear-gradient(180deg, rgba(217, 119, 6, 0.92) 0%, rgba(146, 64, 14, 0.96) 100%);
+      border-color: #fde047;
+      color: #fffbeb;
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.5), inset 0 1px 0 rgba(255, 251, 235, 0.55);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+    }
+    .tourn-vs-poster {
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(251, 146, 60, 0.35) 0%, transparent 45%),
+        linear-gradient(115deg, #172554 0%, #0f172a 48%, #451a03 100%);
+      border: 2px solid #f59e0b;
+      box-shadow:
+        0 0 22px rgba(245, 158, 11, 0.38),
+        inset 0 0 28px rgba(0, 0, 0, 0.75);
+    }
+    .tourn-vs-slash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(108deg, transparent 48.2%, rgba(254, 240, 138, 0.85) 49.6%, rgba(249, 115, 22, 0.9) 50.4%, transparent 51.8%);
+      filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.95));
+    }
 </style>
 </head>
 <body class="h-dvh text-slate-800 antialiased overflow-hidden">
@@ -2951,31 +2985,79 @@
           </div>
         </div>
 
-        <!-- PHASE 1: BRACKET OVERVIEW (Metallic Arena Board + Fiery VS Banner) -->
+        <!-- PHASE 0: TOURNAMENT SETUP (Pick Fighter Count & Members!) -->
+        <div id="tourn-phase-setup" class="relative z-10 hidden flex-1 min-h-0 flex flex-col space-y-2">
+          <div class="tourn-metal-panel rounded-xl px-2.5 py-2 shrink-0 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[10.5px] font-black text-amber-200 tracking-wide">👥 にんずう・メンバーえらび</span>
+              <span id="tourn-setup-count-pill" class="px-2 py-0.5 rounded-full bg-amber-500/25 border border-amber-400/70 text-amber-200 text-[10px] font-black">えらんだ数：8 / 8 体</span>
+            </div>
+            <div id="tourn-setup-presets" class="flex items-center gap-1.5 flex-wrap"></div>
+          </div>
+
+          <p class="text-[10px] font-bold text-slate-300 text-center shrink-0">タップで出場ON/OFF・右上の「i」でステータス確認（2体〜OK！）</p>
+
+          <div id="tourn-setup-grid" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-4 gap-1.5 pr-0.5 content-start"></div>
+
+          <button id="btn-tourn-confirm-setup" type="button" class="tourn-cta-fire w-full py-3 rounded-xl text-white font-black text-base active:translate-y-[2px] transition flex items-center justify-center gap-2 shrink-0 tracking-wide disabled:opacity-40 disabled:cursor-not-allowed">
+            <span id="btn-tourn-confirm-setup-label">🔥 8体でトーナメント開始！</span>
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+          </button>
+        </div>
+
+        <!-- PHASE 1: BRACKET OVERVIEW (2-Tab Clean Arena: Next Match Poster + Members) -->
         <div id="tourn-phase-bracket" class="relative z-10 flex-1 min-h-0 flex flex-col space-y-2">
-          <!-- Survivor Status Panel (4x2 Metallic Emblem Grid) -->
-          <div class="tourn-metal-panel rounded-xl overflow-hidden shrink-0">
-            <div class="tourn-panel-ribbon flex items-center justify-between px-2.5 py-1">
-              <span class="text-[10.5px] font-black text-amber-200 tracking-wide">⚔️ 勝ちのこりメンバー</span>
-              <span id="tourn-survivor-count" class="px-2 py-0.5 rounded-full bg-sky-950/90 border border-sky-400/60 text-sky-200 text-[9.5px] font-black shadow-inner">のこり 8 / 8 体</span>
-            </div>
-            <div id="tourn-survivor-strip" class="grid grid-cols-4 gap-1.5 p-2"></div>
+          <!-- 2-Tab Metallic Switcher -->
+          <div class="tourn-tab-bar grid grid-cols-2 gap-1 p-1 rounded-xl shrink-0">
+            <button id="btn-tourn-btab-match" type="button" class="tourn-tab-btn active py-1.5 px-2 rounded-lg text-[11px] font-black flex items-center justify-center gap-1 whitespace-nowrap">
+              <span>🔥 つぎの試合</span>
+            </button>
+            <button id="btn-tourn-btab-members" type="button" class="tourn-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-black flex items-center justify-center gap-1 whitespace-nowrap">
+              <span>👥 メンバー</span>
+              <span id="tourn-survivor-count" class="px-1.5 py-0.5 rounded-full bg-slate-950/75 border border-sky-400/50 text-sky-200 text-[9px] font-black leading-none">8/8</span>
+            </button>
           </div>
 
-          <!-- Dramatic Next Matchup VS Hero Banner -->
-          <div class="tourn-vs-hero rounded-xl overflow-hidden shrink-0">
-            <div class="relative h-[86px] flex items-center justify-between overflow-hidden">
-              <img id="tourn-vs-img-a" src="" alt="" class="w-[48%] h-full object-cover object-center opacity-90" style="mask-image: linear-gradient(90deg, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, black 55%, transparent 100%);" />
-              <img id="tourn-vs-img-b" src="" alt="" class="w-[48%] h-full object-cover object-center opacity-90" style="mask-image: linear-gradient(270deg, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(270deg, black 55%, transparent 100%);" />
-              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/85"></div>
-              <span id="tourn-round-label" class="absolute top-1 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-900/95 via-amber-700/95 to-amber-900/95 border border-amber-300/80 text-[10px] font-black text-amber-100 tracking-wider shadow whitespace-nowrap">準々決勝</span>
-              <span class="tourn-vs-text pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl font-black tracking-tighter select-none">VS</span>
-              <p id="tourn-next-matchup-label" class="absolute bottom-1 inset-x-2 text-center text-[12px] font-black text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] truncate">つぎの試合</p>
+          <!-- TAB PANEL 1: Big VS Poster + Spacious Bracket List -->
+          <div id="tourn-bpanel-match" class="flex-1 min-h-0 flex flex-col space-y-2.5">
+            <!-- Heroic Large VS Match Poster (Tap left/right fighter to view stats!) -->
+            <div class="tourn-vs-poster rounded-2xl overflow-hidden shrink-0">
+              <div class="relative h-[162px] flex items-stretch overflow-hidden">
+                <button id="btn-tourn-vs-a" type="button" class="relative w-1/2 h-full overflow-hidden text-left focus:outline-none active:brightness-110 transition">
+                  <img id="tourn-vs-img-a" src="" alt="" class="w-full h-full object-cover object-center" />
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-950/20 via-transparent to-slate-950/75"></div>
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent"></div>
+                  <div class="pointer-events-none absolute bottom-1.5 left-2 right-4 space-y-0.5">
+                    <span id="tourn-vs-type-a" class="inline-block px-1.5 py-0.5 rounded bg-sky-500 text-white text-[8.5px] font-black shadow">タイプ</span>
+                    <p id="tourn-vs-name-a" class="text-[12px] font-black text-white leading-tight truncate drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">キャラA</p>
+                  </div>
+                </button>
+                <button id="btn-tourn-vs-b" type="button" class="relative w-1/2 h-full overflow-hidden text-right focus:outline-none active:brightness-110 transition">
+                  <img id="tourn-vs-img-b" src="" alt="" class="w-full h-full object-cover object-center" />
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-rose-950/20 via-transparent to-slate-950/75"></div>
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-slate-950/95 via-slate-950/60 to-transparent"></div>
+                  <div class="pointer-events-none absolute bottom-1.5 left-4 right-2 space-y-0.5">
+                    <span id="tourn-vs-type-b" class="inline-block px-1.5 py-0.5 rounded bg-rose-500 text-white text-[8.5px] font-black shadow">タイプ</span>
+                    <p id="tourn-vs-name-b" class="text-[12px] font-black text-white leading-tight truncate drop-shadow-[0_2px_3px_rgba(0,0,0,0.95)]">キャラB</p>
+                  </div>
+                </button>
+                <div class="tourn-vs-slash"></div>
+                <span id="tourn-round-label" class="pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 px-3.5 py-0.5 rounded-full bg-gradient-to-r from-amber-900/95 via-amber-700/95 to-amber-900/95 border border-amber-300 text-[10.5px] font-black text-amber-100 tracking-wider shadow-lg whitespace-nowrap">準々決勝</span>
+                <span class="tourn-vs-text pointer-events-none absolute top-[46%] left-1/2 -translate-x-1/2 -translate-y-1/2 text-[44px] font-black tracking-tighter leading-none select-none">VS</span>
+                <span id="tourn-vs-affinity-pill" class="hidden pointer-events-none absolute bottom-9 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-slate-950/85 border border-amber-300/70 text-amber-200 text-[9px] font-black whitespace-nowrap shadow"></span>
+                <p id="tourn-next-matchup-label" class="hidden">つぎの試合</p>
+              </div>
             </div>
+
+            <!-- Spacious Metallic Bracket List -->
+            <div id="tourn-bracket-list" class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-0.5"></div>
           </div>
 
-          <!-- Compact Metallic Bracket List -->
-          <div id="tourn-bracket-list" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-0.5"></div>
+          <!-- TAB PANEL 2: Spacious Survivor Member Cards (Tap any fighter for full stats!) -->
+          <div id="tourn-bpanel-members" class="hidden flex-1 min-h-0 flex flex-col space-y-1.5">
+            <p class="text-[10px] font-extrabold text-amber-200/85 text-center shrink-0">👆 ファイターをタップすると ステータスが見られるよ！</p>
+            <div id="tourn-survivor-strip" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-2 gap-2 pr-0.5 content-start"></div>
+          </div>
 
           <button id="btn-tourn-start-match" type="button" class="tourn-cta-fire w-full py-3 rounded-xl text-white font-black text-base active:translate-y-[2px] transition flex items-center justify-center gap-2 shrink-0 tracking-wide">
             <span>🔥 試合スタート！</span>
@@ -3184,6 +3266,50 @@
           <button id="btn-tourn-finish" type="button" class="w-full py-3 rounded-2xl bg-amber-400 text-slate-950 font-black text-base shadow-md active:scale-95 transition">
             やったね！とじる 🏆
           </button>
+        </div>
+
+        <!-- FIGHTER STATUS POPUP OVERLAY (Tap any survivor icon or 'i' badge!) -->
+        <div id="tourn-fighter-detail-overlay" class="hidden absolute inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-3">
+          <div class="w-full max-w-[320px] rounded-2xl bg-gradient-to-b from-slate-900 via-slate-800 to-slate-950 border-2 border-amber-400/90 shadow-2xl p-3 space-y-2.5 text-left pop-in">
+            <div class="flex items-center gap-2.5">
+              <div class="tourn-emblem-ring shrink-0">
+                <img id="tfd-img" src="" alt="" class="w-16 h-16 rounded-full object-cover bg-slate-950" />
+              </div>
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1">
+                  <span id="tfd-type-badge" class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[9.5px] font-black whitespace-nowrap">タイプ</span>
+                  <span id="tfd-wins-badge" class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[9.5px] font-black whitespace-nowrap">👑 0勝</span>
+                </div>
+                <p id="tfd-name" class="text-base font-black text-white leading-tight truncate">ファイター名</p>
+                <p id="tfd-size" class="text-[10px] font-bold text-slate-300 truncate">たかさ / おもさ</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-1.5 bg-slate-950/75 border border-white/10 rounded-xl p-2">
+              <div class="flex items-center justify-between text-[10px] font-black">
+                <span class="text-emerald-300">⛰️ 得意ステージ</span>
+                <span id="tfd-stage" class="text-white truncate max-w-[65%]">なし</span>
+              </div>
+              <div class="flex items-center justify-between text-[10px] font-black">
+                <span class="text-amber-300">✨ とくいわざ</span>
+                <span id="tfd-skill" class="text-amber-100 truncate max-w-[65%]">わざ名</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-950/80 border border-amber-400/30 rounded-xl p-2.5 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-black text-amber-300">⚡ ステータス</span>
+                <span id="tfd-total" class="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 text-[10px] font-black">合計 0</span>
+              </div>
+              <div id="tfd-bars" class="space-y-1"></div>
+            </div>
+
+            <p id="tfd-desc" class="text-[10.5px] font-bold text-slate-300 leading-relaxed line-clamp-3"></p>
+
+            <button id="btn-close-tfd" type="button" class="w-full py-2 rounded-xl bg-slate-700 hover:bg-slate-600 border border-slate-500 text-white text-xs font-black active:scale-95 transition">
+              とじる
+            </button>
+          </div>
         </div>
       </div>
     </div>
@@ -14433,7 +14559,7 @@
       // Build 4 to 8 fighter seeded bracket (power-of-2 slots with evenly spread BYEs)
       function buildSeededRounds(fighters) {
         const shuffled = shuffle([...fighters]);
-        let size = 4;
+        let size = 2;
         while (size < shuffled.length) size *= 2;
         const numMatches = size / 2;
         const byes = size - shuffled.length;
@@ -14546,10 +14672,52 @@
       }
 
       function showTournamentPhase(phaseId) {
-        ['tourn-phase-bracket', 'tourn-phase-predict', 'tourn-phase-arena', 'tourn-phase-result', 'tourn-phase-champion'].forEach((id) => {
+        ['tourn-phase-setup', 'tourn-phase-bracket', 'tourn-phase-predict', 'tourn-phase-arena', 'tourn-phase-result', 'tourn-phase-champion'].forEach((id) => {
           if ($(id)) $(id).classList.toggle('hidden', id !== phaseId);
         });
+        if ($('tourn-fighter-detail-overlay')) $('tourn-fighter-detail-overlay').classList.add('hidden');
         syncTournamentStageBackdrop(phaseId);
+      }
+
+      function openTournFighterDetail(f) {
+        if (!f) return;
+        const elType = ELEM_TYPES[f.elemType] || ELEM_TYPES.normal;
+        const winMap = appState.championWins || {};
+        const wins = winMap[f.id] || 0;
+        const st = f.stats || { hp: 50, atk: 50, def: 50, spd: 50, int: 50 };
+        const total = (st.hp || 0) + (st.atk || 0) + (st.def || 0) + (st.spd || 0) + (st.int || 0);
+        if ($('tfd-img')) $('tfd-img').src = f.img;
+        if ($('tfd-name')) $('tfd-name').textContent = (f.name || '').replace(/（.*）/, '');
+        if ($('tfd-type-badge')) {
+          $('tfd-type-badge').className = `px-2 py-0.5 rounded-full text-[9.5px] font-black whitespace-nowrap ${elType.badgeCls}`;
+          $('tfd-type-badge').textContent = elType.label;
+        }
+        if ($('tfd-wins-badge')) $('tfd-wins-badge').textContent = `👑 通算 ${wins}勝`;
+        if ($('tfd-size')) $('tfd-size').textContent = `たかさ ${f.height || '?'} ／ おもさ ${f.weight || '?'}`;
+        if ($('tfd-stage')) $('tfd-stage').textContent = typeof getFighterFavoredStageLabel === 'function' ? getFighterFavoredStageLabel(f) : 'なし';
+        if ($('tfd-skill')) $('tfd-skill').textContent = f.skill || '—';
+        if ($('tfd-total')) $('tfd-total').textContent = `総合 ${total}`;
+        if ($('tfd-desc')) $('tfd-desc').textContent = f.desc || '';
+        const barsEl = $('tfd-bars');
+        if (barsEl) {
+          const rows = [
+            { label: '体力', val: st.hp || 0,  cls: 'from-rose-500 to-pink-400' },
+            { label: '攻撃', val: st.atk || 0, cls: 'from-orange-500 to-amber-400' },
+            { label: '防御', val: st.def || 0, cls: 'from-sky-500 to-cyan-400' },
+            { label: '速さ', val: st.spd || 0, cls: 'from-emerald-500 to-lime-400' },
+            { label: '賢さ', val: st.int || 0, cls: 'from-purple-500 to-fuchsia-400' }
+          ];
+          barsEl.innerHTML = rows.map((r) => `
+            <div class="flex items-center gap-2 text-[10px] font-black">
+              <span class="w-7 text-slate-300 shrink-0">${r.label}</span>
+              <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r ${r.cls}" style="width:${Math.min(100, Math.max(4, r.val))}%"></div>
+              </div>
+              <span class="w-6 text-right text-amber-200 tabular-nums shrink-0">${r.val}</span>
+            </div>
+          `).join('');
+        }
+        if ($('tourn-fighter-detail-overlay')) $('tourn-fighter-detail-overlay').classList.remove('hidden');
       }
 
       function findNextUnplayedMatch() {
@@ -15637,51 +15805,92 @@
         const curRound = tournState.rounds[tournState.roundIdx];
         const roundTitle = getRoundTitle(curRound.length);
 
+        const fA = nextInfo.match.a;
+        const fB = nextInfo.match.b;
+        const cleanA = (fA.name || '').replace(/（.*）/, '');
+        const cleanB = (fB.name || '').replace(/（.*）/, '');
         $('tourn-header-title').textContent = tournState.isPreview
           ? `体験テスト（${tournState.totalFighters}体）`
           : `アジア最強王決定戦（${tournState.totalFighters}体）`;
-        $('tourn-round-label').textContent = roundTitle;
-        $('tourn-next-matchup-label').textContent = `${nextInfo.match.a.name.replace(/（.*）/, '')}  VS  ${nextInfo.match.b.name.replace(/（.*）/, '')}`;
-        if ($('tourn-vs-img-a')) $('tourn-vs-img-a').src = nextInfo.match.a.img;
-        if ($('tourn-vs-img-b')) $('tourn-vs-img-b').src = nextInfo.match.b.img;
+        $('tourn-round-label').textContent = `🏆 ${roundTitle}`;
+        if ($('tourn-next-matchup-label')) $('tourn-next-matchup-label').textContent = `${cleanA}  VS  ${cleanB}`;
+        if ($('tourn-vs-img-a')) $('tourn-vs-img-a').src = fA.img;
+        if ($('tourn-vs-img-b')) $('tourn-vs-img-b').src = fB.img;
+        if ($('tourn-vs-name-a')) $('tourn-vs-name-a').textContent = cleanA;
+        if ($('tourn-vs-name-b')) $('tourn-vs-name-b').textContent = cleanB;
+        const typeA = ELEM_TYPES[fA.elemType] || ELEM_TYPES.normal;
+        const typeB = ELEM_TYPES[fB.elemType] || ELEM_TYPES.normal;
+        if ($('tourn-vs-type-a')) {
+          $('tourn-vs-type-a').className = `inline-block px-1.5 py-0.5 rounded text-[8.5px] font-black shadow ${typeA.badgeCls}`;
+          $('tourn-vs-type-a').textContent = typeA.label;
+        }
+        if ($('tourn-vs-type-b')) {
+          $('tourn-vs-type-b').className = `inline-block px-1.5 py-0.5 rounded text-[8.5px] font-black shadow ${typeB.badgeCls}`;
+          $('tourn-vs-type-b').textContent = typeB.label;
+        }
+        const affEl = $('tourn-vs-affinity-pill');
+        if (affEl) {
+          const effA = getTypeEffectiveness(fA.elemType, fB.elemType);
+          const effB = getTypeEffectiveness(fB.elemType, fA.elemType);
+          if (effA > 1.05) {
+            affEl.textContent = `⚡ ${typeA.label} が相性有利！`;
+            affEl.classList.remove('hidden');
+          } else if (effB > 1.05) {
+            affEl.textContent = `⚡ ${typeB.label} が相性有利！`;
+            affEl.classList.remove('hidden');
+          } else {
+            affEl.classList.add('hidden');
+          }
+        }
 
-        // Compute eliminated IDs across all rounds so Survivor Strip is 100% clear at a glance
+        // Compute eliminated IDs across all rounds so Member Tab is 100% clear at a glance
         const eliminatedIds = new Set();
         tournState.rounds.forEach((rnd) => {
           rnd.forEach((m) => { if (m.loser) eliminatedIds.add(m.loser.id); });
         });
         const aliveCount = tournState.allFighters.filter((f) => !eliminatedIds.has(f.id)).length;
         if ($('tourn-survivor-count')) {
-          $('tourn-survivor-count').textContent = `のこり ${aliveCount} / ${tournState.totalFighters} 体`;
+          $('tourn-survivor-count').textContent = `のこり ${aliveCount}/${tournState.totalFighters}`;
         }
         const stripEl = $('tourn-survivor-strip');
         if (stripEl) {
           stripEl.innerHTML = '';
-          const shortName = (n) => {
-            const base = n.replace(/（.*）/, '');
-            if (base === 'コモドドラゴン') return 'コモド';
-            if (base === 'ベンガルトラ') return 'トラ';
-            if (base === 'ジャイアントパンダ') return 'パンダ';
-            if (base === 'ファイヤー・ドレイク') return 'F・ドレイク';
-            return base;
-          };
           const winMap = appState.championWins || {};
-          stripEl.className = tournState.allFighters.length <= 5 ? 'grid grid-cols-5 gap-1 p-2' : 'grid grid-cols-4 gap-1.5 p-2';
-          tournState.allFighters.forEach((f) => {
+          stripEl.className = 'flex-1 min-h-0 overflow-y-auto grid grid-cols-2 gap-2 pr-0.5 content-start';
+          // Show surviving fighters first, then eliminated fighters
+          const sortedFighters = [...tournState.allFighters].sort((x, y) => Number(eliminatedIds.has(x.id)) - Number(eliminatedIds.has(y.id)));
+          sortedFighters.forEach((f) => {
             const isOut = eliminatedIds.has(f.id);
             const wins = winMap[f.id] || 0;
-            const item = document.createElement('div');
-            item.className = 'flex flex-col items-center min-w-0';
+            const elT = ELEM_TYPES[f.elemType] || ELEM_TYPES.normal;
+            const st = f.stats || { hp: 50, atk: 50, def: 50, spd: 50, int: 50 };
+            const total = (st.hp || 0) + (st.atk || 0) + (st.def || 0) + (st.spd || 0) + (st.int || 0);
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = `tourn-metal-panel rounded-xl p-2 flex items-center gap-2 text-left active:scale-[0.97] transition focus:outline-none cursor-pointer ${isOut ? 'opacity-50' : 'border-amber-400/55'}`;
+            item.title = `${f.name}のステータスを見る`;
             item.innerHTML = `
-              <div class="tourn-emblem-ring ${isOut ? 'out' : ''}">
-                <div class="relative w-11 h-11 rounded-full overflow-hidden bg-slate-950 ${isOut ? 'grayscale opacity-45' : ''}">
+              <div class="tourn-emblem-ring shrink-0 ${isOut ? 'out' : ''}">
+                <div class="relative w-11 h-11 rounded-full overflow-hidden bg-slate-950 ${isOut ? 'grayscale' : ''}">
                   <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover" />
-                  ${isOut ? '<span class="absolute inset-0 flex items-center justify-center bg-slate-950/60 text-rose-400 font-black text-base">✕</span>' : ''}
-                  ${wins > 0 ? `<span class="absolute bottom-0 inset-x-0 bg-amber-500/90 text-slate-950 text-[7.5px] font-black text-center leading-tight">${wins}勝</span>` : ''}
+                  ${isOut ? '<span class="absolute inset-0 flex items-center justify-center bg-slate-950/65 text-rose-400 font-black text-base">✕</span>' : ''}
                 </div>
               </div>
-              <span class="text-[9px] font-black mt-0.5 truncate w-full text-center ${isOut ? 'text-slate-500 line-through' : 'text-amber-100 drop-shadow'}">${shortName(f.name)}</span>
+              <div class="min-w-0 flex-1 space-y-0.5">
+                <p class="text-[11px] font-black leading-tight truncate ${isOut ? 'text-slate-400 line-through' : 'text-white'}">${(f.name || '').replace(/（.*）/, '')}</p>
+                <div class="flex items-center gap-1 flex-wrap">
+                  <span class="px-1.5 py-0.5 rounded text-[8px] font-black leading-none ${elT.badgeCls}">${elT.label}</span>
+                  ${isOut
+                    ? '<span class="px-1 py-0.5 rounded bg-rose-950/90 text-rose-300 text-[8px] font-black leading-none">敗退</span>'
+                    : `<span class="text-[9px] font-black text-amber-300 leading-none">⚡${total}</span>`}
+                </div>
+                ${wins > 0 ? `<p class="text-[8.5px] font-black text-amber-200/90 leading-none">👑 ${wins}勝</p>` : ''}
+              </div>
             `;
+            item.addEventListener('click', () => {
+              playSfx('tap');
+              openTournFighterDetail(f);
+            });
             stripEl.appendChild(item);
           });
         }
@@ -15749,7 +15958,16 @@
           });
         });
 
+        setTournamentBracketTab('match');
         showTournamentPhase('tourn-phase-bracket');
+      }
+
+      function setTournamentBracketTab(tab) {
+        const isMatch = tab !== 'members';
+        if ($('tourn-bpanel-match')) $('tourn-bpanel-match').classList.toggle('hidden', !isMatch);
+        if ($('tourn-bpanel-members')) $('tourn-bpanel-members').classList.toggle('hidden', isMatch);
+        if ($('btn-tourn-btab-match')) $('btn-tourn-btab-match').classList.toggle('active', isMatch);
+        if ($('btn-tourn-btab-members')) $('btn-tourn-btab-members').classList.toggle('active', !isMatch);
       }
 
       function openPredictScreenForCurrentMatch() {
@@ -17136,27 +17354,133 @@
         openPredictScreenForCurrentMatch();
       }
 
-      function openTournament(isPreview = false) {
-        if (!isPreview && !isAsiaCleared()) {
-          showToast('🌏 アジア編をクリアすると最強王トーナメントが解禁されるよ！');
+      let tournSetupState = null;
+
+      function renderTournamentSetup() {
+        if (!tournSetupState) return;
+        const { pool, selectedIds, isPreview } = tournSetupState;
+        const selCount = selectedIds.size;
+        if ($('tourn-header-title')) {
+          $('tourn-header-title').textContent = isPreview ? '体験テスト・メンバーえらび' : 'アジア最強王・メンバーえらび';
+        }
+        if ($('tourn-setup-count-pill')) {
+          $('tourn-setup-count-pill').textContent = `えらんだ数：${selCount} / ${pool.length} 体`;
+        }
+        const presetWrap = $('tourn-setup-presets');
+        if (presetWrap) {
+          presetWrap.innerHTML = '';
+          const presets = [2, 4, 6, 8].filter((n) => n < pool.length);
+          presets.forEach((n) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `px-2.5 py-1 rounded-lg text-[10px] font-black border active:scale-95 transition ${
+              selCount === n
+                ? 'bg-amber-400 text-slate-950 border-amber-200 shadow'
+                : 'bg-slate-800/90 text-amber-100 border-slate-600 hover:bg-slate-700'
+            }`;
+            btn.textContent = `🎲 ${n}体`;
+            btn.addEventListener('click', () => {
+              playSfx('tap');
+              const picked = shuffle([...pool]).slice(0, n);
+              tournSetupState.selectedIds = new Set(picked.map((f) => f.id));
+              renderTournamentSetup();
+            });
+            presetWrap.appendChild(btn);
+          });
+          const allBtn = document.createElement('button');
+          allBtn.type = 'button';
+          allBtn.className = `px-2.5 py-1 rounded-lg text-[10px] font-black border active:scale-95 transition ${
+            selCount === pool.length
+              ? 'bg-amber-400 text-slate-950 border-amber-200 shadow'
+              : 'bg-slate-800/90 text-amber-100 border-slate-600 hover:bg-slate-700'
+          }`;
+          allBtn.textContent = `✅ ぜんぶ(${pool.length}体)`;
+          allBtn.addEventListener('click', () => {
+            playSfx('tap');
+            tournSetupState.selectedIds = new Set(pool.map((f) => f.id));
+            renderTournamentSetup();
+          });
+          presetWrap.appendChild(allBtn);
+
+          const clearBtn = document.createElement('button');
+          clearBtn.type = 'button';
+          clearBtn.className = 'px-2 py-1 rounded-lg text-[10px] font-extrabold bg-slate-900 text-slate-400 border border-slate-700 active:scale-95 transition ml-auto';
+          clearBtn.textContent = 'クリア';
+          clearBtn.addEventListener('click', () => {
+            playSfx('tap');
+            tournSetupState.selectedIds = new Set();
+            renderTournamentSetup();
+          });
+          presetWrap.appendChild(clearBtn);
+        }
+
+        const gridEl = $('tourn-setup-grid');
+        if (gridEl) {
+          gridEl.innerHTML = '';
+          const shortName = (n) => {
+            const base = (n || '').replace(/（.*）/, '');
+            if (base === 'コモドドラゴン') return 'コモド';
+            if (base === 'ベンガルトラ') return 'トラ';
+            if (base === 'ジャイアントパンダ') return 'パンダ';
+            if (base === 'ファイヤー・ドレイク') return 'F・ドレイク';
+            return base;
+          };
+          pool.forEach((f) => {
+            const isSel = selectedIds.has(f.id);
+            const card = document.createElement('div');
+            card.className = `relative rounded-xl p-1.5 flex flex-col items-center gap-1 border transition cursor-pointer select-none ${
+              isSel
+                ? 'bg-amber-500/20 border-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.35)]'
+                : 'bg-slate-900/75 border-slate-700/80 opacity-55'
+            }`;
+            card.innerHTML = `
+              <button type="button" class="tfd-info-btn absolute top-1 right-1 z-10 w-4 h-4 rounded-full bg-slate-950/90 border border-sky-400/80 text-sky-300 text-[9px] font-black flex items-center justify-center leading-none active:scale-90" title="ステータスを見る">i</button>
+              <div class="tourn-emblem-ring ${isSel ? '' : 'out'}">
+                <div class="relative w-11 h-11 rounded-full overflow-hidden bg-slate-950 ${isSel ? '' : 'grayscale'}">
+                  <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover" />
+                  ${isSel ? '<span class="absolute bottom-0 right-0 w-4 h-4 rounded-full bg-emerald-500 border border-white text-white text-[9px] font-black flex items-center justify-center">✓</span>' : ''}
+                </div>
+              </div>
+              <span class="text-[9px] font-black truncate w-full text-center ${isSel ? 'text-amber-100' : 'text-slate-400'}">${shortName(f.name)}</span>
+            `;
+            card.querySelector('.tfd-info-btn').addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              playSfx('tap');
+              openTournFighterDetail(f);
+            });
+            card.addEventListener('click', () => {
+              playSfx('tap');
+              if (tournSetupState.selectedIds.has(f.id)) {
+                tournSetupState.selectedIds.delete(f.id);
+              } else {
+                tournSetupState.selectedIds.add(f.id);
+              }
+              renderTournamentSetup();
+            });
+            gridEl.appendChild(card);
+          });
+        }
+
+        const confirmBtn = $('btn-tourn-confirm-setup');
+        const confirmLbl = $('btn-tourn-confirm-setup-label');
+        if (confirmBtn) confirmBtn.disabled = selCount < 2;
+        if (confirmLbl) {
+          confirmLbl.textContent = selCount < 2
+            ? 'あと ' + (2 - selCount) + ' 体えらんでね！'
+            : `🔥 ${selCount}体でトーナメント開始！`;
+        }
+      }
+
+      function confirmTournamentSetup() {
+        if (!tournSetupState) return;
+        const { pool, selectedIds, isPreview } = tournSetupState;
+        const fighters = pool.filter((f) => selectedIds.has(f.id));
+        if (fighters.length < 2) {
+          showToast('2体以上えらんでね！');
           return;
         }
-        const rawPool = isPreview ? getAllPreviewTournamentFighters() : getUnlockedTournamentFighters();
-        if (rawPool.length < TOURNAMENT_MIN_FIGHTERS) {
-          showToast(`あと ${TOURNAMENT_MIN_FIGHTERS - rawPool.length} 体あつまるとトーナメントが開けるよ！`);
-          return;
-        }
-        const fighters = selectTournamentRoster(rawPool);
         if (!isPreview) {
           const today = getTodayKey();
-          if (!appState.stamps.includes(today)) {
-            showToast('きょうの英語5ターンをクリアすると1日1回遊べるよ！');
-            return;
-          }
-          if (appState.lastTournamentDate === today) {
-            showToast('きょうの大会は終わったよ！またあしたの英語のあとでね！');
-            return;
-          }
           appState.lastTournamentDate = today;
           saveState();
         }
@@ -17170,9 +17494,42 @@
           roundIdx: 0,
           activeMatch: null
         };
+        renderTournamentBracket();
+      }
+
+      function openTournament(isPreview = false) {
+        if (!isPreview && !isAsiaCleared()) {
+          showToast('🌏 アジア編をクリアすると最強王トーナメントが解禁されるよ！');
+          return;
+        }
+        const rawPool = isPreview ? getAllPreviewTournamentFighters() : getUnlockedTournamentFighters();
+        if (rawPool.length < 2) {
+          showToast('あと少し仲間があつまるとトーナメントが開けるよ！');
+          return;
+        }
+        if (!isPreview) {
+          const today = getTodayKey();
+          if (!appState.stamps.includes(today)) {
+            showToast('きょうの英語5ターンをクリアすると1日1回遊べるよ！');
+            return;
+          }
+          if (appState.lastTournamentDate === today) {
+            showToast('きょうの大会は終わったよ！またあしたの英語のあとでね！');
+            return;
+          }
+        }
+        warmUpBattleAudio();
+        stopTournamentTimers();
+        const defaultRoster = selectTournamentRoster(rawPool);
+        tournSetupState = {
+          isPreview,
+          pool: rawPool,
+          selectedIds: new Set(defaultRoster.map((f) => f.id))
+        };
         $('modal-buddy').classList.add('hidden');
         $('modal-tournament').classList.remove('hidden');
-        renderTournamentBracket();
+        showTournamentPhase('tourn-phase-setup');
+        renderTournamentSetup();
       }
 
       if ($('btn-complete-tournament')) {
@@ -17196,6 +17553,54 @@
         $('btn-test-tournament').addEventListener('click', () => {
           playSfx('tap');
           openTournament(true);
+        });
+      }
+      if ($('btn-tourn-confirm-setup')) {
+        $('btn-tourn-confirm-setup').addEventListener('click', () => {
+          playSfx('tap');
+          confirmTournamentSetup();
+        });
+      }
+      if ($('btn-tourn-btab-match')) {
+        $('btn-tourn-btab-match').addEventListener('click', () => {
+          playSfx('tap');
+          setTournamentBracketTab('match');
+        });
+      }
+      if ($('btn-tourn-btab-members')) {
+        $('btn-tourn-btab-members').addEventListener('click', () => {
+          playSfx('tap');
+          setTournamentBracketTab('members');
+        });
+      }
+      if ($('btn-tourn-vs-a')) {
+        $('btn-tourn-vs-a').addEventListener('click', () => {
+          if (tournState && tournState.activeMatch && tournState.activeMatch.match && tournState.activeMatch.match.a) {
+            playSfx('tap');
+            openTournFighterDetail(tournState.activeMatch.match.a);
+          }
+        });
+      }
+      if ($('btn-tourn-vs-b')) {
+        $('btn-tourn-vs-b').addEventListener('click', () => {
+          if (tournState && tournState.activeMatch && tournState.activeMatch.match && tournState.activeMatch.match.b) {
+            playSfx('tap');
+            openTournFighterDetail(tournState.activeMatch.match.b);
+          }
+        });
+      }
+      if ($('btn-close-tfd')) {
+        $('btn-close-tfd').addEventListener('click', () => {
+          playSfx('tap');
+          if ($('tourn-fighter-detail-overlay')) $('tourn-fighter-detail-overlay').classList.add('hidden');
+        });
+      }
+      if ($('tourn-fighter-detail-overlay')) {
+        $('tourn-fighter-detail-overlay').addEventListener('click', (ev) => {
+          if (ev.target === $('tourn-fighter-detail-overlay')) {
+            playSfx('tap');
+            $('tourn-fighter-detail-overlay').classList.add('hidden');
+          }
         });
       }
       if ($('btn-close-tournament')) {
