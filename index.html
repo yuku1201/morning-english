@@ -1569,6 +1569,7 @@
           <button id="btn-complete-asia-finale" type="button" class="hidden w-full py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white font-black text-sm shadow-lg border-b-[3px] border-purple-900 active:translate-y-[1px] transition">
             👑 48カ国クリア記念！レオと3対3最終決戦！（1回かぎり）
           </button>
+          <button id="btn-complete-europe-finale" type="button" class="hidden w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-500 via-sky-500 to-amber-500 text-white font-black text-sm shadow-lg border-b-[3px] border-indigo-900 active:translate-y-[1px] transition"></button>
           <button id="btn-complete-leo-duel" type="button" class="hidden w-full py-2.5 rounded-2xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white font-black text-sm shadow-md border-b-[3px] border-rose-700 active:translate-y-[1px] transition">
             🔥 レオの相棒と 1対1バトル！（マレーシア特別戦）
           </button>
@@ -1603,8 +1604,8 @@
           <button id="btn-stamps-back" class="px-3 py-1.5 rounded-full bg-slate-100 text-xs font-extrabold text-slate-700 shrink-0 whitespace-nowrap active:scale-95 transition">もどる</button>
         </div>
 
-        <!-- Continent Switch Tabs (Hidden as ？？？？ until Asia 48 cleared!) -->
-        <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-2 shrink-0">
+        <!-- Continent Switch Tabs (Completely hidden until Asia 48 cleared!) -->
+        <div id="map-continent-tabs-wrap" class="hidden grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl mb-2 shrink-0">
           <button id="btn-map-continent-asia" type="button" class="py-1.5 rounded-xl text-xs font-black bg-white text-teal-700 shadow-sm transition">🌏 アジア編</button>
           <button id="btn-map-continent-europe" type="button" class="py-1.5 rounded-xl text-xs font-extrabold text-slate-400 transition">🔒 ？？？？</button>
         </div>
@@ -1885,7 +1886,8 @@
 
     <!-- Special Country Event Story Intro Modal -->
     <div id="modal-event-intro" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div class="w-full max-w-sm bg-gradient-to-b from-amber-50 via-white to-amber-50 rounded-3xl p-5 shadow-2xl border-4 border-amber-400 text-center space-y-3.5 pop-in">
+      <div class="relative overflow-hidden w-full max-w-sm bg-gradient-to-b from-amber-50 via-white to-amber-50 rounded-3xl p-5 shadow-2xl border-4 border-amber-400 text-center space-y-3.5 pop-in">
+        <div id="event-intro-flash" class="hidden pointer-events-none absolute inset-0 bg-white z-20"></div>
         <div class="flex items-center justify-between">
           <span id="event-intro-tag" class="px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 to-yellow-300 text-amber-950 text-xs font-black shadow-sm">⭐ SPECIAL EVENT</span>
           <span id="event-intro-step" class="text-xs font-extrabold text-amber-700">1 / 2</span>
@@ -2035,6 +2037,55 @@
       </div>
     </div>
 
+    <!-- Europe Continent 3-Mythical-Egg Selection Modal (Day 49+) -->
+    <div id="modal-eu-starter-select" class="hidden fixed inset-0 bg-gradient-to-b from-indigo-100 via-sky-50 to-amber-50 z-50 flex flex-col items-center justify-between px-4 py-5 text-center text-slate-800 overflow-hidden">
+      <div class="w-full max-w-md flex-1 min-h-0 flex flex-col items-center justify-between">
+        <div class="space-y-2 w-full">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 border border-indigo-300 text-indigo-800 text-[11px] font-black tracking-wider">🏰 ヨーロッパ編・伝説の幻獣タマゴ ✨</span>
+          <h2 class="text-2xl font-black leading-snug text-slate-900">ヨーロッパのタマゴを<br>1つ えらぼう！</h2>
+          <div class="flex items-center gap-2.5 bg-white/90 border border-indigo-200 rounded-2xl px-3 py-2 text-left shadow-sm">
+            <img src="./assets/images/001_starter_pick_prof_img_bcebbfb869.jpg" alt="アース博士" class="w-11 h-11 rounded-full object-cover border-2 border-indigo-300 shrink-0 bg-white" />
+            <p class="text-[11px] sm:text-xs font-bold text-slate-700 leading-snug">
+              <span class="font-black text-indigo-700">アース博士：</span>ヨーロッパ神話に伝わる3つの伝説タマゴじゃ！アジアの相棒もそのまま残るから安心して1つえらぶのじゃ！
+            </p>
+          </div>
+        </div>
+
+        <div class="w-full grid grid-cols-3 gap-2.5 my-3">
+          <button type="button" data-eu-starter="phoenix" class="eu-starter-egg-card rounded-2xl bg-white/95 border-2 border-rose-300 p-2 flex flex-col items-center gap-2 transition active:scale-95 shadow-md">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-rose-50 border border-rose-200">
+              <img id="eu-egg-img-phoenix" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ほのおの羽タマゴ" class="w-full h-full object-cover" />
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black whitespace-nowrap">🔥 炎タイプ</span>
+            <span class="text-[11px] font-black text-rose-700 whitespace-nowrap">⚡ すばやさ高</span>
+          </button>
+
+          <button type="button" data-eu-starter="hydra" class="eu-starter-egg-card rounded-2xl bg-white/95 border-2 border-sky-300 p-2 flex flex-col items-center gap-2 transition active:scale-95 shadow-md">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-sky-50 border border-sky-200">
+              <img id="eu-egg-img-hydra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="しんかいのウロコタマゴ" class="w-full h-full object-cover" />
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-black whitespace-nowrap">💧 水タイプ</span>
+            <span class="text-[11px] font-black text-sky-700 whitespace-nowrap">💥 こうげき高</span>
+          </button>
+
+          <button type="button" data-eu-starter="griffin" class="eu-starter-egg-card rounded-2xl bg-white/95 border-2 border-emerald-300 p-2 flex flex-col items-center gap-2 transition active:scale-95 shadow-md">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-emerald-50 border border-emerald-200">
+              <img id="eu-egg-img-griffin" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="おうごんの翼タマゴ" class="w-full h-full object-cover" />
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-black whitespace-nowrap">🌪️ 風タイプ</span>
+            <span class="text-[11px] font-black text-emerald-700 whitespace-nowrap">🛡️ ぼうぎょ高</span>
+          </button>
+        </div>
+
+        <div class="w-full space-y-2">
+          <p id="eu-starter-selected-hint" class="text-xs font-extrabold text-indigo-800 min-h-[18px]">気になる伝説タマゴをタップしてね！</p>
+          <button id="btn-confirm-eu-starter" type="button" disabled class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-sky-500 to-teal-500 text-white font-black text-lg shadow-xl disabled:opacity-40 active:scale-95 transition">
+            この伝説タマゴにする！ ✨
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Party Recruit / Swap Modal (One-time journey decision on 3rd+ animal) -->
     <!-- DQ5-Style Animal Recruitment Modal ("Staring at you, wanting to join!") -->
     <div id="modal-dq-recruit" class="hidden fixed inset-0 rpg-glass-dark bg-slate-950/90 backdrop-blur-md z-50 flex items-center justify-center px-4">
@@ -2152,23 +2203,23 @@
     <!-- Day 48 Asia Finale: 3v3 Order Selection Modal -->
     <div id="modal-leo-3v3-order" class="hidden fixed inset-0 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 z-50 flex flex-col items-center justify-between px-4 py-5 text-center text-white overflow-hidden">
       <div class="w-full max-w-md space-y-1.5 shrink-0">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black tracking-wider">👑 アジア編 最終決戦（1回かぎり）</span>
-        <h2 class="text-xl font-black leading-snug">レオと 3対3 チームバトル！</h2>
+        <span id="finale-order-badge" class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black tracking-wider">👑 アジア編 最終決戦（1回かぎり）</span>
+        <h2 id="finale-order-title" class="text-xl font-black leading-snug">レオと 3対3 チームバトル！</h2>
         <p id="finale-leo-taunt" class="text-[11px] font-bold text-amber-200 leading-snug bg-white/10 border border-amber-300/40 rounded-2xl px-3 py-2 text-left"></p>
       </div>
 
-      <div class="w-full max-w-md my-auto space-y-3">
-        <div class="space-y-1">
+      <div class="w-full max-w-md my-auto space-y-3 min-h-0 flex flex-col">
+        <div class="space-y-1 shrink-0">
           <p class="text-[11px] font-extrabold text-rose-300 text-left">🔥 レオの3体チーム（1番手 → 2番手 → 3番手）</p>
           <div id="finale-leo-team" class="grid grid-cols-3 gap-2"></div>
         </div>
 
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between">
-            <p class="text-[11px] font-extrabold text-sky-300">⚡ キミの出す順番をタップでえらぼう！</p>
+        <div class="space-y-1.5 min-h-0 flex flex-col">
+          <div class="flex items-center justify-between shrink-0">
+            <p id="finale-player-label" class="text-[11px] font-extrabold text-sky-300">⚡ キミの出す順番をタップでえらぼう！</p>
             <button id="btn-finale-reset-order" type="button" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white active:scale-95">↺ えらびなおす</button>
           </div>
-          <div id="finale-player-team" class="grid grid-cols-3 gap-2"></div>
+          <div id="finale-player-team" class="grid grid-cols-3 gap-2 max-h-[40vh] overflow-y-auto pr-0.5"></div>
         </div>
       </div>
 
@@ -2422,7 +2473,7 @@
 
         <!-- Thumbnail Collection Strip (tap to switch entries + future continent teaser) -->
         <div class="shrink-0">
-          <p class="text-[11px] font-extrabold text-slate-500 mb-1 text-center">タップでずかんを切り替え（アジア編＋つぎの大陸）</p>
+          <p class="text-[11px] font-extrabold text-slate-500 mb-1 text-center">タップでずかんを切り替え</p>
           <div id="buddy-evo-list" class="grid grid-cols-6 gap-1.5"></div>
         </div>
 
@@ -4096,6 +4147,130 @@
         ]
       };
 
+      // Europe Continent Mythical Beast Evolution Lines (4 Stages + Win/Lose)
+      const EUROPE_STARTER_LINES = {
+        phoenix: [
+          {
+            id: 'eu_phoenix_1', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-01', continent: 'ヨーロッパ編', minStamps: 49, level: 1,
+            name: 'ほのおの羽タマゴ', type: '炎・幻獣タマゴ', height: '0.35 m', weight: '2.1 kg',
+            stats: { hp: 20, atk: 14, def: 18, spd: 16, int: 14 },
+            skill: '51カ国目でパカッと誕生！',
+            ability: 'ヨーロッパの旅をつづけると、伝説の不死鳥のタマゴが孵化するよ！',
+            desc: '黄金と真紅の羽根模様がきらめく伝説のタマゴ。あたたかな炎のオーラに包まれているよ！',
+            img: './assets/eu/pet_phoenix_1.jpg'
+          },
+          {
+            id: 'eu_phoenix_2', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-02', continent: 'ヨーロッパ編', minStamps: 51, level: 2,
+            name: 'ひのこフェニックス', type: '炎・ひな鳥', height: '0.5 m', weight: '3.2 kg',
+            stats: { hp: 40, atk: 44, def: 32, spd: 52, int: 42 },
+            skill: '🔥 フレイム・フェザー',
+            ability: 'タマゴから生まれた不死鳥のヒナ！きらめく炎の羽で元気に飛びまわるよ！',
+            desc: 'ふわりと炎の羽根を広げる不死鳥の赤ちゃん！これからのヨーロッパ大冒険が楽しみだね！',
+            img: './assets/eu/pet_phoenix_2.jpg'
+          },
+          {
+            id: 'eu_phoenix_3', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-03', continent: 'ヨーロッパ編', minStamps: 63, level: 3,
+            name: 'ブレイズ・フェニックス', type: '炎・紅蓮の鳥', height: '2.4 m', weight: '48 kg',
+            stats: { hp: 62, atk: 72, def: 54, spd: 82, int: 68 },
+            skill: '🔥 紅蓮ダイブ',
+            ability: '大きく成長した不死鳥！燃えさかる翼で空を駆けぬけるよ！',
+            desc: '美しい炎の尾を引きながらヨーロッパの空を舞う若き不死鳥！バトルでも大活躍だ！',
+            img: './assets/eu/pet_phoenix_3.jpg'
+          },
+          {
+            id: 'eu_phoenix_4', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-04', continent: 'ヨーロッパ編', minStamps: 78, level: 4,
+            name: '伝説の不死鳥・フェニックス', type: '炎・伝説の幻獣', height: '12 m', weight: '420 kg',
+            stats: { hp: 78, atk: 88, def: 66, spd: 92, int: 81 },
+            skill: '🔥 太陽のフェニックス・フレア',
+            ability: 'ヨーロッパ神話の伝説の不死鳥に最終進化！まばゆい太陽の炎で敵を圧倒するよ！',
+            desc: '何度でもよみがえる永遠の命を持つ伝説の不死鳥！黄金の炎の翼でヨーロッパの空を照らす王者だ！',
+            img: './assets/eu/pet_phoenix_4.jpg',
+            winImg: './assets/eu/pet_phoenix_win.jpg',
+            loseImg: './assets/eu/pet_phoenix_lose.jpg'
+          }
+        ],
+        hydra: [
+          {
+            id: 'eu_hydra_1', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-01', continent: 'ヨーロッパ編', minStamps: 49, level: 1,
+            name: 'しんかいのウロコタマゴ', type: '水・幻獣タマゴ', height: '0.35 m', weight: '2.5 kg',
+            stats: { hp: 22, atk: 16, def: 20, spd: 12, int: 12 },
+            skill: '51カ国目でパカッと誕生！',
+            ability: 'ヨーロッパの旅をつづけると、伝説の多頭水竜のタマゴが孵化するよ！',
+            desc: '深い海色のウロコ模様がかがやく神秘的なタマゴ。水のパワーが秘められているよ！',
+            img: './assets/eu/pet_hydra_1.jpg'
+          },
+          {
+            id: 'eu_hydra_2', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-02', continent: 'ヨーロッパ編', minStamps: 51, level: 2,
+            name: 'ちびヒュドラ', type: '水・あかちゃん', height: '0.6 m', weight: '4.5 kg',
+            stats: { hp: 44, atk: 46, def: 38, spd: 36, int: 38 },
+            skill: '💧 ツイン・スプラッシュ',
+            ability: 'タマゴから生まれたヒュドラの赤ちゃん！元気な水しぶきでアタックするよ！',
+            desc: '仲良しの頭をぴょこぴょこ動かすかわいい水竜の赤ちゃん！これからの大冒険が楽しみだね！',
+            img: './assets/eu/pet_hydra_2.jpg'
+          },
+          {
+            id: 'eu_hydra_3', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-03', continent: 'ヨーロッパ編', minStamps: 63, level: 3,
+            name: 'タイダル・ヒュドラ', type: '水・多頭水竜', height: '4.8 m', weight: '260 kg',
+            stats: { hp: 70, atk: 74, def: 62, spd: 56, int: 64 },
+            skill: '💧 トライデント・ウェーブ',
+            ability: '大きく成長した多頭水竜！息の合った連続水撃で相手を圧倒するよ！',
+            desc: '荒波を操る力強い若きヒュドラ！海辺のバトルでは無類の強さを誇るよ！',
+            img: './assets/eu/pet_hydra_3.jpg'
+          },
+          {
+            id: 'eu_hydra_4', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-04', continent: 'ヨーロッパ編', minStamps: 78, level: 4,
+            name: '伝説の水竜・ヒュドラ', type: '水・伝説の幻獣', height: '18 m', weight: '1800 kg',
+            stats: { hp: 88, atk: 92, def: 78, spd: 68, int: 79 },
+            skill: '🌊 グランド・ハイドロ・ストーム',
+            ability: 'ギリシャ神話の伝説の多頭水竜に最終進化！圧倒的な大波で敵を吹き飛ばすよ！',
+            desc: 'ギリシャ神話に伝わる伝説の多頭水竜！すべての頭から放つ大水流はどんな強敵も寄せつけない！',
+            img: './assets/eu/pet_hydra_4.jpg',
+            winImg: './assets/eu/pet_hydra_win.jpg',
+            loseImg: './assets/eu/pet_hydra_lose.jpg'
+          }
+        ],
+        griffin: [
+          {
+            id: 'eu_griffin_1', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-01', continent: 'ヨーロッパ編', minStamps: 49, level: 1,
+            name: 'おうごんの翼タマゴ', type: '風・幻獣タマゴ', height: '0.35 m', weight: '2.2 kg',
+            stats: { hp: 20, atk: 14, def: 22, spd: 14, int: 12 },
+            skill: '51カ国目でパカッと誕生！',
+            ability: 'ヨーロッパの旅をつづけると、伝説の有翼獅子のタマゴが孵化するよ！',
+            desc: '黄金の翼の彫刻のような模様がかがやく気高いタマゴ。アルプスの風に守られているよ！',
+            img: './assets/eu/pet_griffin_1.jpg'
+          },
+          {
+            id: 'eu_griffin_2', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-02', continent: 'ヨーロッパ編', minStamps: 51, level: 2,
+            name: 'ひよこグリフォン', type: '風・あかちゃん', height: '0.55 m', weight: '4.0 kg',
+            stats: { hp: 42, atk: 40, def: 44, spd: 44, int: 40 },
+            skill: '🍃 フェザー・ダッシュ',
+            ability: 'タマゴから生まれたグリフォンの赤ちゃん！ふわふわの羽で元気にはねるよ！',
+            desc: '大きな瞳ともふもふの翼がかわいいグリフォンの赤ちゃん！これからの大冒険が楽しみだね！',
+            img: './assets/eu/pet_griffin_2.jpg'
+          },
+          {
+            id: 'eu_griffin_3', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-03', continent: 'ヨーロッパ編', minStamps: 63, level: 3,
+            name: 'スカイ・グリフォン', type: '風・若き翼獣', height: '2.2 m', weight: '140 kg',
+            stats: { hp: 64, atk: 68, def: 66, spd: 76, int: 62 },
+            skill: '🌪️ ウィンド・クロー',
+            ability: '大きく成長したグリフォン！鋭いツメと風を切る翼で空を翔けるよ！',
+            desc: '草原と岩山を自在に駆けぬける若きグリフォン！スピードと守りのバランスが抜群だ！',
+            img: './assets/eu/pet_griffin_3.jpg'
+          },
+          {
+            id: 'eu_griffin_4', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-04', continent: 'ヨーロッパ編', minStamps: 78, level: 4,
+            name: '伝説の天空王・グリフォン', type: '風・伝説の幻獣', height: '4.5 m', weight: '580 kg',
+            stats: { hp: 82, atk: 84, def: 84, spd: 80, int: 75 },
+            skill: '🌪️ ゴールデン・テンペスト',
+            ability: '黄金の鎧をまとう伝説のグリフォンに最終進化！天空の嵐で勝利をつかむよ！',
+            desc: 'ワシの頭と翼、ライオンの体を持つ伝説の幻獣！黄金のオーラをまとい、ヨーロッパの空を守る王者だ！',
+            img: './assets/eu/pet_griffin_4.jpg',
+            winImg: './assets/eu/pet_griffin_win.jpg',
+            loseImg: './assets/eu/pet_griffin_lose.jpg'
+          }
+        ]
+      };
+
       let BUDDY_STAGES = STARTER_LINES.fire;
 
       (function hydrateSharedHtmlImages() {
@@ -4168,6 +4343,61 @@
           img: './assets/images/042_img_ca90f4f350.jpg',
           winImg: './assets/images/043_winImg_ba396905f9.jpg',
           loseImg: './assets/images/044_loseImg_921fbc3d18.jpg'
+        },
+        {
+          id: 'eu_napoleon', continentKey: 'europe', elemType: 'earth', dexNo: 'EU-01', continent: 'フランス（51カ国目）', minStamps: 51,
+          name: 'ナポレオン', type: '土・ヨーロッパの英雄', height: '1.68 m', weight: '65 kg',
+          stats: { hp: 66, atk: 74, def: 66, spd: 62, int: 96 },
+          skill: '👑 皇帝の電撃戦',
+          ability: '51カ国目のフランスに到着するとずかんに登録されるよ！',
+          desc: '「余の辞書に不可能の文字はない」で有名なフランスの英雄！アルプス越えを成しとげた鋭い戦術と頭脳でヨーロッパを席巻したリーダーだ！',
+          img: './assets/eu/hero_napoleon.jpg',
+          winImg: './assets/eu/hero_napoleon_win.jpg',
+          loseImg: './assets/eu/hero_napoleon_lose.jpg'
+        },
+        {
+          id: 'eu_davinci', continentKey: 'europe', elemType: 'wind', dexNo: 'EU-02', continent: 'イタリア（62カ国目）', minStamps: 62,
+          name: 'ダ・ヴィンチ', type: '風・万能の天才', height: '1.75 m', weight: '68 kg',
+          stats: { hp: 62, atk: 68, def: 64, spd: 72, int: 99 },
+          skill: '🎨 ルネサンス大発明',
+          ability: '62カ国目のイタリアに到着するとずかんに登録されるよ！',
+          desc: '『モナ・リザ』を描いた大画家であり、飛行機やロボットの設計図まで考えた史上最高の万能の天才だ！',
+          img: './assets/eu/hero_davinci.jpg',
+          winImg: './assets/eu/hero_davinci_win.jpg',
+          loseImg: './assets/eu/hero_davinci_lose.jpg'
+        },
+        {
+          id: 'eu_alexander', continentKey: 'europe', elemType: 'fire', dexNo: 'EU-03', continent: 'ギリシャ（72カ国目）', minStamps: 72,
+          name: 'アレクサンドロス大王', type: '炎・無敗の若き王', height: '1.72 m', weight: '70 kg',
+          stats: { hp: 70, atk: 78, def: 64, spd: 68, int: 95 },
+          skill: '⚔️ ファランクス突撃',
+          ability: '72カ国目のギリシャに到着するとずかんに登録されるよ！',
+          desc: '20歳で王となり、一度も戦いに負けることなく大帝国を築いた伝説の若き大王！',
+          img: './assets/eu/hero_alexander.jpg',
+          winImg: './assets/eu/hero_alexander_win.jpg',
+          loseImg: './assets/eu/hero_alexander_lose.jpg'
+        },
+        {
+          id: 'eu_copernicus', continentKey: 'europe', elemType: 'water', dexNo: 'EU-04', continent: 'ポーランド（83カ国目）', minStamps: 83,
+          name: 'コペルニクス', type: '水・宇宙の探求者', height: '1.70 m', weight: '62 kg',
+          stats: { hp: 60, atk: 66, def: 68, spd: 66, int: 98 },
+          skill: '🔭 地動説のひらめき',
+          ability: '83カ国目のポーランドに到着するとずかんに登録されるよ！',
+          desc: '「地球が太陽のまわりを回っている！」という地動説をとなえ、世界の常識をくつがえしたポーランドの天文学者だ！',
+          img: './assets/eu/hero_copernicus.jpg',
+          winImg: './assets/eu/hero_copernicus_win.jpg',
+          loseImg: './assets/eu/hero_copernicus_lose.jpg'
+        },
+        {
+          id: 'eu_nobel', continentKey: 'europe', elemType: 'fire', dexNo: 'EU-05', continent: 'スウェーデン（89カ国目）', minStamps: 89,
+          name: 'ノーベル', type: '炎・世界平和の発明家', height: '1.71 m', weight: '64 kg',
+          stats: { hp: 62, atk: 72, def: 64, spd: 64, int: 97 },
+          skill: '🏆 ノーベル・スパーク',
+          ability: '89カ国目のスウェーデンに到着するとずかんに登録されるよ！',
+          desc: '世界最高峰の賞「ノーベル賞」をつくったスウェーデンの大発明家！科学の力で人類の未来を切りひらいたぞ！',
+          img: './assets/eu/hero_nobel.jpg',
+          winImg: './assets/eu/hero_nobel_win.jpg',
+          loseImg: './assets/eu/hero_nobel_lose.jpg'
         }
       ];
 
@@ -5309,6 +5539,1071 @@
                 model: 'Are you scared of high places?',
                 replyEn: 'A little scary, but the view with you is amazing!',
                 replyJp: 'ちょっとドキドキするけど、きみと見る景色は最高だよ！'
+              }
+            ]
+          };
+        }
+        if (step === 51) {
+          const childName = appState.childName || 'Keigo';
+          const heroImg = './assets/eu/hero_napoleon.jpg';
+          return {
+            step: 51,
+            title: '👑 伝説のリーダー！ナポレオンと出会おう！',
+            shortLabel: 'ナポレオン登場',
+            guestName: 'ナポレオン',
+            img: heroImg,
+            flightNote: 'フランスの英雄・ナポレオンが登場！エマ先生からそのスゴさを聞いて、英語でお話しよう！',
+            buildTurns: () => [
+              {
+                id: 'ev_fr_1', role: 'answer', tag: '👑 1/5', specialBg: true,
+                eventGuest: 'ナポレオン', eventImg: heroImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇫🇷 フランス・偉人ストーリー',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '⚔️ 大ピンチをすごい作戦で救ったリーダー！',
+                    en: `Welcome to France, ${childName}! Today we meet a famous hero, Napoleon!`,
+                    jp: `エマ先生「フランスに着いたよ、${childName}くん！きょう会える【ナポレオン】は、むかし国が大ピンチだったときに、だれも思いつかないすごい作戦で大逆転したリーダーなんだ！」`,
+                    btnText: 'どんな作戦だったの？ 👀'
+                  },
+                  {
+                    tag: '🇫🇷 ナポレオンのスゴさ！',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '⛰️ 相手の裏をかいて大勝利＆平等なルール！',
+                    en: 'He crossed snowy mountains to win and made fair rules for everyone!',
+                    jp: `エマ先生「相手が『まさか高い雪山からは来ないだろう！』と油断していた裏をかいて、仲間と雪山をこえてびっくり大勝利したんだよ！
+しかも『王様の子ども』しかえらくなれなかった時代を変えて、『だれでもがんばれば認められるルール』を広げたんだ。今の日本のルールの元にもなってるんだよ！」`,
+                    btnText: '本人に会ってみよう！ ✨'
+                  },
+                  {
+                    tag: '🇫🇷 ナポレオン登場！！',
+                    mode: 'guest',
+                    guestImg: heroImg,
+                    badge: '👑 フランスの英雄・ナポレオン',
+                    en: `Hello, ${childName}! Nothing is impossible! Let us talk in English!`,
+                    jp: `ナポレオン「おお、きみが${childName}か！『ムリだ』とあきらめる前に、工夫してチャレンジするのが大事だぞ！
+さあ、実際に英語で話してみよう！」`,
+                    btnText: 'ナポレオンと話す！ 👑'
+                  }
+                ],
+                q: 'Nothing is impossible! Do you try hard every day?',
+                jp: '「できないことはない！」きみも毎日がんばってるかい？（全文で答えよう！）',
+                starter: 'Yes, I do!',
+                helpers: ['Yes, I do!'],
+                model: 'Yes, I do!',
+                replyEn: 'Wonderful! That is the spirit of a great leader!',
+                replyJp: 'すばらしい！それが立派なリーダーの心意気だ！'
+              },
+              {
+                id: 'ev_fr_2', role: 'answer', tag: '⛰️ 2/5', specialBg: true,
+                eventGuest: 'ナポレオン', eventImg: heroImg,
+                q: 'I went over snowy mountains! What do you think?',
+                jp: '高い雪山をこえていったんだ！どう思う？',
+                starter: 'I think you are ____!',
+                helpers: ['brave', 'smart', 'so cool', 'strong'],
+                model: 'I think you are brave!',
+                replyEn: 'Haha! Thank you! Good ideas help us win!',
+                replyJp: 'ハハッ！ありがとう！いい作戦があれば勝てるんだ！'
+              },
+              {
+                id: 'ev_fr_3', role: 'answer', tag: '🔥 3/5', specialBg: true,
+                eventGuest: 'ナポレオン', eventImg: heroImg,
+                q: 'When something is hard, what do you say to yourself?',
+                jp: 'むずかしいことにぶつかった時、自分に何て言う？（全文で言ってみよう！）',
+                starter: 'Never give up!',
+                helpers: ['Never give up!'],
+                model: 'Never give up!',
+                replyEn: 'Yes! Never give up! I like your courage!',
+                replyJp: 'その通り！あきらめない心、すごく気に入ったぞ！'
+              },
+              {
+                id: 'ev_fr_4', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                eventGuest: 'ナポレオン', eventImg: heroImg,
+                q: 'Can you say my famous motto with me?',
+                jp: 'ぼくの合言葉「ぼくならできる！」を一緒に言ってみよう！（全文で言おう！）',
+                starter: 'I can do it!',
+                helpers: ['I can do it!'],
+                model: 'I can do it!',
+                replyEn: 'Bravo! You are a true challenger!',
+                replyJp: 'ブラボー！きみは本物のチャレンジャーだ！'
+              },
+              {
+                id: 'ev_fr_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「ナポレオンはかしこい？」って英語できいてみよう！',
+                starter: '____ Napoleon smart?',
+                helpers: ['Is', 'Is Napoleon'],
+                model: 'Is Napoleon smart?',
+                replyEn: 'Yes! He is super smart and full of great ideas!',
+                replyJp: 'うん！作戦もルールづくりも超かしこいリーダーだよ！'
+              }
+            ]
+          };
+        }
+        if (step === 62) {
+          const childName = appState.childName || 'Keigo';
+          const heroImg = './assets/eu/hero_davinci.jpg';
+          return {
+            step: 62,
+            title: '🎨 万能の天才！ダ・ヴィンチと出会おう！',
+            shortLabel: 'ダ・ヴィンチ登場',
+            guestName: 'ダ・ヴィンチ',
+            img: heroImg,
+            flightNote: 'イタリアの超天才・ダ・ヴィンチが登場！500年前の大発明のヒミツを聞いて英語で話そう！',
+            buildTurns: () => [
+              {
+                id: 'ev_it_1', role: 'answer', tag: '🎨 1/5', specialBg: true,
+                eventGuest: 'ダ・ヴィンチ', eventImg: heroImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇮🇹 イタリア・偉人ストーリー',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '✈️ 500年前に飛行機とロボットを設計！？',
+                    en: `Welcome to Italy, ${childName}! Today we meet a super genius, Leonardo da Vinci!`,
+                    jp: `エマ先生「イタリアに着いたよ、${childName}くん！きょう会える【ダ・ヴィンチ】はね、なんと今から500年も前に『空飛ぶ機械』や『動くロボット』の設計図をかいていた超天才なんだ！」`,
+                    btnText: 'どうやって考えたの？ 👀'
+                  },
+                  {
+                    tag: '🇮🇹 ダ・ヴィンチのスゴさ！',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '🎨 鳥を観察して大発明＆すごい絵まで描くスーパー天才！',
+                    en: '500 years ago, he drew plans for airplanes and robots!',
+                    jp: `エマ先生「まだ飛行機も電気もない時代に、鳥の羽をじーっと観察して『こうすれば人も飛べるはず！』ってノートにびっしり書いてたんだよ！
+しかも、世界じゅうの人が見にくるすごい絵まで描いちゃう、なんでもできるスーパー天才なんだ！」`,
+                    btnText: '本人に会ってみよう！ ✨'
+                  },
+                  {
+                    tag: '🇮🇹 ダ・ヴィンチ登場！！',
+                    mode: 'guest',
+                    guestImg: heroImg,
+                    badge: '🎨 万能の天才・ダ・ヴィンチ',
+                    en: `Ciao, ${childName}! I love art and inventions! Let us talk in English!`,
+                    jp: `ダ・ヴィンチ「チャオ、${childName}くん！絵を描くのも、未来のメカを考えるのもワクワクするよね！
+さあ、実際に英語でお話してみよう！」`,
+                    btnText: 'ダ・ヴィンチと話す！ 🎨'
+                  }
+                ],
+                q: 'I love drawing! Do you like to draw?',
+                jp: 'ぼくは絵を描くのが大好きだよ！きみも絵を描くのは好き？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'like drawing', 'love it'],
+                model: 'Yes, I do!',
+                replyEn: 'Awesome! Drawing helps you imagine new inventions!',
+                replyJp: 'いいね！絵を描くと新しい発明のアイデアがどんどん浮かぶんだよ！'
+              },
+              {
+                id: 'ev_it_2', role: 'answer', tag: '🤖 2/5', specialBg: true,
+                eventGuest: 'ダ・ヴィンチ', eventImg: heroImg,
+                q: 'What do you want to invent in the future?',
+                jp: 'きみは未来に何を発明してみたい？',
+                starter: 'I want to make a ____!',
+                helpers: ['robot', 'flying car', 'time machine', 'rocket'],
+                model: 'I want to make a robot!',
+                replyEn: 'Whoa! That sounds like a super cool invention!',
+                replyJp: 'おおっ！それはめちゃくちゃカッコいい発明になりそうだね！'
+              },
+              {
+                id: 'ev_it_3', role: 'answer', tag: '✈️ 3/5', specialBg: true,
+                eventGuest: 'ダ・ヴィンチ', eventImg: heroImg,
+                q: 'I studied birds to make a flying machine! Cool, right?',
+                jp: '鳥をよく観察して空飛ぶ機械を考えたんだ！すごいアイデアでしょ？（全文で答えよう！）',
+                starter: 'That is a great idea!',
+                helpers: ['That is a great idea!'],
+                model: 'That is a great idea!',
+                replyEn: 'Haha, thank you! Nature is the best teacher!',
+                replyJp: 'ありがとう！自然をよく見るのが一番の先生なんだよ！'
+              },
+              {
+                id: 'ev_it_4', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                eventGuest: 'ダ・ヴィンチ', eventImg: heroImg,
+                q: 'You are full of curiosity! Keep asking "Why?" okay?',
+                jp: 'きみも好奇心いっぱいだね！これからも「なんで？」を大事にしてね！（全文で約束しよう！）',
+                starter: 'Okay! I will!',
+                helpers: ['Okay! I will!'],
+                model: 'Okay! I will!',
+                replyEn: 'Bravo! You can become a great inventor too!',
+                replyJp: 'ブラボー！きみもきっとすごい発明家になれるよ！'
+              },
+              {
+                id: 'ev_it_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「ダ・ヴィンチは天才？」って英語できいてみよう！',
+                starter: '____ da Vinci a genius?',
+                helpers: ['Is', 'Is da Vinci'],
+                model: 'Is da Vinci a genius?',
+                replyEn: 'Yes! He is one of the greatest geniuses in history!',
+                replyJp: 'うん！絵も科学もぜんぶできる歴史上トップクラスの天才だよ！'
+              }
+            ]
+          };
+        }
+        if (step === 72) {
+          const childName = appState.childName || 'Keigo';
+          const heroImg = './assets/eu/hero_alexander.jpg';
+          return {
+            step: 72,
+            title: '⚔️ 世界をつないだ冒険王！アレクサンドロス大王！',
+            shortLabel: 'アレクサンドロス大王登場',
+            guestName: 'アレクサンドロス大王',
+            img: heroImg,
+            flightNote: 'ギリシャの無敗の若き王・アレクサンドロス大王！世界の地図を広げた冒険のヒミツを聞こう！',
+            buildTurns: () => [
+              {
+                id: 'ev_gr_1', role: 'answer', tag: '⚔️ 1/5', specialBg: true,
+                eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇬🇷 ギリシャ・偉人ストーリー',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '👑 20歳で王になった無敗の冒険王！',
+                    en: `Welcome to Greece, ${childName}! Today we meet Alexander the Great!`,
+                    jp: `エマ先生「ギリシャに着いたよ、${childName}くん！きょう会えるのは、なんと20歳で王様になって、一度も負けずにヨーロッパからインドまで大冒険した【アレクサンドロス大王】だよ！」`,
+                    btnText: '強いだけじゃないの？ 👀'
+                  },
+                  {
+                    tag: '🇬🇷 アレクサンドロス大王のスゴさ！',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '🗺️ 世界の地図を広げた、ものしり冒険王！',
+                    en: 'He explored new lands with scholars and connected Europe and Asia!',
+                    jp: `エマ先生「すごいのは強いだけじゃないんだ！旅の先に『ものしり博士』たちをたくさん連れていって、見たことのない動物や植物を調べて、世界の地図を大きく広げたんだよ！
+しかも、ちがう国の文化も大切にして、ヨーロッパとアジアをつないだんだ！」`,
+                    btnText: '本人に会ってみよう！ ✨'
+                  },
+                  {
+                    tag: '🇬🇷 アレクサンドロス大王登場！！',
+                    mode: 'guest',
+                    guestImg: heroImg,
+                    badge: '⚔️ 無敗の若き王・アレクサンドロス大王',
+                    en: `Greetings, ${childName}! I love exploring the wide world! Let us talk!`,
+                    jp: `アレクサンドロス大王「よく来たな、${childName}！まだ見ぬ広い世界を探検するのは最高にワクワクするぞ！
+さあ、実際に英語で話してみよう！」`,
+                    btnText: '大王と話す！ ⚔️'
+                  }
+                ],
+                q: 'I traveled from Europe all the way to Asia! Do you like adventure?',
+                jp: 'ヨーロッパからアジアまで大冒険したぞ！きみも冒険は好きか？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'love adventure', 'like traveling'],
+                model: 'Yes, I love adventure!',
+                replyEn: 'Awesome! A brave explorer just like me!',
+                replyJp: 'すばらしい！ぼくにそっくりの勇敢な冒険家だな！'
+              },
+              {
+                id: 'ev_gr_2', role: 'answer', tag: '🌏 2/5', specialBg: true,
+                eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
+                q: 'Meeting different cultures is amazing! What do you think?',
+                jp: 'いろんな国の文化と出会うのはすごいことだよな！どう思う？',
+                starter: 'It is ____!',
+                helpers: ['amazing', 'fun', 'interesting', 'wonderful'],
+                model: 'It is amazing!',
+                replyEn: 'Yes! Learning from other countries makes the world richer!',
+                replyJp: 'そうだ！他の国から学ぶと世界がもっと豊かになるんだ！'
+              },
+              {
+                id: 'ev_gr_3', role: 'answer', tag: '📚 3/5', specialBg: true,
+                eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
+                q: 'I studied very hard with my teacher! Do you like learning new things?',
+                jp: 'ぼくは先生とたくさん勉強したんだ！きみも新しいことを知るのは好き？（全文で答えよう！）',
+                starter: 'Yes, I like learning!',
+                helpers: ['Yes, I like learning!'],
+                model: 'Yes, I like learning!',
+                replyEn: 'Great! Knowledge is the strongest power!',
+                replyJp: 'いいね！知識こそが一番つよい力になるんだぞ！'
+              },
+              {
+                id: 'ev_gr_4', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
+                q: 'Let us explore the whole world together!',
+                jp: 'いっしょに広い世界を探検しよう！（全文で応えよう！）',
+                starter: "Let's go on an adventure!",
+                helpers: ["Let's go on an adventure!"],
+                model: "Let's go on an adventure!",
+                replyEn: 'Haha! Forward to new horizons!',
+                replyJp: 'ハハッ！さあ、まだ見ぬ世界へ前進だ！'
+              },
+              {
+                id: 'ev_gr_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「ギリシャの文化は好き？」って英語できいてみよう！',
+                starter: '____ you like Greek culture?',
+                helpers: ['Do', 'Do you'],
+                model: 'Do you like Greek culture?',
+                replyEn: 'Yes! Ancient Greece is full of myths and history!',
+                replyJp: 'うん！ギリシャは神話も歴史もいっぱいで大好きだよ！'
+              }
+            ]
+          };
+        }
+        if (step === 83) {
+          const childName = appState.childName || 'Keigo';
+          const heroImg = './assets/eu/hero_copernicus.jpg';
+          return {
+            step: 83,
+            title: '🔭 宇宙の常識をくつがえした！コペルニクス！',
+            shortLabel: 'コペルニクス登場',
+            guestName: 'コペルニクス',
+            img: heroImg,
+            flightNote: 'ポーランドの天文学者・コペルニクスが登場！地球と太陽の大発見を聞いて英語で話そう！',
+            buildTurns: () => [
+              {
+                id: 'ev_pl_1', role: 'answer', tag: '🔭 1/5', specialBg: true,
+                eventGuest: 'コペルニクス', eventImg: heroImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇵🇱 ポーランド・偉人ストーリー',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '🌍 太陽と地球、どっちが動いてると思う？',
+                    en: `Welcome to Poland, ${childName}! Today we meet a great astronomer, Copernicus!`,
+                    jp: `エマ先生「ポーランドに着いたよ、${childName}くん！ねえ、太陽と地球ってどっちが動いてると思う？
+きょう会える【コペルニクス】は、世界中の人の『思いこみ』をひっくり返したすごい人なんだ！」`,
+                    btnText: 'なにを発見したの？ 👀'
+                  },
+                  {
+                    tag: '🇵🇱 コペルニクスのスゴさ！',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '🔭 地球のほうが太陽のまわりを回ってるんだ！！',
+                    en: 'He discovered that the Earth goes around the sun!',
+                    jp: `エマ先生「むかしの人はみんな『地球は止まってて、太陽がまわってる！』って信じてたんだ。
+でもコペルニクスは、何年も夜空の星を観察して『ちがう！地球のほうが太陽のまわりを回ってるんだ！』って大発見をしたんだよ！」`,
+                    btnText: '本人に会ってみよう！ ✨'
+                  },
+                  {
+                    tag: '🇵🇱 コペルニクス登場！！',
+                    mode: 'guest',
+                    guestImg: heroImg,
+                    badge: '🔭 宇宙の探求者・コペルニクス',
+                    en: `Hello, ${childName}! Look up at the stars! Let us talk about space!`,
+                    jp: `コペルニクス「こんにちは、${childName}くん！夜空の星を見上げると、宇宙のヒミツが見えてくるんだよ！
+さあ、実際に英語で宇宙のお話をしよう！」`,
+                    btnText: 'コペルニクスと話す！ 🔭'
+                  }
+                ],
+                q: 'Do you like looking at the stars and space?',
+                jp: 'きみは星や宇宙を見るのが好きかい？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'like space', 'love stars'],
+                model: 'Yes, I like space!',
+                replyEn: 'Wonderful! Space is full of exciting mysteries!',
+                replyJp: 'すてきだね！宇宙はワクワクするナゾだらけだよ！'
+              },
+              {
+                id: 'ev_pl_2', role: 'answer', tag: '🌍 2/5', specialBg: true,
+                eventGuest: 'コペルニクス', eventImg: heroImg,
+                q: 'The Earth moves around the sun! Is that surprising?',
+                jp: 'ぼくたちの地球は太陽のまわりを回っているんだ！びっくりするかい？',
+                starter: 'Yes, it is ____!',
+                helpers: ['amazing', 'surprising', 'so cool'],
+                model: 'Yes, it is amazing!',
+                replyEn: 'Right! Checking with your own eyes is so important!',
+                replyJp: 'そうだよね！自分の目でたしかめることがすごく大事なんだ！'
+              },
+              {
+                id: 'ev_pl_3', role: 'answer', tag: '🪐 3/5', specialBg: true,
+                eventGuest: 'コペルニクス', eventImg: heroImg,
+                q: 'Which planet or star do you want to visit?',
+                jp: '宇宙のどの星に行ってみたい？',
+                starter: 'I want to visit ____!',
+                helpers: ['the moon', 'Mars', 'Saturn', 'Jupiter'],
+                model: 'I want to visit the moon!',
+                replyEn: 'Ooh! What a great dream!',
+                replyJp: 'おおっ！すごくすてきな夢だね！'
+              },
+              {
+                id: 'ev_pl_4', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                eventGuest: 'コペルニクス', eventImg: heroImg,
+                q: 'Never be afraid to think in a new way! Ready to explore?',
+                jp: '新しい考え方をおそれないでね！これからも発見を楽しもう！（全文で言おう！）',
+                starter: 'I love science!',
+                helpers: ['I love science!'],
+                model: 'I love science!',
+                replyEn: 'Haha, fantastic! The universe is waiting for you!',
+                replyJp: '最高だね！広い宇宙がきみを待っているよ！'
+              },
+              {
+                id: 'ev_pl_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「宇宙に行ってみたい？」って英語できいてみよう！',
+                starter: 'Do you ____ to go to space?',
+                helpers: ['want', 'want to'],
+                model: 'Do you want to go to space?',
+                replyEn: 'Yes! I want to see the blue Earth from space!',
+                replyJp: 'うん！宇宙から青い地球を見てみたいな！'
+              }
+            ]
+          };
+        }
+        if (step === 89) {
+          const childName = appState.childName || 'Keigo';
+          const heroImg = './assets/eu/hero_nobel.jpg';
+          return {
+            step: 89,
+            title: '🏆 ノーベル賞をつくった発明家！ノーベル！',
+            shortLabel: 'ノーベル登場',
+            guestName: 'ノーベル',
+            img: heroImg,
+            flightNote: 'スウェーデンの大発明家・ノーベルが登場！世界最高峰の賞にこめた想いを聞こう！',
+            buildTurns: () => [
+              {
+                id: 'ev_se_1', role: 'answer', tag: '🏆 1/5', specialBg: true,
+                eventGuest: 'ノーベル', eventImg: heroImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇸🇪 スウェーデン・偉人ストーリー',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '💡 350こ以上も発明したスーパー発明家！',
+                    en: `Welcome to Sweden, ${childName}! Today we meet Alfred Nobel!`,
+                    jp: `エマ先生「スウェーデンに着いたよ、${childName}くん！きょう会える【ノーベル】はね、なんと350こ以上も新しいものを発明したスーパー発明家なんだ！」`,
+                    btnText: 'なにがすごいの？ 👀'
+                  },
+                  {
+                    tag: '🇸🇪 ノーベルのスゴさ！',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '🏆 みんなが幸せになるために「世界一の賞」をつくった！',
+                    en: 'He created the Nobel Prize to help people and bring peace!',
+                    jp: `エマ先生「岩をくだいてトンネルをほるすごい発明をして大金持ちになったんだけど、『科学の力は、みんなが仲良く幸せになるために使ってほしい！』って願ったんだ。
+それで、世界じゅうのすごい発明や研究をした人に贈られる『世界一の賞（ノーベル賞）』をつくったんだよ！」`,
+                    btnText: '本人に会ってみよう！ ✨'
+                  },
+                  {
+                    tag: '🇸🇪 ノーベル登場！！',
+                    mode: 'guest',
+                    guestImg: heroImg,
+                    badge: '🏆 世界平和の発明家・ノーベル',
+                    en: `Hello, ${childName}! Science can make the world a better place! Let us talk!`,
+                    jp: `ノーベル「こんにちは、${childName}くん！科学とやさしい心があれば、世界はもっと良くなるんだよ！
+さあ、実際に英語でお話してみよう！」`,
+                    btnText: 'ノーベルと話す！ 🏆'
+                  }
+                ],
+                q: 'I made over 350 inventions! How does that sound?',
+                jp: 'ぼくは350以上もの発明をしたんだ！どう思う？',
+                starter: 'That is ____!',
+                helpers: ['amazing', 'incredible', 'so cool', 'awesome'],
+                model: 'That is amazing!',
+                replyEn: 'Thank you! Failing and trying again led to success!',
+                replyJp: 'ありがとう！失敗しても何度もチャレンジしたから成功できたんだよ！'
+              },
+              {
+                id: 'ev_se_2', role: 'answer', tag: '🕊️ 2/5', specialBg: true,
+                eventGuest: 'ノーベル', eventImg: heroImg,
+                q: 'I created the Nobel Prize for peace and the future! Do you know it?',
+                jp: '平和と未来のために「ノーベル賞」をつくったんだ！聞いたことあるかな？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'know it', 'heard of it'],
+                model: 'Yes, I know it!',
+                replyEn: 'Wonderful! Many great Japanese scientists won it too!',
+                replyJp: 'うれしいな！日本のすごい科学者たちもたくさん受賞しているんだよ！'
+              },
+              {
+                id: 'ev_se_3', role: 'answer', tag: '🌟 3/5', specialBg: true,
+                eventGuest: 'ノーベル', eventImg: heroImg,
+                q: 'What do you want to do to help people?',
+                jp: 'きみはみんなの役に立つためにどんなことをしてみたい？（全文で言ってみよう！）',
+                starter: 'I want to help people!',
+                helpers: ['I want to help people!'],
+                model: 'I want to help people!',
+                replyEn: 'What a kind heart! That is the best superpower!',
+                replyJp: 'なんてやさしい心だろう！それが一番のスーパーパワーだよ！'
+              },
+              {
+                id: 'ev_se_4', role: 'answer', tag: '🏆 4/5', specialBg: true,
+                eventGuest: 'ノーベル', eventImg: heroImg,
+                q: 'Maybe one day YOU will win a big prize! Ready to dream big?',
+                jp: 'いつかキミも大きな賞をとるかもね！大きな夢を持とう！（全文で言おう！）',
+                starter: 'I have a big dream!',
+                helpers: ['I have a big dream!'],
+                model: 'I have a big dream!',
+                replyEn: 'Bravo! Keep learning and shining bright!',
+                replyJp: 'ブラボー！これからも学びつづけて輝いてね！'
+              },
+              {
+                id: 'ev_se_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「ノーベル賞はすごい？」って英語できいてみよう！',
+                starter: '____ the Nobel Prize great?',
+                helpers: ['Is', 'Is the'],
+                model: 'Is the Nobel Prize great?',
+                replyEn: 'Yes! It celebrates people who make the world better!',
+                replyJp: 'うん！世界をより良くする人たちをたたえる本当にすごい賞だよ！'
+              }
+            ]
+          };
+        }
+        if (step === 52) {
+          const childName = appState.childName || 'Keigo';
+          const miyabeCasual = './assets/eu/guest_miyabe_casual.jpg';
+          const miyabeUniform = './assets/eu/guest_miyabe_uniform.jpg';
+          return {
+            step: 52,
+            title: '🏐 宮部愛芽世選手とバッタリ再会！英語インタビュー回',
+            shortLabel: '宮部愛芽世選手に質問！',
+            guestName: '宮部愛芽世選手',
+            img: miyabeUniform,
+            flightNote: 'モナコの海辺でフランスリーグ活躍中の宮部愛芽世選手とバッタリ！5W1Hで英語インタビューしよう！',
+            buildTurns: () => [
+              {
+                id: 'ev_mc_1', role: 'ask', tag: 'Where 1/5', specialBg: true,
+                eventGuest: '宮部愛芽世選手', eventImg: miyabeUniform,
+                eventIntroScenes: [
+                  {
+                    tag: '🇲🇨 モナコ・スペシャル再会！',
+                    mode: 'guest',
+                    guestImg: miyabeCasual,
+                    badge: '🕶️ 黒パーカー＆メガネのカッコいいお姉さん…？',
+                    en: `Hey, ${childName}! Long time no see!`,
+                    jp: `モナコの海辺のテラスで、黒パーカーに黒縁メガネのお姉さんから急に声をかけられた！
+「あれっ…どこかで会ったことがあるような…だれだろう？」`,
+                    btnText: 'だれだろう…？ 👀'
+                  },
+                  {
+                    tag: '🇲🇨 モナコ・早業お着替え！！',
+                    mode: 'guest',
+                    flashReveal: true,
+                    guestImg: miyabeUniform,
+                    badge: '🏐 シュバッ！宮部愛芽世（みやべ あめぜ）選手だ！！',
+                    en: 'Haha, look! One, two, three! I am Amese! Ask me anything in English!',
+                    jp: `「あはは、見てて！いち、にの、さん！」
+シュバッ！！なんと早業でフランスリーグのユニフォームに着替えたのは、知り合いの女子バレー選手【宮部愛芽世選手】！！
+フランスでの生活や活躍について、5W1Hを使って英語で質問してみよう！`,
+                    btnText: 'インタビュー開始！ 🏐'
+                  }
+                ],
+                missionJp: '宮部選手に「今、どこに住んでいるの？」って英語できいてみよう！',
+                starter: '____ do you ____ now?',
+                helpers: ['Where', 'live'],
+                model: 'Where do you live now?',
+                replyEn: 'I live in Paris, France! It is a very pretty city.',
+                replyJp: 'フランスのパリに住んでいるよ！とてもきれいな街なんだ。'
+              },
+              {
+                id: 'ev_mc_2', role: 'ask', tag: 'What 2/5', specialBg: true,
+                eventGuest: '宮部愛芽世選手', eventImg: miyabeUniform,
+                missionJp: '宮部選手に「フランスで何を食べているの？」って英語できいてみよう！',
+                starter: '____ do you ____ in France?',
+                helpers: ['What', 'eat'],
+                model: 'What do you eat in France?',
+                replyEn: 'I eat croissants every morning! They are so yummy!',
+                replyJp: '毎朝クロワッサンを食べてるよ！すっごくおいしいんだ！'
+              },
+              {
+                id: 'ev_mc_3', role: 'ask', tag: 'How 3/5', specialBg: true,
+                eventGuest: '宮部愛芽世選手', eventImg: miyabeUniform,
+                missionJp: '宮部選手に「フランスでのバレーはどう？」って英語できいてみよう！',
+                starter: '____ is ____ in France?',
+                helpers: ['How', 'volleyball'],
+                model: 'How is volleyball in France?',
+                replyEn: 'The players are very tall! So I jump high and spike hard!',
+                replyJp: 'みんなすごく背が高いよ！だから高くジャンプして思いっきりスパイクしてるんだ！'
+              },
+              {
+                id: 'ev_mc_4', role: 'ask', tag: 'Who 4/5', specialBg: true,
+                eventGuest: '宮部愛芽世選手', eventImg: miyabeUniform,
+                missionJp: '宮部選手に「向こうで一番の友だちはだれ？」って英語できいてみよう！',
+                starter: '____ is your best ____ there?',
+                helpers: ['Who', 'friend'],
+                model: 'Who is your best friend there?',
+                replyEn: 'My teammates! They are very kind and teach me French.',
+                replyJp: 'チームメイトみんなだよ！すごく優しくて、フランス語を教えてくれるんだ。'
+              },
+              {
+                id: 'ev_mc_5', role: 'ask', tag: 'When 5/5', specialBg: true,
+                eventGuest: '宮部愛芽世選手', eventImg: miyabeUniform,
+                missionJp: '宮部選手に「次の試合はいつ？」って英語できいてみよう！',
+                starter: '____ is your next ____?',
+                helpers: ['When', 'game'],
+                model: 'When is your next game?',
+                replyEn: 'Next Sunday! Cheer for me! See you in Japan!',
+                replyJp: '次の日曜日だよ！応援してね！また日本で会おうね！'
+              }
+            ]
+          };
+        }
+        if (step === 53) {
+          return {
+            step: 53,
+            title: '🧇 ベルギー・ワッフル屋さんで注文チャレンジ！',
+            shortLabel: 'ワッフル屋さん注文',
+            guestName: 'ベルギーのワッフル屋さん',
+            img: TEACHER_POSES.happy,
+            flightNote: '甘い香りがただようブリュッセルの屋台で、英語でワッフルを注文してみよう！',
+            buildTurns: () => [
+              {
+                id: 'ev_be_1', role: 'answer', tag: '🧇 1/5', specialBg: true,
+                eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
+                eventIntroScenes: [
+                  {
+                    tag: '🇧🇪 ベルギー・ご当地豆知識',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '🧇 なぜベルギーはワッフルが有名なの？',
+                    en: 'Welcome to Belgium! Let us order a yummy waffle in English!',
+                    jp: 'ここはベルギー！むかしからお祝いの日に食べられてきた「ワッフル」と、世界一の「チョコレート」の国だよ！
+サクサク軽い四角い「ブリュッセル風」と、お砂糖ザクザクの丸い「リエージュ風」の2種類が大人気！さっそく屋台で注文してみよう！',
+                    btnText: '注文してみよう！ 🧇'
+                  }
+                ],
+                q: 'Hello! Welcome to my waffle shop!',
+                jp: 'いらっしゃい！ワッフル屋さんへようこそ！（全文で注文してみよう！）',
+                starter: 'Hello! One waffle, please!',
+                helpers: ['Hello! One waffle, please!'],
+                model: 'Hello! One waffle, please!',
+                replyEn: 'Sure! One fresh hot waffle!',
+                replyJp: 'もちろん！焼きたてアツアツのワッフルを1つだね！'
+              },
+              {
+                id: 'ev_be_2', role: 'answer', tag: '🍫 2/5', specialBg: true,
+                eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
+                q: 'What sauce do you want?',
+                jp: 'どのソースにする？（チョコ／イチゴ／ハチミツから選ぼう！）',
+                starter: 'I want ____, please.',
+                helpers: ['chocolate', 'strawberry', 'honey'],
+                model: 'I want chocolate, please.',
+                replyEn: 'Yum! Belgian sauce is the best!',
+                replyJp: 'おいしそう！ベルギーのソースは最高だよ！'
+              },
+              {
+                id: 'ev_be_3', role: 'answer', tag: '🍓 3/5', specialBg: true,
+                eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
+                q: 'Any fruit on top?',
+                jp: 'トッピングはどうする？（バナナ／ベリー／アイスから選ぼう！）',
+                starter: 'Yes! ____, please.',
+                helpers: ['Banana', 'Berry', 'Ice cream'],
+                model: 'Yes! Ice cream, please.',
+                replyEn: 'Coming right up! Looks so delicious!',
+                replyJp: 'はいよ！すっごくおいしそうだね！'
+              },
+              {
+                id: 'ev_be_4', role: 'answer', tag: '💶 4/5', specialBg: true,
+                eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
+                q: 'Here you are! That is five euros.',
+                jp: 'はいどうぞ！5ユーロだよ！（ありがとうを全文で言おう！）',
+                starter: 'Thank you!',
+                helpers: ['Thank you!'],
+                model: 'Thank you!',
+                replyEn: 'You are welcome! Enjoy your waffle!',
+                replyJp: 'どういたしまして！めしあがれ！'
+              },
+              {
+                id: 'ev_be_5', role: 'answer', tag: '😋 5/5', specialBg: true,
+                eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
+                q: 'How is it?',
+                jp: 'ひと口食べてみたよ！どう？（全文で感想を言おう！）',
+                starter: 'It is so yummy!',
+                helpers: ['It is so yummy!'],
+                model: 'It is so yummy!',
+                replyEn: 'Yay! I am so happy! Have a great trip!',
+                replyJp: 'やったー！うれしいな！よい旅をね！'
+              }
+            ]
+          };
+        }
+        if (step === 66) {
+          return {
+            step: 66,
+            title: '🐉 スロベニア・ドラゴン橋で相棒じまん！',
+            shortLabel: 'ドラゴン橋で相棒じまん',
+            guestName: 'スロベニアのキッズ',
+            img: TEACHER_POSES.happy,
+            flightNote: 'ドラゴンが守る街リュブリャナで、キミの相棒を英語でじまんしよう！',
+            buildTurns: () => [
+              {
+                id: 'ev_si_1', role: 'answer', tag: '🐉 1/5', specialBg: true,
+                eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
+                eventIntroScenes: [
+                  {
+                    tag: '🇸🇮 スロベニア・ご当地豆知識',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '🐉 なぜドラゴンが守る街なの？',
+                    en: 'Welcome to Slovenia! This city is protected by dragons!',
+                    jp: 'ここはスロベニアの首都リュブリャナ！むかしギリシャの英雄が沼のドラゴンを退治して街をつくった伝説から、ドラゴンは「強さと勇気の守り神」になったんだって！
+4体の大きなドラゴン像がある「ドラゴン橋」で、キミの相棒をじまんしちゃおう！',
+                    btnText: 'ドラゴン橋へ！ 🐉'
+                  }
+                ],
+                q: 'Welcome to the Dragon Bridge! Do you like dragons?',
+                jp: 'ドラゴン橋へようこそ！ドラゴンは好き？（全文で答えよう！）',
+                starter: 'Yes! I love dragons!',
+                helpers: ['Yes! I love dragons!'],
+                model: 'Yes! I love dragons!',
+                replyEn: 'Me too! Dragons protect our city!',
+                replyJp: 'ぼくも！ドラゴンはこの街の守り神なんだよ！'
+              },
+              {
+                id: 'ev_si_2', role: 'answer', tag: '✨ 2/5', specialBg: true,
+                eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
+                q: 'Really? Show me your partner!',
+                jp: 'ほんとに？キミの相棒を見せてよ！（全文で呼び出そう！）',
+                starter: 'Look at my partner!',
+                helpers: ['Look at my partner!'],
+                model: 'Look at my partner!',
+                replyEn: 'Whoa!! Your partner is awesome!',
+                replyJp: 'うわぁっ！！キミの相棒、めちゃくちゃすごいね！'
+              },
+              {
+                id: 'ev_si_3', role: 'answer', tag: '💪 3/5', specialBg: true,
+                eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
+                q: 'Whoa! So cool! How is it?',
+                jp: 'かっこいいところをじまんしよう！（強い／速い／かわいいから選ぼう！）',
+                starter: 'It is very ____!',
+                helpers: ['strong', 'fast', 'cute'],
+                model: 'It is very strong!',
+                replyEn: 'No way! That is so cool!',
+                replyJp: 'うそでしょ！すごくカッコいいな！'
+              },
+              {
+                id: 'ev_si_4', role: 'answer', tag: '⚡ 4/5', specialBg: true,
+                eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
+                q: 'What can it do?',
+                jp: 'とくいなことをじまんしよう！（飛べる／泳げる／走れるから選ぼう！）',
+                starter: 'It can ____!',
+                helpers: ['fly', 'swim', 'run'],
+                model: 'It can fly!',
+                replyEn: 'Amazing! Just like our bridge dragons!',
+                replyJp: 'すごい！この橋のドラゴンみたいだね！'
+              },
+              {
+                id: 'ev_si_5', role: 'answer', tag: '👋 5/5', specialBg: true,
+                eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
+                q: 'Your partner is the best! Good luck on your trip!',
+                jp: 'キミの相棒は最高だね！旅がんばって！（全文でお別れしよう！）',
+                starter: 'Thank you! See you!',
+                helpers: ['Thank you! See you!'],
+                model: 'Thank you! See you!',
+                replyEn: 'Bye-bye! Come back to Slovenia anytime!',
+                replyJp: 'バイバイ！またいつでもスロベニアに来てね！'
+              }
+            ]
+          };
+        }
+        if (step === 79) {
+          return {
+            step: 79,
+            title: '🦇 ルーマニア・ドキドキ！ドラキュラ城の探検',
+            shortLabel: 'ドラキュラ城の探検',
+            guestName: 'お城の案内人',
+            img: TEACHER_POSES.curious,
+            flightNote: '山のうえに立つドラキュラ城を探検！英語で合図を出しながら進もう！',
+            buildTurns: () => [
+              {
+                id: 'ev_ro_1', role: 'answer', tag: '🏰 1/5', specialBg: true,
+                eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.curious,
+                eventIntroScenes: [
+                  {
+                    tag: '🇷🇴 ルーマニア・ご当地豆知識',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '🦇 なぜドラキュラ城が有名なの？',
+                    en: 'Welcome to Romania! Let us explore Dracula Castle!',
+                    jp: 'ここはルーマニア！山のてっぺんに立つ「ブラン城」は、有名な『ドラキュラ』のお話のモデルになったと言われているよ！
+本当はむかし国を守った強いお殿さまのお城なんだ。ちょっとドキドキするけど、英語で合図を出しながら探検してみよう！',
+                    btnText: '探検スタート！ 🦇'
+                  }
+                ],
+                q: 'Welcome to Dracula Castle! Are you ready?',
+                jp: 'ドラキュラ城へようこそ！準備はいい？（全文でドアを開けよう！）',
+                starter: 'Yes! Open the door!',
+                helpers: ['Yes! Open the door!'],
+                model: 'Yes! Open the door!',
+                replyEn: 'Creeeak… The big door is open! Let us go inside!',
+                replyJp: 'ギギギィ…大きな扉が開いたよ！中に入ってみよう！'
+              },
+              {
+                id: 'ev_ro_2', role: 'answer', tag: '🧭 2/5', specialBg: true,
+                eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.curious,
+                q: 'Which way do you want to go?',
+                jp: '暗い廊下の分かれ道だ！どっちへ進む？（左／右から選ぼう！）',
+                starter: "Let's go ____!",
+                helpers: ['left', 'right'],
+                model: "Let's go left!",
+                replyEn: 'Good choice! Walk slowly…',
+                replyJp: 'いい選択だ！ゆっくり進もう…'
+              },
+              {
+                id: 'ev_ro_3', role: 'answer', tag: '🦇 3/5', specialBg: true,
+                eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.curious,
+                q: 'Listen! What is that sound?',
+                jp: 'バサバサッと音がしたよ！（全文で教えてあげよう！）',
+                starter: 'Look! A bat!',
+                helpers: ['Look! A bat!'],
+                model: 'Look! A bat!',
+                replyEn: 'Whoa! A friendly little bat flew by!',
+                replyJp: 'わっ！ちいさなコウモリが飛んでいったよ！'
+              },
+              {
+                id: 'ev_ro_4', role: 'answer', tag: '💎 4/5', specialBg: true,
+                eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.curious,
+                q: 'You found a secret room! You are so brave!',
+                jp: '秘密の部屋を発見！きみはすごく勇敢だね！（全文で言おう！）',
+                starter: 'I am not scared!',
+                helpers: ['I am not scared!'],
+                model: 'I am not scared!',
+                replyEn: 'Haha, awesome! You are a true castle explorer!',
+                replyJp: 'ハハッ、頼もしい！きみは本物のお城探検家だね！'
+              },
+              {
+                id: 'ev_ro_5', role: 'answer', tag: '☀️ 5/5', specialBg: true,
+                eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.happy,
+                q: 'Great job! Let us go outside!',
+                jp: '探検クリア！外へ出よう！（全文で感想を言おう！）',
+                starter: 'That was fun!',
+                helpers: ['That was fun!'],
+                model: 'That was fun!',
+                replyEn: 'Glad you enjoyed it! Good luck in Europe!',
+                replyJp: '楽しめてよかった！ヨーロッパの旅、がんばってね！'
+              }
+            ]
+          };
+        }
+        if (step === 88) {
+          return {
+            step: 88,
+            title: '🧱 デンマーク・レゴブロックで何をつくる？',
+            shortLabel: 'レゴ工房チャレンジ',
+            guestName: 'レゴ工房のスタッフ',
+            img: TEACHER_POSES.happy,
+            flightNote: 'レゴブロック誕生の国デンマーク！英語で作りたいものを伝えてレゴマスターになろう！',
+            buildTurns: () => [
+              {
+                id: 'ev_dk_1', role: 'answer', tag: '🧱 1/5', specialBg: true,
+                eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
+                eventIntroScenes: [
+                  {
+                    tag: '🇩🇰 デンマーク・ご当地豆知識',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '🧱 レゴブロックとデンマークのひみつ',
+                    en: 'Welcome to Denmark, the home of LEGO!',
+                    jp: 'ここはデンマーク！みんな大好きな「レゴブロック」が生まれた国だよ！
+「レゴ（LEGO）」という名前は、デンマーク語で「よく遊ぼう（Leg Godt）」という意味なんだって。さっそく英語で作りたいものを伝えてみよう！',
+                    btnText: 'レゴ工房へ！ 🧱'
+                  }
+                ],
+                q: 'Welcome to Denmark! Do you like LEGO?',
+                jp: 'デンマークへようこそ！レゴは好き？（全文で答えよう！）',
+                starter: 'Yes! I like LEGO!',
+                helpers: ['Yes! I like LEGO!'],
+                model: 'Yes! I like LEGO!',
+                replyEn: 'Awesome! Let us build something cool!',
+                replyJp: '最高！かっこいいものを作ってみよう！'
+              },
+              {
+                id: 'ev_dk_2', role: 'answer', tag: '🤖 2/5', specialBg: true,
+                eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
+                q: 'What do you want to make today?',
+                jp: 'きょうは何をつくりたい？（ロボット／お城／ドラゴンから選ぼう！）',
+                starter: 'I want to make a ____!',
+                helpers: ['robot', 'castle', 'dragon'],
+                model: 'I want to make a dragon!',
+                replyEn: 'Nice idea! That will look super cool!',
+                replyJp: 'いいアイデアだね！すごくカッコよくなりそう！'
+              },
+              {
+                id: 'ev_dk_3', role: 'answer', tag: '🎨 3/5', specialBg: true,
+                eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
+                q: 'What color blocks do you need?',
+                jp: '何色のブロックを使う？（赤／青／金色から選ぼう！）',
+                starter: '____ blocks, please!',
+                helpers: ['Red', 'Blue', 'Gold'],
+                model: 'Gold blocks, please!',
+                replyEn: 'Here are your shiny blocks! Click, click, done!',
+                replyJp: 'ピカピカのブロックだよ！カチッ、カチッ、完成！'
+              },
+              {
+                id: 'ev_dk_4', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
+                q: 'Wow, you finished it! It looks amazing!',
+                jp: '完成したよ！じまんしよう！（全文で言おう！）',
+                starter: 'It is very cool!',
+                helpers: ['It is very cool!'],
+                model: 'It is very cool!',
+                replyEn: 'Yes! A true masterpiece!',
+                replyJp: 'そうだね！本物の傑作だ！'
+              },
+              {
+                id: 'ev_dk_5', role: 'answer', tag: '🏆 5/5', specialBg: true,
+                eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
+                q: 'You are a LEGO master! Good luck on your trip!',
+                jp: 'レゴマスター認定！旅がんばってね！（全文でお礼を言おう！）',
+                starter: 'Thank you!',
+                helpers: ['Thank you!'],
+                model: 'Thank you!',
+                replyEn: 'See you! Keep building your dreams!',
+                replyJp: 'またね！これからも夢を組み立てていこう！'
+              }
+            ]
+          };
+        }
+        if (step === 91) {
+          return {
+            step: 91,
+            title: '🎅 フィンランド・サンタクロース村で決戦前の応援！',
+            shortLabel: 'サンタクロース村',
+            guestName: 'サンタクロース',
+            img: TEACHER_POSES.happy,
+            flightNote: '最終決戦の前日にサンタクロース村へ寄り道！全5ターン全文発話で気合を入れよう！',
+            buildTurns: () => [
+              {
+                id: 'ev_fi_1', role: 'answer', tag: '🎅 1/5', specialBg: true,
+                eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
+                eventIntroScenes: [
+                  {
+                    tag: '🇫🇮 フィンランド・ご当地豆知識',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '🎅 一年中サンタに会える村！',
+                    en: 'Ho, ho, ho! Welcome to Santa Claus Village in Finland!',
+                    jp: 'ここはフィンランド！北のほうにはクリスマスじゃない日でも一年中サンタさんに会える「サンタクロース村」があるんだよ！冬には夜空にオーロラも見えるんだって！
+明日はいよいよアイスランドで最終決戦。サンタさんからパワーをもらっていこう！',
+                    btnText: 'サンタさんに会う！ 🎅'
+                  }
+                ],
+                q: 'Ho, ho, ho! Welcome to Santa Claus Village!',
+                jp: 'サンタさんとご対面！（全文であいさつしよう！）',
+                starter: 'Hello, Santa!',
+                helpers: ['Hello, Santa!'],
+                model: 'Hello, Santa!',
+                replyEn: 'Ho, ho, ho! Nice to meet you!',
+                replyJp: 'ホッホッホ！会えてうれしいよ！'
+              },
+              {
+                id: 'ev_fi_2', role: 'answer', tag: '🇯🇵 2/5', specialBg: true,
+                eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
+                q: 'You came a long way! Where are you from?',
+                jp: '遠くから来たね！どこから来たの？（全文で答えよう！）',
+                starter: 'I am from Japan!',
+                helpers: ['I am from Japan!'],
+                model: 'I am from Japan!',
+                replyEn: 'Japan! I fly there every Christmas!',
+                replyJp: '日本だね！毎年クリスマスに飛んでいっているよ！'
+              },
+              {
+                id: 'ev_fi_3', role: 'answer', tag: '✨ 3/5', specialBg: true,
+                eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
+                q: 'How is your Europe trip?',
+                jp: 'ヨーロッパの旅はどう？（全文で答えよう！）',
+                starter: 'It is very fun!',
+                helpers: ['It is very fun!'],
+                model: 'It is very fun!',
+                replyEn: 'Wonderful! You learned so much English!',
+                replyJp: 'すばらしい！英語もたくさん話せるようになったね！'
+              },
+              {
+                id: 'ev_fi_4', role: 'answer', tag: '🔥 4/5', specialBg: true,
+                eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
+                q: 'Tomorrow is the big battle in Iceland! Are you ready?',
+                jp: '明日はいよいよアイスランドで最終決戦！準備はいい？（全文で答えよう！）',
+                starter: 'Yes! I am ready!',
+                helpers: ['Yes! I am ready!'],
+                model: 'Yes! I am ready!',
+                replyEn: 'That is the spirit! You and your team will shine!',
+                replyJp: 'その意気だよ！キミと仲間たちならきっと輝ける！'
+              },
+              {
+                id: 'ev_fi_5', role: 'answer', tag: '🎁 5/5', specialBg: true,
+                eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
+                q: 'Ho, ho, ho! You can do it! Good luck!',
+                jp: 'サンタさんからのエール！ありがとうを全文で伝えよう！',
+                starter: 'Thank you, Santa!',
+                helpers: ['Thank you, Santa!'],
+                model: 'Thank you, Santa!',
+                replyEn: 'See you on Christmas! Go win in Iceland!',
+                replyJp: 'またクリスマスに会おうね！アイスランドで勝利をつかんでおいで！'
+              }
+            ]
+          };
+        }
+        if (step === 92) {
+          const childName = appState.childName || 'Keigo';
+          const leoImg = SHARED_IMG_POOL.img_2;
+          return {
+            step: 92,
+            title: '👑 アイスランド・ヨーロッパ編 最終決戦！レオと再戦！',
+            shortLabel: 'レオと最終決戦！',
+            guestName: 'ライバル・レオ',
+            img: leoImg,
+            flightNote: '氷と炎とオーロラの国アイスランド！ライバル・レオとの3対3頂上決戦がついに幕を開ける！',
+            buildTurns: () => [
+              {
+                id: 'ev_is_1', role: 'answer', tag: '🔥 1/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇮🇸 アイスランド・最終決戦！',
+                    mode: 'dual',
+                    emmaImg: TEACHER_POSES.happy,
+                    guestImg: leoImg,
+                    badge: '❄️ 氷河とオーロラの先で待っていたのは…！',
+                    en: `You finally made it, ${childName}! Welcome to Iceland!`,
+                    jp: `レオ「やっと来たな、${childName}！ヨーロッパ全44カ国のゴール、アイスランドへようこそ！
+アジア編の約束どおり、ここで決着をつけるぜ！」`,
+                    btnText: '約束の勝負だ！ 🔥'
+                  },
+                  {
+                    tag: '🇮🇸 アイスランド・頂上バトル前夜！',
+                    mode: 'guest',
+                    guestImg: leoImg,
+                    badge: '👑 ヨーロッパ幻獣＆偉人の3対3決戦！',
+                    en: 'I trained a legendary European beast and great heroes! First, let us talk in English!',
+                    jp: `レオ「おれもヨーロッパで伝説の幻獣と偉人たちを鍛え上げてきたぜ！
+まずは英語で最終決戦のあいさつをして、そのあとキミの最強3体と3対3の頂上バトルだ！」`,
+                    btnText: '決戦スタート！ ⚡'
+                  }
+                ],
+                q: 'Welcome to Iceland! Are you ready for the final battle?',
+                jp: 'アイスランドへようこそ！最終決戦の準備はいいか？（全文で気合いを見せよう！）',
+                starter: 'Yes! I am ready!',
+                helpers: ['Yes! I am ready!'],
+                model: 'Yes! I am ready!',
+                replyEn: 'Haha! I knew you would say that!',
+                replyJp: 'ハハッ！そう言うと思ってたぜ！'
+              },
+              {
+                id: 'ev_is_2', role: 'answer', tag: '🌍 2/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'Europe was amazing! Which country did you like best?',
+                jp: 'ヨーロッパの旅は最高だったな！一番好きだった国はどこだ？（選んで答えよう！）',
+                starter: 'I liked ____!',
+                helpers: ['France', 'Italy', 'Finland', 'Monaco', 'Belgium'],
+                model: 'I liked Italy!',
+                replyEn: 'Awesome! Europe is full of great places and heroes!',
+                replyJp: 'いいな！ヨーロッパはすごい場所と偉人だらけだったよな！'
+              },
+              {
+                id: 'ev_is_3', role: 'answer', tag: '💪 3/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'My new partner is super strong! How is your team?',
+                jp: 'おれの新しい相棒はめちゃくちゃ強いぜ！キミのチームはどうだ？（全文で宣言しよう！）',
+                starter: 'My team is the best!',
+                helpers: ['My team is the best!'],
+                model: 'My team is the best!',
+                replyEn: 'Whoa, nice confidence! Let us prove it in battle!',
+                replyJp: 'おっ、すごい自信だな！バトルで証明してもらおうぜ！'
+              },
+              {
+                id: 'ev_is_4', role: 'answer', tag: '🔥 4/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'No holding back! Give me your best shot!',
+                jp: '手加減なしだ！全力でいくぞ！（全文で応えよう！）',
+                starter: "Let's do our best!",
+                helpers: ["Let's do our best!"],
+                model: "Let's do our best!",
+                replyEn: 'Yeah! Right after this, it is 3-on-3 showdown time!',
+                replyJp: 'おう！このあとすぐ、3対3の頂上決戦だ！'
+              },
+              {
+                id: 'ev_is_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「きょうはどっちが勝つと思う？」って英語できいてみよう！',
+                starter: '____ will win today?',
+                helpers: ['Who', 'Who will'],
+                model: 'Who will win today?',
+                replyEn: `Both teams are amazing, ${childName}! Give it everything you have!`,
+                replyJp: `どっちのチームも最高だよ、${childName}くん！これまでの旅の力をぜんぶ出し切っておいで！`
               }
             ]
           };
@@ -6511,7 +7806,10 @@
           quizCorrectSteps: [],
           partyAnimalIds: [],
           asiaFinaleDone: false,
+          europeFinaleDone: false,
           europeStorySeen: false,
+          euStarterId: null,
+          euBuddyNickname: '',
           leoDuel12Done: false,
           leoDuel30Done: false,
           seenProfCallIds: [],
@@ -6550,7 +7848,10 @@
             quizCorrectSteps: Array.isArray(parsed.quizCorrectSteps) ? parsed.quizCorrectSteps : [],
             partyAnimalIds: Array.isArray(parsed.partyAnimalIds) ? parsed.partyAnimalIds.slice(0, 2) : [],
             asiaFinaleDone: Boolean(parsed.asiaFinaleDone),
+            europeFinaleDone: Boolean(parsed.europeFinaleDone),
             europeStorySeen: Boolean(parsed.europeStorySeen),
+            euStarterId: (parsed.euStarterId === 'phoenix' || parsed.euStarterId === 'hydra' || parsed.euStarterId === 'griffin') ? parsed.euStarterId : null,
+            euBuddyNickname: typeof parsed.euBuddyNickname === 'string' ? parsed.euBuddyNickname.trim().slice(0, 12) : '',
             leoDuel12Done: Boolean(parsed.leoDuel12Done),
             leoDuel30Done: Boolean(parsed.leoDuel30Done),
             seenProfCallIds: Array.isArray(parsed.seenProfCallIds) ? parsed.seenProfCallIds : [],
@@ -6580,7 +7881,9 @@
 
       function getBuddyDisplayName(stage, compact = false) {
         if (!stage) return '';
-        const nick = (appState.buddyNickname || '').trim();
+        const nick = stage.continentKey === 'europe'
+          ? (appState.euBuddyNickname || '').trim()
+          : (appState.buddyNickname || '').trim();
         if (!nick || stage.level <= 1) return stage.name;
         return nick;
       }
@@ -6969,15 +8272,19 @@
       }
 
       function getBuddyInfo(stampCount) {
-        let current = BUDDY_STAGES[0];
+        const euLine = (stampCount >= 48 && appState.euStarterId && EUROPE_STARTER_LINES[appState.euStarterId])
+          ? EUROPE_STARTER_LINES[appState.euStarterId]
+          : null;
+        const activeLine = euLine || BUDDY_STAGES;
+        let current = activeLine[0];
         let next = null;
-        for (let i = 0; i < BUDDY_STAGES.length; i++) {
-          if (stampCount >= BUDDY_STAGES[i].minStamps) {
-            current = BUDDY_STAGES[i];
-            next = BUDDY_STAGES[i + 1] || null;
+        for (let i = 0; i < activeLine.length; i++) {
+          if (stampCount >= activeLine[i].minStamps) {
+            current = activeLine[i];
+            next = activeLine[i + 1] || null;
           }
         }
-        if (!next && stampCount >= 48) {
+        if (!euLine && !next && stampCount >= 48) {
           const extraRanks = Math.floor((stampCount - 48) / 10);
           const topStage = BUDDY_STAGES[BUDDY_STAGES.length - 1];
           const topImg = topStage.img;
@@ -7627,9 +8934,10 @@
           const progressed = Math.max(0, totalStamps - current.minStamps);
           pct = progressed === 0 ? 5 : Math.max(10, Math.min(100, Math.round((progressed / span) * 100)));
         }
-        $('buddy-next-text').textContent = nextC
-          ? `つぎは ${nextC.flag} ${nextC.jp}`
-          : '🌏 アジア制覇！';
+        const hideEuNext = nextC && nextC.step > ASIA_COUNTRIES.length && !appState.europeStorySeen;
+        $('buddy-next-text').textContent = hideEuNext
+          ? '👑 アジア全48カ国を制覇！'
+          : (nextC ? `つぎは ${nextC.flag} ${nextC.jp}` : '👑 世界一周クリア！');
         $('buddy-progress-bar').style.width = `${pct}%`;
 
         $('home-greeting-en').textContent = `Good morning, ${appState.childName}!`;
@@ -7780,7 +9088,11 @@
         '東南アジア': 'bg-gradient-to-b from-emerald-50/90 to-white border-emerald-200',
         '南アジア':   'bg-gradient-to-b from-amber-50/90 to-white border-amber-200',
         '中央アジア': 'bg-gradient-to-b from-purple-50/90 to-white border-purple-200',
-        '西アジア':   'bg-gradient-to-b from-orange-50/90 to-white border-orange-200'
+        '西アジア':   'bg-gradient-to-b from-orange-50/90 to-white border-orange-200',
+        '西ヨーロッパ': 'bg-gradient-to-b from-indigo-50/90 to-white border-indigo-200',
+        '南ヨーロッパ': 'bg-gradient-to-b from-sky-50/90 to-white border-sky-200',
+        '中・東ヨーロッパ': 'bg-gradient-to-b from-amber-50/90 to-white border-amber-200',
+        '北ヨーロッパ': 'bg-gradient-to-b from-cyan-50/90 to-white border-cyan-200'
       };
 
       let flightTimerId = null;
@@ -7803,6 +9115,10 @@
         const destCountry = previewCountry || (alreadyStampedToday
           ? getCurrentCountry(total)
           : (getNextCountry(total) || getCurrentCountry(total)));
+        if (!previewEventStep && destCountry && destCountry.step >= 49 && !appState.euStarterId) {
+          openEuStarterSelectModal(() => startSession(previewEventStep, opts));
+          return;
+        }
         const fromCountry = previewCountry
           ? (ALL_COUNTRIES[Math.max(0, previewCountry.step - 2)] || ALL_COUNTRIES[0])
           : (total > 0 ? getCurrentCountry(alreadyStampedToday ? Math.max(1, total - 1) : total) : ASIA_COUNTRIES[0]);
@@ -7877,7 +9193,14 @@
             session.index = firstEvIdx;
             playEventStoryIntro(session.turns[firstEvIdx].eventIntroScenes, () => loadCurrentTurn());
           } else {
-            showCountryArrivalCard(destCountry, specialEv, () => loadCurrentTurn());
+            showCountryArrivalCard(destCountry, specialEv, () => {
+              const firstTurn = session.turns[session.index];
+              if (firstTurn && firstTurn.eventIntroScenes && firstTurn.eventIntroScenes.length) {
+                playEventStoryIntro(firstTurn.eventIntroScenes, () => loadCurrentTurn());
+              } else {
+                loadCurrentTurn();
+              }
+            });
           }
         };
 
@@ -8198,6 +9521,27 @@
           imgGuest.classList.remove('hidden');
         }
 
+        if (sc.flashReveal) {
+          const flashEl = $('event-intro-flash');
+          if (flashEl) {
+            flashEl.classList.remove('hidden', 'anim-flash');
+            void flashEl.offsetWidth;
+            flashEl.classList.add('anim-flash');
+            setTimeout(() => flashEl.classList.add('hidden'), 420);
+          }
+          if (imgGuest) {
+            imgGuest.classList.remove('pop-in');
+            void imgGuest.offsetWidth;
+            imgGuest.classList.add('pop-in');
+          }
+          playSfx('fanfare');
+          try {
+            if (typeof confetti === 'function') {
+              confetti({ particleCount: 55, spread: 68, origin: { y: 0.45 } });
+            }
+          } catch (e) {}
+        }
+
         if (sc.en) {
           const spoken = sc.en.replace(/Keigo/g, appState.childName);
           const scRole = sc.mode === 'emma' ? 'emma' : getSpeakerRoleFromLabel(`${sc.speaker || ''} ${sc.title || ''} ${sc.badge || ''}`);
@@ -8288,6 +9632,10 @@
           starterBox.className = 'bg-amber-50 rounded-3xl p-5 border-2 border-amber-300 text-center my-auto';
           $('btn-manual-done').textContent = '言えた！ ⭕';
           if ($('btn-listen-ask-model')) $('btn-listen-ask-model').classList.add('hidden');
+        }
+        const isFullSentenceTurn = !isAskTurn && Boolean(turn.starter && !turn.starter.includes('_') && turn.model);
+        if ($('btn-listen-ask-model') && isFullSentenceTurn) {
+          $('btn-listen-ask-model').classList.remove('hidden');
         }
         const mathPill = $('event-math-pill');
         if (mathPill) {
@@ -8569,6 +9917,10 @@
         const asiaFinaleBtn = $('btn-complete-asia-finale');
         if (asiaFinaleBtn) {
           asiaFinaleBtn.classList.add('hidden');
+        }
+        const euFinaleBtn = $('btn-complete-europe-finale');
+        if (euFinaleBtn) {
+          euFinaleBtn.classList.add('hidden');
         }
         const farmOpenNow = isWorldFarmPubliclyOpen();
         const compFarmBtn = $('btn-complete-world-farm');
@@ -9072,6 +10424,8 @@
           if ($('stamps-total-denom')) $('stamps-total-denom').textContent = isEu ? String(EUROPE_COUNTRIES.length) : String(ASIA_COUNTRIES.length);
           if ($('full-map-title')) $('full-map-title').textContent = isEu ? '🏰 ヨーロッパ全44カ国マップ' : '🌏 アジア全48カ国マップ';
         }
+        const tabsWrap = $('map-continent-tabs-wrap');
+        if (tabsWrap) tabsWrap.classList.toggle('hidden', !europeUnlocked);
         const tabAsia = $('btn-map-continent-asia');
         const tabEu = $('btn-map-continent-europe');
         if (tabAsia && tabEu) {
@@ -9091,8 +10445,11 @@
           ? String(Math.max(0, Math.min(EUROPE_COUNTRIES.length, total - ASIA_COUNTRIES.length)))
           : String(Math.min(48, total));
         $('map-player-img').src = buddy.img;
+        const hideEuMapNext = nextC && nextC.step > ASIA_COUNTRIES.length && !appState.europeStorySeen;
         $('map-next-goal-subtitle').textContent = total === 0
           ? 'まずは 🇯🇵 日本からスタート！'
+          : hideEuMapNext
+          ? '👑 アジア全48カ国を制覇したよ！'
           : nextC
           ? `いま ${curC.flag}${curC.jp} → つぎは ${nextC.flag}${nextC.jp}！`
           : '👑 アジア＆ヨーロッパ全92カ国を完全制覇したよ！';
@@ -10062,6 +11419,10 @@
         if ($('btn-complete-asia-finale') && st.country && st.country.step === 48 && !appState.asiaFinaleDone) {
           $('btn-complete-asia-finale').classList.remove('hidden');
         }
+        if ($('btn-complete-europe-finale') && st.country && st.country.step === 92 && !appState.europeFinaleDone) {
+          $('btn-complete-europe-finale').textContent = '👑 ヨーロッパ最終決戦！レオと3対3頂上バトル！（1回かぎり）';
+          $('btn-complete-europe-finale').classList.remove('hidden');
+        }
         const runPartyRecruitment = () => {
           if (!st.newWorldAnimal) return;
           if (session.isPreviewEvent && !session.isFullTomorrowPreview) return;
@@ -10128,7 +11489,9 @@
           if (!lastDiscoveredAnimal) return;
           playSfx('tap');
           dexPreviewAllUnlocked = Boolean(session.isPreviewEvent);
-          const wIdx = WORLD_ENCOUNTER_DEX.findIndex((w) => w.id === lastDiscoveredAnimal.id);
+          const showEuDex = appState.stamps.length >= ASIA_COUNTRIES.length || (dexPreviewAllUnlocked && lastDiscoveredAnimal && lastDiscoveredAnimal.continentKey === 'europe');
+          const visibleWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe' || showEuDex);
+          const wIdx = visibleWorldDex.findIndex((w) => w.id === lastDiscoveredAnimal.id);
           activeDexTab = 'world';
           renderBuddyDexDetail(wIdx >= 0 ? wIdx : 0);
           $('modal-buddy').classList.remove('hidden');
@@ -10315,6 +11678,15 @@
             changed = true;
           }
         });
+        const euLine = (appState.euStarterId && EUROPE_STARTER_LINES[appState.euStarterId]) ? EUROPE_STARTER_LINES[appState.euStarterId] : null;
+        if (euLine && total >= 48) {
+          euLine.forEach((s, idx) => {
+            if ((idx === 0 || total >= s.minStamps) && !appState.unlockedBuddyIds.includes(s.id)) {
+              appState.unlockedBuddyIds.push(s.id);
+              changed = true;
+            }
+          });
+        }
         if (changed) saveState();
       }
 
@@ -10412,7 +11784,13 @@
             : 'py-1.5 rounded-xl text-xs font-extrabold text-slate-500 transition';
         }
 
-        const pool = isWorldTab ? WORLD_ENCOUNTER_DEX : BUDDY_STAGES;
+        const showEuDex = total >= ASIA_COUNTRIES.length || (dexPreviewAllUnlocked && lastDiscoveredAnimal && lastDiscoveredAnimal.continentKey === 'europe');
+        const visibleWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe' || showEuDex);
+        const euBuddyLine = (total >= ASIA_COUNTRIES.length && appState.euStarterId && EUROPE_STARTER_LINES[appState.euStarterId])
+          ? EUROPE_STARTER_LINES[appState.euStarterId]
+          : [];
+        const allBuddyPool = euBuddyLine.length ? [...BUDDY_STAGES, ...euBuddyLine] : BUDDY_STAGES;
+        const pool = isWorldTab ? visibleWorldDex : allBuddyPool;
         const unlockedSet = new Set(appState.unlockedBuddyIds);
         const isEntryUnlocked = (s) => dexPreviewAllUnlocked ? true : (isWorldTab ? (total >= s.minStamps) : unlockedSet.has(s.id));
         const unlockedCount = pool.filter(isEntryUnlocked).length;
@@ -10491,17 +11869,7 @@
           list.appendChild(btn);
         });
 
-        // Teaser slot for future additions
-        const nextContinentBtn = document.createElement('button');
-        nextContinentBtn.type = 'button';
-        nextContinentBtn.className = 'aspect-square rounded-xl border-2 border-dashed border-sky-300 bg-sky-50 flex flex-col items-center justify-center text-sky-600 active:scale-95';
-        nextContinentBtn.innerHTML = '<span class="text-base leading-none">🌍</span><span class="text-[8px] font-extrabold mt-0.5">つぎへ</span>';
-        nextContinentBtn.addEventListener('click', () => {
-          showToast(isWorldTab
-            ? 'これからも世界の国で実在する最強動物たちが登場予定！'
-            : 'アジア編クリア後に、あたらしい大陸の旅がひらくよ！');
-        });
-        list.appendChild(nextContinentBtn);
+
       }
 
       function openBuddyModal() {
@@ -11021,6 +12389,68 @@
         });
       }
 
+      // Europe Continent Mythical Beast Egg Selection Logic (Day 49+)
+      let pendingEuStarterPick = null;
+      let pendingEuStarterAfterCb = null;
+      const EU_STARTER_HINTS = {
+        phoenix: '🔥 炎タイプ：黄金と真紅の羽根模様！すばやさが高い伝説の幻獣だよ！',
+        hydra:   '💧 水タイプ：深い海色のウロコ模様！こうげき力が高い伝説の幻獣だよ！',
+        griffin: '🌪️ 風タイプ：黄金の翼の彫刻模様！ぼうぎょとバランスが高い伝説の幻獣だよ！'
+      };
+
+      function openEuStarterSelectModal(onDone = null) {
+        if ($('eu-egg-img-phoenix')) $('eu-egg-img-phoenix').src = EUROPE_STARTER_LINES.phoenix[0].img;
+        if ($('eu-egg-img-hydra')) $('eu-egg-img-hydra').src = EUROPE_STARTER_LINES.hydra[0].img;
+        if ($('eu-egg-img-griffin')) $('eu-egg-img-griffin').src = EUROPE_STARTER_LINES.griffin[0].img;
+        pendingEuStarterPick = null;
+        pendingEuStarterAfterCb = typeof onDone === 'function' ? onDone : null;
+        const btnConfirm = $('btn-confirm-eu-starter');
+        if (btnConfirm) btnConfirm.disabled = true;
+        if ($('eu-starter-selected-hint')) $('eu-starter-selected-hint').textContent = '気になる伝説タマゴをタップしてね！';
+        document.querySelectorAll('.eu-starter-egg-card').forEach((c) => {
+          c.classList.remove('ring-4', 'ring-indigo-400', 'scale-[1.04]', 'bg-indigo-50');
+        });
+        if ($('modal-eu-starter-select')) $('modal-eu-starter-select').classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.eu-starter-egg-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          playSfx('tap');
+          pendingEuStarterPick = card.getAttribute('data-eu-starter');
+          document.querySelectorAll('.eu-starter-egg-card').forEach((c) => {
+            const active = c === card;
+            c.classList.toggle('ring-4', active);
+            c.classList.toggle('ring-indigo-400', active);
+            c.classList.toggle('scale-[1.04]', active);
+            c.classList.toggle('bg-indigo-50', active);
+          });
+          if ($('eu-starter-selected-hint')) $('eu-starter-selected-hint').textContent = EU_STARTER_HINTS[pendingEuStarterPick] || '';
+          if ($('btn-confirm-eu-starter')) $('btn-confirm-eu-starter').disabled = false;
+        });
+      });
+
+      if ($('btn-confirm-eu-starter')) {
+        $('btn-confirm-eu-starter').addEventListener('click', () => {
+          if (!pendingEuStarterPick || !EUROPE_STARTER_LINES[pendingEuStarterPick]) return;
+          appState.euStarterId = pendingEuStarterPick;
+          appState.euBuddyNickname = '';
+          syncUnlockedBuddies();
+          saveState();
+          if ($('modal-eu-starter-select')) $('modal-eu-starter-select').classList.add('hidden');
+          playSfx('fanfare');
+          try {
+            if (typeof confetti === 'function') {
+              confetti({ particleCount: 95, spread: 75, origin: { y: 0.6 } });
+            }
+          } catch (e) {}
+          renderHome();
+          showToast('🏰 ヨーロッパの伝説タマゴをえらんだよ！51カ国目で生まれるよ！');
+          const cb = pendingEuStarterAfterCb;
+          pendingEuStarterAfterCb = null;
+          if (cb) setTimeout(cb, 500);
+        });
+      }
+
       
       let rollbackConfirmTimer = null;
       let rollbackArmed = false;
@@ -11061,6 +12491,11 @@
           const prevStep = appState.stamps.length;
           appState.stamps.pop();
           const newStep = appState.stamps.length;
+          if (newStep < ASIA_COUNTRIES.length) {
+            appState.europeStorySeen = false;
+            appState.euStarterId = null;
+            appState.euBuddyNickname = '';
+          }
 
           // Roll back quiz star for prevStep
           if (Array.isArray(appState.quizCorrectSteps) && appState.quizCorrectSteps.includes(prevStep)) {
@@ -11091,6 +12526,9 @@
           if (newStep < 48) {
             appState.asiaFinaleDone = false;
             appState.europeStorySeen = false;
+          }
+          if (newStep < 92) {
+            appState.europeFinaleDone = false;
           }
           if (Array.isArray(appState.seenProfCallIds)) {
             const validCalls = typeof getProfessorCalls === 'function' ? getProfessorCalls() : [];
@@ -11170,7 +12608,10 @@
           quizCorrectSteps: Array.isArray(parsed.quizCorrectSteps) ? parsed.quizCorrectSteps : [],
           partyAnimalIds: Array.isArray(parsed.partyAnimalIds) ? parsed.partyAnimalIds.slice(0, 2) : [],
           asiaFinaleDone: Boolean(parsed.asiaFinaleDone),
+          europeFinaleDone: Boolean(parsed.europeFinaleDone),
           europeStorySeen: Boolean(parsed.europeStorySeen),
+          euStarterId: (parsed.euStarterId === 'phoenix' || parsed.euStarterId === 'hydra' || parsed.euStarterId === 'griffin') ? parsed.euStarterId : null,
+          euBuddyNickname: typeof parsed.euBuddyNickname === 'string' ? parsed.euBuddyNickname.trim().slice(0, 12) : '',
           leoDuel12Done: Boolean(parsed.leoDuel12Done),
           leoDuel30Done: Boolean(parsed.leoDuel30Done),
           seenProfCallIds: Array.isArray(parsed.seenProfCallIds) ? parsed.seenProfCallIds : [],
@@ -12646,7 +14087,11 @@
         southeast_asia: './assets/images/064_southeast_asia_6674e62659.jpg',
         south_asia: './assets/images/065_south_asia_2ddb614cf0.jpg',
         central_asia: './assets/images/066_central_asia_68b0d70f37.jpg',
-        west_asia: './assets/images/067_west_asia_d9410512b2.jpg'
+        west_asia: './assets/images/067_west_asia_d9410512b2.jpg',
+        eu_west: './assets/eu/bg_eu_west.jpg',
+        eu_south: './assets/eu/bg_eu_south.jpg',
+        eu_east: './assets/eu/bg_eu_east.jpg',
+        eu_north: './assets/eu/bg_eu_north.jpg'
       };
 
       function getCountrySceneInfo(country, turn) {
@@ -12691,6 +14136,10 @@
         if (region.includes('中央アジア')) return { bgImg: REGION_SCENIC_BGS.central_asia, theme: 'sky' };
         if (region.includes('西アジア')) return { bgImg: REGION_SCENIC_BGS.west_asia, theme: 'desert' };
         if (region.includes('東アジア')) return { bgImg: REGION_SCENIC_BGS.east_asia, theme: 'town' };
+        if (region.includes('西ヨーロッパ')) return { bgImg: REGION_SCENIC_BGS.eu_west, theme: 'town' };
+        if (region.includes('南ヨーロッパ')) return { bgImg: REGION_SCENIC_BGS.eu_south, theme: 'sea' };
+        if (region.includes('中・東ヨーロッパ')) return { bgImg: REGION_SCENIC_BGS.eu_east, theme: 'ruins' };
+        if (region.includes('北ヨーロッパ')) return { bgImg: REGION_SCENIC_BGS.eu_north, theme: 'snow' };
         const euPool = [
           { bgImg: byStage('ruins'), theme: 'ruins' },
           { bgImg: byStage('sky'), theme: 'sky' },
@@ -12885,7 +14334,8 @@
       function getAllPreviewTournamentFighters() {
         const rawTop = BUDDY_STAGES[BUDDY_STAGES.length - 1];
         const buddyTop = { ...rawTop, name: getBuddyDisplayName(rawTop, true), isPlayerBuddy: true };
-        return [buddyTop, ...getRivalFighters(true), ...WORLD_ENCOUNTER_DEX];
+        const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
+        return [buddyTop, ...getRivalFighters(true), ...asiaWorldDex];
       }
 
       // Build 4 to 8 fighter seeded bracket (power-of-2 slots with evenly spread BYEs)
@@ -15125,18 +16575,19 @@
         const leoTopRaw = STARTER_LINES[leoKey][STARTER_LINES[leoKey].length - 1];
         const leoBuddy = { ...leoTopRaw, isRival: true, rivalOwner: 'ライバル・レオの相棒' };
 
+        const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
         const partyIds = Array.isArray(appState.partyAnimalIds) ? appState.partyAnimalIds.slice(0, 2) : [];
         const playerAnimals = partyIds
-          .map((id) => WORLD_ENCOUNTER_DEX.find((w) => w.id === id))
+          .map((id) => asiaWorldDex.find((w) => w.id === id))
           .filter(Boolean);
         // Safe fallback if user somehow reached Day 48 with <2 party animals
-        WORLD_ENCOUNTER_DEX.forEach((w) => {
+        asiaWorldDex.forEach((w) => {
           if (playerAnimals.length < 2 && !playerAnimals.some((p) => p.id === w.id)) {
             playerAnimals.push(w);
           }
         });
         const playerIdSet = new Set(playerAnimals.map((a) => a.id));
-        const unpickedAnimals = WORLD_ENCOUNTER_DEX.filter((w) => !playerIdSet.has(w.id));
+        const unpickedAnimals = asiaWorldDex.filter((w) => !playerIdSet.has(w.id));
         const leoAnimals = shuffle(unpickedAnimals).slice(0, 2).map((a) => ({
           ...a,
           isRival: true,
@@ -15151,9 +16602,48 @@
         return { playerTeam, leoTeam, leoAnimals };
       }
 
+      function getLeoEuStarterKey(myEuKey) {
+        if (myEuKey === 'phoenix') return 'hydra';
+        if (myEuKey === 'hydra') return 'griffin';
+        return 'phoenix';
+      }
+
+      function getEuropeFinaleTeams() {
+        const myEuKey = (appState.euStarterId && EUROPE_STARTER_LINES[appState.euStarterId]) ? appState.euStarterId : 'phoenix';
+        const leoEuKey = getLeoEuStarterKey(myEuKey);
+        const myEuLine = EUROPE_STARTER_LINES[myEuKey];
+        const myEuTopRaw = myEuLine[myEuLine.length - 1];
+        const myEuBuddy = { ...myEuTopRaw, name: getBuddyDisplayName(myEuTopRaw, true), isPlayerBuddy: true, isLegendSlot: true };
+
+        const myAsiaTopRaw = BUDDY_STAGES[BUDDY_STAGES.length - 1];
+        const myAsiaBuddy = { ...myAsiaTopRaw, name: getBuddyDisplayName(myAsiaTopRaw, true), isPlayerBuddy: true, isLegendSlot: true };
+
+        const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
+        const euHeroesDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey === 'europe');
+        const partyIds = Array.isArray(appState.partyAnimalIds) ? appState.partyAnimalIds.slice(0, 2) : [];
+        const asiaAllies = partyIds
+          .map((id) => asiaWorldDex.find((w) => w.id === id))
+          .filter(Boolean)
+          .map((a) => ({ ...a, isPlayerBuddy: true, isLegendSlot: false }));
+        const euAllies = euHeroesDex.map((h) => ({ ...h, isPlayerBuddy: true, isLegendSlot: false }));
+
+        const playerTeam = [myEuBuddy, myAsiaBuddy, ...euAllies, ...asiaAllies];
+
+        const leoEuLine = EUROPE_STARTER_LINES[leoEuKey];
+        const leoEuTopRaw = leoEuLine[leoEuLine.length - 1];
+        const leoBuddy = { ...leoEuTopRaw, isRival: true, rivalOwner: 'レオのヨーロッパ伝説幻獣' };
+        const leoHeroes = shuffle([...euHeroesDex]).slice(0, 2).map((h) => ({
+          ...h,
+          isRival: true,
+          rivalOwner: 'レオが鍛え上げた偉人'
+        }));
+        const leoTeam = shuffle([...leoHeroes, leoBuddy]);
+        return { playerTeam, leoTeam, leoBuddy, euHeroesDex };
+      }
+
       function renderFinaleOrderUI() {
         if (!finaleOrderState) return;
-        const { playerTeam, leoTeam, chosenIndices } = finaleOrderState;
+        const { playerTeam, leoTeam, chosenIndices, isEuropeFinale } = finaleOrderState;
         const leoWrap = $('finale-leo-team');
         if (leoWrap) {
           leoWrap.innerHTML = leoTeam.map((_, idx) => `
@@ -15164,22 +16654,29 @@
             </div>
           `).join('');
         }
+        const legendPickedCount = chosenIndices.filter((i) => playerTeam[i] && playerTeam[i].isLegendSlot).length;
         const playerWrap = $('finale-player-team');
         if (playerWrap) {
           playerWrap.innerHTML = '';
           playerTeam.forEach((f, idx) => {
             const orderPos = chosenIndices.indexOf(idx);
+            const blockedByLegendRule = isEuropeFinale && orderPos < 0 && f.isLegendSlot && legendPickedCount >= 1;
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = `rounded-2xl p-2 flex flex-col items-center gap-1 border-2 transition active:scale-95 ${
               orderPos >= 0
                 ? 'bg-sky-900/90 border-amber-400 ring-2 ring-amber-300'
-                : 'bg-slate-800/80 border-slate-600'
+                : blockedByLegendRule
+                  ? 'bg-slate-900/60 border-slate-700 opacity-45'
+                  : 'bg-slate-800/80 border-slate-600'
             }`;
+            const tagText = orderPos >= 0
+              ? `${orderPos + 1}番手`
+              : (blockedByLegendRule ? '伝説1体まで' : (f.isLegendSlot ? '👑 伝説' : 'タップで選択'));
             btn.innerHTML = `
               <span class="px-2 py-0.5 rounded-full text-[9px] font-black ${
-                orderPos >= 0 ? 'bg-amber-400 text-slate-950' : 'bg-slate-700 text-slate-300'
-              }">${orderPos >= 0 ? `${orderPos + 1}番手` : 'タップで選択'}</span>
+                orderPos >= 0 ? 'bg-amber-400 text-slate-950' : (f.isLegendSlot ? 'bg-indigo-600 text-white' : 'bg-slate-700 text-slate-300')
+              }">${tagText}</span>
               <img src="${f.img}" alt="${f.name}" class="w-14 h-14 rounded-xl object-cover border border-sky-300/60 bg-slate-900" />
               <span class="text-[10px] font-black text-white truncate w-full">${f.name}</span>
             `;
@@ -15187,6 +16684,9 @@
               playSfx('tap');
               if (orderPos >= 0) {
                 finaleOrderState.chosenIndices = chosenIndices.filter((x) => x !== idx);
+              } else if (blockedByLegendRule) {
+                showToast('👑 伝説キャラはチームに1体まで！別の伝説を外してえらんでね');
+                return;
               } else if (chosenIndices.length < 3) {
                 finaleOrderState.chosenIndices.push(idx);
               }
@@ -15200,11 +16700,36 @@
         }
       }
 
-      function openLeoThreeOnThreeOrderModal(isPreviewFinale = false) {
-        const { playerTeam, leoTeam, leoAnimals } = getAsiaFinaleTeams();
-        finaleOrderState = { playerTeam, leoTeam, chosenIndices: [], isPreviewFinale };
+      function openLeoThreeOnThreeOrderModal(isPreviewFinale = false, isEuropeFinale = false) {
+        const teamData = isEuropeFinale ? getEuropeFinaleTeams() : getAsiaFinaleTeams();
+        finaleOrderState = {
+          playerTeam: teamData.playerTeam,
+          leoTeam: teamData.leoTeam,
+          leoBuddy: teamData.leoBuddy || null,
+          euHeroesDex: teamData.euHeroesDex || null,
+          chosenIndices: [],
+          isPreviewFinale,
+          isEuropeFinale
+        };
+        if ($('finale-order-badge')) {
+          $('finale-order-badge').textContent = isEuropeFinale
+            ? '👑 ヨーロッパ編 最終決戦（1回かぎり）'
+            : '👑 アジア編 最終決戦（1回かぎり）';
+        }
+        if ($('finale-order-title')) {
+          $('finale-order-title').textContent = isEuropeFinale
+            ? 'アイスランド頂上決戦！3対3バトル！'
+            : 'レオと 3対3 チームバトル！';
+        }
+        if ($('finale-player-label')) {
+          $('finale-player-label').textContent = isEuropeFinale
+            ? '⚡ 伝説1体＋仲間2体の3体を順番にえらぼう！'
+            : '⚡ キミの出す順番をタップでえらぼう！';
+        }
         if ($('finale-leo-taunt')) {
-          $('finale-leo-taunt').textContent = 'レオ「へっ、おれの3体チームと順番は出してからのオタノシミだぜ！さあ、キミの3体の順番を決めて3対3勝負だ！」';
+          $('finale-leo-taunt').textContent = isEuropeFinale
+            ? 'レオ「約束のヨーロッパ最終決戦だ！おれの伝説幻獣＆偉人チームに勝てるかな？キミの最強3体をえらんでかかってこい！」'
+            : 'レオ「へっ、おれの3体チームと順番は出してからのオタノシミだぜ！さあ、キミの3体の順番を決めて3対3勝負だ！」';
         }
         renderFinaleOrderUI();
         $('modal-leo-3v3-order').classList.remove('hidden');
@@ -15226,7 +16751,13 @@
       if ($('btn-complete-asia-finale')) {
         $('btn-complete-asia-finale').addEventListener('click', () => {
           playSfx('tap');
-          openLeoThreeOnThreeOrderModal();
+          openLeoThreeOnThreeOrderModal(false, false);
+        });
+      }
+      if ($('btn-complete-europe-finale')) {
+        $('btn-complete-europe-finale').addEventListener('click', () => {
+          playSfx('tap');
+          openLeoThreeOnThreeOrderModal(false, true);
         });
       }
       if ($('btn-finale-cancel-order')) {
@@ -15250,11 +16781,23 @@
           warmUpBattleAudio();
           stopTournamentTimers();
           const playerOrder = finaleOrderState.chosenIndices.map((i) => finaleOrderState.playerTeam[i]);
-          const leoOrder = finaleOrderState.leoTeam;
+          let leoOrder = finaleOrderState.leoTeam;
+          if (finaleOrderState.isEuropeFinale && finaleOrderState.leoBuddy && Array.isArray(finaleOrderState.euHeroesDex)) {
+            const pIdSet = new Set(playerOrder.map((p) => p.id));
+            const unpickedEu = finaleOrderState.euHeroesDex.filter((h) => !pIdSet.has(h.id));
+            const poolForLeo = unpickedEu.length >= 2 ? unpickedEu : finaleOrderState.euHeroesDex;
+            const leoHeroes = shuffle([...poolForLeo]).slice(0, 2).map((h) => ({
+              ...h,
+              isRival: true,
+              rivalOwner: 'レオが鍛え上げた偉人'
+            }));
+            leoOrder = shuffle([...leoHeroes, finaleOrderState.leoBuddy]);
+          }
           $('modal-leo-3v3-order').classList.add('hidden');
           tournState = {
             isPreview: true,
             isAsiaFinale3v3: true,
+            isEuropeFinale: Boolean(finaleOrderState.isEuropeFinale),
             isPreviewFinale: Boolean(finaleOrderState.isPreviewFinale),
             finaleRound: 0,
             playerWins: 0,
@@ -15351,6 +16894,9 @@
             switchView('view-stamps');
             playSfx('clear');
             showToast('🏰 新大陸「ヨーロッパ編」が解禁されました！');
+            if (!appState.euStarterId) {
+              setTimeout(() => openEuStarterSelectModal(), 650);
+            }
           }
         });
       }
@@ -15366,7 +16912,7 @@
         $('btn-map-continent-europe').addEventListener('click', () => {
           playSfx('tap');
           if (!isAsiaCleared()) {
-            showToast('🔒 アジア全48カ国を制覇すると、あたらしい大陸の旅がひらくよ！');
+            return;
             return;
           }
           if (!appState.europeStorySeen) {
@@ -15403,7 +16949,7 @@
           .filter(Boolean)
           .map((a) => ({ ...a, isPlayerBuddy: true }));
         if (session && session.isPreviewEvent) {
-          WORLD_ENCOUNTER_DEX.forEach((w) => {
+          WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe').forEach((w) => {
             if (partyAnimals.length < 2 && !partyAnimals.some((p) => p.id === w.id)) {
               partyAnimals.push({ ...w, isPlayerBuddy: true });
             }
@@ -15661,30 +17207,47 @@
             const finalP = tournState.playerWins;
             const finalL = tournState.leoWins;
             const overallWin = finalP > finalL;
+            const isEuFin = Boolean(tournState.isEuropeFinale);
             if (!tournState.isPreviewFinale) {
-              appState.asiaFinaleDone = true;
-              saveState();
-              if ($('btn-complete-asia-finale')) $('btn-complete-asia-finale').classList.add('hidden');
+              if (isEuFin) {
+                appState.europeFinaleDone = true;
+                saveState();
+                if ($('btn-complete-europe-finale')) $('btn-complete-europe-finale').classList.add('hidden');
+              } else {
+                appState.asiaFinaleDone = true;
+                saveState();
+                if ($('btn-complete-asia-finale')) $('btn-complete-asia-finale').classList.add('hidden');
+              }
             }
             closeTournamentModal();
 
             const leoEv = getSpecialCountryEvent(12);
             if ($('finale-end-leo-img') && leoEv && leoEv.img) $('finale-end-leo-img').src = leoEv.img;
             if ($('finale-end-speaker')) { $('finale-end-speaker').textContent = '🔥 ライバル・レオ'; $('finale-end-speaker').className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black'; }
-            if ($('btn-close-asia-finale-end')) $('btn-close-asia-finale-end').textContent = '🌏 アジア制覇の旅へもどる！';
+            if ($('btn-close-asia-finale-end')) {
+              $('btn-close-asia-finale-end').textContent = isEuFin ? '🏰 ヨーロッパ制覇の旅へもどる！' : '🌏 アジア制覇の旅へもどる！';
+            }
             if ($('finale-end-badge')) {
-              $('finale-end-badge').textContent = overallWin ? '👑 3対3 勝利！アジア最強王！' : '🔥 激闘の3対3 決着！';
+              $('finale-end-badge').textContent = isEuFin
+                ? (overallWin ? '👑 ヨーロッパ編 完全制覇！！' : '🔥 アイスランドの激闘 決着！')
+                : (overallWin ? '👑 3対3 勝利！アジア最強王！' : '🔥 激闘の3対3 決着！');
             }
             if ($('finale-end-headline')) {
-              $('finale-end-headline').textContent = overallWin ? 'レオとの最終決戦に勝利！！' : 'レオとの激闘、おつかれさま！';
+              $('finale-end-headline').textContent = isEuFin
+                ? (overallWin ? 'ヨーロッパ頂上決戦に勝利！！' : 'レオとの頂上決戦、おつかれさま！')
+                : (overallWin ? 'レオとの最終決戦に勝利！！' : 'レオとの激闘、おつかれさま！');
             }
             if ($('finale-end-score')) {
               $('finale-end-score').textContent = `最終スコア：キミ ${finalP}勝 － レオ ${finalL}勝`;
             }
             if ($('finale-end-leo-line')) {
-              $('finale-end-leo-line').textContent = overallWin
-                ? 'くそっ、やられたぜ！お前たちの勝ちだ！でもこれで終わりじゃない…次はヨーロッパでリベンジしてやる！待ってろよ！'
-                : 'やったぜ、おれの勝ちだ！でもめちゃくちゃいい勝負だったぞ！ヨーロッパでもっと強くなってリベンジしに来いよ、待ってるぜ！';
+              $('finale-end-leo-line').textContent = isEuFin
+                ? (overallWin
+                  ? 'くそっ、また負けたぜ…！でもアイスランドでの頂上決戦、最高に熱かった！お前と仲間たちの絆は本物だな！また次の冒険で必ずリベンジするぜ！'
+                  : 'やったぜ、ついにリベンジ成功だ！でもお前と伝説の相棒、偉人たちのチームは本当に強かった！また次の冒険でも全力で勝負しようぜ！')
+                : (overallWin
+                  ? 'くそっ、やられたぜ！お前たちの勝ちだ！でもこれで終わりじゃない…次はヨーロッパでリベンジしてやる！待ってろよ！'
+                  : 'やったぜ、おれの勝ちだ！でもめちゃくちゃいい勝負だったぞ！ヨーロッパでもっと強くなってリベンジしに来いよ、待ってるぜ！');
             }
             $('modal-asia-finale-end').classList.remove('hidden');
             if (overallWin) {
@@ -15808,7 +17371,10 @@
           quizCorrectSteps: [],
           partyAnimalIds: [],
           asiaFinaleDone: false,
+          europeFinaleDone: false,
           europeStorySeen: false,
+          euStarterId: null,
+          euBuddyNickname: '',
           leoDuel12Done: false,
           leoDuel30Done: false,
           seenProfCallIds: [],
