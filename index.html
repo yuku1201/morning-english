@@ -29183,6 +29183,7 @@
           c.tagModeUntil = performance.now() + 3000 + Math.random() * 1400;
           c.feintAng = 0;
           c.tagBoostUntil = 0;
+        c.tagBerryBoostUntil = 0;
           c.tagReactUntil = 0;
           c.tagLastPanicAt = 0;
           c.orbitDir = (idx % 2 === 0) ? 1 : -1;
@@ -29981,6 +29982,21 @@
               spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.0, player.z);
               if (typeof speakEnglish === 'function') speakEnglish('Speed up!');
               show25DToast('⚡ 元気の木の実を ゲット！3秒間 スピードUP！');
+            } else {
+              for (let bi = 0; bi < tagGame.participants.length; bi++) {
+                const bc = tagGame.participants[bi];
+                if (Math.hypot(bc.x - tagGame.berry.x, bc.z - tagGame.berry.z) < 1.55) {
+                  tagGame.berry.active = false;
+                  tagBerryGroup.visible = false;
+                  bc.tagBerryBoostUntil = nowB + 3200;
+                  tagGame.nextBerryAt = nowB + 6500;
+                  playChime([587, 784, 1046]);
+                  spawnHeartBurst(bc.x, getTerrainY(bc.x, bc.z) + 0.9, bc.z);
+                  setBuddyTagReact(bc, '⚡ げんきUP！', 1400, '#fef9c3', '#eab308', '#854d0e');
+                  show25DToast(`⚡ ${bc.name} が 元気の木の実を ゲット！3秒間 スピードUP！`);
+                  break;
+                }
+              }
             }
           }
         }
@@ -30453,9 +30469,17 @@
                 let activeCand = candidates.find((cand) => cand.kind === c.tagTarget.kind && cand.ref === c.tagTarget.ref) || candidates[0];
                 const veryClose = candidates.find((cand) => cand.dist < 2.2);
                 if (veryClose) activeCand = veryClose;
-                const targetX = activeCand.x, targetZ = activeCand.z;
+                let targetX = activeCand.x, targetZ = activeCand.z;
+                if (tagGame.berry.active) {
+                  const dBerryC = Math.hypot(tagGame.berry.x - c.x, tagGame.berry.z - c.z);
+                  if (dBerryC < 5.2 && dBerryC < activeCand.dist * 0.85) {
+                    targetX = tagGame.berry.x;
+                    targetZ = tagGame.berry.z;
+                  }
+                }
                 const chaseMult = 0.85 + normSpd * 0.17;
-                const spd = (player.onBike ? 0.140 : 0.098) * chaseMult * dtScale;
+                const chaserBerryMult = nowAi < (c.tagBerryBoostUntil || 0) ? 1.24 : 1.0;
+                const spd = (player.onBike ? 0.140 : 0.098) * chaseMult * chaserBerryMult * dtScale;
                 const toX = targetX - c.x, toZ = targetZ - c.z;
                 const ang = Math.atan2(toZ, toX);
                 const tryAngs = [ang, ang + 0.52, ang - 0.52, ang + 1.05, ang - 1.05, ang + 1.55, ang - 1.55];
@@ -30524,7 +30548,8 @@
               }
               const isPanic = dT < 5.2;
               const isJuking = nowAi < (c.jukeUntil || 0);
-              const buddyEscapeBoost = nowAi < (c.tagBoostUntil || 0) ? 1.14 : 1.0;
+              const buddyBerryMult = nowAi < (c.tagBerryBoostUntil || 0) ? 1.22 : 1.0;
+              const buddyEscapeBoost = (nowAi < (c.tagBoostUntil || 0) ? 1.14 : 1.0) * buddyBerryMult;
               const spdMult = 0.82 + normSpd * 0.22;
               const baseRunSpd = (player.onBike ? 0.132 : 0.090) * spdMult;
               // Scaled by encyclopedia SPD stat, tuned so Keigo can reliably catch up and enjoy chasing!
@@ -30559,6 +30584,15 @@
                     if (other === c) continue;
                     const dOther = Math.hypot(nx - other.x, nz - other.z);
                     if (dOther < 6.5) sc -= (6.5 - dOther) * 0.65;
+                  }
+                  // Opportunistically race for the Speed Berry if it's nearby and safe from IT!
+                  if (tagGame.berry.active) {
+                    const dBerryNow = Math.hypot(c.x - tagGame.berry.x, c.z - tagGame.berry.z);
+                    const dThreatBerry = Math.hypot(threatX - tagGame.berry.x, threatZ - tagGame.berry.z);
+                    if (dBerryNow < 7.5 && dThreatBerry > 2.6) {
+                      const dBerryNext = Math.hypot(nx - tagGame.berry.x, nz - tagGame.berry.z);
+                      sc += (dBerryNow - dBerryNext) * 2.8;
+                    }
                   }
                   // Gentle penalty for hugging the very edge so they weave through the middle & around stumps
                   if (distFromCenter > rMax - 2.2) sc -= (distFromCenter - (rMax - 2.2)) * 0.55;
