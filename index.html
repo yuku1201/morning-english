@@ -1884,7 +1884,7 @@
             </div>
             <div class="pt-2 border-t border-slate-200 space-y-2">
               <button id="btn-test-tournament" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black shadow-sm active:scale-95 transition">
-                🏆 最強王トーナメント体験テスト（全8体）
+                🏆 最強王トーナメント体験テスト（アジア編7体）
               </button>
               <button id="btn-preview-tomorrow" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 👀 あしたのレッスンをテストプレイ（記録は増えません）
@@ -14544,16 +14544,31 @@
         const curBuddy = getBuddyInfo(total).current;
         const rawBuddy = BUDDY_STAGES.find((s) => s.level === curBuddy.level) || BUDDY_STAGES[BUDDY_STAGES.length - 1];
         const buddyEntry = { ...rawBuddy, name: getBuddyDisplayName(rawBuddy, true), isPlayerBuddy: true };
-        const rivals = getRivalFighters();
+        const extraBuddies = [];
+        // Include Europe mythical beast ONLY after it has hatched (Day 51+)
+        if (total >= 51 && appState.euStarterId && EUROPE_STARTER_LINES[appState.euStarterId]) {
+          const euLine = EUROPE_STARTER_LINES[appState.euStarterId];
+          let euCur = euLine[0];
+          for (const st of euLine) {
+            if (total >= st.minStamps) euCur = st;
+          }
+          if (euCur && euCur.level >= 2) {
+            extraBuddies.push({ ...euCur, isPlayerBuddy: true });
+          }
+        }
+        // Strictly exclude the 3rd starter dragon until met in Europe/later (includeHidden = false)
+        const rivals = getRivalFighters(false);
+        // Only include animals/heroes the player has actually met (Asia 5 + unlocked Europe heroes)
         const worldUnlocked = WORLD_ENCOUNTER_DEX.filter((w) => total >= w.minStamps);
-        return [buddyEntry, ...rivals, ...worldUnlocked];
+        return [buddyEntry, ...extraBuddies, ...rivals, ...worldUnlocked];
       }
 
       function getAllPreviewTournamentFighters() {
         const rawTop = BUDDY_STAGES[BUDDY_STAGES.length - 1];
         const buddyTop = { ...rawTop, name: getBuddyDisplayName(rawTop, true), isPlayerBuddy: true };
         const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
-        return [buddyTop, ...getRivalFighters(true), ...asiaWorldDex];
+        // Never spoil the 3rd starter dragon even in preview test (only Player's Dragon + Leo's Dragon + 5 Asian animals = 7)
+        return [buddyTop, ...getRivalFighters(false), ...asiaWorldDex];
       }
 
       // Build 4 to 8 fighter seeded bracket (power-of-2 slots with evenly spread BYEs)
