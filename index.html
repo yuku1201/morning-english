@@ -7591,17 +7591,19 @@
           hideSeek25d: { playedDate: '', clears: 0 },
           stroll25d: { playedDate: '', bestScore: 0, guideSeen: false },
           recentCookVerbs: [],
-          ownedBicycle: false
+          ownedBicycle: false,
+          boughtRareSeeds: []
         };
       }
 
       function normalizeFarmState(raw) {
         const def = createDefaultFarmState();
         if (!raw || typeof raw !== 'object') return def;
-        const plots = Array.isArray(raw.plots) && raw.plots.length === 6
+        const plots = Array.isArray(raw.plots) && raw.plots.length >= 6 && raw.plots.length <= 10
           ? raw.plots.map((p, idx) => {
-              if (!p || typeof p !== 'object') return def.plots[idx];
-              const st = ['weeds', 'rock', 'empty', 'growing'].includes(p.status) ? p.status : def.plots[idx].status;
+              const fallbackPlot = def.plots[idx] || { status: 'empty', cropId: null, wateredDays: 0, lastWateredDate: '' };
+              if (!p || typeof p !== 'object') return fallbackPlot;
+              const st = ['weeds', 'rock', 'empty', 'growing'].includes(p.status) ? p.status : fallbackPlot.status;
               const legacyMap = { onion: 'negi', tomato: 'cabbage', potato: 'garlic', strawberry: 'soybean', spice: 'chili' };
               const rawCid = typeof p.cropId === 'string' && p.cropId ? p.cropId : null;
               return {
@@ -7776,7 +7778,8 @@
           recentCookVerbs: Array.isArray(raw.recentCookVerbs)
             ? [...new Set(raw.recentCookVerbs.filter((w) => typeof w === 'string' && w))].slice(0, 18)
             : [],
-          ownedBicycle: Boolean(raw.ownedBicycle)
+          ownedBicycle: Boolean(raw.ownedBicycle),
+          boughtRareSeeds: Array.isArray(raw.boughtRareSeeds) ? [...new Set(raw.boughtRareSeeds.filter((s) => typeof s === 'string' && s))] : []
         };
       }
 
@@ -18137,7 +18140,21 @@
         { id: 'bamboo',   icon: '🎋', name: 'Bamboo',   days: 6, minStamps: 4,  flavor: 'コリコリ',           kind: 'shoot',   color: '#65A30D', accent: '#D9F99D' },
         { id: 'mango',    icon: '🥭', name: 'Mango',    days: 7, minStamps: 6,  flavor: 'トロピカル',         kind: 'bush',    color: '#F59E0B', accent: '#FB7185' },
         { id: 'lime',     icon: '🍋', name: 'Lime',     days: 3, minStamps: 7,  flavor: 'さわやか',           kind: 'bush',    color: '#84CC16', accent: '#ECFCCB' },
-        { id: 'coconut',  icon: '🥥', name: 'Coconut',  days: 8, minStamps: 10, flavor: 'まろやか',           kind: 'bush',    color: '#78350F', accent: '#D6B18B' }
+        { id: 'coconut',    icon: '🥥', name: 'Coconut',    days: 8, minStamps: 10, flavor: 'まろやか',           kind: 'bush',    color: '#78350F', accent: '#D6B18B' },
+        // === Recipe-Book Completion Reward Seeds (1 recipe = 1 new seed!) ===
+        { id: 'tomato',     icon: '🍅', name: 'Tomato',     days: 3, minStamps: 0,  flavor: 'ジューシー',         kind: 'bush',    color: '#EF4444', accent: '#FECACA', unlockRecipeId: 'miso_onigiri' },
+        { id: 'potato',     icon: '🥔', name: 'Potato',     days: 3, minStamps: 0,  flavor: 'ホクホク',           kind: 'root',    color: '#B45309', accent: '#FDE68A', unlockRecipeId: 'tofu_nabe' },
+        { id: 'strawberry', icon: '🍓', name: 'Strawberry', days: 4, minStamps: 0,  flavor: 'あまずっぱい',       kind: 'bush',    color: '#F43F5E', accent: '#FECDD3', unlockRecipeId: 'veggie_soup' },
+        { id: 'corn',       icon: '🌽', name: 'Corn',       days: 3, minStamps: 0,  flavor: 'プチプチあまい',     kind: 'grain',   color: '#EAB308', accent: '#FEF08A', unlockRecipeId: 'onion_rice' },
+        { id: 'banana',     icon: '🍌', name: 'Banana',     days: 4, minStamps: 0,  flavor: 'とろっとあまい',     kind: 'bush',    color: '#FACC15', accent: '#FEF9C3', unlockRecipeId: 'mapo_tofu' },
+        { id: 'pumpkin',    icon: '🎃', name: 'Pumpkin',    days: 5, minStamps: 0,  flavor: 'ほっくりあまい',     kind: 'cabbage', color: '#EA580C', accent: '#FED7AA', unlockRecipeId: 'kimchi' },
+        { id: 'watermelon', icon: '🍉', name: 'Watermelon', days: 5, minStamps: 0,  flavor: 'シャリッとみずみずしい', kind: 'cabbage', color: '#16A34A', accent: '#FCA5A5', unlockRecipeId: 'chijimi' },
+        { id: 'cacao',      icon: '🍫', name: 'Cacao',      days: 6, minStamps: 0,  flavor: 'リッチなチョコの香り', kind: 'bush',    color: '#78350F', accent: '#FDE68A', unlockRecipeId: 'veggie_curry' },
+        // === High-Priced Rare Shop Seeds (One-time coin purchase!) ===
+        { id: 'crown_melon',  icon: '🍈', name: 'Crown Melon',  days: 6, minStamps: 0, flavor: 'とろける高級メロン',     kind: 'cabbage', color: '#4ADE80', accent: '#DCFCE7', shopPrice: 1000, sellPrice: 60 },
+        { id: 'gold_pine',    icon: '🍍', name: 'Golden Pine',  days: 6, minStamps: 0, flavor: 'キラキラ黄金パイン',     kind: 'shoot',   color: '#FACC15', accent: '#FEF08A', shopPrice: 1250, sellPrice: 75 },
+        { id: 'shine_muscat', icon: '🍇', name: 'Shine Muscat', days: 7, minStamps: 0, flavor: '宝石みたいな高級ぶどう', kind: 'bush',    color: '#84CC16', accent: '#ECFCCB', shopPrice: 1750, sellPrice: 100 },
+        { id: 'starfruit',    icon: '🌟', name: 'Starfruit',    days: 8, minStamps: 0, flavor: '雲の島の伝説フルーツ',   kind: 'bush',    color: '#F59E0B', accent: '#FEF3C7', shopPrice: 2500, sellPrice: 150 }
       ];
 
       const FARM_ANIMAL_ITEMS = [
@@ -18180,15 +18197,15 @@
 
       const FARM_RECIPES = [
         // === Stage 1: 4 Two-Ingredient Garden Recipes (Start here!) ===
-        { id: 'miso_onigiri',    icon: '🍙', name: '🇯🇵 みそおにぎり',         enName: 'Miso Rice Ball',  desc: '日本のほっこり 定番ごはん！',         ingredients: ['rice', 'soybean'],                    stage: 1, minStamps: 0 },
-        { id: 'tofu_nabe',       icon: '🍲', name: '🇯🇵 とうふみそなべ',       enName: 'Tofu Hot Pot',    desc: '体ぽかぽか あったかお鍋！',           ingredients: ['soybean', 'cabbage'],                 stage: 1, minStamps: 0 },
-        { id: 'veggie_soup',     icon: '🥣', name: '🇯🇵 やさしい野菜スープ',   enName: 'Veggie Soup',     desc: 'お野菜の甘みたっぷり ほっこり汁！',   ingredients: ['negi', 'cabbage'],                    stage: 1, minStamps: 0 },
-        { id: 'onion_rice',      icon: '🍚', name: '🇯🇵 こんがり焼きめし',     enName: 'Fried Rice',      desc: '香ばしくいためた ごちそうごはん！',   ingredients: ['rice', 'negi'],                       stage: 1, minStamps: 0 },
+        { id: 'miso_onigiri', rewardCropId: 'tomato',    icon: '🍙', name: '🇯🇵 みそおにぎり',         enName: 'Miso Rice Ball',  desc: '日本のほっこり 定番ごはん！',         ingredients: ['rice', 'soybean'],                    stage: 1, minStamps: 0 },
+        { id: 'tofu_nabe', rewardCropId: 'potato',       icon: '🍲', name: '🇯🇵 とうふみそなべ',       enName: 'Tofu Hot Pot',    desc: '体ぽかぽか あったかお鍋！',           ingredients: ['soybean', 'cabbage'],                 stage: 1, minStamps: 0 },
+        { id: 'veggie_soup', rewardCropId: 'strawberry',     icon: '🥣', name: '🇯🇵 やさしい野菜スープ',   enName: 'Veggie Soup',     desc: 'お野菜の甘みたっぷり ほっこり汁！',   ingredients: ['negi', 'cabbage'],                    stage: 1, minStamps: 0 },
+        { id: 'onion_rice', rewardCropId: 'corn',      icon: '🍚', name: '🇯🇵 こんがり焼きめし',     enName: 'Fried Rice',      desc: '香ばしくいためた ごちそうごはん！',   ingredients: ['rice', 'negi'],                       stage: 1, minStamps: 0 },
         // === Stage 2: Unlocked when all 4 Stage-1 recipes are discovered! ===
-        { id: 'mapo_tofu',       icon: '🥘', name: '🇨🇳 ピリからマーボーどうふ', enName: 'Mapo Tofu',     desc: 'ごはんがすすむ 本格ちゅうか！',       ingredients: ['soybean', 'negi', 'chili'],           stage: 2, minStamps: 0 },
-        { id: 'kimchi',          icon: '🌶️', name: '🇰🇷 ピリからキムチ',       enName: 'Spicy Kimchi',    desc: '韓国のシャキシャキ ピリ辛つけもの！', ingredients: ['cabbage', 'chili', 'garlic'],         stage: 2, minStamps: 0 },
-        { id: 'chijimi',         icon: '🥞', name: '🇰🇷 カリッとやさいチヂミ', enName: 'Chijimi',  desc: '外カリ中モチ 韓国のおやき！',         ingredients: ['wheat', 'negi', 'carrot'],            stage: 2, minStamps: 0 },
-        { id: 'veggie_curry',    icon: '🍛', name: '🇮🇳 やさいスパイスカレー', enName: 'Veggie Curry',    desc: '香りゆたかな スパイスカレー！',       ingredients: ['rice', 'carrot', 'chili'],            stage: 2, minStamps: 0 },
+        { id: 'mapo_tofu', rewardCropId: 'banana',       icon: '🥘', name: '🇨🇳 ピリからマーボーどうふ', enName: 'Mapo Tofu',     desc: 'ごはんがすすむ 本格ちゅうか！',       ingredients: ['soybean', 'negi', 'chili'],           stage: 2, minStamps: 0 },
+        { id: 'kimchi', rewardCropId: 'pumpkin',          icon: '🌶️', name: '🇰🇷 ピリからキムチ',       enName: 'Spicy Kimchi',    desc: '韓国のシャキシャキ ピリ辛つけもの！', ingredients: ['cabbage', 'chili', 'garlic'],         stage: 2, minStamps: 0 },
+        { id: 'chijimi', rewardCropId: 'watermelon',         icon: '🥞', name: '🇰🇷 カリッとやさいチヂミ', enName: 'Chijimi',  desc: '外カリ中モチ 韓国のおやき！',         ingredients: ['wheat', 'negi', 'carrot'],            stage: 2, minStamps: 0 },
+        { id: 'veggie_curry', rewardCropId: 'cacao',    icon: '🍛', name: '🇮🇳 やさいスパイスカレー', enName: 'Veggie Curry',    desc: '香りゆたかな スパイスカレー！',       ingredients: ['rice', 'carrot', 'chili'],            stage: 2, minStamps: 0 },
         // === Stage 3: Unlocked when 🐔 Chicken (Egg) joins! ===
         { id: 'shoyu_ramen',     icon: '🍜', name: '🇯🇵 しょうゆラーメン',     enName: 'Soy Sauce Ramen', desc: 'スープが香る アツアツめん！',         ingredients: ['wheat', 'negi', 'egg'],               stage: 3, minStamps: 0 },
         { id: 'negi_chahan',     icon: '🍳', name: '🇨🇳 パラパラチャーハン',   enName: 'Egg Fried Rice',  desc: '強火でパラッと 香ばしいごちそう！',   ingredients: ['rice', 'negi', 'egg'],                stage: 3, minStamps: 0 },
@@ -18216,7 +18233,41 @@
         { id: 'secret_potaufeu',     icon: '🍲', name: '🌟 ほっこりおやさいポトフ', enName: 'Veggie Pot-au-Feu', desc: 'お野菜ゴロゴロ！ひみつのあったか鍋！',   ingredients: ['negi', 'carrot', 'cabbage'],         stage: 0, minStamps: 0, secret: true },
         { id: 'secret_mango_lassi',  icon: '🥭', name: '🌟 マンゴーラッシー',       enName: 'Mango Lassi',       desc: 'トロピカルでさわやか！ひみつのドリンク！', ingredients: ['mango', 'milk'],                     stage: 0, minStamps: 0, secret: true },
         { id: 'secret_mushroom_soup', icon: '🍄', name: '🌟 もりのキノコポタージュ',   enName: 'Mushroom Soup',     desc: 'よるの森のめぐみ！コクのある ひみつのスープ！', ingredients: ['forest_mushroom', 'milk'],          stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_mushroom_rice', icon: '🍚', name: '🌟 きのこバター炊きこみごはん', enName: 'Mushroom Rice',     desc: '森のかおりいっぱい！ひみつのごちそうごはん！', ingredients: ['rice', 'forest_mushroom', 'soybean'], stage: 0, minStamps: 0, secret: true }
+        { id: 'secret_mushroom_rice', icon: '🍚', name: '🌟 きのこバター炊きこみごはん', enName: 'Mushroom Rice',     desc: '森のかおりいっぱい！ひみつのごちそうごはん！', ingredients: ['rice', 'forest_mushroom', 'soybean'], stage: 0, minStamps: 0, secret: true },
+        // === Apple, Mango & Casual Mix Secret Recipes ===
+        { id: 'secret_apple_pie',     icon: '🥧', name: '🌟 さくさくアップルパイ',       enName: 'Apple Pie',         desc: '甘ずっぱいりんごが香る 焼きたてパイ！',       ingredients: ['apple', 'wheat'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_apple_curry',   icon: '🍛', name: '🌟 りんごのあまうまカレー',     enName: 'Apple Curry',       desc: 'りんごの甘みがとけこんだ やさしいカレー！',   ingredients: ['apple', 'rice', 'chili'],           stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_apple_salad',   icon: '🥗', name: '🌟 シャキシャキりんごサラダ',   enName: 'Apple Salad',       desc: 'りんごの甘ずっぱさが楽しい カラフルサラダ！', ingredients: ['apple', 'cabbage'],                 stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_apple_juice',   icon: '🧃', name: '🌟 りんごキャロットジュース',   enName: 'Apple Juice',       desc: 'あさ一番に飲みたい 元気いっぱいジュース！',   ingredients: ['apple', 'carrot'],                  stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_apple_milk',    icon: '🍨', name: '🌟 りんごのふわとろシェイク',   enName: 'Apple Milk Shake',  desc: 'りんごとミルクの ひみつのごほうびスイーツ！', ingredients: ['apple', 'milk'],                    stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_apple_mango',   icon: '🍹', name: '🌟 りんご＆マンゴーポンチ',     enName: 'Fruit Punch',       desc: 'フルーツたっぷり！キラキラ南国ポンチ！',     ingredients: ['apple', 'mango'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_mango_rice',    icon: '🥭', name: '🌟 マンゴーもちごはん',         enName: 'Mango Sticky Rice', desc: 'タイで大人気！甘くてふしぎな南国ごはん！',   ingredients: ['mango', 'rice'],                    stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_mango_lime',    icon: '🍧', name: '🌟 さわやかマンゴーシャーベット', enName: 'Mango Sorbet',    desc: 'ライムが香る ひんやりトロピカルアイス！',     ingredients: ['mango', 'lime'],                    stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_mango_salad',   icon: '🥗', name: '🌟 南国マンゴーサラダ',         enName: 'Mango Salad',       desc: 'シャキシャキ野菜と甘いマンゴーのサラダ！',   ingredients: ['mango', 'cabbage'],                 stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_mango_curry',   icon: '🍛', name: '🌟 南国マンゴーカレー',         enName: 'Mango Curry',       desc: 'フルーティーでスパイシーな 特別なカレー！',   ingredients: ['mango', 'rice', 'chili'],           stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_mango_tart',    icon: '🥧', name: '🌟 とろけるマンゴータルト',     enName: 'Mango Tart',        desc: 'こんがり生地にとろ〜りマンゴーのタルト！',   ingredients: ['mango', 'wheat'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_carrot_soup',   icon: '🥣', name: '🌟 あまうまキャロットスープ',   enName: 'Carrot Soup',       desc: 'にんじんの甘みたっぷり あったかスープ！',     ingredients: ['carrot', 'negi'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_garlic_toast',  icon: '🥖', name: '🌟 こんがりガーリックトースト', enName: 'Garlic Toast',      desc: 'サクッと香ばしい スタミナパン！',             ingredients: ['wheat', 'garlic'],                  stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_chili_noodle',  icon: '🍜', name: '🌟 ピリからタンタンめん',       enName: 'Spicy Noodles',     desc: 'ちょっぴり辛くてクセになる 熱々めん！',       ingredients: ['wheat', 'chili'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_carrot_rice',   icon: '🍚', name: '🌟 いろどりキャロットライス',   enName: 'Carrot Rice',       desc: 'きれいなオレンジ色の やさしいごはん！',       ingredients: ['rice', 'carrot'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_coleslaw',      icon: '🥗', name: '🌟 シャキシャキコールスロー',   enName: 'Coleslaw Salad',    desc: 'キャベツとにんじんの 定番シャキッとサラダ！', ingredients: ['cabbage', 'carrot'],                stage: 0, minStamps: 0, secret: true },
+        // === New Seed Secret Recipes ===
+        { id: 'secret_tomato_pasta',  icon: '🍝', name: '🌟 トマトのこんがりパスタ',     enName: 'Tomato Pasta',      desc: 'ジューシートマトと小麦の 大人気パスタ！',     ingredients: ['tomato', 'wheat'],                  stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_tomato_soup',   icon: '🥣', name: '🌟 まっかなトマトスープ',       enName: 'Tomato Soup',       desc: 'トマトとたまねぎの あまうまスープ！',         ingredients: ['tomato', 'negi'],                   stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_french_fries',  icon: '🍟', name: '🌟 サクサクフライドポテト',     enName: 'French Fries',      desc: 'みんな大好き！ホクホク揚げたてポテト！',     ingredients: ['potato', 'garlic'],                 stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_potato_salad',  icon: '🥗', name: '🌟 ホクホクポテトサラダ',       enName: 'Potato Salad',      desc: 'じゃがいもとにんじんの やさしいサラダ！',     ingredients: ['potato', 'carrot'],                 stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_straw_cake',    icon: '🍰', name: '🌟 いちごのショートケーキ',     enName: 'Strawberry Cake',   desc: '甘ずっぱいいちごの ふわふわケーキ！',         ingredients: ['strawberry', 'wheat'],              stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_straw_milk',    icon: '🍓', name: '🌟 いちごミルクシェイク',       enName: 'Strawberry Milk',   desc: 'ピンク色のかわいい ごほうびドリンク！',       ingredients: ['strawberry', 'milk'],               stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_corn_soup',     icon: '🌽', name: '🌟 とろ〜りコーンスープ',       enName: 'Corn Soup',         desc: 'プチプチあまい！みんな大好きスープ！',       ingredients: ['corn', 'milk'],                     stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_choco_banana',  icon: '🍌', name: '🌟 おまつりのチョコバナナ',     enName: 'Choco Banana',      desc: 'バナナとカカオの さいこうスイーツ！',         ingredients: ['banana', 'cacao'],                  stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_pumpkin_soup',  icon: '🎃', name: '🌟 ほっくりかぼちゃスープ',     enName: 'Pumpkin Soup',      desc: 'あまくてやさしい 黄金色のスープ！',           ingredients: ['pumpkin', 'milk'],                  stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_melon_punch',   icon: '🍉', name: '🌟 キンキンすいかポンチ',       enName: 'Watermelon Punch',  desc: 'すいかとライムの さわやか夏デザート！',       ingredients: ['watermelon', 'lime'],               stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_choco_cake',    icon: '🎂', name: '🌟 リッチチョコレートケーキ',   enName: 'Chocolate Cake',    desc: 'カカオの香りがひろがる とくべつケーキ！',     ingredients: ['cacao', 'wheat'],                   stage: 0, minStamps: 0, secret: true },
+        // === Luxury Rare-Seed Secret Recipes ===
+        { id: 'secret_melon_parfait', icon: '🍈', name: '👑 ぜいたくメロンパフェ',       enName: 'Melon Parfait',     desc: '高級クラウンメロンがどっさり！王様のパフェ！', ingredients: ['crown_melon', 'milk'],             stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_pine_juice',    icon: '🍍', name: '👑 黄金パインジュース',         enName: 'Golden Pine Juice', desc: 'キラキラかがやく 南国スペシャルジュース！',   ingredients: ['gold_pine', 'lime'],               stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_muscat_tart',   icon: '🍇', name: '👑 シャインマスカットタルト',   enName: 'Muscat Tart',       desc: '宝石みたいに光る 夢の高級フルーツタルト！',   ingredients: ['shine_muscat', 'wheat'],           stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_star_parfait',  icon: '🌟', name: '👑 伝説のスターフルーツパフェ', enName: 'Starfruit Parfait', desc: '雲の島でいちばん豪華な 伝説のごほうびスイーツ！', ingredients: ['starfruit', 'milk'],           stage: 0, minStamps: 0, secret: true }
       ];
 
       const FARM_DECOR_ART = {
@@ -18274,7 +18325,11 @@
         { cx: 602, cy: 362 },
         { cx: 532, cy: 388 },
         { cx: 567, cy: 388 },
-        { cx: 602, cy: 388 }
+        { cx: 602, cy: 388 },
+        { cx: 637, cy: 362 },
+        { cx: 637, cy: 388 },
+        { cx: 672, cy: 362 },
+        { cx: 672, cy: 388 }
       ];
 
       // Companion standing spots around the spacious central cottage, sunlit meadow & Cloud Spring (zero fence/water overlap!)
@@ -18509,6 +18564,7 @@
       function getFarmItemBasePrice(itemId) {
         const crop = FARM_CROPS.find((c) => c.id === itemId);
         if (crop) {
+          if (crop.sellPrice) return crop.sellPrice;
           if (crop.days <= 2) return 10;
           if (crop.days === 3) return 15;
           if (crop.days <= 5) return 20;
@@ -18762,7 +18818,14 @@
       function getUnlockedFarmCrops() {
         const stamps = appState.stamps.length;
         const stage = getFarmProgressStage();
-        return FARM_CROPS.filter((c) => stamps >= c.minStamps && (c.stage || 1) <= stage);
+        const fs = getFarmState();
+        const found = Array.isArray(fs.discoveredRecipes) ? fs.discoveredRecipes : [];
+        const boughtRare = Array.isArray(fs.boughtRareSeeds) ? fs.boughtRareSeeds : [];
+        return FARM_CROPS.filter((c) => {
+          if (c.shopPrice) return boughtRare.includes(c.id);
+          if (c.unlockRecipeId) return found.includes(c.unlockRecipeId);
+          return stamps >= c.minStamps && (c.stage || 1) <= stage;
+        });
       }
 
       function isFarmRecipeNormallyUnlocked(r, fsObj) {
@@ -19825,6 +19888,53 @@
           `;
         }
         // Stage 3: RIPE! Plump, generous storybook watercolor crops
+        if (crop.id === 'pumpkin') {
+          return `
+            <g transform="translate(${x},${y})">
+              <ellipse cx="0" cy="6" rx="14.5" ry="6" fill="rgba(35,55,15,0.3)" />
+              <ellipse cx="-8" cy="1" rx="8.5" ry="5" fill="#4B8E2C" stroke="${ink}" stroke-width="1.1" />
+              <ellipse cx="8" cy="1" rx="8.5" ry="5" fill="#5EA638" stroke="${ink}" stroke-width="1.1" />
+              <ellipse cx="0" cy="-3" rx="10.5" ry="8" fill="#F97316" stroke="${ink}" stroke-width="1.2" />
+              <ellipse cx="0" cy="-3" rx="5.5" ry="8" fill="#FB923C" stroke="${ink}" stroke-width="1.0" />
+              <path d="M-1,-11 Q0,-15 3,-14" fill="none" stroke="#4B8E2C" stroke-width="2.4" stroke-linecap="round" />
+            </g>
+          `;
+        }
+        if (crop.id === 'watermelon' || crop.id === 'crown_melon') {
+          const isCrown = crop.id === 'crown_melon';
+          return `
+            <g transform="translate(${x},${y})">
+              <ellipse cx="0" cy="6" rx="14.5" ry="6" fill="rgba(35,55,15,0.3)" />
+              <ellipse cx="-8" cy="1" rx="8.5" ry="5" fill="#4B8E2C" stroke="${ink}" stroke-width="1.1" />
+              <ellipse cx="8" cy="1" rx="8.5" ry="5" fill="#5EA638" stroke="${ink}" stroke-width="1.1" />
+              <circle cx="0" cy="-3.5" r="9.5" fill="${isCrown ? '#86EFAC' : '#22C55E'}" stroke="${ink}" stroke-width="1.2" />
+              <path d="M-4,-12 Q-6,-3 -4,5 M0,-13 L0,6 M4,-12 Q6,-3 4,5" fill="none" stroke="${isCrown ? '#FDE047' : '#14532D'}" stroke-width="1.3" />
+            </g>
+          `;
+        }
+        if (crop.id === 'corn') {
+          return `
+            <g transform="translate(${x},${y})">
+              <ellipse cx="0" cy="6" rx="12" ry="4.8" fill="rgba(35,55,15,0.28)" />
+              <path d="M-6,5 Q-11,-9 -7,-20 M0,5 Q0,-14 1,-23 M6,5 Q11,-9 8,-20" fill="none" stroke="#65A30D" stroke-width="2.8" stroke-linecap="round" />
+              <ellipse cx="-4" cy="-11" rx="3.4" ry="6.2" transform="rotate(-14 -4 -11)" fill="#FACC15" stroke="${ink}" stroke-width="1.1" />
+              <ellipse cx="4.5" cy="-12" rx="3.4" ry="6.2" transform="rotate(14 4.5 -12)" fill="#FEF08A" stroke="${ink}" stroke-width="1.1" />
+            </g>
+          `;
+        }
+        if (crop.id === 'banana' || crop.id === 'gold_pine' || crop.id === 'shine_muscat' || crop.id === 'starfruit' || crop.id === 'cacao') {
+          return `
+            <g transform="translate(${x},${y})">
+              <ellipse cx="0" cy="6" rx="14" ry="5.8" fill="rgba(35,55,15,0.3)" />
+              <ellipse cx="-8" cy="-1" rx="8.8" ry="5.4" fill="#4B8E2C" stroke="${ink}" stroke-width="1.1" />
+              <ellipse cx="8" cy="-1" rx="8.8" ry="5.4" fill="#5EA638" stroke="${ink}" stroke-width="1.1" />
+              <ellipse cx="0" cy="-6" rx="8.8" ry="5.8" fill="#76BE4A" stroke="${ink}" stroke-width="1.1" />
+              <circle cx="-3.5" cy="-6.5" r="5.4" fill="${crop.color}" stroke="${ink}" stroke-width="1.1" />
+              <circle cx="4.8" cy="-3.5" r="4.8" fill="${crop.accent}" stroke="${ink}" stroke-width="1.1" />
+              <circle cx="0" cy="-10" r="4.5" fill="${crop.color}" stroke="${ink}" stroke-width="1.1" />
+            </g>
+          `;
+        }
         if (crop.kind === 'cabbage') {
           // Lush round watercolor cabbage (just like Story of Seasons!)
           return `
@@ -21641,6 +21751,25 @@
         const grid = $('farm-recipes-grid');
         if (!grid) return;
         grid.innerHTML = '';
+        const stageNow = getFarmProgressStage(fs);
+        const foundCnt = Array.isArray(fs.discoveredRecipes) ? fs.discoveredRecipes.length : 0;
+        const stage1Left = FARM_STAGE1_RECIPE_IDS.filter((id) => !(fs.discoveredRecipes || []).includes(id)).length;
+        let milestoneMsg = '';
+        if (stageNow === 1) {
+          milestoneMsg = `🎁 はじめの4レシピをひらくと → 🌶️ 新レシピ4種（マーボー・キムチ・カレー等）解放！（あと ${stage1Left}コ）`;
+        } else if (stageNow === 2) {
+          milestoneMsg = `🎁 レシピ6コ（いま${foundCnt}）＆ ❤️8（いま${fs.friendship || 0}）で → 🐔 ニワトリ（🥚タマゴ）が雲の島にやってくる！`;
+        } else if (stageNow === 3) {
+          milestoneMsg = `🎁 レシピ8コ（いま${foundCnt}）＆ ❤️14（いま${fs.friendship || 0}）で → 🐄 ウシ（🥛ミルク）が雲の島にやってくる！`;
+        } else if (stageNow === 4) {
+          milestoneMsg = `🎁 レシピ10コ（いま${foundCnt}）＆ ❤️20（いま${fs.friendship || 0}）で → 🐷 ブタ（🥩おにく）が雲の島にやってくる！`;
+        } else {
+          milestoneMsg = `🌟 全ステージ解放ずみ！りんご🍎やマンゴー🥭をまぜて、ひみつレシピ（初発見 🪙+30）をコンプリートしよう！`;
+        }
+        const milestoneBanner = document.createElement('div');
+        milestoneBanner.className = 'col-span-2 md:col-span-4 rounded-2xl bg-gradient-to-r from-amber-100 via-yellow-50 to-emerald-100 border-2 border-amber-300 px-3 py-2 text-[10.5px] font-black text-amber-950 shadow-sm leading-snug';
+        milestoneBanner.textContent = milestoneMsg;
+        grid.appendChild(milestoneBanner);
         const list = getUnlockedFarmRecipes();
         const sortedList = [
           ...list.filter((r) => r.secret),
@@ -21664,9 +21793,9 @@
                 const item = getFarmIngredientById(cid);
                 return item ? `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-white border ${item.isRanchItem ? 'border-amber-300' : 'border-emerald-200'} text-[9.5px] font-black text-slate-800 whitespace-nowrap">${item.icon}${item.name}</span>` : '';
               }).join('')
-            : r.ingredients.map((cid) => {
+            : r.ingredients.map((cid, idx) => {
                 const item = getFarmIngredientById(cid);
-                if (item && item.isRanchItem) {
+                if (item && (item.isRanchItem || (r.stage === 1 && idx === 0))) {
                   return `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md bg-amber-50 border border-amber-300 text-[9.5px] font-black text-amber-900 whitespace-nowrap">${item.icon}${item.name}</span>`;
                 }
                 return '<span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-slate-100 border border-slate-300 text-[10px] font-black text-slate-500">？</span>';
@@ -21689,14 +21818,22 @@
 
           let makeBtnHtml = '';
           let canMakeNow = false;
+          const rewardCrop = r.rewardCropId ? getCropById(r.rewardCropId) : null;
           if (found) {
             const needCounts = {};
             r.ingredients.forEach((cid) => { needCounts[cid] = (needCounts[cid] || 0) + 1; });
             const dishesNow = Array.isArray(fs.cookedDishes) ? fs.cookedDishes : [];
             canMakeNow = dishesNow.length < 12 && Object.keys(needCounts).every((cid) => Number(fs.inventory[cid] || 0) >= needCounts[cid]);
-            makeBtnHtml = canMakeNow
-              ? `<button type="button" class="farm-recipe-make-btn mt-1.5 w-full py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-[10px] font-black shadow-sm border-b-2 border-emerald-800 active:translate-y-[1px] transition">🍲 Make!（つくる）</button>`
-              : `<button type="button" disabled class="farm-recipe-make-btn mt-1.5 w-full py-1 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-[9.5px] font-extrabold cursor-default">Need items（不足）</button>`;
+            const unlockedSeedNote = rewardCrop
+              ? `<div class="mt-1 px-1.5 py-0.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[8.5px] font-black text-emerald-800 text-center truncate">🌱 ${rewardCrop.icon}${rewardCrop.name}のタネ 解放ずみ</div>`
+              : '';
+            makeBtnHtml = unlockedSeedNote + (canMakeNow
+              ? `<button type="button" class="farm-recipe-make-btn mt-1 w-full py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-[10px] font-black shadow-sm border-b-2 border-emerald-800 active:translate-y-[1px] transition">🍲 Make!（つくる）</button>`
+              : `<button type="button" disabled class="farm-recipe-make-btn mt-1 w-full py-1 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-[9.5px] font-extrabold cursor-default">Need items（不足）</button>`);
+          } else {
+            makeBtnHtml = rewardCrop
+              ? `<div class="mt-1.5 px-1.5 py-1 rounded-xl bg-gradient-to-r from-amber-100 to-emerald-100 border border-amber-300 text-[9px] font-black text-amber-950 text-center leading-tight">🎁 完成で「${rewardCrop.icon}${rewardCrop.name}のタネ」解放！</div>`
+              : `<div class="mt-1.5 px-2 py-1 rounded-xl bg-amber-50 border border-amber-200 text-[9px] font-black text-amber-800 text-center">🎁 初発見：🪙+30 ＆ ❤️+3</div>`;
           }
 
           card.innerHTML = `
@@ -21751,6 +21888,73 @@
           speakEnglish(`Sell ${item.name}! ${price} coins!`);
         }
         showToast(`${isSpecial ? '🔥 とくばい×2！ ' : ''}${item.icon} ${item.name} を売って 🪙 ${price} コインゲット！`);
+        renderFarmHeaderAndCompanions();
+        renderFarmShop();
+      }
+
+      function getNextPlotExpansionInfo(fs) {
+        const curLen = Array.isArray(fs.plots) ? fs.plots.length : 6;
+        if (curLen < 8) return { nextCount: 8, addCount: 2, price: 1500, label: '🚜 畑をひろげる（6→8マス）' };
+        if (curLen < 10) return { nextCount: 10, addCount: 2, price: 3000, label: '🚜 さらに畑をひろげる（8→10マス）' };
+        return null;
+      }
+
+      function buyFarmPlotExpansion() {
+        const fs = getFarmState();
+        const info = getNextPlotExpansionInfo(fs);
+        if (!info) {
+          showToast('✨ 畑はもう最大（10マス）まで広がっているよ！');
+          return;
+        }
+        if ((fs.coins || 0) < info.price) {
+          playSfx('tap');
+          showToast(`🪙 コインが あと ${info.price - (fs.coins || 0)} コイン 足りないよ！やさいを売ってためよう！`);
+          return;
+        }
+        fs.coins = (fs.coins || 0) - info.price;
+        for (let i = 0; i < info.addCount; i++) {
+          fs.plots.push({ status: 'empty', cropId: null, wateredDays: 0, lastWateredDate: '' });
+        }
+        saveState();
+        playFarmSfx('coin');
+        if (typeof confetti === 'function') {
+          try { confetti({ particleCount: 55, spread: 70, origin: { y: 0.52 } }); } catch (_) {}
+        }
+        if (typeof speakEnglish === 'function') {
+          speakEnglish('Awesome! Your farm is bigger now!');
+        }
+        showToast(`🚜 畑が ${fs.plots.length}マス に広がったよ！さっそくタネを植えよう！`);
+        if (window.Farm25D && typeof window.Farm25D.syncPlots === 'function') window.Farm25D.syncPlots();
+        renderFarmHeaderAndCompanions();
+        renderFarmShop();
+      }
+
+      function buyFarmRareSeed(cropId) {
+        const fs = getFarmState();
+        const crop = FARM_CROPS.find((c) => c.id === cropId && c.shopPrice);
+        if (!crop) return;
+        if (!Array.isArray(fs.boughtRareSeeds)) fs.boughtRareSeeds = [];
+        if (fs.boughtRareSeeds.includes(cropId)) {
+          showToast(`✨「${crop.icon} ${crop.name}のタネ」は もう持っているよ！畑に植えてみよう！`);
+          return;
+        }
+        const price = Number(crop.shopPrice || 200);
+        if ((fs.coins || 0) < price) {
+          playSfx('tap');
+          showToast(`🪙 コインが あと ${price - (fs.coins || 0)} コイン 足りないよ！やさいを売ってためよう！`);
+          return;
+        }
+        fs.coins = (fs.coins || 0) - price;
+        fs.boughtRareSeeds.push(cropId);
+        saveState();
+        playFarmSfx('coin');
+        if (typeof confetti === 'function') {
+          try { confetti({ particleCount: 45, spread: 65, origin: { y: 0.55 } }); } catch (_) {}
+        }
+        if (typeof speakEnglish === 'function') {
+          speakEnglish(`Awesome! You got rare ${crop.name} seeds!`);
+        }
+        showToast(`🌟 レア種「${crop.icon} ${crop.name}のタネ」をゲット！畑のタネ袋からいつでも植えられるよ！`);
         renderFarmHeaderAndCompanions();
         renderFarmShop();
       }
@@ -21925,6 +22129,81 @@
         const buyGrid = $('farm-shop-buy-grid');
         if (buyGrid) {
           buyGrid.innerHTML = '';
+          // Farm Plot Expansion Card (6 -> 8 -> 10 plots)
+          const expInfo = getNextPlotExpansionInfo(fs);
+          const curPlotsLen = Array.isArray(fs.plots) ? fs.plots.length : 6;
+          const expCard = document.createElement('div');
+          expCard.className = 'col-span-2 md:col-span-3 rounded-2xl bg-gradient-to-r from-emerald-50 via-amber-50 to-emerald-50 border-2 border-emerald-400 p-2.5 flex items-center justify-between gap-2.5 shadow-sm';
+          if (expInfo) {
+            const canAffordExp = coins >= expInfo.price;
+            const expBtnCls = canAffordExp
+              ? 'shrink-0 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white text-[10.5px] font-black shadow-sm border-b-2 border-emerald-700 active:scale-95 transition whitespace-nowrap'
+              : 'shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap';
+            const expBtnLbl = canAffordExp ? `Buy 🪙${expInfo.price}` : `🪙${expInfo.price} (Need ${expInfo.price - coins})`;
+            expCard.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-3xl leading-none shrink-0">🚜</span>
+                <div class="min-w-0 text-left">
+                  <p class="text-[11.5px] font-black text-emerald-950 leading-tight truncate">${expInfo.label}</p>
+                  <p class="text-[9.5px] font-extrabold text-emerald-800 leading-snug">いま ${curPlotsLen}マス → 新しい畑を +2マス増やせるよ！</p>
+                </div>
+              </div>
+              <button type="button" class="${expBtnCls}">${expBtnLbl}</button>
+            `;
+            expCard.querySelector('button').addEventListener('click', () => buyFarmPlotExpansion());
+          } else {
+            expCard.innerHTML = `
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-3xl leading-none shrink-0">🚜</span>
+                <div class="min-w-0 text-left">
+                  <p class="text-[11.5px] font-black text-emerald-950 leading-tight">✨ 畑の拡張コンプリート！（最大 10マス）</p>
+                  <p class="text-[9.5px] font-extrabold text-emerald-700">雲の島いっぱいに たくさんの作物を育てよう！</p>
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-500 text-white text-[10px] font-black whitespace-nowrap">MAX</span>
+            `;
+          }
+          buyGrid.appendChild(expCard);
+
+          const boughtRare = Array.isArray(fs.boughtRareSeeds) ? fs.boughtRareSeeds : [];
+          const rareShopSeeds = FARM_CROPS.filter((c) => c.shopPrice);
+          if (rareShopSeeds.length > 0) {
+            const rareHeader = document.createElement('div');
+            rareHeader.className = 'col-span-2 md:col-span-3 rounded-xl bg-gradient-to-r from-amber-100 via-yellow-50 to-amber-100 border border-amber-300 px-2.5 py-1.5 text-[10px] font-black text-amber-950 flex items-center justify-between gap-2';
+            rareHeader.innerHTML = '<span>👑 レアなタネ（1回買えば ずっと植えられる！）</span><span class="text-amber-700 whitespace-nowrap">高値で売れるよ💰</span>';
+            buyGrid.appendChild(rareHeader);
+            rareShopSeeds.forEach((crop) => {
+              const owned = boughtRare.includes(crop.id);
+              const price = Number(crop.shopPrice);
+              const canAfford = coins >= price;
+              const card = document.createElement('div');
+              card.className = 'relative rounded-2xl bg-gradient-to-b from-amber-50 via-[#FFFDF7] to-white border-2 border-amber-400 p-2.5 flex flex-col justify-between gap-1.5 shadow-sm text-center';
+              const btnClass = owned
+                ? 'w-full py-1.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10.5px] font-black cursor-default'
+                : (canAfford
+                    ? 'w-full py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white text-[10.5px] font-black shadow-sm border-b-2 border-orange-700 active:scale-95 transition'
+                    : 'w-full py-1.5 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-[10.5px] font-extrabold active:scale-95 transition');
+              const btnLabel = owned
+                ? '✓ 解放ずみ（畑へ）'
+                : (canAfford ? `Buy 🪙${price}` : `🪙${price} (Need ${price - coins})`);
+              card.innerHTML = `
+                <div class="flex items-center justify-between gap-1">
+                  <span class="px-1.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[8.5px] font-black whitespace-nowrap">👑 RARE</span>
+                  <span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[8.5px] font-black whitespace-nowrap">売値🪙${crop.sellPrice}</span>
+                </div>
+                <div class="mx-auto w-16 h-16 rounded-full bg-gradient-to-b from-amber-100 to-yellow-50 border-2 border-amber-300 flex items-center justify-center my-0.5 shadow-inner">
+                  <span class="text-4xl leading-none">${crop.icon}</span>
+                </div>
+                <p class="text-[11.5px] font-black text-[#4E2E14] leading-tight truncate">${crop.name}</p>
+                <p class="text-[9.5px] font-extrabold text-amber-900 bg-amber-100/70 border border-amber-200 rounded-lg px-1.5 py-0.5 truncate">🌱 ${crop.days}日で収穫</p>
+                <button type="button" class="${btnClass}" ${owned ? 'disabled' : ''}>${btnLabel}</button>
+              `;
+              if (!owned) {
+                card.querySelector('button').addEventListener('click', () => buyFarmRareSeed(crop.id));
+              }
+              buyGrid.appendChild(card);
+            });
+          }
           const availableDecors = FARM_DECORATIONS.filter((d) => isDecorAvailableInShop(d));
           availableDecors.forEach((dec) => {
             const owned = getOwnedDecorCount(fs, dec.id);
@@ -22395,6 +22674,18 @@
         if (has('milk') && (has('mango') || has('coconut') || has('lime'))) {
           const fruit = pickOther(['milk']);
           return { icon: '🍨', name: `Milk & ${fruit} パフェ`, desc: 'まろやかでひんやり 特製スイーツ！' };
+        }
+        if (has('mango')) {
+          const sub = pickOther(['mango']);
+          return { icon: '🥭', name: `Mango & ${sub} 南国プレート`, desc: 'マンゴーの甘い香りが広がる トロピカル料理！' };
+        }
+        if (has('lime')) {
+          const sub = pickOther(['lime']);
+          return { icon: '🍋', name: `Lime & ${sub} さわやかマリネ`, desc: 'ライムをキュッとしぼった さっぱりごちそう！' };
+        }
+        if (has('coconut')) {
+          const sub = pickOther(['coconut']);
+          return { icon: '🥥', name: `Coconut & ${sub} まろやか煮こみ`, desc: 'ココナッツのコクがたまらない 南国シチュー！' };
         }
         if (has('meat') && has('rice')) {
           const sub = pickOther(['meat', 'rice']);
@@ -22883,16 +23174,18 @@
             const isEarlyDiscovery = isNew && !matched.secret && !wasNormallyUnlocked;
             if (isNew) {
               fs.discoveredRecipes.push(matched.id);
+              fs.coins = (fs.coins || 0) + 30;
             }
             const nextStage = getFarmProgressStage(fs);
             const nextNormalUnlockedCount = FARM_RECIPES.filter((r) => isFarmRecipeNormallyUnlocked(r, fs)).length;
             const addedRecipes = Math.max(0, nextNormalUnlockedCount - prevNormalUnlockedCount);
             const addedCrops = Math.max(0, getUnlockedFarmCrops().length - prevUnlockedCrops);
             if (prevStage === 1 && nextStage >= 2) {
+              const lastCrop = matched.rewardCropId ? getCropById(matched.rewardCropId) : null;
               stageUnlockInfo = {
-                title: '🎊 がんばったね！おめでとう！！',
-                subtitle: 'はじめの 4レシピ ぜんぶクリア！',
-                detail: `あたらしいレシピが ${addedRecipes}コ${addedCrops > 0 ? ` と タネが ${addedCrops}コ` : ''} 解放されたよ！`,
+                title: '🎊 はじめの4レシピ ぜんぶクリア！',
+                subtitle: lastCrop ? `${lastCrop.icon} ${lastCrop.name}のタネ＆新レシピ${addedRecipes}コ解放！` : 'あたらしいレシピが解放されたよ！',
+                detail: 'さらに新しい4つのレシピをひらくと、バナナ・かぼちゃ・すいか・カカオのタネも手に入るよ！',
                 ctaLabel: '📖 あたらしいレシピ本を見に行く！',
                 targetTab: 'recipes'
               };
@@ -22917,6 +23210,18 @@
                 ctaLabel: '📖 レシピ本でたしかめる！',
                 targetTab: 'recipes'
               };
+            } else if (isNew && matched.rewardCropId) {
+              const unlockedCrop = getCropById(matched.rewardCropId);
+              if (unlockedCrop) {
+                stageUnlockInfo = {
+                  icon: unlockedCrop.icon,
+                  title: '🌱 あたらしいタネ かいきん！！',
+                  subtitle: `『${unlockedCrop.icon} ${unlockedCrop.name}のタネ』が 畑にふえたよ！`,
+                  detail: `レシピ初発見ボーナス（🪙+30）もゲット！さっそく雲の島の畑に植えてみよう！`,
+                  ctaLabel: '🌱 畑に植えに行く！',
+                  targetTab: 'field'
+                };
+              }
             } else if (isEarlyDiscovery) {
               stageUnlockInfo = {
                 title: '🌟 すごい！先どり大発見！！',
@@ -24310,7 +24615,7 @@
         const canalCarve = (x > 24.0 && x < 54.0) ? -0.22 * Math.exp(-(cCanalDist * cCanalDist) / 6.0) : 0;
         const ePondCarve = 0;
 
-        const gardenFlat = 1 - smoothstep(16, 8, Math.hypot((x + 11) * 0.9, (z - 25.5)));
+        const gardenFlat = 1 - smoothstep(18, 10, Math.hypot((x + 7.2) * 0.72, (z - 25.5)));
         const patioFlat  = 1 - smoothstep(13, 6.5, Math.hypot((x + 8.0) * 0.85, (z - 0.8)));
         const lake1Flat  = 1 - smoothstep(13, 7, Math.hypot(x - 25.0, z - 10.0));
         const lake2Flat  = 1 - smoothstep(13, 7, Math.hypot(x - 54.0, z - 15.0));
@@ -25528,10 +25833,72 @@
             idx: r * 3 + col, x: px, z: pz, y: py,
             state: 'empty', cropType, growTimer: 0,
             popTimer: 0, baseScale: 1.0,
-            wet, plant
+            wet, plant, hit, extraSoil: null
           });
         }
       }
+      // Expandable extra garden plots (idx 6..9: columns 3 & 4) using matching watercolor slices of wcGardenTex!
+      const wcGardenSliceTex = wcGardenTex.clone();
+      wcGardenSliceTex.needsUpdate = true;
+      wcGardenSliceTex.repeat.set(0.36, 1.0);
+      wcGardenSliceTex.offset.set(0.32, 0.0);
+      const wcGardenSliceMat = new THREE.MeshBasicMaterial({
+        map: wcGardenSliceTex, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide
+      });
+      const wcGardenCol3Mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.96, 8.0), wcGardenSliceMat);
+      wcGardenCol3Mesh.rotation.x = -Math.PI / 2;
+      wcGardenCol3Mesh.position.set(gdX + 7.10, gdY + 0.142, gdZ);
+      wcGardenCol3Mesh.visible = false;
+      scene.add(wcGardenCol3Mesh);
+
+      const wcGardenCol4Mesh = new THREE.Mesh(new THREE.PlaneGeometry(3.96, 8.0), wcGardenSliceMat);
+      wcGardenCol4Mesh.rotation.x = -Math.PI / 2;
+      wcGardenCol4Mesh.position.set(gdX + 10.65, gdY + 0.144, gdZ);
+      wcGardenCol4Mesh.visible = false;
+      scene.add(wcGardenCol4Mesh);
+
+      const extraCoords = [
+        { idx: 6, col: 3, r: 0 },
+        { idx: 7, col: 3, r: 1 },
+        { idx: 8, col: 4, r: 0 },
+        { idx: 9, col: 4, r: 1 }
+      ];
+      extraCoords.forEach((ec) => {
+        const px = gdX - 3.55 + ec.col * 3.55;
+        const pz = gdZ - 1.82 + ec.r * 3.64;
+        const py = getTerrainY(px, pz);
+        const extraSoil = null;
+
+        const hit = new THREE.Mesh(
+          new THREE.PlaneGeometry(3.2, 3.2),
+          new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+        );
+        hit.rotation.x = -Math.PI / 2;
+        hit.position.set(px, py + 0.22, pz);
+        hit.userData.plotIdx = ec.idx;
+        hit.visible = false;
+        scene.add(hit);
+        plotHitMeshes.push(hit);
+
+        const wet = new THREE.Mesh(new THREE.PlaneGeometry(2.75, 2.75), wetSoilMat);
+        wet.rotation.x = -Math.PI / 2;
+        wet.position.set(px, py + 0.17, pz);
+        wet.visible = false;
+        scene.add(wet);
+
+        const plant = new THREE.Mesh(new THREE.PlaneGeometry(2.35, 2.35), getPropMat('wc_sprout'));
+        plant.position.set(px, py + 1.05, pz);
+        plant.rotation.x = -0.14;
+        plant.visible = false;
+        scene.add(plant);
+
+        gardenPlots.push({
+          idx: ec.idx, x: px, z: pz, y: py,
+          state: 'empty', cropType: 'tomato', growTimer: 0,
+          popTimer: 0, baseScale: 1.0,
+          wet, plant, hit, extraSoil
+        });
+      });
 
       const emojiMatCache = {};
       function getEmojiPropMat(emoji, bgRing) {
@@ -25639,45 +26006,98 @@
       }
 
       const plotStageMatCache = {};
-      function getPlotStageMat(stageKey, cropIcon, needsWater) {
-        const key = `${stageKey}_${cropIcon}_${needsWater ? 'w' : 'n'}`;
+      function drawStorybookFoliage25D(ctx, kind, scale) {
+        const ink = '#6e4e32';
+        ctx.save();
+        ctx.translate(80, 114);
+        ctx.scale(scale, scale);
+        // Soft watercolor ground shadow
+        ctx.fillStyle = 'rgba(72, 48, 24, 0.22)';
+        ctx.beginPath(); ctx.ellipse(0, 12, 42, 13, 0, 0, Math.PI * 2); ctx.fill();
+
+        if (kind === 'grain') {
+          // Tall golden-green stalks (Rice, Wheat, Corn)
+          ctx.strokeStyle = '#7ea852'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(-14, 10); ctx.quadraticCurveTo(-24, -18, -18, -36);
+          ctx.moveTo(0, 10);   ctx.quadraticCurveTo(0, -22, 4, -42);
+          ctx.moveTo(14, 10);  ctx.quadraticCurveTo(24, -16, 20, -34);
+          ctx.stroke();
+          ctx.fillStyle = '#a5ca76'; ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.ellipse(-20, -10, 16, 6.5, -0.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(20, -8, 16, 6.5, 0.55, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (kind === 'root') {
+          // Earthy mound + leafy green tops (Carrot, Garlic, Potato)
+          ctx.fillStyle = '#8b5e3c'; ctx.strokeStyle = ink; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(0, 8, 34, 12, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#76be4a'; ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.ellipse(-16, -6, 17, 9, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(16, -6, 17, 9, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#a5ca76';
+          ctx.beginPath(); ctx.ellipse(0, -12, 15, 9, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else if (kind === 'shoot') {
+          // Upright tropical/bamboo fronds (Bamboo, Golden Pine)
+          ctx.fillStyle = '#6da940'; ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.ellipse(-18, -8, 20, 8, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(18, -8, 20, 8, 0.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#92c95b';
+          ctx.beginPath(); ctx.ellipse(0, -16, 10, 22, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        } else {
+          // Lush rounded watercolor garden leaves (Cabbage, Tomato, Strawberry, Melon, Pumpkin, Watermelon, etc.)
+          ctx.fillStyle = '#5ea638'; ctx.strokeStyle = ink; ctx.lineWidth = 2.8;
+          ctx.beginPath(); ctx.ellipse(-22, 0, 22, 13, -0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#76be4a';
+          ctx.beginPath(); ctx.ellipse(22, 0, 22, 13, 0.32, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#a5ca76';
+          ctx.beginPath(); ctx.ellipse(0, -8, 22, 14, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function getPlotStageMat(stageKey, cropOrIcon, needsWater) {
+        const cropObj = (cropOrIcon && typeof cropOrIcon === 'object') ? cropOrIcon : null;
+        const cropIcon = cropObj ? (cropObj.icon || '🌱') : (cropOrIcon || '🌱');
+        const cropKind = cropObj ? (cropObj.kind || 'bush') : 'bush';
+        const key = `${stageKey}_${cropIcon}_${cropKind}_${needsWater ? 'w' : 'n'}`;
         if (plotStageMatCache[key]) return plotStageMatCache[key];
         const c = document.createElement('canvas'); c.width = 160; c.height = 160;
         const ctx = c.getContext('2d');
+        const ink = '#6e4e32';
         if (stageKey === 'seedling') {
-          // Crisp dark soil mound + bright twin-leaf sprout + mini crop badge
-          ctx.fillStyle = '#6b4226';
-          ctx.beginPath(); ctx.ellipse(80, 126, 46, 16, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#4a2c17'; ctx.lineWidth = 3; ctx.stroke();
-          ctx.strokeStyle = '#15803d'; ctx.lineWidth = 7; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(80, 122); ctx.quadraticCurveTo(80, 92, 80, 76); ctx.stroke();
-          ctx.fillStyle = '#4ade80'; ctx.strokeStyle = '#15803d'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.ellipse(58, 76, 22, 13, -0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(102, 76, 22, 13, 0.45, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = 'rgba(255,253,246,0.96)'; ctx.strokeStyle = '#d4a362'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.arc(42, 42, 26, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.font = '34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(cropIcon || '🌱', 42, 44);
+          // Soft watercolor soil mound + tender twin-leaf sprout + parchment seed badge
+          ctx.fillStyle = '#8b5e3c'; ctx.strokeStyle = ink; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(80, 126, 44, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#6da340'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(80, 122); ctx.quadraticCurveTo(80, 94, 80, 78); ctx.stroke();
+          ctx.fillStyle = '#a5ca76'; ctx.strokeStyle = ink; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.ellipse(60, 78, 20, 12, -0.42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.ellipse(100, 78, 20, 12, 0.42, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = 'rgba(255,253,246,0.96)'; ctx.strokeStyle = '#c99b62'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(42, 42, 25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = '32px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(cropIcon, 42, 44);
         } else if (stageKey === 'growing') {
-          ctx.fillStyle = '#22c55e'; ctx.strokeStyle = '#166534'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.ellipse(56, 110, 26, 15, -0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(104, 110, 26, 15, 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.ellipse(80, 102, 24, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.font = '74px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(cropIcon || '🌱', 80, 74);
+          drawStorybookFoliage25D(ctx, cropKind, 0.92);
+          ctx.font = '68px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(cropIcon, 80, 76);
         } else if (stageKey === 'ready') {
-          ctx.fillStyle = 'rgba(254, 240, 138, 0.92)';
-          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 7;
-          ctx.beginPath(); ctx.arc(80, 82, 54, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.font = '82px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(cropIcon || '🌾', 80, 86);
-          ctx.font = '32px sans-serif';
+          // Warm sunlit watercolor halo + lush foliage + ripe crop + gentle sparkles
+          const grad = ctx.createRadialGradient(80, 82, 12, 80, 82, 58);
+          grad.addColorStop(0, 'rgba(255, 251, 235, 0.96)');
+          grad.addColorStop(0.7, 'rgba(254, 240, 138, 0.85)');
+          grad.addColorStop(1, 'rgba(251, 191, 36, 0.0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath(); ctx.arc(80, 82, 58, 0, Math.PI * 2); ctx.fill();
+          drawStorybookFoliage25D(ctx, cropKind, 1.05);
+          ctx.font = '76px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(cropIcon, 80, 82);
+          ctx.font = '28px sans-serif';
           ctx.fillText('✨', 124, 38);
         }
         if (needsWater) {
-          ctx.fillStyle = 'rgba(224, 242, 254, 0.96)'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
-          ctx.beginPath(); ctx.arc(124, 42, 22, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.font = '28px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.96)'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(124, 42, 21, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.font = '26px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText('💧', 124, 44);
         }
         const tex = new THREE.CanvasTexture(c);
@@ -25778,9 +26198,20 @@
         const fs = getFarmState();
         const today = getTodayKey();
         let showSelRing = false;
+        const totalPlots = Array.isArray(fs.plots) ? fs.plots.length : 6;
+        if (typeof wcGardenCol3Mesh !== 'undefined') wcGardenCol3Mesh.visible = totalPlots >= 8;
+        if (typeof wcGardenCol4Mesh !== 'undefined') wcGardenCol4Mesh.visible = totalPlots >= 10;
         gardenPlots.forEach((p) => {
           const plot = fs.plots[p.idx];
-          if (!plot) return;
+          if (!plot) {
+            if (p.extraSoil) p.extraSoil.visible = false;
+            if (p.hit) p.hit.visible = false;
+            p.wet.visible = false;
+            p.plant.visible = false;
+            return;
+          }
+          if (p.extraSoil) p.extraSoil.visible = true;
+          if (p.hit) p.hit.visible = true;
           if (plot.status === 'weeds') {
             p.state = 'weeds';
             p.wet.visible = false;
@@ -25811,19 +26242,19 @@
             p.wet.visible = wateredToday || ready;
             if (ready) {
               p.state = 'ready';
-              p.plant.material = getPlotStageMat('ready', crop.icon || '🌾', false);
+              p.plant.material = getPlotStageMat('ready', crop, false);
               p.baseScale = 1.28;
               p.plant.scale.set(p.baseScale, p.baseScale, 1);
               p.plant.visible = true;
             } else if (plot.wateredDays >= 1) {
               p.state = wateredToday ? 'watered' : 'planted';
-              p.plant.material = getPlotStageMat('growing', crop.icon || '🌱', !wateredToday);
+              p.plant.material = getPlotStageMat('growing', crop, !wateredToday);
               p.baseScale = 1.18;
               p.plant.scale.set(p.baseScale, p.baseScale, 1);
               p.plant.visible = true;
             } else {
               p.state = 'planted';
-              p.plant.material = getPlotStageMat('seedling', crop.icon || '🌱', true);
+              p.plant.material = getPlotStageMat('seedling', crop, true);
               p.baseScale = 1.16;
               p.plant.scale.set(p.baseScale, p.baseScale, 1);
               p.plant.visible = true;
@@ -27195,7 +27626,7 @@
               }
             } else {
               const hits = raycaster.intersectObjects(plotHitMeshes, false);
-              if (hits.length > 0) {
+              if (hits.length > 0 && hits[0].object.visible) {
                 const p = gardenPlots[hits[0].object.userData.plotIdx];
                 if (p) interactWithPlot(p);
               }
@@ -29068,6 +29499,7 @@
         }
         let nearPlot = null, nearPlotD = 3.6;
         gardenPlots.forEach((p) => {
+          if (p.hit && !p.hit.visible) return;
           if (p.plant.visible) {
             if (p.popTimer > 0) {
               p.popTimer = Math.max(0, p.popTimer - dtScale);
@@ -29335,21 +29767,37 @@
                 c.obj.sprite.scale.x = (-dxP) >= 0 ? 1 : -1;
                 c.obj.sprite.position.y = 1.05 + Math.abs(Math.sin(t * 9.0 + idx)) * 0.52;
               } else {
-                // Buddy chases the closest runner — Keigo OR another unlocked buddy (slight weight toward Keigo for excitement!)
-                let targetX = player.x, targetZ = player.z;
-                let bestTargetScore = dP * 0.90;
+                // Playful target-switching AI: periodically picks a DIFFERENT runner at random instead of always locking onto the closest one!
+                const candidates = [{ kind: 'player', x: player.x, z: player.z, dist: dP, ref: null, label: 'キミ' }];
                 for (let pi = 0; pi < tagGame.participants.length; pi++) {
                   const other = tagGame.participants[pi];
                   if (other === c || other.tagCd > 0) continue;
-                  const dOther = Math.hypot(other.x - c.x, other.z - c.z);
-                  if (dOther < bestTargetScore) {
-                    bestTargetScore = dOther;
-                    targetX = other.x;
-                    targetZ = other.z;
+                  candidates.push({ kind: 'buddy', x: other.x, z: other.z, dist: Math.hypot(other.x - c.x, other.z - c.z), ref: other, label: other.name });
+                }
+                const curStillValid = c.tagTarget && (
+                  (c.tagTarget.kind === 'player') ||
+                  (c.tagTarget.kind === 'buddy' && candidates.some((cand) => cand.ref === c.tagTarget.ref))
+                );
+                if (!curStillValid || !c.tagTargetUntil || nowAi > c.tagTargetUntil) {
+                  const othersOnly = curStillValid && candidates.length > 1
+                    ? candidates.filter((cand) => !(cand.kind === c.tagTarget.kind && cand.ref === c.tagTarget.ref))
+                    : candidates;
+                  const picked = othersOnly[Math.floor(Math.random() * othersOnly.length)] || candidates[0];
+                  const changed = !curStillValid || picked.kind !== c.tagTarget.kind || picked.ref !== c.tagTarget.ref;
+                  c.tagTarget = { kind: picked.kind, ref: picked.ref };
+                  c.tagTargetUntil = nowAi + 3000 + Math.random() * 1800;
+                  if (changed && (!c.tagSwitchToastAt || nowAi - c.tagSwitchToastAt > 2400)) {
+                    c.tagSwitchToastAt = nowAi;
+                    setBuddyTagReact(c, picked.kind === 'player' ? '👀 きみをねらうぞ！' : `👀 ${picked.label}まてー！`, 1100, '#ffe4e6', '#e11d48', '#9f1239');
                   }
                 }
-                const chaseMult = 0.88 + normSpd * 0.24;
-                const spd = (player.onBike ? 0.178 : 0.126) * chaseMult * dtScale;
+                // Opportunistic switch only if another runner crosses right in front of the chaser
+                let activeCand = candidates.find((cand) => cand.kind === c.tagTarget.kind && cand.ref === c.tagTarget.ref) || candidates[0];
+                const veryClose = candidates.find((cand) => cand.dist < 2.2);
+                if (veryClose) activeCand = veryClose;
+                const targetX = activeCand.x, targetZ = activeCand.z;
+                const chaseMult = 0.85 + normSpd * 0.17;
+                const spd = (player.onBike ? 0.140 : 0.098) * chaseMult * dtScale;
                 const toX = targetX - c.x, toZ = targetZ - c.z;
                 const ang = Math.atan2(toZ, toX);
                 const tryAngs = [ang, ang + 0.52, ang - 0.52, ang + 1.05, ang - 1.05, ang + 1.55, ang - 1.55];
@@ -29418,11 +29866,11 @@
               }
               const isPanic = dT < 5.2;
               const isJuking = nowAi < (c.jukeUntil || 0);
-              const buddyEscapeBoost = nowAi < (c.tagBoostUntil || 0) ? 1.24 : 1.0;
-              const spdMult = 0.80 + normSpd * 0.34;
-              const baseRunSpd = (player.onBike ? 0.170 : 0.116) * spdMult;
-              // Scaled by encyclopedia SPD stat (heavy animals are easier, fast beasts like Tiger/Snow Leopard are thrilling!)
-              const spd = (isPanic ? (baseRunSpd * (isJuking ? 1.10 : 1.05)) : (dT < 10.5 ? baseRunSpd * 0.94 : baseRunSpd * 0.78)) * buddyEscapeBoost * dtScale;
+              const buddyEscapeBoost = nowAi < (c.tagBoostUntil || 0) ? 1.14 : 1.0;
+              const spdMult = 0.82 + normSpd * 0.22;
+              const baseRunSpd = (player.onBike ? 0.132 : 0.090) * spdMult;
+              // Scaled by encyclopedia SPD stat, tuned so Keigo can reliably catch up and enjoy chasing!
+              const spd = (isPanic ? (baseRunSpd * (isJuking ? 1.06 : 1.02)) : (dT < 10.5 ? baseRunSpd * 0.92 : baseRunSpd * 0.78)) * buddyEscapeBoost * dtScale;
               const rMax = tagGame.radius - 1.1;
               const dcX = c.x - tagGame.cx, dcZ = c.z - tagGame.cz, dcD = Math.hypot(dcX, dcZ);
               const awayAng = Math.atan2(dzT, dxT);
