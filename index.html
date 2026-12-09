@@ -1164,6 +1164,88 @@
       background: rgba(226, 189, 122, 0.82);
       border-left: 1px dashed rgba(120, 74, 30, 0.35); border-right: 1px dashed rgba(120, 74, 30, 0.35);
     }
+
+    /* === Saikyo-O Tournament Metallic Fiery Arena Theme === */
+    .tourn-arena-shell {
+      background:
+        radial-gradient(ellipse 85% 42% at 50% 0%, rgba(251, 146, 60, 0.24) 0%, rgba(15, 23, 42, 0) 68%),
+        radial-gradient(ellipse 70% 35% at 0% 35%, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 35% at 100% 35%, rgba(251, 113, 133, 0.16) 0%, transparent 65%),
+        radial-gradient(ellipse 90% 38% at 50% 100%, rgba(234, 88, 12, 0.28) 0%, transparent 65%),
+        linear-gradient(180deg, #0b1120 0%, #111827 48%, #090d16 100%) !important;
+      border: 2px solid #d97706 !important;
+      box-shadow:
+        0 0 0 1px rgba(253, 224, 71, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.8),
+        inset 0 1px 0 rgba(254, 240, 138, 0.4),
+        inset 0 -2px 16px rgba(234, 88, 12, 0.22) !important;
+    }
+    .tourn-gold-text {
+      background: linear-gradient(180deg, #fffbeb 0%, #fde047 45%, #f59e0b 82%, #b45309 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.85));
+    }
+    .tourn-metal-panel {
+      background: linear-gradient(180deg, rgba(20, 29, 46, 0.92) 0%, rgba(11, 17, 30, 0.95) 100%);
+      border: 1.5px solid rgba(148, 163, 184, 0.42);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.6),
+        0 6px 16px rgba(0, 0, 0, 0.45);
+    }
+    .tourn-panel-ribbon {
+      background: linear-gradient(90deg, rgba(51, 65, 85, 0.95) 0%, rgba(30, 41, 59, 0.95) 70%, rgba(15, 23, 42, 0.4) 100%);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.32);
+    }
+    .tourn-emblem-ring {
+      padding: 2.5px;
+      border-radius: 9999px;
+      background: conic-gradient(from 0deg, #fef08a, #d97706, #fde047, #92400e, #fef08a);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.45), inset 0 0 3px rgba(255, 255, 255, 0.6);
+    }
+    .tourn-emblem-ring.out {
+      background: linear-gradient(180deg, #475569, #1e293b);
+      box-shadow: none;
+    }
+    .tourn-vs-hero {
+      position: relative;
+      background: linear-gradient(135deg, #172554 0%, #0f172a 48%, #451a03 100%);
+      border: 2px solid #b45309;
+      box-shadow:
+        inset 0 0 24px rgba(0, 0, 0, 0.72),
+        0 0 18px rgba(245, 158, 11, 0.28);
+    }
+    .tourn-vs-text {
+      font-style: italic;
+      background: linear-gradient(180deg, #ffffff 0%, #fde047 38%, #f97316 74%, #dc2626 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px rgba(249, 115, 22, 0.95)) drop-shadow(0 3px 3px rgba(0, 0, 0, 0.95));
+    }
+    .tourn-match-active {
+      background: linear-gradient(90deg, rgba(124, 45, 18, 0.78) 0%, rgba(180, 83, 9, 0.38) 50%, rgba(124, 45, 18, 0.78) 100%);
+      border: 1.8px solid #fbbf24;
+      box-shadow:
+        0 0 14px rgba(245, 158, 11, 0.48),
+        inset 0 1px 0 rgba(254, 240, 138, 0.45);
+    }
+    .tourn-match-wait {
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.92) 100%);
+      border: 1.2px solid rgba(148, 163, 184, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .tourn-cta-fire {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 48%, #9a3412 100%);
+      border: 2px solid #fde047;
+      border-bottom: 4px solid #7c2d12;
+      box-shadow:
+        0 0 18px rgba(249, 115, 22, 0.65),
+        inset 0 1px 0 rgba(255, 251, 235, 0.7);
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.75);
+    }
 </style>
 </head>
 <body class="h-dvh text-slate-800 antialiased overflow-hidden">
@@ -2831,7 +2913,7 @@
       <!-- Layer 1: Full-Screen Ambient Battle Stage Backdrop -->
       <img id="tourn-outer-bg" src="" alt="" class="hidden pointer-events-none fixed inset-0 w-full h-full object-cover object-center scale-110 blur-[6px] brightness-[0.55] saturate-125 transition-all duration-500 z-0" aria-hidden="true" />
       <div id="tourn-outer-veil" class="hidden pointer-events-none fixed inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/20 to-slate-950/70 z-0" aria-hidden="true"></div>
-      <div id="tourn-modal-card" class="relative z-10 overflow-hidden w-full max-w-sm max-h-[92dvh] flex flex-col bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900 text-white rounded-[26px] p-3.5 shadow-2xl border-2 border-amber-400/90 space-y-2.5 pop-in">
+      <div id="tourn-modal-card" class="tourn-arena-shell relative z-10 overflow-hidden w-full max-w-sm max-h-[92dvh] flex flex-col text-white rounded-[22px] p-3 space-y-2 pop-in">
         <!-- Layer 2: Full-Card Crisp Battle Stage Backdrop (spans header -> fighters -> commentary) -->
         <img id="tourn-card-stage-bg" src="" alt="" class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover object-center transition-all duration-500 z-0" aria-hidden="true" />
         <div id="tourn-card-stage-veil" class="hidden pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/55 via-slate-950/15 to-slate-950/75 z-0" aria-hidden="true"></div>
@@ -2853,40 +2935,50 @@
             </div>
           </div>
         </div>
-        <!-- Clean Broadcast Header -->
-        <div class="relative z-10 flex items-center justify-between gap-2 shrink-0">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-[11px] font-black tracking-wide shrink-0">
-              <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
-              <span>最強王</span>
-            </span>
-            <p id="tourn-header-title" class="text-sm font-black text-white truncate">トーナメント</p>
+        <!-- Fiery Metallic Arena Header -->
+        <div class="relative z-10 shrink-0 space-y-1">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-xl leading-none drop-shadow-[0_2px_6px_rgba(251,191,36,0.9)] shrink-0">👑</span>
+              <p class="text-[15px] font-black tracking-tight truncate"><span class="tourn-gold-text">最強王</span> <span id="tourn-header-title" class="tourn-gold-text">トーナメント</span></p>
+            </div>
+            <button id="btn-close-tournament" type="button" class="px-2.5 py-1 rounded-lg bg-gradient-to-b from-slate-700 to-slate-800 hover:from-slate-600 hover:to-slate-700 border border-slate-500/80 text-slate-100 text-[10.5px] font-black shadow active:scale-95 transition shrink-0">✕ とじる</button>
           </div>
-          <button id="btn-close-tournament" type="button" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 text-[11px] font-extrabold active:scale-95 transition shrink-0">とじる</button>
+          <div class="flex items-center justify-center gap-2">
+            <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-amber-500/70 to-amber-400"></span>
+            <span class="px-2.5 py-0.5 rounded bg-gradient-to-b from-amber-950/90 to-slate-950 border border-amber-500/70 text-[9px] font-black tracking-[0.18em] text-amber-300 shadow">TOURNAMENT</span>
+            <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-amber-500/70 to-amber-400"></span>
+          </div>
         </div>
 
-        <!-- PHASE 1: BRACKET OVERVIEW (Compact Survivor Strip + Clean Multi-Round Tree) -->
-        <div id="tourn-phase-bracket" class="relative z-10 flex-1 min-h-0 flex flex-col space-y-2.5">
-          <!-- Survivor Status Bar -->
-          <div class="bg-slate-950/70 rounded-2xl px-2.5 py-2 border border-white/10 shrink-0 space-y-1.5">
-            <div class="flex items-center justify-between px-0.5">
-              <span class="text-[10px] font-black text-amber-300 tracking-wide">勝ちのこりメンバー</span>
-              <span id="tourn-survivor-count" class="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 text-[10px] font-black">のこり 5 / 5</span>
+        <!-- PHASE 1: BRACKET OVERVIEW (Metallic Arena Board + Fiery VS Banner) -->
+        <div id="tourn-phase-bracket" class="relative z-10 flex-1 min-h-0 flex flex-col space-y-2">
+          <!-- Survivor Status Panel (4x2 Metallic Emblem Grid) -->
+          <div class="tourn-metal-panel rounded-xl overflow-hidden shrink-0">
+            <div class="tourn-panel-ribbon flex items-center justify-between px-2.5 py-1">
+              <span class="text-[10.5px] font-black text-amber-200 tracking-wide">⚔️ 勝ちのこりメンバー</span>
+              <span id="tourn-survivor-count" class="px-2 py-0.5 rounded-full bg-sky-950/90 border border-sky-400/60 text-sky-200 text-[9.5px] font-black shadow-inner">のこり 8 / 8 体</span>
             </div>
-            <div id="tourn-survivor-strip" class="grid grid-cols-5 gap-1"></div>
+            <div id="tourn-survivor-strip" class="grid grid-cols-4 gap-1.5 p-2"></div>
           </div>
 
-          <!-- Next Matchup Hero Card -->
-          <div class="bg-gradient-to-r from-amber-500/15 via-slate-800/90 to-orange-500/15 rounded-2xl px-3 py-2.5 text-center border border-amber-400/50 shrink-0 space-y-0.5">
-            <p id="tourn-round-label" class="text-[10px] font-black text-amber-300 tracking-wider">1回戦</p>
-            <p id="tourn-next-matchup-label" class="text-[15px] font-black text-white tracking-tight">つぎの試合</p>
+          <!-- Dramatic Next Matchup VS Hero Banner -->
+          <div class="tourn-vs-hero rounded-xl overflow-hidden shrink-0">
+            <div class="relative h-[86px] flex items-center justify-between overflow-hidden">
+              <img id="tourn-vs-img-a" src="" alt="" class="w-[48%] h-full object-cover object-center opacity-90" style="mask-image: linear-gradient(90deg, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, black 55%, transparent 100%);" />
+              <img id="tourn-vs-img-b" src="" alt="" class="w-[48%] h-full object-cover object-center opacity-90" style="mask-image: linear-gradient(270deg, black 55%, transparent 100%); -webkit-mask-image: linear-gradient(270deg, black 55%, transparent 100%);" />
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/60 via-transparent to-slate-950/85"></div>
+              <span id="tourn-round-label" class="absolute top-1 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-900/95 via-amber-700/95 to-amber-900/95 border border-amber-300/80 text-[10px] font-black text-amber-100 tracking-wider shadow whitespace-nowrap">準々決勝</span>
+              <span class="tourn-vs-text pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl font-black tracking-tighter select-none">VS</span>
+              <p id="tourn-next-matchup-label" class="absolute bottom-1 inset-x-2 text-center text-[12px] font-black text-white tracking-tight drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)] truncate">つぎの試合</p>
+            </div>
           </div>
 
-          <!-- Compact Bracket Tree (Seeds grouped into 1 neat strip so all matches stay visible!) -->
+          <!-- Compact Metallic Bracket List -->
           <div id="tourn-bracket-list" class="flex-1 min-h-0 overflow-y-auto space-y-1.5 pr-0.5"></div>
 
-          <button id="btn-tourn-start-match" type="button" class="w-full py-3.5 rounded-2xl bg-[#FF7417] text-white font-black text-base shadow-[0_8px_20px_rgba(255,116,23,0.35)] border-b-[4px] border-[#D95800] active:translate-y-[2px] transition flex items-center justify-center gap-2 shrink-0">
-            <span>試合スタート！</span>
+          <button id="btn-tourn-start-match" type="button" class="tourn-cta-fire w-full py-3 rounded-xl text-white font-black text-base active:translate-y-[2px] transition flex items-center justify-center gap-2 shrink-0 tracking-wide">
+            <span>🔥 試合スタート！</span>
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
           </button>
         </div>
@@ -7576,6 +7668,7 @@
           animalCollectedDates: {},
           fedCompanionDates: {},
           applePickedDate: '',
+          treePickedDates: {},
           cookedDishes: [],
           placedDecorations: {},
           coins: 0,
@@ -7672,6 +7765,7 @@
           animalCollectedDates: normalizeDateMap(raw.animalCollectedDates),
           fedCompanionDates: normalizeDateMap(raw.fedCompanionDates),
           applePickedDate: typeof raw.applePickedDate === 'string' ? raw.applePickedDate : '',
+          treePickedDates: raw.treePickedDates && typeof raw.treePickedDates === 'object' ? { ...raw.treePickedDates } : {},
           cookedDishes,
           ...(() => {
             const pd = {};
@@ -15547,7 +15641,9 @@
           ? `体験テスト（${tournState.totalFighters}体）`
           : `アジア最強王決定戦（${tournState.totalFighters}体）`;
         $('tourn-round-label').textContent = roundTitle;
-        $('tourn-next-matchup-label').textContent = `${nextInfo.match.a.name}  VS  ${nextInfo.match.b.name}`;
+        $('tourn-next-matchup-label').textContent = `${nextInfo.match.a.name.replace(/（.*）/, '')}  VS  ${nextInfo.match.b.name.replace(/（.*）/, '')}`;
+        if ($('tourn-vs-img-a')) $('tourn-vs-img-a').src = nextInfo.match.a.img;
+        if ($('tourn-vs-img-b')) $('tourn-vs-img-b').src = nextInfo.match.b.img;
 
         // Compute eliminated IDs across all rounds so Survivor Strip is 100% clear at a glance
         const eliminatedIds = new Set();
@@ -15565,22 +15661,26 @@
             const base = n.replace(/（.*）/, '');
             if (base === 'コモドドラゴン') return 'コモド';
             if (base === 'ベンガルトラ') return 'トラ';
+            if (base === 'ジャイアントパンダ') return 'パンダ';
+            if (base === 'ファイヤー・ドレイク') return 'F・ドレイク';
             return base;
           };
           const winMap = appState.championWins || {};
-          stripEl.className = tournState.allFighters.length <= 5 ? 'grid grid-cols-5 gap-1' : 'flex items-center justify-center gap-1.5 flex-wrap';
+          stripEl.className = tournState.allFighters.length <= 5 ? 'grid grid-cols-5 gap-1 p-2' : 'grid grid-cols-4 gap-1.5 p-2';
           tournState.allFighters.forEach((f) => {
             const isOut = eliminatedIds.has(f.id);
             const wins = winMap[f.id] || 0;
             const item = document.createElement('div');
             item.className = 'flex flex-col items-center min-w-0';
             item.innerHTML = `
-              <div class="relative w-10 h-10 rounded-full overflow-hidden border-2 ${isOut ? 'border-slate-700 grayscale opacity-45' : 'border-amber-400 ring-2 ring-amber-300/35'}">
-                <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover" />
-                ${isOut ? '<span class="absolute inset-0 flex items-center justify-center bg-slate-950/60 text-rose-400 font-black text-base">✕</span>' : ''}
-                ${wins > 0 ? `<span class="absolute -bottom-0.5 right-0 px-1 rounded-full bg-amber-400 text-slate-950 text-[8px] font-black leading-tight">${wins}勝</span>` : ''}
+              <div class="tourn-emblem-ring ${isOut ? 'out' : ''}">
+                <div class="relative w-11 h-11 rounded-full overflow-hidden bg-slate-950 ${isOut ? 'grayscale opacity-45' : ''}">
+                  <img src="${f.img}" alt="${f.name}" class="w-full h-full object-cover" />
+                  ${isOut ? '<span class="absolute inset-0 flex items-center justify-center bg-slate-950/60 text-rose-400 font-black text-base">✕</span>' : ''}
+                  ${wins > 0 ? `<span class="absolute bottom-0 inset-x-0 bg-amber-500/90 text-slate-950 text-[7.5px] font-black text-center leading-tight">${wins}勝</span>` : ''}
+                </div>
               </div>
-              <span class="text-[9px] font-extrabold mt-0.5 truncate w-full text-center ${isOut ? 'text-slate-500 line-through' : 'text-amber-100'}">${shortName(f.name)}</span>
+              <span class="text-[9px] font-black mt-0.5 truncate w-full text-center ${isOut ? 'text-slate-500 line-through' : 'text-amber-100 drop-shadow'}">${shortName(f.name)}</span>
             `;
             stripEl.appendChild(item);
           });
@@ -15590,9 +15690,9 @@
         const listEl = $('tourn-bracket-list');
         listEl.innerHTML = '';
         tournState.rounds.forEach((rnd, rIdx) => {
-          const rHeader = document.createElement('p');
-          rHeader.className = 'text-[10px] font-black text-amber-300/90 px-1 pt-0.5 tracking-wide';
-          rHeader.textContent = getRoundTitle(rnd.length);
+          const rHeader = document.createElement('div');
+          rHeader.className = 'flex items-center justify-center gap-2 pt-0.5';
+          rHeader.innerHTML = `<span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-amber-500/60"></span><span class="text-[10.5px] font-black text-amber-300 tracking-wider">⚔️ ${getRoundTitle(rnd.length)}</span><span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-amber-500/60"></span>`;
           listEl.appendChild(rHeader);
 
           const byeMatches = rnd.filter((m) => m.isBye);
@@ -15617,20 +15717,20 @@
           realMatches.forEach(({ m, idx: mIdx }) => {
             const isCurrent = (rIdx === nextInfo.roundIdx && mIdx === nextInfo.matchIdx);
             const row = document.createElement('div');
-            row.className = `rounded-xl px-2.5 py-2 border flex items-center justify-between gap-2 text-xs font-extrabold ${
+            row.className = `rounded-xl px-2 py-1.5 flex items-center justify-between gap-1.5 text-[11px] font-black ${
               isCurrent
-                ? 'bg-amber-400/20 border-amber-400 text-white shadow-sm'
+                ? 'tourn-match-active text-white'
                 : m.winner
-                ? 'bg-slate-800/75 border-slate-700/80 text-slate-200'
-                : 'bg-white/5 border-white/10 text-slate-300'
+                ? 'tourn-match-wait opacity-75 text-slate-200'
+                : 'tourn-match-wait text-slate-200'
             }`;
             const aLost = m.winner && m.winner.id !== m.a.id;
             const bLost = m.winner && m.winner.id !== m.b.id;
             const statusPill = m.winner
-              ? `<span class="px-2 py-0.5 rounded-full bg-teal-500/25 text-teal-200 text-[10px] font-black shrink-0">決着</span>`
+              ? `<span class="px-2 py-0.5 rounded-md bg-teal-900/90 border border-teal-400/60 text-teal-200 text-[9.5px] font-black shrink-0">決着</span>`
               : isCurrent
-              ? `<span class="px-2 py-0.5 rounded-full bg-[#FF7417] text-white text-[10px] font-black shrink-0">つぎ！</span>`
-              : `<span class="text-[10px] text-slate-400 shrink-0">待機</span>`;
+              ? `<span class="px-2 py-0.5 rounded-md bg-gradient-to-b from-orange-400 to-orange-600 border border-amber-200 text-white text-[9.5px] font-black shadow shrink-0">つぎ！▶</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-slate-900/80 border border-slate-600/60 text-[9.5px] text-slate-400 shrink-0">待機</span>`;
             row.innerHTML = `
               <div class="flex items-center gap-1.5 min-w-0 flex-1">
                 <span class="inline-flex items-center gap-1 min-w-0 ${aLost ? 'opacity-40 line-through text-slate-400' : (m.winner ? 'text-amber-300' : 'text-white')}">
@@ -18158,11 +18258,14 @@
       ];
 
       const FARM_ANIMAL_ITEMS = [
-        { id: 'apple', icon: '🍎', name: 'Apple', flavor: '甘ずっぱい', isRanchItem: true },
-        { id: 'egg',   icon: '🥚', name: 'Egg',   flavor: 'とろふわ',   isRanchItem: true },
-        { id: 'milk',  icon: '🥛', name: 'Milk',  flavor: 'まろやか',   isRanchItem: true },
-        { id: 'meat',            icon: '🥩', name: 'Meat',            flavor: 'ジューシー', isRanchItem: true },
-        { id: 'forest_mushroom', icon: '🍄', name: 'Forest Mushroom', flavor: '森のかおり', isRanchItem: true }
+        { id: 'apple',           icon: '🍎', name: 'Apple',           flavor: '甘ずっぱい',   isRanchItem: true, sellPrice: 15 },
+        { id: 'orange',          icon: '🍊', name: 'Orange',          flavor: 'ジューシー',   isRanchItem: true, sellPrice: 25 },
+        { id: 'peach',           icon: '🍑', name: 'Peach',           flavor: 'とろあま',     isRanchItem: true, sellPrice: 40 },
+        { id: 'cherry',          icon: '🍒', name: 'Cherry',          flavor: 'あまずっぱい', isRanchItem: true, sellPrice: 55 },
+        { id: 'egg',             icon: '🥚', name: 'Egg',             flavor: 'とろふわ',     isRanchItem: true },
+        { id: 'milk',            icon: '🥛', name: 'Milk',            flavor: 'まろやか',     isRanchItem: true },
+        { id: 'meat',            icon: '🥩', name: 'Meat',            flavor: 'ジューシー',   isRanchItem: true },
+        { id: 'forest_mushroom', icon: '🍄', name: 'Forest Mushroom', flavor: '森のかおり',   isRanchItem: true }
       ];
 
       const FARM_LIVESTOCK = [
@@ -18267,7 +18370,10 @@
         { id: 'secret_melon_parfait', icon: '🍈', name: '👑 ぜいたくメロンパフェ',       enName: 'Melon Parfait',     desc: '高級クラウンメロンがどっさり！王様のパフェ！', ingredients: ['crown_melon', 'milk'],             stage: 0, minStamps: 0, secret: true },
         { id: 'secret_pine_juice',    icon: '🍍', name: '👑 黄金パインジュース',         enName: 'Golden Pine Juice', desc: 'キラキラかがやく 南国スペシャルジュース！',   ingredients: ['gold_pine', 'lime'],               stage: 0, minStamps: 0, secret: true },
         { id: 'secret_muscat_tart',   icon: '🍇', name: '👑 シャインマスカットタルト',   enName: 'Muscat Tart',       desc: '宝石みたいに光る 夢の高級フルーツタルト！',   ingredients: ['shine_muscat', 'wheat'],           stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_star_parfait',  icon: '🌟', name: '👑 伝説のスターフルーツパフェ', enName: 'Starfruit Parfait', desc: '雲の島でいちばん豪華な 伝説のごほうびスイーツ！', ingredients: ['starfruit', 'milk'],           stage: 0, minStamps: 0, secret: true }
+        { id: 'secret_star_parfait',  icon: '🌟', name: '👑 伝説のスターフルーツパフェ', enName: 'Starfruit Parfait', desc: '雲の島でいちばん豪華な 伝説のごほうびスイーツ！', ingredients: ['starfruit', 'milk'],           stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_orange_jelly',  icon: '🍊', name: '🌟 さわやかオレンジゼリー',     enName: 'Orange Jelly',      desc: 'みかんとライムの キラキラさわやかゼリー！',       ingredients: ['orange', 'lime'],              stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_peach_parfait', icon: '🍑', name: '🌟 とろけるピーチパフェ',       enName: 'Peach Parfait',     desc: 'あまいモモがたっぷり！ごほうびパフェ！',         ingredients: ['peach', 'milk'],               stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_cherry_pie',    icon: '🍒', name: '🌟 あまずっぱチェリーパイ',     enName: 'Cherry Pie',        desc: 'サクサク生地とさくらんぼの 特製パイ！',           ingredients: ['cherry', 'wheat'],             stage: 0, minStamps: 0, secret: true }
       ];
 
       const FARM_DECOR_ART = {
@@ -18279,6 +18385,9 @@
         flowers: './assets/images/074_flowers_87af2ec22c.png',
         bench: './assets/images/075_bench_a50c974090.png',
         apple_tree: './assets/images/076_apple_tree_6d2cea5023.png',
+        orange_tree: './assets/images/123_wc_oak_9bf5e9cc35.webp',
+        peach_tree: './assets/images/123_wc_oak_9bf5e9cc35.webp',
+        cherry_tree: './assets/images/123_wc_oak_9bf5e9cc35.webp',
         lantern: './assets/images/077_lantern_ee41141c09.png',
         windmill: './assets/images/078_windmill_e11fc5456b.png',
         tent: './assets/images/079_tent_61815eaa7c.png'
@@ -18303,7 +18412,10 @@
         { id: 'flowers_white',  price: 20,  icon: '🌼', name: 'White Flowers',  enName: 'White Flowers',  perkHint: '🧩 つながる！🦋レアUP' },
         { id: 'bench',       price: 50,  icon: '🪑', name: 'Bench',        enName: 'Bench',      perkHint: '🎵 仲間がくつろぐよ' },
         { id: 'lantern',     price: 60,  icon: '🏮', name: 'Lantern',      enName: 'Lantern',    perkHint: '✨ タップで点灯' },
-        { id: 'apple_tree',  price: 80,  icon: '🍎', name: 'Apple Tree',   enName: 'Apple Tree', perkHint: '🍎 毎日リンゴ収穫' },
+        { id: 'apple_tree',  price: 800,  icon: '🍎', name: 'Apple Tree',   enName: 'Apple Tree',  perkHint: '🍎 毎日リンゴ収穫 (売値🪙15)',    isFruitTree: true, fruitId: 'apple',  fruitIcon: '🍎', fruitName: 'Apple',  jpFruitName: 'リンゴ',     pickEn: 'Yummy! Red apple!' },
+        { id: 'orange_tree', price: 1200, icon: '🍊', name: 'Orange Tree',  enName: 'Orange Tree', perkHint: '🍊 毎日みかん収穫 (売値🪙25)',    isFruitTree: true, fruitId: 'orange', fruitIcon: '🍊', fruitName: 'Orange', jpFruitName: 'みかん',     pickEn: 'Juicy orange!' },
+        { id: 'peach_tree',  price: 1800, icon: '🍑', name: 'Peach Tree',   enName: 'Peach Tree',  perkHint: '🍑 毎日もも収穫 (売値🪙40)',      isFruitTree: true, fruitId: 'peach',  fruitIcon: '🍑', fruitName: 'Peach',  jpFruitName: 'もも',       pickEn: 'Sweet pink peach!' },
+        { id: 'cherry_tree', price: 2400, icon: '🍒', name: 'Cherry Tree',  enName: 'Cherry Tree', perkHint: '🍒 毎日さくらんぼ収穫 (売値🪙55)', isFruitTree: true, fruitId: 'cherry', fruitIcon: '🍒', fruitName: 'Cherry', jpFruitName: 'さくらんぼ', pickEn: 'Sweet red cherries!' },
         { id: 'windmill',    price: 120, icon: '🌬️', name: 'Windmill',     enName: 'Windmill',   perkHint: '🌬️ いい風で成長+1日' },
         { id: 'tent',        price: 150, icon: '🎪', name: 'Tent',         enName: 'Tent',       perkHint: '🎪 ベースキャンプ' },
         // World Tour country souvenir decorations (appear in Shop strictly after visiting each country — zero spoilers!)
@@ -18571,7 +18683,7 @@
           return 30;
         }
         const animalItem = FARM_ANIMAL_ITEMS.find((a) => a.id === itemId);
-        if (animalItem) return 12;
+        if (animalItem) return animalItem.sellPrice || 12;
         return 10;
       }
 
@@ -20794,7 +20906,7 @@
             wrap.className = `shrink-0 rounded-xl p-1.5 border-2 shadow-sm flex flex-col items-center min-w-[82px] transition ${isSel ? 'bg-rose-50 border-rose-500 ring-2 ring-rose-200' : 'bg-white border-[#DFC69B]'}`;
             const isPreviewFlipped = (isSel && farmDecorPlaceFlip) || (cnt > 0 && Boolean(list[list.length - 1].flip));
             const thumbHtml = FARM_DECOR_ART[dec.id]
-              ? `<img src="${FARM_DECOR_ART[dec.id]}" alt="${dec.name}" class="w-9 h-9 object-contain leading-none pointer-events-none transition-transform" style="transform:scaleX(${isPreviewFlipped ? -1 : 1})" />`
+              ? `<span class="relative inline-flex items-center justify-center w-9 h-9 pointer-events-none"><img src="${FARM_DECOR_ART[dec.id]}" alt="${dec.name}" class="w-9 h-9 object-contain leading-none transition-transform" style="transform:scaleX(${isPreviewFlipped ? -1 : 1})" />${dec.isFruitTree && dec.id !== 'apple_tree' ? `<span class="absolute -bottom-0.5 -right-0.5 text-sm leading-none drop-shadow">${dec.icon}</span>` : ''}</span>`
               : `<span class="w-9 h-9 flex items-center justify-center text-2xl leading-none pointer-events-none transition-transform" style="transform:scaleX(${isPreviewFlipped ? -1 : 1})">${dec.icon}</span>`;
             wrap.innerHTML = `
               <button type="button" class="farm-pick-decor-btn flex flex-col items-center w-full active:scale-95">
@@ -22204,8 +22316,23 @@
               buyGrid.appendChild(card);
             });
           }
-          const availableDecors = FARM_DECORATIONS.filter((d) => isDecorAvailableInShop(d));
-          availableDecors.forEach((dec) => {
+          const allAvailDecors = FARM_DECORATIONS.filter((d) => isDecorAvailableInShop(d));
+          const fruitTreeDecors = allAvailDecors.filter((d) => d.isFruitTree);
+          const otherDecors = allAvailDecors.filter((d) => !d.isFruitTree);
+          const orderedDecors = [...fruitTreeDecors, ...otherDecors];
+          orderedDecors.forEach((dec, dIdx) => {
+            if (dIdx === 0 && fruitTreeDecors.length > 0) {
+              const treeHeader = document.createElement('div');
+              treeHeader.className = 'col-span-2 md:col-span-3 rounded-xl bg-gradient-to-r from-emerald-100 via-lime-50 to-emerald-100 border border-emerald-300 px-2.5 py-1.5 text-[10px] font-black text-emerald-950 flex items-center justify-between gap-2';
+              treeHeader.innerHTML = '<span>🌳 毎日しゅうかくできる木（置いた木ごとに毎日とれる！）</span><span class="text-emerald-700 whitespace-nowrap">最大3本まで</span>';
+              buyGrid.appendChild(treeHeader);
+            }
+            if (dIdx === fruitTreeDecors.length && otherDecors.length > 0) {
+              const decorHeader = document.createElement('div');
+              decorHeader.className = 'col-span-2 md:col-span-3 rounded-xl bg-[#F5E8CC] border border-[#DFC496] px-2.5 py-1.5 text-[10px] font-black text-[#6B4423] flex items-center justify-between gap-2';
+              decorHeader.innerHTML = '<span>🎨 かざり ＆ おみやげ</span><span class="text-[#8B6239] whitespace-nowrap">島をかざろう</span>';
+              buyGrid.appendChild(decorHeader);
+            }
             const owned = getOwnedDecorCount(fs, dec.id);
             const maxCount = getDecorMaxCount(dec.id);
             const price = Number(dec.price || 50);
@@ -22224,7 +22351,7 @@
               ? `MAX (${maxCount}/${maxCount})`
               : (canAfford ? `Buy 🪙${price}` : `🪙${price} (Need ${price - coins})`);
             const artHtml = FARM_DECOR_ART[dec.id]
-              ? `<img src="${FARM_DECOR_ART[dec.id]}" alt="${dec.name}" class="w-14 h-14 object-contain drop-shadow-sm" />`
+              ? `<span class="relative inline-flex items-center justify-center w-14 h-14"><img src="${FARM_DECOR_ART[dec.id]}" alt="${dec.name}" class="w-14 h-14 object-contain drop-shadow-sm" />${dec.isFruitTree && dec.id !== 'apple_tree' ? `<span class="absolute -bottom-0.5 -right-0.5 text-2xl leading-none drop-shadow">${dec.icon}</span>` : ''}</span>`
               : `<span class="text-4xl leading-none">${dec.icon}</span>`;
             const captionText = dec.perkHint || (dec.isSouvenir ? '✨ Souvenir（おみやげ）' : '✨ Decor（かざり）');
             const captionCls = dec.isSouvenir
@@ -22440,6 +22567,7 @@
           fs.dailyRequests = { date: '', byComp: {} };
           fs.weatherOffset = (Number(fs.weatherOffset) || 0) + 1;
           fs.applePickedDate = '';
+          fs.treePickedDates = {};
           fs.souvenirBonusDate = '';
           saveState();
           const bonusMsgs = applyDailyFarmWeatherAndDecorBonuses(fs);
@@ -25928,7 +26056,7 @@
         if (id === 'bench') return [3.3, 3.4];
         if (id === 'lantern' || id === 'vn_lantern') return [2.2, 3.7];
         if (id === 'flowers' || id.startsWith('flowers_')) return [3.4, 2.9];
-        if (id === 'apple_tree') return [5.6, 6.2];
+        if (id === 'apple_tree' || id === 'orange_tree' || id === 'peach_tree' || id === 'cherry_tree') return [5.6, 6.2];
         if (id === 'tent' || id === 'mn_ger') return [6.0, 6.4];
         if (id === 'windmill') return [5.8, 6.4];
         if (['jp_torii', 'cn_bamboo', 'ph_palm', 'la_stupa', 'th_elephant'].includes(id)) return [4.2, 4.4];
@@ -25943,9 +26071,59 @@
         placedAppleSpots25D.length = 0;
         const fs = getFarmState();
         if (!fs.placedDecorations) return;
+        const fruitCanopyCache = syncPlacedDecors25D._fruitCache || (syncPlacedDecors25D._fruitCache = {});
+        function getFruitCanopyMat25D(treeId) {
+          if (fruitCanopyCache[treeId]) return fruitCanopyCache[treeId];
+          const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+          const ctx = c.getContext('2d');
+          const ink = '#6e4e32';
+          const spots = [
+            { x: 96, y: 76 }, { x: 146, y: 66 }, { x: 178, y: 98 },
+            { x: 78, y: 112 }, { x: 126, y: 108 }, { x: 162, y: 132 },
+            { x: 104, y: 138 }
+          ];
+          spots.forEach((pt, idx) => {
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            if (treeId === 'orange_tree') {
+              ctx.fillStyle = '#fb923c'; ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+              ctx.beginPath(); ctx.arc(0, 0, 11.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#fed7aa';
+              ctx.beginPath(); ctx.arc(-3.5, -3.5, 3.6, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = '#4ade80';
+              ctx.beginPath(); ctx.ellipse(4, -10.5, 5.5, 2.8, -0.4, 0, Math.PI * 2); ctx.fill();
+            } else if (treeId === 'peach_tree') {
+              ctx.fillStyle = '#f9a8d4'; ctx.strokeStyle = ink; ctx.lineWidth = 2.6;
+              ctx.beginPath();
+              ctx.arc(-4.5, 0, 8.5, 0, Math.PI * 2);
+              ctx.arc(4.5, 0, 8.5, 0, Math.PI * 2);
+              ctx.fill();
+              ctx.beginPath();
+              ctx.moveTo(0, 11); ctx.quadraticCurveTo(-13, 4, -10, -6); ctx.quadraticCurveTo(-5, -13, 0, -7);
+              ctx.quadraticCurveTo(5, -13, 10, -6); ctx.quadraticCurveTo(13, 4, 0, 11);
+              ctx.fillStyle = '#fb7185'; ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#fce7f3';
+              ctx.beginPath(); ctx.arc(-3.5, -2.5, 3.2, 0, Math.PI * 2); ctx.fill();
+            } else if (treeId === 'cherry_tree') {
+              ctx.strokeStyle = '#4d7c0f'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+              ctx.beginPath(); ctx.moveTo(-5, 3); ctx.quadraticCurveTo(0, -10, 2, -13); ctx.moveTo(6, 5); ctx.quadraticCurveTo(5, -8, 2, -13); ctx.stroke();
+              ctx.fillStyle = '#e11d48'; ctx.strokeStyle = ink; ctx.lineWidth = 2.2;
+              ctx.beginPath(); ctx.arc(-6, 5, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.beginPath(); ctx.arc(6, 7, 6.8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.fillStyle = '#fda4af';
+              ctx.beginPath(); ctx.arc(-8, 3, 2.1, 0, Math.PI * 2); ctx.arc(4, 5, 2.1, 0, Math.PI * 2); ctx.fill();
+            }
+            ctx.restore();
+          });
+          const tex = new THREE.CanvasTexture(c);
+          tex.minFilter = THREE.LinearFilter;
+          const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.08, side: THREE.DoubleSide });
+          fruitCanopyCache[treeId] = mat;
+          return mat;
+        }
         FARM_DECORATIONS.forEach((dec) => {
           const list = getPlacedDecorList(fs, dec.id);
-          list.forEach((pos) => {
+          list.forEach((pos, copyIdx) => {
             let dx, dz;
             if (typeof pos.x3d === 'number' && Number.isFinite(pos.x3d) && typeof pos.z3d === 'number' && Number.isFinite(pos.z3d)) {
               dx = pos.x3d; dz = pos.z3d;
@@ -25954,7 +26132,8 @@
               dz = ((Number(pos.y) || 360) - 360) * 0.065 + 4.0;
             }
             const dy = getTerrainY(dx, dz);
-            const mat = (FARM_DECOR_ART[dec.id] && getPropMat(dec.id)) ? getPropMat(dec.id) : getEmojiPropMat(dec.icon || '🌼', false);
+            const baseKey = (dec.isFruitTree && dec.id !== 'apple_tree') ? 'wc_oak' : dec.id;
+            const mat = (getPropMat(baseKey)) ? getPropMat(baseKey) : getEmojiPropMat(dec.icon || '🌼', false);
             const [w, h] = getDecorSize25D(dec.id);
             const sh = new THREE.Mesh(new THREE.CircleGeometry(w * 0.34, 14), shadowMat);
             sh.rotation.x = -Math.PI / 2;
@@ -25968,11 +26147,29 @@
             if (pos.flip) mesh.scale.x = -1;
             scene.add(mesh);
             placedDecorMeshes25D.push(mesh);
+
+            if (dec.isFruitTree && dec.id !== 'apple_tree') {
+              const fMesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), getFruitCanopyMat25D(dec.id));
+              fMesh.position.set(dx, dy + h * 0.45, dz + 0.05);
+              fMesh.rotation.x = -0.10;
+              if (pos.flip) fMesh.scale.x = -1;
+              scene.add(fMesh);
+              placedDecorMeshes25D.push(fMesh);
+            }
+
             if (dec.id === 'bench') {
               placedBenchSpots25D.push({ x: dx, y: dy, z: dz, flip: Boolean(pos.flip) });
             }
-            if (dec.id === 'apple_tree') {
-              placedAppleSpots25D.push({ x: dx, y: dy, z: dz });
+            if (dec.isFruitTree) {
+              placedAppleSpots25D.push({
+                x: dx, y: dy, z: dz,
+                key: `${dec.id}_${copyIdx}`,
+                fruitId: dec.fruitId || 'apple',
+                fruitIcon: dec.fruitIcon || '🍎',
+                fruitName: dec.fruitName || 'Apple',
+                jpFruitName: dec.jpFruitName || 'リンゴ',
+                pickEn: dec.pickEn || 'Yummy fruit!'
+              });
             }
           });
         });
@@ -27342,21 +27539,29 @@
           const fs = getFarmState();
           const today = getTodayKey();
           const ap = activeFarmTarget.item;
-          if (fs.applePickedDate !== today) {
-            fs.applePickedDate = today;
-            fs.inventory.apple = (fs.inventory.apple || 0) + 1;
+          if (!fs.treePickedDates || typeof fs.treePickedDates !== 'object') fs.treePickedDates = {};
+          const treeKey = ap.key || 'apple_tree_wild';
+          const fId = ap.fruitId || 'apple';
+          const fIcon = ap.fruitIcon || '🍎';
+          const fName = ap.fruitName || 'Apple';
+          const jpName = ap.jpFruitName || 'リンゴ';
+          const alreadyPicked = (fs.treePickedDates[treeKey] === today) || (treeKey === 'apple_tree_wild' && fs.applePickedDate === today);
+          if (!alreadyPicked) {
+            fs.treePickedDates[treeKey] = today;
+            if (treeKey === 'apple_tree_wild') fs.applePickedDate = today;
+            fs.inventory[fId] = (fs.inventory[fId] || 0) + 1;
             saveState();
             playChime([523, 659, 784, 1046]);
             spawnHeartBurst(ap.x, getTerrainY(ap.x, ap.z) + 1.2, ap.z);
-            if (typeof speakEnglish === 'function') speakEnglish('Yummy! Red apple!');
-            const aMsg = '🍎 まっかな リンゴ（Apple）を 1こ とったよ！りょうりに つかえるよ！';
+            if (typeof speakEnglish === 'function') speakEnglish(ap.pickEn || `Yummy! ${fName}!`);
+            const aMsg = `${fIcon} とれたての ${jpName}（${fName}）を 1こ とったよ！りょうりや おみせで つかえるよ！`;
             show25DToast(aMsg);
             if (typeof setFarmBubble === 'function') setFarmBubble(aMsg);
             if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
           } else {
             playChime([392, 440]);
             if (typeof speakEnglish === 'function') speakEnglish('Shake, shake!');
-            const aMsg = '🍃 リンゴの木が さらさら ゆれたよ！きょうの分は もうとったよ！';
+            const aMsg = `🍃 ${jpName}の木が さらさら ゆれたよ！きょうの分は もうとったよ！`;
             show25DToast(aMsg);
             if (typeof setFarmBubble === 'function') setFarmBubble(aMsg);
           }
@@ -29626,7 +29831,7 @@
         }
         // Check Apple Trees (NE Apple Orchard + any placed apple_tree decor!)
         if (player.mode === 'walk' && !bestTarget) {
-          const allApples = placedAppleSpots25D.concat([{ x: 33.0, z: -24.0 }]);
+          const allApples = placedAppleSpots25D.concat([{ x: 33.0, z: -24.0, key: 'apple_tree_wild', fruitId: 'apple', fruitIcon: '🍎', fruitName: 'Apple', jpFruitName: 'リンゴ', pickEn: 'Yummy! Red apple!' }]);
           let nearAp = null, nearApD = 4.5;
           for (const ap of allApples) {
             const d = Math.hypot(player.x - ap.x, player.z - ap.z);
@@ -29692,8 +29897,13 @@
             const done = fsNow.animalCollectedDates && fsNow.animalCollectedDates[lv.id] === todayNow;
             btnFarmAct.textContent = done ? `💕 Say Hi! (${lv.name})` : `${lv.itemIcon} Collect! (${lv.name}からもらう)`;
           } else if (activeFarmTarget.kind === 'apple') {
-            const done = fsNow.applePickedDate === todayNow;
-            btnFarmAct.textContent = done ? '🍃 Shake Tree (ゆらす)' : '🍎 Pick Apple! (リンゴをとる)';
+            const apT = activeFarmTarget.item || {};
+            const tKey = apT.key || 'apple_tree_wild';
+            const done = Boolean((fsNow.treePickedDates && fsNow.treePickedDates[tKey] === todayNow) || (tKey === 'apple_tree_wild' && fsNow.applePickedDate === todayNow));
+            const fIcon = apT.fruitIcon || '🍎';
+            const fName = apT.fruitName || 'Apple';
+            const jpName = apT.jpFruitName || 'リンゴ';
+            btnFarmAct.textContent = done ? '🍃 Shake Tree (ゆらす)' : `${fIcon} Pick ${fName}! (${jpName}をとる)`;
           } else if (activeFarmTarget.kind === 'stroll') {
             const played = fsNow.stroll25d && fsNow.stroll25d.playedDate === todayNow;
             btnFarmAct.textContent = played
