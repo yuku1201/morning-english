@@ -21275,9 +21275,9 @@
           if (firstEmpty >= 0) selectedFarmPlotIdx = firstEmpty;
         }
 
-        renderFarmIsoSvg();
-        if (window.Farm25D && window.Farm25D.syncFromState) window.Farm25D.syncFromState();
-        if (inspectedPlotIdx >= 0) updateFarmPlotInfoCard(inspectedPlotIdx);
+        try { renderFarmIsoSvg(); } catch (errIso) { console.warn('[Farm] renderFarmIsoSvg error:', errIso); }
+        try { if (window.Farm25D && window.Farm25D.syncFromState) window.Farm25D.syncFromState(); } catch (err25) { console.warn('[Farm] syncFromState error:', err25); }
+        try { if (inspectedPlotIdx >= 0) updateFarmPlotInfoCard(inspectedPlotIdx); } catch (errInfo) { console.warn('[Farm] plotInfo error:', errInfo); }
 
         const unlockedDecos = FARM_DECORATIONS.filter((d) => getOwnedDecorCount(fs, d.id) > 0);
         const unplacedCount = unlockedDecos.filter((d) => getPlacedDecorList(fs, d.id).length === 0).length;
@@ -22825,8 +22825,11 @@
           if (p) p.classList.toggle('hidden', !isAct);
         });
         if (tabName !== 'field') hideFarmCharacterCallout();
-        updateFarmTutorialUI();
-        renderWorldFarm();
+        try { updateFarmTutorialUI(); } catch (errTut) { console.warn('[Farm] tutorialUI error:', errTut); }
+        try { renderWorldFarm(); } catch (errRwf) {
+          console.warn('[Farm] renderWorldFarm error:', errRwf);
+          if ($('farm-buddy-bubble')) $('farm-buddy-bubble').textContent = '⚠️ 表示エラー: ' + (errRwf && errRwf.message ? errRwf.message : errRwf);
+        }
         if (window.Farm25D) {
           if (tabName === 'field') window.Farm25D.resume();
           else window.Farm25D.pause();
@@ -26386,8 +26389,9 @@
         }
       }
       // Expandable extra garden plots (idx 6..9: columns 3 & 4) using matching watercolor slices of wcGardenTex!
-      const wcGardenSliceTex = wcGardenTex.clone();
-      wcGardenSliceTex.needsUpdate = true;
+      const wcGardenSliceTex = texLoader.load(ART.wc_garden);
+      wcGardenSliceTex.encoding = THREE.sRGBEncoding;
+      wcGardenSliceTex.anisotropy = maxAniso;
       wcGardenSliceTex.repeat.set(0.36, 1.0);
       wcGardenSliceTex.offset.set(0.32, 0.0);
       const wcGardenSliceMat = new THREE.MeshBasicMaterial({
