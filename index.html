@@ -2293,23 +2293,23 @@
     <!-- Day 30 Kazakhstan: Pick 1 Fighter from Party (3-slot) for 1v1 vs Leo -->
     <div id="modal-leo-day30-pick" class="hidden fixed inset-0 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 z-50 flex flex-col items-center justify-between px-4 py-5 text-center text-white overflow-hidden">
       <div class="w-full max-w-md space-y-1.5 shrink-0">
-        <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black tracking-wider">⚡ カザフスタン特別戦（1対1）</span>
+        <span id="day30-pick-badge" class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black tracking-wider">⚡ カザフスタン特別戦（1対1）</span>
         <h2 class="text-xl font-black leading-snug">手持ちから 1体えらんで勝負！</h2>
-        <p class="text-[11px] font-bold text-sky-200">レオの相棒のタイプを見て、有利な1体を出そう！</p>
+        <p id="day30-pick-sub" class="text-[11px] font-bold text-sky-200">レオの相棒のタイプを見て、有利な1体を出そう！</p>
       </div>
 
       <div class="w-full max-w-md my-auto space-y-4">
         <div class="bg-slate-800/90 border border-rose-400/60 rounded-2xl p-3 flex items-center gap-3 text-left">
           <img id="day30-leo-img" src="" alt="" class="w-16 h-16 rounded-2xl object-cover border-2 border-rose-400 bg-slate-900 shrink-0" />
           <div class="min-w-0 flex-1">
-            <span class="inline-block px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">🔥 LEO の出場ファイター</span>
+            <span id="day30-opp-tag" class="inline-block px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">🔥 LEO の出場ファイター</span>
             <p id="day30-leo-name" class="text-base font-black text-white mt-0.5 truncate"></p>
             <p id="day30-leo-meta" class="text-[11px] font-bold text-amber-200"></p>
           </div>
         </div>
 
         <div class="space-y-1.5">
-          <p class="text-[11px] font-extrabold text-sky-300 text-left">⚔️ キミの手持ち3体（1体タップして選択）</p>
+          <p id="day30-roster-label" class="text-[11px] font-extrabold text-sky-300 text-left">⚔️ キミの手持ち3体（1体タップして選択）</p>
           <div id="day30-party-grid" class="grid grid-cols-3 gap-2"></div>
         </div>
       </div>
@@ -9845,6 +9845,10 @@
           spot: 'カレーの市場',
           narration: 'インドの にぎやかな カレー市場に とうちゃく！スパイスの いいにおいが してくるよ。あいさつは「ナマステ！」'
         },
+        21: {
+          spot: 'みどりのジャングル',
+          narration: 'スリランカの みどり豊かな ジャングルに とうちゃく！木々の奥から なにか すごい気配が するよ。あいさつは「アーユボーワン！」'
+        },
         25: {
           spot: '砂漠の入口',
           narration: 'イランの 大きな 砂漠の入口に とうちゃく！ピスタチオと 古い歴史が 有名な国だよ。さあ はじめよう！'
@@ -14835,7 +14839,7 @@
         if (step === 4) return BAMBOO_FOREST_BG;
         if (step === 6) return VOLLEYBALL_ARENA_BG;
         if (step === 15) return byId('island');
-        if (step === 7 || step === 10 || step === 20) return byId('jungle');
+        if (step === 7 || step === 10 || step === 21) return byId('jungle');
         if (step === 29) return byId('snow');
         if (step === 12 || step === 25 || step === 30) return byId('plain');
         if (step === 34 || step === 45) return byId('sky');
@@ -14866,7 +14870,7 @@
         if (step === 4) return { bgImg: BAMBOO_FOREST_BG, theme: 'bamboo' };
         if (step === 6) return { bgImg: VOLLEYBALL_ARENA_BG, theme: 'town' };
         if (step === 15) return { bgImg: byStage('island'), theme: 'sea' };
-        if (step === 7 || step === 10 || step === 20) return { bgImg: byStage('jungle'), theme: 'jungle' };
+        if (step === 7 || step === 10 || step === 21) return { bgImg: byStage('jungle'), theme: 'jungle' };
         if (step === 12) return { bgImg: REGION_SCENIC_BGS.southeast_asia, theme: 'sea' };
         if (step === 25 || step === 45) return { bgImg: REGION_SCENIC_BGS.west_asia, theme: 'desert' };
         if (step === 29) return { bgImg: byStage('snow'), theme: 'snow' };
@@ -17482,37 +17486,50 @@
         return 'phoenix';
       }
 
-      function getEuropeFinaleTeams() {
+      function getEuropeFinaleTeams(battleStep = 92) {
+        const capStep = Number(battleStep) || 92;
+        const pickStageByStep = (line, stepLimit) => {
+          const unlocked = line.filter((st) => (st.minStamps || 0) <= stepLimit);
+          return unlocked.length ? unlocked[unlocked.length - 1] : line[0];
+        };
         const myEuKey = (appState.euStarterId && EUROPE_STARTER_LINES[appState.euStarterId]) ? appState.euStarterId : 'phoenix';
         const leoEuKey = getLeoEuStarterKey(myEuKey);
         const myEuLine = EUROPE_STARTER_LINES[myEuKey];
-        const myEuTopRaw = myEuLine[myEuLine.length - 1];
+        const myEuTopRaw = pickStageByStep(myEuLine, capStep);
         const myEuBuddy = { ...myEuTopRaw, name: getBuddyDisplayName(myEuTopRaw, true), isPlayerBuddy: true, isLegendSlot: true };
 
         const myAsiaTopRaw = BUDDY_STAGES[BUDDY_STAGES.length - 1];
         const myAsiaBuddy = { ...myAsiaTopRaw, name: getBuddyDisplayName(myAsiaTopRaw, true), isPlayerBuddy: true, isLegendSlot: true };
 
         const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
-        const euHeroesDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey === 'europe');
+        const euHeroesDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey === 'europe' && (w.minStamps || 49) <= capStep);
         const partyIds = Array.isArray(appState.partyAnimalIds) ? appState.partyAnimalIds.slice(0, 2) : [];
         const asiaAllies = partyIds
           .map((id) => asiaWorldDex.find((w) => w.id === id))
           .filter(Boolean)
           .map((a) => ({ ...a, isPlayerBuddy: true, isLegendSlot: false }));
+        if (asiaAllies.length < 2) {
+          asiaWorldDex.forEach((w) => {
+            if (asiaAllies.length < 2 && !asiaAllies.some((a) => a.id === w.id)) {
+              asiaAllies.push({ ...w, isPlayerBuddy: true, isLegendSlot: false });
+            }
+          });
+        }
         const euAllies = euHeroesDex.map((h) => ({ ...h, isPlayerBuddy: true, isLegendSlot: false }));
 
         const playerTeam = [myEuBuddy, myAsiaBuddy, ...euAllies, ...asiaAllies];
 
         const leoEuLine = EUROPE_STARTER_LINES[leoEuKey];
-        const leoEuTopRaw = leoEuLine[leoEuLine.length - 1];
+        const leoEuTopRaw = pickStageByStep(leoEuLine, capStep);
         const leoBuddy = { ...leoEuTopRaw, isRival: true, rivalOwner: 'レオのヨーロッパ伝説幻獣' };
-        const leoHeroes = shuffle([...euHeroesDex]).slice(0, 2).map((h) => ({
+        const leoSupportPool = euHeroesDex.length >= 2 ? euHeroesDex : [...euHeroesDex, ...asiaWorldDex];
+        const leoHeroes = shuffle([...leoSupportPool]).slice(0, 2).map((h) => ({
           ...h,
           isRival: true,
-          rivalOwner: 'レオが鍛え上げた偉人'
+          rivalOwner: h.continentKey === 'europe' ? 'レオが鍛え上げた偉人' : 'レオの頼もしい仲間'
         }));
         const leoTeam = shuffle([...leoHeroes, leoBuddy]);
-        return { playerTeam, leoTeam, leoBuddy, euHeroesDex };
+        return { playerTeam, leoTeam, leoBuddy, euHeroesDex: leoSupportPool };
       }
 
       function renderFinaleOrderUI() {
@@ -17576,7 +17593,7 @@
 
       function openLeoThreeOnThreeOrderModal(isPreviewFinale = false, isEuropeFinale = false, euBattleStep = 92) {
         const isSpainPre = Boolean(isEuropeFinale && euBattleStep === 60);
-        const teamData = isEuropeFinale ? getEuropeFinaleTeams() : getAsiaFinaleTeams();
+        const teamData = isEuropeFinale ? getEuropeFinaleTeams(euBattleStep) : getAsiaFinaleTeams();
         finaleOrderState = {
           playerTeam: teamData.playerTeam,
           leoTeam: teamData.leoTeam,
@@ -17843,6 +17860,13 @@
 
         const leoSt = leoLv4.stats || { hp: 0, atk: 0, def: 0, spd: 0, int: 0 };
         const leoTot = leoSt.hp + leoSt.atk + leoSt.def + leoSt.spd + leoSt.int;
+        if ($('day30-pick-badge')) $('day30-pick-badge').textContent = '⚡ カザフスタン特別戦（1対1）';
+        if ($('day30-pick-sub')) $('day30-pick-sub').textContent = 'レオの相棒のタイプを見て、有利な1体を出そう！';
+        if ($('day30-opp-tag')) {
+          $('day30-opp-tag').textContent = '🔥 LEO の出場ファイター';
+          $('day30-opp-tag').className = 'inline-block px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black';
+        }
+        if ($('day30-roster-label')) $('day30-roster-label').textContent = '⚔️ キミの手持ち3体（1体タップして選択）';
         $('day30-leo-img').src = leoLv4.img;
         $('day30-leo-name').textContent = leoLv4.name;
         $('day30-leo-meta').textContent = `${leoLv4.type} ・ 総合 ${leoTot}`;
@@ -17887,13 +17911,20 @@
         });
       }
       function openEmmaOwlDuelPicker() {
-        const teamData = getEuropeFinaleTeams();
+        const teamData = getEuropeFinaleTeams(73);
         const roster = teamData.playerTeam.slice(0, 6);
         const owl = EMMA_PARTNER;
         const owlSt = owl.stats || { hp: 68, atk: 76, def: 60, spd: 86, int: 90 };
         const owlTot = owlSt.hp + owlSt.atk + owlSt.def + owlSt.spd + owlSt.int;
+        if ($('day30-pick-badge')) $('day30-pick-badge').textContent = '🇦🇹 ウィーン特別戦（1対1）';
+        if ($('day30-pick-sub')) $('day30-pick-sub').textContent = 'エマ先生の相棒・シロフクロウに挑む1体をえらぼう！';
+        if ($('day30-opp-tag')) {
+          $('day30-opp-tag').textContent = '👩‍🏫 エマ先生の相棒';
+          $('day30-opp-tag').className = 'inline-block px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-black';
+        }
+        if ($('day30-roster-label')) $('day30-roster-label').textContent = `⚔️ キミの仲間（1体タップして選択）`;
         $('day30-leo-img').src = owl.img;
-        $('day30-leo-name').textContent = '🦉 ' + owl.name + '（エマ先生の相棒）';
+        $('day30-leo-name').textContent = '🦉 ' + owl.name;
         $('day30-leo-meta').textContent = `${owl.type} ・ 総合 ${owlTot}`;
 
         day30PickState = { roster, selectedIdx: 0, isEmmaOwl: true };
