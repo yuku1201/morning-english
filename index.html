@@ -5764,6 +5764,263 @@
             ]
           };
         }
+        if (step === 49) {
+          const childName = appState.childName || 'Keigo';
+          const leoImg = SHARED_IMG_POOL.img_2;
+          const profImg = typeof getProfessorImg === 'function' ? getProfessorImg() : TEACHER_POSES.happy;
+          return {
+            step: 49,
+            title: '🇬🇧 ヨーロッパ開幕！ロンドンでレオと英語対決！',
+            shortLabel: 'ヨーロッパ開幕・ロンドン',
+            guestName: 'ライバル・レオ',
+            img: leoImg,
+            flightNote: 'いよいよヨーロッパ44カ国の旅が開幕！英語の本場ロンドンでレオがいきなり登場！',
+            buildTurns: () => [
+              {
+                id: 'ev_uk_1', role: 'answer', tag: '🚌 1/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇬🇧 ヨーロッパ編 開幕！！',
+                    mode: 'dual',
+                    emmaImg: TEACHER_POSES.happy,
+                    guestImg: profImg,
+                    badge: '✨ 44カ国の新大陸・ヨーロッパへ！',
+                    en: `Welcome to Europe, ${childName}! Our new adventure starts in London!`,
+                    jp: `エマ先生「ついにヨーロッパ編スタート！最初の国は英語の本場・イギリスだよ！」\nアース博士「新しい伝説の幻獣タマゴといっしょに、44カ国の大冒険へしゅっぱつじゃ！」`,
+                    btnText: 'ロンドンへ！ 🇬🇧'
+                  },
+                  {
+                    tag: '🚌 ビッグベン前・ライバル乱入！',
+                    mode: 'guest',
+                    guestImg: leoImg,
+                    badge: '🔥 赤い二階建てバスから飛び降りたのは…！',
+                    en: `Hey, ${childName}! I got a new mythical egg too!`,
+                    jp: `レオ「待ってたぜ、${childName}！おれも博士から新しい幻獣タマゴをもらったんだ！\nヨーロッパでどっちが先に強くなるか、ここから勝負だぜ！」`,
+                    btnText: '受けて立つ！ 🔥'
+                  },
+                  {
+                    tag: '🇬🇧 ロンドン名所ツアー＆英語対決！',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.happy,
+                    badge: '🕰️ さっそく英語で掛け合いスタート！',
+                    en: 'Let us tour London and have an English showdown!',
+                    jp: `エマ先生「じゃあ赤い二階建てバスやビッグベン、バッキンガム宮殿をめぐりながら、レオと英語で勝負しよう！」`,
+                    btnText: 'スタート！ ▶'
+                  }
+                ],
+                q: 'Welcome to London! Are you ready for Europe?',
+                jp: 'ロンドンへようこそ！ヨーロッパの旅、準備はいいか？',
+                starter: 'Yes, I am ____!',
+                helpers: ['ready', 'so excited', 'super ready'],
+                model: 'Yes, I am super ready!',
+                replyEn: 'Haha, nice spirit! Let us check out London!',
+                replyJp: 'ハハッ、いい気合いだ！さっそくロンドンを見て回ろうぜ！'
+              },
+              {
+                id: 'ev_uk_2', role: 'answer', tag: '🕰️ 2/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'Look at Big Ben! How does it look?',
+                jp: '巨大な時計台・ビッグベンだ！どう見える？',
+                starter: 'It looks ____!',
+                helpers: ['huge', 'so cool', 'very tall', 'amazing'],
+                model: 'It looks so cool!',
+                replyEn: 'Right! That giant clock tower is awesome!',
+                replyJp: 'だろ！あの巨大な時計台、めちゃくちゃカッコいいよな！'
+              },
+              {
+                id: 'ev_uk_3', role: 'answer', tag: '👑 3/5', specialBg: true,
+                q: 'Europe has 44 countries! Where do you want to go?',
+                jp: 'バッキンガム宮殿に着いたよ！ヨーロッパは44カ国あるんだ、どの国に行ってみたい？（I want to も自分で言ってみよう！）',
+                starter: '____ go to ____!',
+                helpers: ['I want to', 'France', 'Italy', 'Spain', 'Germany'],
+                model: 'I want to go to France!',
+                replyEn: 'Awesome! Leo says he will race you there!',
+                replyJp: 'いいね！レオも「おれもそこ行くぜ！先回りして待ってるからな！」って張り切ってるよ！'
+              },
+              {
+                id: 'ev_uk_4', role: 'answer', tag: '🫖 4/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'Break time! What do you want for tea time?',
+                jp: 'イギリスの名物アフタヌーンティーで休憩だ！何が食べたい？',
+                starter: 'I want ____!',
+                helpers: ['cake', 'tea', 'scones', 'sandwiches'],
+                model: 'I want cake!',
+                replyEn: 'Yum! British tea time is the best!',
+                replyJp: 'うまそう！イギリスのおやつタイム、最高だな！'
+              },
+              {
+                id: 'ev_uk_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                missionJp: 'レオに「ヨーロッパはワクワクする？」と英語できいてみよう！',
+                starter: '____ you excited?',
+                helpers: ['Are', 'Are you'],
+                model: 'Are you excited?',
+                replyEn: "Of course! Let's meet again in Europe!",
+                replyJp: 'もちろんさ！タマゴをしっかり育てて、またヨーロッパのどこかで勝負しようぜ！'
+              }
+            ]
+          };
+        }
+        if (step === 60) {
+          const childName = appState.childName || 'Keigo';
+          const leoImg = SHARED_IMG_POOL.img_2;
+          return {
+            step: 60,
+            title: '🇪🇸 スペイン・情熱のスタジアム！レオと3対3前哨戦！',
+            shortLabel: 'レオと3対3前哨戦',
+            guestName: 'ライバル・レオ',
+            img: leoImg,
+            flightNote: '太陽と情熱の国スペインでレオと再会！ヨーロッパ初の3対3前哨戦が幕を開ける！',
+            buildTurns: () => [
+              {
+                id: 'ev_es_1', role: 'answer', tag: '🔥 1/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇪🇸 スペイン・ライバル再会！',
+                    mode: 'dual',
+                    emmaImg: TEACHER_POSES.happy,
+                    guestImg: leoImg,
+                    badge: '🏟️ 情熱のスペインで待っていたのは…！',
+                    en: `Hey ${childName}! Remember London? Let us battle in Spain!`,
+                    jp: `レオ「よお${childName}！ロンドン以来だな！おれの幻獣もタマゴから生まれて、ヨーロッパの偉人も仲間にしたぜ！\nここで3対3の前哨戦だ！まずは英語で気合いを見せろよ！」`,
+                    btnText: '勝負だ！ 🔥'
+                  }
+                ],
+                q: 'Welcome to Spain! How is your new partner?',
+                jp: 'スペインへようこそ！新しい相棒の調子はどうだ？',
+                starter: 'It is ____!',
+                helpers: ['very strong', 'fast', 'so cool', 'doing great'],
+                model: 'It is very strong!',
+                replyEn: 'Whoa! My partner is super strong too!',
+                replyJp: 'おおっ、言うね！おれの相棒も負けてないぜ！'
+              },
+              {
+                id: 'ev_es_2', role: 'answer', tag: '⚽ 2/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'Spain loves soccer! Do you like sports?',
+                jp: 'スペインはサッカーが大人気だ！きみはスポーツ好きか？',
+                starter: 'Yes, I like ____!',
+                helpers: ['volleyball', 'soccer', 'running', 'sports'],
+                model: 'Yes, I like volleyball!',
+                replyEn: 'Nice! Teamwork is the key in sports and battles!',
+                replyJp: 'いいな！スポーツも3対3バトルもチームワークが大事だよな！'
+              },
+              {
+                id: 'ev_es_3', role: 'answer', tag: '🥘 3/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'Before we battle, what Spanish food do you want?',
+                jp: 'バトルの前に腹ごしらえだ！スペイン料理、何が食べたい？',
+                starter: 'I want ____!',
+                helpers: ['paella', 'churros', 'orange juice', 'seafood'],
+                model: 'I want paella!',
+                replyEn: 'Yummy! Paella gives us full power!',
+                replyJp: 'パエリア最高！これでパワー満タンだな！'
+              },
+              {
+                id: 'ev_es_4', role: 'answer', tag: '⚔️ 4/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                q: 'Who will win our 3-on-3 match today?',
+                jp: '今日の3対3前哨戦、どっちが勝つと思う？',
+                starter: '____ will win!',
+                helpers: ['We', 'I', 'My team'],
+                model: 'We will win!',
+                replyEn: 'Haha! Let us see right after this!',
+                replyJp: 'ハハッ、望むところだ！英語が終わったらすぐ3対3バトルだぜ！'
+              },
+              {
+                id: 'ev_es_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                eventGuest: 'ライバル・レオ', eventImg: leoImg,
+                missionJp: 'レオに「3対3の準備はいい？」と英語できいてみよう！',
+                starter: '____ you ready?',
+                helpers: ['Are', 'Are you'],
+                model: 'Are you ready?',
+                replyEn: 'Born ready! Let us start our Spain 3-on-3 battle!',
+                replyJp: 'いつでもOKだ！さあ、スペイン3対3前哨戦スタートだ！'
+              }
+            ]
+          };
+        }
+        if (step === 73) {
+          const childName = appState.childName || 'Keigo';
+          const owlImg = typeof EMMA_PARTNER !== 'undefined' ? EMMA_PARTNER.img : TEACHER_POSES.happy;
+          return {
+            step: 73,
+            title: '🦉 ウィーン特別戦！エマ先生＆シロフクロウと1対1！',
+            shortLabel: 'エマ先生＆シロフクロウ戦',
+            guestName: 'エマ先生＆シロフクロウ',
+            img: owlImg,
+            flightNote: '音楽と宮殿の都ウィーン！イランの砂漠で助けてくれたエマ先生の相棒・シロフクロウと本気の特別1対1！',
+            buildTurns: () => [
+              {
+                id: 'ev_at_1', role: 'answer', tag: '🦉 1/5', specialBg: true,
+                eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇦🇹 オーストリア・特別イベント！',
+                    mode: 'dual',
+                    emmaImg: TEACHER_POSES.happy,
+                    guestImg: owlImg,
+                    badge: '🦉 25日目の伏線回収！シロフクロウ登場！',
+                    en: `Surprise, ${childName}! My Snowy Owl wants to test your strength!`,
+                    jp: `エマ先生「ウィーンへようこそ！覚えてる？イランの砂漠で助けてくれた先生の相棒『シロフクロウ』だよ！\nヨーロッパの旅でぐんぐん成長したキミと、今日は本気の特別1対1バトルをしてみたいんだって！」`,
+                    btnText: 'よろしくお願いします！ 🦉'
+                  }
+                ],
+                q: 'Do you remember my Snowy Owl from the desert?',
+                jp: '砂漠で助けてくれたシロフクロウのこと、覚えてる？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'remember', 'remember her'],
+                model: 'Yes, I remember!',
+                replyEn: 'Hoo! She is so happy you remember!',
+                replyJp: 'ホーッ！覚えててくれてシロフクロウも大よろこびだよ！'
+              },
+              {
+                id: 'ev_at_2', role: 'answer', tag: '🎵 2/5', specialBg: true,
+                eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
+                q: 'Vienna is the city of music! Do you like music?',
+                jp: 'ウィーンは音楽の都だよ！きみは音楽が好き？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'like music', 'love music'],
+                model: 'Yes, I like music!',
+                replyEn: 'Wonderful! Music makes our hearts strong!',
+                replyJp: 'すてき！音楽は心を元気にしてくれるよね！'
+              },
+              {
+                id: 'ev_at_3', role: 'answer', tag: '⚡ 3/5', specialBg: true,
+                eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
+                q: 'My owl is very smart and fast! Are you ready to battle her?',
+                jp: 'シロフクロウはかしこさ90の超スピード派だよ！バトルの準備はいい？',
+                starter: 'Yes, I am ____!',
+                helpers: ['ready', 'so ready', 'excited'],
+                model: 'Yes, I am ready!',
+                replyEn: 'Great! Pick your best partner after this!',
+                replyJp: 'いいね！このあと手持ちから1体えらんで真剣勝負しよう！'
+              },
+              {
+                id: 'ev_at_4', role: 'answer', tag: '🍰 4/5', specialBg: true,
+                eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
+                q: 'After our battle, let us eat cake! What flavor do you like?',
+                jp: 'バトルのあとはウィーンのカフェでケーキを食べよう！何味が好き？',
+                starter: 'I like ____!',
+                helpers: ['chocolate', 'strawberry', 'vanilla', 'apple'],
+                model: 'I like chocolate!',
+                replyEn: 'Yum! Vienna chocolate cake is famous!',
+                replyJp: 'おいしいよね！ウィーンのチョコケーキ（ザッハトルテ）は世界一有名なんだよ！'
+              },
+              {
+                id: 'ev_at_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「本気で戦ってくれる？」と英語できいてみよう！',
+                starter: 'Will you ____ your best?',
+                helpers: ['do', 'do your best'],
+                model: 'Will you do your best?',
+                replyEn: 'Of course! Hoo! Let us have a great 1-on-1 match!',
+                replyJp: 'もちろん全力でいくよ！ホーッ！最高の1対1バトルにしようね！'
+              }
+            ]
+          };
+        }
         if (step === 51) {
           const childName = appState.childName || 'Keigo';
           const heroImg = './assets/images/hero_napoleon.jpg';
@@ -6756,8 +7013,11 @@
                     guestImg: leoImg,
                     badge: '❄️ 氷河とオーロラの先で待っていたのは…！',
                     en: `You finally made it, ${childName}! Welcome to Iceland!`,
-                    jp: `レオ「やっと来たな、${childName}！ヨーロッパ全44カ国のゴール、アイスランドへようこそ！
-アジア編の約束どおり、ここで決着をつけるぜ！」`,
+                    jp: appState.euSpainLeoResult === 'win'
+                      ? `レオ「やっと来たな、${childName}！ヨーロッパ全44カ国のゴール、アイスランドへようこそ！\nスペインの前哨戦ではやられたけど、ここでは絶対にリベンジしてやるぜ！」`
+                      : (appState.euSpainLeoResult === 'lose'
+                        ? `レオ「やっと来たな、${childName}！ヨーロッパ全44カ国のゴール、アイスランドへようこそ！\nスペインに続いて、この最終決戦もおれが連勝してやるぜ！」`
+                        : `レオ「やっと来たな、${childName}！ヨーロッパ全44カ国のゴール、アイスランドへようこそ！\nロンドンでの約束どおり、ここで決着をつけるぜ！」`),
                     btnText: '約束の勝負だ！ 🔥'
                   },
                   {
@@ -8028,6 +8288,9 @@
           partyAnimalIds: [],
           asiaFinaleDone: false,
           europeFinaleDone: false,
+        euSpainDone: false,
+        euSpainLeoResult: null,
+        euAustriaEmmaDone: false,
           europeStorySeen: false,
           euStarterId: null,
           euBuddyNickname: '',
@@ -8070,6 +8333,9 @@
             partyAnimalIds: Array.isArray(parsed.partyAnimalIds) ? parsed.partyAnimalIds.slice(0, 2) : [],
             asiaFinaleDone: Boolean(parsed.asiaFinaleDone),
             europeFinaleDone: Boolean(parsed.europeFinaleDone),
+          euSpainDone: Boolean(parsed.euSpainDone),
+          euSpainLeoResult: parsed.euSpainLeoResult || null,
+          euAustriaEmmaDone: Boolean(parsed.euAustriaEmmaDone),
             europeStorySeen: Boolean(parsed.europeStorySeen),
             euStarterId: (parsed.euStarterId === 'phoenix' || parsed.euStarterId === 'hydra' || parsed.euStarterId === 'griffin') ? parsed.euStarterId : null,
             euBuddyNickname: typeof parsed.euBuddyNickname === 'string' ? parsed.euBuddyNickname.trim().slice(0, 12) : '',
@@ -11642,18 +11908,21 @@
 
         const rewardBanner = $('complete-reward-banner');
         // Keep evolution reward banner hidden until after the evolution reveal overlay finishes (zero spoilers!)
-        if ($('btn-complete-leo-duel') && st.country && (st.country.step === 12 || st.country.step === 30 || st.country.step === 40)) {
+        if ($('btn-complete-leo-duel') && st.country && (st.country.step === 12 || st.country.step === 30 || st.country.step === 40 || st.country.step === 73)) {
           const isPrev = Boolean(session && session.isPreviewEvent);
           const alreadyDone = !isPrev && (
             (st.country.step === 12 && appState.leoDuel12Done) ||
-            (st.country.step === 30 && appState.leoDuel30Done)
+            (st.country.step === 30 && appState.leoDuel30Done) ||
+            (st.country.step === 73 && appState.euAustriaEmmaDone)
           );
           if (!alreadyDone) {
-            $('btn-complete-leo-duel').textContent = st.country.step === 40
-              ? '⚡ Lv.5初陣！アジアゾウと力試しバトル！（ペトラ特別戦）'
-              : (st.country.step === 30
-                ? '⚡ レオと 1回かぎりのリベンジ戦！（カザフスタン特別戦）'
-                : '🔥 レオと 1回かぎりの初対決！（マレーシア特別戦）');
+            $('btn-complete-leo-duel').textContent = st.country.step === 73
+              ? '🦉 エマ先生＆シロフクロウと 特別1対1バトル！（ウィーン特別戦）'
+              : (st.country.step === 40
+                ? '⚡ Lv.5初陣！アジアゾウと力試しバトル！（ペトラ特別戦）'
+                : (st.country.step === 30
+                  ? '⚡ レオと 1回かぎりのリベンジ戦！（カザフスタン特別戦）'
+                  : '🔥 レオと 1回かぎりの初対決！（マレーシア特別戦）'));
             $('btn-complete-leo-duel').dataset.duelStep = String(st.country.step);
             $('btn-complete-leo-duel').classList.remove('hidden');
           }
@@ -11661,9 +11930,16 @@
         if ($('btn-complete-asia-finale') && st.country && st.country.step === 48 && !appState.asiaFinaleDone) {
           $('btn-complete-asia-finale').classList.remove('hidden');
         }
-        if ($('btn-complete-europe-finale') && st.country && st.country.step === 92 && !appState.europeFinaleDone) {
-          $('btn-complete-europe-finale').textContent = '👑 ヨーロッパ最終決戦！レオと3対3頂上バトル！（1回かぎり）';
-          $('btn-complete-europe-finale').classList.remove('hidden');
+        if ($('btn-complete-europe-finale') && st.country && (st.country.step === 60 || st.country.step === 92)) {
+          const isPrevEu = Boolean(session && session.isPreviewEvent);
+          const euDone = !isPrevEu && (st.country.step === 60 ? appState.euSpainDone : appState.europeFinaleDone);
+          if (!euDone) {
+            $('btn-complete-europe-finale').dataset.euBattleStep = String(st.country.step);
+            $('btn-complete-europe-finale').textContent = st.country.step === 60
+              ? '🔥 スペイン前哨戦！レオと3対3バトル！（1回かぎり）'
+              : '👑 ヨーロッパ最終決戦！レオと3対3頂上バトル！（1回かぎり）';
+            $('btn-complete-europe-finale').classList.remove('hidden');
+          }
         }
         const runPartyRecruitment = () => {
           if (!st.newWorldAnimal) return;
@@ -12771,6 +13047,9 @@
           }
           if (newStep < 92) {
             appState.europeFinaleDone = false;
+        appState.euSpainDone = false;
+        appState.euSpainLeoResult = null;
+        appState.euAustriaEmmaDone = false;
           }
           if (Array.isArray(appState.seenProfCallIds)) {
             const validCalls = typeof getProfessorCalls === 'function' ? getProfessorCalls() : [];
@@ -12860,6 +13139,9 @@
           partyAnimalIds: Array.isArray(parsed.partyAnimalIds) ? parsed.partyAnimalIds.slice(0, 2) : [],
           asiaFinaleDone: Boolean(parsed.asiaFinaleDone),
           europeFinaleDone: Boolean(parsed.europeFinaleDone),
+          euSpainDone: Boolean(parsed.euSpainDone),
+          euSpainLeoResult: parsed.euSpainLeoResult || null,
+          euAustriaEmmaDone: Boolean(parsed.euAustriaEmmaDone),
           europeStorySeen: Boolean(parsed.europeStorySeen),
           euStarterId: (parsed.euStarterId === 'phoenix' || parsed.euStarterId === 'hydra' || parsed.euStarterId === 'griffin') ? parsed.euStarterId : null,
           euBuddyNickname: typeof parsed.euBuddyNickname === 'string' ? parsed.euBuddyNickname.trim().slice(0, 12) : '',
@@ -17064,7 +17346,8 @@
         }
       }
 
-      function openLeoThreeOnThreeOrderModal(isPreviewFinale = false, isEuropeFinale = false) {
+      function openLeoThreeOnThreeOrderModal(isPreviewFinale = false, isEuropeFinale = false, euBattleStep = 92) {
+        const isSpainPre = Boolean(isEuropeFinale && euBattleStep === 60);
         const teamData = isEuropeFinale ? getEuropeFinaleTeams() : getAsiaFinaleTeams();
         finaleOrderState = {
           playerTeam: teamData.playerTeam,
@@ -17073,17 +17356,18 @@
           euHeroesDex: teamData.euHeroesDex || null,
           chosenIndices: [],
           isPreviewFinale,
-          isEuropeFinale
+          isEuropeFinale,
+          euBattleStep: isEuropeFinale ? euBattleStep : 48
         };
         if ($('finale-order-badge')) {
-          $('finale-order-badge').textContent = isEuropeFinale
-            ? '👑 ヨーロッパ編 最終決戦（1回かぎり）'
-            : '👑 アジア編 最終決戦（1回かぎり）';
+          $('finale-order-badge').textContent = isSpainPre
+            ? '🇪🇸 スペイン・3対3前哨戦（1回かぎり）'
+            : (isEuropeFinale ? '👑 ヨーロッパ編 最終決戦（1回かぎり）' : '👑 アジア編 最終決戦（1回かぎり）');
         }
         if ($('finale-order-title')) {
-          $('finale-order-title').textContent = isEuropeFinale
-            ? 'アイスランド頂上決戦！3対3バトル！'
-            : 'レオと 3対3 チームバトル！';
+          $('finale-order-title').textContent = isSpainPre
+            ? '情熱のスペイン！レオと3対3前哨戦！'
+            : (isEuropeFinale ? 'アイスランド頂上決戦！3対3バトル！' : 'レオと 3対3 チームバトル！');
         }
         if ($('finale-player-label')) {
           $('finale-player-label').textContent = isEuropeFinale
@@ -17091,9 +17375,14 @@
             : '⚡ キミの出す順番をタップでえらぼう！';
         }
         if ($('finale-leo-taunt')) {
-          $('finale-leo-taunt').textContent = isEuropeFinale
-            ? 'レオ「約束のヨーロッパ最終決戦だ！おれの伝説幻獣＆偉人チームに勝てるかな？キミの最強3体をえらんでかかってこい！」'
-            : 'レオ「へっ、おれの3体チームと順番は出してからのオタノシミだぜ！さあ、キミの3体の順番を決めて3対3勝負だ！」';
+          const icelandTaunt = appState.euSpainLeoResult === 'win'
+            ? 'レオ「スペインではやられたけど、アイスランドでは絶対にリベンジしてやるぜ！キミの最強3体をえらんでかかってこい！」'
+            : (appState.euSpainLeoResult === 'lose'
+              ? 'レオ「スペインに続いて連勝してやるぜ！リベンジできるか？キミの最強3体をえらんでかかってこい！」'
+              : 'レオ「約束のヨーロッパ最終決戦だ！おれの伝説幻獣＆偉人チームに勝てるかな？キミの最強3体をえらんでかかってこい！」');
+          $('finale-leo-taunt').textContent = isSpainPre
+            ? 'レオ「ロンドン以来だな！おれのヨーロッパチームと3対3の前哨戦だ！どっちが強いかここで試そうぜ！」'
+            : (isEuropeFinale ? icelandTaunt : 'レオ「へっ、おれの3体チームと順番は出してからのオタノシミだぜ！さあ、キミの3体の順番を決めて3対3勝負だ！」');
         }
         renderFinaleOrderUI();
         $('modal-leo-3v3-order').classList.remove('hidden');
@@ -17121,7 +17410,9 @@
       if ($('btn-complete-europe-finale')) {
         $('btn-complete-europe-finale').addEventListener('click', () => {
           playSfx('tap');
-          openLeoThreeOnThreeOrderModal(false, true);
+          const euStep = Number($('btn-complete-europe-finale').dataset.euBattleStep || 92);
+          const isPrevEu = Boolean(session && session.isPreviewEvent);
+          openLeoThreeOnThreeOrderModal(isPrevEu, true, euStep);
         });
       }
       if ($('btn-finale-cancel-order')) {
@@ -17162,6 +17453,7 @@
             isPreview: true,
             isAsiaFinale3v3: true,
             isEuropeFinale: Boolean(finaleOrderState.isEuropeFinale),
+            euBattleStep: finaleOrderState.euBattleStep || 92,
             isPreviewFinale: Boolean(finaleOrderState.isPreviewFinale),
             finaleRound: 0,
             playerWins: 0,
@@ -17366,12 +17658,60 @@
           $('modal-leo-day30-pick').classList.add('hidden');
         });
       }
+      function openEmmaOwlDuelPicker() {
+        const teamData = getEuropeFinaleTeams();
+        const roster = teamData.playerTeam.slice(0, 6);
+        const owl = EMMA_PARTNER;
+        const owlSt = owl.stats || { hp: 68, atk: 76, def: 60, spd: 86, int: 90 };
+        const owlTot = owlSt.hp + owlSt.atk + owlSt.def + owlSt.spd + owlSt.int;
+        $('day30-leo-img').src = owl.img;
+        $('day30-leo-name').textContent = '🦉 ' + owl.name + '（エマ先生の相棒）';
+        $('day30-leo-meta').textContent = `${owl.type} ・ 総合 ${owlTot}`;
+
+        day30PickState = { roster, selectedIdx: 0, isEmmaOwl: true };
+
+        const renderGrid = () => {
+          const grid = $('day30-party-grid');
+          grid.innerHTML = '';
+          day30PickState.roster.forEach((f, idx) => {
+            const st = f.stats || { hp: 0, atk: 0, def: 0, spd: 0, int: 0 };
+            const tot = st.hp + st.atk + st.def + st.spd + st.int;
+            const active = idx === day30PickState.selectedIdx;
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `rounded-2xl p-2 flex flex-col items-center gap-1 border-2 transition active:scale-95 ${
+              active ? 'bg-sky-900/90 border-amber-400 ring-2 ring-amber-300' : 'bg-slate-800/80 border-slate-600'
+            }`;
+            btn.innerHTML = `
+              <img src="${f.img}" alt="${f.name}" class="w-14 h-14 rounded-xl object-cover border border-sky-300/60 bg-slate-900" />
+              <span class="text-[10px] font-black text-white truncate w-full">${f.name}</span>
+              <span class="text-[9px] font-bold text-amber-200 truncate w-full">総合 ${tot}</span>
+            `;
+            btn.addEventListener('click', () => {
+              playSfx('tap');
+              day30PickState.selectedIdx = idx;
+              renderGrid();
+            });
+            grid.appendChild(btn);
+          });
+          $('btn-day30-start').disabled = day30PickState.selectedIdx === null;
+        };
+
+        renderGrid();
+        $('modal-leo-day30-pick').classList.remove('hidden');
+      }
+
       if ($('btn-day30-start')) {
         $('btn-day30-start').addEventListener('click', () => {
           if (!day30PickState || day30PickState.selectedIdx === null) return;
           const picked = day30PickState.roster[day30PickState.selectedIdx];
+          const isEmmaOwl = Boolean(day30PickState.isEmmaOwl);
           $('modal-leo-day30-pick').classList.add('hidden');
-          openLeoPartnerDuel(30, picked);
+          if (isEmmaOwl) {
+            openLeoPartnerDuel(73, picked);
+          } else {
+            openLeoPartnerDuel(30, picked);
+          }
         });
       }
 
@@ -17382,8 +17722,11 @@
         const stageIdx = duelStep >= 30 ? 3 : 2;
         const myRaw = BUDDY_STAGES[stageIdx] || BUDDY_STAGES[2];
         const leoRaw = STARTER_LINES[leoKey][stageIdx] || STARTER_LINES[leoKey][2];
+        const isEmmaOwl = duelStep === 73;
         const fa = customPlayerFighter || { ...myRaw, name: getBuddyDisplayName(myRaw, true), isPlayerBuddy: true };
-        const fb = { ...leoRaw, isRival: true, rivalOwner: 'ライバル・レオの相棒' };
+        const fb = isEmmaOwl
+          ? { ...EMMA_PARTNER, isRival: true, rivalOwner: 'エマ先生の相棒' }
+          : { ...leoRaw, isRival: true, rivalOwner: 'ライバル・レオの相棒' };
 
         warmUpBattleAudio();
         stopTournamentTimers();
@@ -17730,7 +18073,9 @@
             }
           }
           const dStep = Number($('btn-complete-leo-duel').dataset.duelStep || 12);
-          if (dStep === 40) {
+          if (dStep === 73) {
+            openEmmaOwlDuelPicker();
+          } else if (dStep === 40) {
             openPetraSparringDuel();
           } else if (dStep >= 30) {
             openDay30PartyPicker();
@@ -17759,8 +18104,14 @@
             const finalL = tournState.leoWins;
             const overallWin = finalP > finalL;
             const isEuFin = Boolean(tournState.isEuropeFinale);
+            const isSpainPre = Boolean(isEuFin && tournState.euBattleStep === 60);
             if (!tournState.isPreviewFinale) {
-              if (isEuFin) {
+              if (isSpainPre) {
+                appState.euSpainDone = true;
+                appState.euSpainLeoResult = overallWin ? 'win' : 'lose';
+                saveState();
+                if ($('btn-complete-europe-finale')) $('btn-complete-europe-finale').classList.add('hidden');
+              } else if (isEuFin) {
                 appState.europeFinaleDone = true;
                 saveState();
                 if ($('btn-complete-europe-finale')) $('btn-complete-europe-finale').classList.add('hidden');
@@ -17776,29 +18127,46 @@
             if ($('finale-end-leo-img') && leoEv && leoEv.img) $('finale-end-leo-img').src = leoEv.img;
             if ($('finale-end-speaker')) { $('finale-end-speaker').textContent = '🔥 ライバル・レオ'; $('finale-end-speaker').className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black'; }
             if ($('btn-close-asia-finale-end')) {
-              $('btn-close-asia-finale-end').textContent = isEuFin ? '🏰 ヨーロッパ制覇の旅へもどる！' : '🌏 アジア制覇の旅へもどる！';
+              $('btn-close-asia-finale-end').textContent = isSpainPre
+                ? '🇪🇸 ヨーロッパの旅をつづける！'
+                : (isEuFin ? '🏰 ヨーロッパ制覇の旅へもどる！' : '🌏 アジア制覇の旅へもどる！');
             }
             if ($('finale-end-badge')) {
-              $('finale-end-badge').textContent = isEuFin
-                ? (overallWin ? '👑 ヨーロッパ編 完全制覇！！' : '🔥 アイスランドの激闘 決着！')
-                : (overallWin ? '👑 3対3 勝利！アジア最強王！' : '🔥 激闘の3対3 決着！');
+              $('finale-end-badge').textContent = isSpainPre
+                ? (overallWin ? '🔥 スペイン3対3前哨戦・勝利！！' : '🔥 スペイン3対3前哨戦・激闘決着！')
+                : (isEuFin
+                  ? (overallWin ? '👑 ヨーロッパ編 完全制覇！！' : '🔥 アイスランドの激闘 決着！')
+                  : (overallWin ? '👑 3対3 勝利！アジア最強王！' : '🔥 激闘の3対3 決着！'));
             }
             if ($('finale-end-headline')) {
-              $('finale-end-headline').textContent = isEuFin
-                ? (overallWin ? 'ヨーロッパ頂上決戦に勝利！！' : 'レオとの頂上決戦、おつかれさま！')
-                : (overallWin ? 'レオとの最終決戦に勝利！！' : 'レオとの激闘、おつかれさま！');
+              $('finale-end-headline').textContent = isSpainPre
+                ? (overallWin ? 'スペイン前哨戦に勝利！！' : 'スペイン前哨戦、おしい激闘！')
+                : (isEuFin
+                  ? (overallWin ? 'ヨーロッパ頂上決戦に勝利！！' : 'レオとの頂上決戦、おつかれさま！')
+                  : (overallWin ? 'レオとの最終決戦に勝利！！' : 'レオとの激闘、おつかれさま！'));
             }
             if ($('finale-end-score')) {
               $('finale-end-score').textContent = `最終スコア：キミ ${finalP}勝 － レオ ${finalL}勝`;
             }
             if ($('finale-end-leo-line')) {
-              $('finale-end-leo-line').textContent = isEuFin
-                ? (overallWin
-                  ? 'くそっ、また負けたぜ…！でもアイスランドでの頂上決戦、最高に熱かった！お前と仲間たちの絆は本物だな！また次の冒険で必ずリベンジするぜ！'
-                  : 'やったぜ、ついにリベンジ成功だ！でもお前と伝説の相棒、偉人たちのチームは本当に強かった！また次の冒険でも全力で勝負しようぜ！')
-                : (overallWin
+              if (isSpainPre) {
+                $('finale-end-leo-line').textContent = overallWin
+                  ? 'くそっ、スペインではお前の勝ちか！やっぱりすごいチームだな！でもヨーロッパの旅はまだ始まったばかりだ、ゴールのアイスランドで絶対にリベンジしてやるぜ！'
+                  : 'よしっ、スペイン前哨戦はおれの勝ちだ！でもめちゃくちゃ熱い3対3だったぜ！もっと仲間を鍛えて、ゴールのアイスランドでリベンジしに来いよ！';
+              } else if (isEuFin) {
+                const spainRes = appState.euSpainLeoResult;
+                $('finale-end-leo-line').textContent = overallWin
+                  ? (spainRes === 'win'
+                    ? 'スペインに続いてアイスランドでも負けたぜ…！お前の2連勝、完敗だ！お前と仲間たちの絆は本物だな！また次の大陸で必ずリベンジするぜ！'
+                    : 'くそっ、スペインの借りを返されたぜ…！でもアイスランドでの頂上決戦、最高に熱かった！また次の冒険でも全力で勝負しようぜ！')
+                  : (spainRes === 'win'
+                    ? 'やったぜ、スペインのリベンジ成功だ！これで1勝1敗だな！お前と仲間たちは本当に強かった！また次の大陸で決着をつけようぜ！'
+                    : 'やったぜ、アイスランド頂上決戦もおれの勝ちだ！でもお前と伝説の相棒、偉人たちのチームは本当に強かった！また次の冒険でも全力で勝負しようぜ！');
+              } else {
+                $('finale-end-leo-line').textContent = overallWin
                   ? 'くそっ、やられたぜ！お前たちの勝ちだ！でもこれで終わりじゃない…次はヨーロッパでリベンジしてやる！待ってろよ！'
-                  : 'やったぜ、おれの勝ちだ！でもめちゃくちゃいい勝負だったぞ！ヨーロッパでもっと強くなってリベンジしに来いよ、待ってるぜ！');
+                  : 'やったぜ、おれの勝ちだ！でもめちゃくちゃいい勝負だったぞ！ヨーロッパでもっと強くなってリベンジしに来いよ、待ってるぜ！';
+              }
             }
             $('modal-asia-finale-end').classList.remove('hidden');
             if (overallWin) {
@@ -17815,16 +18183,18 @@
             const m = tournState.activeMatch && (tournState.activeMatch.match || tournState.activeMatch);
             const playerWon = Boolean(m && m.winner && m.winner.isPlayerBuddy);
             const isPetra = Boolean(tournState.isPetraSparring);
-            const isDay30 = !isPetra && tournState.duelStep >= 30;
+            const isEmmaOwl = !isPetra && tournState.duelStep === 73;
+            const isDay30 = !isPetra && !isEmmaOwl && tournState.duelStep >= 30;
             const isPrev = Boolean(session && session.isPreviewEvent);
             const childName = appState.childName || 'Keigo';
 
             if (!isPetra) {
               if ($('btn-complete-leo-duel')) $('btn-complete-leo-duel').classList.add('hidden');
-        if ($('btn-complete-look-back')) $('btn-complete-look-back').classList.add('hidden');
-        pendingLookBackAnimal = null;
+              if ($('btn-complete-look-back')) $('btn-complete-look-back').classList.add('hidden');
+              pendingLookBackAnimal = null;
               if (!isPrev) {
-                if (isDay30) appState.leoDuel30Done = true;
+                if (isEmmaOwl) appState.euAustriaEmmaDone = true;
+                else if (isDay30) appState.leoDuel30Done = true;
                 else appState.leoDuel12Done = true;
                 saveState();
               }
@@ -17834,7 +18204,22 @@
 
             const leoEv = getSpecialCountryEvent(12);
             const profImg = typeof getProfessorImg === 'function' ? getProfessorImg() : TEACHER_POSES.happy;
-            if (isPetra) {
+            if (isEmmaOwl) {
+              if ($('finale-end-badge')) $('finale-end-badge').textContent = playerWon ? '🦉 ウィーン特別戦・勝利！！' : '🦉 ウィーン特別戦・ナイスバトル！';
+              if ($('finale-end-headline')) $('finale-end-headline').textContent = playerWon ? 'エマ先生のシロフクロウに勝利！！' : 'シロフクロウとの大熱戦！';
+              if ($('finale-end-score')) $('finale-end-score').textContent = 'エマ先生との特別1対1バトル・決着！';
+              if ($('finale-end-leo-img')) $('finale-end-leo-img').src = TEACHER_POSES.happy;
+              if ($('finale-end-speaker')) {
+                $('finale-end-speaker').textContent = '👩‍🏫 エマ先生';
+                $('finale-end-speaker').className = 'inline-block px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-black';
+              }
+              if ($('finale-end-leo-line')) {
+                $('finale-end-leo-line').textContent = playerWon
+                  ? `わあ、すごいよ${childName}くん！先生のシロフクロウに勝っちゃうなんて、本当にたくましくなったね！この調子ならアイスランドの最終決戦もきっと大丈夫だよ！`
+                  : `ナイスファイト、${childName}くん！シロフクロウも「すごく強かった！」って言ってるよ！この経験を活かして、アイスランドの最終決戦へ進もうね！`;
+              }
+              if ($('btn-close-asia-finale-end')) $('btn-close-asia-finale-end').textContent = '🇦🇹 ヨーロッパの旅をつづける！';
+            } else if (isPetra) {
               if ($('finale-end-badge')) $('finale-end-badge').textContent = '🏜️ ペトラ遺跡・Lv.5力試し 勝利！';
               if ($('finale-end-headline')) $('finale-end-headline').textContent = '伝説ドラゴンの力を証明した！！';
               if ($('finale-end-score')) $('finale-end-score').textContent = '✨ 最終進化の必殺技が大さく裂！';
@@ -17923,6 +18308,9 @@
           partyAnimalIds: [],
           asiaFinaleDone: false,
           europeFinaleDone: false,
+        euSpainDone: false,
+        euSpainLeoResult: null,
+        euAustriaEmmaDone: false,
           europeStorySeen: false,
           euStarterId: null,
           euBuddyNickname: '',
