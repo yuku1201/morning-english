@@ -4544,12 +4544,12 @@
           loseImg: './assets/images/038_loseImg_b7878005da.jpg'
         },
         {
-          id: 'enc_tiger', elemType: 'normal', dexNo: 'EX-04', continent: 'インド（20カ国目）', minStamps: 20,
+          id: 'enc_tiger', elemType: 'normal', dexNo: 'EX-04', continent: 'スリランカ（21カ国目）', minStamps: 21,
           name: 'ベンガルトラ', type: 'ノーマル・密林の王者', height: '2.9 m', weight: '220 kg',
           stats: { hp: 72, atk: 84, def: 62, spd: 80, int: 64 },
           skill: '🐯 もうれつ爪アタック＆大ジャンプ',
-          ability: '20カ国目のインドに到着するとずかんに登録されるよ！',
-          desc: 'インドのジャングルにすむネコ科最強クラスのハンター！するどい爪とすさまじい跳躍力で相手を一気に仕留めるぞ！',
+          ability: '21カ国目のスリランカに到着するとずかんに登録されるよ！',
+          desc: '南アジアの深いジャングルにすむネコ科最強クラスのハンター！するどい爪とすさまじい跳躍力で相手を一気に仕留めるぞ！',
           img: './assets/images/039_img_773e87f1a0.jpg',
           winImg: './assets/images/040_winImg_1a81136aa3.jpg',
           loseImg: './assets/images/041_loseImg_c6648d9c37.jpg'
@@ -5252,13 +5252,14 @@
               {
                 id: 'ev_in_3', role: 'answer', tag: '🧮 4/5', specialBg: true,
                 eventGuest: 'インドの友達・ラジ', eventImg: rajImg,
+                mathCard: `🧮 ${mp.a} × ${mp.b} = ?`,
                 q: `India math quiz! What is ${mp.a} times ${mp.b}?`,
                 jp: `インド式かけ算クイズ！${mp.a} × ${mp.b} はいくつ？`,
                 starter: 'It is ____!',
                 helpers: [String(mp.ans), String(mp.ans + 10), String(mp.ans - 10)],
                 model: `It is ${mp.ans}!`,
-                replyEn: `Bingo! ${mp.a} times ${mp.b} is ${mp.ans}! Watch out for the tiger!`,
-                replyJp: `大正解！${mp.a} × ${mp.b} は ${mp.ans}！この先の森にトラがいるってウワサだよ！`
+                replyEn: `Bingo! ${mp.a} times ${mp.b} is ${mp.ans}! You are a math genius!`,
+                replyJp: `大正解！${mp.a} × ${mp.b} は ${mp.ans}！インド式かけ算もバッチリだね！`
               },
               {
                 id: 'ev_in_4', role: 'ask', tag: '🙋 5/5', specialBg: true,
@@ -5266,11 +5267,99 @@
                 starter: '____ curry do you like?',
                 helpers: ['What', 'What curry'],
                 model: 'What curry do you like?',
-                replyEn: 'Yes, I love curry! Oh—a Bengal tiger is watching from the jungle!',
-                replyJp: 'うん、カレー大好き！……あっ、森の奥からベンガルトラがじっと見ているよ！'
+                replyEn: 'I like chicken curry! Let us eat curry again sometime!',
+                replyJp: 'チキンカレーが大好きだよ！またいつか一緒に本場のカレーを食べようね！'
               }
             ];
             }
+          };
+        }
+        if (step === 21) {
+          const childName = appState.childName || 'Keigo';
+          const curBuddy = getBuddyDisplayName(getBuddyInfo(appState.stamps.length).current, true);
+          const tigerObj = WORLD_ENCOUNTER_DEX.find((w) => w.id === 'enc_tiger');
+          const tigerImg = tigerObj ? tigerObj.img : TEACHER_POSES.happy;
+          return {
+            step: 21,
+            title: '🐯 密林の王者！野生のベンガルトラと出会う！',
+            shortLabel: 'ベンガルトラと出会う',
+            guestName: 'ベンガルトラ',
+            img: tigerImg,
+            flightNote: '緑豊かなスリランカのジャングルで、ネコ科最強クラスのハンター「ベンガルトラ」と出会うスペシャルデー！',
+            buildTurns: () => [
+              {
+                id: 'ev_lk_0', role: 'answer', tag: '🌴 1/5', specialBg: true,
+                q: 'We are in a green jungle! Do you like jungles?',
+                jp: 'スリランカの緑豊かなジャングルに着いたよ！ジャングル探検は好き？',
+                starter: 'Yes, I ____!',
+                helpers: ['do', 'like jungles', 'love nature'],
+                model: 'Yes, I do!',
+                replyEn: 'Shh! Listen… something big is walking through the trees!',
+                replyJp: 'しーっ！聞いて……木々の奥から、なにか大きな生き物の足音が近づいてくるよ！'
+              },
+              {
+                id: 'ev_lk_1', role: 'answer', tag: '🐯 2/5', specialBg: true,
+                eventGuest: 'ベンガルトラ', eventImg: tigerImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇱🇰 スリランカ・ジャングル探検',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '🌿 深いジャングルの奥で…ガサッ！',
+                    en: `Shh, ${childName}! Look between the trees!`,
+                    jp: `エマ先生「しーっ、${childName}くん！「${curBuddy}」もじっと森の奥を見ているよ……！\nすごい迫力の気配がする……そっとのぞいてみよう！」`,
+                    btnText: 'そっと見る 👀'
+                  },
+                  {
+                    tag: '🇱🇰 スリランカ・密林の王者！',
+                    mode: 'guest',
+                    guestImg: tigerImg,
+                    badge: '🐯 野生の『ベンガルトラ』が現れた！！',
+                    en: 'Whoa! A wild Bengal tiger! So strong and fast!',
+                    jp: `ガオォォッ！！美しいしま模様と鋭い目をした、ネコ科最強クラスのハンター『ベンガルトラ』だ！！\nきみたちをじっと見つめているよ。どう感じたか英語で伝えてみよう！`,
+                    btnText: '話してみる！ 🐯'
+                  }
+                ],
+                q: 'A wild Bengal tiger! How does it look?',
+                jp: '本物の野生のベンガルトラだ！どう見える？',
+                starter: 'It looks ____!',
+                helpers: ['very strong', 'so cool', 'fast', 'a little scary'],
+                model: 'It looks very strong!',
+                replyEn: 'Yes! Its jump and claws are super powerful!',
+                replyJp: 'すごいよね！鋭い爪と大ジャンプのパワーは密林で最強クラスなんだ！'
+              },
+              {
+                id: 'ev_lk_2', role: 'answer', tag: '⚡ 3/5', specialBg: true,
+                eventGuest: 'ベンガルトラ', eventImg: tigerImg,
+                q: `It is watching ${curBuddy}! What do you say?`,
+                jp: `ベンガルトラが「${curBuddy}」を見つめているよ！何て声をかける？`,
+                starter: 'You are ____!',
+                helpers: ['so cool', 'very strong', 'amazing', 'fast'],
+                model: 'You are so cool!',
+                replyEn: 'Whoa! It stepped closer and nodded at you!',
+                replyJp: 'おおっ！ベンガルトラが一歩近づいて、きみにうなずいたよ！'
+              },
+              {
+                id: 'ev_lk_3', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                eventGuest: 'ベンガルトラ', eventImg: tigerImg,
+                q: 'The tiger respects your team! What do you want to do?',
+                jp: 'きみたちの強さを認めたみたい！ベンガルトラといっしょに何をしてみたい？',
+                starter: 'I want to ____!',
+                helpers: ['be friends', 'travel together', 'win together', 'run together'],
+                model: 'I want to be friends!',
+                replyEn: 'Awesome! Its golden eyes are shining!',
+                replyJp: 'すごい！ベンガルトラの金色の目がキラキラ光っているよ！'
+              },
+              {
+                id: 'ev_lk_4', role: 'ask', tag: '🙋 5/5', specialBg: true,
+                missionJp: 'エマ先生に「トラは好き？」と英語できいてみよう！',
+                starter: '____ you like tigers?',
+                helpers: ['Do', 'Do you'],
+                model: 'Do you like tigers?',
+                replyEn: 'Yes, I love tigers! Look—it is still watching you from the trees!',
+                replyJp: 'うん、トラ大好き！……あっ、見て！さっきのベンガルトラ、まだこっちをじっと見ているよ……！'
+              }
+            ]
           };
         }
         if (step === 25) {
@@ -9966,29 +10055,9 @@
       function renderTurnSceneClues(turn) {
         const box = $('turn-scene-clues');
         if (!box) return;
-        const cfg = turn && turn.id ? TURN_SCENE_CLUES[turn.id] : null;
-        if (!cfg || !cfg.items || !cfg.items.length) {
-          box.innerHTML = '';
-          box.classList.add('hidden');
-          return;
-        }
+        // Keep scene clues hidden until the user taps the 💡 ヒント button
         box.innerHTML = '';
-        const lbl = document.createElement('span');
-        lbl.className = 'text-[10px] font-black text-amber-800 bg-amber-100 px-2 py-0.5 rounded-full shrink-0';
-        lbl.textContent = cfg.label;
-        box.appendChild(lbl);
-        cfg.items.forEach((it) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-amber-300 text-slate-800 text-[11px] font-extrabold shadow-sm active:scale-95 transition';
-          btn.innerHTML = `<span>${it.icon}</span><span>${it.word}</span><span class="text-[10px] text-slate-500">(${it.ja})</span>`;
-          btn.addEventListener('click', () => {
-            playSfx('tap');
-            speakEnglish(it.word, null, 0.85, 'emma');
-          });
-          box.appendChild(btn);
-        });
-        box.classList.remove('hidden');
+        box.classList.add('hidden');
       }
 
       let activeEventIntroState = null;
@@ -10167,11 +10236,18 @@
 
         const helpersEl = $('helper-cards');
         helpersEl.innerHTML = '';
+        const clueCfg = turn && turn.id ? TURN_SCENE_CLUES[turn.id] : null;
+        const clueItems = (clueCfg && Array.isArray(clueCfg.items)) ? clueCfg.items : [];
         (turn.helpers || []).forEach((word) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'px-4 py-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-extrabold text-lg shadow-sm active:scale-95 transition';
-          btn.textContent = word;
+          btn.className = 'px-4 py-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-extrabold text-lg shadow-sm active:scale-95 transition inline-flex items-center gap-1.5';
+          const matchedClue = clueItems.find((it) => it.word.toLowerCase() === String(word).toLowerCase());
+          if (matchedClue) {
+            btn.innerHTML = `<span>${matchedClue.icon}</span><span>${matchedClue.word}</span><span class="text-xs font-bold text-amber-700">(${matchedClue.ja})</span>`;
+          } else {
+            btn.textContent = word;
+          }
           btn.addEventListener('click', () => {
             unlockSpeech();
             const spokenWord = word.replace(/^\d+\s*\((.+)\)$/, '$1').replace(/（[^）]+）$/, '').trim();
@@ -11410,7 +11486,7 @@
         sometimes: 'ときどき', every: 'まい〜・すべての', yesterday: 'きのう', tomorrow: 'あした',
         today: 'きょう', morning: 'あさ', breakfast: 'あさごはん', lunch: 'ひるごはん',
         dinner: 'ばんごはん', weekend: 'しゅうまつ', school: 'がっこう', subject: 'きょうか（科目）',
-        math: 'さんすう', music: 'おんがく', abacus: 'そろばん', science: 'りか',
+        math: 'さんすう', times: 'かける（×）', quiz: 'クイズ', music: 'おんがく', abacus: 'そろばん', science: 'りか',
         friends: 'ともだち', friend: 'ともだち', family: 'かぞく', partner: 'あいぼう',
         watch: 'みる（観戦する）', watching: 'みている', play: 'する・あそぶ', played: 'あそんだ・やった',
         make: 'つくる', cook: 'りょうりする', cooking: 'りょうり', eat: 'たべる',
@@ -13777,8 +13853,160 @@
               body: `もしもし、${childName}くん！きょうは${curC.jp}へ出発じゃな！\nキミが毎日がんばってるのがうれしくて、さっきから研究室で鼻歌をうたいながら踊っておったら、イスに足をぶつけて「あたた！」となったわい！ガハハ！\nきょうもエマ先生と元気いっぱい英語を話してこいよ！`
             }
           ];
+          const dailyTemplatesAfterIndia = [
+            {
+              title: `🍕 もしもし、ピザ屋さんですか？`,
+              body: `もしもし！Lサイズのチーズピザを1枚……あっ！！\nまちがえた、${childName}くんじゃったか！！すまんすまん！\n朝から頭の中がチーズでいっぱいじゃったわい。${curC.jp}、楽しんでこいよ！`
+            },
+            {
+              title: `🪲 しーっ！動かないでくれ！`,
+              body: `……しーっ！！静かに！いま博士の頭の上に、でっかいカブトムシが止まっておるんじゃ！\nどこから入ってきたのかわからんが、すっごく気に入られたみたいでな……\nわしはもうしばらく石像になるぞ。きょうの${curC.jp}、たのんだぞ……！`
+            },
+            {
+              title: `🤔 博士からの緊急2択！`,
+              body: `緊急会議じゃ、${childName}くん！大事な質問がある！\nもし「空を飛べる力」と「透明人間になれる力」、1つだけもらえるならどっちにする？\n博士は3日間まよってまだ決まらん！きょうの${curC.jp}から帰ったら教えてくれ！`
+            },
+            {
+              title: `🐈 イスを乗っとられた朝`,
+              body: `じつはな、さっきから近所のネコ「ミケ」が博士のイスでぐっすり寝ておってな。\n起こすのがかわいそうだから、わしは今、床に正座して電話しておるんじゃ……足がしびれてきたわい！\n${curC.jp}の旅、ミケにもおみやげ話を聞かせてやってな！`
+            },
+            {
+              title: `🤖 おそうじロボの家出事件`,
+              body: `たいへんじゃ！研究室のロボット掃除機「おそうじ丸」が、わしの右のスリッパだけくわえて旅立ってしまった！\nいま玄関のほうで「ウィーン…」って勝手に出発しようとしておる！\nちょっと追いかけてくるから、${curC.jp}たのしんできてな！待てーっ！`
+            },
+            {
+              title: `🔥 レオからのこっそり電話`,
+              body: `これ、ぜったい内緒じゃぞ。きのうレオから電話が来てな。\n「あいつ今どのへんにいるんだ？……べ、べつに気になってないけど！」って3回も聞いてきたんじゃよ。\nフフッ、いいライバルを持ったな、${childName}くん！`
+            },
+            {
+              title: `🌌 重力が半分になったら…`,
+              body: `ふと思ったんじゃが……もし地球の重力が半分になったら、朝ごはんの納豆がぷかぷか浮いて箸でつかめないんじゃろうか？\n……いや、ただそれだけじゃ！朝からどうでもいい大発見をしてしまったわい！\nよし、気を取り直して${curC.jp}へいってらっしゃい！`
+            },
+            {
+              title: `🍮 エマ先生のヒミツを目撃！`,
+              body: `ヒミツの報告じゃ！エマ先生って、いつもニコニコやさしいじゃろ？\nでもな、きのうプリンを食べるときだけ「……ふむ」って名探偵みたいに真剣な顔をしておったんじゃよ！\n本人にはぜったい内緒じゃぞ！シッ！`
+            },
+            {
+              title: `🧔 博士のヒゲが家出した夢`,
+              body: `いやあ、今朝すっごく変な夢を見てのう……わしのヒゲが勝手に「じゃあ散歩いってくるわ」って歩いて出かけたんじゃ！\nびっくりして起きた瞬間、あわてて顔をさわって確かめたわい。ちゃんとついておった！\nキミはきのう、どんな夢を見た？`
+            },
+            {
+              title: `🌸 花粉じゃよ、花粉！`,
+              body: `ふとカレンダーを見たらな、キミもう${d}カ国目まで来たんだなあ。\n毎朝ちゃんと起きて、えらいなあ……って思ったら、博士ちょっと目がうるっとしたぞ。\n……べ、べつに泣いておらんぞ！花粉じゃよ、花粉！いってらっしゃい！`
+            },
+            {
+              title: `📡 宇宙人からの通信テスト？`,
+              body: `……ザザッ……ワ・レ・ワ・レ・ハ・ハ・カ・セ・ダ……\n……フフッ、ちょっと宇宙人ごっこをしてみただけじゃ。びっくりしたか？\nよし、地球の${curC.jp}へ、きょうも元気に出発じゃ！`
+            },
+            {
+              title: `🍜 カップ麺3分との戦い！`,
+              body: `おっと${childName}くん、ちょうどよかった！いまカップ麺にお湯を入れて2分50秒じゃ！\nあと10秒で食べごろなんじゃが、電話もしたくて……あわわ、あと3秒！\nよし、${curC.jp}いってらっしゃい！わしはフタをあけるぞーっ！`
+            },
+            {
+              title: `☁️ 雲の島に行きたいんじゃが…`,
+              body: `じつは博士も「雲の島」に遊びに行ってみたくてな、きのう長いハシゴを借りてきたんじゃよ！\n……でも3段のぼったところで「あっ、わし高所恐怖症じゃった！」と思い出して降りたわい！\nかわりに${curBuddy}によろしく伝えておいてくれ！`
+            },
+            {
+              title: `🧊 冷蔵庫の前で5分フリーズ`,
+              body: `急になぞなぞじゃ！さっき博士が、冷蔵庫のドアを開けたまま5分間も固まっていた理由はなんでしょう？\n……せいかいは、「何を取りに来たか完全に忘れたから」じゃ！ガハハ！\nキミの頭はスッキリさえとるか？きょうも楽しんでこいよ！`
+            },
+            {
+              title: `🐦 ハトのぽっぽ、カメラ乱入！`,
+              body: `あっ、窓にいつも来るハトの「ぽっぽ」が、きょうはレンズをじーっとのぞきこんでおるぞ！\nほら、ぽっぽ、${childName}くんに「クルックー」って応援してやってくれ！\n……あっ、パンくずを探しに飛んでいったわい。自由じゃなあ！`
+            },
+            {
+              title: `💤 ねむい朝は100点満点！`,
+              body: `おはよう、${childName}くん。朝って、どうしてもお布団から出たくない日もあるよな。\n博士も今朝は3回くらい「あと5分だけ…」ってつぶやいたわい。\nだから、こうして顔をみせてくれただけで、きょうはもう100点満点じゃ！無理せず楽しもうな！`
+            },
+            {
+              title: `🧦 おそうじ丸、続報！`,
+              body: `きのう家出したロボット掃除機「おそうじ丸」の続報じゃ！\nなんと、ソファの下から博士のスリッパだけじゃなく、去年なくした100円玉まで見つけて帰ってきたぞ！\nえらいやつじゃ！きょうは${curC.jp}で、キミもいい発見があるといいな！`
+            },
+            {
+              title: `🦖 もし恐竜がペットだったら`,
+              body: `博士のどうでもいい会議パート2じゃ！もしティラノサウルスをペットにしたら、散歩のリードは何メートルいるんじゃろうな？\nエサ代だけで博士の研究室がつぶれてしまいそうじゃわい！\nやっぱり${curBuddy}がいちばんじゃな！${curC.jp}、楽しんできてな！`
+            },
+            {
+              title: `📸 カメラがさかさま！？`,
+              body: `あれっ！？${childName}くん、なんでキミは天井に逆さまに立っておるんじゃ！？\n……おっと、博士のスマホが上下さかさまじゃったわい！くるっとな！\nふう、びっくりした！きょうの${curC.jp}もバッチリ楽しんでこいよ！`
+            },
+            {
+              title: `🍫 チョコは「1日3粒まで」の約束`,
+              body: `博士は自分と「チョコは1日3粒まで」という大事な約束をしておるんじゃ。\n……きのう、うっかり4粒目を食べそうになって、ミケに「ニャー！（ダメ！）」って止められたわい！\nミケ、意外と厳しいんじゃよ！きょうも元気にいってらっしゃい！`
+            },
+            {
+              title: `🎈 博士のヒミツの特技`,
+              body: `じつは博士、すごい特技があるんじゃ。耳をピクピク動かせるんじゃよ！ほら、見て……\n……って、カメラじゃ小さすぎてぜんぜん見えんな！ガハハ！\nいつか直接あえたら見せてやるぞ！それじゃあ${curC.jp}へ出発じゃ！`
+            },
+            {
+              title: `🎤 カラオケで熱唱した朝`,
+              body: `♪ランララ〜ン、世界はひろい〜……あっ！！通話がつながっておったか！！\nいまの博士の即興ソング、聞いておらんかったよな！？なっ！？\nコホン……えーと、きょうの${curC.jp}も元気いっぱいでいってらっしゃい！`
+            },
+            {
+              title: `🍞 トーストのバターが裏返し`,
+              body: `今朝な、焼きたてトーストをお皿から落としてしまってな……\n「たのむ！バターのぬってない方よ下になれ！」って祈ったんじゃが、見事にバターの面から着地したわい。\n……人生そんな日もあるよな！でもキミの顔を見たら元気出たぞ！`
+            },
+            {
+              title: `🔍 博士のメモが読めない事件`,
+              body: `こないだ「ぜったい忘れないように！」って書いた博士のメモが出てきたんじゃが……\n字がきたなすぎて、自分でも「タコ焼き」なのか「たから島」なのか読めんのじゃ！\nキミはきれいな字でノートを書けよ！じゃあ${curC.jp}、楽しんできてな！`
+            },
+            {
+              title: `🦉 シロフクロウのうわさ`,
+              body: `さっき空を見上げたら、真っ白な羽根が1枚ひらひら〜っと落ちてきたんじゃ。\nもしかして、エマ先生の相棒が空の上から見守ってくれておるのかのう？\nなんだかいいことが起きそうな朝じゃな！${curC.jp}へいってらっしゃい！`
+            },
+            {
+              title: `🎲 究極の2択・ごはん編！`,
+              body: `さあ、きょうの2択じゃ！「1年間ずっとカレーだけ」か、「1年間ずっとラーメンだけ」ならどっち？\n博士は「カレーラーメンにすれば両方いける！」とひらめいたんじゃが、それは反則かのう？\n${curC.jp}の美味しいものもチェックしてこいよ！`
+            },
+            {
+              title: `🧴 寝ぼけてハンドソープ！？`,
+              body: `危なかったぞ……今朝ねぼけて歯みがき粉のかわりに、ハンドソープを歯ブラシに出しそうになったわい！\nギリギリで「いい匂いすぎるぞ！？」って気づいてセーフじゃ！\n朝のぼーっと時間には気をつけようのう！よし、${curC.jp}へ出発じゃ！`
+            },
+            {
+              title: `🌟 博士がいちばんうれしいこと`,
+              body: `いろんな研究をしてきたけどな、博士がいちばんうれしいのは「${childName}くんが今日も元気そうだな」ってわかる瞬間なんじゃよ。\n英語がうまく言える日も、ちょっと詰まる日も、ぜんぶ宝物じゃ。\nきょうの${curC.jp}も、キミらしく楽しんでこいよ！`
+            },
+            {
+              title: `🐈 ミケと博士のにらめっこ`,
+              body: `さっきミケと「にらめっこ」で本気勝負をしたんじゃ！\n博士が渾身の変顔をしたら、ミケは3秒くらい真顔で見つめたあと、すたすた帰っていったわい……負けた気がするぞ！\nキミはエマ先生と笑顔で話してこいよ！`
+            },
+            {
+              title: `🛸 UFOを見た！？……と思ったら`,
+              body: `おおっ！きのうの夜、空にピカピカ光る丸いものが浮いておってな！「ついにUFO発見か！？」と大さわぎしたんじゃ！\n……よく見たら、近所のマンションのアンテナの赤いランプじゃったわい！ガハハ！\n思いこみってこわいな！きょうも${curC.jp}で新しい発見をしてこいよ！`
+            },
+            {
+              title: `🧦 伝説の「かたっぽ靴下」の謎`,
+              body: `世界七不思議のひとつじゃ……洗濯機に入れるときは2枚そろっておるのに、なぜかくつ下は片方だけ消えるんじゃよ！\nきっと靴下たちも、こっそり世界旅行に出かけておるんじゃろうな！\nキミの靴下は両方そろっておるか？よし、${curC.jp}へいってらっしゃい！`
+            },
+            {
+              title: `🍎 リンゴの皮むき世界記録？`,
+              body: `今朝リンゴの皮をむいておったら、なんと一度も切れずにずーっと1本につながったんじゃ！\nうれしくて「見てくれー！」って叫びたかったが、部屋にだれもおらんかったからキミに報告じゃ！\nよし、いい朝じゃな！${curC.jp}も楽しくいこう！`
+            },
+            {
+              title: `⏱️ 3秒だけの超スピード電話！`,
+              body: `よし、きょうは世界最短のビデオ通話に挑戦じゃ！\n「おはよう！${curC.jp}楽しんでな！応援しとるぞ！」\n……はい、ストップウォッチ終了！どうじゃ、スッキリしてええじゃろ？ガハハ！`
+            },
+            {
+              title: `🌧️ 雨の日の博士のひみつ`,
+              body: `雨の日とか寒い朝って、ちょっとテンション下がるよな。\nそういうとき博士はな、わざと「よっしゃあ！冒険日和だぜ！」って声に出してみるんじゃ。すると不思議とちょっと楽しくなるぞ！\nきょうの${curC.jp}も、冒険日和じゃ！`
+            },
+            {
+              title: `🍰 もし雲が食べられたら`,
+              body: `空の上を飛ぶたび思うんじゃが……あのフワフワの雲って、もし食べられたらわたあめ味なのか、生クリーム味なのかのう？\n博士は「ほんのりバニラ味」に1票じゃ！\n${curBuddy}にも聞いてみてくれ！きょうの${curC.jp}、楽しんできてな！`
+            },
+            {
+              title: `📣 博士からの手紙のかわりに`,
+              body: `たまにはマジメなことも言おうかのう。\n毎日ちょっとずつ続けるって、大人でもむずかしいすごいことなんじゃぞ。\nそれをコツコツやってる${childName}くんのこと、博士はほんとうに尊敬しておるぞ！きょうも胸をはっていってらっしゃい！`
+            }
+          ];
           const nonMilestoneIdx = Array.from({ length: d }, (_, i) => i + 1).filter((x) => !milestoneDays.has(x)).length - 1;
-          const tpl = dailyTemplates[nonMilestoneIdx % dailyTemplates.length];
+          let tpl;
+          if (d >= 20) {
+            const afterIndiaIdx = Array.from({ length: d - 19 }, (_, i) => i + 20).filter((x) => !milestoneDays.has(x)).length - 1;
+            tpl = dailyTemplatesAfterIndia[afterIndiaIdx % dailyTemplatesAfterIndia.length];
+          } else {
+            tpl = dailyTemplates[nonMilestoneIdx % dailyTemplates.length];
+          }
           milestones.push({
             id: `call_day_${d}`,
             minDay: (d === maxMorningDay && !doneToday) ? days : d,
