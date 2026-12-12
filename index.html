@@ -3340,12 +3340,13 @@
           </div>
         </div>
 
-        <!-- Tactile 3D Storybook 4-Tab Switcher -->
-        <div class="grid grid-cols-4 gap-1.5 bg-gradient-to-b from-[#F5E8CC] to-[#ECDCB8] px-2 py-1.5 border-b-2 border-[#D8BE8F] shrink-0">
-          <button id="btn-farm-tab-field" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[11px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
-          <button id="btn-farm-tab-cook" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
-          <button id="btn-farm-tab-recipes" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipes</button>
-          <button id="btn-farm-tab-shop" type="button" class="py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🛒 Shop</button>
+        <!-- Tactile 3D Storybook 5-Tab Switcher -->
+        <div class="grid grid-cols-5 gap-1 bg-gradient-to-b from-[#F5E8CC] to-[#ECDCB8] px-1.5 py-1.5 border-b-2 border-[#D8BE8F] shrink-0">
+          <button id="btn-farm-tab-field" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[10px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
+          <button id="btn-farm-tab-cook" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
+          <button id="btn-farm-tab-recipes" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipe</button>
+          <button id="btn-farm-tab-shop" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🛒 Shop</button>
+          <button id="btn-farm-tab-friends" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🐾 Friends</button>
         </div>
 
         <!-- Main Scroll-Safe Body -->
@@ -3669,6 +3670,18 @@
               </div>
               <div id="farm-shop-buy-grid" class="grid grid-cols-2 md:grid-cols-3 gap-2"></div>
             </div>
+          </div>
+
+          <!-- TAB 5: Friends (Individual 0-100 Friendship Gauge & MAX Souvenirs) -->
+          <div id="farm-panel-friends" class="hidden p-2.5 md:p-4 space-y-2.5">
+            <div class="rounded-2xl bg-gradient-to-r from-[#FFFDF7] via-[#FFF6E0] to-[#FFFDF7] border-2 border-[#DEC08B] px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
+              <div class="min-w-0">
+                <p class="text-xs font-black text-[#5C3A1D]">🐾 なかよしステータス</p>
+                <p class="text-[10px] font-bold text-[#8A623B]">MAX(100)になると ときどき島でおみやげを拾ってきてくれるよ！</p>
+              </div>
+              <span id="farm-friends-max-pill" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black whitespace-nowrap shrink-0">👑 0 MAX</span>
+            </div>
+            <div id="farm-friends-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
           </div>
         </div>
       </div>
@@ -8335,6 +8348,8 @@
           discoveredRecipes,
           cookedCount: typeof raw.cookedCount === 'number' && raw.cookedCount >= 0 ? Math.floor(raw.cookedCount) : 0,
           friendship: typeof raw.friendship === 'number' && raw.friendship >= 0 ? Math.floor(raw.friendship) : 0,
+          companionFriendship: (raw.companionFriendship && typeof raw.companionFriendship === 'object') ? { ...raw.companionFriendship } : {},
+          companionGifts: (raw.companionGifts && typeof raw.companionGifts === 'object') ? { ...raw.companionGifts } : {},
           pettedDates: normalizeDateMap(raw.pettedDates),
           animalCollectedDates: normalizeDateMap(raw.animalCollectedDates),
           fedCompanionDates: normalizeDateMap(raw.fedCompanionDates),
@@ -21036,6 +21051,228 @@
         updateHomeFarmBadge();
       }
 
+      const FARM_FRIENDSHIP_MAX = 100;
+
+      function addDaysToDateKey(dateKey, days) {
+        const parts = String(dateKey || '').split('-').map(Number);
+        const d = (parts.length === 3 && !parts.some(isNaN))
+          ? new Date(parts[0], parts[1] - 1, parts[2])
+          : new Date();
+        d.setDate(d.getDate() + days);
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function getCompanionFriendship(fsObj, compId) {
+        const fs = fsObj || getFarmState();
+        if (!fs.companionFriendship || typeof fs.companionFriendship !== 'object') fs.companionFriendship = {};
+        const val = Math.floor(Number(fs.companionFriendship[compId] || 0));
+        return Math.max(0, Math.min(FARM_FRIENDSHIP_MAX, isNaN(val) ? 0 : val));
+      }
+
+      function addCompanionFriendship(fsObj, compId, delta) {
+        const fs = fsObj || getFarmState();
+        if (!fs.companionFriendship || typeof fs.companionFriendship !== 'object') fs.companionFriendship = {};
+        if (!fs.companionGifts || typeof fs.companionGifts !== 'object') fs.companionGifts = {};
+        const prev = getCompanionFriendship(fs, compId);
+        const next = Math.min(FARM_FRIENDSHIP_MAX, prev + Math.max(0, Math.floor(delta || 0)));
+        fs.companionFriendship[compId] = next;
+        fs.friendship = (fs.friendship || 0) + Math.max(0, Math.floor(delta || 0));
+        const hitMaxNow = (prev < FARM_FRIENDSHIP_MAX && next >= FARM_FRIENDSHIP_MAX);
+        if (hitMaxNow && !fs.companionGifts[compId]) {
+          const today = getTodayKey();
+          const waitDays = 7 + Math.floor(Math.random() * 8); // 7-14 days
+          fs.companionGifts[compId] = { nextDate: addDaysToDateKey(today, waitDays), pendingGift: null };
+        }
+        return { prev, next, hitMaxNow };
+      }
+
+      function addAllCompanionsFriendship(fsObj, delta) {
+        const fs = fsObj || getFarmState();
+        const comps = typeof getFarmCompanionsList === 'function' ? getFarmCompanionsList() : [{ id: 'buddy' }];
+        comps.forEach((c) => {
+          if (!fs.companionFriendship || typeof fs.companionFriendship !== 'object') fs.companionFriendship = {};
+          if (!fs.companionGifts || typeof fs.companionGifts !== 'object') fs.companionGifts = {};
+          const prev = getCompanionFriendship(fs, c.id);
+          const next = Math.min(FARM_FRIENDSHIP_MAX, prev + Math.max(0, Math.floor(delta || 0)));
+          fs.companionFriendship[c.id] = next;
+          if (prev < FARM_FRIENDSHIP_MAX && next >= FARM_FRIENDSHIP_MAX && !fs.companionGifts[c.id]) {
+            const waitDays = 7 + Math.floor(Math.random() * 8);
+            fs.companionGifts[c.id] = { nextDate: addDaysToDateKey(getTodayKey(), waitDays), pendingGift: null };
+          }
+        });
+        fs.friendship = (fs.friendship || 0) + Math.max(0, Math.floor(delta || 0));
+      }
+
+      function pickCompanionSouvenir(fs) {
+        const r = Math.random();
+        if (r < 0.22) {
+          return { kind: 'coins', count: 1, icon: '🪙', label: 'コイン 1まい', enLine: 'I found a shiny coin for you!' };
+        } else if (r < 0.40) {
+          return { kind: 'coins', count: 5, icon: '🪙', label: 'コイン 5まい', enLine: 'Look! I found five coins!' };
+        } else if (r < 0.52) {
+          return { kind: 'coins', count: 30, icon: '💰', label: 'コイン 30まい', enLine: 'Lucky! I found thirty coins!' };
+        } else if (r < 0.72) {
+          const unlocked = typeof getUnlockedFarmCrops === 'function' ? getUnlockedFarmCrops() : FARM_CROPS.slice(0, 6);
+          const crop = unlocked[Math.floor(Math.random() * unlocked.length)] || FARM_CROPS[0];
+          return { kind: 'item', id: crop.id, count: 1, icon: crop.icon, label: `${crop.name} 1コ`, enLine: `I found a fresh ${crop.name}!` };
+        } else if (r < 0.90) {
+          const fishIds = ['fish_sardine', 'fish_mackerel', 'fish_shrimp', 'fish_clam', 'fish_saury', 'fish_squid', 'fish_crab', 'fish_bream'];
+          const fid = fishIds[Math.floor(Math.random() * fishIds.length)];
+          const fObj = (typeof FARM_FISH_CATALOG !== 'undefined' && FARM_FISH_CATALOG.find((x) => x.id === fid)) || { id: 'fish_sardine', icon: '🐟', enName: 'Sardine', jpName: 'イワシ' };
+          return { kind: 'item', id: fObj.id, count: 1, icon: fObj.icon, label: `${fObj.jpName} 1ぴき`, enLine: `I caught a ${fObj.enName} for you!` };
+        } else {
+          const flowerIds = ['flowers_red', 'flowers_yellow', 'flowers_blue', 'flowers_pink', 'flowers_white', 'flowers'];
+          const avail = flowerIds.filter((did) => getOwnedDecorCount(fs, did) < getDecorMaxCount(did));
+          if (avail.length > 0) {
+            const did = avail[Math.floor(Math.random() * avail.length)];
+            const dObj = FARM_DECORATIONS.find((d) => d.id === did) || { id: did, icon: '🌼', name: 'Flowers' };
+            return { kind: 'decor', id: dObj.id, count: 1, icon: dObj.icon, label: `かざり「${dObj.name}」`, enLine: 'I picked pretty flowers for our island!' };
+          }
+          return { kind: 'coins', count: 25, icon: '🪙', label: 'コイン 25まい', enLine: 'Here is a special gift for you!' };
+        }
+      }
+
+      function refreshCompanionSouvenirs(fsObj) {
+        const fs = fsObj || getFarmState();
+        if (!fs.companionGifts || typeof fs.companionGifts !== 'object') fs.companionGifts = {};
+        const today = getTodayKey();
+        const comps = typeof getFarmCompanionsList === 'function' ? getFarmCompanionsList() : [];
+        let changed = false;
+        comps.forEach((c) => {
+          if (getCompanionFriendship(fs, c.id) < FARM_FRIENDSHIP_MAX) return;
+          let rec = fs.companionGifts[c.id];
+          if (!rec || typeof rec !== 'object') {
+            const waitDays = 7 + Math.floor(Math.random() * 8);
+            rec = { nextDate: addDaysToDateKey(today, waitDays), pendingGift: null };
+            fs.companionGifts[c.id] = rec;
+            changed = true;
+          }
+          if (!rec.pendingGift && rec.nextDate && today >= rec.nextDate) {
+            rec.pendingGift = pickCompanionSouvenir(fs);
+            changed = true;
+          }
+        });
+        if (changed) saveState();
+      }
+
+      function getPendingCompanionGift(fsObj, compId) {
+        const fs = fsObj || getFarmState();
+        return (fs.companionGifts && fs.companionGifts[compId] && fs.companionGifts[compId].pendingGift) || null;
+      }
+
+      function claimCompanionSouvenir(compId, compName) {
+        const fs = getFarmState();
+        const gift = getPendingCompanionGift(fs, compId);
+        if (!gift) return null;
+        if (gift.kind === 'coins') {
+          fs.coins = (fs.coins || 0) + (gift.count || 1);
+        } else if (gift.kind === 'item' && gift.id) {
+          if (!fs.inventory || typeof fs.inventory !== 'object') fs.inventory = {};
+          fs.inventory[gift.id] = Number(fs.inventory[gift.id] || 0) + (gift.count || 1);
+        } else if (gift.kind === 'decor' && gift.id) {
+          if (!fs.purchasedDecors || typeof fs.purchasedDecors !== 'object') fs.purchasedDecors = {};
+          const cur = getOwnedDecorCount(fs, gift.id);
+          const maxC = getDecorMaxCount(gift.id);
+          if (cur < maxC) {
+            fs.purchasedDecors[gift.id] = cur + 1;
+          } else {
+            fs.coins = (fs.coins || 0) + 25;
+          }
+        }
+        const waitDays = 7 + Math.floor(Math.random() * 8); // 7-14 days until next souvenir
+        fs.companionGifts[compId] = {
+          nextDate: addDaysToDateKey(getTodayKey(), waitDays),
+          pendingGift: null
+        };
+        saveState();
+        playFarmSfx('coin');
+        if (typeof confetti === 'function') {
+          try { confetti({ particleCount: 40, spread: 65, origin: { y: 0.5 } }); } catch (_) {}
+        }
+        if (typeof speakEnglish === 'function' && gift.enLine) speakEnglish(gift.enLine);
+        const msg = `🎁 ${compName}からおみやげ！${gift.icon} ${gift.label} をもらったよ！`;
+        setFarmBubble(msg);
+        renderWorldFarm();
+        return msg;
+      }
+
+      function renderFarmFriends() {
+        const grid = $('farm-friends-grid');
+        if (!grid) return;
+        const fs = getFarmState();
+        refreshCompanionSouvenirs(fs);
+        const today = getTodayKey();
+        const comps = getFarmCompanionsList();
+        const reqMap = ensureDailyFarmRequests();
+        let maxCnt = 0;
+        grid.innerHTML = '';
+
+        comps.forEach((c) => {
+          const score = getCompanionFriendship(fs, c.id);
+          const isMax = score >= FARM_FRIENDSHIP_MAX;
+          if (isMax) maxCnt += 1;
+          const pct = Math.round((score / FARM_FRIENDSHIP_MAX) * 100);
+          const petted = fs.pettedDates && fs.pettedDates[c.id] === today;
+          const fed = fs.fedCompanionDates && fs.fedCompanionDates[c.id] === today;
+          const req = reqMap[c.id];
+          const gift = getPendingCompanionGift(fs, c.id);
+
+          const card = document.createElement('div');
+          card.className = isMax
+            ? 'rounded-2xl bg-gradient-to-br from-[#FFFDF7] via-[#FFF6D6] to-[#FEF0C3] border-2 border-amber-400 p-3 space-y-2 shadow-md'
+            : 'rounded-2xl bg-[#FFFDF8] border-2 border-[#DFC496] p-3 space-y-2 shadow-sm';
+
+          const avatarHtml = c.img
+            ? `<img src="${c.img}" alt="${c.name}" class="w-12 h-12 rounded-2xl object-cover border-2 ${isMax ? 'border-amber-400' : 'border-[#DFC496]'} bg-amber-50 shrink-0 shadow-sm" />`
+            : `<div class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-[#DFC496] flex items-center justify-center text-2xl shrink-0">🐾</div>`;
+
+          card.innerHTML = `
+            <div class="flex items-center gap-2.5">
+              ${avatarHtml}
+              <div class="min-w-0 flex-1 space-y-1">
+                <div class="flex items-center justify-between gap-1.5">
+                  <p class="text-xs font-black text-[#4A2E19] truncate">${c.name}</p>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap shrink-0 ${isMax ? 'bg-amber-400 text-amber-950 shadow-sm' : 'bg-rose-100 text-rose-700'}">
+                    ${isMax ? '👑 MAX' : `❤️ ${score} / ${FARM_FRIENDSHIP_MAX}`}
+                  </span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-[#EFE2C6] border border-[#D8BE8F] overflow-hidden shadow-inner">
+                  <div class="h-full rounded-full transition-all duration-500 ${isMax ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400' : 'bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400'}" style="width:${pct}%;"></div>
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
+              <span class="px-2 py-0.5 rounded-full border ${petted ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">✋ なでなで ${petted ? '済' : 'まだ'}</span>
+              <span class="px-2 py-0.5 rounded-full border ${fed ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">🍽️ ごはん ${fed ? '済' : 'まだ'}</span>
+              ${req && !fed ? `<button type="button" class="farm-friend-req-btn px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-900 active:scale-95 transition">${req.icon} "${req.en}" 🔊</button>` : ''}
+            </div>
+            ${gift ? `<button type="button" class="farm-friend-gift-btn w-full py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white text-xs font-black shadow-md border-b-[3px] border-rose-700 active:translate-y-[1px] transition">🎁 おみやげをもらう！（${gift.icon}）</button>` : (isMax ? '<p class="text-[10px] font-extrabold text-amber-800 bg-amber-100/70 rounded-xl px-2.5 py-1 text-center">✨ なかよしMAX！島でおみやげを探してるよ</p>' : '')}
+          `;
+
+          const reqBtn = card.querySelector('.farm-friend-req-btn');
+          if (reqBtn && req) {
+            reqBtn.addEventListener('click', () => {
+              playSfx('tap');
+              if (typeof speakEnglish === 'function') speakEnglish(req.en);
+            });
+          }
+          const giftBtn = card.querySelector('.farm-friend-gift-btn');
+          if (giftBtn) {
+            giftBtn.addEventListener('click', () => {
+              claimCompanionSouvenir(c.id, c.name);
+            });
+          }
+          grid.appendChild(card);
+        });
+
+        if ($('farm-friends-max-pill')) {
+          $('farm-friends-max-pill').textContent = `👑 ${maxCnt} / ${comps.length} MAX`;
+        }
+      }
+
       function petFarmCompanion(compId, compName, x, y) {
         pauseFarmCompanionMotion(compId, 2800);
         const fs = getFarmState();
@@ -21057,7 +21294,7 @@
         }
         const prevHearts = fs.friendship;
         fs.pettedDates[compId] = today;
-        fs.friendship += 1;
+        addCompanionFriendship(fs, compId, 1);
         saveState();
         playFarmSfx('pet');
         const milestoneMsg = checkFarmFriendshipMilestones(prevHearts, fs.friendship, compName);
@@ -21572,7 +21809,13 @@
         }
         if ($('farm-modal-title')) $('farm-modal-title').textContent = `${buddyName}の雲の島`;
         if ($('farm-coin-pill')) $('farm-coin-pill').textContent = `🪙 ${fs.coins || 0}`;
+        refreshCompanionSouvenirs(fs);
         if ($('farm-heart-pill')) $('farm-heart-pill').textContent = `❤️ ${fs.friendship}`;
+        const fTabBtn = $('btn-farm-tab-friends');
+        if (fTabBtn) {
+          const hasGift = getFarmCompanionsList().some((c) => Boolean(getPendingCompanionGift(fs, c.id)));
+          fTabBtn.textContent = hasGift ? '🎁 Friends' : '🐾 Friends';
+        }
         const unlockedRecipes = getUnlockedFarmRecipes();
         const normalRecipes = unlockedRecipes.filter((r) => !r.secret);
         const normalFoundCount = normalRecipes.filter((r) => fs.discoveredRecipes.includes(r.id)).length;
@@ -23115,10 +23358,10 @@
         const dish = fs.cookedDishes.splice(dishIdx, 1)[0];
         const req = getCompanionDailyRequest(comp.id);
         const isSuperHappy = doesDishMatchRequest(dish, req);
-        const totalHearts = dish.hearts + (isSuperHappy ? 2 : 0);
+        const totalHearts = isSuperHappy ? 15 : 10;
         const prevHearts = fs.friendship;
         fs.fedCompanionDates[comp.id] = today;
-        fs.friendship += totalHearts;
+        const cfRes = addCompanionFriendship(fs, comp.id, totalHearts);
         saveState();
         const milestoneInfo = checkFarmFriendshipMilestoneInfo(prevHearts, fs.friendship, comp.name);
         const serveText = milestoneInfo.msg || (isSuperHappy
@@ -24309,6 +24552,7 @@
         if (activeFarmTab === 'field') renderFarmField();
         else if (activeFarmTab === 'cook') renderFarmCook();
         else if (activeFarmTab === 'shop') renderFarmShop();
+        else if (activeFarmTab === 'friends') renderFarmFriends();
         else renderFarmRecipes();
       }
 
@@ -24318,7 +24562,8 @@
           { id: 'field',   btn: 'btn-farm-tab-field',   panel: 'farm-panel-field' },
           { id: 'cook',    btn: 'btn-farm-tab-cook',    panel: 'farm-panel-cook' },
           { id: 'recipes', btn: 'btn-farm-tab-recipes', panel: 'farm-panel-recipes' },
-          { id: 'shop',    btn: 'btn-farm-tab-shop',    panel: 'farm-panel-shop' }
+          { id: 'shop',    btn: 'btn-farm-tab-shop',    panel: 'farm-panel-shop' },
+          { id: 'friends', btn: 'btn-farm-tab-friends', panel: 'farm-panel-friends' }
         ];
         tabs.forEach((t) => {
           const isAct = t.id === tabName;
@@ -24326,8 +24571,8 @@
           const p = $(t.panel);
           if (b) {
             b.className = isAct
-              ? 'py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[11px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap'
-              : 'py-1.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[11px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap';
+              ? 'relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[10px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap'
+              : 'relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap';
           }
           if (p) p.classList.toggle('hidden', !isAct);
         });
@@ -24652,6 +24897,7 @@
       if ($('btn-farm-tab-cook')) $('btn-farm-tab-cook').addEventListener('click', () => { playSfx('tap'); if (typeof speakEnglish === 'function') speakEnglish('Cook'); setFarmTab('cook'); });
       if ($('btn-farm-tab-recipes')) $('btn-farm-tab-recipes').addEventListener('click', () => { playSfx('tap'); if (typeof speakEnglish === 'function') speakEnglish('Recipes'); setFarmTab('recipes'); });
       if ($('btn-farm-tab-shop')) $('btn-farm-tab-shop').addEventListener('click', () => { playSfx('tap'); if (typeof speakEnglish === 'function') speakEnglish('Shop'); setFarmTab('shop'); });
+      if ($('btn-farm-tab-friends')) $('btn-farm-tab-friends').addEventListener('click', () => { playSfx('tap'); if (typeof speakEnglish === 'function') speakEnglish('Friends'); setFarmTab('friends'); });
       if ($('btn-farm-shop-sell')) $('btn-farm-shop-sell').addEventListener('click', () => { playSfx('tap'); if (typeof speakEnglish === 'function') speakEnglish('Sell'); setFarmShopSubTab('sell'); });
       if ($('btn-farm-shop-buy')) $('btn-farm-shop-buy').addEventListener('click', () => { playSfx('tap'); if (typeof speakEnglish === 'function') speakEnglish('Buy'); setFarmShopSubTab('buy'); });
       if ($('btn-farm-shop-go-decor')) $('btn-farm-shop-go-decor').addEventListener('click', () => {
@@ -25667,8 +25913,8 @@
           if (!fs.stroll25d || typeof fs.stroll25d !== 'object') fs.stroll25d = { playedDate: '', bestScore: 0, guideSeen: true };
           if (firstTimeToday) {
             fs.stroll25d.playedDate = today;
-            fs.coins = (fs.coins || 0) + 25;
-            fs.friendship = (fs.friendship || 0) + 1;
+            if (typeof addAllCompanionsFriendship === 'function') addAllCompanionsFriendship(fs, 1);
+            else fs.friendship = (fs.friendship || 0) + 1;
           }
           if (isNewBest) {
             fs.stroll25d.bestScore = st.score;
@@ -25679,7 +25925,7 @@
           $('stroll-game-progress').textContent = `${goal} / ${goal} ✨`;
           $('stroll-game-score-tag').textContent = `Score ${st.score}`;
           $('stroll-game-feedback').textContent = firstTimeToday
-            ? `やったー！${buddyName}とあそんで ＋25🪙＆なかよし＋1❤️！`
+            ? `やったー！${buddyName}とあそんで なかよし＋1❤️！`
             : (isNewBest ? `🏆 ハイスコアこうしん！反射マスターだ！` : `ナイス反射！もっと高得点めざして もう1回あそべるよ！`);
           $('btn-stroll-game-done').classList.remove('hidden');
           $('btn-stroll-game-retry').classList.remove('hidden');
@@ -30474,8 +30720,8 @@
           if (firstTimeToday) {
             if (!fs.stroll25d) fs.stroll25d = { playedDate: '', bestScore: 0, guideSeen: false };
             fs.stroll25d.playedDate = today;
-            fs.coins = (fs.coins || 0) + 25;
-            fs.friendship = (fs.friendship || 0) + 1;
+            if (typeof addAllCompanionsFriendship === 'function') addAllCompanionsFriendship(fs, 1);
+            else fs.friendship = (fs.friendship || 0) + 1;
             saveState();
           }
           c.joyTimer = 135;
@@ -30484,29 +30730,38 @@
           if (typeof speakEnglish === 'function' && sp && sp.enGreet) speakEnglish(sp.enGreet);
           updateStrollUI();
           const winMsg = firstTimeToday
-            ? `🐾 ${c.name} と「${sp.short}」でおさんぽ！＋25🪙＆なかよし＋1❤️`
+            ? `🐾 ${c.name} と「${sp.short}」でおさんぽ！なかよし＋1❤️`
             : `✨ ${c.name} と「${sp.short}」でのんびりおさんぽしたよ！`;
           show25DToast(winMsg);
           if (typeof setFarmBubble === 'function') setFarmBubble(winMsg);
           if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
         } else if (activeFarmTarget.kind === 'buddy') {
           const c = activeFarmTarget.item;
-          if (bag.clover > 0) {
+          const compsList = typeof getFarmCompanionsList === 'function' ? getFarmCompanionsList() : [];
+          const matched = compsList[c.compIdx] || compsList[0] || { id: 'buddy', name: c.name };
+          const pendingGift = typeof getPendingCompanionGift === 'function' ? getPendingCompanionGift(getFarmState(), matched.id) : null;
+          if (pendingGift && typeof claimCompanionSouvenir === 'function') {
+            const gMsg = claimCompanionSouvenir(matched.id, matched.name || c.name);
+            c.joyTimer = 120;
+            spawnHeartBurst(c.x, getTerrainY(c.x, c.z), c.z);
+            playChime([523, 659, 784, 1046, 1318]);
+            if (gMsg) show25DToast(gMsg);
+          } else if (bag.clover > 0) {
             const fs = ensureTodaySecretsState();
             fs.foundSecrets25d.clovers = Math.max(0, (fs.foundSecrets25d.clovers || 0) - 1);
-            fs.friendship = (fs.friendship || 0) + 1;
+            if (typeof addCompanionFriendship === 'function') addCompanionFriendship(fs, matched.id, 3);
+            else fs.friendship = (fs.friendship || 0) + 3;
             saveState();
             updateBagUI();
+            if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
             c.joyTimer = 110;
             spawnHeartBurst(c.x, getTerrainY(c.x, c.z), c.z);
             playChime([523, 659, 784, 1046, 1318]);
             if (typeof speakEnglish === 'function') speakEnglish('Thank you! Lucky clover!');
-            const gMsg = `💖 ${c.name}に クローバーを あげたよ！なかよし ＋1❤️`;
+            const gMsg = `💖 ${matched.name || c.name}に クローバーを あげたよ！なかよし ＋3❤️`;
             show25DToast(gMsg);
             if (typeof setFarmBubble === 'function') setFarmBubble(gMsg);
           } else {
-            const compsList = typeof getFarmCompanionsList === 'function' ? getFarmCompanionsList() : [];
-            const matched = compsList[c.compIdx] || compsList[0] || { id: 'buddy', name: c.name };
             if (typeof petFarmCompanion === 'function') {
               petFarmCompanion(matched.id, matched.name || c.name, 520, 360);
             }
@@ -31453,8 +31708,8 @@
           let bonus = false;
           if (tagGame.score >= 1 && fs.tag25d.playedDate !== today) {
             fs.tag25d.playedDate = today;
-            fs.coins = (fs.coins || 0) + 15;
-            fs.friendship = (fs.friendship || 0) + 1;
+            if (typeof addAllCompanionsFriendship === 'function') addAllCompanionsFriendship(fs, 1);
+            else fs.friendship = (fs.friendship || 0) + 1;
             bonus = true;
           }
           saveState();
@@ -31505,8 +31760,7 @@
 
             const chips = [];
             if (bonus) {
-              chips.push('<span class="f25-tagres-chip coin"><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/><circle cx="12" cy="12" r="6.2" fill="#fde68a"/></svg>+15</span>');
-              chips.push('<span class="f25-tagres-chip heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e11d48" aria-hidden="true"><path d="M12 20.4s-7.5-4.8-9.5-9.2C1 7.8 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 5.8 3.3 4.3 6.7-2 4.4-9.5 9.2-9.5 9.2z"/></svg>+1</span>');
+              chips.push('<span class="f25-tagres-chip heart"><svg width="12" height="12" viewBox="0 0 24 24" fill="#e11d48" aria-hidden="true"><path d="M12 20.4s-7.5-4.8-9.5-9.2C1 7.8 3.2 4.5 6.8 4.5c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.6 0 5.8 3.3 4.3 6.7-2 4.4-9.5 9.2-9.5 9.2z"/></svg>みんな+1</span>');
             }
             const bestCount = fs.tag25d.bestTags || 0;
             chips.push(`<span class="f25-tagres-chip best"><svg width="11" height="11" viewBox="0 0 24 24" fill="#d97706" aria-hidden="true"><path d="M3 18h18v2H3v-2zm0-2L5 7l4.5 4L12 5l2.5 6L19 7l2 9H3z"/></svg>BEST ${bestCount}回</span>`);
@@ -31962,8 +32216,8 @@
           let bonus = false;
           if (fs.hideSeek25d.playedDate !== today) {
             fs.hideSeek25d.playedDate = today;
-            fs.coins = (fs.coins || 0) + 20;
-            fs.friendship = (fs.friendship || 0) + 1;
+            if (typeof addAllCompanionsFriendship === 'function') addAllCompanionsFriendship(fs, 1);
+            else fs.friendship = (fs.friendship || 0) + 1;
             bonus = true;
           }
           saveState();
@@ -31971,7 +32225,7 @@
           playChime([523, 659, 784, 1046, 1318]);
           if (typeof speakEnglish === 'function') speakEnglish('You found everyone! Amazing!');
           const msg = bonus
-            ? '🎉 Found Everyone! Daily Bonus +20🪙 & ❤️+1!'
+            ? '🎉 Found Everyone! みんなのなかよし ❤️+1!'
             : '🎉 Found Everyone! Hide & Seek Master!';
           show25DToast(msg);
           if (typeof setFarmBubble === 'function') setFarmBubble(msg);
@@ -33112,7 +33366,12 @@
               ? `🎮 Play Again! (${activeFarmTarget.item.name})`
               : `🎮 Play! (${activeFarmTarget.item.name}とあそぶ)`;
           } else if (activeFarmTarget.kind === 'buddy') {
-            if (bag.clover > 0) {
+            const compsList = typeof getFarmCompanionsList === 'function' ? getFarmCompanionsList() : [];
+            const matched = compsList[activeFarmTarget.item.compIdx] || compsList[0] || { id: 'buddy' };
+            const hasGift = typeof getPendingCompanionGift === 'function' && Boolean(getPendingCompanionGift(fsNow, matched.id));
+            if (hasGift) {
+              btnFarmAct.textContent = `🎁 Get Gift! (${activeFarmTarget.item.name}からおみやげ)`;
+            } else if (bag.clover > 0) {
               btnFarmAct.textContent = `🍀 Give Clover! (${activeFarmTarget.item.name}へ)`;
             } else {
               btnFarmAct.textContent = `✋ Pet! (${activeFarmTarget.item.name}をなでる)`;
@@ -34417,9 +34676,6 @@
         let dailyBonus = false;
         if (st.correct >= 1 && fs.travelerToy25d.playedDate !== today) {
           fs.travelerToy25d.playedDate = today;
-          fs.coins = (fs.coins || 0) + 25;
-          fs.friendship = (fs.friendship || 0) + 1;
-          dailyBonus = true;
         }
         saveState();
         if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
