@@ -19513,29 +19513,29 @@
         3: { tier: 3, name: '金のつりざお', icon: '✨', price: FARM_FISHING_ROD_PRICE * 100, shopTitle: '金のつりざお（さいきょう！）', shopDesc: '糸切れ0%＆バー超ワイド！伝説の超大物を狙おう！', enSpeech: 'Incredible! You got the golden fishing rod! You are a fishing master!', zoneMult: 1.60, zoneBonus: 0.040, speedMult: 0.80, snapChance: { 1: 0, 2: 0, 3: 0,    4: 0,    5: 0    } }
       };
       const FARM_FISH_CATALOG = [
-        // ★1 ノーマル (6種: Wooden Rodで楽しく釣れる定番メンバー)
-        { id: 'fish_sardine',   icon: '🐟', jpName: 'イワシ',         enName: 'Sardine',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 18,  minCm: 14,  maxCm: 26,  sellPrice: 18,  pulls: 1, speed: 1.38, zone: 0.22,  cookable: true,  enLine: 'Nice! A shiny sardine!' },
-        { id: 'fish_mackerel',  icon: '🐟', jpName: 'アジ',           enName: 'Horse Mackerel', rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 16,  minCm: 20,  maxCm: 38,  sellPrice: 25,  pulls: 1, speed: 1.48, zone: 0.20,  cookable: true,  enLine: 'Good catch! A horse mackerel!' },
-        { id: 'fish_shrimp',    icon: '🦐', jpName: 'エビ',           enName: 'Shrimp',         rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 16,  minCm: 10,  maxCm: 22,  sellPrice: 20,  pulls: 1, speed: 1.32, zone: 0.23,  cookable: true,  enLine: 'Yum! A bouncy shrimp!' },
-        { id: 'fish_clam',      icon: '🐚', jpName: 'ホタテ',         enName: 'Scallop',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 14,  minCm: 9,   maxCm: 16,  sellPrice: 22,  pulls: 1, speed: 1.28, zone: 0.23,  cookable: true,  enLine: 'Cool! A big scallop!' },
-        { id: 'fish_saury',     icon: '🐟', jpName: 'サンマ',         enName: 'Pacific Saury',  rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 13,  minCm: 26,  maxCm: 36,  sellPrice: 28,  pulls: 1, speed: 1.52, zone: 0.19,  cookable: true,  enLine: 'Whoa! A sleek Pacific saury!' },
-        { id: 'fish_boot',      icon: '🥾', jpName: 'ふるい長靴',     enName: 'Old Boot',       rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 5,   minCm: 25,  maxCm: 28,  sellPrice: 5,   pulls: 1, speed: 1.25, zone: 0.24,  cookable: false, enLine: 'Haha! An old boot!' },
-        // ★2 ちょいレア (5種: 2回引きのちょうどいい手ごたえ)
-        { id: 'fish_squid',     icon: '🦑', jpName: 'イカ',           enName: 'Squid',          rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 13,  minCm: 24,  maxCm: 46,  sellPrice: 35,  pulls: 2, speed: 1.62, zone: 0.15,  cookable: true,  enLine: 'Whoa! A wiggly squid!' },
-        { id: 'fish_crab',      icon: '🦀', jpName: 'カニ',           enName: 'Crab',           rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 11,  minCm: 16,  maxCm: 34,  sellPrice: 42,  pulls: 2, speed: 1.66, zone: 0.15,  cookable: true,  enLine: 'Snap! A red sea crab!' },
-        { id: 'fish_flounder',  icon: '🐟', jpName: 'ヒラメ',         enName: 'Flounder',       rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 10,  minCm: 30,  maxCm: 62,  sellPrice: 52,  pulls: 2, speed: 1.72, zone: 0.14,  cookable: true,  enLine: 'Nice! A flat flounder!' },
-        { id: 'fish_clownfish', icon: '🐠', jpName: 'クマノミ',       enName: 'Clownfish',      rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'small',  weight: 9,   minCm: 8,   maxCm: 15,  sellPrice: 48,  pulls: 2, speed: 1.70, zone: 0.14,  cookable: false, enLine: 'So cute! A clownfish!' },
-        { id: 'fish_puffer',    icon: '🐡', jpName: 'フグ',           enName: 'Pufferfish',     rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 8,   minCm: 18,  maxCm: 36,  sellPrice: 58,  pulls: 2, speed: 1.76, zone: 0.13,  cookable: false, enLine: 'Look! A puffy pufferfish!' },
-        // ★3 レア (4種: 木の竿でも釣れるがかなり手ごわい大物)
-        { id: 'fish_octopus',   icon: '🐙', jpName: 'タコ',           enName: 'Octopus',        rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 7.5, minCm: 38,  maxCm: 76,  sellPrice: 68,  pulls: 2, speed: 1.96, zone: 0.090, cookable: true,  enLine: 'Awesome! A big octopus!' },
-        { id: 'fish_bream',     icon: '🐟', jpName: 'タイ',           enName: 'Sea Bream',      rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 6.5, minCm: 35,  maxCm: 68,  sellPrice: 85,  pulls: 3, speed: 2.05, zone: 0.082, cookable: true,  enLine: 'Lucky! A red sea bream!' },
-        { id: 'fish_eel',       icon: '🐍', jpName: 'ウナギ',         enName: 'Eel',            rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 6.0, minCm: 50,  maxCm: 95,  sellPrice: 90,  pulls: 3, speed: 2.08, zone: 0.080, cookable: true,  enLine: 'Slippery! A long sea eel!' },
-        { id: 'fish_salmon',    icon: '🐟', jpName: 'サーモン',       enName: 'Salmon',         rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 5.5, minCm: 48,  maxCm: 88,  sellPrice: 95,  pulls: 3, speed: 2.14, zone: 0.076, cookable: true,  enLine: 'Yummy! A fresh salmon!' },
-        // ★4 超レア (2種: いいつりざお Lv.2 で解禁！)
-        { id: 'fish_tuna',      icon: '🐟', jpName: 'マグロ',         enName: 'Tuna',           rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 6.5, minCm: 110, maxCm: 215, sellPrice: 180, pulls: 3, speed: 2.35, zone: 0.056, cookable: true,  enLine: 'Incredible! A giant tuna!' },
-        { id: 'fish_treasure',  icon: '🧰', jpName: '海のたからばこ', enName: 'Treasure Chest', rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 3.5, minCm: 40,  maxCm: 52,  sellPrice: 250, pulls: 3, speed: 2.45, zone: 0.052, cookable: false, isTreasure: true, enLine: 'Jackpot! A sea treasure chest!' },
-        // ★5 伝説 (1種: 金のつりざお Lv.3 で解禁！)
-        { id: 'fish_shark',     icon: '🦈', jpName: 'サメ',           enName: 'Shark',          rarity: 5, rarityLabel: '★5 伝説！！',   minRod: 3, rodHint: '金のつりざお', shadowSize: 'huge', weight: 4.0, minCm: 185, maxCm: 340, sellPrice: 280, pulls: 3, speed: 2.65, zone: 0.042, cookable: false, enLine: 'No way! You caught a shark!' }
+        // ★1 ノーマル (6種: 普段の海でよく出会える定番メンバー)
+        { id: 'fish_sardine',   icon: '🐟', jpName: 'イワシ',         enName: 'Sardine',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 26,  minCm: 14,  maxCm: 26,  sellPrice: 18,  pulls: 1, speed: 1.38, zone: 0.22,  cookable: true,  enLine: 'Nice! A shiny sardine!' },
+        { id: 'fish_mackerel',  icon: '🐟', jpName: 'アジ',           enName: 'Horse Mackerel', rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 22,  minCm: 20,  maxCm: 38,  sellPrice: 25,  pulls: 1, speed: 1.48, zone: 0.20,  cookable: true,  enLine: 'Good catch! A horse mackerel!' },
+        { id: 'fish_shrimp',    icon: '🦐', jpName: 'エビ',           enName: 'Shrimp',         rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 22,  minCm: 10,  maxCm: 22,  sellPrice: 20,  pulls: 1, speed: 1.32, zone: 0.23,  cookable: true,  enLine: 'Yum! A bouncy shrimp!' },
+        { id: 'fish_clam',      icon: '🐚', jpName: 'ホタテ',         enName: 'Scallop',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 20,  minCm: 9,   maxCm: 16,  sellPrice: 22,  pulls: 1, speed: 1.28, zone: 0.23,  cookable: true,  enLine: 'Cool! A big scallop!' },
+        { id: 'fish_saury',     icon: '🐟', jpName: 'サンマ',         enName: 'Pacific Saury',  rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 18,  minCm: 26,  maxCm: 36,  sellPrice: 28,  pulls: 1, speed: 1.52, zone: 0.19,  cookable: true,  enLine: 'Whoa! A sleek Pacific saury!' },
+        { id: 'fish_boot',      icon: '🥾', jpName: 'ふるい長靴',     enName: 'Old Boot',       rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 6,   minCm: 25,  maxCm: 28,  sellPrice: 5,   pulls: 1, speed: 1.25, zone: 0.24,  cookable: false, enLine: 'Haha! An old boot!' },
+        // ★2 ちょいレア (5種: ときどき現れる2回引きの中サイズ)
+        { id: 'fish_squid',     icon: '🦑', jpName: 'イカ',           enName: 'Squid',          rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 10,  minCm: 24,  maxCm: 46,  sellPrice: 35,  pulls: 2, speed: 1.62, zone: 0.15,  cookable: true,  enLine: 'Whoa! A wiggly squid!' },
+        { id: 'fish_crab',      icon: '🦀', jpName: 'カニ',           enName: 'Crab',           rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 9,   minCm: 16,  maxCm: 34,  sellPrice: 42,  pulls: 2, speed: 1.66, zone: 0.15,  cookable: true,  enLine: 'Snap! A red sea crab!' },
+        { id: 'fish_flounder',  icon: '🐟', jpName: 'ヒラメ',         enName: 'Flounder',       rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 8,   minCm: 30,  maxCm: 62,  sellPrice: 52,  pulls: 2, speed: 1.72, zone: 0.14,  cookable: true,  enLine: 'Nice! A flat flounder!' },
+        { id: 'fish_clownfish', icon: '🐠', jpName: 'クマノミ',       enName: 'Clownfish',      rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'small',  weight: 7.5, minCm: 8,   maxCm: 15,  sellPrice: 48,  pulls: 2, speed: 1.70, zone: 0.14,  cookable: false, enLine: 'So cute! A clownfish!' },
+        { id: 'fish_puffer',    icon: '🐡', jpName: 'フグ',           enName: 'Pufferfish',     rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 6.5, minCm: 18,  maxCm: 36,  sellPrice: 58,  pulls: 2, speed: 1.76, zone: 0.13,  cookable: false, enLine: 'Look! A puffy pufferfish!' },
+        // ★3 レア (4種: たまに出会える手ごわいレア枠)
+        { id: 'fish_octopus',   icon: '🐙', jpName: 'タコ',           enName: 'Octopus',        rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 4.5, minCm: 38,  maxCm: 76,  sellPrice: 68,  pulls: 2, speed: 1.96, zone: 0.090, cookable: true,  enLine: 'Awesome! A big octopus!' },
+        { id: 'fish_bream',     icon: '🐟', jpName: 'タイ',           enName: 'Sea Bream',      rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 4.0, minCm: 35,  maxCm: 68,  sellPrice: 85,  pulls: 3, speed: 2.05, zone: 0.082, cookable: true,  enLine: 'Lucky! A red sea bream!' },
+        { id: 'fish_eel',       icon: '🐍', jpName: 'ウナギ',         enName: 'Eel',            rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 3.5, minCm: 50,  maxCm: 95,  sellPrice: 90,  pulls: 3, speed: 2.08, zone: 0.080, cookable: true,  enLine: 'Slippery! A long sea eel!' },
+        { id: 'fish_salmon',    icon: '🐟', jpName: 'サーモン',       enName: 'Salmon',         rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 3.5, minCm: 48,  maxCm: 88,  sellPrice: 95,  pulls: 3, speed: 2.14, zone: 0.076, cookable: true,  enLine: 'Yummy! A fresh salmon!' },
+        // ★4 超レア (2種: なかなか現れない大物！いいつりざお以上でチャンスUP)
+        { id: 'fish_tuna',      icon: '🐟', jpName: 'マグロ',         enName: 'Tuna',           rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 2.6, minCm: 110, maxCm: 215, sellPrice: 180, pulls: 3, speed: 2.35, zone: 0.056, cookable: true,  enLine: 'Incredible! A giant tuna!' },
+        { id: 'fish_treasure',  icon: '🧰', jpName: '海のたからばこ', enName: 'Treasure Chest', rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 1.4, minCm: 40,  maxCm: 52,  sellPrice: 250, pulls: 3, speed: 2.45, zone: 0.052, cookable: false, isTreasure: true, enLine: 'Jackpot! A sea treasure chest!' },
+        // ★5 伝説 (1種: 幻の超大物！金のつりざおで本命チャンス)
+        { id: 'fish_shark',     icon: '🦈', jpName: 'サメ',           enName: 'Shark',          rarity: 5, rarityLabel: '★5 伝説！！',   minRod: 3, rodHint: '金のつりざお', shadowSize: 'huge', weight: 1.2, minCm: 185, maxCm: 340, sellPrice: 280, pulls: 3, speed: 2.65, zone: 0.042, cookable: false, enLine: 'No way! You caught a shark!' }
       ];
 
       const FARM_LIVESTOCK = [
@@ -27362,12 +27362,12 @@
       const seaFishShadows = [];
       const fishShadowMat = new THREE.MeshBasicMaterial({ color: 0x0e4f7a, transparent: true, opacity: 0.40, depthWrite: false });
       const fishConfigs = [
-        { cx: seaPierX - 4.8, cz: seaPierZEnd - 3.2, rx: 2.4, rz: 1.6, spd: 0.52, sc: 0.85, ph: 0.0 },
-        { cx: seaPierX + 5.2, cz: seaPierZEnd - 2.0, rx: 2.8, rz: 1.9, spd: -0.44, sc: 1.05, ph: 1.3 },
-        { cx: seaPierX + 1.2, cz: seaPierZEnd + 4.8, rx: 3.4, rz: 1.8, spd: 0.38, sc: 1.30, ph: 2.4 },
-        { cx: seaPierX - 6.8, cz: seaPierZEnd + 3.0, rx: 2.6, rz: 2.1, spd: -0.48, sc: 0.92, ph: 3.7 },
-        { cx: seaPierX + 7.5, cz: seaPierZEnd + 3.8, rx: 2.2, rz: 1.5, spd: 0.58, sc: 0.78, ph: 4.9 },
-        { cx: seaPierX - 2.2, cz: seaPierZEnd + 8.5, rx: 3.6, rz: 2.0, spd: -0.34, sc: 1.45, ph: 5.6 }
+        { cx: seaPierX - 4.8, cz: seaPierZEnd - 3.2, rx: 2.4, rz: 1.6, spd: 0.54, sc: 0.78, ph: 0.0 },
+        { cx: seaPierX + 5.2, cz: seaPierZEnd - 2.0, rx: 2.8, rz: 1.9, spd: -0.46, sc: 0.98, ph: 1.3 },
+        { cx: seaPierX + 1.2, cz: seaPierZEnd + 4.8, rx: 3.2, rz: 1.8, spd: 0.44, sc: 0.84, ph: 2.4 },
+        { cx: seaPierX - 6.8, cz: seaPierZEnd + 3.0, rx: 2.6, rz: 2.1, spd: -0.50, sc: 0.72, ph: 3.7 },
+        { cx: seaPierX + 7.5, cz: seaPierZEnd + 3.8, rx: 2.2, rz: 1.5, spd: 0.58, sc: 0.88, ph: 4.9 },
+        { cx: seaPierX - 2.2, cz: seaPierZEnd + 8.5, rx: 3.6, rz: 2.0, spd: -0.38, sc: 1.06, ph: 5.6 }
       ];
       fishConfigs.forEach((fc) => {
         const fg = new THREE.Group();
@@ -27642,10 +27642,14 @@
       function pickSeaFishForRod() {
         const fs = getFarmState();
         const rodTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(fs) : 1);
-        const bigBoost = rodTier >= 3 ? 2.1 : (rodTier === 2 ? 1.35 : 0.65);
+        const rare3Mult = rodTier >= 3 ? 1.35 : (rodTier === 2 ? 1.15 : 0.85);
+        const rare4Mult = rodTier >= 3 ? 2.40 : (rodTier === 2 ? 1.45 : 0.55);
+        const rare5Mult = rodTier >= 3 ? 2.80 : (rodTier === 2 ? 1.35 : 0.45);
         const weighted = FARM_FISH_CATALOG.map((f) => ({
           f,
-          w: f.rarity >= 4 ? (f.weight * bigBoost) : f.weight
+          w: f.rarity === 5 ? (f.weight * rare5Mult)
+            : (f.rarity === 4 ? (f.weight * rare4Mult)
+              : (f.rarity === 3 ? (f.weight * rare3Mult) : f.weight))
         }));
         const totalW = weighted.reduce((s, it) => s + it.w, 0);
         let r = Math.random() * totalW;
