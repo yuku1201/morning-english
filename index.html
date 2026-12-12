@@ -26077,12 +26077,12 @@
         // Riverbanks
         const rDist = Math.abs(x - getRiverCenterX(z));
         if (rDist < 5.5 && z > -52 && z < 64) tmpC.lerp(colBank, (1 - rDist / 5.5) * 0.65);
-        // South Beach Sand (gentle natural transition from grass to sunlit sandy shore!)
+        // South Beach Sand (warm sunlit golden sandy shore contrasting cleanly with meadow grass!)
         const cDistS = getContinentDist(x, z);
-        if (z > 54 && x > -34 && x < 72) {
-          const coveX = smoothstep(-34, -12, x) * smoothstep(72, 50, x);
-          const shoreF = smoothstep(0.76, 0.93, cDistS) * smoothstep(54, 66, z) * coveX;
-          tmpC.lerp(new THREE.Color(0xf5e2b5), Math.min(0.92, shoreF));
+        if (z > 48 && x > -36 && x < 74) {
+          const coveX = smoothstep(-36, -10, x) * smoothstep(74, 48, x);
+          const shoreF = smoothstep(0.68, 0.88, cDistS) * smoothstep(48, 63, z) * coveX;
+          tmpC.lerp(new THREE.Color(0xf9e8be), Math.min(0.98, shoreF * 1.15));
         }
         // Alpine Peaks & Steep Cliff Walls
         if (y > 14.0) tmpC.lerp(colPeak, smoothstep(14.0, 18.5, y));
@@ -26174,10 +26174,18 @@
       riverGeo.setAttribute('uv', new THREE.Float32BufferAttribute(riverUvs, 2));
       riverGeo.setIndex(riverIdx);
       riverGeo.computeVertexNormals();
-      scene.add(new THREE.Mesh(
-        riverGeo,
-        new THREE.MeshBasicMaterial({ map: waterFlowTex, transparent: true, opacity: 0.93, side: THREE.DoubleSide })
-      ));
+      const riverMat = new THREE.MeshBasicMaterial({ map: waterFlowTex, transparent: true, opacity: 0.93, side: THREE.DoubleSide, depthWrite: false });
+      riverMat.onBeforeCompile = (shader) => {
+        shader.vertexShader = 'varying float vRiverWorldZ;\n' + shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvRiverWorldZ = position.z;'
+        );
+        shader.fragmentShader = 'varying float vRiverWorldZ;\n' + shader.fragmentShader.replace(
+          '#include <dithering_fragment>',
+          'gl_FragColor.a *= (1.0 - smoothstep(68.0, 82.0, vRiverWorldZ));\n#include <dithering_fragment>'
+        );
+      };
+      scene.add(new THREE.Mesh(riverGeo, riverMat));
 
       // Waterfall white spray mist at cliff drop (z ≈ -20) & South Cloud Edge (z ≈ 54)
       const foamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
@@ -26528,38 +26536,39 @@
       cloudFloor.rotation.x = -Math.PI / 2; cloudFloor.position.y = -7.5;
       scene.add(cloudFloor);
 
-      // --- 7B. Great South Sea (Watercolor Ocean + Gentle Waves + Wooden Fishing Pier!) ---
+      // --- 7B. Great South Sea (Depth-Graded Watercolor Ocean + Fish Shadows + Sparkles + Sea Rocks + Cozy Fishing Pier!) ---
       function makeSouthSeaTexture() {
         const c = document.createElement('canvas');
         c.width = 512; c.height = 512;
         const ctx = c.getContext('2d');
-        // Seamless watercolor sea matching the river's pastel aqua -> rich cerulean ocean
+        // Rich depth gradient tuned to the visible horizon (shallow mint-emerald -> turquoise -> cobalt -> deep sea)
         const g = ctx.createLinearGradient(0, 0, 0, 512);
-        g.addColorStop(0.00, '#7ed6f8');
-        g.addColorStop(0.18, '#5ccaf2');
-        g.addColorStop(0.45, '#38b2e3');
-        g.addColorStop(0.78, '#238bc9');
-        g.addColorStop(1.00, '#1b6eb0');
+        g.addColorStop(0.00, '#a7f3e8');
+        g.addColorStop(0.09, '#67d5ee');
+        g.addColorStop(0.20, '#3ab7e8');
+        g.addColorStop(0.36, '#218acc');
+        g.addColorStop(0.62, '#1768ad');
+        g.addColorStop(1.00, '#124f8c');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 512, 512);
-        // Soft pastel watercolor washes
-        for (let i = 0; i < 32; i++) {
-          ctx.fillStyle = (i % 2 === 0) ? 'rgba(224, 247, 255, 0.18)' : 'rgba(167, 243, 232, 0.15)';
+        // Soft watercolor caustic washes
+        for (let i = 0; i < 40; i++) {
+          ctx.fillStyle = (i % 2 === 0) ? 'rgba(224, 250, 255, 0.16)' : 'rgba(153, 246, 228, 0.14)';
           ctx.beginPath();
-          ctx.ellipse((i * 73) % 512, 24 + (i * 59) % 460, 44 + (i % 4) * 16, 12 + (i % 3) * 5, 0, 0, Math.PI * 2);
+          ctx.ellipse((i * 73) % 512, 14 + (i * 41) % 360, 40 + (i % 4) * 16, 9 + (i % 3) * 4, 0, 0, Math.PI * 2);
           ctx.fill();
         }
-        // Delicate storybook sunlit ripples
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.52)';
+        // Delicate storybook sunlit ripples (richer near shore & mid-sea)
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.56)';
         ctx.lineCap = 'round';
-        for (let i = 0; i < 56; i++) {
-          ctx.lineWidth = 1.6 + (i % 3) * 0.8;
+        for (let i = 0; i < 72; i++) {
+          ctx.lineWidth = 1.4 + (i % 3) * 0.7;
           const wx = (i * 83) % 480;
-          const wy = 18 + (i * 47) % 470;
-          const wlen = 20 + (i % 5) * 10;
+          const wy = 16 + (i * 37) % 380;
+          const wlen = 16 + (i % 5) * 9;
           ctx.beginPath();
           ctx.moveTo(wx, wy);
-          ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 3.5, wx + wlen, wy);
+          ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 3.0, wx + wlen, wy);
           ctx.stroke();
         }
         const tex = new THREE.CanvasTexture(c);
@@ -26588,6 +26597,14 @@
       const seaPierY = -0.45;
       const seaPlankMat = new THREE.MeshLambertMaterial({ color: 0xc48a52 });
       const seaPostMat  = new THREE.MeshLambertMaterial({ color: 0x7c4d27 });
+      // Soft shadow cast by the pier onto the sea surface so it feels grounded
+      const seaPierShadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(4.1, (seaPierZEnd - seaPierZStart) + 1.8),
+        new THREE.MeshBasicMaterial({ color: 0x0d4166, transparent: true, opacity: 0.22, depthWrite: false })
+      );
+      seaPierShadow.rotation.x = -Math.PI / 2;
+      seaPierShadow.position.set(seaPierX + 0.55, southSeaY + 0.025, (seaPierZStart + seaPierZEnd) * 0.5 + 0.3);
+      scene.add(seaPierShadow);
       // Smooth wooden entry ramp resting flush on the sand
       const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 2.2), seaPlankMat);
       rampMesh.position.set(seaPierX, seaPierY - 0.08, seaPierZStart - 1.2);
@@ -26615,12 +26632,145 @@
       );
       seaLampBulb.position.set(seaPierX + 1.4, seaPierY + 2.1, seaPierZEnd - 0.4);
       scene.add(seaLampBulb);
+
+      // Cozy Fishing Pier Props (wooden bucket, tackle crate, coiled rope — tucked along the edges!)
+      const bucketGroup = new THREE.Group();
+      const bucketBody = new THREE.Mesh(new THREE.CylinderGeometry(0.30, 0.23, 0.50, 10), new THREE.MeshLambertMaterial({ color: 0xa66a38 }));
+      bucketBody.position.y = 0.25;
+      bucketGroup.add(bucketBody);
+      const bucketWater = new THREE.Mesh(new THREE.CircleGeometry(0.26, 10), new THREE.MeshBasicMaterial({ color: 0x5ccaf2 }));
+      bucketWater.rotation.x = -Math.PI / 2; bucketWater.position.y = 0.46;
+      bucketGroup.add(bucketWater);
+      const bucketRim = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.03, 6, 12), new THREE.MeshLambertMaterial({ color: 0x64748b }));
+      bucketRim.rotation.x = Math.PI / 2; bucketRim.position.y = 0.38;
+      bucketGroup.add(bucketRim);
+      bucketGroup.position.set(seaPierX - 1.18, seaPierY + 0.11, seaPierZEnd - 1.0);
+      scene.add(bucketGroup);
+
+      const tackleCrate = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.48, 0.56), new THREE.MeshLambertMaterial({ color: 0xb0743f }));
+      tackleCrate.position.set(seaPierX - 1.18, seaPierY + 0.35, seaPierZEnd - 2.3);
+      tackleCrate.rotation.y = 0.14;
+      scene.add(tackleCrate);
+
+      const ropeMat = new THREE.MeshLambertMaterial({ color: 0xe6cfa2 });
+      const ropeCoil1 = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.075, 7, 14), ropeMat);
+      ropeCoil1.rotation.x = Math.PI / 2;
+      ropeCoil1.position.set(seaPierX + 1.12, seaPierY + 0.18, seaPierZEnd - 2.2);
+      scene.add(ropeCoil1);
+      const ropeCoil2 = new THREE.Mesh(new THREE.TorusGeometry(0.20, 0.065, 7, 14), ropeMat);
+      ropeCoil2.rotation.x = Math.PI / 2;
+      ropeCoil2.position.set(seaPierX + 1.12, seaPierY + 0.28, seaPierZEnd - 2.2);
+      scene.add(ropeCoil2);
+
+      // Beach Shells, Smooth Pebbles & Driftwood along the hidden south sandy cove
+      const shellColors = [0xfecdd3, 0xfffbeb, 0xfde68a, 0xfbcfe8, 0xe0f2fe];
+      const beachSpots = [
+        [28.5, 67.8], [35.4, 68.5], [37.2, 66.4], [39.8, 69.2], [43.0, 67.6],
+        [18.2, 69.5], [14.5, 68.0], [20.6, 66.8], [34.8, 70.6], [41.5, 66.2]
+      ];
+      beachSpots.forEach(([bx, bz], idx) => {
+        const by = getTerrainY(bx, bz);
+        if (by < southSeaY + 0.15) return;
+        const sh = new THREE.Mesh(
+          new THREE.CircleGeometry(0.22 + (idx % 3) * 0.06, 7),
+          new THREE.MeshBasicMaterial({ color: shellColors[idx % shellColors.length] })
+        );
+        sh.rotation.x = -Math.PI / 2;
+        sh.position.set(bx, by + 0.05, bz);
+        scene.add(sh);
+      });
+      const pebbleMat = new THREE.MeshLambertMaterial({ color: 0xb8a99a });
+      [[35.0, 67.2], [38.4, 67.8], [29.2, 66.5], [16.8, 68.8], [44.2, 68.1]].forEach(([px, pz], idx) => {
+        const py = getTerrainY(px, pz);
+        if (py < southSeaY + 0.15) return;
+        const peb = new THREE.Mesh(new THREE.SphereGeometry(0.22 + (idx % 2) * 0.08, 7, 6), pebbleMat);
+        peb.scale.set(1.3, 0.55, 1.0);
+        peb.position.set(px, py + 0.06, pz);
+        scene.add(peb);
+      });
+      const driftWood = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 2.4, 7), new THREE.MeshLambertMaterial({ color: 0xa88b6c }));
+      driftWood.rotation.z = Math.PI / 2;
+      driftWood.rotation.y = 0.28;
+      const dwY = getTerrainY(38.6, 68.2);
+      if (dwY > southSeaY + 0.1) {
+        driftWood.position.set(38.6, dwY + 0.10, 68.2);
+        scene.add(driftWood);
+      }
+
+      // Swimming Fish Shadows around the Fishing Pier (subtle dark-teal silhouettes inviting players to fish!)
+      const seaFishShadows = [];
+      const fishShadowMat = new THREE.MeshBasicMaterial({ color: 0x0e4f7a, transparent: true, opacity: 0.40, depthWrite: false });
+      const fishConfigs = [
+        { cx: seaPierX - 4.8, cz: seaPierZEnd - 3.2, rx: 2.4, rz: 1.6, spd: 0.52, sc: 0.85, ph: 0.0 },
+        { cx: seaPierX + 5.2, cz: seaPierZEnd - 2.0, rx: 2.8, rz: 1.9, spd: -0.44, sc: 1.05, ph: 1.3 },
+        { cx: seaPierX + 1.2, cz: seaPierZEnd + 4.8, rx: 3.4, rz: 1.8, spd: 0.38, sc: 1.30, ph: 2.4 },
+        { cx: seaPierX - 6.8, cz: seaPierZEnd + 3.0, rx: 2.6, rz: 2.1, spd: -0.48, sc: 0.92, ph: 3.7 },
+        { cx: seaPierX + 7.5, cz: seaPierZEnd + 3.8, rx: 2.2, rz: 1.5, spd: 0.58, sc: 0.78, ph: 4.9 },
+        { cx: seaPierX - 2.2, cz: seaPierZEnd + 8.5, rx: 3.6, rz: 2.0, spd: -0.34, sc: 1.45, ph: 5.6 }
+      ];
+      fishConfigs.forEach((fc) => {
+        const fg = new THREE.Group();
+        const body = new THREE.Mesh(new THREE.CircleGeometry(0.55, 10), fishShadowMat);
+        body.rotation.x = -Math.PI / 2;
+        body.scale.set(1.65, 0.58, 1);
+        fg.add(body);
+        const tailShape = new THREE.BufferGeometry();
+        tailShape.setAttribute('position', new THREE.Float32BufferAttribute([
+          -0.65, 0, 0,
+          -1.25, 0, -0.34,
+          -1.25, 0,  0.34
+        ], 3));
+        const tail = new THREE.Mesh(tailShape, fishShadowMat);
+        fg.add(tail);
+        fg.scale.setScalar(fc.sc);
+        fg.position.set(fc.cx, southSeaY + 0.04, fc.cz);
+        scene.add(fg);
+        seaFishShadows.push({ group: fg, tail, ...fc });
+      });
+
+      // Sunlit Sea Sparkles twinkling gently on the water surface
+      const seaSparkles = [];
+      for (let si = 0; si < 22; si++) {
+        const spMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false });
+        const sp = new THREE.Mesh(new THREE.CircleGeometry(0.16 + (si % 3) * 0.06, 6), spMat);
+        sp.rotation.x = -Math.PI / 2;
+        const sx = seaPierX - 18 + ((si * 17.3) % 38);
+        const sz = seaPierZStart + 8 + ((si * 11.7) % 32);
+        sp.position.set(sx, southSeaY + 0.05, sz);
+        scene.add(sp);
+        seaSparkles.push({ mesh: sp, mat: spMat, ph: si * 0.85 });
+      }
+
+      // Offshore Sea Rocks with gentle breathing foam rings for ocean scale
+      const seaRockRings = [];
+      const seaRockMat = new THREE.MeshLambertMaterial({ color: 0x8b857a });
+      const rockFoamMat = new THREE.MeshBasicMaterial({ color: 0xe6f8ff, transparent: true, opacity: 0.55, depthWrite: false });
+      [
+        { x: seaPierX - 15.5, z: seaPierZEnd + 5.5, r: 2.2 },
+        { x: seaPierX + 14.5, z: seaPierZEnd + 3.0, r: 1.8 },
+        { x: seaPierX - 4.0,  z: seaPierZEnd + 18.0, r: 2.6 }
+      ].forEach((rk, ri) => {
+        const rock1 = new THREE.Mesh(new THREE.DodecahedronGeometry(rk.r, 1), seaRockMat);
+        rock1.scale.set(1.25, 0.72, 1.05);
+        rock1.position.set(rk.x, southSeaY + rk.r * 0.32, rk.z);
+        scene.add(rock1);
+        const rock2 = new THREE.Mesh(new THREE.DodecahedronGeometry(rk.r * 0.58, 1), seaRockMat);
+        rock2.scale.set(1.15, 0.65, 1.0);
+        rock2.position.set(rk.x + rk.r * 0.85, southSeaY + rk.r * 0.16, rk.z + rk.r * 0.45);
+        scene.add(rock2);
+        const ring = new THREE.Mesh(new THREE.RingGeometry(rk.r * 1.05, rk.r * 1.38, 18), rockFoamMat);
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(rk.x + 0.2, southSeaY + 0.03, rk.z + 0.1);
+        scene.add(ring);
+        seaRockRings.push({ mesh: ring, ph: ri * 1.7 });
+      });
+
       // Floating fishing buoy bobbing out in the sea
       const seaBuoy = new THREE.Mesh(
         new THREE.SphereGeometry(0.45, 10, 8),
         new THREE.MeshLambertMaterial({ color: 0xf43f5e })
       );
-      seaBuoy.position.set(seaPierX + 4.5, southSeaY + 0.15, seaPierZEnd + 7.5);
+      seaBuoy.position.set(seaPierX + 5.8, southSeaY + 0.15, seaPierZEnd + 8.5);
       scene.add(seaBuoy);
 
       const rimClouds = [];
@@ -30735,6 +30885,27 @@
           w.mesh.position.z = w.baseZ + Math.sin(t * 1.4 + w.phase) * 0.55;
         });
         seaBuoy.position.y = southSeaY + 0.15 + Math.sin(t * 2.2) * 0.12;
+        seaFishShadows.forEach((f) => {
+          const ang = t * f.spd + f.ph;
+          const fx = f.cx + Math.cos(ang) * f.rx;
+          const fz = f.cz + Math.sin(ang) * f.rz;
+          const vx = -Math.sin(ang) * f.rx * f.spd;
+          const vz =  Math.cos(ang) * f.rz * f.spd;
+          f.group.position.x = fx;
+          f.group.position.z = fz;
+          f.group.rotation.y = Math.atan2(-vz, vx);
+          f.tail.rotation.y = Math.sin(t * 6.5 + f.ph) * 0.28;
+        });
+        seaSparkles.forEach((s) => {
+          const pulse = 0.5 + 0.5 * Math.sin(t * 2.6 + s.ph);
+          s.mat.opacity = (timeIdx === 2 ? 0.18 : 0.72) * pulse * pulse;
+          const sc = 0.75 + pulse * 0.55;
+          s.mesh.scale.set(sc, sc, 1);
+        });
+        seaRockRings.forEach((r) => {
+          const sc = 1.0 + Math.sin(t * 1.4 + r.ph) * 0.09;
+          r.mesh.scale.set(sc, sc, 1);
+        });
         foamPuffs.forEach((f) => { f.mesh.position.y = f.baseY + Math.sin(t * 1.8 + f.ph) * 0.10; });
         const moteVis = (timeIdx !== 2);
         sunMotes.forEach((sm) => {
@@ -31022,7 +31193,7 @@
         else if (player.z < -20 && py > 3.5) areaEl.textContent = '💦 たきと 北の山';
         else if (Math.hypot(player.x - cfX, player.z - cfZ) < 16) areaEl.textContent = '🔥 たき火とハンモックのおか';
         else if (player.x < -24) areaEl.textContent = '🌲 西のまよいの森';
-        else if (isOnSeaPier(player.x, player.z) || (player.z > 68 && player.x > -5 && player.x < 75)) areaEl.textContent = '🏖️ ひみつの南の海と さんばし';
+        else if (isOnSeaPier(player.x, player.z) || (player.z > 68 && player.x > -5 && player.x < 75)) areaEl.textContent = '🏖️ ひみつの南の海';
         else if (player.x > 26 && player.z > -16) areaEl.textContent = '💧 東のみずべと いけ';
         else if (player.x < -5 && player.z > 33) areaEl.textContent = '🌸 カラフル花ばたけ';
         else if (player.z > 15 && player.x > -20 && player.x < 18) areaEl.textContent = '🌾 まきばと はたけ';
