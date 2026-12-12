@@ -25963,9 +25963,10 @@
         const dWest   = Math.hypot((x + 84) / 68, (z - 14) / 56);
         const dNorth  = Math.hypot((x + 6) / 60, (z + 48) / 38);
         const dEast   = Math.hypot((x - 56) / 36, (z - 16) / 30);
-        const dCapeSE = Math.hypot((x - 76) / 34, (z - 48) / 26); // Far South-East Sunset Cape for Campfire & Hammock Hill!
+        const dCapeSE    = Math.hypot((x - 76) / 34, (z - 48) / 26); // Far South-East Sunset Cape for Campfire & Hammock Hill!
+        const dSouthCove = Math.hypot((x - 32) / 30, (z - 70) / 24); // Secret South Cove Beach leading to the Great South Sea!
         const k = 4.5;
-        const eSum = Math.exp(-k * dCenter) + Math.exp(-k * dWest) + Math.exp(-k * dNorth) + Math.exp(-k * dEast) + Math.exp(-k * dCapeSE);
+        const eSum = Math.exp(-k * dCenter) + Math.exp(-k * dWest) + Math.exp(-k * dNorth) + Math.exp(-k * dEast) + Math.exp(-k * dCapeSE) + Math.exp(-k * dSouthCove);
         return -Math.log(Math.max(1e-6, eSum)) / k;
       }
 
@@ -26005,7 +26006,7 @@
 
         // Natural river valley channel
         const rDist = Math.abs(x - getRiverCenterX(z));
-        const riverCarve = (z > -54 && z < 70) ? -1.0 * Math.exp(-(rDist * rDist) / 18) : 0;
+        const riverCarve = (z > -54 && z < 94) ? -1.0 * Math.exp(-(rDist * rDist) / 18) : 0;
         // East Water Zone: gentle canal drawn eastward from Cloud Spring Lake (26,10) -> East Pond (54,15)
         const canalZ = 10.0 + ((x - 26.0) / 28.0) * 5.0 + Math.sin((x - 26.0) * 0.22) * 1.2;
         const cCanalDist = Math.abs(z - canalZ);
@@ -26019,9 +26020,12 @@
         const farmFlat = Math.min(gardenFlat, patioFlat, lake1Flat, lake2Flat);
         const undul = Math.sin(x * 0.08) * Math.cos(z * 0.08) * 0.28 * farmFlat;
 
-        // Organic floating continent edge cliff dropoff
+        // Organic floating continent edge cliff dropoff (gentle sandy slope on the Secret South Cove!)
         const cDist = getContinentDist(x, z);
-        const rimDrop = cDist > 0.94 ? -Math.pow((cDist - 0.94) * 5.6, 2.0) * 2.6 : 0;
+        const isSouthBeachSlope = smoothstep(64, 78, z) * smoothstep(-8, 12, x) * smoothstep(78, 60, x);
+        const cliffDrop = cDist > 0.94 ? -Math.pow((cDist - 0.94) * 5.6, 2.0) * 2.6 : 0;
+        const gentleBeachDrop = cDist > 0.72 ? -smoothstep(0.72, 1.05, cDist) * 1.45 : 0;
+        const rimDrop = cliffDrop * (1 - isSouthBeachSlope) + gentleBeachDrop * isSouthBeachSlope;
 
         const capeHill = 3.2 * Math.exp(-Math.pow(Math.hypot((x - 82) / 24, (z - 50) / 18), 2));
         return Math.max(forestH, midMtH, sumH, peaksH, capeHill) + riverCarve + canalCarve + ePondCarve + undul + rimDrop;
@@ -26074,13 +26078,13 @@
         // Riverbanks
         const rDist = Math.abs(x - getRiverCenterX(z));
         if (rDist < 5.5 && z > -52 && z < 64) tmpC.lerp(colBank, (1 - rDist / 5.5) * 0.65);
-        // South Beach Sand (warm sunlit sandy shoreline leading into the Great South Sea!)
+        // South Beach Sand (wide sunlit hidden sandy cove gently sloping into the Great South Sea!)
         const cDistS = getContinentDist(x, z);
-        if (z > 42 && x > -52 && x < 84) {
-          const southMask = smoothstep(42, 54, z) * smoothstep(-52, -32, x) * smoothstep(84, 64, x);
-          const shoreMask = smoothstep(0.74, 0.92, cDistS);
-          const beachF = Math.max(southMask * shoreMask, smoothstep(54, 62, z) * southMask * 0.9);
-          tmpC.lerp(new THREE.Color(0xf7e4b6), Math.min(0.92, beachF));
+        if (z > 64 && x > -8 && x < 76) {
+          const coveX = smoothstep(-8, 12, x) * smoothstep(76, 58, x);
+          const sandF = smoothstep(68, 82, z) * coveX;
+          const shoreF = smoothstep(0.68, 0.88, cDistS) * smoothstep(64, 74, z) * coveX;
+          tmpC.lerp(new THREE.Color(0xf8e5b8), Math.min(0.96, Math.max(sandF, shoreF)));
         }
         // Alpine Peaks & Steep Cliff Walls
         if (y > 14.0) tmpC.lerp(colPeak, smoothstep(14.0, 18.5, y));
@@ -26147,7 +26151,7 @@
 
       const riverSegs = 136;
       const riverPos = [], riverUvs = [], riverIdx = [];
-      const zStart = -53.6, zEnd = 68;
+      const zStart = -53.6, zEnd = 92;
       for (let i = 0; i <= riverSegs; i++) {
         const t = i / riverSegs;
         const z = zStart + (zEnd - zStart) * t;
@@ -26566,38 +26570,43 @@
         return tex;
       }
       const southSeaTex = makeSouthSeaTexture();
-      const southSeaY = -0.52;
-      const southSeaGeo = new THREE.PlaneGeometry(340, 190, 1, 1);
+      const southSeaY = -0.35;
+      const southSeaGeo = new THREE.PlaneGeometry(360, 210, 1, 1);
       southSeaGeo.rotateX(-Math.PI / 2);
       const southSeaMesh = new THREE.Mesh(
         southSeaGeo,
         new THREE.MeshBasicMaterial({ map: southSeaTex, transparent: true, opacity: 0.96 })
       );
-      southSeaMesh.position.set(16, southSeaY, 146);
+      southSeaMesh.position.set(24, southSeaY, 180);
       scene.add(southSeaMesh);
 
-      // Gentle animated shoreline foam ribbons along the south beach
+      // Gentle animated shoreline foam ribbons along the Secret South Cove beach
       const seaWaveRibbons = [];
       const foamMatSea = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.62 });
-      for (let wi = 0; wi < 14; wi++) {
-        const wx = -36 + wi * 9.0;
-        let wz = 48;
-        while (wz < 82 && getContinentDist(wx, wz) < 0.95) wz += 0.8;
-        const wMesh = new THREE.Mesh(new THREE.CircleGeometry(3.2 + (wi % 3) * 0.9, 14), foamMatSea);
+      for (let wi = 0; wi < 12; wi++) {
+        const wx = 4 + wi * 5.8;
+        let wz = 72;
+        while (wz < 104 && getContinentDist(wx, wz) < 0.87) wz += 0.6;
+        const wMesh = new THREE.Mesh(new THREE.CircleGeometry(2.8 + (wi % 3) * 0.7, 14), foamMatSea);
         wMesh.rotation.x = -Math.PI / 2;
-        wMesh.scale.set(1.8, 0.42, 1);
-        wMesh.position.set(wx, southSeaY + 0.08, wz + 0.6);
+        wMesh.scale.set(1.75, 0.38, 1);
+        wMesh.position.set(wx, southSeaY + 0.06, wz + 0.5);
         scene.add(wMesh);
-        seaWaveRibbons.push({ mesh: wMesh, baseZ: wz + 0.6, phase: wi * 0.7 });
+        seaWaveRibbons.push({ mesh: wMesh, baseZ: wz + 0.5, phase: wi * 0.7 });
       }
 
-      // Wooden Fishing Pier jutting out into the Great South Sea (right beside the river mouth!)
-      const seaPierX = 33.5;
-      const seaPierZStart = 55.0;
-      const seaPierZEnd = 71.0;
-      const seaPierY = southSeaY + 0.85;
+      // Wooden Fishing Pier anchored cleanly on the sandy beach & jutting out over the turquoise sea!
+      const seaPierX = 38.0;
+      const seaPierZStart = 85.0;
+      const seaPierZEnd = 102.0;
+      const seaPierY = southSeaY + 0.62;
       const seaPlankMat = new THREE.MeshLambertMaterial({ color: 0xc48a52 });
       const seaPostMat  = new THREE.MeshLambertMaterial({ color: 0x7c4d27 });
+      // Smooth wooden entry ramp resting flush on the sand
+      const rampMesh = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.16, 2.2), seaPlankMat);
+      rampMesh.position.set(seaPierX, seaPierY - 0.08, seaPierZStart - 1.2);
+      rampMesh.rotation.x = -0.10;
+      scene.add(rampMesh);
       for (let pz = seaPierZStart; pz <= seaPierZEnd; pz += 1.05) {
         const plank = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.22, 0.9), seaPlankMat);
         plank.position.set(seaPierX, seaPierY, pz);
@@ -28749,7 +28758,7 @@
         return Math.abs(z - pierZ) < 1.35 && x >= pierX1 - 0.6 && x <= pierX2 + 0.3;
       }
       function isOnSeaPier(x, z) {
-        return Math.abs(x - seaPierX) < 1.65 && z >= seaPierZStart - 0.8 && z <= seaPierZEnd + 0.4;
+        return Math.abs(x - seaPierX) < 1.75 && z >= seaPierZStart - 2.6 && z <= seaPierZEnd + 0.4;
       }
       function isOnDeck(x, z) {
         return Math.abs(x - deckX) < 2.8 && Math.abs(z - deckZ) < 2.1;
@@ -28768,7 +28777,7 @@
         if (!isOnPier(toX, toZ) && Math.hypot((toX - lakeX) / 6.6, (toZ - lakeZ) / 5.0) < 1.0) return false; // Lake
         if (Math.hypot((toX - ePondX) / 6.8, (toZ - ePondZ) / 5.1) < 1.0) return false; // East Pond
         if (!isOnBridge(toX, toZ) && toX > 26.0 && toX < 52.0 && Math.abs(toZ - getEastCanalZ(toX)) < 1.35) return false; // East Canal
-        if (!isOnBridge(toX, toZ) && !isOnPier(toX, toZ) && toZ > -54.5 && toZ < 68 && Math.abs(toX - getRiverCenterX(toZ)) < 2.4) return false; // Full River incl. upstream
+        if (!isOnBridge(toX, toZ) && !isOnPier(toX, toZ) && toZ > -54.5 && toZ < 90 && Math.abs(toX - getRiverCenterX(toZ)) < 2.4) return false; // Full River incl. upstream
         if (Math.hypot((toX - sprX) / 5.8, (toZ - (sprZ - 0.5)) / 4.2) < 1.0) return false; // Mountain Spring Grotto rocks
         if (Math.hypot((toX - thX) / 4.0, (toZ - (thZ - 0.4)) / 2.2) < 1.0) return false; // Giant Treehouse solid trunk
         return true;
@@ -29302,14 +29311,14 @@
       (function buildMiniMapBase() {
         const W = mmBg.width, H = mmBg.height;
         const ctx = mmBg.getContext('2d');
-        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 84) / 176) * H];
+        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 84) / 196) * H];
         ctx.fillStyle = '#bae6fd'; ctx.fillRect(0, 0, W, H);
 
         // Render organic continent shape & biome colors directly from getContinentDist!
         const imgData = ctx.getImageData(0, 0, W, H);
         const d = imgData.data;
         for (let py = 0; py < H; py++) {
-          const wz = (py / H) * 176 - 84;
+          const wz = (py / H) * 196 - 84;
           for (let px = 0; px < W; px++) {
             const wx = (px / W) * 278 - 160;
             const cd = getContinentDist(wx, wz);
@@ -29327,15 +29336,14 @@
         }
         ctx.putImageData(imgData, 0, 0);
 
-        // Great South Sea on Mini-Map (replaces southern clouds with sparkling ocean!)
-        const [, seaTopY] = toM(0, 56);
+        // Great South Sea & Wooden Pier on Mini-Map (drawn cleanly below the Secret South Cove!)
+        const [, seaTopY] = toM(0, 90);
         const seaGrad = ctx.createLinearGradient(0, seaTopY, 0, H);
         seaGrad.addColorStop(0, '#7dd3fc');
-        seaGrad.addColorStop(0.45, '#38bdf8');
+        seaGrad.addColorStop(0.5, '#38bdf8');
         seaGrad.addColorStop(1, '#0284c7');
         ctx.fillStyle = seaGrad;
         ctx.fillRect(0, seaTopY, W, H - seaTopY);
-        // Re-overlay southern land pixels above the sea? Already drawn above; draw sandy beach arc & pier on top!
         const [p1x, p1y] = toM(seaPierX, seaPierZStart);
         const [p2x, p2y] = toM(seaPierX, seaPierZEnd);
         ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4.5; ctx.lineCap = 'butt';
@@ -29344,7 +29352,7 @@
         // Flowing River & Lake
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
         ctx.beginPath();
-        for (let z = -50; z <= 66; z += 4) {
+        for (let z = -50; z <= 90; z += 4) {
           const [rx, ry] = toM(getRiverCenterX(z), z);
           if (z === -50) ctx.moveTo(rx, ry); else ctx.lineTo(rx, ry);
         }
@@ -30683,7 +30691,7 @@
 
       function drawMiniMap() {
         const W = mmCanvas.width, H = mmCanvas.height;
-        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 84) / 176) * H];
+        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 84) / 196) * H];
         mmCtx.drawImage(mmBg, 0, 0);
         SPOTS.forEach((sp) => {
           const [sx, sy] = toM(sp.x, sp.z);
@@ -31028,7 +31036,7 @@
         else if (player.z < -20 && py > 3.5) areaEl.textContent = '💦 たきと 北の山';
         else if (Math.hypot(player.x - cfX, player.z - cfZ) < 16) areaEl.textContent = '🔥 たき火とハンモックのおか';
         else if (player.x < -24) areaEl.textContent = '🌲 西のまよいの森';
-        else if (isOnSeaPier(player.x, player.z) || (player.z > 52 && player.x > -30 && player.x < 75)) areaEl.textContent = '🏖️ みなみの海と さんばし';
+        else if (isOnSeaPier(player.x, player.z) || (player.z > 68 && player.x > -5 && player.x < 75)) areaEl.textContent = '🏖️ ひみつの南の海と さんばし';
         else if (player.x > 26 && player.z > -16) areaEl.textContent = '💧 東のみずべと いけ';
         else if (player.x < -5 && player.z > 33) areaEl.textContent = '🌸 カラフル花ばたけ';
         else if (player.z > 15 && player.x > -20 && player.x < 18) areaEl.textContent = '🌾 まきばと はたけ';
