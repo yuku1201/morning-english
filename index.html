@@ -3504,6 +3504,10 @@
                       <p id="f25-fish-res-line" style="margin:0 0 5px; font-size:12px; font-weight:900; color:#0c4a6e; background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:10px; padding:4px 9px; line-height:1.3;"></p>
                       <p id="f25-fish-res-bonus" class="hidden" style="margin:0 0 5px; font-size:10.5px; font-weight:900; color:#14532d; background:linear-gradient(180deg,#dcfce7,#bbf7d0); border:1.5px solid #22c55e; border-radius:10px; padding:5px 8px; line-height:1.35;"></p>
                       <p id="f25-fish-res-perk" style="margin:0; font-size:10px; font-weight:800; color:#5c3a1d; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:4px 8px;"></p>
+                      <div id="f25-fish-res-actions" style="display:flex; gap:6px; margin-top:6px;">
+                        <button id="f25-fish-go-cook" type="button" style="flex:1; padding:6px 8px; border-radius:11px; background:linear-gradient(180deg,#fb923c,#ea580c); color:#fff; border:1.5px solid #fffdf6; border-bottom:3px solid #9a3412; font-size:10.5px; font-weight:900; cursor:pointer; white-space:nowrap;">🍲 料理する</button>
+                        <button id="f25-fish-go-shop" type="button" style="flex:1; padding:6px 8px; border-radius:11px; background:linear-gradient(180deg,#fbbf24,#d97706); color:#451a03; border:1.5px solid #fffdf6; border-bottom:3px solid #92400e; font-size:10.5px; font-weight:900; cursor:pointer; white-space:nowrap;">🛒 Shopで売る</button>
+                      </div>
                     </div>
 
                     <!-- Big Tactile Main Action Button -->
@@ -23592,7 +23596,7 @@
       }
 
 
-      // === 🎨 12 Distinct Custom SVG Fish Illustrations (Full-Color + Uncaught Silhouette) ===
+      // === 🎨 18 Distinct Custom SVG Fish Illustrations (Full-Color + Uncaught Silhouette) ===
       function getFarmFishSvg(fishId, isSilhouette, sizePx) {
         const sz = sizePx || 44;
         const sil = Boolean(isSilhouette);
@@ -23844,12 +23848,12 @@
               ${rec.crown ? '<span class="absolute top-1 right-1 text-[11px]" title="King Size">👑</span>' : ''}
               <span class="px-1.5 py-[1px] rounded-full text-white text-[7.5px] font-black" style="background:${rm.bg};">${rm.label}</span>
               <div class="my-0.5 flex items-center justify-center">${getFarmFishSvg(f.id, false, 48)}</div>
-              <p class="text-[10.5px] font-black text-slate-900 leading-tight truncate max-w-full">${f.enName}</p>
+              <p class="text-[10px] font-black text-slate-900 leading-tight max-w-full">${f.enName} <span class="text-[9px] font-extrabold text-slate-600 whitespace-nowrap">(${f.jpName})</span></p>
               <p class="text-[9px] font-black text-amber-800">${rec.maxCm}cm / ${rec.count}</p>
             `;
             card.addEventListener('click', () => {
               if (typeof speakEnglish === 'function') speakEnglish(f.enName);
-              showToast(`${f.icon} ${f.enName}（さいだい ${rec.maxCm}cm・🪙${f.sellPrice}コイン）`);
+              showToast(`${f.icon} ${f.enName} (${f.jpName})（さいだい ${rec.maxCm}cm・🪙${f.sellPrice}コイン）`);
             });
           } else {
             card.innerHTML = `
@@ -27908,10 +27912,16 @@
         if ($('f25-fish-res-line')) $('f25-fish-res-line').textContent = `“${catchLine}”`;
         if ($('f25-fish-res-perk')) {
           $('f25-fish-res-perk').textContent = f.isTreasure
-            ? `🪙 なんと ${f.sellPrice} コイン ゲット！！`
+            ? `🪙 なんと ${f.sellPrice} コイン ゲット！！（所持 🪙${(fs.coins || 0).toLocaleString()}）`
             : (f.cookable
               ? `💰 Shopで 🪙${f.sellPrice}コイン ／ 🍲 料理の食材にも使えるよ！`
               : `💰 Shopで 🪙${f.sellPrice}コインで売れるよ！`);
+        }
+        if ($('f25-fish-go-cook')) {
+          $('f25-fish-go-cook').style.display = f.cookable ? '' : 'none';
+        }
+        if ($('f25-fish-go-shop')) {
+          $('f25-fish-go-shop').textContent = f.isTreasure ? '🛒 Shopを見る' : '🛒 Shopで売る';
         }
 
         const bonusLines = [];
@@ -28087,6 +28097,28 @@
         f25FishResSpeak.addEventListener('click', (ev) => {
           ev.stopPropagation();
           if (fish3D.lastCaughtFish && typeof speakEnglish === 'function') speakEnglish(fish3D.lastCatchLine || fish3D.lastCaughtFish.enName);
+        });
+      }
+      const f25FishGoCookBtn = document.getElementById('f25-fish-go-cook');
+      if (f25FishGoCookBtn) {
+        f25FishGoCookBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          exitFish3DMode();
+          if (typeof setFarmTab === 'function') setFarmTab('cook');
+        });
+      }
+      const f25FishGoShopBtn = document.getElementById('f25-fish-go-shop');
+      if (f25FishGoShopBtn) {
+        f25FishGoShopBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          const isTr = Boolean(fish3D.lastCaughtFish && fish3D.lastCaughtFish.isTreasure);
+          exitFish3DMode();
+          if (typeof setFarmTab === 'function') setFarmTab('shop');
+          if (isTr && $('btn-farm-shop-buy')) {
+            $('btn-farm-shop-buy').click();
+          } else if (!isTr && $('btn-farm-shop-sell')) {
+            $('btn-farm-shop-sell').click();
+          }
         });
       }
       if (f25FishMissionPill) {
