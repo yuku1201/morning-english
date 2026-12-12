@@ -3444,6 +3444,65 @@
                   </div>
                   <div id="f25-hint-bar">👆 ゆびで スワイプして あるこう！はたけや どうぶつに ちかづいてね</div>
                 </div>
+                <!-- 🎣 Seamless In-World 3D Pier Fishing HUD -->
+                <div id="f25-fish-hud" class="hidden" style="position:absolute; inset:0; z-index:30; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:8px;">
+                  <!-- Top-Right Mini Controls (Fish Dex + Exit) -->
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                    <div id="f25-fish-rod-pill" class="f25-pill" style="background:rgba(15,76,117,0.88); color:#fff; border-color:rgba(186,230,253,0.75); font-size:10px; padding:3px 9px;">
+                      🎣 木のつりざお
+                    </div>
+                    <div style="display:flex; gap:5px; pointer-events:auto;">
+                      <button id="f25-fish-dex-btn" type="button" class="f25-pill f25-btn-pill" style="background:rgba(255,252,243,0.94); color:#0f4c75; border-color:#7dd3fc; font-size:10px; padding:4px 9px;">📖 魚ずかん 0/12</button>
+                      <button id="f25-fish-exit-btn" type="button" class="f25-pill f25-btn-pill" style="background:rgba(255,241,242,0.95); color:#be123c; border-color:#fda4af; font-size:10px; padding:4px 9px;">✕ やめる</button>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Compact Fishing Control Dock (Leaves 3D Sea & Fish Shadows Wide Open!) -->
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; max-width:340px; margin:0 auto;">
+                    <!-- Compact Status Pill -->
+                    <div id="f25-fish-status" style="background:rgba(15,23,42,0.76); color:#fff; border:1.5px solid rgba(255,255,255,0.45); border-radius:999px; padding:4px 13px; font-size:11px; font-weight:900; box-shadow:0 3px 10px rgba(0,0,0,0.22); text-align:center; max-width:100%;">
+                      🎣 海へウキを投げてみよう！
+                    </div>
+
+                    <!-- Timing Bar (Shown ONLY during reeling over the live 3D ocean!) -->
+                    <div id="f25-fish-bar-wrap" class="hidden" style="pointer-events:auto; width:100%; border-radius:16px; background:rgba(255,249,235,0.95); border:2px solid #c9944e; padding:8px 10px; box-shadow:0 6px 18px rgba(30,20,8,0.28);">
+                      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; font-size:10.5px; font-weight:900; color:#5c3a1d;">
+                        <span id="f25-fish-bar-hint">🎯 みどりでタップ！</span>
+                        <div id="f25-fish-pull-dots" style="display:flex; align-items:center; gap:4px;"></div>
+                      </div>
+                      <div id="f25-fish-bar-track" style="position:relative; width:100%; height:30px; border-radius:999px; background:#1e293b; border:2px solid #7c5030; overflow:hidden; cursor:pointer;">
+                        <div id="f25-fish-bar-zone" style="position:absolute; top:0; bottom:0; left:40%; width:20%; background:linear-gradient(180deg,#34d399,#10b981); border-left:1px solid #a7f3d0; border-right:1px solid #a7f3d0;"></div>
+                        <div id="f25-fish-bar-gold" style="position:absolute; top:0; bottom:0; left:47%; width:6%; background:linear-gradient(180deg,#fde047,#f59e0b);"></div>
+                        <div id="f25-fish-bar-cursor" style="position:absolute; top:0; bottom:0; left:50%; width:9px; margin-left:-4.5px; border-radius:999px; background:#fff; border:2px solid #ef4444; box-shadow:0 0 8px rgba(255,255,255,0.95);"></div>
+                      </div>
+                    </div>
+
+                    <!-- Compact Floating Catch Result Card -->
+                    <div id="f25-fish-result" class="hidden" style="pointer-events:auto; width:100%; border-radius:18px; background:rgba(255,252,243,0.97); border:2.5px solid #f59e0b; padding:9px 11px; box-shadow:0 10px 26px rgba(15,23,42,0.34); text-align:center;">
+                      <div style="display:flex; align-items:center; justify-content:center; gap:5px; flex-wrap:wrap; margin-bottom:4px;">
+                        <span id="f25-fish-res-rarity" style="padding:1.5px 7px; border-radius:999px; background:#0284c7; color:#fff; font-size:9.5px; font-weight:900;">★ ふつう</span>
+                        <span id="f25-fish-res-badge" class="hidden" style="padding:1.5px 7px; border-radius:999px; background:#e11d48; color:#fff; font-size:9.5px; font-weight:900;">✨ NEW!</span>
+                        <span id="f25-fish-res-crown" class="hidden" style="padding:1.5px 7px; border-radius:999px; background:#fbbf24; color:#451a03; font-size:9.5px; font-weight:900;">👑 キングサイズ！</span>
+                      </div>
+                      <div style="display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:4px;">
+                        <span id="f25-fish-res-icon" style="font-size:38px; line-height:1;">🐟</span>
+                        <div style="text-align:left; min-width:0;">
+                          <p id="f25-fish-res-name" style="margin:0; font-size:15px; font-weight:900; color:#1e293b; line-height:1.2;">イワシ</p>
+                          <button id="f25-fish-res-speak" type="button" style="background:none; border:none; padding:0; margin:1px 0 0; font-size:11px; font-weight:800; color:#0369a1; cursor:pointer; display:inline-flex; align-items:center; gap:3px;">
+                            <span>🔊</span><span id="f25-fish-res-en">Sardine</span>
+                          </button>
+                          <p id="f25-fish-res-size" style="margin:1px 0 0; font-size:11px; font-weight:900; color:#92400e;">📏 20 cm</p>
+                        </div>
+                      </div>
+                      <p id="f25-fish-res-perk" style="margin:0; font-size:10px; font-weight:800; color:#5c3a1d; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:4px 8px;"></p>
+                    </div>
+
+                    <!-- Big Tactile Main Action Button -->
+                    <button id="f25-fish-action-btn" type="button" style="pointer-events:auto; width:100%; padding:11px 16px; border-radius:16px; background:linear-gradient(180deg,#38bdf8,#0284c7); color:#fff; border:2px solid #fffdf6; border-bottom:4px solid #075985; font-size:14px; font-weight:900; box-shadow:0 6px 16px rgba(2,132,199,0.38); cursor:pointer;">
+                      🎣 竿をなげる！
+                    </button>
+                  </div>
+                </div>
               </div>
               <!-- Legacy 2D SVG Map kept hidden for backward-compatible DOM refs -->
               <div id="farm-scene-scroll" class="hidden relative w-full h-full overflow-auto scroll-smooth" style="-webkit-overflow-scrolling: touch; scrollbar-width: none;">
@@ -3869,90 +3928,22 @@
       </div>
     </div>
 
-    <!-- 🎣 World Farm South Sea Fishing Modal (Timing-Bar Minigame + Fish Encyclopedia) -->
+    <!-- 📖 World Farm Fish Encyclopedia Modal (Opened from Pier Fishing HUD) -->
     <div id="modal-farm-fishing" class="hidden fixed inset-0 z-[66] bg-slate-900/72 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
-      <div class="w-full max-w-sm md:max-w-md max-h-[92dvh] flex flex-col rounded-[26px] bg-[#FFFDF6] border-4 border-[#9C6B3B] shadow-2xl overflow-hidden pop-in">
-        <!-- Ocean Header -->
+      <div class="w-full max-w-sm md:max-w-md max-h-[88dvh] flex flex-col rounded-[26px] bg-[#FFFDF6] border-4 border-[#9C6B3B] shadow-2xl overflow-hidden pop-in">
         <div class="px-3.5 py-2.5 bg-gradient-to-r from-[#1e5f8a] via-[#1b74a8] to-[#155a85] text-white flex items-center justify-between gap-2 shrink-0 border-b-2 border-[#0e3f5e]">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-base leading-none">🎣</span>
-            <h3 class="text-sm font-black tracking-wide truncate">みなみの海つり</h3>
+            <span class="text-base leading-none">📖</span>
+            <h3 class="text-sm font-black tracking-wide truncate">みなみの海・魚ずかん</h3>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-fish-toggle-dex" type="button" class="px-2.5 py-1 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white text-[10.5px] font-black active:scale-95 transition whitespace-nowrap">📖 魚ずかん 0/12</button>
+            <span id="fish-dex-crown-count" class="px-2 py-0.5 rounded-full bg-white/20 text-amber-200 text-[10.5px] font-black whitespace-nowrap">👑 0/12</span>
             <button id="btn-close-farm-fishing" type="button" class="w-6 h-6 rounded-full bg-[#FFF7E2] text-[#155a85] text-xs font-black flex items-center justify-center active:scale-95">✕</button>
           </div>
         </div>
-
-        <!-- PLAY VIEW -->
-        <div id="fish-view-play" class="p-3.5 space-y-3 overflow-y-auto flex-1">
-          <!-- Ocean Visual Stage -->
-          <div class="relative w-full h-44 rounded-2xl overflow-hidden border-2 border-[#7cc6e8] bg-gradient-to-b from-[#9be7f7] via-[#3cb4e5] to-[#1768ad] shadow-inner select-none">
-            <div class="absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#dcf7ff]/70 to-transparent pointer-events-none"></div>
-            <div class="absolute top-2 left-2.5 px-2 py-0.5 rounded-full bg-white/85 text-[#0f4c75] text-[10px] font-black shadow-sm">
-              🎣 木のつりざお
-            </div>
-            <div id="fish-pull-dots" class="hidden absolute top-2 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-900/55 border border-white/30"></div>
-
-            <!-- Approaching Fish Shadow -->
-            <div id="fish-shadow-el" class="hidden absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 text-4xl opacity-45 pointer-events-none transition-all duration-300" style="filter: brightness(0) saturate(0) blur(0.6px);">🐟</div>
-
-            <!-- Bobber -->
-            <div id="fish-bobber-el" class="absolute left-1/2 top-[48%] -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none transition-all duration-200">
-              <div class="w-0.5 h-10 bg-white/75 -mb-1"></div>
-              <div class="w-5 h-5 rounded-full bg-gradient-to-b from-rose-500 via-rose-500 to-white border-2 border-white shadow-md"></div>
-            </div>
-
-            <!-- Center Callout -->
-            <div id="fish-stage-banner" class="absolute inset-x-3 bottom-2.5 text-center pointer-events-none">
-              <span id="fish-stage-msg" class="inline-block px-3 py-1 rounded-full bg-slate-950/65 text-white text-xs font-black shadow">海へウキを投げてみよう！</span>
-            </div>
-          </div>
-
-          <!-- Timing Bar Minigame Area (Option B) -->
-          <div id="fish-bar-wrap" class="hidden rounded-2xl bg-[#FFF8E8] border-2 border-[#D9B170] p-3 space-y-2 shadow-sm">
-            <div class="flex items-center justify-between text-[11px] font-black text-[#5C3A1D]">
-              <span id="fish-bar-hint">🎯 みどりのゾーンでタップ！</span>
-              <span id="fish-bar-rarity" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px]">★ ふつう</span>
-            </div>
-            <div id="fish-bar-track" class="relative w-full h-9 rounded-full bg-slate-800 border-2 border-[#7c5030] overflow-hidden shadow-inner">
-              <div id="fish-bar-zone" class="absolute top-0 bottom-0 bg-gradient-to-b from-emerald-400 to-emerald-500 border-x border-emerald-200/80" style="left: 40%; width: 20%;"></div>
-              <div id="fish-bar-gold" class="absolute top-0 bottom-0 bg-gradient-to-b from-yellow-300 to-amber-400" style="left: 47%; width: 6%;"></div>
-              <div id="fish-bar-cursor" class="absolute top-0 bottom-0 w-2.5 -ml-[5px] rounded-full bg-white border-2 border-rose-500 shadow-[0_0_8px_rgba(255,255,255,0.95)]" style="left: 50%;"></div>
-            </div>
-          </div>
-
-          <!-- Catch Result Card -->
-          <div id="fish-result-card" class="hidden rounded-2xl bg-gradient-to-b from-[#FFFDF7] to-[#FEF3D4] border-2 border-amber-400 p-3 text-center space-y-1.5 shadow-md pop-in">
-            <div class="flex items-center justify-center gap-1.5 flex-wrap">
-              <span id="fish-res-rarity" class="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-black">★ ふつう</span>
-              <span id="fish-res-badge" class="hidden px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">✨ NEW!</span>
-              <span id="fish-res-crown" class="hidden px-2 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black">👑 キングサイズ！</span>
-            </div>
-            <div class="flex items-center justify-center gap-3 py-1">
-              <span id="fish-res-icon" class="text-5xl leading-none drop-shadow">🐟</span>
-              <div class="text-left min-w-0">
-                <p id="fish-res-name" class="text-base font-black text-slate-900 leading-tight">マグロ</p>
-                <button id="btn-fish-res-speak" type="button" class="text-xs font-extrabold text-sky-700 hover:underline inline-flex items-center gap-1">
-                  <span>🔊</span><span id="fish-res-en">Tuna</span>
-                </button>
-                <p id="fish-res-size" class="text-xs font-black text-amber-800 mt-0.5">📏 165 cm</p>
-              </div>
-            </div>
-            <p id="fish-res-perk" class="text-[11px] font-extrabold text-[#5C3A1D] bg-white/85 border border-[#E5C996] rounded-xl px-2.5 py-1.5 leading-snug"></p>
-          </div>
-
-          <!-- Big Tactile Action Button -->
-          <button id="btn-fish-main-action" type="button" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 text-white font-black text-base shadow-lg border-b-[4px] border-sky-800 active:translate-y-[2px] transition">
-            🎣 ウキをなげる！
-          </button>
-        </div>
-
-        <!-- FISH ENCYCLOPEDIA VIEW -->
-        <div id="fish-view-dex" class="hidden p-3 space-y-2.5 overflow-y-auto flex-1">
-          <div class="flex items-center justify-between gap-2 bg-sky-50 border border-sky-200 rounded-xl px-3 py-2">
-            <p class="text-[11px] font-black text-sky-950">🐠 つった魚をタップすると英語が聞けるよ！</p>
-            <span id="fish-dex-crown-count" class="text-[10.5px] font-black text-amber-700 whitespace-nowrap shrink-0">👑 0/12</span>
+        <div class="p-3 space-y-2.5 overflow-y-auto flex-1">
+          <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 text-[11px] font-black text-sky-950">
+            🐠 つった魚をタップすると英語が聞けるよ！（大物は上位のつりざおで解禁！）
           </div>
           <div id="fish-dex-grid" class="grid grid-cols-3 gap-2"></div>
         </div>
@@ -19465,19 +19456,37 @@
       ];
 
       const FARM_FISHING_ROD_PRICE = 500;
+      const FARM_FISH_RARITY_META = {
+        1: { label: '★1 ノーマル',     bg: '#0284c7', border: '#7dd3fc', text: '#ffffff' },
+        2: { label: '★2 ちょいレア',   bg: '#059669', border: '#6ee7b7', text: '#ffffff' },
+        3: { label: '★3 レア',         bg: '#7c3aed', border: '#c4b5fd', text: '#ffffff' },
+        4: { label: '★4 超レア！',     bg: '#ea580c', border: '#fdba74', text: '#ffffff' },
+        5: { label: '★5 伝説！！',     bg: '#d97706', border: '#fde047', text: '#ffffff' }
+      };
+      // Rod Tier Scaling (Tier 1 Wooden Rod active now; Tier 2 & 3 ready for future shop upgrades!)
+      const FARM_FISHING_RODS = {
+        1: { tier: 1, name: '木のつりざお', icon: '🎣', zoneMult: 1.00, zoneBonus: 0.00,  speedMult: 1.00 },
+        2: { tier: 2, name: 'いいつりざお', icon: '🎣', zoneMult: 1.32, zoneBonus: 0.025, speedMult: 0.88 },
+        3: { tier: 3, name: '金のつりざお', icon: '✨', zoneMult: 1.60, zoneBonus: 0.040, speedMult: 0.80 }
+      };
       const FARM_FISH_CATALOG = [
-        { id: 'fish_sardine',   icon: '🐟', jpName: 'イワシ',         enName: 'Sardine',        rarity: 1, rarityLabel: '★ ふつう',       weight: 22,  minCm: 14,  maxCm: 26,  sellPrice: 18,  pulls: 1, speed: 1.15, zone: 0.22, cookable: true,  enLine: 'Nice! A shiny sardine!' },
-        { id: 'fish_mackerel',  icon: '🐟', jpName: 'アジ',           enName: 'Horse Mackerel', rarity: 1, rarityLabel: '★ ふつう',       weight: 20,  minCm: 20,  maxCm: 38,  sellPrice: 25,  pulls: 1, speed: 1.30, zone: 0.20, cookable: true,  enLine: 'Good catch! A horse mackerel!' },
-        { id: 'fish_squid',     icon: '🦑', jpName: 'イカ',           enName: 'Squid',          rarity: 1, rarityLabel: '★ ふつう',       weight: 16,  minCm: 24,  maxCm: 46,  sellPrice: 35,  pulls: 2, speed: 1.36, zone: 0.18, cookable: true,  enLine: 'Whoa! A wiggly squid!' },
-        { id: 'fish_clownfish', icon: '🐠', jpName: 'クマノミ',       enName: 'Clownfish',      rarity: 2, rarityLabel: '★★ めずらしい', weight: 10,  minCm: 8,   maxCm: 15,  sellPrice: 48,  pulls: 2, speed: 1.48, zone: 0.17, cookable: false, enLine: 'So cute! A clownfish!' },
-        { id: 'fish_puffer',    icon: '🐡', jpName: 'フグ',           enName: 'Pufferfish',     rarity: 2, rarityLabel: '★★ めずらしい', weight: 8,   minCm: 18,  maxCm: 36,  sellPrice: 58,  pulls: 2, speed: 1.54, zone: 0.16, cookable: false, enLine: 'Look! A puffy pufferfish!' },
-        { id: 'fish_octopus',   icon: '🐙', jpName: 'タコ',           enName: 'Octopus',        rarity: 2, rarityLabel: '★★ めずらしい', weight: 9,   minCm: 38,  maxCm: 76,  sellPrice: 68,  pulls: 2, speed: 1.58, zone: 0.16, cookable: true,  enLine: 'Awesome! A big octopus!' },
-        { id: 'fish_bream',     icon: '🐟', jpName: 'タイ',           enName: 'Sea Bream',      rarity: 2, rarityLabel: '★★ めずらしい', weight: 8,   minCm: 35,  maxCm: 68,  sellPrice: 85,  pulls: 2, speed: 1.66, zone: 0.15, cookable: true,  enLine: 'Lucky! A red sea bream!' },
-        { id: 'fish_salmon',    icon: '🐟', jpName: 'サーモン',       enName: 'Salmon',         rarity: 2, rarityLabel: '★★ めずらしい', weight: 7,   minCm: 48,  maxCm: 88,  sellPrice: 95,  pulls: 2, speed: 1.72, zone: 0.15, cookable: true,  enLine: 'Yummy! A fresh salmon!' },
-        { id: 'fish_tuna',      icon: '🐟', jpName: 'マグロ',         enName: 'Tuna',           rarity: 3, rarityLabel: '★★★ レア！',    weight: 4.5, minCm: 110, maxCm: 215, sellPrice: 180, pulls: 3, speed: 1.94, zone: 0.13, cookable: true,  enLine: 'Incredible! A giant tuna!' },
-        { id: 'fish_shark',     icon: '🦈', jpName: 'サメ',           enName: 'Shark',          rarity: 4, rarityLabel: '👑 ちょうレア！', weight: 2.0, minCm: 185, maxCm: 340, sellPrice: 280, pulls: 3, speed: 2.18, zone: 0.11, cookable: false, enLine: 'No way! You caught a shark!' },
-        { id: 'fish_boot',      icon: '🥾', jpName: 'ふるい長靴',     enName: 'Old Boot',       rarity: 1, rarityLabel: '🥾 ハズレ？',   weight: 6,   minCm: 25,  maxCm: 28,  sellPrice: 5,   pulls: 1, speed: 0.95, zone: 0.26, cookable: false, enLine: 'Haha! An old boot!' },
-        { id: 'fish_treasure',  icon: '🧰', jpName: '海のたからばこ', enName: 'Treasure Chest', rarity: 4, rarityLabel: '👑 おたから！', weight: 1.8, minCm: 40,  maxCm: 52,  sellPrice: 250, pulls: 3, speed: 2.08, zone: 0.12, cookable: false, isTreasure: true, enLine: 'Jackpot! A sea treasure chest!' }
+        // ★1 ノーマル (Wooden Rod: 20-24% bar, brisk speed -> easy-ish but requires focus)
+        { id: 'fish_sardine',   icon: '🐟', jpName: 'イワシ',         enName: 'Sardine',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 22,  minCm: 14,  maxCm: 26,  sellPrice: 18,  pulls: 1, speed: 1.38, zone: 0.22,  cookable: true,  enLine: 'Nice! A shiny sardine!' },
+        { id: 'fish_mackerel',  icon: '🐟', jpName: 'アジ',           enName: 'Horse Mackerel', rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 20,  minCm: 20,  maxCm: 38,  sellPrice: 25,  pulls: 1, speed: 1.48, zone: 0.20,  cookable: true,  enLine: 'Good catch! A horse mackerel!' },
+        { id: 'fish_boot',      icon: '🥾', jpName: 'ふるい長靴',     enName: 'Old Boot',       rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 6,   minCm: 25,  maxCm: 28,  sellPrice: 5,   pulls: 1, speed: 1.25, zone: 0.24,  cookable: false, enLine: 'Haha! An old boot!' },
+        // ★2 ちょいレア (Wooden Rod: 13-15% bar + 2 pulls -> solid challenge)
+        { id: 'fish_squid',     icon: '🦑', jpName: 'イカ',           enName: 'Squid',          rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 16,  minCm: 24,  maxCm: 46,  sellPrice: 35,  pulls: 2, speed: 1.62, zone: 0.15,  cookable: true,  enLine: 'Whoa! A wiggly squid!' },
+        { id: 'fish_clownfish', icon: '🐠', jpName: 'クマノミ',       enName: 'Clownfish',      rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'small',  weight: 10,  minCm: 8,   maxCm: 15,  sellPrice: 48,  pulls: 2, speed: 1.70, zone: 0.14,  cookable: false, enLine: 'So cute! A clownfish!' },
+        { id: 'fish_puffer',    icon: '🐡', jpName: 'フグ',           enName: 'Pufferfish',     rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 8,   minCm: 18,  maxCm: 36,  sellPrice: 58,  pulls: 2, speed: 1.76, zone: 0.13,  cookable: false, enLine: 'Look! A puffy pufferfish!' },
+        // ★3 レア (Wooden Rod: 7.5-9.0% bar + 2-3 fast pulls with surge -> very tough!)
+        { id: 'fish_octopus',   icon: '🐙', jpName: 'タコ',           enName: 'Octopus',        rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 8,   minCm: 38,  maxCm: 76,  sellPrice: 68,  pulls: 2, speed: 1.96, zone: 0.090, cookable: true,  enLine: 'Awesome! A big octopus!' },
+        { id: 'fish_bream',     icon: '🐟', jpName: 'タイ',           enName: 'Sea Bream',      rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 7,   minCm: 35,  maxCm: 68,  sellPrice: 85,  pulls: 3, speed: 2.05, zone: 0.082, cookable: true,  enLine: 'Lucky! A red sea bream!' },
+        { id: 'fish_salmon',    icon: '🐟', jpName: 'サーモン',       enName: 'Salmon',         rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 6,   minCm: 48,  maxCm: 88,  sellPrice: 95,  pulls: 3, speed: 2.14, zone: 0.076, cookable: true,  enLine: 'Yummy! A fresh salmon!' },
+        // ★4 超レア (Locked on Wooden Rod -> requires いいつりざお Tier 2!)
+        { id: 'fish_tuna',      icon: '🐟', jpName: 'マグロ',         enName: 'Tuna',           rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 6.5, minCm: 110, maxCm: 215, sellPrice: 180, pulls: 3, speed: 2.35, zone: 0.065, cookable: true,  enLine: 'Incredible! A giant tuna!' },
+        { id: 'fish_treasure',  icon: '🧰', jpName: '海のたからばこ', enName: 'Treasure Chest', rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 3.5, minCm: 40,  maxCm: 52,  sellPrice: 250, pulls: 3, speed: 2.45, zone: 0.060, cookable: false, isTreasure: true, enLine: 'Jackpot! A sea treasure chest!' },
+        // ★5 伝説 (Locked on Wooden/Good Rod -> requires 金のつりざお Tier 3!)
+        { id: 'fish_shark',     icon: '🦈', jpName: 'サメ',           enName: 'Shark',          rarity: 5, rarityLabel: '★5 伝説！！',   minRod: 3, rodHint: '金のつりざお', shadowSize: 'huge', weight: 4.0, minCm: 185, maxCm: 340, sellPrice: 280, pulls: 3, speed: 2.65, zone: 0.052, cookable: false, enLine: 'No way! You caught a shark!' }
       ];
 
       const FARM_LIVESTOCK = [
@@ -23463,295 +23472,16 @@
         renderFarmShop();
       }
 
-      // === 🎣 South Sea Challenging Timing-Bar Fishing System + Fish Encyclopedia ===
-      const farmFishGame = {
-        phase: 'idle', // 'idle' | 'waiting' | 'reeling' | 'result'
-        showingDex: false,
-        fish: null,
-        pullsLeft: 0,
-        pullsTotal: 1,
-        criticalHits: 0,
-        pos: 0.5,
-        dir: 1,
-        speed: 1.2,
-        zoneStart: 0.4,
-        zoneWidth: 0.2,
-        rafId: null,
-        waitTimer: null,
-        lastTs: 0,
-        lastCaughtFish: null
-      };
-
-      function stopFarmFishingTimers() {
-        if (farmFishGame.rafId) { cancelAnimationFrame(farmFishGame.rafId); farmFishGame.rafId = null; }
-        if (farmFishGame.waitTimer) { clearTimeout(farmFishGame.waitTimer); farmFishGame.waitTimer = null; }
-      }
-
-      function pickRandomSeaFish() {
-        const totalW = FARM_FISH_CATALOG.reduce((s, f) => s + f.weight, 0);
-        let r = Math.random() * totalW;
-        for (const f of FARM_FISH_CATALOG) {
-          r -= f.weight;
-          if (r <= 0) return f;
-        }
-        return FARM_FISH_CATALOG[0];
-      }
-
-      function updateFishDexButtonLabel() {
-        const fs = getFarmState();
-        const caughtCount = FARM_FISH_CATALOG.filter((f) => fs.fishDex[f.id] && fs.fishDex[f.id].count > 0).length;
-        const btn = $('btn-fish-toggle-dex');
-        if (btn) {
-          btn.textContent = farmFishGame.showingDex
-            ? '🎣 つりにもどる'
-            : `📖 魚ずかん ${caughtCount}/${FARM_FISH_CATALOG.length}`;
-        }
-      }
-
-      function renderFishPullDots() {
-        const dots = $('fish-pull-dots');
-        if (!dots) return;
-        if (farmFishGame.phase !== 'reeling') {
-          dots.classList.add('hidden');
-          return;
-        }
-        dots.classList.remove('hidden');
-        const done = farmFishGame.pullsTotal - farmFishGame.pullsLeft;
-        let out = '';
-        for (let i = 0; i < farmFishGame.pullsTotal; i++) {
-          const filled = i < done;
-          out += `<span class="w-2.5 h-2.5 rounded-full ${filled ? 'bg-amber-300 shadow' : 'bg-white/35 border border-white/60'}"></span>`;
-        }
-        dots.innerHTML = out;
-      }
-
-      function setupFishPullBar(pullIndex) {
-        const f = farmFishGame.fish;
-        // Each subsequent pull gets faster and narrower!
-        const widthFactor = Math.max(0.74, 1 - pullIndex * 0.11);
-        const speedFactor = 1 + pullIndex * 0.16;
-        farmFishGame.zoneWidth = Math.max(0.085, f.zone * widthFactor);
-        farmFishGame.zoneStart = 0.08 + Math.random() * (0.84 - farmFishGame.zoneWidth);
-        farmFishGame.speed = f.speed * speedFactor;
-        farmFishGame.pos = Math.random() < 0.5 ? 0.04 : 0.96;
-        farmFishGame.dir = farmFishGame.pos < 0.5 ? 1 : -1;
-
-        const zEl = $('fish-bar-zone');
-        const gEl = $('fish-bar-gold');
-        const cEl = $('fish-bar-cursor');
-        if (zEl) {
-          zEl.style.left = `${(farmFishGame.zoneStart * 100).toFixed(2)}%`;
-          zEl.style.width = `${(farmFishGame.zoneWidth * 100).toFixed(2)}%`;
-        }
-        if (gEl) {
-          const gW = farmFishGame.zoneWidth * 0.30;
-          const gS = farmFishGame.zoneStart + (farmFishGame.zoneWidth - gW) * 0.5;
-          gEl.style.left = `${(gS * 100).toFixed(2)}%`;
-          gEl.style.width = `${(gW * 100).toFixed(2)}%`;
-        }
-        if (cEl) cEl.style.left = `${(farmFishGame.pos * 100).toFixed(2)}%`;
-
-        const rEl = $('fish-bar-rarity');
-        if (rEl) rEl.textContent = f.pulls >= 3 ? '🔥 大物の手ごたえ！！' : (f.pulls === 2 ? '⚡ グイッと強い引き！' : '🐟 ピクピクきた！');
-        const hEl = $('fish-bar-hint');
-        if (hEl) hEl.textContent = `🎯 あと ${farmFishGame.pullsLeft}回！みどりでタップ！`;
-        renderFishPullDots();
-      }
-
-      function tickFishBar(ts) {
-        if (farmFishGame.phase !== 'reeling') return;
-        if (!farmFishGame.lastTs) farmFishGame.lastTs = ts;
-        const dt = Math.min(0.05, (ts - farmFishGame.lastTs) / 1000);
-        farmFishGame.lastTs = ts;
-        // Subtle erratic surge on 3-pull rare fish to make them genuinely thrilling!
-        const surge = (farmFishGame.fish && farmFishGame.fish.pulls >= 3)
-          ? (1 + Math.sin(ts * 0.0085) * 0.22)
-          : 1.0;
-        farmFishGame.pos += farmFishGame.dir * farmFishGame.speed * surge * dt;
-        if (farmFishGame.pos >= 0.99) { farmFishGame.pos = 0.99; farmFishGame.dir = -1; }
-        else if (farmFishGame.pos <= 0.01) { farmFishGame.pos = 0.01; farmFishGame.dir = 1; }
-        const cEl = $('fish-bar-cursor');
-        if (cEl) cEl.style.left = `${(farmFishGame.pos * 100).toFixed(2)}%`;
-        farmFishGame.rafId = requestAnimationFrame(tickFishBar);
-      }
-
-      function setFishIdleUI(msgText) {
-        stopFarmFishingTimers();
-        farmFishGame.phase = 'idle';
-        farmFishGame.fish = null;
-        if ($('fish-bar-wrap')) $('fish-bar-wrap').classList.add('hidden');
-        if ($('fish-result-card')) $('fish-result-card').classList.add('hidden');
-        if ($('fish-shadow-el')) $('fish-shadow-el').classList.add('hidden');
-        if ($('fish-bobber-el')) $('fish-bobber-el').style.top = '48%';
-        if ($('fish-stage-msg')) $('fish-stage-msg').textContent = msgText || '海へウキを投げてみよう！';
-        renderFishPullDots();
-        const actBtn = $('btn-fish-main-action');
-        if (actBtn) {
-          actBtn.disabled = false;
-          actBtn.textContent = '🎣 ウキをなげる！';
-          actBtn.className = 'w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 text-white font-black text-base shadow-lg border-b-[4px] border-sky-800 active:translate-y-[2px] transition';
-        }
-      }
-
-      function startFarmFishingCast() {
-        stopFarmFishingTimers();
-        farmFishGame.phase = 'waiting';
-        farmFishGame.fish = pickRandomSeaFish();
-        farmFishGame.pullsTotal = farmFishGame.fish.pulls;
-        farmFishGame.pullsLeft = farmFishGame.fish.pulls;
-        farmFishGame.criticalHits = 0;
-
-        if ($('fish-result-card')) $('fish-result-card').classList.add('hidden');
-        if ($('fish-bar-wrap')) $('fish-bar-wrap').classList.add('hidden');
-        if ($('fish-bobber-el')) $('fish-bobber-el').style.top = '50%';
-        const sh = $('fish-shadow-el');
-        if (sh) {
-          sh.textContent = farmFishGame.fish.pulls >= 3 ? '🦈' : '🐟';
-          sh.style.transform = 'translate(-50%, -50%) scale(' + (farmFishGame.fish.pulls >= 3 ? '1.35' : '0.95') + ')';
-          sh.classList.remove('hidden');
-        }
-        if ($('fish-stage-msg')) $('fish-stage-msg').textContent = '🌊 ぽちゃん… 魚が近づいてくるよ…';
-        playSfx('tap');
-        const actBtn = $('btn-fish-main-action');
-        if (actBtn) {
-          actBtn.disabled = true;
-          actBtn.textContent = '⏳ まってね…';
-          actBtn.className = 'w-full py-3.5 rounded-2xl bg-slate-300 text-slate-600 font-black text-base border-b-[4px] border-slate-400 transition';
-        }
-
-        const waitMs = 1100 + Math.random() * 1400;
-        farmFishGame.waitTimer = setTimeout(() => {
-          if (farmFishGame.phase !== 'waiting') return;
-          farmFishGame.phase = 'reeling';
-          if ($('fish-bobber-el')) $('fish-bobber-el').style.top = '62%';
-          if ($('fish-stage-msg')) $('fish-stage-msg').textContent = '❗ HIT！！ タイミングよく引き上げろ！';
-          if ($('fish-bar-wrap')) $('fish-bar-wrap').classList.remove('hidden');
-          playSfx('quiz_correct');
-          setupFishPullBar(0);
-          if (actBtn) {
-            actBtn.disabled = false;
-            actBtn.textContent = '⚡ ひきあげる！！';
-            actBtn.className = 'w-full py-4 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-500 to-rose-500 text-white font-black text-lg shadow-xl border-b-[4px] border-rose-800 active:translate-y-[2px] transition';
-          }
-          farmFishGame.lastTs = 0;
-          farmFishGame.rafId = requestAnimationFrame(tickFishBar);
-        }, waitMs);
-      }
-
-      function handleFishReelTap() {
-        if (farmFishGame.phase !== 'reeling') return;
-        const p = farmFishGame.pos;
-        const zS = farmFishGame.zoneStart;
-        const zE = zS + farmFishGame.zoneWidth;
-        const gW = farmFishGame.zoneWidth * 0.30;
-        const gS = zS + (farmFishGame.zoneWidth - gW) * 0.5;
-        const gE = gS + gW;
-
-        if (p >= zS && p <= zE) {
-          const isCrit = (p >= gS && p <= gE);
-          if (isCrit) farmFishGame.criticalHits += 1;
-          farmFishGame.pullsLeft -= 1;
-          if (farmFishGame.pullsLeft <= 0) {
-            completeFishCatch();
-          } else {
-            playSfx('tap');
-            if ($('fish-stage-msg')) {
-              $('fish-stage-msg').textContent = isCrit ? '✨ CRITICAL！もうひと引き！！' : '👍 NICE！つぎも狙おう！！';
-            }
-            setupFishPullBar(farmFishGame.pullsTotal - farmFishGame.pullsLeft);
-          }
-        } else {
-          // Missed! Fish escapes!
-          stopFarmFishingTimers();
-          farmFishGame.phase = 'result';
-          if ($('fish-bar-wrap')) $('fish-bar-wrap').classList.add('hidden');
-          if ($('fish-shadow-el')) $('fish-shadow-el').classList.add('hidden');
-          if ($('fish-bobber-el')) $('fish-bobber-el').style.top = '45%';
-          renderFishPullDots();
-          playSfx('tap');
-          if ($('fish-stage-msg')) $('fish-stage-msg').textContent = '💦 バシャッ！逃げられちゃった…！';
-          const actBtn = $('btn-fish-main-action');
-          if (actBtn) {
-            actBtn.disabled = false;
-            actBtn.textContent = '🎣 もう1回投げる！';
-            actBtn.className = 'w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-500 to-teal-500 text-white font-black text-base shadow-lg border-b-[4px] border-sky-800 active:translate-y-[2px] transition';
-          }
-        }
-      }
-
-      function completeFishCatch() {
-        stopFarmFishingTimers();
-        farmFishGame.phase = 'result';
-        const f = farmFishGame.fish;
-        const fs = getFarmState();
-
-        // Roll fish size (cm) with bonus from golden critical hits!
-        const critBoost = Math.min(0.28, farmFishGame.criticalHits * 0.12);
-        const tSize = Math.min(1, Math.random() * (1 - critBoost) + critBoost);
-        const cm = Math.round(f.minCm + (f.maxCm - f.minCm) * tSize);
-        const isCrown = cm >= Math.round(f.minCm + (f.maxCm - f.minCm) * 0.85);
-
-        const prev = fs.fishDex[f.id] || { count: 0, maxCm: 0, crown: false };
-        const isNew = prev.count === 0;
-        const isRecord = !isNew && cm > prev.maxCm;
-        fs.fishDex[f.id] = {
-          count: prev.count + 1,
-          maxCm: Math.max(prev.maxCm, cm),
-          crown: Boolean(prev.crown || isCrown)
-        };
-
-        if (f.isTreasure) {
-          fs.coins = (fs.coins || 0) + f.sellPrice;
-        } else {
-          fs.inventory[f.id] = Number(fs.inventory[f.id] || 0) + 1;
-        }
-        saveState();
-        farmFishGame.lastCaughtFish = f;
-
-        if ($('fish-bar-wrap')) $('fish-bar-wrap').classList.add('hidden');
-        if ($('fish-shadow-el')) $('fish-shadow-el').classList.add('hidden');
-        if ($('fish-bobber-el')) $('fish-bobber-el').style.top = '42%';
-        renderFishPullDots();
-
-        if ($('fish-stage-msg')) $('fish-stage-msg').textContent = `🎉 やったー！${f.jpName} を釣り上げた！！`;
-        if ($('fish-res-rarity')) $('fish-res-rarity').textContent = f.rarityLabel;
-        if ($('fish-res-badge')) {
-          $('fish-res-badge').classList.toggle('hidden', !(isNew || isRecord));
-          $('fish-res-badge').textContent = isNew ? '✨ NEW!' : '🏆 記録こうしん！';
-        }
-        if ($('fish-res-crown')) $('fish-res-crown').classList.toggle('hidden', !isCrown);
-        if ($('fish-res-icon')) $('fish-res-icon').textContent = f.icon;
-        if ($('fish-res-name')) $('fish-res-name').textContent = f.jpName;
-        if ($('fish-res-en')) $('fish-res-en').textContent = f.enName;
-        if ($('fish-res-size')) $('fish-res-size').textContent = `📏 ${cm} cm`;
-        if ($('fish-res-perk')) {
-          $('fish-res-perk').textContent = f.isTreasure
-            ? `🪙 なんと ${f.sellPrice} コイン ゲット！！`
-            : (f.cookable
-              ? `💰 Shopで 🪙${f.sellPrice}コイン ／ 🍲 料理の食材にも使えるよ！`
-              : `💰 Shopで 🪙${f.sellPrice}コインで売れるよ！`);
-        }
-        if ($('fish-result-card')) $('fish-result-card').classList.remove('hidden');
-
-        playFarmSfx('coin');
-        if (f.rarity >= 3 && typeof confetti === 'function') {
-          try { confetti({ particleCount: 55, spread: 70, origin: { y: 0.45 } }); } catch (_) {}
-        }
-        if (typeof speakEnglish === 'function') speakEnglish(f.enLine || f.enName);
-
-        renderFarmHeaderAndCompanions();
-        updateFishDexButtonLabel();
-
-        const actBtn = $('btn-fish-main-action');
-        if (actBtn) {
-          actBtn.disabled = false;
-          actBtn.textContent = '🎣 つづけて釣る！';
-          actBtn.className = 'w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black text-base shadow-lg border-b-[4px] border-emerald-800 active:translate-y-[2px] transition';
-        }
+      // === 📖 South Sea Fish Encyclopedia Modal + 3D Pier Fishing Launcher ===
+      function getFarmFishingRodTier(fsObj) {
+        const fs = fsObj || getFarmState();
+        if (fs && fs.fishingRodTier && fs.fishingRodTier >= 1) return fs.fishingRodTier;
+        return (fs && fs.ownedFishingRod) ? 1 : 0;
       }
 
       function renderFarmFishDex() {
         const fs = getFarmState();
+        const rodTier = Math.max(1, getFarmFishingRodTier(fs));
         const grid = $('fish-dex-grid');
         if (!grid) return;
         grid.innerHTML = '';
@@ -23760,14 +23490,19 @@
           const rec = fs.fishDex[f.id];
           const caught = Boolean(rec && rec.count > 0);
           if (caught && rec.crown) crowns += 1;
+          const isRodLocked = !caught && (f.minRod || 1) > rodTier;
           const card = document.createElement('button');
           card.type = 'button';
           card.className = caught
             ? 'rounded-2xl bg-gradient-to-b from-[#FFFDF8] to-[#FEF3D4] border-2 border-[#DFC08B] p-2 flex flex-col items-center gap-0.5 text-center shadow-sm active:scale-95 transition relative'
-            : 'rounded-2xl bg-slate-100 border border-dashed border-slate-300 p-2 flex flex-col items-center justify-center gap-0.5 text-center opacity-70';
+            : (isRodLocked
+              ? 'rounded-2xl bg-amber-50/70 border border-dashed border-amber-300 p-2 flex flex-col items-center justify-center gap-0.5 text-center'
+              : 'rounded-2xl bg-slate-100 border border-dashed border-slate-300 p-2 flex flex-col items-center justify-center gap-0.5 text-center opacity-75');
           if (caught) {
+            const rm = (typeof FARM_FISH_RARITY_META !== 'undefined' && FARM_FISH_RARITY_META[f.rarity]) || { label: f.rarityLabel, bg: '#0284c7' };
             card.innerHTML = `
               ${rec.crown ? '<span class="absolute top-1 right-1 text-[11px]" title="キングサイズ">👑</span>' : ''}
+              <span class="px-1.5 py-[1px] rounded-full text-white text-[7.5px] font-black" style="background:${rm.bg};">${rm.label}</span>
               <span class="text-3xl leading-none">${f.icon}</span>
               <p class="text-[10.5px] font-black text-slate-900 leading-tight truncate max-w-full">${f.jpName}</p>
               <p class="text-[9px] font-extrabold text-sky-700 leading-tight truncate max-w-full">${f.enName}</p>
@@ -23776,6 +23511,15 @@
             card.addEventListener('click', () => {
               if (typeof speakEnglish === 'function') speakEnglish(f.enName);
               showToast(`${f.icon} ${f.jpName}（${f.enName}） さいだい ${rec.maxCm}cm・🪙${f.sellPrice}コイン`);
+            });
+          } else if (isRodLocked) {
+            card.innerHTML = `
+              <span class="text-2xl leading-none opacity-45" style="filter: brightness(0);">🦈</span>
+              <p class="text-[10px] font-black text-amber-900">？？？</p>
+              <span class="px-1.5 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[8px] font-black whitespace-nowrap">🔒 ${f.rodHint || '上位ざお'}</span>
+            `;
+            card.addEventListener('click', () => {
+              showToast(`🔒 もっと強い「${f.rodHint || 'つりざお'}」があれば釣れる大物だよ！`);
             });
           } else {
             card.innerHTML = `
@@ -23789,27 +23533,30 @@
         if ($('fish-dex-crown-count')) $('fish-dex-crown-count').textContent = `👑 ${crowns}/${FARM_FISH_CATALOG.length}`;
       }
 
-      function openFarmFishingModal() {
+      function openFarmFishDexModal() {
         const modal = $('modal-farm-fishing');
         if (!modal) return;
-        farmFishGame.showingDex = false;
-        if ($('fish-view-play')) $('fish-view-play').classList.remove('hidden');
-        if ($('fish-view-dex')) $('fish-view-dex').classList.add('hidden');
-        setFishIdleUI('海へウキを投げてみよう！');
-        updateFishDexButtonLabel();
+        renderFarmFishDex();
         modal.classList.remove('hidden');
       }
 
       function closeFarmFishingModal() {
-        stopFarmFishingTimers();
-        farmFishGame.phase = 'idle';
         const modal = $('modal-farm-fishing');
         if (modal) modal.classList.add('hidden');
       }
 
+      function openFarmFishingModal(testWarp) {
+        if (typeof setFarmTab === 'function') setFarmTab('field');
+        if (window.Farm25D && typeof window.Farm25D.startFishing === 'function') {
+          window.Farm25D.startFishing(Boolean(testWarp));
+        } else {
+          openFarmFishDexModal();
+        }
+      }
+
       if ($('btn-farm-debug-fish')) {
         $('btn-farm-debug-fish').addEventListener('click', () => {
-          if (typeof openFarmFishingModal === 'function') openFarmFishingModal();
+          openFarmFishingModal(true);
         });
       }
       if ($('btn-close-farm-fishing')) {
@@ -23820,39 +23567,8 @@
           if (ev.target === $('modal-farm-fishing')) closeFarmFishingModal();
         });
       }
-      if ($('btn-fish-toggle-dex')) {
-        $('btn-fish-toggle-dex').addEventListener('click', () => {
-          farmFishGame.showingDex = !farmFishGame.showingDex;
-          if (farmFishGame.showingDex) {
-            stopFarmFishingTimers();
-            farmFishGame.phase = 'idle';
-            renderFarmFishDex();
-          } else {
-            setFishIdleUI('海へウキを投げてみよう！');
-          }
-          if ($('fish-view-play')) $('fish-view-play').classList.toggle('hidden', farmFishGame.showingDex);
-          if ($('fish-view-dex')) $('fish-view-dex').classList.toggle('hidden', !farmFishGame.showingDex);
-          updateFishDexButtonLabel();
-        });
-      }
-      if ($('btn-fish-main-action')) {
-        $('btn-fish-main-action').addEventListener('click', () => {
-          if (farmFishGame.phase === 'reeling') {
-            handleFishReelTap();
-          } else if (farmFishGame.phase === 'idle' || farmFishGame.phase === 'result') {
-            startFarmFishingCast();
-          }
-        });
-      }
-      if ($('btn-fish-res-speak')) {
-        $('btn-fish-res-speak').addEventListener('click', () => {
-          if (farmFishGame.lastCaughtFish && typeof speakEnglish === 'function') {
-            speakEnglish(farmFishGame.lastCaughtFish.enName);
-          }
-        });
-      }
 
-      function buyFarmRareSeed(cropId) {
+            function buyFarmRareSeed(cropId) {
         const fs = getFarmState();
         const crop = FARM_CROPS.find((c) => c.id === cropId && c.shopPrice);
         if (!crop) return;
@@ -27352,6 +27068,563 @@
       seaBuoy.position.set(seaPierX + 5.8, southSeaY + 0.15, seaPierZEnd + 8.5);
       scene.add(seaBuoy);
 
+      // --- 7C. In-World 3D Pier Fishing Rig (Wooden Rod + Curved Line + Bobber + Ripples + Splashes + Alert + Jumping Fish!) ---
+      const fish3dRodGroup = new THREE.Group();
+      const fish3dRodPivot = new THREE.Group();
+      const rodShaftMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.026, 0.058, 3.1, 7),
+        new THREE.MeshLambertMaterial({ color: 0x9a602e })
+      );
+      rodShaftMesh.rotation.x = Math.PI / 2;
+      rodShaftMesh.position.set(0, 0, 1.55);
+      fish3dRodPivot.add(rodShaftMesh);
+      const rodReelMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.09, 0.09, 0.12, 8),
+        new THREE.MeshLambertMaterial({ color: 0xd4a359 })
+      );
+      rodReelMesh.rotation.z = Math.PI / 2;
+      rodReelMesh.position.set(0.06, -0.07, 0.42);
+      fish3dRodPivot.add(rodReelMesh);
+      fish3dRodPivot.rotation.x = -0.46; // Angled nicely up & out over the sea!
+      fish3dRodGroup.add(fish3dRodPivot);
+      fish3dRodGroup.visible = false;
+      scene.add(fish3dRodGroup);
+
+      // 3D Bobber (red top / white bottom + antenna)
+      const fish3dBobber = new THREE.Group();
+      const bobberRed = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55),
+        new THREE.MeshBasicMaterial({ color: 0xf43f5e })
+      );
+      const bobberWhite = new THREE.Mesh(
+        new THREE.SphereGeometry(0.24, 12, 8, 0, Math.PI * 2, Math.PI * 0.5, Math.PI * 0.5),
+        new THREE.MeshBasicMaterial({ color: 0xffffff })
+      );
+      const bobberTip = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.028, 0.028, 0.34, 6),
+        new THREE.MeshBasicMaterial({ color: 0xfffbeb })
+      );
+      bobberTip.position.y = 0.28;
+      fish3dBobber.add(bobberRed, bobberWhite, bobberTip);
+      fish3dBobber.visible = false;
+      scene.add(fish3dBobber);
+
+      // 3D Fishing Line (10-segment smooth curve from rod tip to bobber)
+      const FISH_LINE_PTS = 10;
+      const fishLinePosArr = new Float32Array(FISH_LINE_PTS * 3);
+      const fishLineGeo = new THREE.BufferGeometry();
+      fishLineGeo.setAttribute('position', new THREE.BufferAttribute(fishLinePosArr, 3));
+      const fish3dLine = new THREE.Line(
+        fishLineGeo,
+        new THREE.LineBasicMaterial({ color: 0xf8fafc, transparent: true, opacity: 0.85 })
+      );
+      fish3dLine.visible = false;
+      scene.add(fish3dLine);
+
+      // 3D Floating "❗" Alert Sprite above the Bobber on Bite!
+      const fishAlertCanvas = document.createElement('canvas');
+      fishAlertCanvas.width = 128; fishAlertCanvas.height = 128;
+      const faCtx = fishAlertCanvas.getContext('2d');
+      faCtx.fillStyle = '#fffbeb';
+      faCtx.beginPath(); faCtx.arc(64, 64, 52, 0, Math.PI * 2); faCtx.fill();
+      faCtx.lineWidth = 8; faCtx.strokeStyle = '#ef4444'; faCtx.stroke();
+      faCtx.font = 'bold 76px sans-serif';
+      faCtx.textAlign = 'center'; faCtx.textBaseline = 'middle';
+      faCtx.fillStyle = '#dc2626';
+      faCtx.fillText('!', 64, 68);
+      const fishAlertTex = new THREE.CanvasTexture(fishAlertCanvas);
+      fishAlertTex.encoding = THREE.sRGBEncoding;
+      const fish3dAlert = new THREE.Sprite(new THREE.SpriteMaterial({ map: fishAlertTex, transparent: true }));
+      fish3dAlert.scale.set(1.45, 1.45, 1);
+      fish3dAlert.visible = false;
+      scene.add(fish3dAlert);
+
+      // 3D Jumping Caught Fish Sprite
+      const fishJumpCanvas = document.createElement('canvas');
+      fishJumpCanvas.width = 128; fishJumpCanvas.height = 128;
+      const fjCtx = fishJumpCanvas.getContext('2d');
+      const fishJumpTex = new THREE.CanvasTexture(fishJumpCanvas);
+      fishJumpTex.encoding = THREE.sRGBEncoding;
+      const fish3dJump = new THREE.Sprite(new THREE.SpriteMaterial({ map: fishJumpTex, transparent: true }));
+      fish3dJump.scale.set(1.75, 1.75, 1);
+      fish3dJump.visible = false;
+      scene.add(fish3dJump);
+
+      const fish3dRipples = [];
+      const fish3dSplashes = [];
+      function spawnSeaRipple(x, z, maxR, duration) {
+        const mat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
+        const mesh = new THREE.Mesh(new THREE.RingGeometry(0.18, 0.34, 24), mat);
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.set(x, southSeaY + 0.055, z);
+        scene.add(mesh);
+        fish3dRipples.push({ mesh, mat, age: 0, dur: duration || 0.85, maxR: maxR || 2.8 });
+      }
+      function spawnSeaSplash(x, z, count, power) {
+        const n = count || 8;
+        const pwr = power || 1.0;
+        for (let i = 0; i < n; i++) {
+          const ang = (i / n) * Math.PI * 2 + Math.random() * 0.5;
+          const spd = (0.045 + Math.random() * 0.06) * pwr;
+          const mat = new THREE.MeshBasicMaterial({ color: i % 2 === 0 ? 0xffffff : 0xdcf7ff, transparent: true, opacity: 0.92 });
+          const m = new THREE.Mesh(new THREE.SphereGeometry(0.11 + Math.random() * 0.08, 6, 5), mat);
+          m.position.set(x, southSeaY + 0.14, z);
+          scene.add(m);
+          fish3dSplashes.push({
+            mesh: m, mat,
+            vx: Math.cos(ang) * spd,
+            vy: (0.14 + Math.random() * 0.10) * pwr,
+            vz: Math.sin(ang) * spd,
+            life: 24 + Math.random() * 14,
+            maxLife: 38
+          });
+        }
+      }
+
+      const fish3D = {
+        active: false,
+        phase: 'ready', // 'ready' | 'casting' | 'waiting' | 'approaching' | 'nibbling' | 'biting' | 'reeling' | 'snapped' | 'jumping' | 'caught'
+        fish: null,
+        targetShadow: null,
+        shadowOrigScale: 1.0,
+        castT: 0,
+        bobberX: seaPierX,
+        bobberZ: seaPierZEnd + 5.8,
+        bobberY: southSeaY + 0.08,
+        bobberStartX: seaPierX,
+        bobberStartY: seaPierY + 2.2,
+        bobberStartZ: seaPierZEnd + 1.5,
+        nibblesLeft: 0,
+        phaseTimer: 0,
+        biteWindow: 1.85,
+        pullsTotal: 1,
+        pullsLeft: 0,
+        criticalHits: 0,
+        barPos: 0.5,
+        barDir: 1,
+        barSpeed: 1.2,
+        zoneStart: 0.4,
+        zoneWidth: 0.2,
+        jumpT: 0,
+        jumpStartX: seaPierX,
+        jumpStartZ: seaPierZEnd + 5.5,
+        lastCaughtFish: null,
+        rodBend: 0,
+        rodShake: 0
+      };
+
+      const f25FishHud = document.getElementById('f25-fish-hud');
+      const f25FishStatus = document.getElementById('f25-fish-status');
+      const f25FishBarWrap = document.getElementById('f25-fish-bar-wrap');
+      const f25FishBarHint = document.getElementById('f25-fish-bar-hint');
+      const f25FishPullDots = document.getElementById('f25-fish-pull-dots');
+      const f25FishBarTrack = document.getElementById('f25-fish-bar-track');
+      const f25FishBarZone = document.getElementById('f25-fish-bar-zone');
+      const f25FishBarGold = document.getElementById('f25-fish-bar-gold');
+      const f25FishBarCursor = document.getElementById('f25-fish-bar-cursor');
+      const f25FishResult = document.getElementById('f25-fish-result');
+      const f25FishActionBtn = document.getElementById('f25-fish-action-btn');
+      const f25FishDexBtn = document.getElementById('f25-fish-dex-btn');
+      const f25FishExitBtn = document.getElementById('f25-fish-exit-btn');
+      const f25FishResSpeak = document.getElementById('f25-fish-res-speak');
+
+      function updateF25FishDexBtn() {
+        const fs = getFarmState();
+        const cnt = FARM_FISH_CATALOG.filter((f) => fs.fishDex && fs.fishDex[f.id] && fs.fishDex[f.id].count > 0).length;
+        if (f25FishDexBtn) f25FishDexBtn.textContent = `📖 魚ずかん ${cnt}/${FARM_FISH_CATALOG.length}`;
+      }
+
+      function pickSeaFishForRod() {
+        const fs = getFarmState();
+        const rodTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(fs) : 1);
+        // On Wooden Rod (tier 1), ~12% chance a giant locked fish approaches & bites (teasing future better rods!)
+        const lockedBigs = FARM_FISH_CATALOG.filter((f) => (f.minRod || 1) > rodTier);
+        const catchables = FARM_FISH_CATALOG.filter((f) => (f.minRod || 1) <= rodTier);
+        if (lockedBigs.length > 0 && Math.random() < 0.12) {
+          const totalL = lockedBigs.reduce((s, f) => s + f.weight, 0);
+          let r = Math.random() * totalL;
+          for (const f of lockedBigs) { r -= f.weight; if (r <= 0) return f; }
+          return lockedBigs[0];
+        }
+        const totalW = catchables.reduce((s, f) => s + f.weight, 0);
+        let r = Math.random() * totalW;
+        for (const f of catchables) { r -= f.weight; if (r <= 0) return f; }
+        return catchables[0];
+      }
+
+      function renderF25FishPullDots() {
+        if (!f25FishPullDots) return;
+        const done = fish3D.pullsTotal - fish3D.pullsLeft;
+        let out = '';
+        for (let i = 0; i < fish3D.pullsTotal; i++) {
+          const ok = i < done;
+          out += `<span style="display:inline-block;width:9px;height:9px;border-radius:999px;background:${ok ? '#f59e0b' : '#cbd5e1'};border:1.5px solid ${ok ? '#92400e' : '#94a3b8'};"></span>`;
+        }
+        f25FishPullDots.innerHTML = out;
+      }
+
+      function setupF25FishBar(pullIdx) {
+        const f = fish3D.fish;
+        const fs = getFarmState();
+        const rodTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(fs) : 1);
+        const rodSpec = (typeof FARM_FISHING_RODS !== 'undefined' && FARM_FISHING_RODS[rodTier])
+          ? FARM_FISHING_RODS[rodTier]
+          : { zoneMult: 1.0, zoneBonus: 0.0, speedMult: 1.0 };
+        const wFactor = Math.max(0.76, 1 - pullIdx * 0.12);
+        const sFactor = 1 + pullIdx * 0.16;
+        const scaledZone = (f.zone * rodSpec.zoneMult + rodSpec.zoneBonus) * wFactor;
+        fish3D.zoneWidth = Math.min(0.36, Math.max(0.055, scaledZone));
+        fish3D.zoneStart = 0.07 + Math.random() * (0.86 - fish3D.zoneWidth);
+        fish3D.barSpeed = f.speed * rodSpec.speedMult * sFactor;
+        fish3D.barPos = Math.random() < 0.5 ? 0.04 : 0.96;
+        fish3D.barDir = fish3D.barPos < 0.5 ? 1 : -1;
+        if (f25FishBarZone) {
+          f25FishBarZone.style.left = `${(fish3D.zoneStart * 100).toFixed(2)}%`;
+          f25FishBarZone.style.width = `${(fish3D.zoneWidth * 100).toFixed(2)}%`;
+        }
+        if (f25FishBarGold) {
+          const gW = fish3D.zoneWidth * 0.30;
+          const gS = fish3D.zoneStart + (fish3D.zoneWidth - gW) * 0.5;
+          f25FishBarGold.style.left = `${(gS * 100).toFixed(2)}%`;
+          f25FishBarGold.style.width = `${(gW * 100).toFixed(2)}%`;
+        }
+        if (f25FishBarCursor) f25FishBarCursor.style.left = `${(fish3D.barPos * 100).toFixed(2)}%`;
+        const rMeta = (typeof FARM_FISH_RARITY_META !== 'undefined' && FARM_FISH_RARITY_META[f.rarity]) || null;
+        const rTag = rMeta ? rMeta.label : (f.rarityLabel || '');
+        if (f25FishBarHint) f25FishBarHint.textContent = `${rTag}・あと ${fish3D.pullsLeft}回！`;
+        renderF25FishPullDots();
+      }
+
+      function setF25FishBtn(label, tone) {
+        if (!f25FishActionBtn) return;
+        f25FishActionBtn.textContent = label;
+        if (tone === 'bite') {
+          f25FishActionBtn.style.background = 'linear-gradient(180deg,#fb923c,#ef4444)';
+          f25FishActionBtn.style.borderBottomColor = '#991b1b';
+          f25FishActionBtn.style.boxShadow = '0 6px 20px rgba(239,68,68,0.52)';
+        } else if (tone === 'wait') {
+          f25FishActionBtn.style.background = 'linear-gradient(180deg,#64748b,#475569)';
+          f25FishActionBtn.style.borderBottomColor = '#1e293b';
+          f25FishActionBtn.style.boxShadow = '0 4px 12px rgba(15,23,42,0.28)';
+        } else if (tone === 'reel') {
+          f25FishActionBtn.style.background = 'linear-gradient(180deg,#f59e0b,#ea580c)';
+          f25FishActionBtn.style.borderBottomColor = '#9a3412';
+          f25FishActionBtn.style.boxShadow = '0 6px 18px rgba(234,88,12,0.45)';
+        } else if (tone === 'again') {
+          f25FishActionBtn.style.background = 'linear-gradient(180deg,#10b981,#059669)';
+          f25FishActionBtn.style.borderBottomColor = '#065f46';
+          f25FishActionBtn.style.boxShadow = '0 6px 16px rgba(5,150,105,0.40)';
+        } else {
+          f25FishActionBtn.style.background = 'linear-gradient(180deg,#38bdf8,#0284c7)';
+          f25FishActionBtn.style.borderBottomColor = '#075985';
+          f25FishActionBtn.style.boxShadow = '0 6px 16px rgba(2,132,199,0.38)';
+        }
+      }
+
+      function releaseTargetShadow(flee) {
+        if (!fish3D.targetShadow) return;
+        const sh = fish3D.targetShadow;
+        if (flee) {
+          sh.fleeTimer = 1.4;
+          const dx = sh.group.position.x - fish3D.bobberX;
+          const dz = sh.group.position.z - fish3D.bobberZ;
+          const ang = (Math.hypot(dx, dz) > 0.1) ? Math.atan2(dz, dx) : (Math.random() * Math.PI);
+          sh.fleeVx = Math.cos(ang) * 0.22;
+          sh.fleeVz = Math.abs(Math.sin(ang)) * 0.22 + 0.08;
+        }
+        sh.group.scale.setScalar(fish3D.shadowOrigScale || sh.sc);
+        fish3D.targetShadow = null;
+      }
+
+      function setFish3DReady(msg) {
+        releaseTargetShadow(false);
+        fish3D.phase = 'ready';
+        fish3D.fish = null;
+        fish3D.rodBend = 0;
+        fish3D.rodShake = 0;
+        fish3dBobber.visible = false;
+        fish3dLine.visible = false;
+        fish3dAlert.visible = false;
+        fish3dJump.visible = false;
+        if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
+        if (f25FishResult) f25FishResult.classList.add('hidden');
+        if (f25FishStatus) f25FishStatus.textContent = msg || '🎣 海へウキを投げてみよう！';
+        setF25FishBtn('🎣 竿をなげる！', 'cast');
+      }
+
+      function startFish3DCast() {
+        releaseTargetShadow(false);
+        fish3D.fish = pickSeaFishForRod();
+        fish3D.phase = 'casting';
+        fish3D.castT = 0;
+        fish3D.rodBend = -0.25;
+        fish3D.rodShake = 0;
+        fish3D.bobberStartX = player.x + 0.45;
+        fish3D.bobberStartY = seaPierY + 2.3;
+        fish3D.bobberStartZ = seaPierZEnd + 1.8;
+        fish3D.bobberX = seaPierX + (Math.random() - 0.5) * 3.8;
+        fish3D.bobberZ = seaPierZEnd + 4.8 + Math.random() * 2.4;
+        fish3D.bobberY = fish3D.bobberStartY;
+        fish3D.pullsTotal = fish3D.fish.pulls;
+        fish3D.pullsLeft = fish3D.fish.pulls;
+        fish3D.criticalHits = 0;
+
+        fish3dBobber.position.set(fish3D.bobberStartX, fish3D.bobberStartY, fish3D.bobberStartZ);
+        fish3dBobber.visible = true;
+        fish3dLine.visible = true;
+        fish3dAlert.visible = false;
+        fish3dJump.visible = false;
+        if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
+        if (f25FishResult) f25FishResult.classList.add('hidden');
+        if (f25FishStatus) f25FishStatus.textContent = '🌊 えいっ！ウキを投げたよ…';
+        setF25FishBtn('🎣 アタリをまつ…', 'wait');
+        playSfx('tap');
+      }
+
+      function failFish3D(reasonText, fleeSplash) {
+        releaseTargetShadow(true);
+        fish3D.phase = 'ready';
+        fish3D.rodBend = 0;
+        fish3D.rodShake = 0;
+        fish3dBobber.visible = false;
+        fish3dLine.visible = false;
+        fish3dAlert.visible = false;
+        if (fleeSplash) {
+          spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 12, 1.25);
+          spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 3.8, 1.0);
+        }
+        if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
+        if (f25FishResult) f25FishResult.classList.add('hidden');
+        if (f25FishStatus) f25FishStatus.textContent = reasonText;
+        setF25FishBtn('🎣 もう1回投げる！', 'cast');
+        playSfx('tap');
+      }
+
+      function completeFish3DCatch() {
+        const f = fish3D.fish;
+        const fs = getFarmState();
+        const critBoost = Math.min(0.28, fish3D.criticalHits * 0.12);
+        const tSize = Math.min(1, Math.random() * (1 - critBoost) + critBoost);
+        const cm = Math.round(f.minCm + (f.maxCm - f.minCm) * tSize);
+        const isCrown = cm >= Math.round(f.minCm + (f.maxCm - f.minCm) * 0.85);
+        if (!fs.fishDex || typeof fs.fishDex !== 'object') fs.fishDex = {};
+        if (!fs.inventory || typeof fs.inventory !== 'object') fs.inventory = {};
+        const prev = fs.fishDex[f.id] || { count: 0, maxCm: 0, crown: false };
+        const isNew = prev.count === 0;
+        const isRecord = !isNew && cm > prev.maxCm;
+        fs.fishDex[f.id] = {
+          count: prev.count + 1,
+          maxCm: Math.max(prev.maxCm, cm),
+          crown: Boolean(prev.crown || isCrown)
+        };
+        if (f.isTreasure) {
+          fs.coins = (fs.coins || 0) + f.sellPrice;
+        } else {
+          fs.inventory[f.id] = Number(fs.inventory[f.id] || 0) + 1;
+        }
+        saveState();
+        fish3D.lastCaughtFish = f;
+
+        // Draw caught fish icon on leaping 3D sprite
+        fjCtx.clearRect(0, 0, 128, 128);
+        fjCtx.font = '88px sans-serif';
+        fjCtx.textAlign = 'center'; fjCtx.textBaseline = 'middle';
+        fjCtx.fillText(f.icon, 64, 68);
+        fishJumpTex.needsUpdate = true;
+
+        fish3D.jumpStartX = fish3D.bobberX;
+        fish3D.jumpStartZ = fish3D.bobberZ;
+        fish3D.jumpT = 0;
+        fish3D.phase = 'jumping';
+        fish3D.rodBend = -0.35;
+        fish3D.rodShake = 0;
+        fish3dBobber.visible = false;
+        fish3dLine.visible = false;
+        fish3dAlert.visible = false;
+        fish3dJump.position.set(fish3D.bobberX, southSeaY + 0.3, fish3D.bobberZ);
+        fish3dJump.visible = true;
+        releaseTargetShadow(false);
+        spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 16, 1.45);
+        spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 4.2, 1.1);
+
+        if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
+        if (f25FishStatus) f25FishStatus.textContent = `🎉 やったー！${f.jpName} を釣り上げた！！`;
+
+        // Populate floating catch card
+        if ($('f25-fish-res-rarity')) {
+          const rm = (typeof FARM_FISH_RARITY_META !== 'undefined' && FARM_FISH_RARITY_META[f.rarity]) || { label: f.rarityLabel, bg: '#0284c7', text: '#ffffff' };
+          $('f25-fish-res-rarity').textContent = rm.label;
+          $('f25-fish-res-rarity').style.background = rm.bg;
+          $('f25-fish-res-rarity').style.color = rm.text;
+        }
+        if ($('f25-fish-res-badge')) {
+          $('f25-fish-res-badge').classList.toggle('hidden', !(isNew || isRecord));
+          $('f25-fish-res-badge').textContent = isNew ? '✨ NEW!' : '🏆 記録こうしん！';
+        }
+        if ($('f25-fish-res-crown')) $('f25-fish-res-crown').classList.toggle('hidden', !isCrown);
+        if ($('f25-fish-res-icon')) $('f25-fish-res-icon').textContent = f.icon;
+        if ($('f25-fish-res-name')) $('f25-fish-res-name').textContent = f.jpName;
+        if ($('f25-fish-res-en')) $('f25-fish-res-en').textContent = f.enName;
+        if ($('f25-fish-res-size')) $('f25-fish-res-size').textContent = `📏 ${cm} cm`;
+        if ($('f25-fish-res-perk')) {
+          $('f25-fish-res-perk').textContent = f.isTreasure
+            ? `🪙 なんと ${f.sellPrice} コイン ゲット！！`
+            : (f.cookable
+              ? `💰 Shopで 🪙${f.sellPrice}コイン ／ 🍲 料理の食材にも使えるよ！`
+              : `💰 Shopで 🪙${f.sellPrice}コインで売れるよ！`);
+        }
+
+        playFarmSfx('coin');
+        if (f.rarity >= 2 && typeof confetti === 'function') {
+          try { confetti({ particleCount: 45, spread: 65, origin: { y: 0.45 } }); } catch (_) {}
+        }
+        if (typeof speakEnglish === 'function') speakEnglish(f.enLine || f.enName);
+        renderFarmHeaderAndCompanions();
+        updateF25FishDexBtn();
+      }
+
+      function handleF25FishAction() {
+        if (!fish3D.active) return;
+        if (fish3D.phase === 'ready' || fish3D.phase === 'caught') {
+          startFish3DCast();
+        } else if (fish3D.phase === 'waiting' || fish3D.phase === 'approaching' || fish3D.phase === 'nibbling') {
+          // Impatient early pull spooks the fish!
+          failFish3D('💦 あっ！早すぎた！本食い（❗）まで待とう！', true);
+        } else if (fish3D.phase === 'biting') {
+          const fs = getFarmState();
+          const rodTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(fs) : 1);
+          fish3dAlert.visible = false;
+          if ((fish3D.fish.minRod || 1) > rodTier) {
+            // Giant fish is too strong for Wooden Rod!
+            fish3D.phase = 'snapped';
+            fish3D.phaseTimer = 0.72;
+            fish3D.rodBend = 0.85;
+            fish3D.rodShake = 1.0;
+            spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 18, 1.65);
+            spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 4.6, 1.15);
+            playSfx('tap');
+            if (f25FishStatus) f25FishStatus.textContent = '💥 すごい引き！！ギギギッ…！！';
+            setF25FishBtn('💦 もちこたえろ…！', 'wait');
+            return;
+          }
+          // Hooked! Show compact timing bar right over the live 3D ocean!
+          fish3D.phase = 'reeling';
+          fish3D.rodBend = 0.48;
+          fish3D.rodShake = 0.55;
+          spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 12, 1.25);
+          spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 3.6, 0.9);
+          playSfx('quiz_correct');
+          if (f25FishBarWrap) f25FishBarWrap.classList.remove('hidden');
+          setupF25FishBar(0);
+          if (f25FishStatus) f25FishStatus.textContent = '🔥 かかった！！タイミングよく引き上げろ！';
+          setF25FishBtn('⚡ ひきあげる！！', 'reel');
+        } else if (fish3D.phase === 'reeling') {
+          const p = fish3D.barPos;
+          const zS = fish3D.zoneStart;
+          const zE = zS + fish3D.zoneWidth;
+          const gW = fish3D.zoneWidth * 0.30;
+          const gS = zS + (fish3D.zoneWidth - gW) * 0.5;
+          const gE = gS + gW;
+          if (p >= zS && p <= zE) {
+            const isCrit = (p >= gS && p <= gE);
+            if (isCrit) fish3D.criticalHits += 1;
+            fish3D.pullsLeft -= 1;
+            spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 10, 1.15);
+            spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 3.2, 0.8);
+            // Pull bobber & fish closer to pier!
+            fish3D.bobberZ = Math.max(seaPierZEnd + 2.2, fish3D.bobberZ - 1.35);
+            if (fish3D.pullsLeft <= 0) {
+              completeFish3DCatch();
+            } else {
+              playSfx('tap');
+              if (f25FishStatus) {
+                f25FishStatus.textContent = isCrit ? '✨ CRITICAL！もうひと引き！！' : '👍 NICE！つぎも狙おう！！';
+              }
+              setupF25FishBar(fish3D.pullsTotal - fish3D.pullsLeft);
+            }
+          } else {
+            failFish3D('💦 バシャッ！逃げられちゃった…！', true);
+          }
+        }
+      }
+
+      function enterFish3DMode(warpToPier) {
+        if (tagGame.active) stopTagGame(false);
+        if (hideGame.active) stopHideGame(false, false);
+        if (player.onBike && typeof setCyclingMode === 'function') setCyclingMode(false, true);
+        if (warpToPier || !isOnSeaPier(player.x, player.z)) {
+          player.x = seaPierX;
+          player.z = seaPierZEnd - 1.05;
+        }
+        player.mode = 'fishing';
+        player.dir = 'front';
+        player.facing = 1;
+        player.vx = 0; player.vz = 0;
+        joy.active = false; joy.vx = 0; joy.vz = 0;
+        if (joyBase) joyBase.classList.add('hidden');
+        fish3D.active = true;
+        fish3dRodGroup.visible = true;
+        if (f25FishHud) f25FishHud.classList.remove('hidden');
+        const topHud = document.querySelector('#farm-25d-viewport .f25-hud-top');
+        if (topHud) topHud.classList.add('hidden');
+        const mmWrap = document.getElementById('f25-minimap-wrap');
+        if (mmWrap) mmWrap.classList.add('hidden');
+        if (btnInspect) btnInspect.classList.add('hidden');
+        if (btnFarmAct) btnFarmAct.classList.add('hidden');
+        const cBox = document.getElementById('f25-callout-box');
+        if (cBox) cBox.classList.add('hidden');
+        const hBar = document.getElementById('f25-hint-bar');
+        if (hBar) hBar.classList.add('hidden');
+        const rTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(getFarmState()) : 1);
+        const rSpec = (typeof FARM_FISHING_RODS !== 'undefined' && FARM_FISHING_RODS[rTier]) || { icon: '🎣', name: '木のつりざお' };
+        const rPill = document.getElementById('f25-fish-rod-pill');
+        if (rPill) rPill.textContent = `${rSpec.icon} ${rSpec.name}`;
+        updateF25FishDexBtn();
+        setFish3DReady('🎣 海へウキを投げてみよう！');
+      }
+
+      function exitFish3DMode() {
+        releaseTargetShadow(false);
+        fish3D.active = false;
+        fish3D.phase = 'ready';
+        fish3dRodGroup.visible = false;
+        fish3dBobber.visible = false;
+        fish3dLine.visible = false;
+        fish3dAlert.visible = false;
+        fish3dJump.visible = false;
+        if (f25FishHud) f25FishHud.classList.add('hidden');
+        const topHud = document.querySelector('#farm-25d-viewport .f25-hud-top');
+        if (topHud) topHud.classList.remove('hidden');
+        const mmWrap = document.getElementById('f25-minimap-wrap');
+        if (mmWrap) mmWrap.classList.remove('hidden');
+        if (player.mode === 'fishing') player.mode = 'walk';
+      }
+
+      if (f25FishActionBtn) {
+        f25FishActionBtn.addEventListener('click', (ev) => { ev.stopPropagation(); handleF25FishAction(); });
+      }
+      if (f25FishBarTrack) {
+        f25FishBarTrack.addEventListener('pointerdown', (ev) => {
+          ev.stopPropagation();
+          if (fish3D.phase === 'reeling') handleF25FishAction();
+        });
+      }
+      if (f25FishExitBtn) {
+        f25FishExitBtn.addEventListener('click', (ev) => { ev.stopPropagation(); exitFish3DMode(); });
+      }
+      if (f25FishDexBtn) {
+        f25FishDexBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (typeof openFarmFishDexModal === 'function') openFarmFishDexModal();
+        });
+      }
+      if (f25FishResSpeak) {
+        f25FishResSpeak.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (fish3D.lastCaughtFish && typeof speakEnglish === 'function') speakEnglish(fish3D.lastCaughtFish.enName);
+        });
+      }
+
       const rimClouds = [];
       for (let i = 0; i < 92; i++) {
         const ang = (i / 92) * Math.PI * 2;
@@ -29546,9 +29819,9 @@
           openFarmSignboardModal();
           return;
         }
-        if (nearestSpot.id === 'south_sea_pier' && fs && fs.ownedFishingRod && typeof openFarmFishingModal === 'function') {
+        if (nearestSpot.id === 'south_sea_pier' && fs && fs.ownedFishingRod) {
           if (typeof speakEnglish === 'function') speakEnglish('Let us go fishing!');
-          openFarmFishingModal();
+          enterFish3DMode(false);
           return;
         }
         if (nearestSpot.en && typeof speakEnglish === 'function') speakEnglish(nearestSpot.en);
@@ -29803,6 +30076,7 @@
       wrap.addEventListener('pointerdown', (ev) => {
         if (!ev.isPrimary) return;
         initAudio();
+        if (player.mode === 'fishing') return;
         downX = ev.clientX; downY = ev.clientY;
         if (player.mode === 'balcony') {
           look360.active = true; look360.pointerId = ev.pointerId;
@@ -31469,17 +31743,235 @@
           w.mesh.position.z = w.baseZ + Math.sin(t * 1.4 + w.phase) * 0.55;
         });
         seaBuoy.position.y = southSeaY + 0.15 + Math.sin(t * 2.2) * 0.12;
+        const dtSec = Math.min(0.05, rawDtMs / 1000);
         seaFishShadows.forEach((f) => {
+          if (fish3D.active && fish3D.targetShadow === f) {
+            // Target fish shadow interacts directly with the 3D bobber!
+            if (fish3D.phase === 'approaching') {
+              const dx = fish3D.bobberX - f.group.position.x;
+              const dz = fish3D.bobberZ - f.group.position.z;
+              const dist = Math.hypot(dx, dz);
+              if (dist > 0.85) {
+                const spd = 2.4 * dtSec;
+                f.group.position.x += (dx / dist) * spd;
+                f.group.position.z += (dz / dist) * spd;
+                f.group.rotation.y = Math.atan2(-dz, dx);
+                f.tail.rotation.y = Math.sin(t * 9.5 + f.ph) * 0.34;
+              } else {
+                // Reached bobber -> start nibbling feints!
+                fish3D.phase = 'nibbling';
+                fish3D.nibblesLeft = 1 + Math.floor(Math.random() * 3); // 1-3 feints!
+                fish3D.phaseTimer = 0.45 + Math.random() * 0.45;
+              }
+            } else if (fish3D.phase === 'nibbling') {
+              const dx = fish3D.bobberX - f.group.position.x;
+              const dz = fish3D.bobberZ - f.group.position.z;
+              f.group.rotation.y = Math.atan2(-dz, dx);
+              f.tail.rotation.y = Math.sin(t * 8.0 + f.ph) * 0.25;
+            } else if (fish3D.phase === 'biting' || fish3D.phase === 'reeling' || fish3D.phase === 'snapped') {
+              const thrash = (fish3D.phase === 'reeling' || fish3D.phase === 'snapped') ? 0.65 : 0.28;
+              const tx = fish3D.bobberX + Math.sin(t * 14.0) * thrash;
+              const tz = fish3D.bobberZ + Math.cos(t * 11.0) * (thrash * 0.55);
+              const vx = tx - f.group.position.x;
+              const vz = tz - f.group.position.z;
+              f.group.position.x += vx * 0.35;
+              f.group.position.z += vz * 0.35;
+              f.group.rotation.y = Math.atan2(-vz, vx);
+              f.tail.rotation.y = Math.sin(t * 22.0) * 0.48;
+            }
+            return;
+          }
+          if (f.fleeTimer && f.fleeTimer > 0) {
+            f.fleeTimer -= dtSec;
+            f.group.position.x += (f.fleeVx || 0) * dtScale;
+            f.group.position.z += (f.fleeVz || 0) * dtScale;
+            f.group.rotation.y = Math.atan2(-(f.fleeVz || 0), (f.fleeVx || 0.01));
+            f.tail.rotation.y = Math.sin(t * 24.0) * 0.5;
+            return;
+          }
           const ang = t * f.spd + f.ph;
           const fx = f.cx + Math.cos(ang) * f.rx;
           const fz = f.cz + Math.sin(ang) * f.rz;
           const vx = -Math.sin(ang) * f.rx * f.spd;
           const vz =  Math.cos(ang) * f.rz * f.spd;
-          f.group.position.x = fx;
-          f.group.position.z = fz;
+          f.group.position.x += (fx - f.group.position.x) * 0.08;
+          f.group.position.z += (fz - f.group.position.z) * 0.08;
           f.group.rotation.y = Math.atan2(-vz, vx);
           f.tail.rotation.y = Math.sin(t * 6.5 + f.ph) * 0.28;
         });
+
+        // Update 3D Sea Ripples & Splash Droplets
+        for (let ri = fish3dRipples.length - 1; ri >= 0; ri--) {
+          const r = fish3dRipples[ri];
+          r.age += dtSec;
+          const u = r.age / r.dur;
+          if (u >= 1) {
+            scene.remove(r.mesh);
+            fish3dRipples.splice(ri, 1);
+          } else {
+            const sc = 1 + u * r.maxR * 2.2;
+            r.mesh.scale.set(sc, sc, 1);
+            r.mat.opacity = 0.85 * (1 - u);
+          }
+        }
+        for (let si = fish3dSplashes.length - 1; si >= 0; si--) {
+          const s = fish3dSplashes[si];
+          s.mesh.position.x += s.vx * dtScale;
+          s.mesh.position.y += s.vy * dtScale;
+          s.mesh.position.z += s.vz * dtScale;
+          s.vy -= 0.014 * dtScale;
+          s.life -= dtScale;
+          s.mat.opacity = Math.max(0, s.life / s.maxLife);
+          if (s.life <= 0 || s.mesh.position.y < southSeaY - 0.1) {
+            scene.remove(s.mesh);
+            fish3dSplashes.splice(si, 1);
+          }
+        }
+
+        // Update 3D Fishing State Machine (Cast -> Approach -> Nibble Feints -> Bite -> Reel -> Jump!)
+        if (fish3D.active) {
+          const rodBaseX = player.x + 0.50;
+          const rodBaseY = seaPierY + 1.05;
+          const rodBaseZ = player.z + 0.18;
+          fish3dRodGroup.position.set(rodBaseX, rodBaseY, rodBaseZ);
+          const shakeOff = fish3D.rodShake > 0 ? Math.sin(t * 36.0) * 0.08 * fish3D.rodShake : 0;
+          const targetPitch = -0.44 + fish3D.rodBend + shakeOff;
+          fish3dRodPivot.rotation.x += (targetPitch - fish3dRodPivot.rotation.x) * 0.22;
+          fish3dRodPivot.rotation.z = fish3D.rodShake > 0 ? Math.cos(t * 28.0) * 0.06 * fish3D.rodShake : 0;
+
+          if (fish3D.phase === 'casting') {
+            fish3D.castT = Math.min(1, fish3D.castT + dtSec * 2.1);
+            const u = fish3D.castT;
+            const bx = fish3D.bobberStartX + (fish3D.bobberX - fish3D.bobberStartX) * u;
+            const bz = fish3D.bobberStartZ + (fish3D.bobberZ - fish3D.bobberStartZ) * u;
+            const arcY = fish3D.bobberStartY * (1 - u) + (southSeaY + 0.08) * u + Math.sin(u * Math.PI) * 2.4;
+            fish3D.bobberY = arcY;
+            fish3dBobber.position.set(bx, arcY, bz);
+            fish3D.rodBend = -0.30 + u * 0.30;
+            if (fish3D.castT >= 1) {
+              fish3D.phase = 'waiting';
+              fish3D.phaseTimer = 0.8 + Math.random() * 1.1;
+              spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 2.8, 0.9);
+              spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 6, 0.7);
+              if (f25FishStatus) f25FishStatus.textContent = '🌊 ぽちゃん… 魚が気づくのを待とう…';
+            }
+          } else if (fish3D.phase === 'waiting') {
+            fish3D.bobberY = southSeaY + 0.08 + Math.sin(t * 3.2) * 0.05;
+            fish3dBobber.position.set(fish3D.bobberX, fish3D.bobberY, fish3D.bobberZ);
+            fish3D.phaseTimer -= dtSec;
+            if (fish3D.phaseTimer <= 0 && seaFishShadows.length > 0) {
+              // Pick nearest patrolling fish shadow to notice the bobber!
+              let best = seaFishShadows[0], bestD = 1e9;
+              seaFishShadows.forEach((s) => {
+                if (s.fleeTimer && s.fleeTimer > 0) return;
+                const dd = Math.hypot(s.group.position.x - fish3D.bobberX, s.group.position.z - fish3D.bobberZ);
+                if (dd < bestD) { bestD = dd; best = s; }
+              });
+              fish3D.targetShadow = best;
+              fish3D.shadowOrigScale = best.sc;
+              const szMap = { small: 0.82, medium: 1.18, big: 1.68, huge: 2.12 };
+              best.group.scale.setScalar(szMap[fish3D.fish.shadowSize] || 1.0);
+              fish3D.phase = 'approaching';
+              if (f25FishStatus) {
+                f25FishStatus.textContent = (fish3D.fish.shadowSize === 'big' || fish3D.fish.shadowSize === 'huge')
+                  ? '👀 うわっ…！すごく大きな魚影が近づいてくる！！'
+                  : '🐟 魚影が気づいて近づいてきたよ…！';
+              }
+            }
+          } else if (fish3D.phase === 'approaching') {
+            fish3D.bobberY = southSeaY + 0.08 + Math.sin(t * 3.2) * 0.05;
+            fish3dBobber.position.set(fish3D.bobberX, fish3D.bobberY, fish3D.bobberZ);
+          } else if (fish3D.phase === 'nibbling') {
+            fish3D.phaseTimer -= dtSec;
+            fish3D.bobberY += ((southSeaY + 0.08 + Math.sin(t * 3.2) * 0.04) - fish3D.bobberY) * 0.16;
+            fish3dBobber.position.set(fish3D.bobberX, fish3D.bobberY, fish3D.bobberZ);
+            if (fish3D.phaseTimer <= 0) {
+              if (fish3D.nibblesLeft > 0) {
+                fish3D.nibblesLeft -= 1;
+                // Light feint nibble ("ツン…")
+                fish3D.bobberY = southSeaY - 0.08;
+                fish3dBobber.position.y = fish3D.bobberY;
+                spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 1.8, 0.7);
+                playSfx('tap');
+                if (f25FishStatus) f25FishStatus.textContent = '💧 ツン…！（まだフェイント！本食いを待って！）';
+                fish3D.phaseTimer = 0.75 + Math.random() * 0.85;
+              } else {
+                // REAL BITE ("パクッ！")
+                fish3D.phase = 'biting';
+                const biteWinMap = { 1: 1.15, 2: 0.95, 3: 0.80, 4: 0.70, 5: 0.62 };
+                fish3D.phaseTimer = biteWinMap[(fish3D.fish && fish3D.fish.rarity) || 1] || 0.95;
+                fish3D.bobberY = southSeaY - 0.30;
+                fish3D.rodBend = 0.35;
+                fish3D.rodShake = 0.65;
+                fish3dBobber.position.set(fish3D.bobberX, fish3D.bobberY, fish3D.bobberZ);
+                fish3dAlert.position.set(fish3D.bobberX, southSeaY + 1.55, fish3D.bobberZ);
+                fish3dAlert.visible = true;
+                spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 14, 1.35);
+                spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 3.8, 1.0);
+                playSfx('quiz_correct');
+                if (f25FishStatus) f25FishStatus.textContent = '❗ パクッ！！いまタップして引っ掛けろ！！';
+                setF25FishBtn('⚡ ひっかける！！', 'bite');
+              }
+            }
+          } else if (fish3D.phase === 'biting') {
+            fish3D.phaseTimer -= dtSec;
+            fish3dBobber.position.set(fish3D.bobberX + Math.sin(t * 25) * 0.08, southSeaY - 0.28, fish3D.bobberZ + Math.cos(t * 22) * 0.08);
+            const pulseA = 1.35 + Math.sin(t * 16) * 0.22;
+            fish3dAlert.scale.set(pulseA, pulseA, 1);
+            if (fish3D.phaseTimer <= 0) {
+              failFish3D('💦 あっ…！タイミングが遅れて逃げられちゃった！', true);
+            }
+          } else if (fish3D.phase === 'snapped') {
+            fish3D.phaseTimer -= dtSec;
+            fish3dBobber.position.set(fish3D.bobberX + Math.sin(t * 32) * 0.28, southSeaY - 0.32, fish3D.bobberZ + 0.4 * dtSec);
+            if (Math.random() < 0.25) spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 4, 1.2);
+            if (fish3D.phaseTimer <= 0) {
+              const hintRod = (fish3D.fish && fish3D.fish.rodHint) ? fish3D.fish.rodHint : 'いいつりざお';
+              failFish3D(`💥 すごい引き！！木のつりざおじゃ無理だ…！「${hintRod}」があれば…！`, true);
+            }
+          } else if (fish3D.phase === 'reeling') {
+            const fRar = (fish3D.fish && fish3D.fish.rarity) || 1;
+            const surge = fRar >= 3 ? (1 + Math.sin(t * (4.2 + fRar * 0.45)) * (fRar >= 4 ? 0.30 : 0.22)) : 1.0;
+            fish3D.barPos += fish3D.barDir * fish3D.barSpeed * surge * dtSec;
+            if (fish3D.barPos >= 0.99) { fish3D.barPos = 0.99; fish3D.barDir = -1; }
+            else if (fish3D.barPos <= 0.01) { fish3D.barPos = 0.01; fish3D.barDir = 1; }
+            if (f25FishBarCursor) f25FishBarCursor.style.left = `${(fish3D.barPos * 100).toFixed(2)}%`;
+            fish3dBobber.position.set(fish3D.bobberX + Math.sin(t * 22) * 0.22, southSeaY - 0.16, fish3D.bobberZ);
+            if (Math.random() < 0.12) spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 3, 0.9);
+          } else if (fish3D.phase === 'jumping') {
+            fish3D.jumpT = Math.min(1, fish3D.jumpT + dtSec * 1.55);
+            const u = fish3D.jumpT;
+            const jx = fish3D.jumpStartX + (player.x - fish3D.jumpStartX) * u;
+            const jz = fish3D.jumpStartZ + ((player.z + 1.1) - fish3D.jumpStartZ) * u;
+            const jy = southSeaY + 0.3 + u * 1.2 + Math.sin(u * Math.PI) * 3.4;
+            fish3dJump.position.set(jx, jy, jz);
+            if (fish3D.jumpT >= 1) {
+              fish3D.phase = 'caught';
+              fish3dJump.visible = false;
+              fish3D.rodBend = 0;
+              if (f25FishResult) f25FishResult.classList.remove('hidden');
+              setF25FishBtn('🎣 もう1回投げる！', 'again');
+            }
+          }
+
+          // Update 3D Fishing Line geometry from rod tip to bobber
+          if (fish3dLine.visible) {
+            const tipLocal = new THREE.Vector3(0, 0, 3.1);
+            fish3dRodPivot.updateMatrixWorld(true);
+            const tipWorld = tipLocal.applyMatrix4(fish3dRodPivot.matrixWorld);
+            const endPos = fish3dBobber.position;
+            const slack = (fish3D.phase === 'waiting' || fish3D.phase === 'approaching' || fish3D.phase === 'nibbling') ? 0.55 : 0.04;
+            const posAttr = fish3dLine.geometry.attributes.position;
+            for (let li = 0; li < FISH_LINE_PTS; li++) {
+              const u = li / (FISH_LINE_PTS - 1);
+              const lx = tipWorld.x + (endPos.x - tipWorld.x) * u;
+              const ly = tipWorld.y + (endPos.y + 0.25 - tipWorld.y) * u - Math.sin(u * Math.PI) * slack;
+              const lz = tipWorld.z + (endPos.z - tipWorld.z) * u;
+              posAttr.setXYZ(li, lx, ly, lz);
+            }
+            posAttr.needsUpdate = true;
+          }
+        }
         seaSparkles.forEach((s) => {
           const pulse = 0.5 + 0.5 * Math.sin(t * 2.6 + s.ph);
           s.mat.opacity = (timeIdx === 2 ? 0.18 : 0.72) * pulse * pulse;
@@ -31763,7 +32255,7 @@
         }
         const activeDir = (player.mode === 'climbUp' || player.mode === 'climbDown')
           ? 'back'
-          : ((player.mode === 'balcony' || player.mode === 'hammock' || player.mode === 'bench') ? 'front' : (player.dir || 'front'));
+          : ((player.mode === 'balcony' || player.mode === 'hammock' || player.mode === 'bench' || player.mode === 'fishing') ? 'front' : (player.dir || 'front'));
         const targetMat = keigoMats[activeDir] || keigoMats.front;
         if (keigoObj.sprite.material !== targetMat) keigoObj.sprite.material = targetMat;
         keigoObj.sprite.scale.x = (activeDir === 'side') ? player.facing : 1;
@@ -31789,7 +32281,7 @@
           if (d < bestD) { bestD = d; bestSp = sp; }
         }
         nearestSpot = bestSp;
-        if (nearestSpot) {
+        if (nearestSpot && !fish3D.active) {
           if (nearestSpot.id === 'south_sea_pier' && getFarmState().ownedFishingRod) {
             btnInspect.textContent = '🎣 つりをする！';
           } else {
@@ -32692,7 +33184,14 @@
         const cp = CAM_PRESETS[camIdx];
         let targetCamX = player.x, targetCamY = py + cp.yOff, targetCamZ = player.z + cp.zOff;
         let targetLookX = player.x, targetLookY = py + cp.lookY, targetLookZ = player.z + cp.lookZ;
-        if (atCrown) {
+        if (player.mode === 'fishing') {
+          targetCamX = seaPierX;
+          targetCamY = seaPierY + 12.0;
+          targetCamZ = seaPierZEnd + 16.5;
+          targetLookX = seaPierX;
+          targetLookY = southSeaY + 0.2;
+          targetLookZ = seaPierZEnd + 3.8;
+        } else if (atCrown) {
           const orbitR = 9.2;
           const pivX = thX - 0.4, pivY = py + 2.3, pivZ = thZ + 0.85;
           const horizR = Math.cos(look360.pitch) * orbitR;
@@ -32735,6 +33234,7 @@
           if (tagEndVoiceTimer) { clearTimeout(tagEndVoiceTimer); tagEndVoiceTimer = null; }
           if (tagGame.active) stopTagGame(false);
           if (hideGame.active) stopHideGame(false, false);
+          if (fish3D.active) exitFish3DMode();
           clearHidePopBubbles();
           if (tagResultEl) { tagResultEl.classList.add('hidden'); tagResultEl.classList.remove('flex'); }
           if (tagBannerEl) tagBannerEl.classList.add('hidden');
@@ -32758,6 +33258,9 @@
         playPlotFx(idx, type, icon) {
           syncPlotsFromState();
           spawnPlotFx(idx, type, icon);
+        },
+        startFishing(warpToPier) {
+          enterFish3DMode(Boolean(warpToPier));
         },
         getWatercolorAsset(k) {
           return (ART && ART[k]) || '';
@@ -32802,6 +33305,10 @@
           },
           playPlotFx(idx, type, icon) {
             if (instance && instance.playPlotFx) instance.playPlotFx(idx, type, icon);
+          },
+          startFishing(warpToPier) {
+            const inst = this.ensureInit();
+            if (inst && inst.startFishing) inst.startFishing(Boolean(warpToPier));
           },
           getWatercolorAsset(k) {
             if (!window.__f25ArtCache) {
