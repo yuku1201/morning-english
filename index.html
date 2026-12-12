@@ -3446,14 +3446,21 @@
                 </div>
                 <!-- 🎣 Seamless In-World 3D Pier Fishing HUD -->
                 <div id="f25-fish-hud" class="hidden" style="position:absolute; inset:0; z-index:30; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:8px;">
-                  <!-- Top-Right Mini Controls (Fish Dex + Exit) -->
-                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
-                    <div id="f25-fish-rod-pill" class="f25-pill" style="background:rgba(15,76,117,0.88); color:#fff; border-color:rgba(186,230,253,0.75); font-size:10px; padding:3px 9px;">
-                      🎣 木のつりざお
+                  <!-- Top Controls (Rod + Fish Dex + Exit + English Daily Mission) -->
+                  <div style="display:flex; flex-direction:column; gap:5px;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:6px;">
+                      <div id="f25-fish-rod-pill" class="f25-pill" style="background:rgba(15,76,117,0.88); color:#fff; border-color:rgba(186,230,253,0.75); font-size:10px; padding:3px 9px;">
+                        🎣 木のつりざお
+                      </div>
+                      <div style="display:flex; gap:5px; pointer-events:auto;">
+                        <button id="f25-fish-dex-btn" type="button" class="f25-pill f25-btn-pill" style="background:rgba(255,252,243,0.94); color:#0f4c75; border-color:#7dd3fc; font-size:10px; padding:4px 9px;">📖 魚ずかん 0/18</button>
+                        <button id="f25-fish-exit-btn" type="button" class="f25-pill f25-btn-pill" style="background:rgba(255,241,242,0.95); color:#be123c; border-color:#fda4af; font-size:10px; padding:4px 9px;">✕ やめる</button>
+                      </div>
                     </div>
-                    <div style="display:flex; gap:5px; pointer-events:auto;">
-                      <button id="f25-fish-dex-btn" type="button" class="f25-pill f25-btn-pill" style="background:rgba(255,252,243,0.94); color:#0f4c75; border-color:#7dd3fc; font-size:10px; padding:4px 9px;">📖 魚ずかん 0/12</button>
-                      <button id="f25-fish-exit-btn" type="button" class="f25-pill f25-btn-pill" style="background:rgba(255,241,242,0.95); color:#be123c; border-color:#fda4af; font-size:10px; padding:4px 9px;">✕ やめる</button>
+                    <div style="display:flex; justify-content:flex-start;">
+                      <button id="f25-fish-mission-pill" type="button" class="f25-pill f25-btn-pill" style="pointer-events:auto; background:rgba(255,251,235,0.94); color:#92400e; border-color:#f59e0b; font-size:10px; padding:3.5px 10px; box-shadow:0 3px 10px rgba(146,64,14,0.18);">
+                        🎯 Catch 2 fish! (0/2) 🪙60
+                      </button>
                     </div>
                   </div>
 
@@ -3461,13 +3468,13 @@
                   <div style="display:flex; flex-direction:column; align-items:center; gap:6px; width:100%; max-width:340px; margin:0 auto;">
                     <!-- Compact Status Pill -->
                     <div id="f25-fish-status" style="background:rgba(15,23,42,0.76); color:#fff; border:1.5px solid rgba(255,255,255,0.45); border-radius:999px; padding:4px 13px; font-size:11px; font-weight:900; box-shadow:0 3px 10px rgba(0,0,0,0.22); text-align:center; max-width:100%;">
-                      🎣 海へウキを投げてみよう！
+                      🎣 Ready to fish!
                     </div>
 
                     <!-- Timing Bar (Shown ONLY during reeling over the live 3D ocean!) -->
                     <div id="f25-fish-bar-wrap" class="hidden" style="pointer-events:auto; width:100%; border-radius:16px; background:rgba(255,249,235,0.95); border:2px solid #c9944e; padding:8px 10px; box-shadow:0 6px 18px rgba(30,20,8,0.28);">
                       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:5px; font-size:10.5px; font-weight:900; color:#5c3a1d;">
-                        <span id="f25-fish-bar-hint">🎯 みどりでタップ！</span>
+                        <span id="f25-fish-bar-hint">🎯 Tap on green!</span>
                         <div id="f25-fish-pull-dots" style="display:flex; align-items:center; gap:4px;"></div>
                       </div>
                       <div id="f25-fish-bar-track" style="position:relative; width:100%; height:30px; border-radius:999px; background:#1e293b; border:2px solid #7c5030; overflow:hidden; cursor:pointer;">
@@ -3495,12 +3502,13 @@
                         </div>
                       </div>
                       <p id="f25-fish-res-line" style="margin:0 0 5px; font-size:12px; font-weight:900; color:#0c4a6e; background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:10px; padding:4px 9px; line-height:1.3;"></p>
+                      <p id="f25-fish-res-bonus" class="hidden" style="margin:0 0 5px; font-size:10.5px; font-weight:900; color:#14532d; background:linear-gradient(180deg,#dcfce7,#bbf7d0); border:1.5px solid #22c55e; border-radius:10px; padding:5px 8px; line-height:1.35;"></p>
                       <p id="f25-fish-res-perk" style="margin:0; font-size:10px; font-weight:800; color:#5c3a1d; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:4px 8px;"></p>
                     </div>
 
                     <!-- Big Tactile Main Action Button -->
                     <button id="f25-fish-action-btn" type="button" style="pointer-events:auto; width:100%; padding:11px 16px; border-radius:16px; background:linear-gradient(180deg,#38bdf8,#0284c7); color:#fff; border:2px solid #fffdf6; border-bottom:4px solid #075985; font-size:14px; font-weight:900; box-shadow:0 6px 16px rgba(2,132,199,0.38); cursor:pointer;">
-                      🎣 竿をなげる！
+                      🎣 Cast!
                     </button>
                   </div>
                 </div>
@@ -3938,7 +3946,7 @@
             <h3 class="text-sm font-black tracking-wide truncate">みなみの海・魚ずかん</h3>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span id="fish-dex-crown-count" class="px-2 py-0.5 rounded-full bg-white/20 text-amber-200 text-[10.5px] font-black whitespace-nowrap">👑 0/12</span>
+            <span id="fish-dex-crown-count" class="px-2 py-0.5 rounded-full bg-white/20 text-amber-200 text-[10.5px] font-black whitespace-nowrap">👑 0/18</span>
             <button id="btn-close-farm-fishing" type="button" class="w-6 h-6 rounded-full bg-[#FFF7E2] text-[#155a85] text-xs font-black flex items-center justify-center active:scale-95">✕</button>
           </div>
         </div>
@@ -3946,6 +3954,7 @@
           <div class="bg-sky-50 border border-sky-200 rounded-xl px-3 py-2 text-[11px] font-black text-sky-950">
             🐠 つった魚をタップすると英語が聞けるよ！
           </div>
+          <div id="fish-dex-milestones" class="rounded-2xl bg-gradient-to-b from-amber-50 to-orange-50/70 border border-amber-200 p-2.5 space-y-1.5"></div>
           <div id="fish-dex-grid" class="grid grid-cols-3 gap-2"></div>
         </div>
       </div>
@@ -19445,12 +19454,18 @@
         // === Caught Fish & Sea Items (Shop Sell + Cookable Fish in Kitchen!) ===
         { id: 'fish_sardine',    icon: '🐟', name: 'Sardine',         jpName: 'イワシ',       flavor: 'キラキラ新鮮',   isFish: true, cookable: true,  sellPrice: 18 },
         { id: 'fish_mackerel',   icon: '🐟', name: 'Horse Mackerel',  jpName: 'アジ',         flavor: '脂がのってる',   isFish: true, cookable: true,  sellPrice: 25 },
+        { id: 'fish_shrimp',     icon: '🦐', name: 'Shrimp',          jpName: 'エビ',         flavor: 'ぷりぷり甘い',   isFish: true, cookable: true,  sellPrice: 20 },
+        { id: 'fish_clam',       icon: '🐚', name: 'Scallop',         jpName: 'ホタテ',       flavor: 'うまみぎっしり', isFish: true, cookable: true,  sellPrice: 22 },
+        { id: 'fish_saury',      icon: '🐟', name: 'Pacific Saury',   jpName: 'サンマ',       flavor: 'ピカピカ銀色',   isFish: true, cookable: true,  sellPrice: 28 },
         { id: 'fish_squid',      icon: '🦑', name: 'Squid',           jpName: 'イカ',         flavor: 'プリプリ',       isFish: true, cookable: true,  sellPrice: 35 },
+        { id: 'fish_crab',       icon: '🦀', name: 'Crab',            jpName: 'カニ',         flavor: 'あまくて豪華',   isFish: true, cookable: true,  sellPrice: 42 },
+        { id: 'fish_flounder',   icon: '🐟', name: 'Flounder',        jpName: 'ヒラメ',       flavor: '上品な白身',     isFish: true, cookable: true,  sellPrice: 52 },
         { id: 'fish_clownfish',  icon: '🐠', name: 'Clownfish',       jpName: 'クマノミ',     flavor: '南国のアイドル', isFish: true, cookable: false, sellPrice: 48 },
         { id: 'fish_puffer',     icon: '🐡', name: 'Pufferfish',      jpName: 'フグ',         flavor: 'ぷっくり',       isFish: true, cookable: false, sellPrice: 58 },
         { id: 'fish_octopus',    icon: '🐙', name: 'Octopus',         jpName: 'タコ',         flavor: 'ぷりっと旨み',   isFish: true, cookable: true,  sellPrice: 68 },
         { id: 'fish_bream',      icon: '🐟', name: 'Sea Bream',       jpName: 'タイ',         flavor: 'お祝いごちそう', isFish: true, cookable: true,  sellPrice: 85 },
         { id: 'fish_salmon',     icon: '🐟', name: 'Salmon',          jpName: 'サーモン',     flavor: 'とろける旨み',   isFish: true, cookable: true,  sellPrice: 95 },
+        { id: 'fish_eel',        icon: '🐍', name: 'Eel',             jpName: 'ウナギ',       flavor: 'スタミナ満点！', isFish: true, cookable: true,  sellPrice: 90 },
         { id: 'fish_tuna',       icon: '🐟', name: 'Tuna',            jpName: 'マグロ',       flavor: '大トロ級！',     isFish: true, cookable: true,  sellPrice: 180 },
         { id: 'fish_shark',      icon: '🦈', name: 'Shark',           jpName: 'サメ',         flavor: '海の王者！',     isFish: true, cookable: false, sellPrice: 280 },
         { id: 'fish_boot',       icon: '🥾', name: 'Old Boot',        jpName: 'ふるい長靴',   flavor: 'なぞの落とし物', isFish: true, cookable: false, sellPrice: 5 }
@@ -19464,29 +19479,58 @@
         4: { label: '★4 超レア！',     bg: '#ea580c', border: '#fdba74', text: '#ffffff' },
         5: { label: '★5 伝説！！',     bg: '#d97706', border: '#fde047', text: '#ffffff' }
       };
+
+      const FARM_FISH_DAILY_MISSIONS = [
+        { id: 'catch_2',    en: 'Catch 2 fish!',           target: 2, reward: 60,  check: (f) => !f.isTreasure && f.id !== 'fish_boot' },
+        { id: 'catch_3',    en: 'Catch 3 fish!',           target: 3, reward: 85,  check: (f) => !f.isTreasure && f.id !== 'fish_boot' },
+        { id: 'over_30',    en: 'Catch a fish over 30 cm!', target: 1, reward: 75,  check: (f, cm) => !f.isTreasure && f.id !== 'fish_boot' && cm >= 30 },
+        { id: 'over_45',    en: 'Catch a fish over 45 cm!', target: 1, reward: 100, check: (f, cm) => !f.isTreasure && f.id !== 'fish_boot' && cm >= 45 },
+        { id: 'small_2',    en: 'Catch 2 small fish!',     target: 2, reward: 70,  check: (f, cm) => !f.isTreasure && f.id !== 'fish_boot' && cm <= 30 },
+        { id: 'rare_1',     en: 'Catch a rare fish!',      target: 1, reward: 95,  check: (f) => f.rarity >= 2 },
+        { id: 'squid_1',    en: 'Catch a Squid!',          target: 1, reward: 80,  check: (f) => f.id === 'fish_squid' },
+        { id: 'sardine_1',  en: 'Catch a Sardine!',        target: 1, reward: 55,  check: (f) => f.id === 'fish_sardine' },
+        { id: 'mackerel_1', en: 'Catch a Horse Mackerel!', target: 1, reward: 60,  check: (f) => f.id === 'fish_mackerel' },
+        { id: 'shrimp_1',   en: 'Catch a Shrimp!',         target: 1, reward: 55,  check: (f) => f.id === 'fish_shrimp' },
+        { id: 'crab_1',     en: 'Catch a Crab!',           target: 1, reward: 80,  check: (f) => f.id === 'fish_crab' }
+      ];
+
+      const FARM_FISH_DEX_MILESTONES = [
+        { id: 'dex_4',   kind: 'species', req: 4,  shortLabel: '4種',    rewardLabel: '🪙+150',  coins: 150,  grantRodTier: 0, msg: '🏆 魚ずかん 4種達成！🪙+150コイン！' },
+        { id: 'dex_8',   kind: 'species', req: 8,  shortLabel: '8種',    rewardLabel: '🪙+350',  coins: 350,  grantRodTier: 0, msg: '🏆 魚ずかん 8種達成！🪙+350コイン！' },
+        { id: 'dex_12',  kind: 'species', req: 12, shortLabel: '12種',   rewardLabel: '🪙+700',  coins: 700,  grantRodTier: 0, msg: '🏆 魚ずかん 12種達成！🪙+700コイン！' },
+        { id: 'dex_18',  kind: 'species', req: 18, shortLabel: '18種',   rewardLabel: '🪙+2000', coins: 2000, grantRodTier: 0, msg: '👑 魚ずかん全18種コンプリート！！大ボーナス 🪙+2000コイン！' },
+        { id: 'crown_8', kind: 'crowns',  req: 8,  shortLabel: '👑8種',  rewardLabel: '🪙+1000', coins: 1000, grantRodTier: 0, msg: '👑 キングサイズ 8種達成！海の王者ボーナス 🪙+1000コイン！' }
+      ];
+
       // Rod Tier Scaling (Tier 1 Wooden Rod active now; Tier 2 & 3 ready for future shop upgrades!)
       const FARM_FISHING_RODS = {
-        1: { tier: 1, name: '木のつりざお', icon: '🎣', zoneMult: 1.00, zoneBonus: 0.00,  speedMult: 1.00, snapChance: { 1: 0, 2: 0, 3: 0.15, 4: 0.55, 5: 0.75 } },
-        2: { tier: 2, name: 'いいつりざお', icon: '🎣', zoneMult: 1.32, zoneBonus: 0.025, speedMult: 0.88, snapChance: { 1: 0, 2: 0, 3: 0,    4: 0.15, 5: 0.35 } },
-        3: { tier: 3, name: '金のつりざお', icon: '✨', zoneMult: 1.60, zoneBonus: 0.040, speedMult: 0.80, snapChance: { 1: 0, 2: 0, 3: 0,    4: 0,    5: 0    } }
+        1: { tier: 1, name: '木のつりざお', icon: '🎣', price: FARM_FISHING_ROD_PRICE,       shopTitle: '木のつりざお（海つり解禁！）', shopDesc: 'ひみつの南の海のさんばしで 魚が釣れるようになるよ！', enSpeech: 'Awesome! You got a wooden fishing rod! Let us go fishing!', zoneMult: 1.00, zoneBonus: 0.00,  speedMult: 1.00, snapChance: { 1: 0, 2: 0, 3: 0.15, 4: 0.55, 5: 0.75 } },
+        2: { tier: 2, name: 'いいつりざお', icon: '🎣', price: FARM_FISHING_ROD_PRICE * 10,  shopTitle: 'いいつりざお（ランクアップ！）', shopDesc: 'バーが広くなって糸も切れにくい！大物チャンスUP！', enSpeech: 'Awesome! You got a great fishing rod! Big fish are waiting!', zoneMult: 1.32, zoneBonus: 0.025, speedMult: 0.88, snapChance: { 1: 0, 2: 0, 3: 0,    4: 0.15, 5: 0.35 } },
+        3: { tier: 3, name: '金のつりざお', icon: '✨', price: FARM_FISHING_ROD_PRICE * 100, shopTitle: '金のつりざお（さいきょう！）', shopDesc: '糸切れ0%＆バー超ワイド！伝説の超大物を狙おう！', enSpeech: 'Incredible! You got the golden fishing rod! You are a fishing master!', zoneMult: 1.60, zoneBonus: 0.040, speedMult: 0.80, snapChance: { 1: 0, 2: 0, 3: 0,    4: 0,    5: 0    } }
       };
       const FARM_FISH_CATALOG = [
-        // ★1 ノーマル (Wooden Rod: 20-24% bar, brisk speed -> easy-ish but requires focus)
-        { id: 'fish_sardine',   icon: '🐟', jpName: 'イワシ',         enName: 'Sardine',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 22,  minCm: 14,  maxCm: 26,  sellPrice: 18,  pulls: 1, speed: 1.38, zone: 0.22,  cookable: true,  enLine: 'Nice! A shiny sardine!' },
-        { id: 'fish_mackerel',  icon: '🐟', jpName: 'アジ',           enName: 'Horse Mackerel', rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 20,  minCm: 20,  maxCm: 38,  sellPrice: 25,  pulls: 1, speed: 1.48, zone: 0.20,  cookable: true,  enLine: 'Good catch! A horse mackerel!' },
-        { id: 'fish_boot',      icon: '🥾', jpName: 'ふるい長靴',     enName: 'Old Boot',       rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 6,   minCm: 25,  maxCm: 28,  sellPrice: 5,   pulls: 1, speed: 1.25, zone: 0.24,  cookable: false, enLine: 'Haha! An old boot!' },
-        // ★2 ちょいレア (Wooden Rod: 13-15% bar + 2 pulls -> solid challenge)
-        { id: 'fish_squid',     icon: '🦑', jpName: 'イカ',           enName: 'Squid',          rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 16,  minCm: 24,  maxCm: 46,  sellPrice: 35,  pulls: 2, speed: 1.62, zone: 0.15,  cookable: true,  enLine: 'Whoa! A wiggly squid!' },
-        { id: 'fish_clownfish', icon: '🐠', jpName: 'クマノミ',       enName: 'Clownfish',      rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'small',  weight: 10,  minCm: 8,   maxCm: 15,  sellPrice: 48,  pulls: 2, speed: 1.70, zone: 0.14,  cookable: false, enLine: 'So cute! A clownfish!' },
+        // ★1 ノーマル (6種: Wooden Rodで楽しく釣れる定番メンバー)
+        { id: 'fish_sardine',   icon: '🐟', jpName: 'イワシ',         enName: 'Sardine',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 18,  minCm: 14,  maxCm: 26,  sellPrice: 18,  pulls: 1, speed: 1.38, zone: 0.22,  cookable: true,  enLine: 'Nice! A shiny sardine!' },
+        { id: 'fish_mackerel',  icon: '🐟', jpName: 'アジ',           enName: 'Horse Mackerel', rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 16,  minCm: 20,  maxCm: 38,  sellPrice: 25,  pulls: 1, speed: 1.48, zone: 0.20,  cookable: true,  enLine: 'Good catch! A horse mackerel!' },
+        { id: 'fish_shrimp',    icon: '🦐', jpName: 'エビ',           enName: 'Shrimp',         rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 16,  minCm: 10,  maxCm: 22,  sellPrice: 20,  pulls: 1, speed: 1.32, zone: 0.23,  cookable: true,  enLine: 'Yum! A bouncy shrimp!' },
+        { id: 'fish_clam',      icon: '🐚', jpName: 'ホタテ',         enName: 'Scallop',        rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 14,  minCm: 9,   maxCm: 16,  sellPrice: 22,  pulls: 1, speed: 1.28, zone: 0.23,  cookable: true,  enLine: 'Cool! A big scallop!' },
+        { id: 'fish_saury',     icon: '🐟', jpName: 'サンマ',         enName: 'Pacific Saury',  rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 13,  minCm: 26,  maxCm: 36,  sellPrice: 28,  pulls: 1, speed: 1.52, zone: 0.19,  cookable: true,  enLine: 'Whoa! A sleek Pacific saury!' },
+        { id: 'fish_boot',      icon: '🥾', jpName: 'ふるい長靴',     enName: 'Old Boot',       rarity: 1, rarityLabel: '★1 ノーマル',   minRod: 1, shadowSize: 'small',  weight: 5,   minCm: 25,  maxCm: 28,  sellPrice: 5,   pulls: 1, speed: 1.25, zone: 0.24,  cookable: false, enLine: 'Haha! An old boot!' },
+        // ★2 ちょいレア (5種: 2回引きのちょうどいい手ごたえ)
+        { id: 'fish_squid',     icon: '🦑', jpName: 'イカ',           enName: 'Squid',          rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 13,  minCm: 24,  maxCm: 46,  sellPrice: 35,  pulls: 2, speed: 1.62, zone: 0.15,  cookable: true,  enLine: 'Whoa! A wiggly squid!' },
+        { id: 'fish_crab',      icon: '🦀', jpName: 'カニ',           enName: 'Crab',           rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 11,  minCm: 16,  maxCm: 34,  sellPrice: 42,  pulls: 2, speed: 1.66, zone: 0.15,  cookable: true,  enLine: 'Snap! A red sea crab!' },
+        { id: 'fish_flounder',  icon: '🐟', jpName: 'ヒラメ',         enName: 'Flounder',       rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 10,  minCm: 30,  maxCm: 62,  sellPrice: 52,  pulls: 2, speed: 1.72, zone: 0.14,  cookable: true,  enLine: 'Nice! A flat flounder!' },
+        { id: 'fish_clownfish', icon: '🐠', jpName: 'クマノミ',       enName: 'Clownfish',      rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'small',  weight: 9,   minCm: 8,   maxCm: 15,  sellPrice: 48,  pulls: 2, speed: 1.70, zone: 0.14,  cookable: false, enLine: 'So cute! A clownfish!' },
         { id: 'fish_puffer',    icon: '🐡', jpName: 'フグ',           enName: 'Pufferfish',     rarity: 2, rarityLabel: '★2 ちょいレア', minRod: 1, shadowSize: 'medium', weight: 8,   minCm: 18,  maxCm: 36,  sellPrice: 58,  pulls: 2, speed: 1.76, zone: 0.13,  cookable: false, enLine: 'Look! A puffy pufferfish!' },
-        // ★3 レア (Wooden Rod: 7.5-9.0% bar + 2-3 fast pulls with surge -> very tough!)
-        { id: 'fish_octopus',   icon: '🐙', jpName: 'タコ',           enName: 'Octopus',        rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 8,   minCm: 38,  maxCm: 76,  sellPrice: 68,  pulls: 2, speed: 1.96, zone: 0.090, cookable: true,  enLine: 'Awesome! A big octopus!' },
-        { id: 'fish_bream',     icon: '🐟', jpName: 'タイ',           enName: 'Sea Bream',      rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 7,   minCm: 35,  maxCm: 68,  sellPrice: 85,  pulls: 3, speed: 2.05, zone: 0.082, cookable: true,  enLine: 'Lucky! A red sea bream!' },
-        { id: 'fish_salmon',    icon: '🐟', jpName: 'サーモン',       enName: 'Salmon',         rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 6,   minCm: 48,  maxCm: 88,  sellPrice: 95,  pulls: 3, speed: 2.14, zone: 0.076, cookable: true,  enLine: 'Yummy! A fresh salmon!' },
-        // ★4 超レア (Locked on Wooden Rod -> requires いいつりざお Tier 2!)
+        // ★3 レア (4種: 木の竿でも釣れるがかなり手ごわい大物)
+        { id: 'fish_octopus',   icon: '🐙', jpName: 'タコ',           enName: 'Octopus',        rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 7.5, minCm: 38,  maxCm: 76,  sellPrice: 68,  pulls: 2, speed: 1.96, zone: 0.090, cookable: true,  enLine: 'Awesome! A big octopus!' },
+        { id: 'fish_bream',     icon: '🐟', jpName: 'タイ',           enName: 'Sea Bream',      rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 6.5, minCm: 35,  maxCm: 68,  sellPrice: 85,  pulls: 3, speed: 2.05, zone: 0.082, cookable: true,  enLine: 'Lucky! A red sea bream!' },
+        { id: 'fish_eel',       icon: '🐍', jpName: 'ウナギ',         enName: 'Eel',            rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 6.0, minCm: 50,  maxCm: 95,  sellPrice: 90,  pulls: 3, speed: 2.08, zone: 0.080, cookable: true,  enLine: 'Slippery! A long sea eel!' },
+        { id: 'fish_salmon',    icon: '🐟', jpName: 'サーモン',       enName: 'Salmon',         rarity: 3, rarityLabel: '★3 レア',       minRod: 1, shadowSize: 'medium', weight: 5.5, minCm: 48,  maxCm: 88,  sellPrice: 95,  pulls: 3, speed: 2.14, zone: 0.076, cookable: true,  enLine: 'Yummy! A fresh salmon!' },
+        // ★4 超レア (2種: いいつりざお Lv.2 で解禁！)
         { id: 'fish_tuna',      icon: '🐟', jpName: 'マグロ',         enName: 'Tuna',           rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 6.5, minCm: 110, maxCm: 215, sellPrice: 180, pulls: 3, speed: 2.35, zone: 0.056, cookable: true,  enLine: 'Incredible! A giant tuna!' },
         { id: 'fish_treasure',  icon: '🧰', jpName: '海のたからばこ', enName: 'Treasure Chest', rarity: 4, rarityLabel: '★4 超レア！',   minRod: 2, rodHint: 'いいつりざお', shadowSize: 'big',  weight: 3.5, minCm: 40,  maxCm: 52,  sellPrice: 250, pulls: 3, speed: 2.45, zone: 0.052, cookable: false, isTreasure: true, enLine: 'Jackpot! A sea treasure chest!' },
-        // ★5 伝説 (Locked on Wooden/Good Rod -> requires 金のつりざお Tier 3!)
+        // ★5 伝説 (1種: 金のつりざお Lv.3 で解禁！)
         { id: 'fish_shark',     icon: '🦈', jpName: 'サメ',           enName: 'Shark',          rarity: 5, rarityLabel: '★5 伝説！！',   minRod: 3, rodHint: '金のつりざお', shadowSize: 'huge', weight: 4.0, minCm: 185, maxCm: 340, sellPrice: 280, pulls: 3, speed: 2.65, zone: 0.042, cookable: false, enLine: 'No way! You caught a shark!' }
       ];
 
@@ -19585,6 +19629,14 @@
         { id: 'secret_salmon_bowl',     icon: '🍣', name: '🌟 とろけるサーモン丼',     enName: 'Salmon Bowl',     desc: '新鮮サーモンをのせた ぜいたく丼！', ingredients: ['fish_salmon', 'rice'], stage: 0, minStamps: 0, secret: true },
         { id: 'secret_tuna_sushi',      icon: '🍣', name: '🌟 ごうかマグロのにぎり',   enName: 'Tuna Sushi',      desc: '大物マグロで握った 極上おすし！', ingredients: ['fish_tuna', 'rice'], stage: 0, minStamps: 0, secret: true },
         { id: 'secret_seafood_curry',   icon: '🍛', name: '🌟 うみのめぐみ海鮮カレー', enName: 'Seafood Curry',   desc: 'イカの旨みがとけこんだ 特製シーフードカレー！', ingredients: ['fish_squid', 'rice', 'chili'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_ebi_fry',         icon: '🍤', name: '🌟 サクサクエビフライ',     enName: 'Fried Shrimp',    desc: 'しっぽまでカリッと！みんな大好きエビフライ！', ingredients: ['fish_shrimp', 'wheat'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_ebi_chahan',      icon: '🍳', name: '🌟 ぷりぷりエビチャーハン', enName: 'Shrimp Rice',     desc: 'たまごとエビがぷりぷり！黄金チャーハン！', ingredients: ['fish_shrimp', 'rice', 'egg'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_butter_scallop',  icon: '🐚', name: '🌟 ホタテのバター焼き',     enName: 'Butter Scallop',  desc: 'ミルキーな香りとホタテの旨みがジュワ〜ッ！', ingredients: ['fish_clam', 'milk'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_grilled_saury',   icon: '🐟', name: '🌟 こんがりサンマ定食',     enName: 'Grilled Saury',   desc: 'ほかほかごはんと脂ののった焼きたてサンマ！', ingredients: ['fish_saury', 'rice'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_crab_nabe',       icon: '🦀', name: '🌟 ほかほかカニ鍋',         enName: 'Crab Hot Pot',    desc: 'カニのだしがたっぷり！体があたたまるカニ鍋！', ingredients: ['fish_crab', 'cabbage'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_crab_gratin',     icon: '🧀', name: '🌟 カニクリームグラタン',   enName: 'Crab Gratin',     desc: 'アツアツ濃厚！とろ〜りカニクリームグラタン！', ingredients: ['fish_crab', 'milk', 'wheat'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_flounder_meuniere', icon: '🍽️', name: '🌟 ヒラメのムニエル',     enName: 'Flounder Steak',  desc: '外はカリッと中はふわっ！ごちそうヒラメのムニエル！', ingredients: ['fish_flounder', 'wheat'], stage: 0, minStamps: 0, secret: true },
+        { id: 'secret_unadon',          icon: '🍱', name: '🌟 じゅわっとうな丼',       enName: 'Grilled Eel Bowl', desc: '香ばしいタレがしみこむ スタミナ満点うな丼！', ingredients: ['fish_eel', 'rice'], stage: 0, minStamps: 0, secret: true },
         // === New Seed Secret Recipes ===
         { id: 'secret_tomato_pasta',  icon: '🍝', name: '🌟 トマトのこんがりパスタ',     enName: 'Tomato Pasta',      desc: 'ジューシートマトと小麦の 大人気パスタ！',     ingredients: ['tomato', 'wheat'],                  stage: 0, minStamps: 0, secret: true },
         { id: 'secret_tomato_soup',   icon: '🥣', name: '🌟 まっかなトマトスープ',       enName: 'Tomato Soup',       desc: 'トマトとたまねぎの あまうまスープ！',         ingredients: ['tomato', 'negi'],                   stage: 0, minStamps: 0, secret: true },
@@ -20122,6 +20174,8 @@
         if (!Array.isArray(fs.recentCookVerbs)) fs.recentCookVerbs = [];
         if (typeof fs.ownedFishingRod !== 'boolean') fs.ownedFishingRod = false;
         if (!fs.fishDex || typeof fs.fishDex !== 'object') fs.fishDex = {};
+        if (!fs.fishDexMilestonesClaimed || typeof fs.fishDexMilestonesClaimed !== 'object') fs.fishDexMilestonesClaimed = {};
+        if (!fs.fishDailyMission || typeof fs.fishDailyMission !== 'object') fs.fishDailyMission = null;
         return fs;
       }
 
@@ -23449,26 +23503,31 @@
 
       function buyFarmFishingRod() {
         const fs = getFarmState();
-        if (fs.ownedFishingRod) {
-          showToast('🎣 木のつりざおは もう持っているよ！ひみつの南の海のさんばしで使おう！');
+        const curTier = getFarmFishingRodTier(fs);
+        const nextTier = curTier + 1;
+        const nextRod = FARM_FISHING_RODS[nextTier];
+        if (!nextRod) {
+          showToast('✨ さいきょうの「金のつりざお」を もう持っているよ！');
           return;
         }
-        if ((fs.coins || 0) < FARM_FISHING_ROD_PRICE) {
+        const price = nextRod.price;
+        if ((fs.coins || 0) < price) {
           playSfx('tap');
-          showToast(`🪙 コインが あと ${FARM_FISHING_ROD_PRICE - (fs.coins || 0)} コイン 足りないよ！`);
+          showToast(`🪙 コインが あと ${(price - (fs.coins || 0)).toLocaleString()} コイン 足りないよ！`);
           return;
         }
-        fs.coins = (fs.coins || 0) - FARM_FISHING_ROD_PRICE;
+        fs.coins = (fs.coins || 0) - price;
         fs.ownedFishingRod = true;
+        fs.fishingRodTier = nextTier;
         saveState();
         playFarmSfx('coin');
         if (typeof confetti === 'function') {
-          try { confetti({ particleCount: 55, spread: 70, origin: { y: 0.52 } }); } catch (_) {}
+          try { confetti({ particleCount: nextTier >= 3 ? 90 : 55, spread: 75, origin: { y: 0.52 } }); } catch (_) {}
         }
         if (typeof speakEnglish === 'function') {
-          speakEnglish('Awesome! You got a wooden fishing rod! Let us go fishing!');
+          speakEnglish(nextRod.enSpeech);
         }
-        showToast('🎣 木のつりざおをゲット！ひみつの南の海のさんばしへ行って魚を釣ろう！');
+        showToast(`${nextRod.icon} ${nextRod.name}をゲット！${nextTier < 3 ? 'つぎのつりざおもShopに並んだよ！' : '伝説の大物を釣り上げよう！'}`);
         renderFarmHeaderAndCompanions();
         renderFarmShop();
       }
@@ -23478,6 +23537,290 @@
         const fs = fsObj || getFarmState();
         if (fs && fs.fishingRodTier && fs.fishingRodTier >= 1) return fs.fishingRodTier;
         return (fs && fs.ownedFishingRod) ? 1 : 0;
+      }
+
+      function getOrInitFishDailyMission(fsObj) {
+        const fs = fsObj || getFarmState();
+        const today = (typeof getTodayKey === 'function') ? getTodayKey() : new Date().toISOString().slice(0, 10);
+        if (fs.fishDailyMission && fs.fishDailyMission.date === today) {
+          const spec = FARM_FISH_DAILY_MISSIONS.find((m) => m.id === fs.fishDailyMission.id) || FARM_FISH_DAILY_MISSIONS[0];
+          return { state: fs.fishDailyMission, spec };
+        }
+        let hash = 0;
+        for (let i = 0; i < today.length; i++) hash = ((hash * 31) + today.charCodeAt(i)) >>> 0;
+        const spec = FARM_FISH_DAILY_MISSIONS[hash % FARM_FISH_DAILY_MISSIONS.length];
+        fs.fishDailyMission = { date: today, id: spec.id, progress: 0, claimed: false };
+        saveState();
+        return { state: fs.fishDailyMission, spec };
+      }
+
+      function updateFishDailyMissionOnCatch(fs, f, cm, isCrown) {
+        const { state, spec } = getOrInitFishDailyMission(fs);
+        if (state.claimed) return { completedNow: false, state, spec };
+        if (spec.check(f, cm, isCrown)) {
+          state.progress = Math.min(spec.target, (state.progress || 0) + 1);
+          if (state.progress >= spec.target) {
+            state.claimed = true;
+            fs.coins = (fs.coins || 0) + spec.reward;
+            return { completedNow: true, reward: spec.reward, state, spec };
+          }
+        }
+        return { completedNow: false, state, spec };
+      }
+
+      function checkFishDexMilestones(fs) {
+        if (!fs.fishDexMilestonesClaimed || typeof fs.fishDexMilestonesClaimed !== 'object') {
+          fs.fishDexMilestonesClaimed = {};
+        }
+        const speciesCount = FARM_FISH_CATALOG.filter((f) => fs.fishDex && fs.fishDex[f.id] && fs.fishDex[f.id].count > 0).length;
+        const crownCount = FARM_FISH_CATALOG.filter((f) => fs.fishDex && fs.fishDex[f.id] && fs.fishDex[f.id].count > 0 && fs.fishDex[f.id].crown).length;
+        const unlocked = [];
+        FARM_FISH_DEX_MILESTONES.forEach((m) => {
+          if (fs.fishDexMilestonesClaimed[m.id]) return;
+          const val = m.kind === 'crowns' ? crownCount : speciesCount;
+          if (val >= m.req) {
+            fs.fishDexMilestonesClaimed[m.id] = true;
+            if (m.coins > 0) fs.coins = (fs.coins || 0) + m.coins;
+            if (m.grantRodTier > 0) {
+              fs.ownedFishingRod = true;
+              fs.fishingRodTier = Math.max(fs.fishingRodTier || 1, m.grantRodTier);
+            }
+            unlocked.push(m);
+          }
+        });
+        return unlocked;
+      }
+
+
+      // === 🎨 12 Distinct Custom SVG Fish Illustrations (Full-Color + Uncaught Silhouette) ===
+      function getFarmFishSvg(fishId, isSilhouette, sizePx) {
+        const sz = sizePx || 44;
+        const sil = Boolean(isSilhouette);
+        const s = (c) => (sil ? '#94a3b8' : c);
+        const s2 = (c) => (sil ? '#94a3b8' : c);
+        const hi = (c) => (sil ? '#94a3b8' : c);
+        const eye = sil ? '' : '<circle cx="17" cy="21" r="2.2" fill="#0f172a"/><circle cx="16.3" cy="20.3" r="0.8" fill="#ffffff"/>';
+        let body = '';
+
+        switch (fishId) {
+          case 'fish_sardine':
+            // Sleek silver-blue sardine with small back spots
+            body = `
+              <path d="M46 24 L59 15 L55 24 L59 33 Z" fill="${s('#3b82f6')}"/>
+              <path d="M26 16 L34 10 L38 17 Z" fill="${s('#2563eb')}"/>
+              <path d="M8 24 C14 15, 36 14, 49 24 C36 33, 14 33, 8 24 Z" fill="${s('#60a5fa')}"/>
+              ${sil ? '' : '<path d="M10 25 C17 31, 35 31, 47 24 C35 27, 18 27, 10 25 Z" fill="#e0f2fe"/>'}
+              ${sil ? '' : '<circle cx="24" cy="20" r="1.1" fill="#1e3a8a"/><circle cx="29" cy="19.5" r="1.1" fill="#1e3a8a"/><circle cx="34" cy="20" r="1.1" fill="#1e3a8a"/><circle cx="39" cy="21" r="1.0" fill="#1e3a8a"/>'}
+              ${sil ? '' : '<path d="M21 19 Q23 24 21 28" stroke="#1d4ed8" stroke-width="1.3" fill="none" stroke-linecap="round"/>'}
+              ${eye}
+            `;
+            break;
+
+          case 'fish_mackerel':
+            // Horse Mackerel: torpedo body + golden lateral line + yellow-tinted forked tail
+            body = `
+              <path d="M46 24 L60 12 L54 24 L60 36 Z" fill="${s('#eab308')}"/>
+              <path d="M24 15 L34 8 L40 16 Z" fill="${s('#475569')}"/>
+              <path d="M28 32 L36 38 L39 31 Z" fill="${s('#94a3b8')}"/>
+              <path d="M6 24 C13 13, 36 12, 50 24 C36 35, 13 35, 6 24 Z" fill="${s('#64748b')}"/>
+              ${sil ? '' : '<path d="M8 25 C15 33, 35 33, 48 24 C35 28, 16 28, 8 25 Z" fill="#f1f5f9"/>'}
+              ${sil ? '' : '<path d="M19 23 Q32 25 47 24" stroke="#facc15" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+              ${sil ? '' : '<circle cx="15" cy="22" r="2.3" fill="#0f172a"/><circle cx="14.3" cy="21.3" r="0.8" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_boot':
+            // Classic rubber rain boot
+            body = `
+              <path d="M23 9 L41 9 L40 28 C40 31, 47 32, 52 34 C55 35, 55 40, 51 41 L19 41 C16 41, 16 38, 17 34 L21 26 Z" fill="${s('#92400e')}"/>
+              ${sil ? '' : '<rect x="22" y="9" width="20" height="4.5" rx="2" fill="#d97706"/>'}
+              ${sil ? '' : '<path d="M17 38 L53 38 L52 41 L18 41 Z" fill="#451a03"/>'}
+              ${sil ? '' : '<path d="M27 17 L35 17 M26 22 L34 22" stroke="#fde68a" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>'}
+            `;
+            break;
+
+          case 'fish_squid':
+            // Arrow-headed squid with big eyes & flowing tentacles
+            body = `
+              <path d="M32 6 L45 18 L19 18 Z" fill="${s('#fb7185')}"/>
+              <path d="M22 14 C22 10, 42 10, 42 14 L40 31 L24 31 Z" fill="${s('#fda4af')}"/>
+              <path d="M25 30 Q21 38 18 43 M29 31 Q27 39 26 44 M35 31 Q37 39 38 44 M39 30 Q43 38 46 43" stroke="${s('#f43f5e')}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+              ${sil ? '' : '<circle cx="28" cy="27" r="2.3" fill="#0f172a"/><circle cx="36" cy="27" r="2.3" fill="#0f172a"/><circle cx="27.4" cy="26.3" r="0.8" fill="#fff"/><circle cx="35.4" cy="26.3" r="0.8" fill="#fff"/>'}
+            `;
+            break;
+
+          case 'fish_clownfish':
+            // Vibrant orange clownfish with 3 crisp white-and-black stripes
+            body = `
+              <path d="M45 24 C51 15, 58 15, 58 24 C58 33, 51 33, 45 24 Z" fill="${s('#f97316')}"/>
+              <path d="M22 14 C27 8, 37 8, 41 15 Z" fill="${s('#ea580c')}"/>
+              <ellipse cx="30" cy="24" rx="19" ry="11.5" fill="${s('#f97316')}"/>
+              ${sil ? '' : '<path d="M21 13.5 Q24 24 21 34.5" stroke="#1e293b" stroke-width="5.2" fill="none"/><path d="M21 13.5 Q24 24 21 34.5" stroke="#ffffff" stroke-width="3.2" fill="none"/>'}
+              ${sil ? '' : '<path d="M33 12.6 Q36 24 33 35.4" stroke="#1e293b" stroke-width="5.2" fill="none"/><path d="M33 12.6 Q36 24 33 35.4" stroke="#ffffff" stroke-width="3.2" fill="none"/>'}
+              ${sil ? '' : '<path d="M44 17 Q46 24 44 31" stroke="#1e293b" stroke-width="3.4" fill="none"/><path d="M44 17 Q46 24 44 31" stroke="#ffffff" stroke-width="1.8" fill="none"/>'}
+              ${sil ? '' : '<circle cx="16" cy="22" r="2.2" fill="#0f172a"/><circle cx="15.3" cy="21.3" r="0.8" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_puffer':
+            // Round spiky pufferfish
+            body = `
+              <path d="M45 24 L56 17 L56 31 Z" fill="${s('#ca8a04')}"/>
+              <path d="M28 8 L30 13 M38 10 L36 14 M19 10 L22 14 M12 18 L16 20 M12 29 L16 27 M20 38 L23 34 M31 40 L31 35 M41 37 L38 33" stroke="${s('#a16207')}" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="30" cy="24" r="14" fill="${s('#eab308')}"/>
+              ${sil ? '' : '<path d="M17 26 C20 35, 40 35, 43 26 C38 30, 22 30, 17 26 Z" fill="#fef9c3"/>'}
+              ${sil ? '' : '<circle cx="21" cy="21" r="2.5" fill="#0f172a"/><circle cx="20.2" cy="20.2" r="0.9" fill="#fff"/>'}
+              ${sil ? '' : '<circle cx="14.5" cy="25" r="2" fill="#f97316"/>'}
+            `;
+            break;
+
+          case 'fish_octopus':
+            // Round red octopus with curly legs
+            body = `
+              <circle cx="32" cy="18" r="11.5" fill="${s('#ef4444')}"/>
+              <path d="M23 26 C15 28, 12 35, 17 39 C20 41, 23 38, 22 35" stroke="${s('#dc2626')}" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M28 28 C25 34, 24 41, 29 42" stroke="${s('#ef4444')}" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M36 28 C39 34, 40 41, 35 42" stroke="${s('#ef4444')}" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <path d="M41 26 C49 28, 52 35, 47 39 C44 41, 41 38, 42 35" stroke="${s('#dc2626')}" stroke-width="4" fill="none" stroke-linecap="round"/>
+              ${sil ? '' : '<circle cx="27.5" cy="19" r="2.4" fill="#ffffff"/><circle cx="36.5" cy="19" r="2.4" fill="#ffffff"/><circle cx="27.5" cy="19" r="1.2" fill="#0f172a"/><circle cx="36.5" cy="19" r="1.2" fill="#0f172a"/>'}
+              ${sil ? '' : '<ellipse cx="32" cy="23.5" rx="2.4" ry="1.6" fill="#b91c1c"/>'}
+            `;
+            break;
+
+          case 'fish_bream':
+            // Tall celebratory red Sea Bream (Tai) with spiky dorsal fin
+            body = `
+              <path d="M45 24 L59 13 L55 24 L59 35 Z" fill="${s('#f43f5e')}"/>
+              <path d="M18 14 L23 7 L28 11 L33 7 L38 11 L43 15 Z" fill="${s('#e11d48')}"/>
+              <path d="M26 35 L36 41 L40 34 Z" fill="${s('#fb7185')}"/>
+              <path d="M7 25 C12 11, 38 10, 49 24 C38 38, 12 37, 7 25 Z" fill="${s('#fb7185')}"/>
+              ${sil ? '' : '<path d="M11 27 C17 35, 36 35, 46 25 C35 30, 18 30, 11 27 Z" fill="#ffe4e6"/>'}
+              ${sil ? '' : '<path d="M22 18 Q25 24 22 30" stroke="#be123c" stroke-width="1.5" fill="none" stroke-linecap="round"/>'}
+              ${sil ? '' : '<circle cx="16" cy="22" r="2.4" fill="#0f172a"/><circle cx="15.3" cy="21.3" r="0.8" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_salmon':
+            // Long sleek silver-pink Salmon with rosy stripe & spotted tail
+            body = `
+              <path d="M47 24 L60 14 L56 24 L60 34 Z" fill="${s('#64748b')}"/>
+              <path d="M27 16 L34 10 L39 16 Z" fill="${s('#475569')}"/>
+              <path d="M5 24 C12 14, 38 13, 51 24 C38 34, 12 34, 5 24 Z" fill="${s('#94a3b8')}"/>
+              ${sil ? '' : '<path d="M14 23 Q30 22 48 24" stroke="#fb7185" stroke-width="3.6" fill="none" stroke-linecap="round" opacity="0.88"/>'}
+              ${sil ? '' : '<path d="M8 26 C15 32, 36 32, 48 25 C36 28, 16 28, 8 26 Z" fill="#f8fafc"/>'}
+              ${sil ? '' : '<circle cx="14" cy="22" r="2.2" fill="#0f172a"/><circle cx="13.3" cy="21.3" r="0.8" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_tuna':
+            // Giant Tuna: heavy navy-silver torpedo, sickle pectoral fin, finlets & crescent tail
+            body = `
+              <path d="M47 24 L61 9 L55 24 L61 39 Z" fill="${s('#1e3a8a')}"/>
+              <path d="M25 13 L35 6 L39 14 Z" fill="${s('#1d4ed8')}"/>
+              <path d="M41 14 L43 11 L45 15 M45 16 L47 13 L49 17" fill="${s('#eab308')}"/>
+              <path d="M41 33 L43 36 L45 32 M45 31 L47 34 L49 30" fill="${s('#eab308')}"/>
+              <path d="M5 24 C12 11, 37 10, 51 24 C37 37, 12 37, 5 24 Z" fill="${s('#1e40af')}"/>
+              ${sil ? '' : '<path d="M8 25 C15 35, 36 35, 49 24 C36 28, 16 28, 8 25 Z" fill="#e2e8f0"/>'}
+              <path d="M23 26 L36 34 L29 24 Z" fill="${s('#1d4ed8')}"/>
+              ${sil ? '' : '<circle cx="14.5" cy="21.5" r="2.3" fill="#0f172a"/><circle cx="13.8" cy="20.8" r="0.8" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_treasure':
+            // Pirate Treasure Chest with golden bands & coins
+            body = `
+              <rect x="11" y="21" width="42" height="20" rx="3" fill="${s('#92400e')}"/>
+              <path d="M11 21 C11 11, 53 11, 53 21 Z" fill="${s('#b45309')}"/>
+              ${sil ? '' : '<rect x="11" y="20" width="42" height="3.5" fill="#fbbf24"/>'}
+              ${sil ? '' : '<rect x="19" y="13" width="4" height="28" fill="#f59e0b"/><rect x="41" y="13" width="4" height="28" fill="#f59e0b"/>'}
+              ${sil ? '' : '<rect x="28" y="18" width="8" height="9" rx="2" fill="#fde047" stroke="#92400e" stroke-width="1.2"/><circle cx="32" cy="22.5" r="1.4" fill="#78350f"/>'}
+            `;
+            break;
+
+          case 'fish_shark':
+            // Iconic Great White Shark: tall dorsal fin, sharp grin, gill slits, asymmetrical tail
+            body = `
+              <path d="M47 24 L61 8 L54 24 L59 35 Z" fill="${s('#475569')}"/>
+              <path d="M25 16 L34 4 L39 16 Z" fill="${s('#334155')}"/>
+              <path d="M21 29 L30 40 L33 30 Z" fill="${s('#475569')}"/>
+              <path d="M4 23 C12 13, 36 13, 52 24 C38 33, 14 34, 4 23 Z" fill="${s('#64748b')}"/>
+              ${sil ? '' : '<path d="M7 25 C15 32, 36 32, 48 25 C36 28, 16 28, 7 25 Z" fill="#f8fafc"/>'}
+              ${sil ? '' : '<path d="M8 26 L16 27" stroke="#0f172a" stroke-width="1.6" stroke-linecap="round"/><path d="M22 20 L22 26 M25 20 L25 26 M28 21 L28 25" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/>'}
+              ${sil ? '' : '<circle cx="14" cy="21" r="2.0" fill="#0f172a"/><circle cx="13.4" cy="20.4" r="0.7" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_shrimp':
+            // Curved bouncy pink-orange Shrimp with whiskers & fan tail
+            body = `
+              <path d="M16 14 C28 7, 47 11, 50 23 C52 33, 41 40, 32 37 C37 33, 39 27, 36 23 C33 19, 25 19, 19 23 Z" fill="${s('#fb923c')}"/>
+              <path d="M32 37 L24 41 L27 34 L21 35 L29 31 Z" fill="${s('#ef4444')}"/>
+              ${sil ? '' : '<path d="M29 12 Q31 17 29 20 M38 14 Q39 19 36 22 M46 19 Q45 25 41 26" stroke="#ffffff" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}
+              <path d="M16 17 Q8 13 6 9 M17 20 Q8 21 5 24" stroke="${s('#ea580c')}" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              ${sil ? '' : '<circle cx="19" cy="17" r="1.9" fill="#0f172a"/><circle cx="18.4" cy="16.4" r="0.65" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_clam':
+            // Fan-shaped ribbed Scallop shell
+            body = `
+              <path d="M25 36 L39 36 L41 41 L23 41 Z" fill="${s('#d6d3d1')}"/>
+              <path d="M12 25 C12 12, 22 7, 32 7 C42 7, 52 12, 52 25 C52 32, 44 37, 32 37 C20 37, 12 32, 12 25 Z" fill="${s('#fde68a')}"/>
+              ${sil ? '' : '<path d="M32 37 L18 16 M32 37 L25 10 M32 37 L32 8 M32 37 L39 10 M32 37 L46 16" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" opacity="0.72"/>'}
+              ${sil ? '' : '<path d="M16 27 Q32 33 48 27" stroke="#f59e0b" stroke-width="1.5" fill="none" opacity="0.55"/>'}
+            `;
+            break;
+
+          case 'fish_saury':
+            // Long, needle-slim silver Pacific Saury
+            body = `
+              <path d="M51 24 L61 17 L57 24 L61 31 Z" fill="${s('#64748b')}"/>
+              <path d="M36 19 L43 15 L46 20 Z" fill="${s('#475569')}"/>
+              <path d="M4 24 C14 18, 42 18, 54 24 C42 30, 14 30, 4 24 Z" fill="${s('#38bdf8')}"/>
+              ${sil ? '' : '<path d="M6 25 C16 29, 41 29, 52 24 C41 26, 16 26, 6 25 Z" fill="#f8fafc"/>'}
+              ${sil ? '' : '<path d="M14 23 L48 24" stroke="#0284c7" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>'}
+              ${sil ? '' : '<circle cx="11.5" cy="23" r="1.8" fill="#0f172a"/><circle cx="11" cy="22.4" r="0.6" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_crab':
+            // Classic red Crab with raised pincers & side legs
+            body = `
+              <path d="M19 20 C12 16, 10 10, 15 8 C18 7, 20 11, 18 14 C21 12, 23 15, 22 19 Z" fill="${s('#dc2626')}"/>
+              <path d="M45 20 C52 16, 54 10, 49 8 C46 7, 44 11, 46 14 C43 12, 41 15, 42 19 Z" fill="${s('#dc2626')}"/>
+              <path d="M18 28 L9 30 M19 32 L11 36 M22 35 L16 40 M46 28 L55 30 M45 32 L53 36 M42 35 L48 40" stroke="${s('#b91c1c')}" stroke-width="2.6" stroke-linecap="round"/>
+              <ellipse cx="32" cy="28" rx="15" ry="10.5" fill="${s('#ef4444')}"/>
+              ${sil ? '' : '<ellipse cx="32" cy="30.5" rx="10" ry="5.5" fill="#fecaca" opacity="0.55"/>'}
+              ${sil ? '' : '<circle cx="26.5" cy="22.5" r="2.2" fill="#0f172a"/><circle cx="37.5" cy="22.5" r="2.2" fill="#0f172a"/><circle cx="25.9" cy="21.9" r="0.75" fill="#ffffff"/><circle cx="36.9" cy="21.9" r="0.75" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_flounder':
+            // Wide flat diamond Flounder with speckled sandy brown back
+            body = `
+              <path d="M47 24 L59 16 L57 24 L59 32 Z" fill="${s('#a16207')}"/>
+              <path d="M7 24 C14 11, 35 8, 50 24 C35 40, 14 37, 7 24 Z" fill="${s('#b45309')}"/>
+              ${sil ? '' : '<path d="M12 24 C18 14, 34 12, 46 24 C34 36, 18 34, 12 24 Z" fill="#d97706" opacity="0.7"/>'}
+              ${sil ? '' : '<circle cx="25" cy="19" r="1.4" fill="#78350f"/><circle cx="33" cy="22" r="1.6" fill="#78350f"/><circle cx="29" cy="29" r="1.4" fill="#78350f"/><circle cx="39" cy="26" r="1.3" fill="#78350f"/>'}
+              ${sil ? '' : '<circle cx="15.5" cy="20.5" r="2.0" fill="#0f172a"/><circle cx="19" cy="24.5" r="2.0" fill="#0f172a"/><circle cx="15" cy="20" r="0.65" fill="#ffffff"/><circle cx="18.5" cy="24" r="0.65" fill="#ffffff"/>'}
+            `;
+            break;
+
+          case 'fish_eel':
+            // Wavy S-shaped dark ribbon Eel
+            body = `
+              <path d="M11 14 C24 9, 44 10, 46 18 C48 25, 22 25, 24 32 C26 38, 44 37, 54 35" stroke="${s('#334155')}" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+              ${sil ? '' : '<path d="M13 15 C25 11, 42 12, 44 18 C46 23, 21 24, 23 32 C25 36, 42 36, 51 35" stroke="#94a3b8" stroke-width="2.0" fill="none" stroke-linecap="round" opacity="0.65"/>'}
+              ${sil ? '' : '<circle cx="13" cy="13" r="1.8" fill="#fef08a"/><circle cx="12.8" cy="13" r="0.9" fill="#0f172a"/>'}
+            `;
+            break;
+
+          default:
+            body = `<path d="M46 24 L59 15 L55 24 L59 33 Z" fill="${s('#3b82f6')}"/><ellipse cx="30" cy="24" rx="18" ry="10" fill="${s('#60a5fa')}"/>${eye}`;
+        }
+
+        const op = sil ? 'opacity:0.55;' : '';
+        return `<svg viewBox="0 0 64 48" width="${sz}" height="${Math.round(sz * 0.75)}" style="display:inline-block; vertical-align:middle; ${op}" aria-hidden="true">${body}</svg>`;
       }
 
       function renderFarmFishDex() {
@@ -23500,7 +23843,7 @@
             card.innerHTML = `
               ${rec.crown ? '<span class="absolute top-1 right-1 text-[11px]" title="King Size">👑</span>' : ''}
               <span class="px-1.5 py-[1px] rounded-full text-white text-[7.5px] font-black" style="background:${rm.bg};">${rm.label}</span>
-              <span class="text-3xl leading-none">${f.icon}</span>
+              <div class="my-0.5 flex items-center justify-center">${getFarmFishSvg(f.id, false, 48)}</div>
               <p class="text-[10.5px] font-black text-slate-900 leading-tight truncate max-w-full">${f.enName}</p>
               <p class="text-[9px] font-black text-amber-800">${rec.maxCm}cm / ${rec.count}</p>
             `;
@@ -23510,7 +23853,7 @@
             });
           } else {
             card.innerHTML = `
-              <span class="text-2xl leading-none opacity-35" style="filter: brightness(0);">🐟</span>
+              <div class="my-0.5 flex items-center justify-center">${getFarmFishSvg(f.id, true, 46)}</div>
               <p class="text-[10px] font-black text-slate-400">？？？</p>
               <p class="text-[8.5px] font-bold text-slate-400">${f.rarityLabel}</p>
             `;
@@ -23518,6 +23861,30 @@
           grid.appendChild(card);
         });
         if ($('fish-dex-crown-count')) $('fish-dex-crown-count').textContent = `👑 ${crowns}/${FARM_FISH_CATALOG.length}`;
+        const msBox = $('fish-dex-milestones');
+        if (msBox) {
+          const speciesCnt = FARM_FISH_CATALOG.filter((f) => fs.fishDex && fs.fishDex[f.id] && fs.fishDex[f.id].count > 0).length;
+          const claimed = fs.fishDexMilestonesClaimed || {};
+          const itemsHtml = FARM_FISH_DEX_MILESTONES.map((m) => {
+            const done = Boolean(claimed[m.id]);
+            const cur = m.kind === 'crowns' ? crowns : speciesCnt;
+            const cls = done
+              ? 'bg-emerald-100 border-emerald-400 text-emerald-950'
+              : 'bg-white/90 border-amber-200 text-amber-900';
+            return `<div class="rounded-xl border px-1.5 py-1 text-center ${cls}">
+              <p class="text-[9px] font-black leading-tight">${done ? '✅' : '🎁'} ${m.shortLabel}</p>
+              <p class="text-[9px] font-extrabold leading-tight mt-0.5">${m.rewardLabel}</p>
+              ${done ? '' : `<p class="text-[8px] font-bold opacity-70">${Math.min(cur, m.req)}/${m.req}</p>`}
+            </div>`;
+          }).join('');
+          msBox.innerHTML = `
+            <div class="flex items-center justify-between text-[10.5px] font-black text-amber-950">
+              <span>🏆 ずかんコンプ報酬</span>
+              <span>${speciesCnt} / ${FARM_FISH_CATALOG.length} 種</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1">${itemsHtml}</div>
+          `;
+        }
       }
 
       function openFarmFishDexModal() {
@@ -23793,30 +24160,38 @@
 
           // 🎣 Wooden Fishing Rod Card (500 coins, one-time purchase!)
           const rodCard = document.createElement('div');
-          rodCard.className = 'col-span-2 md:col-span-3 rounded-2xl bg-gradient-to-r from-sky-50 via-cyan-50 to-sky-50 border-2 border-sky-400 p-2.5 flex items-center justify-between gap-2.5 shadow-sm';
-          if (fs.ownedFishingRod) {
+          const curRodTier = getFarmFishingRodTier(fs);
+          const nextRodSpec = FARM_FISHING_RODS[curRodTier + 1] || null;
+          rodCard.className = curRodTier >= 3
+            ? 'col-span-2 md:col-span-3 rounded-2xl bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50 border-2 border-amber-400 p-2.5 flex items-center justify-between gap-2.5 shadow-sm'
+            : 'col-span-2 md:col-span-3 rounded-2xl bg-gradient-to-r from-sky-50 via-cyan-50 to-sky-50 border-2 border-sky-400 p-2.5 flex items-center justify-between gap-2.5 shadow-sm';
+          if (!nextRodSpec) {
             rodCard.innerHTML = `
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-3xl leading-none shrink-0">🎣</span>
+                <span class="text-3xl leading-none shrink-0">✨</span>
                 <div class="min-w-0 text-left">
-                  <p class="text-[11.5px] font-black text-sky-950 leading-tight">✅ 木のつりざお（もってるよ！）</p>
-                  <p class="text-[9.5px] font-extrabold text-sky-800">ひみつの南の海のさんばしで いつでも魚つりOK！</p>
+                  <p class="text-[11.5px] font-black text-amber-950 leading-tight">✅ 金のつりざお（さいきょう！）</p>
+                  <p class="text-[9.5px] font-extrabold text-amber-800">糸切れ0%＆バー超ワイド！すべての魚を狙えるよ！</p>
                 </div>
               </div>
-              <span class="shrink-0 px-2.5 py-1 rounded-full bg-sky-200 text-sky-900 text-[10px] font-black whitespace-nowrap">OWNED</span>
+              <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-200 text-amber-950 text-[10px] font-black whitespace-nowrap">MAX</span>
             `;
           } else {
-            const canAffordRod = coins >= FARM_FISHING_ROD_PRICE;
+            const rodPrice = nextRodSpec.price;
+            const canAffordRod = coins >= rodPrice;
             const rodBtnCls = canAffordRod
               ? 'shrink-0 px-3 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-cyan-600 hover:from-sky-600 hover:to-cyan-700 text-white text-[10.5px] font-black shadow-sm border-b-2 border-sky-800 active:scale-95 transition whitespace-nowrap'
               : 'shrink-0 px-3 py-2 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-[10px] font-extrabold active:scale-95 transition whitespace-nowrap';
-            const rodBtnLbl = canAffordRod ? `Buy 🪙${FARM_FISHING_ROD_PRICE}` : `🪙${FARM_FISHING_ROD_PRICE} (Need ${FARM_FISHING_ROD_PRICE - coins})`;
+            const rodBtnLbl = canAffordRod
+              ? `Buy 🪙${rodPrice.toLocaleString()}`
+              : `🪙${rodPrice.toLocaleString()} (Need ${(rodPrice - coins).toLocaleString()})`;
+            const curLabel = curRodTier > 0 ? `<span class="inline-block mr-1 px-1.5 py-0.5 rounded bg-sky-200 text-sky-900 text-[8.5px] font-black">現在: ${FARM_FISHING_RODS[curRodTier].name}</span>` : '';
             rodCard.innerHTML = `
               <div class="flex items-center gap-2 min-w-0">
-                <span class="text-3xl leading-none shrink-0">🎣</span>
+                <span class="text-3xl leading-none shrink-0">${nextRodSpec.icon}</span>
                 <div class="min-w-0 text-left">
-                  <p class="text-[11.5px] font-black text-sky-950 leading-tight truncate">木のつりざお（海つり解禁！）</p>
-                  <p class="text-[9.5px] font-extrabold text-sky-800 leading-snug">ひみつの南の海のさんばしで 魚が釣れるようになるよ！</p>
+                  <p class="text-[11.5px] font-black text-sky-950 leading-tight truncate">${nextRodSpec.shopTitle}</p>
+                  <p class="text-[9.5px] font-extrabold text-sky-800 leading-snug">${curLabel}${nextRodSpec.shopDesc}</p>
                 </div>
               </div>
               <button type="button" class="${rodBtnCls}">${rodBtnLbl}</button>
@@ -27217,6 +27592,42 @@
       const f25FishDexBtn = document.getElementById('f25-fish-dex-btn');
       const f25FishExitBtn = document.getElementById('f25-fish-exit-btn');
       const f25FishResSpeak = document.getElementById('f25-fish-res-speak');
+      const f25FishMissionPill = document.getElementById('f25-fish-mission-pill');
+
+      function updateF25FishRodPill() {
+        const rTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(getFarmState()) : 1);
+        const rSpec = (typeof FARM_FISHING_RODS !== 'undefined' && FARM_FISHING_RODS[rTier]) || { icon: '🎣', name: '木のつりざお' };
+        const rPill = document.getElementById('f25-fish-rod-pill');
+        if (rPill) {
+          rPill.textContent = `${rSpec.icon} ${rSpec.name}`;
+          if (rTier >= 3) {
+            rPill.style.background = 'linear-gradient(180deg,#f59e0b,#d97706)';
+            rPill.style.borderColor = '#fef08a';
+          } else if (rTier === 2) {
+            rPill.style.background = 'linear-gradient(180deg,#0284c7,#0369a1)';
+            rPill.style.borderColor = '#7dd3fc';
+          } else {
+            rPill.style.background = 'rgba(15,76,117,0.88)';
+            rPill.style.borderColor = 'rgba(186,230,253,0.75)';
+          }
+        }
+      }
+
+      function updateF25FishMissionPill() {
+        if (!f25FishMissionPill || typeof getOrInitFishDailyMission !== 'function') return;
+        const { state, spec } = getOrInitFishDailyMission(getFarmState());
+        if (state.claimed) {
+          f25FishMissionPill.textContent = `✅ ${spec.en} CLEAR! 🪙+${spec.reward}`;
+          f25FishMissionPill.style.background = 'rgba(220,252,231,0.95)';
+          f25FishMissionPill.style.color = '#14532d';
+          f25FishMissionPill.style.borderColor = '#22c55e';
+        } else {
+          f25FishMissionPill.textContent = `🎯 ${spec.en} (${state.progress || 0}/${spec.target}) 🪙${spec.reward}`;
+          f25FishMissionPill.style.background = 'rgba(255,251,235,0.94)';
+          f25FishMissionPill.style.color = '#92400e';
+          f25FishMissionPill.style.borderColor = '#f59e0b';
+        }
+      }
 
       function updateF25FishDexBtn() {
         const fs = getFarmState();
@@ -27278,7 +27689,7 @@
           f25FishBarGold.style.width = `${(gW * 100).toFixed(2)}%`;
         }
         if (f25FishBarCursor) f25FishBarCursor.style.left = `${(fish3D.barPos * 100).toFixed(2)}%`;
-        if (f25FishBarHint) f25FishBarHint.textContent = `🎯 あと ${fish3D.pullsLeft}回！みどりでタップ！`;
+        if (f25FishBarHint) f25FishBarHint.textContent = `🎯 ${fish3D.pullsLeft} left! Tap on green!`;
         renderF25FishPullDots();
       }
 
@@ -27335,8 +27746,8 @@
         fish3dJump.visible = false;
         if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
         if (f25FishResult) f25FishResult.classList.add('hidden');
-        if (f25FishStatus) f25FishStatus.textContent = msg || '🎣 海へウキを投げてみよう！';
-        setF25FishBtn('🎣 竿をなげる！', 'cast');
+        if (f25FishStatus) f25FishStatus.textContent = msg || '🎣 Ready to fish!';
+        setF25FishBtn('🎣 Cast!', 'cast');
       }
 
       function startFish3DCast() {
@@ -27365,8 +27776,8 @@
         fish3dJump.visible = false;
         if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
         if (f25FishResult) f25FishResult.classList.add('hidden');
-        if (f25FishStatus) f25FishStatus.textContent = '🌊 えいっ！ウキを投げたよ…';
-        setF25FishBtn('🎣 アタリをまつ…', 'wait');
+        if (f25FishStatus) f25FishStatus.textContent = '🌊 Splash! Here we go...';
+        setF25FishBtn('🎣 Wait...', 'wait');
         playSfx('tap');
       }
 
@@ -27385,7 +27796,7 @@
         if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
         if (f25FishResult) f25FishResult.classList.add('hidden');
         if (f25FishStatus) f25FishStatus.textContent = reasonText;
-        setF25FishBtn('🎣 もう1回投げる！', 'cast');
+        setF25FishBtn('🎣 Cast again!', 'cast');
         playSfx('tap');
       }
 
@@ -27442,6 +27853,12 @@
         } else {
           fs.inventory[f.id] = Number(fs.inventory[f.id] || 0) + 1;
         }
+        const missionRes = (typeof updateFishDailyMissionOnCatch === 'function')
+          ? updateFishDailyMissionOnCatch(fs, f, cm, isCrown)
+          : { completedNow: false };
+        const newMilestones = (typeof checkFishDexMilestones === 'function')
+          ? checkFishDexMilestones(fs)
+          : [];
         saveState();
         fish3D.lastCaughtFish = f;
 
@@ -27468,7 +27885,7 @@
         spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 4.2, 1.1);
 
         if (f25FishBarWrap) f25FishBarWrap.classList.add('hidden');
-        if (f25FishStatus) f25FishStatus.textContent = `🎉 やったー！${f.enName} を釣り上げた！！`;
+        if (f25FishStatus) f25FishStatus.textContent = `🎉 Got it! ${f.enName}!!`;
 
         // Populate floating catch card
         if ($('f25-fish-res-rarity')) {
@@ -27482,7 +27899,7 @@
           $('f25-fish-res-badge').textContent = isNew ? '✨ NEW!' : '🏆 記録こうしん！';
         }
         if ($('f25-fish-res-crown')) $('f25-fish-res-crown').classList.toggle('hidden', !isCrown);
-        if ($('f25-fish-res-icon')) $('f25-fish-res-icon').textContent = f.icon;
+        if ($('f25-fish-res-icon')) $('f25-fish-res-icon').innerHTML = (typeof getFarmFishSvg === 'function') ? getFarmFishSvg(f.id, false, 56) : f.icon;
         if ($('f25-fish-res-name')) $('f25-fish-res-name').textContent = f.enName;
         if ($('f25-fish-res-en')) $('f25-fish-res-en').textContent = 'Listen';
         const catchLine = buildFishCatchSentence(f, cm, isCrown, isRecord);
@@ -27497,12 +27914,34 @@
               : `💰 Shopで 🪙${f.sellPrice}コインで売れるよ！`);
         }
 
-        playFarmSfx('coin');
-        if (f.rarity >= 2 && typeof confetti === 'function') {
-          try { confetti({ particleCount: 45, spread: 65, origin: { y: 0.45 } }); } catch (_) {}
+        const bonusLines = [];
+        if (missionRes && missionRes.completedNow) {
+          bonusLines.push(`🎯 Daily Mission Clear! 🪙+${missionRes.reward}コイン！`);
         }
-        if (typeof speakEnglish === 'function') speakEnglish(catchLine);
+        if (Array.isArray(newMilestones) && newMilestones.length > 0) {
+          newMilestones.forEach((m) => bonusLines.push(m.msg));
+        }
+        const bonusEl = $('f25-fish-res-bonus');
+        if (bonusEl) {
+          if (bonusLines.length > 0) {
+            bonusEl.textContent = bonusLines.join(' ／ ');
+            bonusEl.classList.remove('hidden');
+          } else {
+            bonusEl.classList.add('hidden');
+          }
+        }
+
+        playFarmSfx('coin');
+        if ((f.rarity >= 2 || bonusLines.length > 0) && typeof confetti === 'function') {
+          try { confetti({ particleCount: bonusLines.length > 0 ? 75 : 45, spread: 75, origin: { y: 0.45 } }); } catch (_) {}
+        }
+        if (typeof speakEnglish === 'function') {
+          const spoken = (missionRes && missionRes.completedNow) ? `${catchLine} Mission clear!` : catchLine;
+          speakEnglish(spoken);
+        }
         renderFarmHeaderAndCompanions();
+        updateF25FishRodPill();
+        updateF25FishMissionPill();
         updateF25FishDexBtn();
       }
 
@@ -27513,7 +27952,7 @@
         } else if (fish3D.phase === 'waiting' || fish3D.phase === 'approaching' || fish3D.phase === 'nibbling') {
           // Impatient early pull spooks the fish!
           speakFishCallout('Too early!', 0.96);
-          failFish3D('💦 "Too early!" 本食い（❗）まで待とう！', true);
+          failFish3D('💦 Too early! Wait for ❗!', true);
         } else if (fish3D.phase === 'biting') {
           fish3dAlert.visible = false;
           const fs = getFarmState();
@@ -27529,8 +27968,8 @@
             spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 18, 1.65);
             spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 4.6, 1.15);
             playSfx('tap');
-            if (f25FishStatus) f25FishStatus.textContent = '💥 すごい引き！！糸が…ギギギッ…！！';
-            setF25FishBtn('💦 もちこたえろ…！', 'wait');
+            if (f25FishStatus) f25FishStatus.textContent = '💥 Whoa! So strong!!';
+            setF25FishBtn('💦 Hold on...!', 'wait');
             return;
           }
           // Hooked! Show compact timing bar right over the live 3D ocean!
@@ -27542,8 +27981,8 @@
           playSfx('quiz_correct');
           if (f25FishBarWrap) f25FishBarWrap.classList.remove('hidden');
           setupF25FishBar(0);
-          if (f25FishStatus) f25FishStatus.textContent = '🔥 かかった！！タイミングよく引き上げろ！';
-          setF25FishBtn('⚡ ひきあげる！！', 'reel');
+          if (f25FishStatus) f25FishStatus.textContent = '🔥 Hooked! Tap on green!';
+          setF25FishBtn('⚡ Pull!!', 'reel');
         } else if (fish3D.phase === 'reeling') {
           const p = fish3D.barPos;
           const zS = fish3D.zoneStart;
@@ -27564,12 +28003,14 @@
             } else {
               playSfx('tap');
               if (f25FishStatus) {
-                f25FishStatus.textContent = isCrit ? '✨ CRITICAL！もうひと引き！！' : '👍 NICE！つぎも狙おう！！';
+                f25FishStatus.textContent = isCrit ? '✨ CRITICAL! Keep going!' : '👍 NICE! Keep pulling!';
+                speakFishCallout(isCrit ? 'Awesome!' : 'Nice!', 1.04);
               }
               setupF25FishBar(fish3D.pullsTotal - fish3D.pullsLeft);
             }
           } else {
-            failFish3D('💦 バシャッ！逃げられちゃった…！', true);
+            speakFishCallout('Oh no! It got away!', 0.96);
+            failFish3D('💦 Splash! It got away!', true);
           }
         }
       }
@@ -27601,12 +28042,10 @@
         if (cBox) cBox.classList.add('hidden');
         const hBar = document.getElementById('f25-hint-bar');
         if (hBar) hBar.classList.add('hidden');
-        const rTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(getFarmState()) : 1);
-        const rSpec = (typeof FARM_FISHING_RODS !== 'undefined' && FARM_FISHING_RODS[rTier]) || { icon: '🎣', name: '木のつりざお' };
-        const rPill = document.getElementById('f25-fish-rod-pill');
-        if (rPill) rPill.textContent = `${rSpec.icon} ${rSpec.name}`;
+        updateF25FishRodPill();
+        updateF25FishMissionPill();
         updateF25FishDexBtn();
-        setFish3DReady('🎣 海へウキを投げてみよう！');
+        setFish3DReady('🎣 Ready to fish!');
       }
 
       function exitFish3DMode() {
@@ -27648,6 +28087,15 @@
         f25FishResSpeak.addEventListener('click', (ev) => {
           ev.stopPropagation();
           if (fish3D.lastCaughtFish && typeof speakEnglish === 'function') speakEnglish(fish3D.lastCatchLine || fish3D.lastCaughtFish.enName);
+        });
+      }
+      if (f25FishMissionPill) {
+        f25FishMissionPill.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (typeof getOrInitFishDailyMission === 'function') {
+            const { spec } = getOrInitFishDailyMission(getFarmState());
+            if (typeof speakEnglish === 'function') speakEnglish(spec.en);
+          }
         });
       }
 
@@ -31800,7 +32248,7 @@
                 fish3D.phase = 'waiting';
                 fish3D.phaseTimer = 0.9 + Math.random() * 1.1;
                 speakFishCallout('Oh, it swam away!', 0.92);
-                if (f25FishStatus) f25FishStatus.textContent = '🐟 "Oh, it swam away!"（通り過ぎちゃった…）';
+                if (f25FishStatus) f25FishStatus.textContent = '🐟 Oh, it swam away!';
               } else {
                 // Reached bobber -> start nibbling feints!
                 fish3D.phase = 'nibbling';
@@ -31897,7 +32345,7 @@
               fish3D.phaseTimer = 0.8 + Math.random() * 1.1;
               spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 2.8, 0.9);
               spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 6, 0.7);
-              if (f25FishStatus) f25FishStatus.textContent = '🌊 ぽちゃん… 魚が気づくのを待とう…';
+              if (f25FishStatus) f25FishStatus.textContent = '🌊 Waiting for a fish...';
             }
           } else if (fish3D.phase === 'waiting') {
             fish3D.bobberY = southSeaY + 0.08 + Math.sin(t * 3.2) * 0.05;
@@ -31918,7 +32366,7 @@
               best.group.scale.setScalar(szMap[fish3D.fish.shadowSize] || 1.0);
               fish3D.phase = 'approaching';
               if (f25FishStatus) {
-                f25FishStatus.textContent = '🐟 なにかが近づいてきたよ…！';
+                f25FishStatus.textContent = '🐟 Shh... Something is coming!';
               }
             }
           } else if (fish3D.phase === 'approaching') {
@@ -31938,7 +32386,7 @@
                 playSfx('tap');
                 const waitCall = Math.random() < 0.5 ? 'Wait...' : 'Not yet!';
                 speakFishCallout(waitCall, 0.96);
-                if (f25FishStatus) f25FishStatus.textContent = `💧 ツン…！"${waitCall}"（まだ待って！）`;
+                if (f25FishStatus) f25FishStatus.textContent = `💧 ${waitCall}`;
                 fish3D.phaseTimer = 0.75 + Math.random() * 0.85;
               } else {
                 // REAL BITE ("パクッ！")
@@ -31956,8 +32404,8 @@
                 playSfx('quiz_correct');
                 const nowCall = Math.random() < 0.5 ? 'Now!' : 'Pull!';
                 speakFishCallout(nowCall, 1.04);
-                if (f25FishStatus) f25FishStatus.textContent = `❗ パクッ！！"${nowCall}" いまタップ！！`;
-                setF25FishBtn('⚡ ひっかける！！', 'bite');
+                if (f25FishStatus) f25FishStatus.textContent = `❗ ${nowCall}`;
+                setF25FishBtn('⚡ Hook it!!', 'bite');
               }
             }
           } else if (fish3D.phase === 'biting') {
@@ -31967,17 +32415,15 @@
             fish3dAlert.scale.set(pulseA, pulseA, 1);
             if (fish3D.phaseTimer <= 0) {
               speakFishCallout('Too late!', 0.96);
-              failFish3D('💦 "Too late!" タイミングが遅れて逃げられちゃった！', true);
+              failFish3D('💦 Too late! It got away!', true);
             }
           } else if (fish3D.phase === 'snapped') {
             fish3D.phaseTimer -= dtSec;
             fish3dBobber.position.set(fish3D.bobberX + Math.sin(t * 32) * 0.28, southSeaY - 0.32, fish3D.bobberZ + 0.4 * dtSec);
             if (Math.random() < 0.25) spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 4, 1.2);
             if (fish3D.phaseTimer <= 0) {
-              const rTier = Math.max(1, typeof getFarmFishingRodTier === 'function' ? getFarmFishingRodTier(getFarmState()) : 1);
-              const curRod = (typeof FARM_FISHING_RODS !== 'undefined' && FARM_FISHING_RODS[rTier]) ? FARM_FISHING_RODS[rTier].name : '木のつりざお';
-              const nextRod = rTier >= 2 ? '金のつりざお' : 'いいつりざお';
-              failFish3D(`💥 プチッ！すごい引きで糸が切れた…！${curRod}だと厳しいかも！（${nextRod}ならもっと耐えられる！）`, true);
+              speakFishCallout('Oh no! The line broke!', 0.96);
+              failFish3D('💥 Snap! The line broke! Too strong!', true);
             }
           } else if (fish3D.phase === 'reeling') {
             const fRar = (fish3D.fish && fish3D.fish.rarity) || 1;
@@ -32000,7 +32446,7 @@
               fish3dJump.visible = false;
               fish3D.rodBend = 0;
               if (f25FishResult) f25FishResult.classList.remove('hidden');
-              setF25FishBtn('🎣 もう1回投げる！', 'again');
+              setF25FishBtn('🎣 Cast again!', 'again');
             }
           }
 
