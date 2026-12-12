@@ -22450,6 +22450,152 @@
               </g>
             </g>
           `;
+        } else if (charInfo.spriteKind === 'enc_tiger') {
+          const eyeSvg = happyEyes
+            ? `<path d="M-9.5,-16 Q-6,-20.5 -2.5,-16" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />
+               <path d="M2.5,-16 Q6,-20.5 9.5,-16" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />`
+            : isExcited
+              ? `<circle cx="-6" cy="-16" r="3.2" fill="#2D2016" /><circle cx="-6.9" cy="-17.2" r="1.3" fill="#FEF08A" />
+                 <circle cx="6" cy="-16" r="3.2" fill="#2D2016" /><circle cx="5.1" cy="-17.2" r="1.3" fill="#FEF08A" />`
+              : `<circle cx="-6" cy="-16" r="2.6" fill="#2D2016" /><circle cx="-6.8" cy="-16.9" r="0.9" fill="#FFF" />
+                 <circle cx="6" cy="-16" r="2.6" fill="#2D2016" /><circle cx="5.2" cy="-16.9" r="0.9" fill="#FFF" />`;
+          const mouthSvg = happyEyes
+            ? `<path d="M-4.5,-7.5 Q0,-2 4.5,-7.5 Z" fill="#F43F5E" stroke="${ink}" stroke-width="1.2" />`
+            : isExcited
+              ? `<ellipse cx="0" cy="-7" rx="3.8" ry="2.8" fill="#F43F5E" stroke="${ink}" stroke-width="1.1" />`
+              : `<ellipse cx="0" cy="-7.5" rx="2.8" ry="2" fill="#F43F5E" stroke="${ink}" stroke-width="1.1" />`;
+          charSvg = `
+            <g transform="translate(${x}, ${y})">
+              <g class="${animCls}">
+                <ellipse cx="0" cy="8" rx="19" ry="18" fill="#FB923C" stroke="${ink}" stroke-width="1.7" />
+                <ellipse cx="0" cy="11" rx="11" ry="11.5" fill="#FEF3C7" />
+                <path d="M-16,4 L-10,6 M-17,10 L-11,11 M16,4 L10,6 M17,10 L11,11" stroke="#3D2B1F" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="-12.5" cy="-29" r="6" fill="#FB923C" stroke="${ink}" stroke-width="1.4" />
+                <circle cx="-12.5" cy="-29" r="3" fill="#FEF3C7" />
+                <circle cx="12.5" cy="-29" r="6" fill="#FB923C" stroke="${ink}" stroke-width="1.4" />
+                <circle cx="12.5" cy="-29" r="3" fill="#FEF3C7" />
+                <circle cx="0" cy="-16" r="17" fill="#FB923C" stroke="${ink}" stroke-width="1.7" />
+                <ellipse cx="0" cy="-9.5" rx="9.5" ry="7" fill="#FEF3C7" />
+                <path d="M-3.5,-30 L-2.5,-24 M0,-31.5 L0,-23.5 M3.5,-30 L2.5,-24" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round" />
+                <path d="M-15.5,-17 L-11,-16 M-15,-12 L-11,-12 M15.5,-17 L11,-16 M15,-12 L11,-12" stroke="#3D2B1F" stroke-width="1.9" stroke-linecap="round" />
+                ${eyeSvg}
+                <polygon points="-2.8,-12 2.8,-12 0,-9.5" fill="#E11D48" />
+                <ellipse cx="-11" cy="-10.5" rx="3.5" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.5'}" />
+                <ellipse cx="11" cy="-10.5" rx="3.5" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.5'}" />
+                ${mouthSvg}
+                <ellipse cx="-14" cy="10" rx="6" ry="4.5" fill="#FB923C" stroke="${ink}" stroke-width="1.4" />
+                <ellipse cx="14" cy="10" rx="6" ry="4.5" fill="#FB923C" stroke="${ink}" stroke-width="1.4" />
+                ${isMain && isEating ? `<g class="farm-spoon-lift"><line x1="16" y1="10" x2="22" y2="-4" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" /><ellipse cx="23" cy="-6" rx="4" ry="5.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2" /></g>` : ''}
+              </g>
+            </g>
+          `;
+        } else if (charInfo.spriteKind === 'enc_elephant') {
+          const eyeSvg = happyEyes
+            ? `<path d="M-10,-17 Q-6.5,-21 -3,-17" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />
+               <path d="M3,-17 Q6.5,-21 10,-17" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />`
+            : isExcited
+              ? `<circle cx="-6.5" cy="-17" r="3" fill="#2D2016" /><circle cx="-7.3" cy="-18.1" r="1.2" fill="#FEF08A" />
+                 <circle cx="6.5" cy="-17" r="3" fill="#2D2016" /><circle cx="5.7" cy="-18.1" r="1.2" fill="#FEF08A" />`
+              : `<circle cx="-6.5" cy="-17" r="2.5" fill="#2D2016" /><circle cx="-7.2" cy="-17.8" r="0.9" fill="#FFF" />
+                 <circle cx="6.5" cy="-17" r="2.5" fill="#2D2016" /><circle cx="5.8" cy="-17.8" r="0.9" fill="#FFF" />`;
+          const trunkPath = happyEyes
+            ? 'M-3.5,-12 Q-4,-2 4,-2 Q9,-2 9,-7'
+            : 'M-3.5,-12 Q-4,-1 3,-1 Q7,-1 7,-5';
+          charSvg = `
+            <g transform="translate(${x}, ${y})">
+              <g class="${animCls}">
+                <ellipse cx="-18" cy="-15" rx="11" ry="13" fill="#94A3B8" stroke="${ink}" stroke-width="1.6" />
+                <ellipse cx="-18" cy="-15" rx="6.5" ry="8.5" fill="#FBCFE8" opacity="0.75" />
+                <ellipse cx="18" cy="-15" rx="11" ry="13" fill="#94A3B8" stroke="${ink}" stroke-width="1.6" />
+                <ellipse cx="18" cy="-15" rx="6.5" ry="8.5" fill="#FBCFE8" opacity="0.75" />
+                <ellipse cx="0" cy="8" rx="20" ry="18" fill="#94A3B8" stroke="${ink}" stroke-width="1.7" />
+                <ellipse cx="0" cy="11" rx="11.5" ry="11" fill="#CBD5E1" />
+                <circle cx="0" cy="-16" r="16.5" fill="#94A3B8" stroke="${ink}" stroke-width="1.7" />
+                ${eyeSvg}
+                <ellipse cx="-11" cy="-11" rx="3.4" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.5'}" />
+                <ellipse cx="11" cy="-11" rx="3.4" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.5'}" />
+                <path d="M-8,-9 Q-9,-3 -5,-5" fill="#FFFDF7" stroke="${ink}" stroke-width="1.1" />
+                <path d="M8,-9 Q9,-3 5,-5" fill="#FFFDF7" stroke="${ink}" stroke-width="1.1" />
+                <path d="${trunkPath}" fill="none" stroke="${ink}" stroke-width="7.5" stroke-linecap="round" />
+                <path d="${trunkPath}" fill="none" stroke="#94A3B8" stroke-width="4.8" stroke-linecap="round" />
+                <ellipse cx="-14" cy="10" rx="6" ry="4.5" fill="#94A3B8" stroke="${ink}" stroke-width="1.4" />
+                <ellipse cx="14" cy="10" rx="6" ry="4.5" fill="#94A3B8" stroke="${ink}" stroke-width="1.4" />
+                ${isMain && isEating ? `<g class="farm-spoon-lift"><line x1="16" y1="10" x2="22" y2="-4" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" /><ellipse cx="23" cy="-6" rx="4" ry="5.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2" /></g>` : ''}
+              </g>
+            </g>
+          `;
+        } else if (charInfo.spriteKind === 'enc_komodo') {
+          const eyeSvg = happyEyes
+            ? `<path d="M-9.5,-16 Q-6,-20.5 -2.5,-16" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />
+               <path d="M2.5,-16 Q6,-20.5 9.5,-16" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />`
+            : isExcited
+              ? `<circle cx="-6" cy="-16" r="3.2" fill="#2D2016" /><circle cx="-6.9" cy="-17.2" r="1.3" fill="#FEF08A" />
+                 <circle cx="6" cy="-16" r="3.2" fill="#2D2016" /><circle cx="5.1" cy="-17.2" r="1.3" fill="#FEF08A" />`
+              : `<circle cx="-6" cy="-16" r="2.6" fill="#2D2016" /><circle cx="-6.8" cy="-16.9" r="0.9" fill="#FFF" />
+                 <circle cx="6" cy="-16" r="2.6" fill="#2D2016" /><circle cx="5.2" cy="-16.9" r="0.9" fill="#FFF" />`;
+          const mouthSvg = happyEyes
+            ? `<path d="M-5.5,-8.5 Q0,-2 5.5,-8.5 Z" fill="#F43F5E" stroke="${ink}" stroke-width="1.2" />`
+            : isExcited
+              ? `<ellipse cx="0" cy="-7.5" rx="4" ry="3" fill="#F43F5E" stroke="${ink}" stroke-width="1.1" />`
+              : `<path d="M-5,-8.5 Q0,-6 5,-8.5" fill="none" stroke="${ink}" stroke-width="1.6" stroke-linecap="round" />
+                 <path d="M0,-7 L0,-3.5 M0,-3.5 L-1.8,-1.8 M0,-3.5 L1.8,-1.8" stroke="#F43F5E" stroke-width="1.3" stroke-linecap="round" />`;
+          charSvg = `
+            <g transform="translate(${x}, ${y})">
+              <g class="${animCls}">
+                <ellipse cx="0" cy="8" rx="19" ry="18" fill="#7C8C68" stroke="${ink}" stroke-width="1.7" />
+                <ellipse cx="0" cy="11" rx="11.5" ry="12" fill="#D9E2C8" />
+                <path d="M-5,-31 L0,-37 L5,-31 M-11,-28 L-8,-34 L-4,-29 M11,-28 L8,-34 L4,-29" fill="#5D6B4C" stroke="${ink}" stroke-width="1.3" stroke-linejoin="round" />
+                <ellipse cx="0" cy="-16" rx="17.5" ry="15.5" fill="#7C8C68" stroke="${ink}" stroke-width="1.7" />
+                <ellipse cx="0" cy="-10" rx="11" ry="6.5" fill="#B6C4A2" />
+                ${eyeSvg}
+                <ellipse cx="-11.5" cy="-11" rx="3.6" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.45'}" />
+                <ellipse cx="11.5" cy="-11" rx="3.6" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.45'}" />
+                ${mouthSvg}
+                <ellipse cx="-14" cy="10" rx="6" ry="4.5" fill="#7C8C68" stroke="${ink}" stroke-width="1.4" />
+                <ellipse cx="14" cy="10" rx="6" ry="4.5" fill="#7C8C68" stroke="${ink}" stroke-width="1.4" />
+                ${isMain && isEating ? `<g class="farm-spoon-lift"><line x1="16" y1="10" x2="22" y2="-4" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" /><ellipse cx="23" cy="-6" rx="4" ry="5.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2" /></g>` : ''}
+              </g>
+            </g>
+          `;
+        } else if (charInfo.spriteKind === 'enc_snowleopard') {
+          const eyeSvg = happyEyes
+            ? `<path d="M-9.5,-16 Q-6,-20.5 -2.5,-16" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />
+               <path d="M2.5,-16 Q6,-20.5 9.5,-16" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="round" />`
+            : isExcited
+              ? `<circle cx="-6" cy="-16" r="3.2" fill="#2D2016" /><circle cx="-6.9" cy="-17.2" r="1.3" fill="#FEF08A" />
+                 <circle cx="6" cy="-16" r="3.2" fill="#2D2016" /><circle cx="5.1" cy="-17.2" r="1.3" fill="#FEF08A" />`
+              : `<circle cx="-6" cy="-16" r="2.6" fill="#2D2016" /><circle cx="-6.8" cy="-16.9" r="0.9" fill="#FFF" />
+                 <circle cx="6" cy="-16" r="2.6" fill="#2D2016" /><circle cx="5.2" cy="-16.9" r="0.9" fill="#FFF" />`;
+          const mouthSvg = happyEyes
+            ? `<path d="M-4.5,-7.5 Q0,-2 4.5,-7.5 Z" fill="#F43F5E" stroke="${ink}" stroke-width="1.2" />`
+            : isExcited
+              ? `<ellipse cx="0" cy="-7" rx="3.8" ry="2.8" fill="#F43F5E" stroke="${ink}" stroke-width="1.1" />`
+              : `<ellipse cx="0" cy="-7.5" rx="2.8" ry="2" fill="#F43F5E" stroke="${ink}" stroke-width="1.1" />`;
+          charSvg = `
+            <g transform="translate(${x}, ${y})">
+              <g class="${animCls}">
+                <ellipse cx="0" cy="8" rx="19" ry="18" fill="#E2E8F0" stroke="${ink}" stroke-width="1.7" />
+                <ellipse cx="0" cy="11" rx="11" ry="11.5" fill="#F8FAFC" />
+                <circle cx="-13" cy="5" r="2.2" fill="#64748B" /><circle cx="13" cy="6" r="2.2" fill="#64748B" />
+                <circle cx="-12.5" cy="-29" r="5.8" fill="#E2E8F0" stroke="${ink}" stroke-width="1.4" />
+                <circle cx="-12.5" cy="-29" r="2.8" fill="#FBCFE8" />
+                <circle cx="12.5" cy="-29" r="5.8" fill="#E2E8F0" stroke="${ink}" stroke-width="1.4" />
+                <circle cx="12.5" cy="-29" r="2.8" fill="#FBCFE8" />
+                <circle cx="0" cy="-16" r="17" fill="#F1F5F9" stroke="${ink}" stroke-width="1.7" />
+                <circle cx="-5" cy="-26" r="2" fill="#64748B" /><circle cx="5" cy="-26" r="2" fill="#64748B" /><circle cx="0" cy="-28.5" r="1.8" fill="#64748B" />
+                <circle cx="-13" cy="-18" r="1.9" fill="#64748B" /><circle cx="13" cy="-18" r="1.9" fill="#64748B" />
+                <ellipse cx="0" cy="-9.5" rx="9" ry="6.5" fill="#FFFFFF" />
+                ${eyeSvg}
+                <polygon points="-2.5,-12 2.5,-12 0,-9.8" fill="#F472B6" />
+                <ellipse cx="-11" cy="-10.5" rx="3.5" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.5'}" />
+                <ellipse cx="11" cy="-10.5" rx="3.5" ry="2" fill="#FB7185" opacity="${happyEyes ? '0.9' : '0.5'}" />
+                ${mouthSvg}
+                <ellipse cx="-14" cy="10" rx="6" ry="4.5" fill="#E2E8F0" stroke="${ink}" stroke-width="1.4" />
+                <ellipse cx="14" cy="10" rx="6" ry="4.5" fill="#E2E8F0" stroke="${ink}" stroke-width="1.4" />
+                ${isMain && isEating ? `<g class="farm-spoon-lift"><line x1="16" y1="10" x2="22" y2="-4" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round" /><ellipse cx="23" cy="-6" rx="4" ry="5.5" fill="#E2E8F0" stroke="#64748B" stroke-width="1.2" /></g>` : ''}
+              </g>
+            </g>
+          `;
         } else {
           const emojiMap = { enc_elephant: '🐘', enc_komodo: '🦎', enc_tiger: '🐯', enc_snowleopard: '🐆' };
           const icon = emojiMap[charInfo.spriteKind] || '🐾';
@@ -25927,7 +26073,15 @@
         if (z < -22 && y > 4.0) tmpC.lerp(colHigh, smoothstep(-22, -32, z) * 0.65);
         // Riverbanks
         const rDist = Math.abs(x - getRiverCenterX(z));
-        if (rDist < 5.5 && z > -52 && z < 60) tmpC.lerp(colBank, (1 - rDist / 5.5) * 0.65);
+        if (rDist < 5.5 && z > -52 && z < 64) tmpC.lerp(colBank, (1 - rDist / 5.5) * 0.65);
+        // South Beach Sand (warm sunlit sandy shoreline leading into the Great South Sea!)
+        const cDistS = getContinentDist(x, z);
+        if (z > 42 && x > -52 && x < 84) {
+          const southMask = smoothstep(42, 54, z) * smoothstep(-52, -32, x) * smoothstep(84, 64, x);
+          const shoreMask = smoothstep(0.74, 0.92, cDistS);
+          const beachF = Math.max(southMask * shoreMask, smoothstep(54, 62, z) * southMask * 0.9);
+          tmpC.lerp(new THREE.Color(0xf7e4b6), Math.min(0.92, beachF));
+        }
         // Alpine Peaks & Steep Cliff Walls
         if (y > 14.0) tmpC.lerp(colPeak, smoothstep(14.0, 18.5, y));
         tmpC.lerp(colCliff, cliffF * 0.9);
@@ -26370,12 +26524,118 @@
       cloudFloor.rotation.x = -Math.PI / 2; cloudFloor.position.y = -7.5;
       scene.add(cloudFloor);
 
+      // --- 7B. Great South Sea (Watercolor Ocean + Gentle Waves + Wooden Fishing Pier!) ---
+      function makeSouthSeaTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        // Shallow turquoise-emerald near beach -> rich cerulean -> deep ocean blue far out
+        const g = ctx.createLinearGradient(0, 0, 0, 512);
+        g.addColorStop(0.00, '#9be8f0');
+        g.addColorStop(0.14, '#56d1e8');
+        g.addColorStop(0.38, '#29a8dc');
+        g.addColorStop(0.72, '#1d7ec4');
+        g.addColorStop(1.00, '#1762a6');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 512, 512);
+        // Soft watercolor caustic washes
+        for (let i = 0; i < 36; i++) {
+          ctx.fillStyle = (i % 2 === 0) ? 'rgba(224, 252, 255, 0.16)' : 'rgba(125, 211, 252, 0.14)';
+          ctx.beginPath();
+          ctx.ellipse((i * 73) % 512, 24 + (i * 59) % 460, 42 + (i % 4) * 18, 10 + (i % 3) * 5, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Sparkling sunlit wave crests
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.58)';
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 64; i++) {
+          ctx.lineWidth = 1.8 + (i % 3) * 0.9;
+          const wx = (i * 83) % 480;
+          const wy = 18 + (i * 47) % 470;
+          const wlen = 22 + (i % 5) * 12;
+          ctx.beginPath();
+          ctx.moveTo(wx, wy);
+          ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 4, wx + wlen, wy);
+          ctx.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.repeat.set(3, 1);
+        return tex;
+      }
+      const southSeaTex = makeSouthSeaTexture();
+      const southSeaY = -0.52;
+      const southSeaGeo = new THREE.PlaneGeometry(340, 190, 1, 1);
+      southSeaGeo.rotateX(-Math.PI / 2);
+      const southSeaMesh = new THREE.Mesh(
+        southSeaGeo,
+        new THREE.MeshBasicMaterial({ map: southSeaTex, transparent: true, opacity: 0.96 })
+      );
+      southSeaMesh.position.set(16, southSeaY, 146);
+      scene.add(southSeaMesh);
+
+      // Gentle animated shoreline foam ribbons along the south beach
+      const seaWaveRibbons = [];
+      const foamMatSea = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.62 });
+      for (let wi = 0; wi < 14; wi++) {
+        const wx = -36 + wi * 9.0;
+        let wz = 48;
+        while (wz < 82 && getContinentDist(wx, wz) < 0.95) wz += 0.8;
+        const wMesh = new THREE.Mesh(new THREE.CircleGeometry(3.2 + (wi % 3) * 0.9, 14), foamMatSea);
+        wMesh.rotation.x = -Math.PI / 2;
+        wMesh.scale.set(1.8, 0.42, 1);
+        wMesh.position.set(wx, southSeaY + 0.08, wz + 0.6);
+        scene.add(wMesh);
+        seaWaveRibbons.push({ mesh: wMesh, baseZ: wz + 0.6, phase: wi * 0.7 });
+      }
+
+      // Wooden Fishing Pier jutting out into the Great South Sea (right beside the river mouth!)
+      const seaPierX = 33.5;
+      const seaPierZStart = 55.0;
+      const seaPierZEnd = 71.0;
+      const seaPierY = southSeaY + 0.85;
+      const seaPlankMat = new THREE.MeshLambertMaterial({ color: 0xc48a52 });
+      const seaPostMat  = new THREE.MeshLambertMaterial({ color: 0x7c4d27 });
+      for (let pz = seaPierZStart; pz <= seaPierZEnd; pz += 1.05) {
+        const plank = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.22, 0.9), seaPlankMat);
+        plank.position.set(seaPierX, seaPierY, pz);
+        scene.add(plank);
+        if (Math.round((pz - seaPierZStart) / 1.05) % 3 === 0) {
+          [-1.45, 1.45].forEach((side) => {
+            const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 2.2, 8), seaPostMat);
+            pile.position.set(seaPierX + side, seaPierY - 0.85, pz);
+            scene.add(pile);
+          });
+        }
+      }
+      // Lantern post at the tip of the Fishing Pier
+      const seaLampPost = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 2.0, 8), seaPostMat);
+      seaLampPost.position.set(seaPierX + 1.4, seaPierY + 1.0, seaPierZEnd - 0.4);
+      scene.add(seaLampPost);
+      const seaLampBulb = new THREE.Mesh(
+        new THREE.SphereGeometry(0.30, 10, 8),
+        new THREE.MeshBasicMaterial({ color: 0xfff3b0 })
+      );
+      seaLampBulb.position.set(seaPierX + 1.4, seaPierY + 2.1, seaPierZEnd - 0.4);
+      scene.add(seaLampBulb);
+      // Floating fishing buoy bobbing out in the sea
+      const seaBuoy = new THREE.Mesh(
+        new THREE.SphereGeometry(0.45, 10, 8),
+        new THREE.MeshLambertMaterial({ color: 0xf43f5e })
+      );
+      seaBuoy.position.set(seaPierX + 4.5, southSeaY + 0.15, seaPierZEnd + 7.5);
+      scene.add(seaBuoy);
+
       const rimClouds = [];
       for (let i = 0; i < 92; i++) {
         const ang = (i / 92) * Math.PI * 2;
         let r = 24;
         while (r < 176 && getContinentDist(Math.cos(ang) * r, Math.sin(ang) * r) < 1.02) r += 2.5;
         const cx = Math.cos(ang) * (r + 3.0), cz = Math.sin(ang) * (r + 3.0);
+        // Open up the South Ocean horizon (no blocking clouds along the south beach!)
+        if (cz > 46 && cx > -62 && cx < 88) continue;
         const cg = new THREE.Group();
         for (let p = 0; p < 3; p++) {
           const m = new THREE.Mesh(new THREE.SphereGeometry(5.2 + p * 0.7, 9, 7), p === 0 ? seaCloudW : seaCloudB);
@@ -28449,6 +28709,7 @@
       // --- 10. 8 Biome & Landmark Discovery Spots ---
       const SPOTS = [
         { id: 'signboard', x: -3.0, z: 0.8, icon: '🪧', en: 'Welcome to the cloud farm!', title: '🪧 ふるい 木のかんばん', body: '「この 雲のうえのおうちを 見つけてくれた きみへ。だいじにしてくれるなら じゆうに つかってね！」' },
+        { id: 'south_sea_pier', x: seaPierX, z: seaPierZEnd - 1.2, icon: '🎣', en: 'Look at the big blue sea!', title: '🏖️ みなみの海と 釣りさんばし', body: 'ひろ〜い 青い海が ひろがっているよ！もうすぐ ショップで「つりざお」を買って、ここで 魚つりが できるようになるよ！' },
         { id: 'lake_spring', x: pierX2 - 0.8, z: pierZ, icon: '💧', en: 'Look! A sparkling lake!', title: '💧 雲のいずみと 木のはし', body: '木のはしの さきから、キラキラひかる みずうみを のぞきこめるよ！ゆったり 川が ながれこんでいるんだ。' },
         { id: 'waterfall', x: getRiverCenterX(-22) - 4.5, z: -22.0, icon: '💦', en: 'Listen! A big waterfall!', title: '💦 ザーザーたきの みはらし', body: 'たかい 山のうえから、したの みずうみへ いきおいよく 川が ながれおちているよ！' },
         { id: 'deep_forest', x: -42.0, z: -16.0, icon: '🌲', en: 'Blue flowers in the forest!', title: '🌲 西のふかい森の ひろば', body: 'びっしり はえた 木々のおくで、あおい 花が さく しずかな ひろばを 見つけたよ！' },
@@ -28487,12 +28748,15 @@
       function isOnPier(x, z) {
         return Math.abs(z - pierZ) < 1.35 && x >= pierX1 - 0.6 && x <= pierX2 + 0.3;
       }
+      function isOnSeaPier(x, z) {
+        return Math.abs(x - seaPierX) < 1.65 && z >= seaPierZStart - 0.8 && z <= seaPierZEnd + 0.4;
+      }
       function isOnDeck(x, z) {
         return Math.abs(x - deckX) < 2.8 && Math.abs(z - deckZ) < 2.1;
       }
 
       function canStepTo(toX, toZ) {
-        if (getContinentDist(toX, toZ) > 0.94) return false;
+        if (!isOnSeaPier(toX, toZ) && getContinentDist(toX, toZ) > 0.94) return false;
         if (toX > -12.8 && toX < -4.8 && toZ > -5.6 && toZ < -1.0) return false; // Cottage
         if (toX > 10.8 && toX < 15.6 && toZ > 17.8 && toZ < 21.0) return false; // Pasture Animal Shelter Barn
         // Solid Pasture Wooden Fences (cannot jump over; enter/exit cleanly through the wide West Gate z=21.6..26.4!)
@@ -29062,6 +29326,20 @@
           }
         }
         ctx.putImageData(imgData, 0, 0);
+
+        // Great South Sea on Mini-Map (replaces southern clouds with sparkling ocean!)
+        const [, seaTopY] = toM(0, 56);
+        const seaGrad = ctx.createLinearGradient(0, seaTopY, 0, H);
+        seaGrad.addColorStop(0, '#7dd3fc');
+        seaGrad.addColorStop(0.45, '#38bdf8');
+        seaGrad.addColorStop(1, '#0284c7');
+        ctx.fillStyle = seaGrad;
+        ctx.fillRect(0, seaTopY, W, H - seaTopY);
+        // Re-overlay southern land pixels above the sea? Already drawn above; draw sandy beach arc & pier on top!
+        const [p1x, p1y] = toM(seaPierX, seaPierZStart);
+        const [p2x, p2y] = toM(seaPierX, seaPierZEnd);
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4.5; ctx.lineCap = 'butt';
+        ctx.beginPath(); ctx.moveTo(p1x, p1y); ctx.lineTo(p2x, p2y); ctx.stroke();
 
         // Flowing River & Lake
         ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 6.5; ctx.lineCap = 'round';
@@ -30458,6 +30736,11 @@
 
         // FIXED: Negative offset scrolls water unmistakably DOWNWARD from high North Mountain -> low South Lake!
         waterFlowTex.offset.y = -(t * 0.14) % 1;
+        southSeaTex.offset.x = (t * 0.012) % 1;
+        seaWaveRibbons.forEach((w) => {
+          w.mesh.position.z = w.baseZ + Math.sin(t * 1.4 + w.phase) * 0.55;
+        });
+        seaBuoy.position.y = southSeaY + 0.15 + Math.sin(t * 2.2) * 0.12;
         foamPuffs.forEach((f) => { f.mesh.position.y = f.baseY + Math.sin(t * 1.8 + f.ph) * 0.10; });
         const moteVis = (timeIdx !== 2);
         sunMotes.forEach((sm) => {
@@ -30688,6 +30971,7 @@
         let py = getTerrainY(player.x, player.z);
         if (isOnBridge(player.x, player.z)) py += 0.72;
         else if (isOnPier(player.x, player.z)) py = pierY + 0.14;
+        else if (isOnSeaPier(player.x, player.z)) py = seaPierY + 0.14;
         else if (isOnDeck(player.x, player.z)) py = deckY + 0.42;
         if (player.mode === 'climbUp') {
           const prevClimbUp = player.climbT;
@@ -30744,6 +31028,7 @@
         else if (player.z < -20 && py > 3.5) areaEl.textContent = '💦 たきと 北の山';
         else if (Math.hypot(player.x - cfX, player.z - cfZ) < 16) areaEl.textContent = '🔥 たき火とハンモックのおか';
         else if (player.x < -24) areaEl.textContent = '🌲 西のまよいの森';
+        else if (isOnSeaPier(player.x, player.z) || (player.z > 52 && player.x > -30 && player.x < 75)) areaEl.textContent = '🏖️ みなみの海と さんばし';
         else if (player.x > 26 && player.z > -16) areaEl.textContent = '💧 東のみずべと いけ';
         else if (player.x < -5 && player.z > 33) areaEl.textContent = '🌸 カラフル花ばたけ';
         else if (player.z > 15 && player.x > -20 && player.x < 18) areaEl.textContent = '🌾 まきばと はたけ';
