@@ -3324,29 +3324,29 @@
     <div id="modal-world-farm" class="hidden fixed inset-0 z-[45] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-3">
       <div class="w-full max-w-md md:max-w-5xl h-[94dvh] max-h-[94dvh] flex flex-col rounded-[26px] overflow-hidden bg-[#FDF8EC] border-[3px] border-[#B68952] shadow-[0_20px_50px_rgba(45,28,12,0.45)] pop-in">
         <!-- Carved Wooden Storybook Header -->
-        <div class="px-2.5 py-2 bg-gradient-to-b from-[#8F603C] via-[#7C5030] to-[#694125] text-[#FFF9EC] flex items-center justify-between gap-1.5 shrink-0 border-b-2 border-[#4F2F18] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="w-6 h-6 rounded-full bg-[#FFF6DF]/20 border border-[#FFE9B8]/35 flex items-center justify-center text-sm leading-none shrink-0 shadow-inner">🌾</span>
-            <h2 id="farm-modal-title" class="text-[13px] font-black tracking-tight drop-shadow-sm truncate">☁️ 雲の島</h2>
-            <span id="farm-header-timer-pill" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10.5px] font-black border border-white/85 shadow-sm shrink-0 whitespace-nowrap">⏳ 3:00</span>
+        <div class="px-3 py-2.5 bg-gradient-to-b from-[#8A5A35] via-[#754929] to-[#5E381E] text-[#FFF9EC] flex items-center justify-between gap-2 shrink-0 border-b-2 border-[#472812] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-full bg-[#FFF6DF]/20 border border-[#FFE9B8]/40 flex items-center justify-center text-sm leading-none shrink-0 shadow-inner">🌾</span>
+            <h2 id="farm-modal-title" class="text-[13.5px] font-black tracking-tight drop-shadow-sm truncate">☁️ 雲の島</h2>
+            <span id="farm-header-timer-pill" class="hidden px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black border border-white/85 shadow-sm shrink-0 whitespace-nowrap">⏳ 3:00</span>
           </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <span id="farm-coin-pill" class="px-2 py-0.5 rounded-full bg-gradient-to-b from-amber-300/35 to-amber-500/30 border border-amber-200/55 text-[#FFF8DC] text-[10.5px] font-black shadow-inner whitespace-nowrap">🪙 0</span>
-            <span id="farm-heart-pill" class="px-2 py-0.5 rounded-full bg-gradient-to-b from-rose-400/30 to-rose-600/25 border border-rose-200/40 text-[#FFF5F5] text-[10.5px] font-black shadow-inner whitespace-nowrap">❤️ 0</span>
-            <span id="farm-recipe-pill" class="px-2 py-0.5 rounded-full bg-gradient-to-b from-emerald-400/25 to-emerald-600/25 border border-emerald-200/40 text-[#ECFDF5] text-[10.5px] font-black shadow-inner whitespace-nowrap">📖 0/12</span>
-            <button id="btn-farm-bgm" type="button" aria-label="BGM" class="w-6 h-6 rounded-full bg-gradient-to-b from-emerald-200 to-emerald-400 border border-emerald-100 text-[#1F4A34] text-[11px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">🎵</button>
-            <button id="btn-farm-help" type="button" aria-label="あそびかた" class="w-6 h-6 rounded-full bg-gradient-to-b from-amber-200 to-amber-400 border border-amber-100 text-[#5C3A1D] text-[11px] font-black flex items-center justify-center active:scale-95 transition shadow-sm">?</button>
-            <button id="btn-close-world-farm" type="button" aria-label="Close" class="w-6 h-6 rounded-full bg-gradient-to-b from-[#FFFDF7] to-[#F2E1BE] border border-[#FFFDF7] text-[#6B4423] text-xs font-black flex items-center justify-center active:scale-95 transition shadow-sm">✕</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="farm-coin-pill" class="px-2.5 py-0.5 rounded-full bg-[#4A2B14]/65 border border-[#E9C480]/60 text-[#FFF5D1] text-[11px] font-black shadow-inner whitespace-nowrap">🪙 0</span>
+            <span id="farm-heart-pill" class="hidden">❤️ 0</span>
+            <span id="farm-recipe-pill" class="px-2.5 py-0.5 rounded-full bg-[#4A2B14]/65 border border-[#A7D9B4]/55 text-[#E8FCEF] text-[11px] font-black shadow-inner whitespace-nowrap">📖 0/12</span>
+            <button id="btn-farm-bgm" type="button" aria-label="BGM" class="hidden">🎵</button>
+            <button id="btn-farm-help" type="button" aria-label="あそびかた" class="hidden">?</button>
+            <button id="btn-close-world-farm" type="button" aria-label="Close" class="w-7 h-7 rounded-full bg-gradient-to-b from-[#FFFDF7] to-[#EFE0BE] border border-[#FFFDF7] text-[#5E381E] text-xs font-black flex items-center justify-center active:scale-95 transition shadow-sm">✕</button>
           </div>
         </div>
 
         <!-- Tactile 3D Storybook 5-Tab Switcher -->
-        <div class="grid grid-cols-5 gap-1 bg-gradient-to-b from-[#F5E8CC] to-[#ECDCB8] px-1.5 py-1.5 border-b-2 border-[#D8BE8F] shrink-0">
-          <button id="btn-farm-tab-field" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[10px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
-          <button id="btn-farm-tab-cook" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
-          <button id="btn-farm-tab-recipes" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipe</button>
-          <button id="btn-farm-tab-shop" type="button" class="py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🛒 Shop</button>
-          <button id="btn-farm-tab-friends" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🐾 Friends</button>
+        <div class="grid grid-cols-5 gap-1 bg-gradient-to-b from-[#EFE0BE] to-[#E5D1A5] px-2 py-1.5 border-b-2 border-[#CFAF78] shrink-0">
+          <button id="btn-farm-tab-field" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#3A9D68] to-[#247348] text-white text-[10px] font-black border border-[#6CC492] border-b-[3px] border-b-[#195232] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
+          <button id="btn-farm-tab-cook" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
+          <button id="btn-farm-tab-recipes" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipe</button>
+          <button id="btn-farm-tab-shop" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🛒 Shop</button>
+          <button id="btn-farm-tab-friends" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🐾 Friends</button>
         </div>
 
         <!-- Main Scroll-Safe Body -->
@@ -3673,15 +3673,15 @@
           </div>
 
           <!-- TAB 5: Friends (Individual 0-100 Friendship Gauge & MAX Souvenirs) -->
-          <div id="farm-panel-friends" class="hidden p-2.5 md:p-4 space-y-2.5">
-            <div class="rounded-2xl bg-gradient-to-r from-[#FFFDF7] via-[#FFF6E0] to-[#FFFDF7] border-2 border-[#DEC08B] px-3 py-2 flex items-center justify-between gap-2 shadow-sm">
-              <div class="min-w-0">
-                <p class="text-xs font-black text-[#5C3A1D]">🐾 なかよしステータス</p>
-                <p class="text-[10px] font-bold text-[#8A623B]">MAX(100)になると ときどき島でおみやげを拾ってきてくれるよ！</p>
+          <div id="farm-panel-friends" class="hidden p-3 md:p-4 space-y-3">
+            <div class="rounded-2xl bg-gradient-to-b from-[#F7EBD0] to-[#EFE0BE] border-2 border-[#CFA86E] px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,253,246,0.85)] flex items-center justify-between gap-2">
+              <div class="min-w-0 space-y-0.5">
+                <p class="text-[13px] font-black text-[#4E2E14] tracking-tight">🐾 なかよしノート</p>
+                <p class="text-[10.5px] font-bold text-[#7A5430] leading-snug">100(MAX)になると 島でおみやげを拾ってきてくれるよ</p>
               </div>
-              <span id="farm-friends-max-pill" class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 text-[10px] font-black whitespace-nowrap shrink-0">👑 0 MAX</span>
+              <span id="farm-friends-max-pill" class="px-2.5 py-1 rounded-full bg-gradient-to-b from-[#FCD34D] to-[#F59E0B] border border-[#FFFDF6] text-[#4A2606] text-[10.5px] font-black shadow-sm whitespace-nowrap shrink-0">👑 0 / 1 MAX</span>
             </div>
-            <div id="farm-friends-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+            <div id="farm-friends-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
           </div>
         </div>
       </div>
@@ -21222,34 +21222,48 @@
 
           const card = document.createElement('div');
           card.className = isMax
-            ? 'rounded-2xl bg-gradient-to-br from-[#FFFDF7] via-[#FFF6D6] to-[#FEF0C3] border-2 border-amber-400 p-3 space-y-2 shadow-md'
-            : 'rounded-2xl bg-[#FFFDF8] border-2 border-[#DFC496] p-3 space-y-2 shadow-sm';
+            ? 'rounded-[20px] bg-gradient-to-b from-[#FFFDF7] to-[#FEF1C7] border-2 border-[#D99B26] p-3.5 space-y-2.5 shadow-[0_4px_14px_rgba(146,84,12,0.16),inset_0_1px_0_rgba(255,255,255,0.9)]'
+            : 'rounded-[20px] bg-gradient-to-b from-[#FFFDF9] to-[#FAF1DC] border-2 border-[#D6B682] p-3.5 space-y-2.5 shadow-[0_3px_10px_rgba(92,54,20,0.09),inset_0_1px_0_rgba(255,255,255,0.9)]';
 
           const avatarHtml = c.img
-            ? `<img src="${c.img}" alt="${c.name}" class="w-12 h-12 rounded-2xl object-cover border-2 ${isMax ? 'border-amber-400' : 'border-[#DFC496]'} bg-amber-50 shrink-0 shadow-sm" />`
-            : `<div class="w-12 h-12 rounded-2xl bg-amber-100 border-2 border-[#DFC496] flex items-center justify-center text-2xl shrink-0">🐾</div>`;
+            ? `<div class="p-0.5 rounded-2xl bg-gradient-to-b ${isMax ? 'from-amber-300 to-amber-500' : 'from-[#E5C999] to-[#B98D52]'} shadow-sm shrink-0"><img src="${c.img}" alt="${c.name}" class="w-14 h-14 rounded-[14px] object-cover bg-[#FFF8E8] block" /></div>`
+            : `<div class="w-14 h-14 rounded-2xl bg-[#F6E7C8] border-2 border-[#CFA86E] flex items-center justify-center text-2xl shrink-0">🐾</div>`;
 
           card.innerHTML = `
-            <div class="flex items-center gap-2.5">
+            <div class="flex items-center gap-3">
               ${avatarHtml}
-              <div class="min-w-0 flex-1 space-y-1">
+              <div class="min-w-0 flex-1 space-y-1.5">
                 <div class="flex items-center justify-between gap-1.5">
-                  <p class="text-xs font-black text-[#4A2E19] truncate">${c.name}</p>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap shrink-0 ${isMax ? 'bg-amber-400 text-amber-950 shadow-sm' : 'bg-rose-100 text-rose-700'}">
+                  <p class="text-[14px] font-black text-[#472812] truncate">${c.name}</p>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10.5px] font-black whitespace-nowrap shrink-0 ${isMax ? 'bg-gradient-to-b from-amber-300 to-amber-400 text-[#4A2606] border border-amber-200 shadow-sm' : 'bg-[#FCE8EC] border border-[#F3C0CB] text-[#B83254]'}">
                     ${isMax ? '👑 MAX' : `❤️ ${score} / ${FARM_FRIENDSHIP_MAX}`}
                   </span>
                 </div>
-                <div class="w-full h-3 rounded-full bg-[#EFE2C6] border border-[#D8BE8F] overflow-hidden shadow-inner">
-                  <div class="h-full rounded-full transition-all duration-500 ${isMax ? 'bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400' : 'bg-gradient-to-r from-rose-400 via-pink-500 to-amber-400'}" style="width:${pct}%;"></div>
+                <div class="relative w-full h-3.5 rounded-full bg-[#EADBC0] border border-[#C9A46B] overflow-hidden shadow-inner">
+                  <div class="h-full rounded-full transition-all duration-500 ${isMax ? 'bg-gradient-to-r from-[#FBBF24] via-[#F59E0B] to-[#EA580C]' : 'bg-gradient-to-r from-[#FB7185] via-[#F43F5E] to-[#F59E0B]'}" style="width:${pct}%;"></div>
+                  <div class="pointer-events-none absolute inset-0 flex justify-evenly">
+                    <span class="w-[1px] h-full bg-[#8C6239]/20"></span>
+                    <span class="w-[1px] h-full bg-[#8C6239]/20"></span>
+                    <span class="w-[1px] h-full bg-[#8C6239]/20"></span>
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
-              <span class="px-2 py-0.5 rounded-full border ${petted ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">✋ なでなで ${petted ? '済' : 'まだ'}</span>
-              <span class="px-2 py-0.5 rounded-full border ${fed ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-500'}">🍽️ ごはん ${fed ? '済' : 'まだ'}</span>
-              ${req && !fed ? `<button type="button" class="farm-friend-req-btn px-2 py-0.5 rounded-full bg-sky-50 border border-sky-200 text-sky-900 active:scale-95 transition">${req.icon} "${req.en}" 🔊</button>` : ''}
+            <div class="grid grid-cols-2 gap-1.5 text-[10.5px] font-black">
+              <div class="px-2.5 py-1 rounded-xl border text-center ${petted ? 'bg-[#E7F6EC] border-[#86C99E] text-[#1E6338]' : 'bg-[#FFFDF8]/80 border-[#E2CFA8] text-[#8E704D]'}">
+                ✋ なでなで ${petted ? '✓' : 'まだ'}
+              </div>
+              <div class="px-2.5 py-1 rounded-xl border text-center ${fed ? 'bg-[#E7F6EC] border-[#86C99E] text-[#1E6338]' : 'bg-[#FFFDF8]/80 border-[#E2CFA8] text-[#8E704D]'}">
+                🍽️ ごはん ${fed ? '✓' : 'まだ'}
+              </div>
             </div>
-            ${gift ? `<button type="button" class="farm-friend-gift-btn w-full py-2 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 text-white text-xs font-black shadow-md border-b-[3px] border-rose-700 active:translate-y-[1px] transition">🎁 おみやげをもらう！（${gift.icon}）</button>` : (isMax ? '<p class="text-[10px] font-extrabold text-amber-800 bg-amber-100/70 rounded-xl px-2.5 py-1 text-center">✨ なかよしMAX！島でおみやげを探してるよ</p>' : '')}
+            ${req && !fed ? `
+              <button type="button" class="farm-friend-req-btn w-full px-3 py-1.5 rounded-xl bg-[#FFFDF8] hover:bg-[#FFF8E8] border border-dashed border-[#CFA86E] flex items-center justify-between gap-2 text-left active:scale-[0.98] transition">
+                <span class="text-[11px] font-black text-[#4E2E14] truncate">${req.icon} "${req.en}"</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#E8F4FD] border border-[#B3D8F5] text-[#155A8A] text-[9.5px] font-black shrink-0">🔊 きく</span>
+              </button>
+            ` : ''}
+            ${gift ? `<button type="button" class="farm-friend-gift-btn w-full py-2.5 rounded-xl bg-gradient-to-b from-[#FBBF24] to-[#EA580C] text-white text-xs font-black shadow-md border border-[#FEF3C7] border-b-[3px] border-b-[#9A3412] active:translate-y-[1px] transition">🎁 おみやげをもらう！（${gift.icon}）</button>` : (isMax ? '<p class="text-[10.5px] font-extrabold text-[#8A5210] bg-[#FEF3C7]/85 border border-[#F5D08A] rounded-xl px-2.5 py-1.5 text-center">✨ なかよしMAX！島でおみやげを探してるよ</p>' : '')}
           `;
 
           const reqBtn = card.querySelector('.farm-friend-req-btn');
@@ -24571,8 +24585,8 @@
           const p = $(t.panel);
           if (b) {
             b.className = isAct
-              ? 'relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 text-white text-[10px] font-black border border-emerald-400 border-b-[3px] border-b-emerald-800 shadow-sm active:translate-y-[1px] transition whitespace-nowrap'
-              : 'relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#FBF3E0] text-[#6B4423] text-[10px] font-extrabold border border-[#DFC496] border-b-[2px] border-b-[#C9A871] shadow-sm active:translate-y-[1px] transition whitespace-nowrap';
+              ? 'relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#3A9D68] to-[#247348] text-white text-[10px] font-black border border-[#6CC492] border-b-[3px] border-b-[#195232] shadow-sm active:translate-y-[1px] transition whitespace-nowrap'
+              : 'relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap';
           }
           if (p) p.classList.toggle('hidden', !isAct);
         });
