@@ -3494,6 +3494,7 @@
                           <p id="f25-fish-res-size" style="margin:1px 0 0; font-size:11px; font-weight:900; color:#92400e;">📏 20 cm</p>
                         </div>
                       </div>
+                      <p id="f25-fish-res-line" style="margin:0 0 5px; font-size:12px; font-weight:900; color:#0c4a6e; background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:10px; padding:4px 9px; line-height:1.3;"></p>
                       <p id="f25-fish-res-perk" style="margin:0; font-size:10px; font-weight:800; color:#5c3a1d; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; padding:4px 8px;"></p>
                     </div>
 
@@ -27198,7 +27199,8 @@
         rodBend: 0,
         rodShake: 0,
         passCount: 0,
-        willPass: false
+        willPass: false,
+        lastCatchLine: ''
       };
 
       const f25FishHud = document.getElementById('f25-fish-hud');
@@ -27387,6 +27389,37 @@
         playSfx('tap');
       }
 
+      function speakFishCallout(text, rate) {
+        if (typeof speakEnglish === 'function') {
+          speakEnglish(text, null, typeof rate === 'number' ? rate : 0.96, 'emma');
+        }
+      }
+
+      function buildFishCatchSentence(f, cm, isCrown, isRecord) {
+        let line = '';
+        if (f.id === 'fish_boot') {
+          line = 'Oh no! I caught an Old Boot!';
+        } else if (f.isTreasure) {
+          line = 'Jackpot! I caught a Treasure Chest!';
+        } else {
+          const span = Math.max(1, (f.maxCm || cm) - (f.minCm || 0));
+          const ratio = (cm - (f.minCm || 0)) / span;
+          let adj = '';
+          if (isCrown || cm >= 120) {
+            adj = (isCrown && f.rarity >= 4) ? 'giant' : 'huge';
+          } else if (ratio >= 0.65 || cm >= 50) {
+            adj = 'big';
+          } else if (ratio <= 0.30 && cm <= 30) {
+            adj = 'small';
+          }
+          const phrase = adj ? `${adj} ${f.enName}` : f.enName;
+          const art = /^[aeiou]/i.test(phrase) ? 'an' : 'a';
+          line = `I caught ${art} ${phrase}!`;
+        }
+        if (isRecord) line += ' Bigger than before!';
+        return line;
+      }
+
       function completeFish3DCatch() {
         const f = fish3D.fish;
         const fs = getFarmState();
@@ -27452,7 +27485,10 @@
         if ($('f25-fish-res-icon')) $('f25-fish-res-icon').textContent = f.icon;
         if ($('f25-fish-res-name')) $('f25-fish-res-name').textContent = f.enName;
         if ($('f25-fish-res-en')) $('f25-fish-res-en').textContent = 'Listen';
+        const catchLine = buildFishCatchSentence(f, cm, isCrown, isRecord);
+        fish3D.lastCatchLine = catchLine;
         if ($('f25-fish-res-size')) $('f25-fish-res-size').textContent = `📏 ${cm} cm`;
+        if ($('f25-fish-res-line')) $('f25-fish-res-line').textContent = `“${catchLine}”`;
         if ($('f25-fish-res-perk')) {
           $('f25-fish-res-perk').textContent = f.isTreasure
             ? `🪙 なんと ${f.sellPrice} コイン ゲット！！`
@@ -27465,7 +27501,7 @@
         if (f.rarity >= 2 && typeof confetti === 'function') {
           try { confetti({ particleCount: 45, spread: 65, origin: { y: 0.45 } }); } catch (_) {}
         }
-        if (typeof speakEnglish === 'function') speakEnglish(f.enLine || f.enName);
+        if (typeof speakEnglish === 'function') speakEnglish(catchLine);
         renderFarmHeaderAndCompanions();
         updateF25FishDexBtn();
       }
@@ -27476,7 +27512,8 @@
           startFish3DCast();
         } else if (fish3D.phase === 'waiting' || fish3D.phase === 'approaching' || fish3D.phase === 'nibbling') {
           // Impatient early pull spooks the fish!
-          failFish3D('💦 あっ！早すぎた！本食い（❗）まで待とう！', true);
+          speakFishCallout('Too early!', 0.96);
+          failFish3D('💦 "Too early!" 本食い（❗）まで待とう！', true);
         } else if (fish3D.phase === 'biting') {
           fish3dAlert.visible = false;
           const fs = getFarmState();
@@ -27610,7 +27647,7 @@
       if (f25FishResSpeak) {
         f25FishResSpeak.addEventListener('click', (ev) => {
           ev.stopPropagation();
-          if (fish3D.lastCaughtFish && typeof speakEnglish === 'function') speakEnglish(fish3D.lastCaughtFish.enName);
+          if (fish3D.lastCaughtFish && typeof speakEnglish === 'function') speakEnglish(fish3D.lastCatchLine || fish3D.lastCaughtFish.enName);
         });
       }
 
@@ -31762,7 +31799,8 @@
                 fish3D.pullsLeft = fish3D.fish.pulls;
                 fish3D.phase = 'waiting';
                 fish3D.phaseTimer = 0.9 + Math.random() * 1.1;
-                if (f25FishStatus) f25FishStatus.textContent = '🐟 あっ…！スルーして通り過ぎちゃった…';
+                speakFishCallout('Oh, it swam away!', 0.92);
+                if (f25FishStatus) f25FishStatus.textContent = '🐟 "Oh, it swam away!"（通り過ぎちゃった…）';
               } else {
                 // Reached bobber -> start nibbling feints!
                 fish3D.phase = 'nibbling';
@@ -31898,7 +31936,9 @@
                 fish3dBobber.position.y = fish3D.bobberY;
                 spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 1.8, 0.7);
                 playSfx('tap');
-                if (f25FishStatus) f25FishStatus.textContent = '💧 ツン…！（まだフェイント！本食いを待って！）';
+                const waitCall = Math.random() < 0.5 ? 'Wait...' : 'Not yet!';
+                speakFishCallout(waitCall, 0.96);
+                if (f25FishStatus) f25FishStatus.textContent = `💧 ツン…！"${waitCall}"（まだ待って！）`;
                 fish3D.phaseTimer = 0.75 + Math.random() * 0.85;
               } else {
                 // REAL BITE ("パクッ！")
@@ -31914,7 +31954,9 @@
                 spawnSeaSplash(fish3D.bobberX, fish3D.bobberZ, 14, 1.35);
                 spawnSeaRipple(fish3D.bobberX, fish3D.bobberZ, 3.8, 1.0);
                 playSfx('quiz_correct');
-                if (f25FishStatus) f25FishStatus.textContent = '❗ パクッ！！いまタップして引っ掛けろ！！';
+                const nowCall = Math.random() < 0.5 ? 'Now!' : 'Pull!';
+                speakFishCallout(nowCall, 1.04);
+                if (f25FishStatus) f25FishStatus.textContent = `❗ パクッ！！"${nowCall}" いまタップ！！`;
                 setF25FishBtn('⚡ ひっかける！！', 'bite');
               }
             }
@@ -31924,7 +31966,8 @@
             const pulseA = 1.35 + Math.sin(t * 16) * 0.22;
             fish3dAlert.scale.set(pulseA, pulseA, 1);
             if (fish3D.phaseTimer <= 0) {
-              failFish3D('💦 あっ…！タイミングが遅れて逃げられちゃった！', true);
+              speakFishCallout('Too late!', 0.96);
+              failFish3D('💦 "Too late!" タイミングが遅れて逃げられちゃった！', true);
             }
           } else if (fish3D.phase === 'snapped') {
             fish3D.phaseTimer -= dtSec;
