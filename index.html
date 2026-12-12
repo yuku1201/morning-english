@@ -3586,7 +3586,6 @@
               <div class="flex items-center justify-between gap-1.5">
                 <p id="farm-seed-guide" class="text-[11px] font-black text-[#6B4423] truncate flex-1 min-w-0">🌱 Seeds</p>
                 <button id="btn-farm-decor-mode" type="button" class="hidden relative px-2.5 py-0.5 rounded-full bg-rose-100 hover:bg-rose-200 border border-rose-300 text-[10px] font-black text-rose-900 active:scale-95 transition whitespace-nowrap shadow-sm">🎨 Decor</button>
-                <button id="btn-farm-debug-fish" type="button" class="px-2.5 py-0.5 rounded-full bg-gradient-to-b from-sky-300 to-sky-400 border border-sky-200 border-b-2 border-b-sky-600 text-[10px] font-black text-sky-950 active:scale-95 transition whitespace-nowrap shadow-sm">🎣 テスト釣り</button>
                 <button id="btn-farm-debug-next-day" type="button" class="px-2.5 py-0.5 rounded-full bg-gradient-to-b from-amber-300 to-amber-400 border border-amber-200 border-b-2 border-b-amber-600 text-[10px] font-black text-amber-950 active:scale-95 transition whitespace-nowrap shadow-sm">⏩ +1 Day (Test)</button>
               </div>
               <div id="farm-seed-tray" class="flex gap-1.5 overflow-x-auto pb-0.5"></div>
@@ -3677,7 +3676,7 @@
             <div class="rounded-2xl bg-gradient-to-b from-[#F7EBD0] to-[#EFE0BE] border-2 border-[#CFA86E] px-3.5 py-2.5 shadow-[inset_0_1px_0_rgba(255,253,246,0.85)] flex items-center justify-between gap-2">
               <div class="min-w-0 space-y-0.5">
                 <p class="text-[13px] font-black text-[#4E2E14] tracking-tight">🐾 なかよしノート</p>
-                <p class="text-[10.5px] font-bold text-[#7A5430] leading-snug">100(MAX)になると 島でおみやげを拾ってきてくれるよ</p>
+                <p class="text-[10.5px] font-bold text-[#7A5430] leading-snug">100(MAX)になると いいことがあるかも…？</p>
               </div>
               <span id="farm-friends-max-pill" class="px-2.5 py-1 rounded-full bg-gradient-to-b from-[#FCD34D] to-[#F59E0B] border border-[#FFFDF6] text-[#4A2606] text-[10.5px] font-black shadow-sm whitespace-nowrap shrink-0">👑 0 / 1 MAX</span>
             </div>
@@ -19082,6 +19081,8 @@
       function updateFarmBgmButtonUI() {
         const btn = $('btn-farm-bgm');
         if (!btn) return;
+        btn.className = 'hidden';
+        return;
         const fs = typeof getFarmState === 'function' ? getFarmState() : null;
         const muted = Boolean(fs && fs.bgmMuted);
         btn.textContent = muted ? '🔇' : '🎵';
@@ -21249,21 +21250,7 @@
                 </div>
               </div>
             </div>
-            <div class="grid grid-cols-2 gap-1.5 text-[10.5px] font-black">
-              <div class="px-2.5 py-1 rounded-xl border text-center ${petted ? 'bg-[#E7F6EC] border-[#86C99E] text-[#1E6338]' : 'bg-[#FFFDF8]/80 border-[#E2CFA8] text-[#8E704D]'}">
-                ✋ なでなで ${petted ? '✓' : 'まだ'}
-              </div>
-              <div class="px-2.5 py-1 rounded-xl border text-center ${fed ? 'bg-[#E7F6EC] border-[#86C99E] text-[#1E6338]' : 'bg-[#FFFDF8]/80 border-[#E2CFA8] text-[#8E704D]'}">
-                🍽️ ごはん ${fed ? '✓' : 'まだ'}
-              </div>
-            </div>
-            ${req && !fed ? `
-              <button type="button" class="farm-friend-req-btn w-full px-3 py-1.5 rounded-xl bg-[#FFFDF8] hover:bg-[#FFF8E8] border border-dashed border-[#CFA86E] flex items-center justify-between gap-2 text-left active:scale-[0.98] transition">
-                <span class="text-[11px] font-black text-[#4E2E14] truncate">${req.icon} "${req.en}"</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#E8F4FD] border border-[#B3D8F5] text-[#155A8A] text-[9.5px] font-black shrink-0">🔊 きく</span>
-              </button>
-            ` : ''}
-            ${gift ? `<button type="button" class="farm-friend-gift-btn w-full py-2.5 rounded-xl bg-gradient-to-b from-[#FBBF24] to-[#EA580C] text-white text-xs font-black shadow-md border border-[#FEF3C7] border-b-[3px] border-b-[#9A3412] active:translate-y-[1px] transition">🎁 おみやげをもらう！（${gift.icon}）</button>` : (isMax ? '<p class="text-[10.5px] font-extrabold text-[#8A5210] bg-[#FEF3C7]/85 border border-[#F5D08A] rounded-xl px-2.5 py-1.5 text-center">✨ なかよしMAX！島でおみやげを探してるよ</p>' : '')}
+            ${gift ? `<button type="button" class="farm-friend-gift-btn w-full py-2.5 rounded-xl bg-gradient-to-b from-[#FBBF24] to-[#EA580C] text-white text-xs font-black shadow-md border border-[#FEF3C7] border-b-[3px] border-b-[#9A3412] active:translate-y-[1px] transition">🎁 おみやげをもらう！（${gift.icon}）</button>` : ''}
           `;
 
           const reqBtn = card.querySelector('.farm-friend-req-btn');
@@ -21308,11 +21295,18 @@
         }
         const prevHearts = fs.friendship;
         fs.pettedDates[compId] = today;
-        addCompanionFriendship(fs, compId, 1);
+        const petRes = addCompanionFriendship(fs, compId, 1);
         saveState();
         playFarmSfx('pet');
         const milestoneMsg = checkFarmFriendshipMilestones(prevHearts, fs.friendship, compName);
-        if (!milestoneMsg && req && !fedToday) {
+        if (petRes && petRes.hitMaxNow) {
+          const maxMsg = `👑 ${compName}と なかよしMAX（100）になったよ！これからも ずっと いっしょだね！`;
+          setFarmBubble(maxMsg);
+          if (typeof confetti === 'function') {
+            try { confetti({ particleCount: 65, spread: 70, origin: { y: 0.5 } }); } catch (_) {}
+          }
+          if (typeof speakEnglish === 'function') speakEnglish('Best friends forever!');
+        } else if (!milestoneMsg && req && !fedToday) {
           setFarmBubble(`🩷 ${compName}「${req.en}」${req.icon} ❤️+1`);
           if (typeof speakEnglish === 'function') speakEnglish(req.en);
         } else {
@@ -23378,6 +23372,13 @@
         const cfRes = addCompanionFriendship(fs, comp.id, totalHearts);
         saveState();
         const milestoneInfo = checkFarmFriendshipMilestoneInfo(prevHearts, fs.friendship, comp.name);
+        if (cfRes && cfRes.hitMaxNow) {
+          const maxMsg = `👑 ${comp.name}と なかよしMAX（100）になったよ！これからも ずっと いっしょだね！`;
+          milestoneInfo.msg = milestoneInfo.msg ? `${maxMsg} ／ ${milestoneInfo.msg}` : maxMsg;
+          if (typeof confetti === 'function') {
+            try { confetti({ particleCount: 70, spread: 75, origin: { y: 0.45 } }); } catch (_) {}
+          }
+        }
         const serveText = milestoneInfo.msg || (isSuperHappy
           ? `🌟 リクエスト大せいこう！${comp.name}が『${dish.name}』にとびあがって大よろこび！（💖 +${totalHearts}）`
           : `${comp.name}が『${dish.name}』を ぱくぱく！「おいしい〜！」（❤️ +${totalHearts}）`);
@@ -24169,11 +24170,6 @@
         }
       }
 
-      if ($('btn-farm-debug-fish')) {
-        $('btn-farm-debug-fish').addEventListener('click', () => {
-          openFarmFishingModal(true);
-        });
-      }
       if ($('btn-close-farm-fishing')) {
         $('btn-close-farm-fishing').addEventListener('click', closeFarmFishingModal);
       }
@@ -30763,16 +30759,22 @@
           } else if (bag.clover > 0) {
             const fs = ensureTodaySecretsState();
             fs.foundSecrets25d.clovers = Math.max(0, (fs.foundSecrets25d.clovers || 0) - 1);
-            if (typeof addCompanionFriendship === 'function') addCompanionFriendship(fs, matched.id, 3);
-            else fs.friendship = (fs.friendship || 0) + 3;
+            const clRes = (typeof addCompanionFriendship === 'function')
+              ? addCompanionFriendship(fs, matched.id, 3)
+              : ((fs.friendship = (fs.friendship || 0) + 3), { hitMaxNow: false });
             saveState();
             updateBagUI();
             if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
             c.joyTimer = 110;
             spawnHeartBurst(c.x, getTerrainY(c.x, c.z), c.z);
             playChime([523, 659, 784, 1046, 1318]);
-            if (typeof speakEnglish === 'function') speakEnglish('Thank you! Lucky clover!');
-            const gMsg = `💖 ${matched.name || c.name}に クローバーを あげたよ！なかよし ＋3❤️`;
+            if (clRes && clRes.hitMaxNow && typeof confetti === 'function') {
+              try { confetti({ particleCount: 65, spread: 70, origin: { y: 0.5 } }); } catch (_) {}
+            }
+            if (typeof speakEnglish === 'function') speakEnglish(clRes && clRes.hitMaxNow ? 'Best friends forever!' : 'Thank you! Lucky clover!');
+            const gMsg = (clRes && clRes.hitMaxNow)
+              ? `👑 ${matched.name || c.name}と なかよしMAX（100）になったよ！`
+              : `💖 ${matched.name || c.name}に クローバーを あげたよ！なかよし ＋3❤️`;
             show25DToast(gMsg);
             if (typeof setFarmBubble === 'function') setFarmBubble(gMsg);
           } else {
