@@ -619,6 +619,57 @@
       }
       .farm-dine-super { animation: farmSuperJump 0.72s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom center; }
       .farm-confetti-drop { animation: farmConfettiDrop 1.45s linear infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes farmDarkShake {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        12% { transform: translate(-9px, 5px) rotate(-2.2deg); }
+        25% { transform: translate(9px, -5px) rotate(2.2deg); }
+        38% { transform: translate(-7px, -4px) rotate(-1.6deg); }
+        52% { transform: translate(7px, 4px) rotate(1.6deg); }
+        68% { transform: translate(-4px, 2px) rotate(-0.8deg); }
+        84% { transform: translate(3px, -2px) rotate(0.5deg); }
+      }
+      @keyframes farmDarkSmokeRise {
+        0% { transform: translate(0px, 18px) scale(0.45); opacity: 0; }
+        22% { opacity: 0.92; }
+        70% { opacity: 0.65; }
+        100% { transform: translate(var(--sx, 0px), -72px) scale(1.65); opacity: 0; }
+      }
+      @keyframes farmDarkPulse {
+        0%, 100% { transform: scale(1) rotate(-3deg); filter: drop-shadow(0 0 12px rgba(168,85,247,0.9)); }
+        50% { transform: scale(1.09) rotate(3deg); filter: drop-shadow(0 0 24px rgba(192,132,252,1)); }
+      }
+      @keyframes farmMiracleFlash {
+        0% { box-shadow: 0 0 0 0 rgba(251,191,36,0.95), inset 0 0 60px rgba(254,240,138,0.95); }
+        50% { box-shadow: 0 0 42px 12px rgba(251,191,36,0.75), inset 0 0 36px rgba(254,240,138,0.65); }
+        100% { box-shadow: 0 20px 50px rgba(45,28,12,0.45); }
+      }
+      @keyframes farmDineShiver {
+        0%, 100% { transform: translateX(0px); }
+        25% { transform: translateX(-2.2px) rotate(-1.5deg); }
+        75% { transform: translateX(2.2px) rotate(1.5deg); }
+      }
+      @keyframes farmDineFaint {
+        0% { transform: translateY(0) rotate(0deg) scale(1); }
+        22% { transform: translateY(-10px) rotate(-10deg) scale(1.06, 0.94); }
+        55% { transform: translateY(5px) rotate(14deg) scale(0.95, 1.04); }
+        78% { transform: translateY(3px) rotate(10deg) scale(0.97, 1.02); }
+        100% { transform: translateY(6px) rotate(15deg) scale(0.96); }
+      }
+      @keyframes farmOrbitDizzy {
+        0% { transform: translateX(-14px) translateY(0px) scale(0.85); }
+        25% { transform: translateX(0px) translateY(-5px) scale(1.1); }
+        50% { transform: translateX(14px) translateY(0px) scale(0.85); }
+        75% { transform: translateX(0px) translateY(4px) scale(0.75); }
+        100% { transform: translateX(-14px) translateY(0px) scale(0.85); }
+      }
+      .farm-dark-shake { animation: farmDarkShake 0.56s ease-out; }
+      .farm-dark-smoke-puff { animation: farmDarkSmokeRise 1.65s ease-out infinite; }
+      .farm-dark-icon-pulse { animation: farmDarkPulse 1.15s ease-in-out infinite; }
+      .farm-miracle-flash { animation: farmMiracleFlash 0.85s ease-out; }
+      .farm-dine-shiver { animation: farmDineShiver 0.16s linear infinite; transform-box: fill-box; transform-origin: bottom center; }
+      .farm-dine-faint { animation: farmDineFaint 0.95s ease-out forwards; transform-box: fill-box; transform-origin: bottom center; }
+      .farm-dine-pale { filter: hue-rotate(175deg) saturate(0.72) brightness(0.96); }
+      .farm-orbit-dizzy { animation: farmOrbitDizzy 1.1s linear infinite; }
     @keyframes farm-butterfly-a {
       0%, 100% { transform: translate(0px, 0px) scale(1); }
       25% { transform: translate(8px, -7px) scale(0.92, 1.05); }
@@ -19206,6 +19257,33 @@
             [392, 493.88, 587.33, 783.99].forEach((f, i) => {
               tone(f, now + i * 0.065, 0.18, 'triangle', 0.10, null, 2400);
             });
+          } else if (type === 'dark_boom') {
+            // Comical pot explosion ("Boff!!") + goofy sad trombone descend
+            noise(0.36, 'lowpass', 720, 120, 0.28, now);
+            tone(135, now, 0.28, 'sawtooth', 0.18, 42, 480);
+            tone(293.66, now + 0.28, 0.22, 'sawtooth', 0.12, 277.18, 1200);
+            tone(261.63, now + 0.50, 0.22, 'sawtooth', 0.12, 246.94, 1100);
+            tone(233.08, now + 0.72, 0.44, 'sawtooth', 0.13, 174.61, 950);
+          } else if (type === 'miracle_fanfare') {
+            // Sparkling arpeggio + heroic celebratory chord
+            const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5, 1567.98];
+            notes.forEach((f, i) => {
+              tone(f, now + i * 0.055, 0.28, 'triangle', 0.13, null, 4200);
+            });
+            [523.25, 659.25, 783.99, 1046.5].forEach((f) => {
+              tone(f, now + 0.36, 0.52, 'sine', 0.10, null, 3800);
+            });
+          } else if (type === 'dark_tense') {
+            // Nervous low timpani thumps
+            tone(110, now, 0.14, 'triangle', 0.14, 92, 500);
+            tone(104, now + 0.26, 0.14, 'triangle', 0.14, 88, 500);
+          } else if (type === 'dark_gag') {
+            // Cartoon dizzy KO! Crash + wobbly pitch spiral
+            noise(0.24, 'bandpass', 900, 220, 0.22, now);
+            tone(220, now, 0.18, 'sawtooth', 0.16, 75, 900);
+            [620, 490, 580, 420, 510, 310].forEach((f, i) => {
+              tone(f, now + 0.16 + i * 0.07, 0.10, 'sine', 0.11, f * 0.88, 2200);
+            });
           } else {
             playSfx('tap');
           }
@@ -20216,7 +20294,9 @@
       function getFarmProgressStage(fsObj) {
         const fs = fsObj || getFarmState();
         const found = Array.isArray(fs.discoveredRecipes) ? fs.discoveredRecipes : [];
-        const stage1Clear = FARM_STAGE1_RECIPE_IDS.every((id) => found.includes(id));
+        const legacyStage1Ids = ['miso_onigiri', 'tofu_nabe', 'veggie_soup', 'onion_rice'];
+        const stage1Clear = FARM_STAGE1_RECIPE_IDS.every((id) => found.includes(id))
+          || legacyStage1Ids.every((id) => found.includes(id));
         if (!stage1Clear) return 1;
         const hasPig = isFarmLivestockUnlocked(FARM_LIVESTOCK[2], fs);
         if (hasPig) return 5;
@@ -20300,8 +20380,13 @@
       }
 
       function getDishFriendshipGain(dish, isRequestMatch) {
+        if (dish && dish.isDarkMatter) {
+          return typeof dish.customHearts === 'number' ? dish.customHearts : -2;
+        }
         const rec = dish && dish.recipeId ? FARM_RECIPES.find((r) => r.id === dish.recipeId) : null;
-        if (!rec) return 6;
+        if (!rec) {
+          return typeof dish.customHearts === 'number' ? dish.customHearts : 4;
+        }
         const diff = getFarmRecipeDifficulty(rec);
         const baseMap = { 1: 8, 2: 11, 3: 14, 4: 18 };
         const base = baseMap[diff] || 8;
@@ -21131,11 +21216,12 @@
         const fs = fsObj || getFarmState();
         if (!fs.companionFriendship || typeof fs.companionFriendship !== 'object') fs.companionFriendship = {};
         if (!fs.companionGifts || typeof fs.companionGifts !== 'object') fs.companionGifts = {};
+        const d = Math.trunc(Number(delta || 0));
         const prev = getCompanionFriendship(fs, compId);
-        const next = Math.min(FARM_FRIENDSHIP_MAX, prev + Math.max(0, Math.floor(delta || 0)));
+        const next = Math.max(0, Math.min(FARM_FRIENDSHIP_MAX, prev + d));
         fs.companionFriendship[compId] = next;
-        fs.friendship = (fs.friendship || 0) + Math.max(0, Math.floor(delta || 0));
-        const hitMaxNow = (prev < FARM_FRIENDSHIP_MAX && next >= FARM_FRIENDSHIP_MAX);
+        fs.friendship = Math.max(0, (fs.friendship || 0) + d);
+        const hitMaxNow = (d > 0 && prev < FARM_FRIENDSHIP_MAX && next >= FARM_FRIENDSHIP_MAX);
         if (hitMaxNow && !fs.companionGifts[compId]) {
           const today = getTodayKey();
           const waitDays = 7 + Math.floor(Math.random() * 8); // 7-14 days
@@ -22829,12 +22915,18 @@
       function buildDiningSeatedCharacterSvg(charInfo, x, y, phase, isMain, isSuperHappy = false) {
         const ink = '#543A24';
         const isExcited = phase === 'excited';
-        const isEating = phase === 'eating';
-        const animCls = isExcited
-          ? 'farm-dine-excited'
-          : isMain
-            ? (phase === 'happy' ? (isSuperHappy ? 'farm-dine-super' : 'farm-dine-happy') : 'farm-dine-chew')
-            : (phase === 'happy' ? (isSuperHappy ? 'farm-dine-happy' : 'farm-dine-chew') : '');
+        const isEating = phase === 'eating' || phase === 'dark_eating';
+        const isDarkNervous = phase === 'dark_nervous';
+        const isDarkGag = phase === 'dark_gag';
+        const animCls = isDarkGag
+          ? (isMain ? 'farm-dine-faint farm-dine-pale' : 'farm-dine-shiver')
+          : isDarkNervous
+            ? 'farm-dine-shiver'
+            : isExcited
+              ? 'farm-dine-excited'
+              : isMain
+                ? (phase === 'happy' ? (isSuperHappy ? 'farm-dine-super' : 'farm-dine-happy') : 'farm-dine-chew')
+                : (phase === 'happy' ? (isSuperHappy ? 'farm-dine-happy' : 'farm-dine-chew') : '');
         const happyEyes = phase === 'happy';
 
         // Real hand-painted wooden chairs are rendered natively by the watercolor cottage background!
@@ -23119,6 +23211,7 @@
         if (!svg) return;
         const ink = '#543A24';
         const superNow = phase === 'happy' && isSuperHappy;
+        const isDarkPhase = phase === 'dark_nervous' || phase === 'dark_eating' || phase === 'dark_gag';
 
         const keigoSeat = buildDiningSeatedCharacterSvg({ kind: 'keigo', name: 'けいご' }, 112, 121, phase, false, isSuperHappy);
         const mainSeat = buildDiningSeatedCharacterSvg(mainComp, 180, 118, phase, true, isSuperHappy);
@@ -23170,7 +23263,29 @@
           </g>
         ` : '';
 
-        const steamFx = (phase === 'excited' || phase === 'eating') ? `
+        const steamFx = isDarkPhase ? `
+          <g class="pointer-events-none">
+            <rect x="0" y="0" width="360" height="202.5" fill="${phase === 'dark_gag' ? 'rgba(88,28,135,0.28)' : 'rgba(88,28,135,0.16)'}" />
+            <circle cx="166" cy="146" r="10" fill="rgba(168,85,247,0.55)" class="farm-dine-steam" style="animation-delay:0s" />
+            <circle cx="180" cy="142" r="13" fill="rgba(147,51,234,0.58)" class="farm-dine-steam" style="animation-delay:0.35s" />
+            <circle cx="194" cy="146" r="10" fill="rgba(192,132,252,0.52)" class="farm-dine-steam" style="animation-delay:0.7s" />
+            <text x="166" y="138" font-size="13" class="farm-dine-heart" style="animation-delay:0.1s">💜</text>
+            <text x="192" y="136" font-size="12" class="farm-dine-heart" style="animation-delay:0.5s">💀</text>
+            ${phase === 'dark_nervous' ? `
+              <text x="128" y="96" font-size="15" class="farm-sparkle-pulse">💦</text>
+              <text x="200" y="88" font-size="16" class="farm-sparkle-pulse" style="animation-delay:0.15s">💦</text>
+              <text x="262" y="96" font-size="15" class="farm-sparkle-pulse" style="animation-delay:0.3s">💦</text>
+            ` : ''}
+            ${phase === 'dark_gag' ? `
+              <text x="174" y="68" font-size="18" class="farm-orbit-dizzy">🌀</text>
+              <text x="180" y="64" font-size="16" class="farm-orbit-dizzy" style="animation-delay:0.55s">💫</text>
+              <text x="148" y="86" font-size="20" class="farm-dine-heart">💀</text>
+              <text x="206" y="86" font-size="20" class="farm-dine-heart" style="animation-delay:0.25s">😵</text>
+              <text x="98" y="94" font-size="18" class="farm-sparkle-pulse">😱</text>
+              <text x="256" y="94" font-size="18" class="farm-sparkle-pulse" style="animation-delay:0.2s">😱</text>
+            ` : ''}
+          </g>
+        ` : (phase === 'excited' || phase === 'eating') ? `
           <g class="pointer-events-none" stroke="#FFFDF7" stroke-width="2.4" stroke-linecap="round" fill="none">
             <path d="M168,158 Q164,148 169,140" class="farm-dine-steam" style="animation-delay:0s" />
             <path d="M180,154 Q185,144 180,136" class="farm-dine-steam" style="animation-delay:0.35s" />
@@ -23216,7 +23331,9 @@
           <ellipse cx="180" cy="150" rx="27" ry="9" fill="${phase === 'happy' ? '#F8FAFC' : '#FEF9E7'}" stroke="${phase === 'happy' ? '#E2E8F0' : '#F6D78B'}" stroke-width="1" />
           ${phase === 'happy'
             ? `<text x="163" y="152" text-anchor="middle" font-size="12">✨</text><text x="197" y="150" text-anchor="middle" font-size="12">✨</text><text x="180" y="155" text-anchor="middle" font-size="10" font-weight="900" fill="#059669">ペロリ！</text>`
-            : `<text x="180" y="156" text-anchor="middle" font-size="32">${dish.icon}</text>`}
+            : phase === 'dark_gag'
+              ? `<text x="170" y="155" text-anchor="middle" font-size="22">${dish.icon}</text><text x="196" y="154" text-anchor="middle" font-size="10" font-weight="900" fill="#7e22ce">ムリ〜!</text>`
+              : `<text x="180" y="156" text-anchor="middle" font-size="32">${dish.icon}</text>`}
 
           ${steamFx}
           ${excitedFx}
@@ -23293,25 +23410,34 @@
         const allComps = getFarmCompanionsList();
         const otherComp = allComps.find((c) => c.id !== mainComp.id) || null;
 
-        const heartsGained = totalHearts || dish.hearts;
+        const isDark = Boolean(dish && dish.isDarkMatter) || totalHearts < 0;
+        const heartsGained = (typeof totalHearts === 'number') ? totalHearts : dish.hearts;
         if ($('farm-dining-header')) {
-          $('farm-dining-header').textContent = isSuperHappy
-            ? '🌟 リクエスト大せいこう！！'
-            : '🍽️ みんなで もぐもぐタイム！';
+          $('farm-dining-header').textContent = isDark
+            ? '💀 勇気を出して…実食タイム！'
+            : isSuperHappy
+              ? '🌟 リクエスト大せいこう！！'
+              : '🍽️ みんなで もぐもぐタイム！';
         }
         if ($('farm-dining-heart-badge')) {
-          $('farm-dining-heart-badge').textContent = isSuperHappy ? `💖 +${heartsGained} ボーナス!` : `❤️ +${heartsGained}`;
+          $('farm-dining-heart-badge').textContent = isDark
+            ? `💔 ${heartsGained}`
+            : (isSuperHappy ? `💖 +${heartsGained} ボーナス!` : `❤️ +${heartsGained}`);
         }
         if ($('farm-dining-dish-title')) $('farm-dining-dish-title').textContent = `${dish.icon} ${dish.name}`;
         if ($('farm-dining-speech-text')) {
-          $('farm-dining-speech-text').textContent = isSuperHappy
-            ? '🤩 わぁー!! これ食べたかったんだ!!'
-            : '🤩 わぁ〜！おいしそう！！';
+          $('farm-dining-speech-text').textContent = isDark
+            ? '😰 な、なんか紫のケムリが出てるよ…'
+            : isSuperHappy
+              ? '🤩 わぁー!! これ食べたかったんだ!!'
+              : '🤩 わぁ〜！おいしそう！！';
         }
         if ($('farm-dining-reaction')) {
-          $('farm-dining-reaction').textContent = isSuperHappy
-            ? `🌟 英語リクエスト大あたり！${mainComp.name}の目がキラキラ輝いているよ！`
-            : `${mainComp.name}たちが 目をキラキラさせて ワクワクしているよ！`;
+          $('farm-dining-reaction').textContent = isDark
+            ? `${mainComp.name}が おそるおそる 見つめているよ…！`
+            : isSuperHappy
+              ? `🌟 英語リクエスト大あたり！${mainComp.name}の目がキラキラ輝いているよ！`
+              : `${mainComp.name}たちが 目をキラキラさせて ワクワクしているよ！`;
         }
 
         const msBox = $('farm-dining-milestone');
@@ -23320,42 +23446,58 @@
           msBox.innerHTML = '';
         }
 
-        renderFarmDiningSvg(mainComp, otherComp, dish, 'excited', isSuperHappy);
+        renderFarmDiningSvg(mainComp, otherComp, dish, isDark ? 'dark_nervous' : 'excited', isSuperHappy);
         modal.classList.remove('hidden');
 
         playSfx('page_open');
         if (typeof speakEnglish === 'function') {
-          speakEnglish(isSuperHappy ? 'Wow! My favorite!' : 'Wow! Looks yummy!');
+          speakEnglish(isDark ? 'Uh oh... what is this?' : (isSuperHappy ? 'Wow! My favorite!' : 'Wow! Looks yummy!'));
         }
 
         farmDiningTimers.push(setTimeout(() => {
-          renderFarmDiningSvg(mainComp, otherComp, dish, 'eating', isSuperHappy);
-          if ($('farm-dining-speech-text')) $('farm-dining-speech-text').textContent = '😋 もぐもぐ… ぱくぱく…';
-          if ($('farm-dining-reaction')) $('farm-dining-reaction').textContent = `${mainComp.name}が うれしそうに 食べているよ！`;
-          playSfx('tap');
+          renderFarmDiningSvg(mainComp, otherComp, dish, isDark ? 'dark_eating' : 'eating', isSuperHappy);
+          if ($('farm-dining-speech-text')) $('farm-dining-speech-text').textContent = isDark ? '🤢 ごくり…（おそるおそる）' : '😋 もぐもぐ… ぱくぱく…';
+          if ($('farm-dining-reaction')) $('farm-dining-reaction').textContent = isDark ? `${mainComp.name}が 勇気を出して ひとくち食べたよ…！` : `${mainComp.name}が うれしそうに 食べているよ！`;
+          if (isDark) playFarmSfx('dark_tense'); else playSfx('tap');
         }, 1750));
-        farmDiningTimers.push(setTimeout(() => { playSfx('tap'); }, 2350));
-        farmDiningTimers.push(setTimeout(() => { playSfx('tap'); }, 2950));
-        farmDiningTimers.push(setTimeout(() => { playSfx('tap'); }, 3550));
+        farmDiningTimers.push(setTimeout(() => { if (!isDark) playSfx('tap'); }, 2350));
+        farmDiningTimers.push(setTimeout(() => { if (isDark) playFarmSfx('dark_tense'); else playSfx('tap'); }, 2950));
+        farmDiningTimers.push(setTimeout(() => { if (!isDark) playSfx('tap'); }, 3550));
 
         farmDiningTimers.push(setTimeout(() => {
-          renderFarmDiningSvg(mainComp, otherComp, dish, 'happy', isSuperHappy);
-          playSfx('clear');
-          if (isSuperHappy) {
-            farmDiningTimers.push(setTimeout(() => playSfx('quiz_correct'), 280));
+          renderFarmDiningSvg(mainComp, otherComp, dish, isDark ? 'dark_gag' : 'happy', isSuperHappy);
+          const dineCard = modal.firstElementChild;
+          if (isDark) {
+            if (dineCard) {
+              dineCard.classList.remove('farm-dark-shake');
+              void dineCard.offsetWidth;
+              dineCard.classList.add('farm-dark-shake');
+            }
+            playFarmSfx('dark_gag');
+          } else if (isSuperHappy || (dish && dish.isMiracle)) {
+            playFarmSfx('miracle_fanfare');
+            if (typeof confetti === 'function') {
+              try { confetti({ particleCount: 70, spread: 75, origin: { y: 0.45 } }); } catch (_) {}
+            }
+          } else {
+            playSfx('clear');
           }
           if ($('farm-dining-speech-text')) {
-            $('farm-dining-speech-text').textContent = isSuperHappy
-              ? '🤩 AMAZING!! だいすき〜!! ありがとう!!'
-              : '😍 Yummy!! ペロリと完食〜！';
+            $('farm-dining-speech-text').textContent = isDark
+              ? '😵 ブフォッ！！マズすぎ〜！！'
+              : isSuperHappy
+                ? '🤩 AMAZING!! だいすき〜!! ありがとう!!'
+                : '😍 Yummy!! ペロリと完食〜！';
           }
           if ($('farm-dining-reaction')) {
-            $('farm-dining-reaction').textContent = isSuperHappy
-              ? `${mainComp.name}が とびあがって大よろこび！ 💖+${heartsGained}`
-              : `${mainComp.name}が 大よろこび！ なかよし ❤️+${heartsGained}`;
+            $('farm-dining-reaction').textContent = isDark
+              ? `${mainComp.name}が 真っ青になってフラフラしてるよ！ なかよし 💔${heartsGained}`
+              : isSuperHappy
+                ? `${mainComp.name}が とびあがって大よろこび！ 💖+${heartsGained}`
+                : `${mainComp.name}が 大よろこび！ なかよし ❤️+${heartsGained}`;
           }
           if (typeof speakEnglish === 'function') {
-            speakEnglish(isSuperHappy ? 'Wow! Amazing! This is my favorite! Thank you so much!' : 'Yummy! Thank you!');
+            speakEnglish(isDark ? 'Whoa! Yuck! Too weird!' : (isSuperHappy ? 'Wow! Amazing! This is my favorite! Thank you so much!' : 'Yummy! Thank you!'));
           }
           if (msBox && milestoneInfo && milestoneInfo.msg) {
             if (milestoneInfo.type === 'animal' && milestoneInfo.animal) {
@@ -23417,14 +23559,15 @@
           return;
         }
         const dish = fs.cookedDishes.splice(dishIdx, 1)[0];
+        const isDark = Boolean(dish.isDarkMatter);
         const req = getCompanionDailyRequest(comp.id);
-        const isSuperHappy = doesDishMatchRequest(dish, req);
+        const isSuperHappy = !isDark && doesDishMatchRequest(dish, req);
         const totalHearts = getDishFriendshipGain(dish, isSuperHappy);
         const prevHearts = fs.friendship;
         fs.fedCompanionDates[comp.id] = today;
         const cfRes = addCompanionFriendship(fs, comp.id, totalHearts);
         saveState();
-        const milestoneInfo = checkFarmFriendshipMilestoneInfo(prevHearts, fs.friendship, comp.name);
+        const milestoneInfo = isDark ? { msg: '' } : checkFarmFriendshipMilestoneInfo(prevHearts, fs.friendship, comp.name);
         if (cfRes && cfRes.hitMaxNow) {
           const maxMsg = `👑 ${comp.name}と なかよしMAX（100）になったよ！これからも ずっと いっしょだね！`;
           milestoneInfo.msg = milestoneInfo.msg ? `${maxMsg} ／ ${milestoneInfo.msg}` : maxMsg;
@@ -23432,9 +23575,11 @@
             try { confetti({ particleCount: 70, spread: 75, origin: { y: 0.45 } }); } catch (_) {}
           }
         }
-        const serveText = milestoneInfo.msg || (isSuperHappy
-          ? `🌟 リクエスト大せいこう！${comp.name}が『${dish.name}』にとびあがって大よろこび！（💖 +${totalHearts}）`
-          : `${comp.name}が『${dish.name}』を ぱくぱく！「おいしい〜！」（❤️ +${totalHearts}）`);
+        const serveText = isDark
+          ? `💀 うわぁっ！${comp.name}が『${dish.name}』を食べて真っ青に！「ブフォッ！！」（💔 ${totalHearts}）`
+          : (milestoneInfo.msg || (isSuperHappy
+            ? `🌟 リクエスト大せいこう！${comp.name}が『${dish.name}』にとびあがって大よろこび！（💖 +${totalHearts}）`
+            : `${comp.name}が『${dish.name}』を ぱくぱく！「おいしい〜！」（❤️ +${totalHearts}）`));
         setFarmBubble(`🍽️ ${serveText}`);
         renderWorldFarm();
         updateHomeFarmBadge();
@@ -23531,32 +23676,52 @@
             trayEl.innerHTML = '';
             const comps = getFarmCompanionsList();
             dishes.forEach((dish, dishIdx) => {
+              const isDark = Boolean(dish.isDarkMatter);
+              const basePts = getDishFriendshipGain(dish, false);
               const card = document.createElement('div');
-              card.className = 'rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-300 p-2.5 space-y-2 shadow-sm';
+              card.className = isDark
+                ? 'rounded-2xl bg-gradient-to-br from-purple-100 via-fuchsia-50 to-slate-100 border-2 border-purple-400 p-2.5 space-y-2 shadow-sm'
+                : 'rounded-2xl bg-gradient-to-br from-amber-50 via-yellow-50 to-emerald-50 border-2 border-amber-300 p-2.5 space-y-2 shadow-sm';
               const compBtnsHtml = comps.map((c, ci) => {
                 const fed = fs.fedCompanionDates[c.id] === today;
                 const req = getCompanionDailyRequest(c.id);
-                const isMatch = !fed && doesDishMatchRequest(dish, req);
+                const isMatch = !isDark && !fed && doesDishMatchRequest(dish, req);
                 const btnStyle = fed
                   ? 'bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed'
-                  : (isMatch
-                      ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-md border-b-2 border-rose-700 ring-2 ring-amber-300'
-                      : 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm border-b-2 border-emerald-700');
-                return `<button type="button" data-dish-idx="${dishIdx}" data-comp-idx="${ci}" ${fed ? 'disabled' : ''} class="farm-serve-comp-btn px-2 py-1.5 rounded-xl text-[10px] font-black transition active:scale-95 flex items-center justify-center gap-1 ${btnStyle}"><span class="shrink-0">${fed ? '😋' : (isMatch ? '🌟' : '🍽️')}</span><span class="truncate">${c.name}</span>${fed ? '<span class="shrink-0 text-[9px]">済</span>' : (isMatch ? '<span class="shrink-0 text-[9px]">大すき!</span>' : '<span class="shrink-0">へ</span>')}</button>`;
+                  : isDark
+                    ? 'bg-purple-700 hover:bg-purple-800 text-purple-50 shadow-sm border-b-2 border-purple-950'
+                    : (isMatch
+                        ? 'bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-md border-b-2 border-rose-700 ring-2 ring-amber-300'
+                        : 'bg-emerald-500 hover:bg-emerald-600 text-white shadow-sm border-b-2 border-emerald-700');
+                return `<button type="button" data-dish-idx="${dishIdx}" data-comp-idx="${ci}" ${fed ? 'disabled' : ''} class="farm-serve-comp-btn px-2 py-1.5 rounded-xl text-[10px] font-black transition active:scale-95 flex items-center justify-center gap-1 ${btnStyle}"><span class="shrink-0">${fed ? '😋' : (isDark ? '💀' : (isMatch ? '🌟' : '🍽️'))}</span><span class="truncate">${c.name}</span>${fed ? '<span class="shrink-0 text-[9px]">済</span>' : (isDark ? '<span class="shrink-0 text-[9px]">へ(危険)</span>' : (isMatch ? '<span class="shrink-0 text-[9px]">大すき!</span>' : '<span class="shrink-0">へ</span>'))}</button>`;
               }).join('');
               card.innerHTML = `
                 <div class="flex items-center gap-2">
                   <span class="text-3xl leading-none shrink-0">${dish.icon}</span>
                   <div class="min-w-0 flex-1">
                     <div class="flex items-center gap-1 flex-wrap">
-                      <span class="px-1.5 py-0.5 rounded-full bg-amber-500 text-white text-[9px] font-black">${dish.badge}</span>
-                      <span class="text-[10px] font-black text-rose-600">❤️+${dish.hearts}</span>
+                      <span class="px-1.5 py-0.5 rounded-full ${isDark ? 'bg-purple-700 text-purple-50' : 'bg-amber-500 text-white'} text-[9px] font-black">${dish.badge}</span>
+                      <span class="text-[10px] font-black ${isDark ? 'text-purple-800' : 'text-rose-600'}">${basePts < 0 ? `💔${basePts}` : `❤️+${basePts}`}</span>
                     </div>
                     <p class="text-xs font-black text-slate-900 leading-tight mt-0.5 truncate">${dish.name}</p>
                   </div>
+                  ${isDark ? `<button type="button" data-dish-idx="${dishIdx}" class="farm-discard-dish-btn shrink-0 px-2 py-1 rounded-xl bg-white hover:bg-rose-50 border border-purple-300 text-purple-900 text-[10px] font-black active:scale-95 transition">🗑️ 捨てる</button>` : ''}
                 </div>
                 <div class="grid grid-cols-2 gap-1.5">${compBtnsHtml}</div>
               `;
+              const discardBtn = card.querySelector('.farm-discard-dish-btn');
+              if (discardBtn) {
+                discardBtn.addEventListener('click', () => {
+                  const fsNow = getFarmState();
+                  if (Array.isArray(fsNow.cookedDishes) && fsNow.cookedDishes[dishIdx]) {
+                    fsNow.cookedDishes.splice(dishIdx, 1);
+                    saveState();
+                    playSfx('tap');
+                    setFarmBubble('🗑️ ダークマターをそっと処分したよ…（ホッ）');
+                    renderFarmCook();
+                  }
+                });
+              }
               card.querySelectorAll('.farm-serve-comp-btn').forEach((btn) => {
                 btn.addEventListener('click', () => {
                   const ci = Number(btn.getAttribute('data-comp-idx'));
@@ -25018,6 +25183,114 @@
         if ($('modal-farm-cook-reveal')) $('modal-farm-cook-reveal').classList.add('hidden');
       }
 
+      function evaluateFreeCookAlchemy(usedIds) {
+        const has = (id) => usedIds.includes(id);
+        const hasFish = usedIds.some((id) => String(id).startsWith('fish_'));
+        const sweetFruits = ['mango', 'apple', 'orange', 'peach', 'cherry', 'strawberry', 'banana', 'watermelon', 'crown_melon', 'gold_pine', 'shine_muscat', 'starfruit'];
+        const hasSweetFruit = usedIds.some((id) => sweetFruits.includes(id));
+        const luxuryIds = ['crown_melon', 'gold_pine', 'shine_muscat', 'starfruit', 'fish_tuna', 'meat'];
+        const hasLuxury = usedIds.some((id) => luxuryIds.includes(id));
+
+        // 1. Hidden Miracle Combos (Unexpectedly Delicious!)
+        if (has('milk') && has('chili')) {
+          return {
+            outcome: 'miracle', isDarkMatter: false, hearts: 15,
+            badge: '🌟 まさかの大化け！',
+            icon: '🍲',
+            name: 'まぼろしの旨辛クリーム煮',
+            desc: 'えっ！？辛い唐辛子とミルクが奇跡のハーモニー！まろやか激うまの一品に大化けしたよ！'
+          };
+        }
+        if (has('cacao') && has('meat')) {
+          return {
+            outcome: 'miracle', isDarkMatter: false, hearts: 15,
+            badge: '🌟 まさかの大化け！',
+            icon: '🍖',
+            name: '王様のコク深デミグラス',
+            desc: 'なんと！カカオがお肉の隠し味になって、レストラン級の濃厚ソースに大化けしたよ！'
+          };
+        }
+        if (has('strawberry') && has('cabbage')) {
+          return {
+            outcome: 'miracle', isDarkMatter: false, hearts: 15,
+            badge: '🌟 まさかの大化け！',
+            icon: '🍽️',
+            name: 'キラキラカフェの特製プレート',
+            desc: 'いちごとキャベツがまさかの大当たり！甘ずっぱくておしゃれなカフェ飯になっちゃった！'
+          };
+        }
+        if (hasFish && has('lime') && has('mango')) {
+          return {
+            outcome: 'miracle', isDarkMatter: false, hearts: 15,
+            badge: '🌟 まさかの大化け！',
+            icon: '🥗',
+            name: '南国リゾートの豪華カルパッチョ',
+            desc: '魚とライムとマンゴーが南国マリネに大変身！プロもびっくりの奇跡の味だよ！'
+          };
+        }
+
+        // 2. Landmine Combos (Unexpectedly Disastrous Dark Matter!)
+        if (has('egg') && (has('lime') || has('orange'))) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: 'なぞの分離ダークマター',
+            desc: 'ボフッ！酸っぱさでたまごがモロモロに分離して紫のケムリが…！これは危険なにおい！'
+          };
+        }
+        if (has('forest_mushroom') && hasFish && hasSweetFruit) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: '山と海のケンカ・ダークマター',
+            desc: 'ボフッ！キノコと魚とフルーツが鍋の中で大ゲンカ！あやしく光る謎の物体が誕生…！'
+          };
+        }
+        if (has('cabbage') && has('banana')) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: '緑色のなぞダークマター',
+            desc: 'ボフッ！キャベツとバナナが禁断の化学反応！見たこともない緑色のダークマターに…！'
+          };
+        }
+
+        // 3. Probability Fluctuation (Surprise Alchemy!)
+        const r = Math.random();
+        const miracleChance = (usedIds.length >= 4 || hasLuxury) ? 0.30 : 0.20;
+        const failChance = hasLuxury ? 0.15 : 0.25;
+        const orig = buildOriginalFarmDish(usedIds);
+
+        if (r < miracleChance) {
+          return {
+            outcome: 'miracle', isDarkMatter: false, hearts: 13,
+            badge: '🌟 奇跡のミラクル！',
+            icon: '✨',
+            name: `奇跡の${orig.name}`,
+            desc: 'えっ、この組み合わせがこんなに美味しいの！？天才シェフ誕生のミラクル料理だよ！'
+          };
+        }
+        if (r < miracleChance + failChance) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -2,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: 'なぞのダークマター',
+            desc: 'ボフッ！鍋から紫のケムリがもくもく…！不思議なにおいのダークマターができちゃった！'
+          };
+        }
+        return {
+          outcome: 'original', isDarkMatter: false, hearts: 4,
+          badge: '🙂 アレンジ料理',
+          icon: orig.icon,
+          name: orig.name,
+          desc: orig.desc || 'レシピにはないけど、まあまあ食べられるアレンジ料理ができたよ！'
+        };
+      }
+
       function buildOriginalFarmDish(usedIds) {
         const has = (id) => usedIds.includes(id);
         const items = usedIds.map((id) => getFarmIngredientById(id)).filter(Boolean);
@@ -25357,17 +25630,27 @@
             iconEl.classList.add('farm-dish-reveal-pop');
           }
           const isBigDiscovery = kind === 'secret_new' || kind === 'early_new';
+          const isDark = kind === 'dark_matter';
+          const isMiracle = kind === 'miracle';
           if (raysEl) {
-            raysEl.style.background = isBigDiscovery
-              ? 'repeating-conic-gradient(from 0deg, rgba(244,63,94,0.42) 0deg 15deg, rgba(251,191,36,0.45) 15deg 30deg)'
-              : kind === 'recipe_new'
-                ? 'repeating-conic-gradient(from 0deg, rgba(251,191,36,0.5) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)'
-                : kind === 'recipe_ok'
-                  ? 'repeating-conic-gradient(from 0deg, rgba(52,211,153,0.4) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)'
-                  : 'repeating-conic-gradient(from 0deg, rgba(251,146,60,0.4) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)';
+            raysEl.style.background = isDark
+              ? 'repeating-conic-gradient(from 0deg, rgba(147,51,234,0.52) 0deg 15deg, rgba(30,27,75,0.22) 15deg 30deg)'
+              : (isBigDiscovery || isMiracle)
+                ? 'repeating-conic-gradient(from 0deg, rgba(244,63,94,0.42) 0deg 15deg, rgba(251,191,36,0.45) 15deg 30deg)'
+                : kind === 'recipe_new'
+                  ? 'repeating-conic-gradient(from 0deg, rgba(251,191,36,0.5) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)'
+                  : kind === 'recipe_ok'
+                    ? 'repeating-conic-gradient(from 0deg, rgba(52,211,153,0.4) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)'
+                    : 'repeating-conic-gradient(from 0deg, rgba(251,146,60,0.4) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)';
           }
           if (badgeEl) {
-            if (kind === 'secret_new') {
+            if (isDark) {
+              badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-gradient-to-r from-purple-700 via-fuchsia-800 to-slate-800 text-purple-100 text-[11px] font-black shadow-md';
+              badgeEl.textContent = '💀 ボフッ！紫のケムリ…大しっぱい！！';
+            } else if (isMiracle) {
+              badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white text-[11px] font-black shadow-md';
+              badgeEl.textContent = '🌟 ミラクル大成功！！意外な神コンボ！';
+            } else if (kind === 'secret_new') {
               badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 via-rose-500 to-pink-500 text-white text-[11px] font-black shadow-md';
               badgeEl.textContent = '🌟 ひみつのレシピ大発見！！';
             } else if (kind === 'early_new') {
@@ -25381,8 +25664,12 @@
               badgeEl.textContent = '✨ かんせい！おいしい料理！';
             } else {
               badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-orange-500 text-white text-[11px] font-black shadow';
-              badgeEl.textContent = '✨ ジャジャーン！オリジナル料理！';
+              badgeEl.textContent = '🙂 そこそこアレンジ料理！';
             }
+          }
+          const okRevealBtn = $('btn-farm-cook-reveal-ok');
+          if (okRevealBtn) {
+            okRevealBtn.textContent = isDark ? '💀 おそるおそるトレイへ入れる' : '🍽️ やったね！トレイへ入れる';
           }
           if (nameEl) nameEl.textContent = dish.name;
           if (qResultEl) {
@@ -25413,18 +25700,26 @@
           }
           if (descEl) {
             const cheerNote = '';
-            descEl.textContent = cheerNote + (kind === 'secret_new'
-              ? 'レシピ本にのっていない ひみつの料理ができちゃった！レシピ本に新しく追加されたよ！'
-              : kind === 'early_new'
-                ? 'まだ解放されていない特別な料理を先どり発見！レシピ本に新しく載ったよ！'
-                : kind === 'recipe_new'
-                  ? 'レシピ本の「？」が開いたよ！さっそく仲間にふるまおう！'
-                  : kind === 'recipe_ok'
-                    ? 'いいにおい〜！できたてを仲間にあげよう！'
-                    : 'レシピ本にはない組み合わせだけど、おいしそうなオリジナル料理ができたよ！');
+            descEl.textContent = cheerNote + (isDark
+              ? (dish.desc || 'ボフッ！鍋から紫のケムリが…！捨てることも、勇気を出してあげることもできるよ！')
+              : isMiracle
+                ? (dish.desc || 'まさかの大化け！ミラクル料理ができたよ！')
+                : kind === 'secret_new'
+                  ? 'レシピ本にのっていない ひみつの料理ができちゃった！レシピ本に新しく追加されたよ！'
+                  : kind === 'early_new'
+                    ? 'まだ解放されていない特別な料理を先どり発見！レシピ本に新しく載ったよ！'
+                    : kind === 'recipe_new'
+                      ? 'レシピ本の「？」が開いたよ！さっそく仲間にふるまおう！'
+                      : kind === 'recipe_ok'
+                        ? 'いいにおい〜！できたてを仲間にあげよう！'
+                        : 'レシピにはないけど、まあまあ食べられるアレンジ料理ができたよ！');
           }
           if (sparklesEl) {
-            const icons = (isBigDiscovery || kind === 'recipe_new') ? ['🎉', '🌟', '✨', '⭐', '🎊', '💖'] : ['✨', '⭐', '💫', '✨', '🌟', '🎵'];
+            const icons = isDark
+              ? ['💨', '💜', '💀', '🫧', '😵', '💨']
+              : (isBigDiscovery || kind === 'recipe_new' || isMiracle)
+                ? ['🎉', '🌟', '✨', '⭐', '🎊', '💖']
+                : ['✨', '⭐', '💫', '✨', '🌟', '🎵'];
             const vecs = [
               [-76, -54], [74, -56], [-92, 6], [90, 4], [-56, 52], [58, 50]
             ];
@@ -25472,12 +25767,51 @@
             }
           }
 
-          playSfx(kind === 'original' ? 'quiz_correct' : 'clear');
+          const revealCardDone = $('farm-cook-reveal-card');
+          if (revealCardDone) {
+            if (isDark) {
+              revealCardDone.className = 'relative w-full max-w-xs md:max-w-md rounded-[28px] bg-gradient-to-b from-[#2a1444] via-[#1b0f2e] to-[#140a24] border-4 border-purple-500 shadow-[0_0_40px_rgba(147,51,234,0.65)] p-5 text-center overflow-hidden farm-dark-shake';
+              if (nameEl) nameEl.className = 'text-base font-black text-purple-100 leading-snug break-keep drop-shadow';
+              if (descEl) descEl.className = 'text-xs font-bold text-purple-200 leading-snug';
+              if (iconEl) iconEl.className = 'relative z-10 text-7xl leading-none farm-dark-icon-pulse select-none';
+            } else if (isMiracle || isBigDiscovery || kind === 'recipe_new') {
+              revealCardDone.className = 'relative w-full max-w-xs md:max-w-md rounded-[28px] bg-gradient-to-b from-[#FFFDF2] via-[#FFF8DC] to-[#FFFDF6] border-4 border-amber-400 shadow-2xl p-5 text-center overflow-hidden farm-miracle-flash';
+            }
+          }
+          if (isDark && sparklesEl) {
+            const smokeClouds = [
+              { x: -58, delay: 0.0, size: 46, col: 'rgba(147,51,234,0.58)' },
+              { x: 52,  delay: 0.25, size: 50, col: 'rgba(168,85,247,0.52)' },
+              { x: -24, delay: 0.5, size: 56, col: 'rgba(126,34,206,0.55)' },
+              { x: 26,  delay: 0.75, size: 48, col: 'rgba(192,132,252,0.48)' },
+              { x: 0,   delay: 1.0, size: 60, col: 'rgba(107,33,168,0.52)' }
+            ];
+            sparklesEl.innerHTML += smokeClouds.map((s) => `
+              <span class="farm-dark-smoke-puff absolute left-1/2 top-1/2 rounded-full pointer-events-none" style="--sx:${s.x}px; width:${s.size}px; height:${s.size}px; margin-left:${-s.size/2}px; margin-top:${-s.size/2}px; background:radial-gradient(circle, ${s.col} 0%, rgba(88,28,135,0) 72%); animation-delay:${s.delay}s"></span>
+            `).join('');
+          }
+          if (isDark) {
+            playFarmSfx('dark_boom');
+          } else if (isMiracle || isBigDiscovery || kind === 'recipe_new') {
+            playFarmSfx('miracle_fanfare');
+            if (typeof confetti === 'function') {
+              try { confetti({ particleCount: isMiracle ? 85 : 55, spread: 78, origin: { y: 0.45 } }); } catch (_) {}
+            }
+          } else {
+            playSfx(kind === 'original' ? 'quiz_correct' : 'clear');
+          }
         };
 
         if (timerTxt) timerTxt.textContent = 'あと 10びょう';
         if (progBar) progBar.style.width = '0%';
 
+        const revealCardEl = $('farm-cook-reveal-card');
+        if (revealCardEl) {
+          revealCardEl.className = 'relative w-full max-w-xs md:max-w-md rounded-[28px] bg-[#FFFDF6] border-4 border-[#DFC08B] shadow-2xl p-5 text-center overflow-hidden';
+        }
+        if (nameEl) nameEl.className = 'text-base font-black text-slate-900 leading-snug break-keep';
+        if (descEl) descEl.className = 'text-xs font-bold text-slate-600 leading-snug';
+        if (iconEl) iconEl.className = 'relative z-10 text-7xl leading-none farm-dish-reveal-pop drop-shadow-md select-none';
         modal.classList.remove('hidden');
         playFarmSfx('cook_start');
 
@@ -25619,19 +25953,29 @@
                   ? `うわぁ！『${matched.icon} ${matched.name}』大せいこう！レシピ本の「？」が開いたよ！だれにあげる？`
                   : `いいにおい〜！『${matched.icon} ${matched.name}』1人前できたよ！だれにあげる？`);
           } else {
-            const orig = buildOriginalFarmDish(usedIds);
+            const alch = evaluateFreeCookAlchemy(usedIds);
+            revealKind = alch.outcome;
             newDish = {
               uid: `dish_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-              badge: '✨ オリジナル料理',
-              icon: orig.icon,
-              name: orig.name,
-              desc: orig.desc,
-              hearts: 1,
+              badge: alch.badge,
+              icon: alch.icon,
+              name: alch.name,
+              desc: alch.desc,
+              hearts: alch.hearts,
+              customHearts: alch.hearts,
+              isDarkMatter: Boolean(alch.isDarkMatter),
+              isMiracle: alch.outcome === 'miracle',
               isNew: false,
               recipeId: '',
               usedIds: [...usedIds]
             };
-            setFarmBubble(`おっ！？レシピにはなかったけど『${orig.name}』ができたよ！だれにあげる？`);
+            if (alch.isDarkMatter) {
+              setFarmBubble(`💀 ボフッ！紫のケムリが…『${alch.name}』ができちゃった！捨てる？それとも勇気を出してあげる？`);
+            } else if (alch.outcome === 'miracle') {
+              setFarmBubble(`🌟 ミラクル大成功！！『${alch.name}』ができちゃった！（❤️+${alch.hearts}）だれにあげる？`);
+            } else {
+              setFarmBubble(`🙂 アレンジ料理『${alch.name}』ができたよ！（❤️+${alch.hearts}）だれにあげる？`);
+            }
           }
           fs.cookedDishes.unshift(newDish);
           farmPotIngredients = [];
