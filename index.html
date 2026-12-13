@@ -931,6 +931,177 @@
       .f25-tagres-btn { padding: 8px 8px; font-size: 12.5px; }
     }
   
+    /* === Acorn Cape Preposition Catapult Modal (Scoped .ac-*) === */
+    .ac-shell {
+      position: relative;
+      width: min(100vw - 12px, 444px);
+      height: min(100dvh - 12px, 840px);
+      border-radius: 28px;
+      background: #efe3c8;
+      border: 4px solid #4a3219;
+      box-shadow: 0 24px 56px rgba(34, 24, 10, 0.44), 0 6px 16px rgba(34, 24, 10, 0.24), inset 0 0 0 1.5px rgba(244, 224, 178, 0.6);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      font-family: "Hiragino Maru Gothic ProN", "Rounded Mplus 1c", "Nunito", system-ui, -apple-system, sans-serif;
+      user-select: none; -webkit-user-select: none;
+    }
+    .ac-hdr {
+      padding: 8px 10px;
+      background: linear-gradient(180deg, #3f6a34 0%, #2c4d24 100%);
+      border-bottom: 2px solid #1e3718;
+      box-shadow: inset 0 1px 0 rgba(210, 248, 194, 0.25);
+      display: flex; align-items: center; justify-content: space-between; gap: 5px;
+      flex-shrink: 0;
+    }
+    .ac-hdr-title {
+      font-size: 12px; font-weight: 900; color: #f6fce8; letter-spacing: 0.01em;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+      text-shadow: 0 1px 1px rgba(16, 32, 12, 0.5);
+    }
+    .ac-hdr-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .ac-pill-best {
+      padding: 3px 8px; border-radius: 999px;
+      background: rgba(30, 52, 22, 0.78); border: 1.5px solid rgba(250, 224, 120, 0.8);
+      color: #fde68a; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+    }
+    .ac-pill-prog {
+      padding: 3px 8px; border-radius: 999px;
+      background: linear-gradient(180deg, #fef9e7 0%, #f3e0b0 100%);
+      border: 1.5px solid #6d4c24;
+      color: #3f280e; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+    }
+    .ac-icon-btn {
+      width: 27px; height: 27px; border-radius: 999px;
+      background: linear-gradient(180deg, #f8ecd2 0%, #e4cd9e 100%);
+      border: 1.5px solid #593b1a; color: #3f280e;
+      font-size: 13px; font-weight: 900; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 2px 0 rgba(30, 20, 8, 0.28);
+    }
+    .ac-icon-btn:active { transform: translateY(1px); }
+    .ac-qbar {
+      padding: 8px 11px;
+      background: linear-gradient(180deg, #fbf4e2 0%, #efe1be 100%);
+      border-bottom: 2px solid #c5ab7c;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-shrink: 0;
+    }
+    .ac-q-meta {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 3px; flex-wrap: wrap;
+    }
+    .ac-wind-pill {
+      padding: 2px 8px; border-radius: 999px;
+      background: #e0f2fe; border: 1.5px solid #38bdf8;
+      color: #0369a1; font-size: 10.5px; font-weight: 900; white-space: nowrap;
+    }
+    .ac-score-lbl {
+      font-size: 11px; font-weight: 900; color: #7c4a15; white-space: nowrap;
+    }
+    .ac-prompt-line {
+      font-size: 15px; font-weight: 900; color: #3b2610; line-height: 1.25;
+      letter-spacing: 0.01em;
+    }
+    .ac-prep-badge {
+      display: inline-block;
+      padding: 1px 8px; margin: 0 2px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+      border: 2px solid #a16207;
+      color: #422006; font-size: 16.5px; font-weight: 900;
+      box-shadow: 0 2px 0 rgba(133, 77, 14, 0.28);
+    }
+    .ac-btn-spk {
+      width: 40px; height: 40px; border-radius: 14px;
+      background: linear-gradient(180deg, #fff9ea 0%, #f1daa7 100%);
+      border: 2px solid #7c4d21; color: #543010;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+      box-shadow: 0 3px 0 rgba(88, 52, 18, 0.3);
+    }
+    .ac-btn-spk:active { transform: translateY(1.5px); }
+    .ac-arena {
+      position: relative; flex: 1 1 auto; min-height: 0;
+      background: linear-gradient(180deg, #8fd3fe 0%, #cceeff 56%, #e7f6d5 100%);
+      overflow: hidden;
+    }
+    #ac-stage-canvas {
+      display: block; width: 100%; height: 100%;
+      touch-action: none; cursor: grab;
+    }
+    #ac-stage-canvas:active { cursor: grabbing; }
+    .ac-float-tag {
+      position: absolute; top: 10px; left: 50%; transform: translateX(-50%);
+      padding: 5px 13px; border-radius: 999px;
+      background: rgba(34, 54, 24, 0.88); color: #fef08a;
+      border: 2px solid #fde047; font-size: 13px; font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+      pointer-events: none; white-space: nowrap; z-index: 4;
+    }
+    .ac-round-card {
+      position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+      width: min(92%, 372px); padding: 10px 14px; border-radius: 18px;
+      background: rgba(255, 250, 238, 0.96);
+      border: 2.5px solid #593b1a;
+      box-shadow: 0 10px 26px rgba(34, 22, 8, 0.3);
+      text-align: center; z-index: 6;
+    }
+    .ac-round-card.ok { border-color: #15803d; background: rgba(240, 253, 244, 0.97); }
+    .ac-round-card.miss { border-color: #b45309; background: rgba(255, 251, 235, 0.97); }
+    .ac-rc-title { font-size: 16px; font-weight: 900; color: #2b1b0a; margin-bottom: 3px; }
+    .ac-rc-sub { font-size: 12.5px; font-weight: 800; color: #573d20; line-height: 1.35; }
+    .ac-rc-next {
+      margin-top: 7px; padding: 6px 18px; border-radius: 999px;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      border: 2px solid #14532d; color: #fff; font-size: 12.5px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 2px 0 #14532d;
+    }
+    .ac-clear-ov {
+      position: absolute; inset: 0; z-index: 10;
+      background: rgba(26, 42, 18, 0.78); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .ac-clear-box {
+      width: 100%; max-width: 348px; padding: 18px 16px; border-radius: 24px;
+      background: linear-gradient(180deg, #fffaf0 0%, #f5e6c4 100%);
+      border: 3.5px solid #4a3219; text-align: center;
+      box-shadow: 0 18px 40px rgba(20, 14, 6, 0.42);
+    }
+    .ac-clear-score {
+      font-size: 38px; font-weight: 900; color: #b45309; line-height: 1.05;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8);
+    }
+    .ac-clear-badge {
+      display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px;
+      background: #fef08a; border: 1.5px solid #ca8a04; color: #713f12;
+      font-size: 11px; font-weight: 900;
+    }
+    .ac-clear-btns {
+      display: flex; gap: 8px; margin-top: 14px;
+    }
+    .ac-btn-primary {
+      flex: 1; padding: 10px 8px; border-radius: 14px;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      border: 2px solid #14532d; color: #fff; font-size: 13px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 3px 0 #14532d;
+    }
+    .ac-btn-secondary {
+      flex: 1; padding: 10px 8px; border-radius: 14px;
+      background: linear-gradient(180deg, #fef3c7 0%, #e7cfa0 100%);
+      border: 2px solid #6d4c24; color: #45290d; font-size: 13px; font-weight: 900;
+      cursor: pointer; box-shadow: 0 3px 0 #6d4c24;
+    }
+    .ac-ftr {
+      padding: 7px 12px;
+      background: linear-gradient(180deg, #e7d4ad 0%, #dbc291 100%);
+      border-top: 2px solid #b59460; flex-shrink: 0;
+      text-align: center;
+    }
+    .ac-fb {
+      margin: 0; font-size: 12px; font-weight: 800; color: #4a3014;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
     /* === Traveler's Note & Wooden Pachinko Modal (Scoped .tp-*) === */
     .tp-shell {
       position: relative;
@@ -3811,6 +3982,51 @@
           <div id="tn-hint-box" class="hidden" style="margin-top:4px; padding:7px 11px; border-radius:11px; background:#fff7e2; border:1.5px dashed #c99248; font-size:11.5px; font-weight:900; color:#9a3d0a;"></div>
         </div>
         <button id="btn-tn-ok" type="button" class="tp-g-btn">わかった！探しにいこう！</button>
+      </div>
+    </div>
+
+    <!-- Acorn Cape Preposition Catapult Mini-Game Modal -->
+    <div id="modal-acorn-catapult" class="hidden fixed inset-0 flex items-center justify-center p-1.5" style="z-index:95; background:rgba(24,42,18,0.82); backdrop-filter:blur(4px);">
+      <div class="ac-shell">
+        <div class="ac-hdr">
+          <div class="ac-hdr-title">🌿 どんぐり岬（Acorn Cape）</div>
+          <div class="ac-hdr-right">
+            <span id="ac-best-pill" class="ac-pill-best">🏆 0</span>
+            <span id="ac-prog-pill" class="ac-pill-prog">1 / 5</span>
+            <button id="btn-ac-reset" type="button" class="ac-icon-btn" title="やり直す">↻</button>
+            <button id="btn-ac-close" type="button" class="ac-icon-btn" title="雲の島へもどる">✕</button>
+          </div>
+        </div>
+
+        <div class="ac-qbar">
+          <div style="min-width:0; flex:1;">
+            <div class="ac-q-meta">
+              <span id="ac-wind-pill" class="ac-wind-pill">🍃 Calm</span>
+              <span id="ac-score-tag" class="ac-score-lbl">Score 0</span>
+            </div>
+            <div id="ac-prompt-line" class="ac-prompt-line">
+              Put it <span id="ac-prep-badge" class="ac-prep-badge">on</span> <span id="ac-prompt-tail">the stump!</span>
+            </div>
+          </div>
+          <button id="btn-ac-speak" type="button" class="ac-btn-spk" aria-label="英語を聞く">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#d9a86c" stroke="#5c3618"/>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7" stroke="#5c3618"/>
+              <path d="M18.8 5.8a9 9 0 0 1 0 12.4" stroke="#9c6a38"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="ac-arena" id="ac-arena-wrap">
+          <canvas id="ac-stage-canvas"></canvas>
+          <div id="ac-float-tag" class="ac-float-tag hidden">🍄 Boing!</div>
+          <div id="ac-round-card" class="ac-round-card hidden"></div>
+          <div id="ac-clear-ov" class="ac-clear-ov hidden"></div>
+        </div>
+
+        <div class="ac-ftr">
+          <p id="ac-feedback" class="ac-fb">🌿 大枝を引っ張って、風を読んでどんぐりを飛ばそう！</p>
+        </div>
       </div>
     </div>
 
@@ -8320,6 +8536,7 @@
           tag25d: { playedDate: '', bestTags: 0 },
           hideSeek25d: { playedDate: '', clears: 0 },
           stroll25d: { playedDate: '', bestScore: 0, guideSeen: false },
+          acornCape25d: { bestScore: 0, playedDate: '', totalPlays: 0 },
           recentCookVerbs: [],
           ownedBicycle: false,
           boughtRareSeeds: []
@@ -8483,6 +8700,17 @@
                 guideSeen: Boolean(raw.travelerToy25d.guideSeen)
               }
             : { step: 0, bestScore: 0, playedDate: '', guideSeen: false },
+          acornCape25d: (raw.acornCape25d && typeof raw.acornCape25d === 'object')
+            ? {
+                bestScore: typeof raw.acornCape25d.bestScore === 'number' && Number.isFinite(raw.acornCape25d.bestScore) && raw.acornCape25d.bestScore >= 0
+                  ? Math.floor(raw.acornCape25d.bestScore)
+                  : 0,
+                playedDate: typeof raw.acornCape25d.playedDate === 'string' ? raw.acornCape25d.playedDate : '',
+                totalPlays: typeof raw.acornCape25d.totalPlays === 'number' && Number.isFinite(raw.acornCape25d.totalPlays) && raw.acornCape25d.totalPlays >= 0
+                  ? Math.floor(raw.acornCape25d.totalPlays)
+                  : 0
+              }
+            : { bestScore: 0, playedDate: '', totalPlays: 0 },
           tag25d: (raw.tag25d && typeof raw.tag25d === 'object')
             ? {
                 playedDate: typeof raw.tag25d.playedDate === 'string' ? raw.tag25d.playedDate : '',
@@ -18810,7 +19038,7 @@
           'modal-prof-call', 'modal-hints', 'modal-subtitle', 'modal-buddy-word-hint',
           'modal-world-farm', 'modal-farm-guide', 'modal-farm-signboard', 'modal-farm-fishing', 'modal-farm-cook-reveal',
           'modal-farm-dining', 'modal-farm-teaser', 'modal-farm-intro',
-          'modal-traveler-note', 'modal-traveler-pachinko', 'modal-farm-stroll-game', 'modal-tournament'
+          'modal-traveler-note', 'modal-traveler-pachinko', 'modal-acorn-catapult', 'modal-farm-stroll-game', 'modal-tournament'
         ].forEach((id) => {
           if ($(id)) $(id).classList.add('hidden');
         });
@@ -18819,6 +19047,7 @@
         if (typeof closeFarmDiningModal === 'function') closeFarmDiningModal();
         if (typeof closeFarmSignboardModal === 'function') closeFarmSignboardModal();
         if (typeof closeTravelerPachinkoGame === 'function') closeTravelerPachinkoGame();
+        if (typeof closeAcornCatapultGame === 'function') closeAcornCatapultGame();
         if (typeof closeFarmStrollMiniGame === 'function') closeFarmStrollMiniGame();
         if (typeof closeTournamentModal === 'function') closeTournamentModal();
         if (typeof stopFarmBgm === 'function') stopFarmBgm();
@@ -19520,10 +19749,10 @@
         { id: 'garlic',   icon: '🧄', name: 'Garlic',   days: 4, minStamps: 0,  stage: 2, flavor: 'スタミナ',           kind: 'root',    color: '#E7DCC8', accent: '#FFFDF7' },
         { id: 'chili',    icon: '🌶️', name: 'Chili',    days: 4, minStamps: 0,  stage: 2, flavor: 'ピリから',           kind: 'bush',    color: '#DC2626', accent: '#FCA5A5' },
         { id: 'soybean',  icon: '🫘', name: 'Soybean',  days: 5, minStamps: 0,  flavor: 'こくうま',           kind: 'bush',    color: '#84CC16', accent: '#D9F99D' },
-        { id: 'bamboo',   icon: '🎋', name: 'Bamboo',   days: 6, minStamps: 0,  flavor: 'コリコリ',           kind: 'shoot',   color: '#65A30D', accent: '#D9F99D' },
-        { id: 'mango',    icon: '🥭', name: 'Mango',    days: 7, minStamps: 0,  flavor: 'トロピカル',         kind: 'bush',    color: '#F59E0B', accent: '#FB7185' },
-        { id: 'lime',     icon: '🍋', name: 'Lime',     days: 3, minStamps: 0,  flavor: 'さわやか',           kind: 'bush',    color: '#84CC16', accent: '#ECFCCB' },
-        { id: 'coconut',    icon: '🥥', name: 'Coconut',    days: 8, minStamps: 0,  flavor: 'まろやか',           kind: 'bush',    color: '#78350F', accent: '#D6B18B' },
+        { id: 'bamboo',   icon: '🎋', name: 'Bamboo',   days: 6, minStamps: 0,  stage: 2, flavor: 'コリコリ',           kind: 'shoot',   color: '#65A30D', accent: '#D9F99D' },
+        { id: 'mango',    icon: '🥭', name: 'Mango',    days: 7, minStamps: 0,  stage: 2, flavor: 'トロピカル',         kind: 'bush',    color: '#F59E0B', accent: '#FB7185' },
+        { id: 'lime',     icon: '🍋', name: 'Lime',     days: 3, minStamps: 0,  stage: 2, flavor: 'さわやか',           kind: 'bush',    color: '#84CC16', accent: '#ECFCCB' },
+        { id: 'coconut',    icon: '🥥', name: 'Coconut',    days: 8, minStamps: 0,  stage: 2, flavor: 'まろやか',           kind: 'bush',    color: '#78350F', accent: '#D6B18B' },
         // === Recipe-Book Completion Reward Seeds (1 recipe = 1 new seed!) ===
         { id: 'tomato',     icon: '🍅', name: 'Tomato',     days: 3, minStamps: 0,  flavor: 'ジューシー',         kind: 'bush',    color: '#EF4444', accent: '#FECACA', unlockRecipeId: 'miso_onigiri' },
         { id: 'potato',     icon: '🥔', name: 'Potato',     days: 3, minStamps: 0,  flavor: 'ホクホク',           kind: 'root',    color: '#B45309', accent: '#FDE68A', unlockRecipeId: 'carrot_bread' },
@@ -19633,9 +19862,9 @@
       ];
 
       const FARM_LIVESTOCK = [
-        { id: 'chicken', kind: 'chicken', icon: '🐔', name: 'Chicken', enName: 'Chicken', itemId: 'egg',  hearts: 8,  minRecipes: 6,  x: 704, y: 302, collectMsg: 'Cluck! 🐔 Chicken から とれたての 🥚 Egg を 1こ もらったよ！' },
-        { id: 'cow',     kind: 'cow',     icon: '🐄', name: 'Cow',     enName: 'Cow',     itemId: 'milk', hearts: 14, minRecipes: 8,  x: 734, y: 294, collectMsg: 'Moo! 🐄 Cow から しぼりたての 🥛 Milk を 1こ もらったよ！' },
-        { id: 'pig',     kind: 'pig',     icon: '🐷', name: 'Pig',     enName: 'Pig',     itemId: 'meat', hearts: 20, minRecipes: 10, x: 754, y: 304, collectMsg: 'Oink! 🐷 Pig が 雲の島の特選 🥩 Meat を 1こ 届けてくれたよ！' }
+        { id: 'chicken', kind: 'chicken', icon: '🐔', name: 'Chicken', enName: 'Chicken', itemId: 'egg',  hearts: 25, minRecipes: 6,  x: 704, y: 302, collectMsg: 'Cluck! 🐔 Chicken から とれたての 🥚 Egg を 1こ もらったよ！' },
+        { id: 'cow',     kind: 'cow',     icon: '🐄', name: 'Cow',     enName: 'Cow',     itemId: 'milk', hearts: 55, minRecipes: 10, x: 734, y: 294, collectMsg: 'Moo! 🐄 Cow から しぼりたての 🥛 Milk を 1こ もらったよ！' },
+        { id: 'pig',     kind: 'pig',     icon: '🐷', name: 'Pig',     enName: 'Pig',     itemId: 'meat', hearts: 90, minRecipes: 14, x: 754, y: 304, collectMsg: 'Oink! 🐷 Pig が 雲の島の特選 🥩 Meat を 1こ 届けてくれたよ！' }
       ];
 
       const FARM_WEATHERS = [
@@ -19665,16 +19894,16 @@
       const FARM_RECIPES = [
         // === Stage 1: 4 Two-Ingredient Garden Recipes (Start here!) ===
         { id: 'miso_onigiri', rewardCropId: 'tomato',     icon: '🍙', name: '🇯🇵 みそおにぎり',           enName: 'Miso Rice Ball',    desc: '日本のほっこり 定番ごはん！',               ingredients: ['rice', 'soybean'],           stage: 1, minStamps: 0 },
-        { id: 'carrot_bread', rewardCropId: 'potato',     icon: '🥖', name: '🥖 キャロットブレッド',       enName: 'Carrot Bread',      desc: 'にんじんの甘みがふわっと香る 焼きたてパン！', ingredients: ['wheat', 'carrot'],           stage: 1, minStamps: 0 },
-        { id: 'veggie_soup',  rewardCropId: 'strawberry', icon: '🥣', name: '🥣 やさしい野菜スープ',       enName: 'Veggie Soup',       desc: 'お野菜の甘みたっぷり ほっこり汁！',         ingredients: ['negi', 'cabbage'],           stage: 1, minStamps: 0 },
-        { id: 'carrot_rice',  rewardCropId: 'corn',       icon: '🍚', name: '🍚 いろどりキャロットライス', enName: 'Carrot Rice',       desc: 'きれいなオレンジ色の やさしいごはん！',     ingredients: ['rice', 'carrot'],            stage: 1, minStamps: 0 },
+        { id: 'carrot_bread', rewardCropId: 'potato',     icon: '🥖', name: 'キャロットブレッド',       enName: 'Carrot Bread',      desc: 'にんじんの甘みがふわっと香る 焼きたてパン！', ingredients: ['wheat', 'carrot'],           stage: 1, minStamps: 0 },
+        { id: 'veggie_soup',  rewardCropId: 'strawberry', icon: '🥣', name: 'やさしい野菜スープ',       enName: 'Veggie Soup',       desc: 'お野菜の甘みたっぷり ほっこり汁！',         ingredients: ['negi', 'cabbage'],           stage: 1, minStamps: 0 },
+        { id: 'carrot_rice',  rewardCropId: 'corn',       icon: '🍚', name: 'いろどりキャロットライス', enName: 'Carrot Rice',       desc: 'きれいなオレンジ色の やさしいごはん！',     ingredients: ['rice', 'carrot'],            stage: 1, minStamps: 0 },
         // === Island Fruit & Bamboo Recipes (Immediately cookable!) ===
-        { id: 'bamboo_rice',     icon: '🍚', name: '🎋 たけのこごはん',               enName: 'Bamboo Rice',       desc: '春の香りたっぷり ほっこりごはん！',         ingredients: ['rice', 'bamboo'],            stage: 1, minStamps: 0 },
-        { id: 'bamboo_stirfry',  icon: '🥡', name: '🥡 シャキッとちゅうか炒め',       enName: 'Veggie Stir-Fry',   desc: 'コリコリ食感が楽しい 中華の定番！',         ingredients: ['bamboo', 'cabbage', 'carrot'], stage: 1, minStamps: 0 },
-        { id: 'mango_rice',      icon: '🥭', name: '🥭 マンゴーもちごはん',           enName: 'Mango Sticky Rice', desc: '甘くてふしぎな南国ごはん！',                ingredients: ['mango', 'rice'],             stage: 1, minStamps: 0 },
-        { id: 'mango_tart',      icon: '🥧', name: '🥧 とろけるマンゴータルト',       enName: 'Mango Tart',        desc: 'こんがり生地にとろ〜りマンゴー！',          ingredients: ['mango', 'wheat'],            stage: 1, minStamps: 0 },
-        { id: 'mango_lime',      icon: '🍧', name: '🍧 さわやかマンゴーシャーベット', enName: 'Mango Sorbet',      desc: 'ライムが香る ひんやりトロピカル！',         ingredients: ['mango', 'lime'],             stage: 1, minStamps: 0 },
-        { id: 'coconut_curry',   icon: '🥥', name: '🥥 南国ココナッツカレー',         enName: 'Coconut Curry',     desc: 'まろやかで香りゆたかな南国カレー！',        ingredients: ['rice', 'coconut', 'chili'],  stage: 2, minStamps: 0 },
+        { id: 'bamboo_rice',     icon: '🍚', name: 'たけのこごはん',                  enName: 'Bamboo Rice',       desc: '春の香りたっぷり ほっこりごはん！',         ingredients: ['rice', 'bamboo'],            stage: 2, minStamps: 0 },
+        { id: 'bamboo_stirfry',  icon: '🥡', name: 'シャキッとちゅうか炒め',          enName: 'Veggie Stir-Fry',   desc: 'コリコリ食感が楽しい 中華の定番！',         ingredients: ['bamboo', 'cabbage', 'carrot'], stage: 2, minStamps: 0 },
+        { id: 'mango_rice',      icon: '🥭', name: 'マンゴーもちごはん',              enName: 'Mango Sticky Rice', desc: '甘くてふしぎな南国ごはん！',                ingredients: ['mango', 'rice'],             stage: 2, minStamps: 0 },
+        { id: 'mango_tart',      icon: '🥧', name: 'とろけるマンゴータルト',          enName: 'Mango Tart',        desc: 'こんがり生地にとろ〜りマンゴー！',          ingredients: ['mango', 'wheat'],            stage: 2, minStamps: 0 },
+        { id: 'mango_lime',      icon: '🍧', name: 'さわやかマンゴーシャーベット',    enName: 'Mango Sorbet',      desc: 'ライムが香る ひんやりトロピカル！',         ingredients: ['mango', 'lime'],             stage: 2, minStamps: 0 },
+        { id: 'coconut_curry',   icon: '🥥', name: '南国ココナッツカレー',         enName: 'Coconut Curry',     desc: 'まろやかで香りゆたかな南国カレー！',        ingredients: ['rice', 'coconut', 'chili'],  stage: 2, minStamps: 0 },
         // === Stage 2: Unlocked when all 4 Stage-1 recipes are discovered! ===
         { id: 'mapo_tofu', rewardCropId: 'banana',       icon: '🥘', name: '🇨🇳 ピリからマーボーどうふ', enName: 'Mapo Tofu',     desc: 'ごはんがすすむ 本格ちゅうか！',       ingredients: ['soybean', 'negi', 'chili'],           stage: 2, minStamps: 0 },
         { id: 'kimchi', rewardCropId: 'pumpkin',          icon: '🌶️', name: '🇰🇷 ピリからキムチ',       enName: 'Spicy Kimchi',    desc: '韓国のシャキシャキ ピリ辛つけもの！', ingredients: ['cabbage', 'chili', 'garlic'],         stage: 2, minStamps: 0 },
@@ -19722,15 +19951,15 @@
         { id: 'onion_rice',           icon: '🍚', name: '🌟 こんがり焼きめし',           enName: 'Fried Rice',        desc: '香ばしくいためた ごちそうごはん！',           ingredients: ['rice', 'negi'],                     stage: 0, minStamps: 0, secret: true },
         { id: 'secret_coleslaw',      icon: '🥗', name: '🌟 シャキシャキコールスロー',   enName: 'Coleslaw Salad',    desc: 'キャベツとにんじんの 定番シャキッとサラダ！', ingredients: ['cabbage', 'carrot'],                stage: 0, minStamps: 0, secret: true },
         // === Sea Fishing Secret Recipes ===
-        { id: 'secret_grilled_sardine', icon: '🐟', name: '🐟 こんがりイワシの塩焼き', enName: 'Grilled Sardine', desc: '海で釣れたて！香ばしいイワシの塩焼き！', ingredients: ['fish_sardine', 'negi'], stage: 1, minStamps: 0, reqRod: 1 },
-        { id: 'secret_aji_fry',         icon: '🍤', name: '🍤 サクサクあじフライ',     enName: 'Fried Mackerel',  desc: '外サクサク中ふわっ！みんな大好きあじフライ！', ingredients: ['fish_mackerel', 'wheat'], stage: 1, minStamps: 0, reqRod: 1 },
+        { id: 'secret_grilled_sardine', icon: '🐟', name: 'こんがりイワシの塩焼き', enName: 'Grilled Sardine', desc: '海で釣れたて！香ばしいイワシの塩焼き！', ingredients: ['fish_sardine', 'negi'], stage: 1, minStamps: 0, reqRod: 1 },
+        { id: 'secret_aji_fry',         icon: '🍤', name: 'サクサクあじフライ',     enName: 'Fried Mackerel',  desc: '外サクサク中ふわっ！みんな大好きあじフライ！', ingredients: ['fish_mackerel', 'wheat'], stage: 1, minStamps: 0, reqRod: 1 },
         { id: 'secret_calamari',        icon: '🦑', name: '🌟 カリッとイカリング',     enName: 'Calamari Rings',  desc: 'プリプリ食感がとまらない イカリング！', ingredients: ['fish_squid', 'wheat'], stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_takoyaki',        icon: '🐙', name: '🐙 ほかほかたこ焼き',       enName: 'Takoyaki',        desc: 'アツアツとろ〜り！大阪名物たこ焼き！', ingredients: ['fish_octopus', 'wheat', 'cabbage'], stage: 1, minStamps: 0, reqRod: 1 },
-        { id: 'secret_tai_meshi',       icon: '🍚', name: '🍚 めでたい鯛めし',         enName: 'Sea Bream Rice',  desc: 'タイのうまみたっぷり！ごちそう鯛めし！', ingredients: ['fish_bream', 'rice'], stage: 1, minStamps: 0, reqRod: 1 },
+        { id: 'secret_takoyaki',        icon: '🐙', name: 'ほかほかたこ焼き',       enName: 'Takoyaki',        desc: 'アツアツとろ〜り！大阪名物たこ焼き！', ingredients: ['fish_octopus', 'wheat', 'cabbage'], stage: 1, minStamps: 0, reqRod: 1 },
+        { id: 'secret_tai_meshi',       icon: '🍚', name: 'めでたい鯛めし',         enName: 'Sea Bream Rice',  desc: 'タイのうまみたっぷり！ごちそう鯛めし！', ingredients: ['fish_bream', 'rice'], stage: 1, minStamps: 0, reqRod: 1 },
         { id: 'secret_salmon_bowl',     icon: '🍣', name: '🌟 とろけるサーモン丼',     enName: 'Salmon Bowl',     desc: '新鮮サーモンをのせた ぜいたく丼！', ingredients: ['fish_salmon', 'rice'], stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_tuna_sushi',      icon: '🍣', name: '🍣 ごうかマグロのにぎり',   enName: 'Tuna Sushi',      desc: '大物マグロで握った 極上おすし！', ingredients: ['fish_tuna', 'rice'], stage: 1, minStamps: 0, reqRod: 2 },
+        { id: 'secret_tuna_sushi',      icon: '🍣', name: 'ごうかマグロのにぎり',   enName: 'Tuna Sushi',      desc: '大物マグロで握った 極上おすし！', ingredients: ['fish_tuna', 'rice'], stage: 1, minStamps: 0, reqRod: 2 },
         { id: 'secret_seafood_curry',   icon: '🍛', name: '🌟 うみのめぐみ海鮮カレー', enName: 'Seafood Curry',   desc: 'イカの旨みがとけこんだ 特製シーフードカレー！', ingredients: ['fish_squid', 'rice', 'chili'], stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_ebi_fry',         icon: '🍤', name: '🍤 サクサクエビフライ',     enName: 'Fried Shrimp',    desc: 'しっぽまでカリッと！みんな大好きエビフライ！', ingredients: ['fish_shrimp', 'wheat'], stage: 1, minStamps: 0, reqRod: 1 },
+        { id: 'secret_ebi_fry',         icon: '🍤', name: 'サクサクエビフライ',     enName: 'Fried Shrimp',    desc: 'しっぽまでカリッと！みんな大好きエビフライ！', ingredients: ['fish_shrimp', 'wheat'], stage: 1, minStamps: 0, reqRod: 1 },
         { id: 'secret_ebi_chahan',      icon: '🍳', name: '🌟 ぷりぷりエビチャーハン', enName: 'Shrimp Rice',     desc: 'たまごとエビがぷりぷり！黄金チャーハン！', ingredients: ['fish_shrimp', 'rice', 'egg'], stage: 0, minStamps: 0, secret: true },
         { id: 'secret_butter_scallop',  icon: '🐚', name: '🌟 ホタテのバター焼き',     enName: 'Butter Scallop',  desc: 'ミルキーな香りとホタテの旨みがジュワ〜ッ！', ingredients: ['fish_clam', 'milk'], stage: 0, minStamps: 0, secret: true },
         { id: 'secret_grilled_saury',   icon: '🐟', name: '🌟 こんがりサンマ定食',     enName: 'Grilled Saury',   desc: 'ほかほかごはんと脂ののった焼きたてサンマ！', ingredients: ['fish_saury', 'rice'], stage: 0, minStamps: 0, secret: true },
@@ -19739,14 +19968,14 @@
         { id: 'secret_flounder_meuniere', icon: '🍽️', name: '🌟 ヒラメのムニエル',     enName: 'Flounder Steak',  desc: '外はカリッと中はふわっ！ごちそうヒラメのムニエル！', ingredients: ['fish_flounder', 'wheat'], stage: 0, minStamps: 0, secret: true },
         { id: 'secret_unadon',          icon: '🍱', name: '🌟 じゅわっとうな丼',       enName: 'Grilled Eel Bowl', desc: '香ばしいタレがしみこむ スタミナ満点うな丼！', ingredients: ['fish_eel', 'rice'], stage: 0, minStamps: 0, secret: true },
         // === New Seed Secret Recipes ===
-        { id: 'secret_tomato_pasta',  icon: '🍝', name: '🍝 トマトのこんがりパスタ',     enName: 'Tomato Pasta',      desc: 'ジューシートマトと小麦の 大人気パスタ！',     ingredients: ['tomato', 'wheat'],                  stage: 1, minStamps: 0, reqCropId: 'tomato' },
+        { id: 'secret_tomato_pasta',  icon: '🍝', name: 'トマトのこんがりパスタ',     enName: 'Tomato Pasta',      desc: 'ジューシートマトと小麦の 大人気パスタ！',     ingredients: ['tomato', 'wheat'],                  stage: 1, minStamps: 0, reqCropId: 'tomato' },
         { id: 'secret_tomato_soup',   icon: '🥣', name: '🌟 まっかなトマトスープ',       enName: 'Tomato Soup',       desc: 'トマトとたまねぎの あまうまスープ！',         ingredients: ['tomato', 'negi'],                   stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_french_fries',  icon: '🍟', name: '🍟 サクサクフライドポテト',     enName: 'French Fries',      desc: 'みんな大好き！ホクホク揚げたてポテト！',     ingredients: ['potato', 'garlic'],                 stage: 2, minStamps: 0, reqCropId: 'potato' },
+        { id: 'secret_french_fries',  icon: '🍟', name: 'サクサクフライドポテト',     enName: 'French Fries',      desc: 'みんな大好き！ホクホク揚げたてポテト！',     ingredients: ['potato', 'garlic'],                 stage: 2, minStamps: 0, reqCropId: 'potato' },
         { id: 'secret_potato_salad',  icon: '🥗', name: '🌟 ホクホクポテトサラダ',       enName: 'Potato Salad',      desc: 'じゃがいもとにんじんの やさしいサラダ！',     ingredients: ['potato', 'carrot'],                 stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_straw_cake',    icon: '🍰', name: '🍰 いちごのショートケーキ',     enName: 'Strawberry Cake',   desc: '甘ずっぱいいちごの ふわふわケーキ！',         ingredients: ['strawberry', 'wheat'],              stage: 1, minStamps: 0, reqCropId: 'strawberry' },
+        { id: 'secret_straw_cake',    icon: '🍰', name: 'いちごのショートケーキ',     enName: 'Strawberry Cake',   desc: '甘ずっぱいいちごの ふわふわケーキ！',         ingredients: ['strawberry', 'wheat'],              stage: 1, minStamps: 0, reqCropId: 'strawberry' },
         { id: 'secret_straw_milk',    icon: '🍓', name: '🌟 いちごミルクシェイク',       enName: 'Strawberry Milk',   desc: 'ピンク色のかわいい ごほうびドリンク！',       ingredients: ['strawberry', 'milk'],               stage: 0, minStamps: 0, secret: true },
         { id: 'secret_corn_soup',     icon: '🌽', name: '🌟 とろ〜りコーンスープ',       enName: 'Corn Soup',         desc: 'プチプチあまい！みんな大好きスープ！',       ingredients: ['corn', 'milk'],                     stage: 0, minStamps: 0, secret: true },
-        { id: 'secret_choco_banana',  icon: '🍌', name: '🍌 おまつりのチョコバナナ',     enName: 'Choco Banana',      desc: 'バナナとカカオの さいこうスイーツ！',         ingredients: ['banana', 'cacao'],                  stage: 2, minStamps: 0, reqCropId: 'cacao' },
+        { id: 'secret_choco_banana',  icon: '🍌', name: 'おまつりのチョコバナナ',     enName: 'Choco Banana',      desc: 'バナナとカカオの さいこうスイーツ！',         ingredients: ['banana', 'cacao'],                  stage: 2, minStamps: 0, reqCropId: 'cacao' },
         { id: 'secret_pumpkin_soup',  icon: '🎃', name: '🌟 ほっくりかぼちゃスープ',     enName: 'Pumpkin Soup',      desc: 'あまくてやさしい 黄金色のスープ！',           ingredients: ['pumpkin', 'milk'],                  stage: 0, minStamps: 0, secret: true },
         { id: 'secret_melon_punch',   icon: '🍉', name: '🌟 キンキンすいかポンチ',       enName: 'Watermelon Punch',  desc: 'すいかとライムの さわやか夏デザート！',       ingredients: ['watermelon', 'lime'],               stage: 0, minStamps: 0, secret: true },
         { id: 'secret_choco_cake',    icon: '🎂', name: '🌟 リッチチョコレートケーキ',   enName: 'Chocolate Cake',    desc: 'カカオの香りがひろがる とくべつケーキ！',     ingredients: ['cacao', 'wheat'],                   stage: 0, minStamps: 0, secret: true },
@@ -20267,6 +20496,10 @@
         if (typeof fs.stroll25d.playedDate !== 'string') fs.stroll25d.playedDate = '';
         if (typeof fs.stroll25d.bestScore !== 'number' || !Number.isFinite(fs.stroll25d.bestScore)) fs.stroll25d.bestScore = 0;
         if (typeof fs.stroll25d.guideSeen !== 'boolean') fs.stroll25d.guideSeen = false;
+        if (!fs.acornCape25d || typeof fs.acornCape25d !== 'object') fs.acornCape25d = { bestScore: 0, playedDate: '', totalPlays: 0 };
+        if (typeof fs.acornCape25d.bestScore !== 'number' || !Number.isFinite(fs.acornCape25d.bestScore)) fs.acornCape25d.bestScore = 0;
+        if (typeof fs.acornCape25d.playedDate !== 'string') fs.acornCape25d.playedDate = '';
+        if (typeof fs.acornCape25d.totalPlays !== 'number' || !Number.isFinite(fs.acornCape25d.totalPlays)) fs.acornCape25d.totalPlays = 0;
         if (!Array.isArray(fs.recentCookVerbs)) fs.recentCookVerbs = [];
         if (typeof fs.ownedFishingRod !== 'boolean') fs.ownedFishingRod = false;
         if (!fs.fishDex || typeof fs.fishDex !== 'object') fs.fishDex = {};
@@ -20329,6 +20562,12 @@
         });
       }
 
+      function getFarmRecipeDiscoveryCoins(recipe) {
+        const diff = getFarmRecipeDifficulty(recipe);
+        const coinMap = { 1: 30, 2: 45, 3: 70, 4: 120 };
+        return coinMap[diff] || 30;
+      }
+
       function isFarmRecipeNormallyUnlocked(r, fsObj) {
         if (!r || r.secret) return false;
         const fs = fsObj || getFarmState();
@@ -20338,9 +20577,14 @@
           const rodTier = typeof getFarmRodTier === 'function' ? getFarmRodTier(fs) : (fs.ownedFishingRod ? 1 : 0);
           if (rodTier < r.reqRod) return false;
         }
-        if (r.reqCropId) {
-          const unlockedIds = new Set(getUnlockedFarmCrops().map((c) => c.id));
-          if (!unlockedIds.has(r.reqCropId)) return false;
+        const unlockedCropIds = new Set(getUnlockedFarmCrops().map((c) => c.id));
+        if (r.reqCropId && !unlockedCropIds.has(r.reqCropId)) return false;
+        if (Array.isArray(r.ingredients)) {
+          for (let i = 0; i < r.ingredients.length; i++) {
+            const ingId = r.ingredients[i];
+            const cropObj = FARM_CROPS.find((c) => c.id === ingId);
+            if (cropObj && !unlockedCropIds.has(ingId)) return false;
+          }
         }
         return true;
       }
@@ -23792,23 +24036,23 @@
         let progressPct = 100;
         if (stageNow === 1) {
           goalTag = `あと ${stage1Left}コ`;
-          milestoneMsg = `はじめの4レシピをひらくと、🌶️ 新レシピ4種（マーボー・キムチ等）解放！`;
+          milestoneMsg = `はじめの4レシピをひらくと、🌶️ 次のステージ（新タネ＆新レシピ）が解放！`;
           progressPct = Math.round((stage1Done / FARM_STAGE1_RECIPE_IDS.length) * 100);
         } else if (stageNow === 2) {
           goalTag = `${foundCnt}/6`;
-          milestoneMsg = `レシピ6コ ＆ ❤️8（いま${fs.friendship || 0}）で 🐔 ニワトリが雲の島にやってくる！`;
+          milestoneMsg = `レシピ6コ ＆ ❤️25（いま${fs.friendship || 0}）で 🐔 ニワトリが雲の島にやってくる！`;
           progressPct = Math.min(100, Math.round((foundCnt / 6) * 100));
         } else if (stageNow === 3) {
-          goalTag = `${foundCnt}/8`;
-          milestoneMsg = `レシピ8コ ＆ ❤️14（いま${fs.friendship || 0}）で 🐄 ウシが雲の島にやってくる！`;
-          progressPct = Math.min(100, Math.round((foundCnt / 8) * 100));
-        } else if (stageNow === 4) {
           goalTag = `${foundCnt}/10`;
-          milestoneMsg = `レシピ10コ ＆ ❤️20（いま${fs.friendship || 0}）で 🐷 ブタが雲の島にやってくる！`;
+          milestoneMsg = `レシピ10コ ＆ ❤️55（いま${fs.friendship || 0}）で 🐄 ウシが雲の島にやってくる！`;
           progressPct = Math.min(100, Math.round((foundCnt / 10) * 100));
+        } else if (stageNow === 4) {
+          goalTag = `${foundCnt}/14`;
+          milestoneMsg = `レシピ14コ ＆ ❤️90（いま${fs.friendship || 0}）で 🐷 ブタが雲の島にやってくる！`;
+          progressPct = Math.min(100, Math.round((foundCnt / 14) * 100));
         } else {
           goalTag = 'COMPLETE!';
-          milestoneMsg = `全ステージ解放ずみ！ひみつレシピ（初発見 🪙+30）をさがそう！`;
+          milestoneMsg = `全ステージ解放ずみ！ひみつレシピ（初発見コインボーナス）をさがそう！`;
           progressPct = 100;
         }
         const milestoneBanner = document.createElement('div');
@@ -23859,13 +24103,13 @@
                 ? 'bg-emerald-500 text-white'
                 : 'bg-[#F5E8CC] text-[#7A5230] border border-[#DFC496]';
           const diffTier = getFarmRecipeDifficulty(r);
-          const badgeTxt = `★${diffTier} ` + (isSecret
-            ? '🌟 Secret'
+          const badgeTxt = `★${diffTier}・` + (isSecret
+            ? '🌟ひみつ'
             : isEarly
-              ? '🌟 Early'
+              ? '🌟先どり'
               : found
-                ? '✓ 完成'
-                : `${r.ingredients.length} items`);
+                ? '✓完成'
+                : `${r.ingredients.length}食材`);
 
           let makeBtnHtml = '';
           let canMakeNow = false;
@@ -23882,9 +24126,10 @@
               ? `<button type="button" class="farm-recipe-make-btn mt-1.5 w-full py-1.5 rounded-xl bg-gradient-to-b from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white text-[10px] font-black shadow-sm border-b-2 border-emerald-800 active:translate-y-[1px] transition">🍲 つくる！</button>`
               : `<button type="button" disabled class="farm-recipe-make-btn mt-1.5 w-full py-1 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 text-[9.5px] font-extrabold cursor-default">材料が不足</button>`);
           } else {
+            const rewCoins = getFarmRecipeDiscoveryCoins(r);
             makeBtnHtml = rewardCrop
-              ? `<div class="px-2 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF6DC] to-[#EBF9F0] border border-[#DFC08B] text-[9.5px] font-black text-[#5C3A1D] text-center leading-tight">🎁 ${rewardCrop.icon}${rewardCrop.name}のタネ</div>`
-              : `<div class="px-2 py-1.5 rounded-xl bg-[#FFF7E2] border border-[#DFC08B] text-[9.5px] font-black text-[#7A5230] text-center">🎁 🪙+30 ＆ ❤️+3</div>`;
+              ? `<div class="px-2 py-1.5 rounded-xl bg-gradient-to-r from-[#FFF6DC] to-[#EBF9F0] border border-[#DFC08B] text-[9.5px] font-black text-[#5C3A1D] text-center leading-tight">🎁 ${rewardCrop.icon}${rewardCrop.name}のタネ ＆ 🪙+${rewCoins}</div>`
+              : `<div class="px-2 py-1.5 rounded-xl bg-[#FFF7E2] border border-[#DFC08B] text-[9.5px] font-black text-[#7A5230] text-center">🎁 初発見 🪙+${rewCoins}</div>`;
           }
 
           card.innerHTML = `
@@ -25116,6 +25361,7 @@
           closeFarmSignboardModal();
           if ($('modal-traveler-note')) $('modal-traveler-note').classList.add('hidden');
           if (typeof closeTravelerPachinkoGame === 'function') closeTravelerPachinkoGame();
+          if (typeof closeAcornCatapultGame === 'function') closeAcornCatapultGame();
           if (typeof closeFarmStrollMiniGame === 'function') closeFarmStrollMiniGame();
           stopFarmBgm();
           if (window.Farm25D) window.Farm25D.pause();
@@ -25874,9 +26120,10 @@
             const isNew = !fs.discoveredRecipes.includes(matched.id);
             const isSecretDiscovery = isNew && Boolean(matched.secret);
             const isEarlyDiscovery = isNew && !matched.secret && !wasNormallyUnlocked;
+            const discoveryCoins = isNew ? getFarmRecipeDiscoveryCoins(matched) : 0;
             if (isNew) {
               fs.discoveredRecipes.push(matched.id);
-              fs.coins = (fs.coins || 0) + 30;
+              fs.coins = (fs.coins || 0) + discoveryCoins;
             }
             const nextStage = getFarmProgressStage(fs);
             const nextNormalUnlockedCount = FARM_RECIPES.filter((r) => isFarmRecipeNormallyUnlocked(r, fs)).length;
@@ -25919,7 +26166,7 @@
                   icon: unlockedCrop.icon,
                   title: '🌱 あたらしいタネ かいきん！！',
                   subtitle: `『${unlockedCrop.icon} ${unlockedCrop.name}のタネ』が 畑にふえたよ！`,
-                  detail: `レシピ初発見ボーナス（🪙+30）もゲット！さっそく雲の島の畑に植えてみよう！`,
+                  detail: `レシピ初発見ボーナス（🪙+${discoveryCoins}）もゲット！さっそく雲の島の畑に植えてみよう！`,
                   ctaLabel: '🌱 畑に植えに行く！',
                   targetTab: 'field'
                 };
@@ -27279,8 +27526,9 @@
         const dNorth  = Math.hypot((x + 6) / 60, (z + 48) / 38);
         const dEast   = Math.hypot((x - 56) / 36, (z - 16) / 30);
         const dCapeSE = Math.hypot((x - 76) / 34, (z - 48) / 26); // Far South-East Sunset Cape for Campfire & Hammock Hill!
+        const dCapeSW = Math.hypot((x + 48) / 28, (z - 64) / 24); // South-West Acorn Cape for Natural Catapult!
         const k = 4.5;
-        const eSum = Math.exp(-k * dCenter) + Math.exp(-k * dWest) + Math.exp(-k * dNorth) + Math.exp(-k * dEast) + Math.exp(-k * dCapeSE);
+        const eSum = Math.exp(-k * dCenter) + Math.exp(-k * dWest) + Math.exp(-k * dNorth) + Math.exp(-k * dEast) + Math.exp(-k * dCapeSE) + Math.exp(-k * dCapeSW);
         return -Math.log(Math.max(1e-6, eSum)) / k;
       }
 
@@ -27331,7 +27579,8 @@
         const patioFlat  = 1 - smoothstep(13, 6.5, Math.hypot((x + 8.0) * 0.85, (z - 0.8)));
         const lake1Flat  = 1 - smoothstep(13, 7, Math.hypot(x - 25.0, z - 10.0));
         const lake2Flat  = 1 - smoothstep(13, 7, Math.hypot(x - 54.0, z - 15.0));
-        const farmFlat = Math.min(gardenFlat, patioFlat, lake1Flat, lake2Flat);
+        const acornCapeFlat = 1 - smoothstep(15, 8, Math.hypot(x + 50.0, z - 65.5));
+        const farmFlat = Math.min(gardenFlat, patioFlat, lake1Flat, lake2Flat, acornCapeFlat);
         const undul = Math.sin(x * 0.08) * Math.cos(z * 0.08) * 0.28 * farmFlat;
 
         // Organic floating continent edge cliff dropoff (gentle sandy slope into the South Sea!)
@@ -27540,6 +27789,8 @@
           [[5, -28], [24, -28], [38, -26]],
           // East Prairie -> Straight North to East Cloud-Hidden Sky Bridge!
           [[48, 2], [56, 0], [56, -10]],
+          // South-West Trail to Acorn Cape (-50, 65.5)
+          [[0, 44], [-18, 48], [-34, 56], [-48, 64]],
           // Cottage Front Patio & Garden Spur
           [[0, 4], [-8, 1], [-9, -2]],
           [[0, 25], [-4.5, 25]]
@@ -30568,6 +30819,66 @@
         campfireEmbers.push({ mesh: em, ph: ei * 0.65, rad: 0.35 + (ei % 3) * 0.25, spd: 0.38 + (ei % 4) * 0.10 });
       }
 
+      // --- Sanctuary 3: Acorn Cape (🌿 どんぐり岬) with Natural Branch & Vine Catapult (-50, 65.5) ---
+      const acX = -50.0, acZ = 65.5, acY = getTerrainY(acX, acZ);
+      const acCatapultGroup = new THREE.Group();
+      acCatapultGroup.position.set(acX, acY, acZ);
+      const acWoodMat = new THREE.MeshLambertMaterial({ color: 0x7c4a22 });
+      const acDarkWoodMat = new THREE.MeshLambertMaterial({ color: 0x523015 });
+      const acVineMat = new THREE.MeshLambertMaterial({ color: 0x3f8f3d });
+      const acLeafMat = new THREE.MeshLambertMaterial({ color: 0x65a30d });
+      // Sturdy forked tree base
+      const acBase = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.72, 2.0, 8), acWoodMat);
+      acBase.position.set(0, 1.0, 0);
+      acCatapultGroup.add(acBase);
+      const acForkL = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 1.6, 7), acWoodMat);
+      acForkL.position.set(-0.48, 2.15, 0); acForkL.rotation.z = 0.42;
+      acCatapultGroup.add(acForkL);
+      const acForkR = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.34, 1.6, 7), acWoodMat);
+      acForkR.position.set(0.48, 2.15, 0); acForkR.rotation.z = -0.42;
+      acCatapultGroup.add(acForkR);
+      // Flexing big branch arm (animated gently in the breeze)
+      const acFlexBranch = new THREE.Group();
+      acFlexBranch.position.set(0, 1.85, 0.12);
+      const acArm = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.24, 3.0, 7), acWoodMat);
+      acArm.position.set(0.65, 1.25, 0.15); acArm.rotation.z = -0.48;
+      acFlexBranch.add(acArm);
+      const acVine1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.7, 6), acVineMat);
+      acVine1.position.set(-0.18, 1.45, 0.08); acVine1.rotation.z = -0.58;
+      acFlexBranch.add(acVine1);
+      const acVine2 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.5, 6), acVineMat);
+      acVine2.position.set(0.42, 1.35, 0.08); acVine2.rotation.z = 0.32;
+      acFlexBranch.add(acVine2);
+      // Glossy acorn resting in the vine sling
+      const acNut = new THREE.Mesh(new THREE.SphereGeometry(0.32, 9, 8), new THREE.MeshLambertMaterial({ color: 0xb45309 }));
+      acNut.scale.set(0.95, 1.15, 0.95);
+      acNut.position.set(0.95, 2.35, 0.22);
+      acFlexBranch.add(acNut);
+      const acCap = new THREE.Mesh(new THREE.SphereGeometry(0.35, 9, 6, 0, Math.PI * 2, 0, Math.PI * 0.48), acDarkWoodMat);
+      acCap.position.set(0.95, 2.48, 0.22);
+      acFlexBranch.add(acCap);
+      const acSprout = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.55, 6), acLeafMat);
+      acSprout.position.set(1.22, 2.55, 0.18); acSprout.rotation.z = -0.7;
+      acFlexBranch.add(acSprout);
+      acCatapultGroup.add(acFlexBranch);
+      // Reference Stump & Bouncy Mushroom beside the catapult
+      const acStump = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 1.02, 1.05, 10), acWoodMat);
+      acStump.position.set(-3.6, 0.52, 1.6);
+      acCatapultGroup.add(acStump);
+      const acStumpTop = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.76, 0.08, 10), new THREE.MeshLambertMaterial({ color: 0xe6c79c }));
+      acStumpTop.position.set(-3.6, 1.06, 1.6);
+      acCatapultGroup.add(acStumpTop);
+      const acMushStem = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.65, 8), new THREE.MeshLambertMaterial({ color: 0xfef3c7 }));
+      acMushStem.position.set(-5.3, 0.32, 1.9);
+      acCatapultGroup.add(acMushStem);
+      const acMushCap = new THREE.Mesh(new THREE.SphereGeometry(0.58, 10, 7, 0, Math.PI * 2, 0, Math.PI * 0.55), new THREE.MeshLambertMaterial({ color: 0xef4444 }));
+      acMushCap.position.set(-5.3, 0.62, 1.9);
+      acCatapultGroup.add(acMushCap);
+      scene.add(acCatapultGroup);
+      addWatercolorProp('wc_oak', acX - 7.8, acZ - 3.6, 6.8, 6.6, -0.06);
+      addWatercolorProp('flowers_yellow', acX + 4.4, acZ + 3.2, 3.2, 2.8, -0.14);
+      addWatercolorProp('flowers_white', acX - 2.4, acZ + 4.6, 3.0, 2.6, -0.14);
+
       // Alpine Mountain Pines strictly framing the North Mountain Range (keeping East Prairie wide open!)
       [
         ['wc_pine', -22, -46, 6.2, 8.6], ['wc_pine', -16, -54, 6.0, 8.4], ['wc_pine', 6, -56, 6.2, 8.6],
@@ -30883,6 +31194,7 @@
         { id: 'east_windmill', x: 48.5, z: 2.2, icon: '🌬️', en: 'Feel the nice breeze!', title: '🌬️ そよ風ふうしゃ', body: '東の ひろばに たつ シンボル！やわらかい 雲の風を うけて、はねが ゆったり まわっているよ！' },
         { id: 'east_cape', x: 61.5, z: 9.0, icon: '⛺', en: 'A cozy camp by the water!', title: '⛺ 東のみさきキャンプ', body: 'みずべを ぬけたさきの キャンプ場だよ！もっと 南東へ すすむと、あたたかい おかが あるみたい…' },
         { id: 'campfire_hill', x: 80.5, z: 51.5, icon: '🔥', en: 'Warm campfire! Let\'s rest!', title: '🔥 たき火とハンモックのおか', body: '雲の海を 見わたせる あたたかい おかだよ！パチパチもえる たき火と ハンモックで ひとやすみしよう。' },
+        { id: 'acorn_cape', x: acX + 2.6, z: acZ - 2.4, icon: '🌿', en: 'Acorn Cape! Let\'s launch an acorn!', title: '🌿 どんぐり岬（Acorn Cape）', body: 'しなる大枝とツタの天然カタパルト！切り株をめがけて、風を読んでどんぐりを飛ばそう！' },
         { id: 'scarecrow', x: 35.5, z: 22.0, icon: '🌾', en: 'Hello, friendly scarecrow!', title: '🌾 東のひろばの かかしさん', body: 'むぎわらぼうしの やさしい かかしさん！風に ゆれながら、東のひろばと 川を 見まもっているよ。' },
         { id: 'summit_flag', x: pkX, z: pkZ, icon: '🚩', en: 'I made it to the top!', title: '🚩 いちばん高い 山のフラッグ', body: '島で いちばん高い 山のてっぺんに のぼりきったよ！森・川・まきばまで ぜんぶ 見わたせるよ！' }
       ];
@@ -30932,6 +31244,7 @@
         if (!isOnBridge(toX, toZ) && !isOnPier(toX, toZ) && toZ > -54.5 && toZ < 90 && Math.abs(toX - getRiverCenterX(toZ)) < 2.4) return false; // Full River incl. upstream
         if (Math.hypot((toX - sprX) / 5.8, (toZ - (sprZ - 0.5)) / 4.2) < 1.0) return false; // Mountain Spring Grotto rocks
         if (Math.hypot((toX - thX) / 4.0, (toZ - (thZ - 0.4)) / 2.2) < 1.0) return false; // Giant Treehouse solid trunk
+        if (Math.hypot(toX - acX, toZ - acZ) < 1.9) return false; // Acorn Cape catapult base
         return true;
       }
 
@@ -30978,6 +31291,11 @@
           saveState();
         }
         document.getElementById('f25-discovery-pill').textContent = `🔍 ${discoveredSet.size}/${SPOTS.length}`;
+        if (nearestSpot.id === 'acorn_cape' && typeof openAcornCatapultGame === 'function') {
+          if (typeof speakEnglish === 'function') speakEnglish('Acorn Cape!');
+          openAcornCatapultGame();
+          return;
+        }
         if (nearestSpot.id === 'signboard' && typeof openFarmSignboardModal === 'function') {
           if (typeof speakEnglish === 'function') speakEnglish('Welcome to the cloud farm!');
           openFarmSignboardModal();
@@ -33468,6 +33786,7 @@
         else if (py > 9.5) areaEl.textContent = '⛰️ そよ風マウンテンてっぺん';
         else if (player.z < -20 && py > 3.5) areaEl.textContent = '💦 たきと 北の山';
         else if (Math.hypot(player.x - cfX, player.z - cfZ) < 16) areaEl.textContent = '🔥 たき火とハンモックのおか';
+        else if (Math.hypot(player.x - acX, player.z - acZ) < 16) areaEl.textContent = '🌿 どんぐり岬';
         else if (player.x < -24) areaEl.textContent = '🌲 西のまよいの森';
         else if (isOnSeaPier(player.x, player.z) || (player.z > 68 && player.x > -5 && player.x < 75)) areaEl.textContent = '🏖️ ひみつの南の海';
         else if (player.x > 26 && player.z > -16) areaEl.textContent = '💧 東のみずべと いけ';
@@ -34314,6 +34633,9 @@
           e.mesh.position.set(cfX + Math.cos(t * 1.5 + e.ph) * e.rad, cfY + 1.1 + prog * 3.8, cfZ + Math.sin(t * 1.2 + e.ph) * e.rad);
           e.mesh.material.opacity = Math.sin(prog * Math.PI) * 0.9;
         });
+        if (acFlexBranch) {
+          acFlexBranch.rotation.z = Math.sin(t * 1.9) * 0.065;
+        }
 
         // Animate Exclusive Treetop Sky-Blue Songbird & Time-of-Day Sky Spectacles!
         const atCrown = (player.mode === 'balcony');
@@ -35593,6 +35915,1079 @@
         }
         window.addEventListener('resize', () => {
           if ($('modal-traveler-pachinko') && !$('modal-traveler-pachinko').classList.contains('hidden')) tpResize();
+        });
+      })();
+
+
+      // =========================================================================
+      // 🌿 Acorn Cape — Stump-Based Preposition Catapult Mini-Game (5Q Score Attack)
+      // =========================================================================
+      const AC_PREPOSITIONS = [
+        // Tier 1: Core Spatial Prepositions (Q1-Q2)
+        { id: 'on',          word: 'on',          tail: 'the stump!',                  ja: 'うえ（切り株の上）',            tier: 1, mode: 'land' },
+        { id: 'in',          word: 'in',          tail: 'the stump!',                  ja: 'なか（切り株の穴の中）',        tier: 1, mode: 'land' },
+        { id: 'under',       word: 'under',       tail: 'the stump!',                  ja: 'した（切り株の根元の下）',      tier: 1, mode: 'land' },
+        { id: 'next_to',     word: 'next to',     tail: 'the stump!',                  ja: 'となり（切り株のすぐ横）',      tier: 1, mode: 'land' },
+        { id: 'in_front_of', word: 'in front of', tail: 'the stump!',                  ja: 'まえ（切り株の手前）',          tier: 1, mode: 'land' },
+        { id: 'behind',      word: 'behind',      tail: 'the stump!',                  ja: 'うしろ（切り株の後ろ）',        tier: 1, mode: 'land' },
+        // Tier 2: Intermediate Prepositions (Q3-Q4)
+        { id: 'on_top_of',   word: 'on top of',   tail: 'the stump!',                  ja: 'てっぺんの上',                  tier: 2, mode: 'land' },
+        { id: 'inside',      word: 'inside',      tail: 'the stump!',                  ja: 'うちがわ（穴の中）',            tier: 2, mode: 'land' },
+        { id: 'outside',     word: 'outside',     tail: 'the stump!',                  ja: 'そとがわ（切り株の外）',        tier: 2, mode: 'land' },
+        { id: 'between',     word: 'between',     tail: 'the stump and the mushroom!', ja: 'あいだ（切り株とキノコの間）',  tier: 2, mode: 'land', highlightMushroom: true },
+        { id: 'above',       word: 'above',       tail: 'the stump!',                  ja: '真上の空（はなれて上）',        tier: 2, mode: 'flight' },
+        { id: 'below',       word: 'below',       tail: 'the stump!',                  ja: 'したのほう（根元の下）',        tier: 2, mode: 'land' },
+        { id: 'against',     word: 'against',     tail: 'the stump!',                  ja: 'ピタッと側面にもたれる',        tier: 2, mode: 'land' },
+        // Tier 3: Dynamic & Distance Prepositions (Q5)
+        { id: 'over',        word: 'over',        tail: 'the stump!',                  ja: '飛びこえて向こうへ',            tier: 3, mode: 'flight' },
+        { id: 'through',     word: 'through',     tail: 'the stump!',                  ja: 'トンネルをくぐりぬける',        tier: 3, mode: 'flight' },
+        { id: 'into',        word: 'into',        tail: 'the stump!',                  ja: '穴の中へ飛びこむ',              tier: 3, mode: 'land' },
+        { id: 'far_from',    word: 'far from',    tail: 'the stump!',                  ja: 'とおくはなれた場所',            tier: 3, mode: 'land' }
+      ];
+
+      const AC_W = 420;
+      const AC_H = 520;
+      const AC_GROUND_Y = 422;
+      const AC_LAUNCH_X = 68;
+      const AC_LAUNCH_Y = 358;
+      // Central Fixed Anchor: The Stump
+      const AC_STUMP = {
+        cx: 238,
+        topY: 326,
+        baseY: AC_GROUND_Y,
+        halfW: 52,
+        hollowHalfW: 20,
+        hollowDepth: 26,
+        tunnelY: 382,
+        tunnelH: 26
+      };
+      // Bouncy Mushroom to the right of the stump (interactive always; paired for "between")
+      const AC_MUSH = {
+        cx: 344,
+        capY: 386,
+        rx: 28,
+        ry: 15
+      };
+
+      let acState = null;
+      let acRaf = null;
+      let acNextTimer = null;
+      let acLastMs = 0;
+
+      function acTone(kind, param) {
+        if (appState && appState.sfxEnabled === false) return;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          if (ctx.state === 'suspended') ctx.resume();
+          const now = ctx.currentTime;
+          const g = ctx.createGain();
+          g.connect(ctx.destination);
+          const osc = ctx.createOscillator();
+          osc.connect(g);
+          if (kind === 'stretch') {
+            osc.type = 'triangle';
+            const f = 140 + (param || 0) * 140;
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.15, now + 0.045);
+            g.gain.setValueAtTime(0.06, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+            osc.start(now); osc.stop(now + 0.055);
+          } else if (kind === 'launch') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(170, now);
+            osc.frequency.exponentialRampToValueAtTime(480, now + 0.14);
+            g.gain.setValueAtTime(0.16, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.17);
+            osc.start(now); osc.stop(now + 0.18);
+          } else if (kind === 'boing') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(210, now);
+            osc.frequency.exponentialRampToValueAtTime(590, now + 0.13);
+            osc.frequency.exponentialRampToValueAtTime(340, now + 0.25);
+            g.gain.setValueAtTime(0.18, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.start(now); osc.stop(now + 0.27);
+          } else if (kind === 'wood') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(230, now);
+            osc.frequency.exponentialRampToValueAtTime(110, now + 0.09);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+            osc.start(now); osc.stop(now + 0.11);
+          } else if (kind === 'wobble') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(300 + (param || 0) * 60, now);
+            osc.frequency.exponentialRampToValueAtTime(240, now + 0.08);
+            g.gain.setValueAtTime(0.08, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+            osc.start(now); osc.stop(now + 0.095);
+          } else if (kind === 'ok') {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(523.25, now);
+            osc.frequency.setValueAtTime(659.25, now + 0.08);
+            osc.frequency.setValueAtTime(783.99, now + 0.16);
+            osc.frequency.setValueAtTime(1046.5, now + 0.24);
+            g.gain.setValueAtTime(0.15, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
+            osc.start(now); osc.stop(now + 0.45);
+          } else if (kind === 'miss') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(330, now);
+            osc.frequency.exponentialRampToValueAtTime(220, now + 0.22);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now); osc.stop(now + 0.26);
+          } else if (kind === 'clear') {
+            osc.type = 'triangle';
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((fr, idx) => {
+              osc.frequency.setValueAtTime(fr, now + idx * 0.085);
+            });
+            g.gain.setValueAtTime(0.16, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+            osc.start(now); osc.stop(now + 0.64);
+          }
+        } catch (e) {}
+      }
+
+      function acSpeak(phrase) {
+        if (!phrase) return;
+        if (typeof speakEnglish === 'function') {
+          speakEnglish(phrase);
+          return;
+        }
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(phrase);
+            u.lang = 'en-US';
+            u.rate = 0.85;
+            window.speechSynthesis.speak(u);
+          }
+        } catch (e) {}
+      }
+
+      function acBuildDeck() {
+        const pick = (tier, n) => AC_PREPOSITIONS.filter((p) => p.tier === tier)
+          .sort(() => Math.random() - 0.5).slice(0, n);
+        return [...pick(1, 2), ...pick(2, 2), ...pick(3, 1)];
+      }
+
+      function acResize() {
+        const cv = $('ac-stage-canvas');
+        const wrap = $('ac-arena-wrap');
+        if (!cv || !wrap) return;
+        const rect = wrap.getBoundingClientRect();
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.max(300, Math.round(rect.width * dpr));
+        cv.height = Math.max(300, Math.round(rect.height * dpr));
+      }
+
+      function acCanvasToLogical(ev) {
+        const cv = $('ac-stage-canvas');
+        const rect = cv.getBoundingClientRect();
+        const scale = Math.min(rect.width / AC_W, rect.height / AC_H);
+        const offX = (rect.width - AC_W * scale) * 0.5;
+        const offY = (rect.height - AC_H * scale) * 0.5;
+        return {
+          x: (ev.clientX - rect.left - offX) / scale,
+          y: (ev.clientY - rect.top - offY) / scale
+        };
+      }
+
+      function acSpawnParticles(x, y, color, count, speed) {
+        if (!acState) return;
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const sp = (0.4 + Math.random() * 0.9) * (speed || 3.4);
+          acState.particles.push({
+            x, y,
+            vx: Math.cos(ang) * sp,
+            vy: Math.sin(ang) * sp - 1.2,
+            r: 2.5 + Math.random() * 3.5,
+            color,
+            life: 1.0
+          });
+        }
+      }
+
+      function acShowFloatTag(text) {
+        const el = $('ac-float-tag');
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('hidden');
+        if (acState) acState.floatTagTimer = 65;
+      }
+
+      function acSetupRound() {
+        if (!acState) return;
+        if (acNextTimer) { clearTimeout(acNextTimer); acNextTimer = null; }
+        const q = acState.deck[acState.idx];
+        if (!q) { acFinishGame(); return; }
+
+        // Progressive wind: Q1 calm/gentle, Q2-Q5 lively breeze
+        let wind = 0;
+        if (acState.idx === 0) {
+          wind = (Math.random() < 0.55) ? 0 : (Math.random() < 0.5 ? 0.016 : -0.016);
+        } else {
+          const mag = 0.022 + Math.random() * 0.056;
+          wind = (Math.random() < 0.5 ? 1 : -1) * mag;
+        }
+        acState.wind = wind;
+        acState.phase = 'aim'; // aim | flying | wobble | revealed | done
+        acState.revealAlpha = 0;
+        acState.wobble = { timer: 0, angle: 0, edgeSide: 0, willStay: false };
+        acState.mushSquash = 0;
+        acState.branchRecoil = 0;
+        acState.acorn = {
+          x: AC_LAUNCH_X, y: AC_LAUNCH_Y, vx: 0, vy: 0, r: 10.5, rot: 0,
+          behindStump: false, trail: [],
+          events: {
+            passedOver: false, passedAbove: false, passedThrough: false,
+            hitSide: false, bouncedMushroom: false, enteredHollow: false, maxY: AC_LAUNCH_Y, minY: AC_LAUNCH_Y
+          }
+        };
+        acState.pull = { active: false, pid: null, sx: 0, sy: 0, cx: 0, cy: 0, lastBin: 0 };
+        acState.lastActualLabel = '';
+        acState.lastResultOk = false;
+
+        // Seed drifting leaves matching wind
+        acState.leaves = [];
+        for (let i = 0; i < 11; i++) {
+          acState.leaves.push({
+            x: Math.random() * AC_W,
+            y: 28 + Math.random() * 250,
+            sz: 5 + Math.random() * 4.5,
+            ph: Math.random() * Math.PI * 2,
+            col: ['#4ade80', '#86efac', '#a3e635', '#facc15'][i % 4]
+          });
+        }
+
+        // Update UI Header & Prompt (English-first, no target zone shown before shot)
+        if ($('ac-prog-pill')) $('ac-prog-pill').textContent = `${acState.idx + 1} / ${acState.deck.length}`;
+        if ($('ac-score-tag')) $('ac-score-tag').textContent = `Score ${acState.score}`;
+        if ($('ac-prep-badge')) $('ac-prep-badge').textContent = q.word;
+        if ($('ac-prompt-tail')) $('ac-prompt-tail').textContent = q.tail;
+        if ($('ac-wind-pill')) {
+          const absW = Math.abs(wind);
+          if (absW < 0.008) {
+            $('ac-wind-pill').textContent = '🍃 Calm (無風)';
+          } else {
+            const lv = absW < 0.032 ? 1 : (absW < 0.056 ? 2 : 3);
+            const arrows = wind > 0 ? '→'.repeat(lv) : '←'.repeat(lv);
+            $('ac-wind-pill').textContent = wind > 0 ? `🍃 Wind ${arrows}` : `🍃 ${arrows} Wind`;
+          }
+        }
+        if ($('ac-round-card')) $('ac-round-card').classList.add('hidden');
+        if ($('ac-float-tag')) $('ac-float-tag').classList.add('hidden');
+        if ($('ac-feedback')) {
+          $('ac-feedback').textContent = acState.idx === 0
+            ? '🌿 画面を引っ張って狙い、離すとどんぐりが飛ぶよ！'
+            : '🍃 葉っぱの風向きを読んで、ねらった位置へ飛ばそう！';
+        }
+        acState.curSpeak = `Put it ${q.word} ${q.tail.replace('!', '')}`;
+        setTimeout(() => { if (acState && acState.phase === 'aim') acSpeak(acState.curSpeak); }, 180);
+      }
+
+      // Classify where the acorn actually ended up (for feedback like "そこは on だよ！")
+      function acClassifyActualPosition(a) {
+        const S = AC_STUMP;
+        const dx = a.x - S.cx;
+        if (a.events.passedThrough && a.x > S.cx + S.halfW - 4) return 'through';
+        if (Math.abs(dx) <= S.hollowHalfW + 2 && a.y >= S.topY - 6 && a.y <= S.topY + S.hollowDepth + 10) return 'in';
+        if (Math.abs(dx) <= S.halfW + 3 && a.y <= S.topY + 4 && a.y >= S.topY - 22) return 'on';
+        if (Math.abs(dx) <= S.halfW - 4 && a.y >= S.baseY - 26 && !a.behindStump) return 'under';
+        if (a.behindStump && Math.abs(dx) <= S.halfW + 24) return 'behind';
+        if (Math.abs(dx) <= S.halfW + 14 && a.y > S.baseY - 12 && a.y <= S.baseY + 28) return 'in front of';
+        if (a.x > S.cx + S.halfW + 2 && a.x < AC_MUSH.cx - 12 && a.y >= AC_GROUND_Y - 24) return 'between';
+        if (a.events.hitSide && Math.abs(Math.abs(dx) - S.halfW) <= 22 && a.y >= AC_GROUND_Y - 20) return 'against';
+        if (Math.abs(dx) > S.halfW && Math.abs(dx) <= S.halfW + 44 && a.y >= AC_GROUND_Y - 24) return 'next to';
+        if (Math.abs(dx) >= 122) return 'far from';
+        if (a.events.passedOver && a.x > S.cx + S.halfW + 8) return 'over';
+        return 'outside';
+      }
+
+      function acCheckSuccess(q, a) {
+        const S = AC_STUMP;
+        const dx = a.x - S.cx;
+        const inHollow = (Math.abs(dx) <= S.hollowHalfW + 4 && a.y >= S.topY - 8 && a.y <= S.topY + S.hollowDepth + 12) || a.events.enteredHollow;
+        const onTop = (Math.abs(dx) <= S.halfW + 4 && Math.abs(dx) >= S.hollowHalfW - 4 && a.y <= S.topY + 6 && a.y >= S.topY - 22);
+        const onTopOrRim = (Math.abs(dx) <= S.halfW + 5 && a.y <= S.topY + 6 && a.y >= S.topY - 22);
+        const underStump = (Math.abs(dx) <= S.halfW + 4 && a.y >= S.baseY - 30 && a.y <= S.baseY + 8 && !a.behindStump);
+        switch (q.id) {
+          case 'on':          return onTopOrRim && !inHollow;
+          case 'on_top_of':   return onTopOrRim;
+          case 'in':
+          case 'inside':      return inHollow;
+          case 'into':        return inHollow;
+          case 'under':
+          case 'below':       return underStump;
+          case 'next_to':     return (Math.abs(dx) > S.halfW - 2 && Math.abs(dx) <= S.halfW + 48 && a.y >= AC_GROUND_Y - 24 && !a.behindStump);
+          case 'against':     return (a.events.hitSide || Math.abs(Math.abs(dx) - S.halfW) <= 22) && Math.abs(dx) <= S.halfW + 28 && a.y >= AC_GROUND_Y - 22;
+          case 'between':     return (a.x >= S.cx + S.halfW - 2 && a.x <= AC_MUSH.cx - 8 && a.y >= AC_GROUND_Y - 26);
+          case 'in_front_of': return (Math.abs(dx) <= S.halfW + 22 && a.y >= AC_GROUND_Y - 6 && !a.behindStump);
+          case 'behind':      return a.behindStump && Math.abs(dx) <= S.halfW + 32;
+          case 'outside':     return !inHollow && !onTop && (Math.abs(dx) > S.halfW + 8 || a.y > AC_GROUND_Y + 4);
+          case 'far_from':    return Math.abs(dx) >= 115;
+          case 'above':       return a.events.passedAbove;
+          case 'over':        return a.events.passedOver && a.x > S.cx + S.halfW + 6;
+          case 'through':     return a.events.passedThrough;
+          default:            return false;
+        }
+      }
+
+      function acResolveShot() {
+        if (!acState || acState.phase === 'revealed' || acState.phase === 'done') return;
+        const q = acState.deck[acState.idx];
+        const a = acState.acorn;
+        acState.phase = 'revealed';
+        acState.revealAlpha = 0.01;
+        const ok = acCheckSuccess(q, a);
+        const actual = acClassifyActualPosition(a);
+        acState.lastResultOk = ok;
+        acState.lastActualLabel = actual;
+
+        let gained = 0;
+        let bonusNote = '';
+        if (ok) {
+          acState.correct += 1;
+          acState.combo += 1;
+          const windBonus = Math.abs(acState.wind) > 0.04 ? 50 : (Math.abs(acState.wind) > 0.01 ? 25 : 0);
+          const mushBonus = a.events.bouncedMushroom ? 35 : 0;
+          const comboBonus = acState.combo >= 2 ? (acState.combo - 1) * 25 : 0;
+          gained = 200 + windBonus + mushBonus + comboBonus;
+          acState.score += gained;
+          const parts = [];
+          if (windBonus) parts.push(`🍃風読み+${windBonus}`);
+          if (mushBonus) parts.push(`🍄キノコ+${mushBonus}`);
+          if (comboBonus) parts.push(`🔥コンボ+${comboBonus}`);
+          bonusNote = parts.length ? ` (${parts.join(' ')})` : '';
+          acTone('ok');
+          acSpawnParticles(a.x, a.y, '#facc15', 18, 4.4);
+          acSpawnParticles(a.x, a.y, '#4ade80', 12, 3.6);
+          acSpeak(`Great! ${q.word} ${q.tail.replace('!', '')}`);
+        } else {
+          acState.combo = 0;
+          acTone('miss');
+          acSpeak(q.word);
+        }
+
+        if ($('ac-score-tag')) $('ac-score-tag').textContent = `Score ${acState.score}`;
+        const rc = $('ac-round-card');
+        if (rc) {
+          rc.className = `ac-round-card ${ok ? 'ok' : 'miss'}`;
+          const isLast = acState.idx >= acState.deck.length - 1;
+          if (ok) {
+            rc.innerHTML = `
+              <div class="ac-rc-title">🎯 ぴったり！ +${gained}点</div>
+              <div class="ac-rc-sub"><b>${q.word}</b> ＝ ${q.ja}${bonusNote}</div>
+              <button type="button" class="ac-rc-next" id="btn-ac-next">${isLast ? '結果を見る 🏆' : 'つぎの問題へ ▶'}</button>
+            `;
+          } else {
+            const whereTxt = actual !== q.word ? `そこは <b>"${actual}"</b> だよ！<br>` : '';
+            rc.innerHTML = `
+              <div class="ac-rc-title">🌰 おしい！</div>
+              <div class="ac-rc-sub">${whereTxt}光っている場所が <b>"${q.word}"</b>（${q.ja}）だよ！</div>
+              <button type="button" class="ac-rc-next" id="btn-ac-next">${isLast ? '結果を見る 🏆' : 'つぎの問題へ ▶'}</button>
+            `;
+          }
+          rc.classList.remove('hidden');
+          const nextBtn = $('btn-ac-next');
+          if (nextBtn) {
+            nextBtn.onclick = () => {
+              if (!acState) return;
+              if (acNextTimer) { clearTimeout(acNextTimer); acNextTimer = null; }
+              acState.idx += 1;
+              acSetupRound();
+            };
+          }
+        }
+        if ($('ac-feedback')) {
+          $('ac-feedback').textContent = ok
+            ? `✨ "${q.word}" クリア！いい感覚だね！`
+            : `💡 光ったエリアを見て "${q.word}" のイメージをおぼえよう！`;
+        }
+      }
+
+      function acFinishGame() {
+        if (!acState) return;
+        acState.phase = 'done';
+        const fs = getFarmState();
+        if (!fs.acornCape25d) fs.acornCape25d = { bestScore: 0, playedDate: '', totalPlays: 0 };
+        const prevBest = fs.acornCape25d.bestScore || 0;
+        const isNewBest = acState.score > prevBest;
+        if (isNewBest) fs.acornCape25d.bestScore = acState.score;
+        fs.acornCape25d.playedDate = typeof getTodayStr === 'function' ? getTodayStr() : '';
+        fs.acornCape25d.totalPlays = (fs.acornCape25d.totalPlays || 0) + 1;
+        if (typeof saveState === 'function') saveState();
+        if ($('ac-best-pill')) $('ac-best-pill').textContent = `🏆 ${fs.acornCape25d.bestScore}`;
+        acTone('clear');
+        acSpeak(acState.correct >= 4 ? 'Amazing job at Acorn Cape!' : 'Nice try! Let us play again!');
+
+        const ov = $('ac-clear-ov');
+        if (ov) {
+          const stars = acState.correct === 5 ? '🌟🌟🌟' : (acState.correct >= 3 ? '🌟🌟' : '🌟');
+          ov.innerHTML = `
+            <div class="ac-clear-box">
+              <div style="font-size:28px; margin-bottom:4px;">${stars}</div>
+              <div style="font-size:15px; font-weight:900; color:#3f280e;">🌿 どんぐり岬 結果発表！</div>
+              <div class="ac-clear-score">${acState.score}</div>
+              <div style="font-size:12.5px; font-weight:900; color:#573d20; margin-top:2px;">せいかい：${acState.correct} / ${acState.deck.length} 問</div>
+              ${isNewBest ? '<div class="ac-clear-badge">🎉 NEW HIGH SCORE!</div>' : `<div class="ac-clear-badge">🏆 ベスト：${fs.acornCape25d.bestScore}</div>`}
+              <div class="ac-clear-btns">
+                <button type="button" class="ac-btn-primary" id="btn-ac-replay">🔁 もう1回</button>
+                <button type="button" class="ac-btn-secondary" id="btn-ac-done">🌿 島へもどる</button>
+              </div>
+            </div>
+          `;
+          ov.classList.remove('hidden');
+          if ($('btn-ac-replay')) $('btn-ac-replay').onclick = () => openAcornCatapultGame();
+          if ($('btn-ac-done')) $('btn-ac-done').onclick = closeAcornCatapultGame;
+        }
+      }
+
+      function acStepPhysics(dtScale) {
+        if (!acState) return;
+        acState.tick += dtScale;
+
+        // Drift leaves across sky according to wind
+        const wDrift = acState.wind * 34;
+        acState.leaves.forEach((lf) => {
+          lf.x += (wDrift + Math.sin(acState.tick * 0.05 + lf.ph) * 0.45) * dtScale;
+          lf.y += (0.28 + Math.cos(acState.tick * 0.04 + lf.ph) * 0.25) * dtScale;
+          if (lf.x > AC_W + 14) lf.x = -12;
+          if (lf.x < -14) lf.x = AC_W + 12;
+          if (lf.y > 290) lf.y = 22;
+        });
+
+        // Decay particles & juicy springs
+        acState.particles.forEach((p) => {
+          p.x += p.vx * dtScale; p.y += p.vy * dtScale; p.vy += 0.12 * dtScale; p.life -= 0.026 * dtScale;
+        });
+        acState.particles = acState.particles.filter((p) => p.life > 0);
+        if (acState.mushSquash > 0) acState.mushSquash = Math.max(0, acState.mushSquash - 0.08 * dtScale);
+        if (acState.branchRecoil > 0) acState.branchRecoil = Math.max(0, acState.branchRecoil - 0.09 * dtScale);
+        if (acState.floatTagTimer > 0) {
+          acState.floatTagTimer -= dtScale;
+          if (acState.floatTagTimer <= 0 && $('ac-float-tag')) $('ac-float-tag').classList.add('hidden');
+        }
+        if (acState.phase === 'revealed' && acState.revealAlpha < 1) {
+          acState.revealAlpha = Math.min(1, acState.revealAlpha + 0.08 * dtScale);
+        }
+
+        const a = acState.acorn;
+        const S = AC_STUMP;
+        const q = acState.deck[acState.idx];
+
+        if (acState.phase === 'wobble') {
+          acState.wobble.timer += dtScale;
+          acState.wobble.angle = Math.sin(acState.wobble.timer * 0.42) * 0.34;
+          if (Math.floor(acState.wobble.timer) % 14 === 0) acTone('wobble', Math.abs(acState.wobble.angle));
+          if (acState.wobble.timer >= 38) {
+            if (acState.wobble.willStay) {
+              // Balances onto the stump top!
+              a.x = S.cx + acState.wobble.edgeSide * (S.halfW - 14);
+              a.y = S.topY - a.r;
+              a.vx = 0; a.vy = 0;
+              acShowFloatTag('✨ ピタッと止まった！');
+              acResolveShot();
+            } else {
+              // Tips off the rim!
+              acState.phase = 'flying';
+              a.vx = acState.wobble.edgeSide * 2.1;
+              a.vy = -1.2;
+              acTone('wood');
+              acShowFloatTag('💦 フチからコロリ！');
+            }
+          }
+          return;
+        }
+
+        if (acState.phase !== 'flying') return;
+
+        // Wind + gravity
+        const GRAV = 0.255;
+        a.vx += acState.wind * dtScale;
+        a.vy += GRAV * dtScale;
+        a.vx *= Math.pow(0.996, dtScale);
+        const prevX = a.x, prevY = a.y;
+        a.x += a.vx * dtScale;
+        a.y += a.vy * dtScale;
+        a.rot += a.vx * 0.055 * dtScale;
+
+        if (acState.tick % 2 < 1.1) {
+          a.trail.push({ x: a.x, y: a.y });
+          if (a.trail.length > 26) a.trail.shift();
+        }
+
+        // Track aerial spatial milestones (above / over / through)
+        if (Math.abs(a.x - S.cx) < S.halfW - 4 && a.y < S.topY - 46 && a.y > 90) {
+          a.events.passedAbove = true;
+        }
+        if (prevX <= S.cx && a.x >= S.cx && a.y < S.topY - 12) {
+          a.events.passedOver = true;
+        }
+        // Tunnel pass-through check (root arch at S.tunnelY)
+        const inTunnelY = (a.y >= S.tunnelY - S.tunnelH * 0.55 && a.y <= S.tunnelY + S.tunnelH * 0.55);
+        if (inTunnelY && prevX < S.cx + 6 && a.x >= S.cx + 6) {
+          a.events.passedThrough = true;
+          acShowFloatTag('🌀 トンネル通過！');
+          acSpawnParticles(S.cx, S.tunnelY, '#fde047', 10, 2.8);
+        }
+
+        // Behind depth logic: high steep arc landing past the stump's top center on "behind" or gently dropping behind
+        if (q && q.id === 'behind' && a.events.passedOver && a.vy > 0 && Math.abs(a.x - S.cx) < S.halfW + 18 && a.y > S.topY + 12) {
+          a.behindStump = true;
+        }
+
+        // Bouncy Mushroom Collision (fun always!)
+        const mdx = (a.x - AC_MUSH.cx) / (AC_MUSH.rx + a.r * 0.7);
+        const mdy = (a.y - AC_MUSH.capY) / (AC_MUSH.ry + a.r * 0.7);
+        if (mdx * mdx + mdy * mdy <= 1.0 && a.vy > -1.5) {
+          a.vy = -Math.max(7.2, Math.abs(a.vy) * 0.92 + 3.2);
+          a.vx = a.vx * 0.55 + (a.x < AC_MUSH.cx ? -2.2 : 2.2);
+          a.y = AC_MUSH.capY - AC_MUSH.ry - a.r * 0.7;
+          a.events.bouncedMushroom = true;
+          acState.mushSquash = 1.0;
+          acTone('boing');
+          acShowFloatTag('🍄 ボヨ〜ン！');
+          acSpawnParticles(AC_MUSH.cx, AC_MUSH.capY - 6, '#f87171', 12, 3.6);
+          acSpawnParticles(AC_MUSH.cx, AC_MUSH.capY - 6, '#fef08a', 8, 2.8);
+        }
+
+        // Stump Interactions (skip solid trunk collision if passing through root tunnel or tucked behind)
+        if (!a.behindStump) {
+          const dx = a.x - S.cx;
+          // 1) Hollow bowl at top-center (in / inside / into)
+          if (Math.abs(dx) <= S.hollowHalfW && a.y >= S.topY - 2 && a.y <= S.topY + S.hollowDepth && a.vy > 0) {
+            a.events.enteredHollow = true;
+            a.x = S.cx + Math.max(-10, Math.min(10, dx * 0.45));
+            a.y = S.topY + S.hollowDepth - 9;
+            a.vx = 0; a.vy = 0;
+            acTone('wood');
+            acSpawnParticles(S.cx, S.topY + 4, '#d97706', 10, 2.4);
+            acResolveShot();
+            return;
+          }
+          // 2) Stump flat top surface & WOBBLY RIM CHECK!
+          if (Math.abs(dx) <= S.halfW + 3 && prevY + a.r <= S.topY + 8 && a.y + a.r >= S.topY && a.vy > 0) {
+            a.y = S.topY - a.r;
+            if (Math.abs(dx) >= S.halfW - 15) {
+              // Edge wobble teeter!
+              acState.phase = 'wobble';
+              const side = dx >= 0 ? 1 : -1;
+              const stays = Math.abs(dx) <= S.halfW - 5;
+              acState.wobble = { timer: 0, angle: 0, edgeSide: side, willStay: stays };
+              acTone('wobble', 0.5);
+              acShowFloatTag('⚖️ グラグラ…！');
+              return;
+            }
+            a.vy = -a.vy * 0.28;
+            a.vx *= 0.48;
+            acTone('wood');
+            if (Math.abs(a.vy) < 1.1 && Math.abs(a.vx) < 0.7) {
+              a.vx = 0; a.vy = 0;
+              acResolveShot();
+              return;
+            }
+          }
+          // 3) Stump trunk side walls (allow through-tunnel & under-root recess!)
+          const inUnderCave = (a.y >= S.baseY - 24 && a.y <= S.baseY + 4);
+          if (!inTunnelY && !inUnderCave && a.y > S.topY + 6 && a.y < S.baseY - 12 && Math.abs(dx) < S.halfW + a.r) {
+            a.events.hitSide = true;
+            acTone('wood');
+            if (dx < 0) {
+              a.x = S.cx - S.halfW - a.r;
+              a.vx = -Math.abs(a.vx) * 0.34;
+            } else {
+              a.x = S.cx + S.halfW + a.r;
+              a.vx = Math.abs(a.vx) * 0.34;
+            }
+            acSpawnParticles(a.x, a.y, '#a16207', 6, 2.0);
+          }
+        }
+
+        // Ground collision (with subtle foreground depth for "in front of" vs standard ground)
+        const floorY = (q && q.id === 'in_front_of' && Math.abs(a.x - S.cx) <= S.halfW + 18 && a.vy > 0)
+          ? AC_GROUND_Y + 12
+          : (a.behindStump ? AC_GROUND_Y - 10 : AC_GROUND_Y);
+        if (a.y + a.r >= floorY) {
+          a.y = floorY - a.r;
+          a.vy = -a.vy * 0.36;
+          a.vx *= 0.68;
+          if (Math.abs(a.vy) > 1.3) acTone('wood');
+          if (Math.abs(a.vy) < 0.85 && Math.abs(a.vx) < 0.55) {
+            a.vx = 0; a.vy = 0;
+            acResolveShot();
+            return;
+          }
+        }
+
+        // Out-of-bounds safety resolve
+        if (a.x > AC_W + 24 || a.x < -24 || a.y > AC_H + 30) {
+          a.x = Math.max(12, Math.min(AC_W - 12, a.x));
+          a.y = Math.min(AC_GROUND_Y - a.r, a.y);
+          acResolveShot();
+        }
+      }
+
+      function acDrawTargetHighlight(ctx, q, alpha) {
+        if (!q || alpha <= 0) return;
+        const S = AC_STUMP;
+        ctx.save();
+        ctx.globalAlpha = alpha * (0.65 + Math.sin(acState.tick * 0.16) * 0.2);
+        ctx.fillStyle = 'rgba(74, 222, 128, 0.34)';
+        ctx.strokeStyle = '#16a34a';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([6, 4]);
+        const drawPill = (x, y, w, h) => {
+          ctx.beginPath();
+          ctx.roundRect(x, y, w, h, 12);
+          ctx.fill(); ctx.stroke();
+        };
+        if (q.id === 'on' || q.id === 'on_top_of') {
+          drawPill(S.cx - S.halfW, S.topY - 20, S.halfW * 2, 22);
+        } else if (q.id === 'in' || q.id === 'inside' || q.id === 'into') {
+          drawPill(S.cx - S.hollowHalfW - 2, S.topY - 4, (S.hollowHalfW + 2) * 2, S.hollowDepth + 8);
+        } else if (q.id === 'under' || q.id === 'below') {
+          drawPill(S.cx - S.halfW + 6, S.baseY - 24, (S.halfW - 6) * 2, 26);
+        } else if (q.id === 'next_to') {
+          drawPill(S.cx - S.halfW - 44, AC_GROUND_Y - 26, 40, 28);
+          drawPill(S.cx + S.halfW + 4, AC_GROUND_Y - 26, 40, 28);
+        } else if (q.id === 'against') {
+          drawPill(S.cx - S.halfW - 20, AC_GROUND_Y - 48, 20, 48);
+          drawPill(S.cx + S.halfW, AC_GROUND_Y - 48, 20, 48);
+        } else if (q.id === 'between') {
+          drawPill(S.cx + S.halfW + 2, AC_GROUND_Y - 30, AC_MUSH.cx - AC_MUSH.rx - (S.cx + S.halfW) + 12, 32);
+        } else if (q.id === 'in_front_of') {
+          drawPill(S.cx - S.halfW, AC_GROUND_Y - 2, S.halfW * 2, 26);
+        } else if (q.id === 'behind') {
+          drawPill(S.cx - S.halfW + 4, S.topY + 12, S.halfW * 2 - 8, 46);
+        } else if (q.id === 'above') {
+          drawPill(S.cx - 48, S.topY - 120, 96, 66);
+        } else if (q.id === 'over') {
+          ctx.beginPath();
+          ctx.arc(S.cx, S.topY + 14, 86, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+          drawPill(S.cx + S.halfW + 10, AC_GROUND_Y - 24, 62, 24);
+        } else if (q.id === 'through') {
+          drawPill(S.cx - S.halfW - 8, S.tunnelY - 16, S.halfW * 2 + 16, 32);
+        } else if (q.id === 'outside') {
+          drawPill(S.cx + S.halfW + 10, AC_GROUND_Y - 26, 110, 28);
+        } else if (q.id === 'far_from') {
+          drawPill(S.cx + 118, AC_GROUND_Y - 28, 60, 30);
+        }
+        ctx.restore();
+      }
+
+      function acDrawAcorn(ctx, x, y, r, rot) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot || 0);
+        // Nut body
+        ctx.fillStyle = '#b45309';
+        ctx.beginPath();
+        ctx.ellipse(0, 2, r * 0.92, r * 1.05, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#451a03'; ctx.lineWidth = 1.8; ctx.stroke();
+        // Gloss highlight
+        ctx.fillStyle = 'rgba(254, 243, 199, 0.55)';
+        ctx.beginPath(); ctx.ellipse(-3, 1, 2.5, 4.5, -0.3, 0, Math.PI * 2); ctx.fill();
+        // Textured cap
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.arc(0, -1, r * 1.05, Math.PI, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        // Stem
+        ctx.strokeStyle = '#451a03'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(0, -r - 1); ctx.lineTo(2, -r - 6); ctx.stroke();
+        ctx.restore();
+      }
+
+      function acRender() {
+        const cv = $('ac-stage-canvas');
+        if (!cv || !acState) return;
+        const ctx = cv.getContext('2d');
+        const W = cv.width, H = cv.height;
+        ctx.clearRect(0, 0, W, H);
+
+        const scale = Math.min(W / AC_W, H / AC_H);
+        const offX = (W - AC_W * scale) * 0.5;
+        const offY = (H - AC_H * scale) * 0.5;
+
+        ctx.save();
+        ctx.translate(offX, offY);
+        ctx.scale(scale, scale);
+
+        // 1. Storybook Cape Sky & Distant Sea
+        const skyG = ctx.createLinearGradient(0, 0, 0, AC_GROUND_Y);
+        skyG.addColorStop(0, '#7dd3fc');
+        skyG.addColorStop(0.65, '#d8f3fe');
+        skyG.addColorStop(1, '#fef9e7');
+        ctx.fillStyle = skyG;
+        ctx.fillRect(-100, -100, AC_W + 200, AC_H + 200);
+
+        // Soft drifting clouds
+        ctx.fillStyle = 'rgba(255,255,255,0.78)';
+        [[78, 72, 34], [210, 52, 42], [355, 84, 30]].forEach(([cx, cy, cr]) => {
+          const sx = ((cx + acState.tick * 0.08) % (AC_W + 80)) - 40;
+          ctx.beginPath();
+          ctx.arc(sx, cy, cr * 0.62, 0, Math.PI * 2);
+          ctx.arc(sx + cr * 0.55, cy - 6, cr * 0.52, 0, Math.PI * 2);
+          ctx.arc(sx - cr * 0.5, cy + 2, cr * 0.45, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Distant Cape Sea Horizon
+        ctx.fillStyle = '#93c5fd';
+        ctx.fillRect(-100, 340, AC_W + 200, 90);
+        // Rolling Grassy Cape Hill
+        const hillG = ctx.createLinearGradient(0, 385, 0, AC_H);
+        hillG.addColorStop(0, '#86efac');
+        hillG.addColorStop(0.35, '#4ade80');
+        hillG.addColorStop(1, '#15803d');
+        ctx.fillStyle = hillG;
+        ctx.beginPath();
+        ctx.moveTo(-60, 412);
+        ctx.quadraticCurveTo(140, 388, 260, 404);
+        ctx.quadraticCurveTo(370, 418, AC_W + 60, 404);
+        ctx.lineTo(AC_W + 60, AC_H + 80);
+        ctx.lineTo(-60, AC_H + 80);
+        ctx.closePath();
+        ctx.fill();
+
+        // Ground path line
+        ctx.fillStyle = 'rgba(22, 101, 52, 0.16)';
+        ctx.beginPath();
+        ctx.ellipse(AC_STUMP.cx, AC_GROUND_Y + 4, 155, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 2. Drifting Wind Leaves
+        acState.leaves.forEach((lf) => {
+          ctx.save();
+          ctx.translate(lf.x, lf.y);
+          ctx.rotate(Math.atan2(0.4, acState.wind * 30 || 0.5) + Math.sin(acState.tick * 0.08 + lf.ph) * 0.3);
+          ctx.fillStyle = lf.col;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, lf.sz, lf.sz * 0.48, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        const a = acState.acorn;
+        const S = AC_STUMP;
+        const q = acState.deck[acState.idx];
+
+        // If acorn is behind the stump, draw it BEFORE the stump for true depth!
+        if (a.behindStump) {
+          acDrawAcorn(ctx, a.x, a.y, a.r, a.rot);
+        }
+
+        // 3. Central Fixed Reference Anchor: THE STUMP
+        ctx.save();
+        // Ground shadow
+        ctx.fillStyle = 'rgba(20, 46, 18, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(S.cx, S.baseY + 4, S.halfW + 14, 11, 0, 0, Math.PI * 2);
+        ctx.fill();
+        // Bark body with flared roots
+        const barkG = ctx.createLinearGradient(S.cx - S.halfW, 0, S.cx + S.halfW, 0);
+        barkG.addColorStop(0, '#6d3f1d');
+        barkG.addColorStop(0.45, '#925529');
+        barkG.addColorStop(1, '#583115');
+        ctx.fillStyle = barkG;
+        ctx.strokeStyle = '#3d210d';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(S.cx - S.halfW, S.topY);
+        ctx.quadraticCurveTo(S.cx - S.halfW + 4, S.topY + 55, S.cx - S.halfW - 14, S.baseY + 2);
+        ctx.lineTo(S.cx - S.halfW + 12, S.baseY + 2);
+        // Under-stump cozy cave arch (for under / below!)
+        ctx.quadraticCurveTo(S.cx, S.baseY - 26, S.cx + S.halfW - 12, S.baseY + 2);
+        ctx.lineTo(S.cx + S.halfW + 14, S.baseY + 2);
+        ctx.quadraticCurveTo(S.cx + S.halfW - 4, S.topY + 55, S.cx + S.halfW, S.topY);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+
+        // Dark under-root recess shadow
+        ctx.fillStyle = 'rgba(30, 18, 8, 0.62)';
+        ctx.beginPath();
+        ctx.moveTo(S.cx - S.halfW + 14, S.baseY + 1);
+        ctx.quadraticCurveTo(S.cx, S.baseY - 24, S.cx + S.halfW - 14, S.baseY + 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // Arched root tunnel (for "through")
+        ctx.fillStyle = '#2e1a0c';
+        ctx.beginPath();
+        ctx.ellipse(S.cx, S.tunnelY, 22, 13, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#4a2b13'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.fillStyle = 'rgba(134, 239, 172, 0.32)';
+        ctx.beginPath();
+        ctx.ellipse(S.cx, S.tunnelY + 2, 14, 8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Bark grain lines
+        ctx.strokeStyle = 'rgba(48, 26, 10, 0.35)'; ctx.lineWidth = 2;
+        [-32, -16, 20, 34].forEach((ox) => {
+          ctx.beginPath();
+          ctx.moveTo(S.cx + ox, S.topY + 14);
+          ctx.quadraticCurveTo(S.cx + ox * 1.08, S.topY + 46, S.cx + ox * 1.12, S.baseY - 22);
+          ctx.stroke();
+        });
+
+        // Flat wooden top surface
+        ctx.fillStyle = '#e7c996';
+        ctx.strokeStyle = '#5c3618'; ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(S.cx, S.topY, S.halfW, 11, 0, 0, Math.PI * 2);
+        ctx.fill(); ctx.stroke();
+        // Tree rings
+        ctx.strokeStyle = 'rgba(146, 85, 41, 0.35)'; ctx.lineWidth = 1.4;
+        ctx.beginPath(); ctx.ellipse(S.cx, S.topY, S.halfW * 0.72, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
+        // Hollow opening in center of stump top (for in / inside / into)
+        ctx.fillStyle = '#3b210e';
+        ctx.beginPath();
+        ctx.ellipse(S.cx, S.topY + 1, S.hollowHalfW, 7.2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#6d3f1d'; ctx.lineWidth = 1.8; ctx.stroke();
+        ctx.restore();
+
+        // 4. Bouncy Mushroom (right of stump)
+        ctx.save();
+        const sq = acState.mushSquash;
+        const sxM = 1 + sq * 0.28, syM = 1 - sq * 0.24;
+        ctx.translate(AC_MUSH.cx, AC_GROUND_Y);
+        ctx.scale(sxM, syM);
+        // Stem
+        ctx.fillStyle = '#fef3c7'; ctx.strokeStyle = '#78350f'; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.roundRect(-10, -34, 20, 34, 6);
+        ctx.fill(); ctx.stroke();
+        // Red spotted cap
+        ctx.fillStyle = '#ef4444';
+        ctx.beginPath();
+        ctx.ellipse(0, -36, AC_MUSH.rx, AC_MUSH.ry, 0, Math.PI, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill(); ctx.stroke();
+        ctx.fillStyle = '#fffbeb';
+        [[-12, -41, 4.2], [2, -45, 5], [14, -40, 3.8]].forEach(([px, py, pr]) => {
+          ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
+        });
+        if (q && q.highlightMushroom) {
+          ctx.fillStyle = 'rgba(255,255,255,0.92)';
+          ctx.font = '900 10.5px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('mushroom', 0, -56);
+        }
+        ctx.restore();
+
+        // 5. Natural Flexing Branch & Vine Catapult (Left)
+        const pullDx = acState.pull.active ? (acState.pull.cx - acState.pull.sx) : 0;
+        const pullDy = acState.pull.active ? (acState.pull.cy - acState.pull.sy) : 0;
+        const pullDist = Math.min(108, Math.hypot(pullDx, pullDy));
+        const pullAng = Math.atan2(pullDy, pullDx);
+        const slingX = acState.pull.active ? AC_LAUNCH_X + Math.cos(pullAng) * pullDist * 0.55 : AC_LAUNCH_X;
+        const slingY = acState.pull.active ? AC_LAUNCH_Y + Math.sin(pullAng) * pullDist * 0.55 : AC_LAUNCH_Y;
+        const flexOffset = acState.pull.active ? (pullDist * 0.16) : (-Math.sin(acState.branchRecoil * Math.PI * 3) * 14 * acState.branchRecoil);
+
+        ctx.save();
+        // Forked wooden catapult base
+        ctx.strokeStyle = '#5c3618'; ctx.lineWidth = 11; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(AC_LAUNCH_X - 8, AC_GROUND_Y + 4);
+        ctx.quadraticCurveTo(AC_LAUNCH_X - 4 - flexOffset * 0.4, AC_LAUNCH_Y + 34, AC_LAUNCH_X - 16 - flexOffset * 0.5, AC_LAUNCH_Y - 12);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(AC_LAUNCH_X - 4, AC_LAUNCH_Y + 26);
+        ctx.quadraticCurveTo(AC_LAUNCH_X + 10 - flexOffset * 0.3, AC_LAUNCH_Y + 8, AC_LAUNCH_X + 14 - flexOffset * 0.4, AC_LAUNCH_Y - 14);
+        ctx.stroke();
+        // Vine sling bands
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 4.2;
+        ctx.beginPath();
+        ctx.moveTo(AC_LAUNCH_X - 16 - flexOffset * 0.5, AC_LAUNCH_Y - 10);
+        ctx.lineTo(acState.phase === 'aim' ? slingX : AC_LAUNCH_X, acState.phase === 'aim' ? slingY : AC_LAUNCH_Y);
+        ctx.lineTo(AC_LAUNCH_X + 14 - flexOffset * 0.4, AC_LAUNCH_Y - 12);
+        ctx.stroke();
+        // Little sprouting leaves on branch
+        ctx.fillStyle = '#65a30d';
+        ctx.beginPath(); ctx.ellipse(AC_LAUNCH_X - 24 - flexOffset * 0.5, AC_LAUNCH_Y - 16, 9, 4.5, -0.5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        // 6. Dotted Launch Preview (direction & power hint ONLY — first 7 dots, no wind cheat!)
+        if (acState.phase === 'aim' && acState.pull.active && pullDist > 14) {
+          const pwr = pullDist / 108;
+          const spd = 6.2 + pwr * 9.8;
+          const vx0 = -Math.cos(pullAng) * spd;
+          const vy0 = -Math.sin(pullAng) * spd;
+          ctx.save();
+          for (let i = 1; i <= 7; i++) {
+            const t = i * 2.5;
+            const px = slingX + vx0 * t;
+            const py = slingY + vy0 * t + 0.5 * 0.255 * t * t;
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.9 - i * 0.1})`;
+            ctx.strokeStyle = `rgba(68, 40, 14, ${0.55 - i * 0.06})`;
+            ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.arc(px, py, 4.4 - i * 0.35, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          }
+          ctx.restore();
+        } else if (acState.phase === 'aim' && acState.idx === 0) {
+          // Gentle first-round pull cue
+          const bob = Math.sin(acState.tick * 0.1) * 4;
+          ctx.save();
+          ctx.fillStyle = 'rgba(54, 34, 14, 0.82)';
+          ctx.font = '900 11.5px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('👇 ひっぱってね！', AC_LAUNCH_X + 16, AC_LAUNCH_Y - 34 + bob);
+          ctx.restore();
+        }
+
+        // 7. Post-landing glowing target zone reveal
+        if (acState.phase === 'revealed' && q) {
+          acDrawTargetHighlight(ctx, q, acState.revealAlpha);
+        }
+
+        // 8. Flight trail & Acorn (foreground)
+        if (a.trail.length > 1) {
+          ctx.save();
+          a.trail.forEach((pt, idx) => {
+            ctx.fillStyle = `rgba(254, 240, 138, ${(idx / a.trail.length) * 0.6})`;
+            ctx.beginPath(); ctx.arc(pt.x, pt.y, 2.2 + (idx / a.trail.length) * 2.5, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.restore();
+        }
+        if (!a.behindStump) {
+          const drawX = acState.phase === 'aim' ? slingX : a.x;
+          const drawY = acState.phase === 'aim' ? slingY : a.y;
+          const drawRot = acState.phase === 'wobble' ? acState.wobble.angle : a.rot;
+          acDrawAcorn(ctx, drawX, drawY, a.r, drawRot);
+        }
+
+        // 9. Sparkle particles
+        acState.particles.forEach((p) => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.restore();
+      }
+
+      function acLoop(now) {
+        if (!acState) { acRaf = null; return; }
+        const rawDt = acLastMs ? Math.min(48, now - acLastMs) : 16.6667;
+        acLastMs = now;
+        const dtScale = Math.min(2.5, Math.max(0.25, rawDt / 16.6667));
+        acStepPhysics(dtScale);
+        acRender();
+        acRaf = requestAnimationFrame(acLoop);
+      }
+
+      function closeAcornCatapultGame() {
+        if (acNextTimer) { clearTimeout(acNextTimer); acNextTimer = null; }
+        if (acRaf) { cancelAnimationFrame(acRaf); acRaf = null; }
+        acLastMs = 0;
+        acState = null;
+        if ($('modal-acorn-catapult')) $('modal-acorn-catapult').classList.add('hidden');
+        if (window.Farm25D && $('modal-world-farm') && !$('modal-world-farm').classList.contains('hidden') && $('farm-panel-field') && !$('farm-panel-field').classList.contains('hidden')) {
+          window.Farm25D.resume();
+        }
+      }
+
+      function openAcornCatapultGame() {
+        const modal = $('modal-acorn-catapult');
+        if (!modal) return;
+        if (window.Farm25D) window.Farm25D.pause();
+        modal.classList.remove('hidden');
+        acResize();
+        if (acNextTimer) { clearTimeout(acNextTimer); acNextTimer = null; }
+        if (acRaf) { cancelAnimationFrame(acRaf); acRaf = null; }
+        acLastMs = 0;
+
+        const fs = getFarmState();
+        if (!fs.acornCape25d) fs.acornCape25d = { bestScore: 0, playedDate: '', totalPlays: 0 };
+        if ($('ac-best-pill')) $('ac-best-pill').textContent = `🏆 ${fs.acornCape25d.bestScore || 0}`;
+        if ($('ac-clear-ov')) $('ac-clear-ov').classList.add('hidden');
+
+        acState = {
+          deck: acBuildDeck(),
+          idx: 0,
+          score: 0,
+          correct: 0,
+          combo: 0,
+          wind: 0,
+          phase: 'aim',
+          tick: 0,
+          revealAlpha: 0,
+          mushSquash: 0,
+          branchRecoil: 0,
+          floatTagTimer: 0,
+          curSpeak: '',
+          leaves: [],
+          particles: [],
+          wobble: { timer: 0, angle: 0, edgeSide: 0, willStay: false },
+          pull: { active: false, pid: null, sx: 0, sy: 0, cx: 0, cy: 0, lastBin: 0 },
+          acorn: null
+        };
+        acSetupRound();
+        acRaf = requestAnimationFrame(acLoop);
+      }
+
+      // Bind Acorn Cape Canvas & Modal Buttons
+      (function initAcornCapeControls() {
+        const cv = $('ac-stage-canvas');
+        if (cv) {
+          cv.onpointerdown = (ev) => {
+            if (!acState || acState.phase !== 'aim') return;
+            ev.preventDefault();
+            cv.setPointerCapture(ev.pointerId);
+            const pt = acCanvasToLogical(ev);
+            acState.pull = { active: true, pid: ev.pointerId, sx: pt.x, sy: pt.y, cx: pt.x, cy: pt.y, lastBin: 0 };
+          };
+          cv.onpointermove = (ev) => {
+            if (!acState || !acState.pull.active || acState.pull.pid !== ev.pointerId) return;
+            ev.preventDefault();
+            const pt = acCanvasToLogical(ev);
+            acState.pull.cx = pt.x;
+            acState.pull.cy = pt.y;
+            const d = Math.min(108, Math.hypot(pt.x - acState.pull.sx, pt.y - acState.pull.sy));
+            const bin = Math.floor(d / 24);
+            if (bin > acState.pull.lastBin) {
+              acTone('stretch', d / 108);
+              acState.pull.lastBin = bin;
+            }
+          };
+          const releaseShot = (ev) => {
+            if (!acState || !acState.pull.active || acState.pull.pid !== ev.pointerId) return;
+            const dx = acState.pull.cx - acState.pull.sx;
+            const dy = acState.pull.cy - acState.pull.sy;
+            const d = Math.hypot(dx, dy);
+            acState.pull.active = false;
+            acState.pull.pid = null;
+            if (d < 16) return;
+            const clamped = Math.min(108, d);
+            const pwr = clamped / 108;
+            const spd = 6.2 + pwr * 9.8;
+            const ang = Math.atan2(dy, dx);
+            acState.acorn.x = AC_LAUNCH_X + Math.cos(ang) * clamped * 0.55;
+            acState.acorn.y = AC_LAUNCH_Y + Math.sin(ang) * clamped * 0.55;
+            acState.acorn.vx = -Math.cos(ang) * spd;
+            acState.acorn.vy = -Math.sin(ang) * spd;
+            acState.acorn.trail = [];
+            acState.phase = 'flying';
+            acState.branchRecoil = 1.0;
+            acTone('launch');
+          };
+          cv.onpointerup = releaseShot;
+          cv.onpointercancel = releaseShot;
+        }
+        if ($('btn-ac-speak')) $('btn-ac-speak').onclick = () => acState && acState.curSpeak && acSpeak(acState.curSpeak);
+        if ($('btn-ac-reset')) $('btn-ac-reset').onclick = () => openAcornCatapultGame();
+        if ($('btn-ac-close')) $('btn-ac-close').onclick = closeAcornCatapultGame;
+        window.addEventListener('resize', () => {
+          if ($('modal-acorn-catapult') && !$('modal-acorn-catapult').classList.contains('hidden')) acResize();
         });
       })();
 
