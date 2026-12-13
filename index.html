@@ -29556,27 +29556,20 @@
         scene.add(bsBridgeGrp);
       })();
 
-      // --- 8B-SLIDE. Winding Mountain Log Slide (ぐるぐる丸太すべり台: Summit -> Sweeping S-Curves -> Soft Hay Landing!) ---
+      // --- 8B-SLIDE. Winding Mountain Log Slide (ぐるぐる丸太すべり台: Open Summit SE Gate -> Sweeping S-Curves -> Soft Hay Landing!) ---
       const slideWaypoints = [
-        new THREE.Vector3(-23.0, Math.max(getTerrainY(-23.0, -82.6) + 0.55, 46.1), -82.6), // Summit Launch Gate (East-South Plaza Edge)
-        new THREE.Vector3(-14.5, Math.max(getTerrainY(-14.5, -79.0) + 1.35, 44.2), -79.0), // Drop East
-        new THREE.Vector3(-6.2,  Math.max(getTerrainY(-6.2,  -72.0) + 1.85, 40.8), -72.0), // Big Banked Turn 1 (East Overlook)
-        new THREE.Vector3(-15.5, Math.max(getTerrainY(-15.5, -64.2) + 1.85, 36.8), -64.2), // Curve Back West
-        new THREE.Vector3(-34.0, Math.max(getTerrainY(-34.0, -62.8) + 1.95, 32.8), -62.8), // High-Speed Traverse
-        new THREE.Vector3(-49.5, Math.max(getTerrainY(-49.5, -54.5) + 2.15, 28.0), -54.5), // Big Outer Spiral Loop West!
-        new THREE.Vector3(-45.5, Math.max(getTerrainY(-45.5, -43.0) + 1.95, 22.8), -43.0), // Swoop Back South-East
-        new THREE.Vector3(-26.0, Math.max(getTerrainY(-26.0, -40.2) + 1.85, 18.0), -40.2), // Playful S-Curve East
-        new THREE.Vector3(-13.5, Math.max(getTerrainY(-13.5, -33.2) + 1.65, 13.6), -33.2), // Banked Turn 4
-        new THREE.Vector3(-21.2, Math.max(getTerrainY(-21.2, -25.2) + 1.25,  9.8), -25.2), // Final Sweeping Curve
+        new THREE.Vector3(-24.6, Math.max(getTerrainY(-24.6, -79.8) + 0.45, 46.2), -79.8), // Open SE Summit Launch Gate (clear of fence & rocks!)
+        new THREE.Vector3(-15.0, Math.max(getTerrainY(-15.0, -76.5) + 1.45, 45.0), -76.5), // Drop East
+        new THREE.Vector3(-6.2,  Math.max(getTerrainY(-6.2,  -70.0) + 2.40, 42.6), -70.0), // Big Banked Turn 1 (East Overlook)
+        new THREE.Vector3(-15.5, Math.max(getTerrainY(-15.5, -63.0) + 2.60, 40.9), -63.0), // Curve Back West
+        new THREE.Vector3(-34.0, Math.max(getTerrainY(-34.0, -61.5) + 1.80, 39.8), -61.5), // High-Speed Mountain Traverse
+        new THREE.Vector3(-49.5, Math.max(getTerrainY(-49.5, -54.0) + 2.40, 31.8), -54.0), // Big Outer Spiral Loop West!
+        new THREE.Vector3(-45.5, Math.max(getTerrainY(-45.5, -43.0) + 2.40, 24.8), -43.0), // Swoop Back South-East
+        new THREE.Vector3(-26.0, Math.max(getTerrainY(-26.0, -39.5) + 2.00, 21.8), -39.5), // Playful S-Curve East
+        new THREE.Vector3(-13.5, Math.max(getTerrainY(-13.5, -33.0) + 2.00, 16.2), -33.0), // Banked Turn 4
+        new THREE.Vector3(-21.2, Math.max(getTerrainY(-21.2, -25.0) + 1.60, 11.4), -25.0), // Final Sweeping Curve
         new THREE.Vector3(-16.5, getTerrainY(-16.5, -18.0) + 0.55, -18.0)                   // Soft Hay & Flower Landing Pad!
       ];
-      // Guarantee smooth monotonic downhill descent with clearance over terrain
-      for (let wi = 1; wi < slideWaypoints.length - 1; wi++) {
-        const prevY = slideWaypoints[wi - 1].y;
-        const nextY = slideWaypoints[wi + 1].y;
-        if (slideWaypoints[wi].y > prevY - 1.2) slideWaypoints[wi].y = prevY - 1.2;
-        if (slideWaypoints[wi].y < nextY + 1.0) slideWaypoints[wi].y = nextY + 1.0;
-      }
       const mountainSlideCurve = new THREE.CatmullRomCurve3(slideWaypoints, false, 'catmullrom', 0.45);
       const slideStartPt = mountainSlideCurve.getPoint(0);
       const slideEndPt = mountainSlideCurve.getPoint(1);
@@ -29587,10 +29580,10 @@
       let slideStartOrb = null;
 
       (function buildMountainLogSlide() {
-        const SEGS = 110;
-        const halfW = 0.82;
-        const wallH = 0.62;
-        const wallOut = 1.08;
+        const SEGS = 120;
+        const halfW = 1.05;
+        const wallH = 0.80;
+        const wallOut = 1.42;
         const upVec = new THREE.Vector3(0, 1, 0);
 
         const floorPos = [];
@@ -34713,7 +34706,7 @@
         if (!bestTarget && player.mode === 'walk') {
           const dMh = Math.hypot(player.x - mhSpotX, player.z - mhSpotZ);
           const dSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
-          if (dSl < 5.2 && (dSl <= dMh || dMh >= 5.6)) {
+          if (dSl < 6.2 && (dSl <= dMh || dMh >= 5.6)) {
             bestTarget = { kind: 'mountain_slide', item: { x: slideStartX, z: slideStartZ } };
           } else if (dMh < 5.6) {
             bestTarget = { kind: 'monster_hide_seek', item: { x: mhSpotX, z: mhSpotZ } };
