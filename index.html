@@ -934,12 +934,12 @@
     /* === MONSTER HIDE & SEEK Preposition Mini-Game Modal (Scoped .mh-*) === */
     .mh-shell {
       position: relative;
-      width: min(100vw - 12px, 520px);
-      height: min(100dvh - 12px, 840px);
-      border-radius: 26px;
+      width: min(100vw - 10px, 500px);
+      height: min(100dvh - 10px, 860px);
+      border-radius: 24px;
       background: #f5ecd7;
-      border: 4px solid #3f2d1b;
-      box-shadow: 0 24px 56px rgba(24, 18, 10, 0.48), inset 0 0 0 1.5px rgba(255, 240, 200, 0.55);
+      border: 3.5px solid #3f2d1b;
+      box-shadow: 0 24px 56px rgba(24, 18, 10, 0.5), inset 0 0 0 1.5px rgba(255, 240, 200, 0.55);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -947,9 +947,9 @@
       user-select: none; -webkit-user-select: none;
     }
     .mh-hdr {
-      padding: 8px 10px;
-      background: linear-gradient(180deg, #3b5e36 0%, #274224 100%);
-      border-bottom: 2px solid #1a2e18;
+      padding: 7px 10px;
+      background: linear-gradient(180deg, #355a30 0%, #244021 100%);
+      border-bottom: 2px solid #182c16;
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       flex-shrink: 0;
     }
@@ -958,7 +958,7 @@
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
       text-shadow: 0 1px 1px rgba(10, 22, 10, 0.5);
     }
-    .mh-hdr-right { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .mh-hdr-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .mh-diff-bar {
       padding: 5px 8px;
       background: #e9dcbe;
@@ -966,19 +966,24 @@
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
       flex-shrink: 0;
     }
-    .mh-diff-tabs { display: flex; gap: 4px; }
+    .mh-diff-tabs { display: flex; gap: 4px; flex-shrink: 0; }
     .mh-diff-btn {
-      padding: 3px 9px; border-radius: 999px;
+      padding: 4px 10px; border-radius: 999px;
       background: #faf3e3; border: 1.5px solid #9a7d52;
-      color: #4f381b; font-size: 10.5px; font-weight: 900; cursor: pointer;
+      color: #4f381b; font-size: 11px; font-weight: 900; cursor: pointer;
+      white-space: nowrap; line-height: 1.1;
     }
     .mh-diff-btn.on {
       background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
       border-color: #14532d; color: #fff;
       box-shadow: 0 1.5px 0 #14532d;
     }
-    .mh-status-right { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 900; color: #4a3114; }
-    .mh-hearts { font-size: 13px; letter-spacing: 1px; }
+    .mh-status-right {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 900; color: #4a3114;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .mh-hearts { font-size: 13px; letter-spacing: 1px; white-space: nowrap; }
     .mh-icon-btn {
       width: 26px; height: 26px; border-radius: 999px;
       background: linear-gradient(180deg, #faf0d7 0%, #e4cf9f 100%);
@@ -988,15 +993,15 @@
     }
     .mh-icon-btn:active { transform: translateY(1px); }
     .mh-orders {
-      padding: 6px 8px;
+      padding: 5px 8px;
       background: linear-gradient(180deg, #fcf7ea 0%, #f1e4c6 100%);
       border-bottom: 2px solid #c9b282;
-      display: flex; flex-direction: column; gap: 5px;
+      display: flex; flex-direction: column; gap: 4px;
       flex-shrink: 0;
     }
     .mh-order-row {
       display: flex; align-items: center; gap: 7px;
-      padding: 5px 8px; border-radius: 13px;
+      padding: 4px 8px; border-radius: 12px;
       background: #fffdf7; border: 2px solid #d5c199;
       cursor: pointer; transition: transform 0.12s, border-color 0.15s, background 0.15s;
     }
@@ -1018,15 +1023,15 @@
       75% { transform: translateX(4px); }
     }
     .mh-avatar {
-      width: 30px; height: 30px; border-radius: 999px;
+      width: 28px; height: 28px; border-radius: 999px;
       background: #fef3c7; border: 1.5px solid #b48a4e;
       overflow: hidden; flex-shrink: 0;
       display: flex; align-items: center; justify-content: center;
-      font-size: 16px;
+      font-size: 15px;
     }
     .mh-avatar img { width: 100%; height: 100%; object-fit: cover; }
     .mh-order-body { flex: 1; min-width: 0; }
-    .mh-order-name { font-size: 10px; font-weight: 900; color: #78552b; line-height: 1.1; }
+    .mh-order-name { font-size: 9.5px; font-weight: 900; color: #78552b; line-height: 1.1; }
     .mh-order-en { font-size: 13px; font-weight: 900; color: #2b1d0d; line-height: 1.25; }
     .mh-prep {
       display: inline-block; padding: 0 5px; border-radius: 6px;
@@ -1036,14 +1041,14 @@
       background: #fecaca; border-color: #dc2626; color: #991b1b;
     }
     .mh-spk-chip {
-      width: 30px; height: 30px; border-radius: 10px;
+      width: 28px; height: 28px; border-radius: 9px;
       background: #fef3c7; border: 1.5px solid #b47b34;
       display: flex; align-items: center; justify-content: center;
-      font-size: 14px; flex-shrink: 0;
+      font-size: 13px; flex-shrink: 0;
     }
     .mh-arena {
       position: relative; flex: 1 1 auto; min-height: 0;
-      background: #bde8a8; overflow: hidden;
+      background: #8fd3fe; overflow: hidden;
     }
     #mh-stage-canvas {
       display: block; width: 100%; height: 100%;
@@ -1051,23 +1056,23 @@
     }
     #mh-stage-canvas:active { cursor: grabbing; }
     .mh-hint-card {
-      position: absolute; left: 50%; top: 8px; transform: translateX(-50%);
-      width: min(92%, 380px); padding: 8px 11px; border-radius: 16px;
+      position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+      width: min(94%, 392px); padding: 7px 10px; border-radius: 15px;
       background: rgba(255, 251, 235, 0.96);
       border: 2.5px solid #d97706;
-      box-shadow: 0 8px 22px rgba(40, 24, 6, 0.28);
-      display: flex; align-items: center; gap: 10px; z-index: 7;
+      box-shadow: 0 8px 22px rgba(40, 24, 6, 0.34);
+      display: flex; align-items: center; gap: 9px; z-index: 8;
     }
     .mh-hint-svg {
-      width: 64px; height: 54px; flex-shrink: 0;
+      width: 58px; height: 48px; flex-shrink: 0;
       background: #fef9e7; border-radius: 10px; border: 1.5px solid #e5c989;
       display: flex; align-items: center; justify-content: center;
     }
     .mh-hint-txt { flex: 1; min-width: 0; text-align: left; }
-    .mh-hint-ttl { font-size: 12px; font-weight: 900; color: #b45309; }
-    .mh-hint-desc { font-size: 11.5px; font-weight: 800; color: #45290d; line-height: 1.3; margin-top: 2px; }
+    .mh-hint-ttl { font-size: 11.5px; font-weight: 900; color: #b45309; }
+    .mh-hint-desc { font-size: 11px; font-weight: 800; color: #45290d; line-height: 1.28; margin-top: 1px; }
     .mh-hint-close {
-      padding: 3px 8px; border-radius: 999px; background: #fde68a; border: 1.5px solid #b45309;
+      padding: 4px 9px; border-radius: 999px; background: #fde68a; border: 1.5px solid #b45309;
       color: #713f12; font-size: 10.5px; font-weight: 900; cursor: pointer; flex-shrink: 0;
     }
     .mh-ov {
@@ -4002,9 +4007,9 @@
 
         <div class="mh-diff-bar">
           <div class="mh-diff-tabs" id="mh-diff-tabs">
-            <button type="button" class="mh-diff-btn on" data-diff="easy">Easy (初級)</button>
-            <button type="button" class="mh-diff-btn" data-diff="normal">Normal (中級)</button>
-            <button type="button" class="mh-diff-btn" data-diff="hard">Hard (上級)</button>
+            <button type="button" class="mh-diff-btn on" data-diff="easy">Easy</button>
+            <button type="button" class="mh-diff-btn" data-diff="normal">Normal</button>
+            <button type="button" class="mh-diff-btn" data-diff="hard">Hard</button>
           </div>
           <div class="mh-status-right">
             <span id="mh-stage-lbl">1/3</span>
@@ -35862,89 +35867,100 @@
 
 
       // =========================================================================
-      // 👻 MONSTER HIDE & SEEK ～英語で仲間を守れ！～ (2D Diorama Preposition Game)
+      // 👻 MONSTER HIDE & SEEK ～英語で仲間を守れ！～ (Storybook Watercolor Diorama)
       // =========================================================================
       const MH_W = 480;
-      const MH_H = 360;
+      const MH_H = 600;
 
-      // Preposition visual diagrams (Stage 2 hint — explains spatial concept without revealing map coordinates)
-      const MH_HINT_META = {
-        'in':          { ja: '「なか」：箱などの内側に入るよ！',              svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
-        'inside':      { ja: '「うちがわ（中）」：箱の中にすっぽり入るよ！',   svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
-        'on':          { ja: '「うえ（くっつく）」：物の上にピタッと乗るよ！',  svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'on top of':   { ja: '「てっぺんの上」：いちばん上に乗るよ！',        svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'under':       { ja: '「した」：橋や木の下に入り込むよ！',            svg: '<svg viewBox="0 0 64 54" width="60" height="50"><path d="M10 26 Q32 8 54 26" fill="none" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="36" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'below':       { ja: '「したのほう」：橋の下のほうに隠れるよ！',      svg: '<svg viewBox="0 0 64 54" width="60" height="50"><path d="M10 22 Q32 8 54 22" fill="none" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/><path d="M32 25 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/><circle cx="32" cy="40" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'behind':      { ja: '「うしろ」：木や岩の奥側に隠れるよ！',          svg: '<svg viewBox="0 0 64 54" width="60" height="50"><circle cx="42" cy="20" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="26" y="28" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="22" r="14" fill="#22c55e" stroke="#15803d" stroke-width="2"/></svg>' },
-        'in front of': { ja: '「まえ（手前）」：木や岩の手前に立つよ！',      svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="26" y="22" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="18" r="13" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="39" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'between':     { ja: '「あいだ」：2本の木のまん中に入るよ！',         svg: '<svg viewBox="0 0 64 54" width="60" height="50"><circle cx="15" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="49" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="34" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'next to':     { ja: '「となり」：木や岩のすぐ横に並ぶよ！',          svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="12" y="24" width="22" height="20" rx="5" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="46" cy="34" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'near':        { ja: '「ちかく」：池や木のすぐそばにいるよ！',        svg: '<svg viewBox="0 0 64 54" width="60" height="50"><ellipse cx="26" cy="34" rx="18" ry="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/><circle cx="50" cy="30" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'above':       { ja: '「うえ（くっつかず空中）」：上の方にふわりと浮くよ！', svg: '<svg viewBox="0 0 64 54" width="60" height="50"><rect x="18" y="34" width="28" height="14" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="32" cy="14" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><path d="M32 24 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/></svg>' }
+      const MH_ASSET_PATHS = {
+        bg:        './assets/images/mh_bg_meadow.jpg',
+        tree:      './assets/images/mh_prop_tree.png',
+        rock:      './assets/images/mh_prop_rock.png',
+        open_box:  './assets/images/mh_prop_box.png',
+        box_front: './assets/images/mh_prop_box_front.png',
+        bridge:    './assets/images/mh_prop_bridge.png',
+        pond:      './assets/images/mh_prop_pond.png',
+        monster:   './assets/images/mh_monster_cloud.png'
       };
 
-      // Non-overlapping pastoral layout templates (mirrored randomly for 8 distinct arrangements!)
+      const MH_HINT_META = {
+        'in':          { ja: '「なか」：開いた木箱の中に入り込むよ！',        svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
+        'inside':      { ja: '「うちがわ（中）」：箱の中にすっぽり隠れるよ！', svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
+        'on':          { ja: '「うえ（くっつく）」：岩の上にピタッと乗るよ！', svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'on top of':   { ja: '「てっぺんの上」：いちばん上に乗るよ！',        svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'under':       { ja: '「した」：橋や木の下に入り込むよ！',            svg: '<svg viewBox="0 0 64 54" width="56" height="46"><path d="M10 26 Q32 8 54 26" fill="none" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="36" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'below':       { ja: '「したのほう」：橋の下のほうに隠れるよ！',      svg: '<svg viewBox="0 0 64 54" width="56" height="46"><path d="M10 22 Q32 8 54 22" fill="none" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/><path d="M32 25 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/><circle cx="32" cy="40" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'behind':      { ja: '「うしろ」：木や岩の奥側に隠れるよ！',          svg: '<svg viewBox="0 0 64 54" width="56" height="46"><circle cx="42" cy="20" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="26" y="28" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="22" r="14" fill="#22c55e" stroke="#15803d" stroke-width="2"/></svg>' },
+        'in front of': { ja: '「まえ（手前）」：木や岩の手前に立つよ！',      svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="26" y="22" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="18" r="13" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="39" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'between':     { ja: '「あいだ」：2本の木のまん中に入るよ！',         svg: '<svg viewBox="0 0 64 54" width="56" height="46"><circle cx="15" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="49" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="34" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'next to':     { ja: '「となり」：木や岩のすぐ横に並ぶよ！',          svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="12" y="24" width="22" height="20" rx="5" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="46" cy="34" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'near':        { ja: '「ちかく」：池や木のすぐそばにいるよ！',        svg: '<svg viewBox="0 0 64 54" width="56" height="46"><ellipse cx="26" cy="34" rx="18" ry="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/><circle cx="50" cy="30" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'above':       { ja: '「うえ（くっつかず空中）」：上の方にふわりと浮くよ！', svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="18" y="34" width="28" height="14" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="32" cy="14" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><path d="M32 24 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/></svg>' }
+      };
+
+      // Spacious 3/4 diorama layouts aligned naturally with mh_bg_meadow.jpg (brook runs across y ≈ 405..428!)
+      // Bridge always spans the real sparkling brook while upper/mid meadow props rearrange across 4 layouts × mirror!
       const MH_LAYOUTS = [
         [
-          { id: 'open_box',  label: 'the box',       x: 112, y: 158 },
-          { id: 'tree',      label: 'the tree',      x: 248, y: 138 },
-          { id: 'rock',      label: 'the rock',      x: 386, y: 162 },
-          { id: 'bridge',    label: 'the bridge',    x: 146, y: 266 },
-          { id: 'two_trees', label: 'the two trees', x: 326, y: 262 },
-          { id: 'pond',      label: 'the pond',      x: 424, y: 274 }
+          { id: 'open_box',  label: 'the box',       x: 108, y: 248, w: 112, h: 112 },
+          { id: 'tree',      label: 'the tree',      x: 248, y: 218, w: 152, h: 152 },
+          { id: 'rock',      label: 'the rock',      x: 388, y: 262, w: 118, h: 118 },
+          { id: 'two_trees', label: 'the two trees', x: 148, y: 348, w: 106, h: 106 },
+          { id: 'pond',      label: 'the pond',      x: 376, y: 344, w: 122, h: 92 },
+          { id: 'bridge',    label: 'the bridge',    x: 266, y: 414, w: 162, h: 122 }
         ],
         [
-          { id: 'tree',      label: 'the tree',      x: 114, y: 142 },
-          { id: 'bridge',    label: 'the bridge',    x: 258, y: 148 },
-          { id: 'open_box',  label: 'the box',       x: 392, y: 164 },
-          { id: 'rock',      label: 'the rock',      x: 120, y: 266 },
-          { id: 'pond',      label: 'the pond',      x: 256, y: 276 },
-          { id: 'two_trees', label: 'the two trees', x: 388, y: 264 }
+          { id: 'tree',      label: 'the tree',      x: 114, y: 224, w: 150, h: 150 },
+          { id: 'rock',      label: 'the rock',      x: 258, y: 242, w: 116, h: 116 },
+          { id: 'open_box',  label: 'the box',       x: 386, y: 258, w: 112, h: 112 },
+          { id: 'pond',      label: 'the pond',      x: 118, y: 346, w: 120, h: 90 },
+          { id: 'two_trees', label: 'the two trees', x: 356, y: 348, w: 106, h: 106 },
+          { id: 'bridge',    label: 'the bridge',    x: 224, y: 416, w: 162, h: 122 }
         ],
         [
-          { id: 'rock',      label: 'the rock',      x: 112, y: 158 },
-          { id: 'two_trees', label: 'the two trees', x: 254, y: 142 },
-          { id: 'bridge',    label: 'the bridge',    x: 390, y: 158 },
-          { id: 'pond',      label: 'the pond',      x: 118, y: 274 },
-          { id: 'open_box',  label: 'the box',       x: 254, y: 266 },
-          { id: 'tree',      label: 'the tree',      x: 392, y: 258 }
+          { id: 'rock',      label: 'the rock',      x: 112, y: 252, w: 116, h: 116 },
+          { id: 'two_trees', label: 'the two trees', x: 256, y: 222, w: 104, h: 104 },
+          { id: 'tree',      label: 'the tree',      x: 392, y: 236, w: 148, h: 148 },
+          { id: 'open_box',  label: 'the box',       x: 126, y: 344, w: 114, h: 114 },
+          { id: 'pond',      label: 'the pond',      x: 374, y: 346, w: 120, h: 90 },
+          { id: 'bridge',    label: 'the bridge',    x: 254, y: 414, w: 162, h: 122 }
         ],
         [
-          { id: 'two_trees', label: 'the two trees', x: 116, y: 144 },
-          { id: 'open_box',  label: 'the box',       x: 252, y: 154 },
-          { id: 'tree',      label: 'the tree',      x: 392, y: 144 },
-          { id: 'bridge',    label: 'the bridge',    x: 154, y: 268 },
-          { id: 'rock',      label: 'the rock',      x: 310, y: 268 },
-          { id: 'pond',      label: 'the pond',      x: 422, y: 272 }
+          { id: 'two_trees', label: 'the two trees', x: 126, y: 224, w: 104, h: 104 },
+          { id: 'open_box',  label: 'the box',       x: 266, y: 244, w: 112, h: 112 },
+          { id: 'rock',      label: 'the rock',      x: 388, y: 256, w: 116, h: 116 },
+          { id: 'tree',      label: 'the tree',      x: 374, y: 336, w: 148, h: 148 },
+          { id: 'pond',      label: 'the pond',      x: 112, y: 346, w: 120, h: 90 },
+          { id: 'bridge',    label: 'the bridge',    x: 236, y: 414, w: 162, h: 122 }
         ]
       ];
 
-      // Target definitions strictly relative to each prop's (x, y) — NEVER hardcoded screen coordinates!
-      // depth: 'behind' (drawn before prop), 'in_box' (between crate back & front), 'under_bridge' (under arch), 'front' (over prop), 'above' (floating above prop with detached shadow)
+      // All target zones strictly relative to each prop's (x, y) — big, clear, child-friendly hit zones!
       const MH_TASKS_BASIC = [
-        { prep: 'in',          propId: 'open_box',  dx: 0,   dy: -8,  r: 44, depth: 'in_box',       snapDx: 0,   snapDy: -6 },
-        { prep: 'on',          propId: 'rock',      dx: 0,   dy: -24, r: 44, depth: 'front',        snapDx: 0,   snapDy: -22 },
-        { prep: 'under',       propId: 'bridge',    dx: 0,   dy: 14,  r: 46, depth: 'under_bridge', snapDx: 0,   snapDy: 14 },
-        { prep: 'under',       propId: 'tree',      dx: 0,   dy: 16,  r: 44, depth: 'front',        snapDx: 0,   snapDy: 14 },
-        { prep: 'behind',      propId: 'tree',      dx: 0,   dy: -34, r: 46, depth: 'behind',       snapDx: 0,   snapDy: -30 },
-        { prep: 'behind',      propId: 'rock',      dx: 0,   dy: -32, r: 44, depth: 'behind',       snapDx: 0,   snapDy: -26 },
-        { prep: 'in front of', propId: 'tree',      dx: 0,   dy: 32,  r: 44, depth: 'front',        snapDx: 0,   snapDy: 28 },
-        { prep: 'in front of', propId: 'rock',      dx: 0,   dy: 28,  r: 44, depth: 'front',        snapDx: 0,   snapDy: 24 },
-        { prep: 'next to',     propId: 'rock',      dx: 46,  dy: 4,   r: 46, depth: 'front',        snapDx: 44,  snapDy: 4, symX: true },
-        { prep: 'next to',     propId: 'tree',      dx: 46,  dy: 6,   r: 46, depth: 'front',        snapDx: 44,  snapDy: 6, symX: true },
-        { prep: 'between',     propId: 'two_trees', dx: 0,   dy: 6,   r: 46, depth: 'front',        snapDx: 0,   snapDy: 6 }
+        { prep: 'in',          propId: 'open_box',  dx: 0,   dy: -10, r: 50, depth: 'in_box',       snapDx: 0,   snapDy: -10 },
+        { prep: 'on',          propId: 'rock',      dx: 0,   dy: -24, r: 50, depth: 'front',        snapDx: 0,   snapDy: -24 },
+        { prep: 'under',       propId: 'bridge',    dx: 10,  dy: 20,  r: 52, depth: 'under_bridge', snapDx: 10,  snapDy: 22 },
+        { prep: 'under',       propId: 'tree',      dx: 0,   dy: 32,  r: 50, depth: 'front',        snapDx: 0,   snapDy: 30 },
+        { prep: 'behind',      propId: 'tree',      dx: 0,   dy: -46, r: 54, depth: 'behind',       snapDx: 16,  snapDy: -36 },
+        { prep: 'behind',      propId: 'rock',      dx: 0,   dy: -38, r: 50, depth: 'behind',       snapDx: 12,  snapDy: -30 },
+        { prep: 'in front of', propId: 'tree',      dx: 0,   dy: 58,  r: 52, depth: 'front',        snapDx: 0,   snapDy: 54 },
+        { prep: 'in front of', propId: 'rock',      dx: 0,   dy: 46,  r: 50, depth: 'front',        snapDx: 0,   snapDy: 42 },
+        { prep: 'next to',     propId: 'rock',      dx: 62,  dy: 8,   r: 52, depth: 'front',        snapDx: 60,  snapDy: 8,  symX: true },
+        { prep: 'next to',     propId: 'tree',      dx: 66,  dy: 18,  r: 52, depth: 'front',        snapDx: 62,  snapDy: 18, symX: true },
+        { prep: 'between',     propId: 'two_trees', dx: 0,   dy: 14,  r: 52, depth: 'front',        snapDx: 0,   snapDy: 14 }
       ];
 
       const MH_TASKS_HARD = [
-        { prep: 'inside',      propId: 'open_box',  dx: 0,   dy: -8,  r: 44, depth: 'in_box',       snapDx: 0,   snapDy: -6 },
-        { prep: 'on top of',   propId: 'rock',      dx: 0,   dy: -24, r: 44, depth: 'front',        snapDx: 0,   snapDy: -22 },
-        { prep: 'near',        propId: 'pond',      dx: -42, dy: 4,   r: 48, depth: 'front',        snapDx: -38, snapDy: 4, symX: true },
-        { prep: 'above',       propId: 'rock',      dx: 0,   dy: -56, r: 44, depth: 'above',        snapDx: 0,   snapDy: -54 },
-        { prep: 'above',       propId: 'open_box',  dx: 0,   dy: -58, r: 44, depth: 'above',        snapDx: 0,   snapDy: -56 },
-        { prep: 'below',       propId: 'bridge',    dx: 0,   dy: 18,  r: 46, depth: 'under_bridge', snapDx: 0,   snapDy: 16 }
+        { prep: 'inside',      propId: 'open_box',  dx: 0,   dy: -10, r: 50, depth: 'in_box',       snapDx: 0,   snapDy: -10 },
+        { prep: 'on top of',   propId: 'rock',      dx: 0,   dy: -24, r: 50, depth: 'front',        snapDx: 0,   snapDy: -24 },
+        { prep: 'near',        propId: 'pond',      dx: -54, dy: 6,   r: 54, depth: 'front',        snapDx: -52, snapDy: 6,  symX: true },
+        { prep: 'near',        propId: 'tree',      dx: 66,  dy: 20,  r: 54, depth: 'front',        snapDx: 62,  snapDy: 20, symX: true },
+        { prep: 'above',       propId: 'rock',      dx: 0,   dy: -72, r: 52, depth: 'above',        snapDx: 0,   snapDy: -70 },
+        { prep: 'above',       propId: 'open_box',  dx: 0,   dy: -72, r: 52, depth: 'above',        snapDx: 0,   snapDy: -70 },
+        { prep: 'above',       propId: 'tree',      dx: 0,   dy: -86, r: 54, depth: 'above',        snapDx: 0,   snapDy: -84 },
+        { prep: 'below',       propId: 'bridge',    dx: 10,  dy: 24,  r: 54, depth: 'under_bridge', snapDx: 10,  snapDy: 24 }
       ];
 
-      // Confusable pairs that must NOT co-occur in the same stage
       const MH_CONFLICT_GROUPS = [
         ['on', 'on top of', 'above'],
         ['in', 'inside'],
@@ -35964,6 +35980,10 @@
         im.src = src;
         mhImgCache.set(src, im);
         return im;
+      }
+
+      function mhPreloadAssets() {
+        Object.values(MH_ASSET_PATHS).forEach((p) => mhGetImage(p));
       }
 
       function mhTone(kind) {
@@ -35992,13 +36012,13 @@
             g.gain.setValueAtTime(0.14, now);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
             osc.start(now); osc.stop(now + 0.36);
-          } else if (kind === 'miss') {
+          } else if (kind === 'miss' || kind === 'rumble') {
             osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(220, now);
-            osc.frequency.exponentialRampToValueAtTime(130, now + 0.22);
-            g.gain.setValueAtTime(0.1, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-            osc.start(now); osc.stop(now + 0.26);
+            osc.frequency.setValueAtTime(kind === 'rumble' ? 115 : 210, now);
+            osc.frequency.exponentialRampToValueAtTime(75, now + 0.28);
+            g.gain.setValueAtTime(0.11, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+            osc.start(now); osc.stop(now + 0.31);
           } else if (kind === 'clear') {
             osc.type = 'triangle';
             [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.09));
@@ -36034,12 +36054,10 @@
       function mhGetIslandCompanions(count) {
         const raw = (typeof getFarmCompanionsList === 'function') ? getFarmCompanionsList() : [];
         const pool = raw.map((c) => ({ id: c.id, name: c.name || 'Friend', img: c.img || '', emoji: '🐾' }));
-        // Shuffle non-buddy friends so different Cloud Island companions appear each play, while keeping buddy often!
         const picked = [];
         if (pool.length > 0) picked.push(pool[0]);
         const rest = pool.slice(1).sort(() => Math.random() - 0.5);
         while (picked.length < count && rest.length > 0) picked.push(rest.shift());
-        // Safe fallback only if brand-new player has < 3 unlocked companions
         const fallbacks = [
           { id: 'fb_chick', name: 'ニワトリ', img: '', emoji: '🐔' },
           { id: 'fb_cow',   name: 'ウシ',     img: '', emoji: '🐄' },
@@ -36065,27 +36083,30 @@
         const rect = wrap.getBoundingClientRect();
         const dpr = Math.min(2, window.devicePixelRatio || 1);
         cv.width = Math.max(300, Math.round(rect.width * dpr));
-        cv.height = Math.max(220, Math.round(rect.height * dpr));
+        cv.height = Math.max(260, Math.round(rect.height * dpr));
+      }
+
+      function mhGetViewportTransform(W, H) {
+        const scale = Math.min(W / MH_W, H / MH_H);
+        return { scale, offX: (W - MH_W * scale) * 0.5, offY: (H - MH_H * scale) * 0.5 };
       }
 
       function mhCanvasToLogical(ev) {
         const cv = $('mh-stage-canvas');
         const rect = cv.getBoundingClientRect();
-        const scale = Math.min(rect.width / MH_W, rect.height / MH_H);
-        const offX = (rect.width - MH_W * scale) * 0.5;
-        const offY = (rect.height - MH_H * scale) * 0.5;
+        const vp = mhGetViewportTransform(rect.width, rect.height);
         return {
-          x: (ev.clientX - rect.left - offX) / scale,
-          y: (ev.clientY - rect.top - offY) / scale
+          x: (ev.clientX - rect.left - vp.offX) / vp.scale,
+          y: (ev.clientY - rect.top - vp.offY) / vp.scale
         };
       }
 
       function mhSpawnSparkles(x, y, col, n) {
         if (!mhState) return;
-        for (let i = 0; i < (n || 12); i++) {
+        for (let i = 0; i < (n || 14); i++) {
           const a = Math.random() * Math.PI * 2;
-          const sp = 1.2 + Math.random() * 2.8;
-          mhState.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 0.8, r: 2.5 + Math.random() * 3, col, life: 1 });
+          const sp = 1.2 + Math.random() * 3.2;
+          mhState.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.0, r: 2.5 + Math.random() * 3.5, col, life: 1 });
         }
       }
 
@@ -36132,8 +36153,8 @@
         if ($('mh-hearts')) $('mh-hearts').textContent = '❤️'.repeat(left) + '🖤'.repeat(2 - left);
         if ($('mh-stage-lbl')) {
           $('mh-stage-lbl').textContent = mhState.diff === 'easy'
-            ? `Stage ${mhState.stageIdx + 1}/3`
-            : `${mhState.actors.filter((a) => a.hidden).length}/${mhState.actors.length} Hidden`;
+            ? `${mhState.stageIdx + 1}/3`
+            : `${mhState.actors.filter((a) => a.hidden).length}/${mhState.actors.length}`;
         }
       }
 
@@ -36150,17 +36171,14 @@
         const actorCount = mhState.diff === 'easy' ? 1 : 3;
         const companions = mhGetIslandCompanions(actorCount);
 
-        // Build non-conflicting tasks (distinct prop & non-confusable prepositions!)
         const chosen = [];
         const usedProps = new Set();
         const usedPreps = [];
-
         const tryPickFrom = (pool) => {
           const shuf = [...pool].sort(() => Math.random() - 0.5);
           for (const t of shuf) {
             if (usedProps.has(t.propId)) continue;
             if (usedPreps.some((up) => mhSameConflictGroup(up, t.prep))) continue;
-            // In easy mode, avoid repeating the exact same preposition across the 3 stages
             if (mhState.diff === 'easy' && mhState.easyUsedPreps.includes(t.prep)) continue;
             usedProps.add(t.propId);
             usedPreps.push(t.prep);
@@ -36185,8 +36203,7 @@
           mhState.easyUsedPreps.push(chosen[0].prep);
         }
 
-        // Place companions at the bottom meadow waiting area
-        const startXs = actorCount === 1 ? [240] : [132, 240, 348];
+        const startXs = actorCount === 1 ? [240] : [130, 240, 350];
         const actors = chosen.map((task, idx) => {
           const comp = companions[idx];
           const prop = props.find((p) => p.id === task.propId) || props[0];
@@ -36197,9 +36214,9 @@
             img: comp.img,
             emoji: comp.emoji,
             homeX: startXs[idx],
-            homeY: 324,
+            homeY: 534,
             x: startXs[idx],
-            y: 324,
+            y: 534,
             task,
             prop,
             hidden: false,
@@ -36207,8 +36224,8 @@
             pulse: 0,
             sadTimer: 0,
             hopT: 0,
-            floating: false,
-            bubble: ''
+            celebrate: false,
+            floating: false
           };
         });
 
@@ -36217,24 +36234,19 @@
         mhState.mistakes = 0;
         mhState.activeIdx = 0;
         mhState.warnIdx = -1;
-        mhState.drag = { active: false, idx: -1, pid: null, offX: 0, offY: 0 };
-        mhState.phase = 'play'; // play | patrol | clear | gameover
-        mhState.monster = { x: -72, y: 74, targetX: -72, mood: 'lurk', lookDir: 1 };
+        mhState.shake = 0;
+        mhState.vignette = 0;
+        mhState.drag = { active: false, idx: -1, pid: null, offX: 0, offY: 0, vx: 0 };
+        mhState.phase = 'intro'; // intro -> play -> patrol -> celebrate -> clear | gameover
+        mhState.introT = 56;
+        mhState.monster = { x: -90, y: 112, targetX: -90, mood: 'intro', tilt: 0 };
         mhState.particles = [];
         if ($('mh-hint-card')) $('mh-hint-card').classList.add('hidden');
         if ($('mh-ov')) $('mh-ov').classList.add('hidden');
-        if ($('mh-feedback')) {
-          $('mh-feedback').textContent = mhState.diff === 'easy'
-            ? '👆 英語を聞いて、仲間を正しい場所へドラッグして隠そう！'
-            : '👆 3匹それぞれの英語を読んで、全員を正しく隠そう！';
-        }
+        if ($('mh-feedback')) $('mh-feedback').textContent = '⛈️ ドタバタかみなり雲が近づいてきた！みんなを隠そう！';
+        mhTone('rumble');
         mhRenderOrders();
         mhUpdateHud();
-        setTimeout(() => {
-          if (mhState && mhState.phase === 'play' && mhState.actors[0]) {
-            mhSpeak(`Hide ${mhState.actors[0].task.prep} ${mhState.actors[0].prop.label}!`);
-          }
-        }, 200);
       }
 
       function mhIsHit(a, x, y) {
@@ -36243,7 +36255,6 @@
         const tx = p.x + t.dx;
         const ty = p.y + t.dy;
         if (Math.hypot(x - tx, y - ty) <= t.r) return { hit: true, snapX: p.x + t.snapDx, snapY: p.y + t.snapDy };
-        // Symmetric left/right support for next to & near!
         if (t.symX) {
           const tx2 = p.x - t.dx;
           if (Math.hypot(x - tx2, y - ty) <= t.r) return { hit: true, snapX: p.x - t.snapDx, snapY: p.y + t.snapDy };
@@ -36278,7 +36289,7 @@
             <div class="mh-ov-box">
               <div style="font-size:32px; margin-bottom:4px;">🎉🛡️✨</div>
               <div style="font-size:17px; font-weight:900; color:#15803d;">STAGE CLEAR!</div>
-              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">モンスターが通りすぎたよ！<br>英語をしっかり理解して仲間を守れたね！</div>
+              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">ドタバタかみなり雲が通りすぎたよ！<br>英語を理解して仲間を守れたね！</div>
               <div class="mh-ov-btns">
                 <button type="button" class="mh-btn-pri" id="btn-mh-again">🔁 もう1回</button>
                 <button type="button" class="mh-btn-sec" id="btn-mh-exit">🌿 島へもどる</button>
@@ -36295,15 +36306,16 @@
         mhState.phase = 'gameover';
         mhState.monster.targetX = 240;
         mhState.monster.mood = 'found';
+        mhState.shake = 14;
         mhTone('gameover');
-        mhSpeak('Oh no! The monster found you! Try again!');
+        mhSpeak('Oh no! The thunder cloud found you! Try again!');
         const ov = $('mh-ov');
         if (ov) {
           ov.innerHTML = `
             <div class="mh-ov-box">
-              <div style="font-size:32px; margin-bottom:4px;">👻💦</div>
+              <div style="font-size:32px; margin-bottom:4px;">⛈️💦</div>
               <div style="font-size:17px; font-weight:900; color:#b91c1c;">GAME OVER</div>
-              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">モンスターに見つかっちゃった！<br>もういちど英語を聞いて挑戦しよう！</div>
+              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">かみなり雲に見つかっちゃった！<br>もういちど英語を聞いて挑戦しよう！</div>
               <div class="mh-ov-btns">
                 <button type="button" class="mh-btn-pri" id="btn-mh-retry">🔁 もう1回挑戦</button>
                 <button type="button" class="mh-btn-sec" id="btn-mh-exit2">🌿 島へもどる</button>
@@ -36328,49 +36340,45 @@
           a.depth = a.task.depth;
           a.floating = (a.task.depth === 'above');
           a.hopT = 1.0;
-          a.bubble = '✨ Safe!';
           mhState.warnIdx = -1;
           if ($('mh-hint-card')) $('mh-hint-card').classList.add('hidden');
           mhTone('ok');
           mhSpawnSparkles(a.x, a.y, '#4ade80', 14);
-          mhSpawnSparkles(a.x, a.y, '#fde047', 10);
+          mhSpawnSparkles(a.x, a.y, '#fde047', 12);
           mhSpeak(`Great! ${a.task.prep} ${a.prop.label}!`);
           if ($('mh-feedback')) $('mh-feedback').textContent = `✨ ${a.name} は "${a.task.prep}" に上手に隠れたよ！`;
 
-          // Focus next unhidden actor automatically
           const nextIdx = mhState.actors.findIndex((x) => !x.hidden);
           mhState.activeIdx = nextIdx;
           mhRenderOrders();
           mhUpdateHud();
 
           if (nextIdx === -1) {
-            // Everyone hidden! Start Monster Patrol pass-through!
             mhState.phase = 'patrol';
-            mhState.monster.x = -70;
-            mhState.monster.y = 72;
+            mhState.monster.x = -110;
+            mhState.monster.y = 116;
             mhState.monster.mood = 'search';
-            if ($('mh-feedback')) $('mh-feedback').textContent = '🤫 しーっ！モンスターが通りすぎるのを待とう…！';
+            mhTone('rumble');
+            if ($('mh-feedback')) $('mh-feedback').textContent = '🤫 しーっ！ドタバタかみなり雲が探しているよ…！';
           }
         } else {
-          // Wrong drop: return to home, show "Not there!", monster approaches, combined Stage 1+2 hint on 1st miss!
           a.x = a.homeX;
           a.y = a.homeY;
-          a.sadTimer = 45;
-          a.bubble = 'Not there!';
+          a.sadTimer = 50;
           mhState.mistakes += 1;
           mhState.warnIdx = idx;
           mhState.activeIdx = idx;
+          mhState.shake = 10;
           mhUpdateHud();
           mhRenderOrders();
           if (mhState.mistakes >= 2) {
             mhTriggerGameOver();
           } else {
             mhTone('miss');
-            mhState.monster.targetX = 96; // Monster creeps visibly onto the stage!
+            mhState.monster.targetX = 112;
             mhState.monster.mood = 'close';
             mhShowCombinedHint(a);
-            if ($('mh-feedback')) $('mh-feedback').textContent = `⚠️ Not there! あと1回でモンスターに見つかるよ！`;
-            // Stage 1 hint: replay English audio
+            if ($('mh-feedback')) $('mh-feedback').textContent = '⚠️ Not there! あと1回で見つかるよ！ヒントを見てね！';
             setTimeout(() => {
               if (mhState && mhState.phase === 'play') mhSpeak(`Not there! Hide ${a.task.prep} ${a.prop.label}!`);
             }, 180);
@@ -36378,205 +36386,193 @@
         }
       }
 
-      // --- 2D Diorama Prop Renderers ---
-      function mhDrawPropBack(ctx, p) {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        if (p.id === 'open_box') {
-          // Ground shadow + Back interior cavity of open wooden crate (companions inside draw AFTER this!)
-          ctx.fillStyle = 'rgba(20, 48, 18, 0.22)';
-          ctx.beginPath(); ctx.ellipse(0, 18, 34, 10, 0, 0, Math.PI * 2); ctx.fill();
-          // Back wall
-          ctx.fillStyle = '#9a6534'; ctx.strokeStyle = '#4a2b10'; ctx.lineWidth = 2.2;
-          ctx.beginPath(); ctx.roundRect(-26, -24, 52, 26, 3); ctx.fill(); ctx.stroke();
-          // Dark inside opening
-          ctx.fillStyle = '#42240c';
-          ctx.beginPath(); ctx.roundRect(-22, -18, 44, 20, 2); ctx.fill();
-          // Open side flaps
-          ctx.fillStyle = '#d4a36a';
-          ctx.beginPath(); ctx.moveTo(-26, -16); ctx.lineTo(-38, -26); ctx.lineTo(-34, -8); ctx.lineTo(-26, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
-          ctx.beginPath(); ctx.moveTo(26, -16); ctx.lineTo(38, -26); ctx.lineTo(34, -8); ctx.lineTo(26, -4); ctx.closePath(); ctx.fill(); ctx.stroke();
+      // --- Storybook Watercolor Prop Drawing ---
+      function mhDrawPropImage(ctx, key, x, y, w, h, shadowRy) {
+        const im = mhGetImage(MH_ASSET_PATHS[key]);
+        if (shadowRy > 0) {
+          ctx.save();
+          ctx.fillStyle = 'rgba(24, 52, 20, 0.28)';
+          ctx.beginPath();
+          ctx.ellipse(x, y + h * 0.34, w * 0.42, shadowRy, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        if (im && im.complete && im.naturalWidth > 0) {
+          ctx.drawImage(im, x - w * 0.5, y - h * 0.5, w, h);
+          return true;
+        }
+        return false;
+      }
+
+      function mhDrawProp(ctx, p) {
+        if (p.id === 'two_trees') {
+          mhDrawPropImage(ctx, 'tree', p.x - 46, p.y - 4, p.w, p.h, 11);
+          mhDrawPropImage(ctx, 'tree', p.x + 46, p.y - 4, p.w, p.h, 11);
         } else if (p.id === 'pond') {
-          // Pond always sits on ground behind everyone
-          ctx.fillStyle = '#93c5fd'; ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.ellipse(0, 6, 40, 21, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.ellipse(0, 8, 33, 15, 0, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = 'rgba(255,255,255,0.55)';
-          ctx.beginPath(); ctx.ellipse(-10, 3, 11, 3.5, -0.1, 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.restore();
-      }
-
-      function mhDrawPropMain(ctx, p) {
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        if (p.id === 'open_box') {
-          // Front wooden wall of crate (covers lower half of companion tucked "in"/"inside"!)
-          ctx.fillStyle = '#c89254'; ctx.strokeStyle = '#4a2b10'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.roundRect(-26, -4, 52, 24, 3); ctx.fill(); ctx.stroke();
-          ctx.strokeStyle = 'rgba(74, 43, 16, 0.45)'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.moveTo(-25, 4); ctx.lineTo(25, 4); ctx.moveTo(-25, 12); ctx.lineTo(25, 12); ctx.stroke();
-        } else if (p.id === 'rock') {
-          ctx.fillStyle = 'rgba(20, 48, 18, 0.24)';
-          ctx.beginPath(); ctx.ellipse(0, 16, 36, 11, 0, 0, Math.PI * 2); ctx.fill();
-          // Flat-topped 2.5D meadow boulder (clear surface for "on" / "on top of"!)
-          ctx.fillStyle = '#94a3b8'; ctx.strokeStyle = '#334155'; ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.moveTo(-30, 12); ctx.quadraticCurveTo(-34, -8, -22, -16);
-          ctx.lineTo(22, -16); ctx.quadraticCurveTo(34, -8, 30, 12);
-          ctx.quadraticCurveTo(0, 18, -30, 12); ctx.closePath();
-          ctx.fill(); ctx.stroke();
-          // Sunlit flat top face
-          ctx.fillStyle = '#cbd5e1';
-          ctx.beginPath(); ctx.ellipse(0, -13, 23, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-        } else if (p.id === 'tree') {
-          ctx.fillStyle = 'rgba(20, 48, 18, 0.24)';
-          ctx.beginPath(); ctx.ellipse(0, 18, 34, 12, 0, 0, Math.PI * 2); ctx.fill();
-          // Trunk
-          ctx.fillStyle = '#7c4a22'; ctx.strokeStyle = '#3d210d'; ctx.lineWidth = 2.4;
-          ctx.beginPath(); ctx.roundRect(-9, -12, 18, 30, 4); ctx.fill(); ctx.stroke();
-          // Layered leafy canopy
-          ctx.fillStyle = '#16a34a'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 2.4;
-          ctx.beginPath();
-          ctx.arc(0, -28, 25, 0, Math.PI * 2);
-          ctx.arc(-18, -18, 17, 0, Math.PI * 2);
-          ctx.arc(18, -18, 17, 0, Math.PI * 2);
-          ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#4ade80';
-          ctx.beginPath(); ctx.arc(-6, -34, 12, 0, Math.PI * 2); ctx.fill();
-        } else if (p.id === 'two_trees') {
-          [-34, 34].forEach((ox) => {
-            ctx.fillStyle = 'rgba(20, 48, 18, 0.2)';
-            ctx.beginPath(); ctx.ellipse(ox, 16, 20, 8, 0, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#7c4a22'; ctx.strokeStyle = '#3d210d'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(ox - 6, -8, 12, 24, 3); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#15803d'; ctx.strokeStyle = '#14532d'; ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.arc(ox, -20, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#4ade80';
-            ctx.beginPath(); ctx.arc(ox - 4, -24, 8, 0, Math.PI * 2); ctx.fill();
-          });
+          mhDrawPropImage(ctx, 'pond', p.x, p.y, p.w, p.h, 0);
         } else if (p.id === 'bridge') {
-          // Sparkling brook flowing under the wooden arch bridge
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.ellipse(0, 16, 38, 15, 0, 0, Math.PI * 2); ctx.fill();
-          // Shadow under arch
-          ctx.fillStyle = 'rgba(15, 23, 42, 0.34)';
-          ctx.beginPath(); ctx.ellipse(0, 12, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+          mhDrawPropImage(ctx, 'bridge', p.x, p.y, p.w, p.h, 0);
+        } else if (p.id === 'open_box') {
+          mhDrawPropImage(ctx, 'open_box', p.x, p.y, p.w, p.h, 13);
+        } else if (p.id === 'rock') {
+          mhDrawPropImage(ctx, 'rock', p.x, p.y, p.w, p.h, 13);
+        } else if (p.id === 'tree') {
+          mhDrawPropImage(ctx, 'tree', p.x, p.y, p.w, p.h, 15);
         }
-        ctx.restore();
       }
 
-      function mhDrawBridgeArchTop(ctx, p) {
-        // Drawn OVER companions tucked "under" / "below" the bridge!
-        if (p.id !== 'bridge') return;
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.strokeStyle = '#5c3618'; ctx.lineWidth = 14; ctx.lineCap = 'round';
-        ctx.beginPath(); ctx.moveTo(-42, 10); ctx.quadraticCurveTo(0, -24, 42, 10); ctx.stroke();
-        ctx.strokeStyle = '#b98348'; ctx.lineWidth = 9;
-        ctx.beginPath(); ctx.moveTo(-40, 9); ctx.quadraticCurveTo(0, -24, 40, 9); ctx.stroke();
-        // Handrail
-        ctx.strokeStyle = '#78350f'; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.moveTo(-38, -2); ctx.quadraticCurveTo(0, -34, 38, -2); ctx.stroke();
-        [-30, 0, 30].forEach((rx) => {
-          const ry = rx === 0 ? -18 : -4;
-          ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx, ry + 11); ctx.stroke();
-        });
-        ctx.restore();
+      function mhDrawBoxFrontRim(ctx, p) {
+        if (p.id !== 'open_box') return;
+        const im = mhGetImage(MH_ASSET_PATHS.box_front);
+        if (im && im.complete && im.naturalWidth > 0) {
+          ctx.drawImage(im, p.x - p.w * 0.5, p.y - p.h * 0.5, p.w, p.h);
+        }
       }
 
       function mhDrawActor(ctx, a, isDragging) {
         ctx.save();
-        const bob = a.floating ? Math.sin(mhState.tick * 0.12) * 4 : (a.hopT > 0 ? -Math.sin(a.hopT * Math.PI) * 14 : 0);
-        const drawY = a.y + bob + (isDragging ? -8 : 0);
+        const idleBob = (!a.hidden && !isDragging) ? Math.sin(mhState.tick * 0.09 + a.homeX) * 2.5 : 0;
+        const floatBob = a.floating ? Math.sin(mhState.tick * 0.13) * 5 : 0;
+        const hopBob = a.hopT > 0 ? -Math.sin(a.hopT * Math.PI) * 18 : 0;
+        const celebBob = a.celebrate ? -Math.abs(Math.sin(mhState.tick * 0.24)) * 20 : 0;
+        const peekSway = (a.hidden && !a.floating && !a.celebrate) ? Math.sin(mhState.tick * 0.12 + a.homeX) * 1.5 : 0;
+        const crouchScaleY = (a.hidden && !a.floating && !a.celebrate && (a.depth === 'under_bridge' || a.depth === 'behind' || a.depth === 'in_box')) ? 0.86 : 1.0;
+        const sizeScale = a.hidden && !a.celebrate ? 0.86 : (isDragging ? 1.12 : 1.0);
 
-        // Ground shadow (farther below if floating "above" or being dragged!)
-        const shY = a.floating ? (a.y + 44) : (isDragging ? (a.y + 18) : (a.y + 16));
-        ctx.fillStyle = 'rgba(20, 40, 16, 0.28)';
+        const drawX = a.x + peekSway;
+        const drawY = a.y + idleBob + floatBob + hopBob + celebBob + (isDragging ? -12 : 0);
+
+        // Ground contact shadow (detached far below when floating "above"!)
+        const shY = a.floating ? (a.y + 62) : (isDragging ? (a.y + 24) : (a.y + 22));
+        ctx.fillStyle = 'rgba(20, 42, 16, 0.34)';
         ctx.beginPath();
-        ctx.ellipse(a.x, shY, a.floating ? 12 : 16, a.floating ? 4.5 : 6, 0, 0, Math.PI * 2);
+        ctx.ellipse(a.x, shY, a.floating ? 14 : 22, a.floating ? 5 : 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Active / pulse highlight ring
-        if ((mhState.actors[mhState.activeIdx] === a && !a.hidden) || a.pulse > 0) {
-          ctx.strokeStyle = `rgba(250, 204, 21, ${0.55 + Math.sin(mhState.tick * 0.18) * 0.35})`;
-          ctx.lineWidth = 3.2;
-          ctx.beginPath(); ctx.arc(a.x, drawY, 23 + a.pulse * 6, 0, Math.PI * 2); ctx.stroke();
+        // Subtle cloud-puff cushion under floating "above" companion so "in the air" reads instantly!
+        if (a.floating) {
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
+          ctx.beginPath();
+          ctx.arc(drawX - 10, drawY + 24, 9, 0, Math.PI * 2);
+          ctx.arc(drawX + 10, drawY + 24, 9, 0, Math.PI * 2);
+          ctx.arc(drawX, drawY + 21, 12, 0, Math.PI * 2);
+          ctx.fill();
         }
 
-        // Companion portrait token
-        const rad = isDragging ? 22 : 19;
-        ctx.fillStyle = a.hidden ? '#dcfce7' : '#fffbeb';
-        ctx.strokeStyle = a.hidden ? '#16a34a' : (a.sadTimer > 0 ? '#ef4444' : '#78350f');
-        ctx.lineWidth = 2.8;
-        ctx.beginPath(); ctx.arc(a.x, drawY, rad, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        // Active / pulse glow ring for unhidden companion
+        if ((mhState.actors[mhState.activeIdx] === a && !a.hidden) || a.pulse > 0) {
+          ctx.strokeStyle = `rgba(250, 204, 21, ${0.6 + Math.sin(mhState.tick * 0.18) * 0.32})`;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(drawX, drawY, 30 + a.pulse * 8, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // Storybook character cutout sprite (soft warm cream halo, NO clunky thick yellow coin frame!)
+        const sz = 54 * sizeScale;
+        ctx.save();
+        ctx.translate(drawX, drawY);
+        if (isDragging) ctx.rotate(Math.max(-0.18, Math.min(0.18, (mhState.drag.vx || 0) * 0.02)));
+        ctx.scale(1, crouchScaleY);
 
         const im = a.img ? mhGetImage(a.img) : null;
         if (im && im.complete && im.naturalWidth > 0) {
+          // Soft drop shadow + clean circular feathered storybook portrait
           ctx.save();
-          ctx.beginPath(); ctx.arc(a.x, drawY, rad - 2, 0, Math.PI * 2); ctx.clip();
-          ctx.drawImage(im, a.x - rad + 2, drawY - rad + 2, (rad - 2) * 2, (rad - 2) * 2);
+          ctx.shadowColor = 'rgba(40, 24, 8, 0.36)';
+          ctx.shadowBlur = 6;
+          ctx.beginPath(); ctx.arc(0, 0, sz * 0.46, 0, Math.PI * 2);
+          ctx.fillStyle = '#fffdf7'; ctx.fill();
           ctx.restore();
+          ctx.save();
+          ctx.beginPath(); ctx.arc(0, 0, sz * 0.43, 0, Math.PI * 2); ctx.clip();
+          ctx.drawImage(im, -sz * 0.46, -sz * 0.46, sz * 0.92, sz * 0.92);
+          ctx.restore();
+          ctx.strokeStyle = a.sadTimer > 0 ? '#ef4444' : (a.hidden ? 'rgba(22,163,74,0.85)' : 'rgba(255,253,245,0.95)');
+          ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.arc(0, 0, sz * 0.45, 0, Math.PI * 2); ctx.stroke();
         } else {
-          ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(a.emoji || '🐾', a.x, drawY + 1);
+          ctx.font = `${Math.round(sz * 0.65)}px sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(a.emoji || '🐾', 0, 2);
         }
+        ctx.restore();
 
-        // Cute hiding/sad/safe badge
+        // Status callouts
         if (a.sadTimer > 0) {
-          ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillStyle = '#dc2626';
-          ctx.fillText('💦 Not there!', a.x, drawY - 26);
+          ctx.save();
+          ctx.fillStyle = 'rgba(254, 226, 226, 0.96)'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.roundRect(drawX - 42, drawY - 46, 84, 21, 10); ctx.fill(); ctx.stroke();
+          ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#b91c1c';
+          ctx.fillText('💦 Not there!', drawX, drawY - 32);
+          ctx.restore();
+        } else if (a.hidden && mhState.phase === 'patrol') {
+          ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('🤫', drawX + 18, drawY - 18);
         } else if (a.hidden && a.hopT > 0) {
-          ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillStyle = '#15803d';
-          ctx.fillText('✨ Safe!', a.x, drawY - 26);
+          ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#15803d';
+          ctx.fillText('✨ Safe!', drawX, drawY - 32);
         } else if (!a.hidden && !isDragging) {
-          ctx.font = '900 9.5px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillStyle = 'rgba(42, 26, 10, 0.85)';
-          ctx.fillText(a.name, a.x, drawY + 29);
+          ctx.save();
+          ctx.fillStyle = 'rgba(255, 253, 245, 0.88)';
+          ctx.beginPath(); ctx.roundRect(drawX - 34, drawY + 25, 68, 16, 8); ctx.fill();
+          ctx.font = '900 10px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#3f280e';
+          ctx.fillText(a.name, drawX, drawY + 36);
+          ctx.restore();
         }
         ctx.restore();
       }
 
-      // Modular Placeholder Monster Renderer (Thunder Cloud Monster — easy to swap later!)
+      // 「ドタバタかみなり雲」 Monster Renderer + Sweeping Searchlight Cone!
       function mhDrawMonster(ctx, m, tick) {
-        if (m.x < -64 || m.x > MH_W + 76) return;
+        if (m.x < -115 || m.x > MH_W + 120) return;
         ctx.save();
-        const hover = Math.sin(tick * 0.14) * 5;
-        ctx.translate(m.x, m.y + hover);
-        // Shadow
-        ctx.fillStyle = 'rgba(30, 20, 48, 0.22)';
-        ctx.beginPath(); ctx.ellipse(0, 38 - hover, 28, 8, 0, 0, Math.PI * 2); ctx.fill();
-        // Puffy dark-violet thunder cloud body
-        ctx.fillStyle = '#4c1d95'; ctx.strokeStyle = '#2e1065'; ctx.lineWidth = 2.6;
-        ctx.beginPath();
-        ctx.arc(0, 0, 22, 0, Math.PI * 2);
-        ctx.arc(-18, 4, 15, 0, Math.PI * 2);
-        ctx.arc(18, 4, 15, 0, Math.PI * 2);
-        ctx.arc(0, -10, 16, 0, Math.PI * 2);
-        ctx.fill(); ctx.stroke();
-        // Comical glowing eyes looking around
-        const look = Math.sin(tick * 0.16) * 3;
-        ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(-8 + look, -2, 5.5, 0, Math.PI * 2); ctx.arc(8 + look, -2, 5.5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#1e1b4b';
-        ctx.beginPath(); ctx.arc(-7 + look * 1.4, -2, 2.5, 0, Math.PI * 2); ctx.arc(9 + look * 1.4, -2, 2.5, 0, Math.PI * 2); ctx.fill();
-        // Zigzag mouth
-        ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.2;
-        ctx.beginPath(); ctx.moveTo(-8, 10); ctx.lineTo(-3, 7); ctx.lineTo(2, 11); ctx.lineTo(8, 8); ctx.stroke();
-        // Speech bubble during patrol or warning
-        if (m.mood === 'search') {
-          ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.strokeStyle = '#4c1d95'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.roundRect(-42, -46, 84, 20, 9); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#3b0764'; ctx.font = '900 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('Where are they?', 0, -33);
-        } else if (m.mood === 'close') {
-          ctx.fillStyle = 'rgba(254,226,226,0.95)'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.roundRect(-36, -46, 72, 20, 9); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = '#991b1b'; ctx.font = '900 10px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText('I hear you...!', 0, -33);
+        const hover = Math.sin(tick * 0.18) * 7;
+        const tilt = Math.sin(tick * 0.24) * 0.08;
+        const mx = m.x, my = m.y + hover;
+
+        // Sweeping golden searchlight beam during patrol or close warning!
+        if (m.mood === 'search' || m.mood === 'close') {
+          const sweep = Math.sin(tick * 0.11) * 58;
+          const beamG = ctx.createLinearGradient(mx, my + 24, mx + sweep, my + 240);
+          beamG.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
+          beamG.addColorStop(0.75, 'rgba(254, 240, 138, 0.16)');
+          beamG.addColorStop(1, 'rgba(254, 240, 138, 0)');
+          ctx.fillStyle = beamG;
+          ctx.beginPath();
+          ctx.moveTo(mx - 16, my + 24);
+          ctx.lineTo(mx + 16, my + 24);
+          ctx.lineTo(mx + sweep + 68, my + 245);
+          ctx.lineTo(mx + sweep - 68, my + 245);
+          ctx.closePath();
+          ctx.fill();
+        }
+
+        // Ground shadow below cloud
+        ctx.fillStyle = 'rgba(30, 18, 54, 0.24)';
+        ctx.beginPath(); ctx.ellipse(mx, my + 86 - hover, 48, 13, 0, 0, Math.PI * 2); ctx.fill();
+
+        // Draw high-res watercolor Dotabata Kaminari-gumo illustration!
+        ctx.save();
+        ctx.translate(mx, my);
+        ctx.rotate(tilt);
+        const im = mhGetImage(MH_ASSET_PATHS.monster);
+        if (im && im.complete && im.naturalWidth > 0) {
+          ctx.drawImage(im, -66, -66, 132, 132);
+        }
+        ctx.restore();
+
+        // Expressive speech bubble
+        let msg = '';
+        if (m.mood === 'intro') msg = 'Grrr... Where are you?!';
+        else if (m.mood === 'search') msg = 'Where are they...?';
+        else if (m.mood === 'close') msg = 'I hear you...!';
+        else if (m.mood === 'found') msg = 'Found you!! ⚡';
+        if (msg) {
+          ctx.fillStyle = m.mood === 'close' || m.mood === 'found' ? 'rgba(254, 226, 226, 0.96)' : 'rgba(255, 253, 245, 0.95)';
+          ctx.strokeStyle = m.mood === 'close' || m.mood === 'found' ? '#dc2626' : '#4c1d95';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(mx - 62, my - 82, 124, 24, 11); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = m.mood === 'close' || m.mood === 'found' ? '#991b1b' : '#3b0764';
+          ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText(msg, mx, my - 66);
         }
         ctx.restore();
       }
@@ -36584,32 +36580,76 @@
       function mhStep(dtScale) {
         if (!mhState) return;
         mhState.tick += dtScale;
+        if (mhState.shake > 0) mhState.shake = Math.max(0, mhState.shake - 0.7 * dtScale);
+
         mhState.actors.forEach((a) => {
           if (a.pulse > 0) a.pulse = Math.max(0, a.pulse - 0.04 * dtScale);
           if (a.sadTimer > 0) a.sadTimer = Math.max(0, a.sadTimer - dtScale);
           if (a.hopT > 0) a.hopT = Math.max(0, a.hopT - 0.045 * dtScale);
         });
         mhState.particles.forEach((p) => {
-          p.x += p.vx * dtScale; p.y += p.vy * dtScale; p.vy += 0.09 * dtScale; p.life -= 0.03 * dtScale;
+          p.x += p.vx * dtScale; p.y += p.vy * dtScale; p.vy += 0.09 * dtScale; p.life -= 0.028 * dtScale;
         });
         mhState.particles = mhState.particles.filter((p) => p.life > 0);
 
-        if (mhState.phase === 'play') {
+        // Occasional golden lightning sparks from monster when visible
+        if (mhState.monster.x > -40 && mhState.monster.x < MH_W + 40 && Math.random() < 0.16 * dtScale) {
+          mhSpawnSparkles(mhState.monster.x + (Math.random() - 0.5) * 60, mhState.monster.y + 38, '#fde047', 1);
+        }
+
+        if (mhState.phase === 'intro') {
+          mhState.introT -= dtScale;
+          if (mhState.introT > 26) {
+            mhState.monster.x += (135 - mhState.monster.x) * Math.min(1, 0.16 * dtScale);
+          } else {
+            mhState.monster.x += (-105 - mhState.monster.x) * Math.min(1, 0.14 * dtScale);
+          }
+          if (mhState.introT <= 0) {
+            mhState.phase = 'play';
+            mhState.monster.x = -110;
+            mhState.monster.targetX = -110;
+            mhState.monster.mood = 'lurk';
+            if ($('mh-feedback')) {
+              $('mh-feedback').textContent = mhState.diff === 'easy'
+                ? '👆 英語を聞いて、仲間を正しい場所へドラッグして隠そう！'
+                : '👆 3匹それぞれの英語を読んで、全員を正しく隠そう！';
+            }
+            if (mhState.actors[0]) {
+              mhSpeak(`Hide ${mhState.actors[0].task.prep} ${mhState.actors[0].prop.label}!`);
+            }
+          }
+        } else if (mhState.phase === 'play') {
+          const targetV = mhState.mistakes > 0 ? 0.24 : 0;
+          mhState.vignette += (targetV - mhState.vignette) * Math.min(1, 0.08 * dtScale);
           mhState.monster.x += (mhState.monster.targetX - mhState.monster.x) * Math.min(1, 0.12 * dtScale);
         } else if (mhState.phase === 'patrol') {
-          mhState.monster.x += 3.2 * dtScale;
-          if (mhState.monster.x > MH_W + 68) {
+          mhState.vignette += (0.36 - mhState.vignette) * Math.min(1, 0.08 * dtScale);
+          mhState.monster.x += 3.1 * dtScale;
+          if (mhState.monster.x > MH_W + 105) {
+            mhState.phase = 'celebrate';
+            mhState.celebT = 52;
+            mhState.actors.forEach((a) => {
+              a.celebrate = true;
+              mhSpawnSparkles(a.x, a.y, '#fde047', 12);
+              mhSpawnSparkles(a.x, a.y, '#4ade80', 10);
+            });
+            mhTone('ok');
+            if ($('mh-feedback')) $('mh-feedback').textContent = '🎉 やったー！かみなり雲が通りすぎたよ！';
+          }
+        } else if (mhState.phase === 'celebrate') {
+          mhState.vignette += (0 - mhState.vignette) * Math.min(1, 0.1 * dtScale);
+          mhState.celebT -= dtScale;
+          if (mhState.celebT <= 0) {
             mhState.phase = 'clear';
             if (mhState.diff === 'easy' && mhState.stageIdx < 2) {
-              mhTone('ok');
               mhState.stageIdx += 1;
-              if ($('mh-feedback')) $('mh-feedback').textContent = '🎉 ばっちり！つぎの練習へすすむよ！';
-              setTimeout(() => { if (mhState && mhState.phase === 'clear') mhSetupStage(); }, 950);
+              mhSetupStage();
             } else {
               mhTriggerClearOverlay();
             }
           }
         } else if (mhState.phase === 'gameover') {
+          mhState.vignette += (0.45 - mhState.vignette) * Math.min(1, 0.1 * dtScale);
           mhState.monster.x += (mhState.monster.targetX - mhState.monster.x) * Math.min(1, 0.16 * dtScale);
         }
       }
@@ -36621,60 +36661,63 @@
         const W = cv.width, H = cv.height;
         ctx.clearRect(0, 0, W, H);
 
-        const scale = Math.min(W / MH_W, H / MH_H);
-        const offX = (W - MH_W * scale) * 0.5;
-        const offY = (H - MH_H * scale) * 0.5;
+        // 1. Full-bleed background meadow (cover-fill so ZERO empty bands ever show!)
+        const bgIm = mhGetImage(MH_ASSET_PATHS.bg);
+        if (bgIm && bgIm.complete && bgIm.naturalWidth > 0) {
+          const coverScale = Math.max(W / bgIm.naturalWidth, H / bgIm.naturalHeight);
+          const bw = bgIm.naturalWidth * coverScale;
+          const bh = bgIm.naturalHeight * coverScale;
+          ctx.drawImage(bgIm, (W - bw) * 0.5, (H - bh) * 0.5, bw, bh);
+        } else {
+          ctx.fillStyle = '#9be08c';
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        const vp = mhGetViewportTransform(W, H);
+        const sx = mhState.shake > 0 ? (Math.random() - 0.5) * mhState.shake : 0;
+        const sy = mhState.shake > 0 ? (Math.random() - 0.5) * mhState.shake : 0;
 
         ctx.save();
-        ctx.translate(offX, offY);
-        ctx.scale(scale, scale);
+        ctx.translate(vp.offX + sx, vp.offY + sy);
+        ctx.scale(vp.scale, vp.scale);
 
-        // 1. Oblique Top-Down Pastoral Cloud Island Meadow
-        const bgG = ctx.createLinearGradient(0, 0, 0, MH_H);
-        bgG.addColorStop(0, '#bae6fd');
-        bgG.addColorStop(0.24, '#e0f2fe');
-        bgG.addColorStop(0.26, '#a7e396');
-        bgG.addColorStop(1, '#6cc464');
-        ctx.fillStyle = bgG;
-        ctx.fillRect(-100, -100, MH_W + 200, MH_H + 200);
-
-        // Distant soft clouds
-        ctx.fillStyle = 'rgba(255,255,255,0.82)';
-        [[70, 42, 26], [230, 32, 32], [400, 46, 24]].forEach(([cx, cy, cr]) => {
-          ctx.beginPath(); ctx.arc(cx, cy, cr * 0.65, 0, Math.PI * 2); ctx.arc(cx + cr * 0.5, cy - 3, cr * 0.5, 0, Math.PI * 2); ctx.fill();
-        });
-
-        // Soft pastoral dirt trail & waiting pad at bottom
-        ctx.fillStyle = 'rgba(230, 206, 158, 0.55)';
-        ctx.beginPath(); ctx.ellipse(240, 326, 175, 24, 0, 0, Math.PI * 2); ctx.fill();
-
-        // 2. Depth-Sorted 2.5D Diorama Rendering!
-        // Layer A: Pond & Open-Box back walls
-        mhState.props.forEach((p) => mhDrawPropBack(ctx, p));
-        // Layer B: Actors tucked "behind" props or "in_box" or "under_bridge"
+        // 2. Multi-Layer 2.5D Diorama Depth Sorting!
+        // Layer A: Pond (flat on ground)
+        mhState.props.filter((p) => p.id === 'pond').forEach((p) => mhDrawProp(ctx, p));
+        // Layer B: Actors tucked "behind" trees/rocks
         mhState.actors.forEach((a, idx) => {
           if (mhState.drag.active && mhState.drag.idx === idx) return;
-          if (a.hidden && (a.depth === 'behind' || a.depth === 'in_box')) mhDrawActor(ctx, a, false);
+          if (a.hidden && !a.celebrate && a.depth === 'behind') mhDrawActor(ctx, a, false);
         });
-        // Layer C: Main props (box front wall, rocks, trees, bridge brook)
-        mhState.props.forEach((p) => mhDrawPropMain(ctx, p));
-        // Layer D: Actors tucked "under_bridge"
+        // Layer C: Upper & Mid Props (trees, two_trees, rock, open_box)
+        mhState.props.filter((p) => p.id !== 'pond' && p.id !== 'bridge').sort((a, b) => a.y - b.y).forEach((p) => {
+          mhDrawProp(ctx, p);
+          // Immediately draw any actor tucked "in_box" inside THIS open_box, then cap with front wooden rim!
+          if (p.id === 'open_box') {
+            mhState.actors.forEach((a, idx) => {
+              if (mhState.drag.active && mhState.drag.idx === idx) return;
+              if (a.hidden && !a.celebrate && a.depth === 'in_box') mhDrawActor(ctx, a, false);
+            });
+            mhDrawBoxFrontRim(ctx, p);
+          }
+        });
+        // Layer D: Actors tucked "under_bridge" (drawn BEFORE bridge so the wooden arch covers them!)
         mhState.actors.forEach((a, idx) => {
           if (mhState.drag.active && mhState.drag.idx === idx) return;
-          if (a.hidden && a.depth === 'under_bridge') mhDrawActor(ctx, a, false);
+          if (a.hidden && !a.celebrate && a.depth === 'under_bridge') mhDrawActor(ctx, a, false);
         });
-        // Layer E: Bridge arch top (renders OVER actors hidden under the bridge!)
-        mhState.props.forEach((p) => mhDrawBridgeArchTop(ctx, p));
-        // Layer F: Foreground & floating ("on", "in front of", "next to", "between", "near", "above") + waiting actors
+        // Layer E: Wooden Arch Bridge spanning the sparkling brook
+        mhState.props.filter((p) => p.id === 'bridge').forEach((p) => mhDrawProp(ctx, p));
+        // Layer F: Foreground, floating ("above"), waiting, and celebrating actors
         mhState.actors.forEach((a, idx) => {
           if (mhState.drag.active && mhState.drag.idx === idx) return;
-          if (!a.hidden || a.depth === 'front' || a.depth === 'above') mhDrawActor(ctx, a, false);
+          if (!a.hidden || a.celebrate || a.depth === 'front' || a.depth === 'above') mhDrawActor(ctx, a, false);
         });
         // Layer G: Currently dragged actor always on top
         if (mhState.drag.active && mhState.actors[mhState.drag.idx]) {
           mhDrawActor(ctx, mhState.actors[mhState.drag.idx], true);
         }
-        // Layer H: Monster & Sparkles
+        // Layer H: Dotabata Kaminari-gumo Monster & Sparkles
         mhDrawMonster(ctx, mhState.monster, mhState.tick);
         mhState.particles.forEach((p) => {
           ctx.save(); ctx.globalAlpha = Math.max(0, p.life); ctx.fillStyle = p.col;
@@ -36682,6 +36725,15 @@
         });
 
         ctx.restore();
+
+        // 3. Atmospheric Storm Vignette when monster approaches or patrols
+        if (mhState.vignette > 0.01) {
+          const vg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+          vg.addColorStop(0, 'rgba(30, 18, 54, 0)');
+          vg.addColorStop(1, `rgba(26, 16, 48, ${mhState.vignette})`);
+          ctx.fillStyle = vg;
+          ctx.fillRect(0, 0, W, H);
+        }
       }
 
       function mhLoop(now) {
@@ -36708,6 +36760,7 @@
         const modal = $('modal-monster-hide-seek');
         if (!modal) return;
         if (window.Farm25D) window.Farm25D.pause();
+        mhPreloadAssets();
         modal.classList.remove('hidden');
         mhResize();
         if (mhRaf) { cancelAnimationFrame(mhRaf); mhRaf = null; }
@@ -36725,14 +36778,18 @@
           easyUsedPreps: [],
           mistakes: 0,
           tick: 0,
-          phase: 'play',
+          phase: 'intro',
+          introT: 56,
+          celebT: 0,
+          shake: 0,
+          vignette: 0,
           activeIdx: 0,
           warnIdx: -1,
           props: [],
           actors: [],
           particles: [],
-          monster: { x: -72, y: 74, targetX: -72, mood: 'lurk' },
-          drag: { active: false, idx: -1, pid: null, offX: 0, offY: 0 }
+          monster: { x: -110, y: 112, targetX: -110, mood: 'intro' },
+          drag: { active: false, idx: -1, pid: null, offX: 0, offY: 0, vx: 0 }
         };
         mhSetupStage();
         mhRaf = requestAnimationFrame(mhLoop);
@@ -36745,7 +36802,7 @@
             if (!mhState || mhState.phase !== 'play') return;
             ev.preventDefault();
             const pt = mhCanvasToLogical(ev);
-            let hitIdx = -1, bestD = 36;
+            let hitIdx = -1, bestD = 42;
             mhState.actors.forEach((a, idx) => {
               if (a.hidden) return;
               const d = Math.hypot(pt.x - a.x, pt.y - a.y);
@@ -36754,10 +36811,12 @@
             if (hitIdx < 0) return;
             cv.setPointerCapture(ev.pointerId);
             const a = mhState.actors[hitIdx];
-            mhState.drag = { active: true, idx: hitIdx, pid: ev.pointerId, offX: a.x - pt.x, offY: a.y - pt.y };
+            mhState.drag = { active: true, idx: hitIdx, pid: ev.pointerId, offX: a.x - pt.x, offY: a.y - pt.y, vx: 0 };
             mhState.activeIdx = hitIdx;
             mhRenderOrders();
             mhTone('pick');
+            // Speak the picked companion's English instruction immediately!
+            mhSpeak(`Hide ${a.task.prep} ${a.prop.label}!`);
           };
           cv.onpointermove = (ev) => {
             if (!mhState || !mhState.drag.active || mhState.drag.pid !== ev.pointerId) return;
@@ -36765,13 +36824,16 @@
             const pt = mhCanvasToLogical(ev);
             const a = mhState.actors[mhState.drag.idx];
             if (!a) return;
-            a.x = Math.max(24, Math.min(MH_W - 24, pt.x + mhState.drag.offX));
-            a.y = Math.max(32, Math.min(MH_H - 20, pt.y + mhState.drag.offY));
+            const nx = Math.max(28, Math.min(MH_W - 28, pt.x + mhState.drag.offX));
+            const ny = Math.max(36, Math.min(MH_H - 24, pt.y + mhState.drag.offY));
+            mhState.drag.vx = nx - a.x;
+            a.x = nx;
+            a.y = ny;
           };
           const endDrag = (ev) => {
             if (!mhState || !mhState.drag.active || mhState.drag.pid !== ev.pointerId) return;
             const idx = mhState.drag.idx;
-            mhState.drag = { active: false, idx: -1, pid: null, offX: 0, offY: 0 };
+            mhState.drag = { active: false, idx: -1, pid: null, offX: 0, offY: 0, vx: 0 };
             mhHandleDrop(idx);
           };
           cv.onpointerup = endDrag;
