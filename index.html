@@ -29297,38 +29297,88 @@
 
       const pkX = -30.0, pkZ = -84.0, pkY = getTerrainY(pkX, pkZ);
 
-      // --- Refined Grand Summit Plaza: Layered Stone & Timber Terrace, Inlaid Compass Medallion, Warm Lanterns & Flower Planters ---
-      const summitPlazaMat = new THREE.MeshLambertMaterial({ color: 0xd6cfc0 });
-      const summitPlazaRimMat = new THREE.MeshLambertMaterial({ color: 0x9c9286 });
-      const summitPlaza = new THREE.Mesh(new THREE.CylinderGeometry(7.9, 8.6, 0.42, 28), summitPlazaRimMat);
-      summitPlaza.position.set(pkX, pkY + 0.02, pkZ); scene.add(summitPlaza);
-      const summitPlazaMid = new THREE.Mesh(new THREE.CylinderGeometry(7.2, 7.45, 0.40, 28), summitPlazaMat);
-      summitPlazaMid.position.set(pkX, pkY + 0.05, pkZ); scene.add(summitPlazaMid);
-      const summitPlazaInner = new THREE.Mesh(new THREE.CylinderGeometry(5.6, 5.8, 0.40, 28), new THREE.MeshLambertMaterial({ color: 0xefe7d4 }));
-      summitPlazaInner.position.set(pkX, pkY + 0.07, pkZ); scene.add(summitPlazaInner);
-      // Decorative inlaid golden-sandstone compass ring & centered 8-point sunburst at the summit center
-      const compassRing = new THREE.Mesh(
-        new THREE.RingGeometry(1.75, 2.18, 28),
-        new THREE.MeshLambertMaterial({ color: 0xc8a978, side: THREE.DoubleSide })
-      );
-      compassRing.rotation.x = -Math.PI / 2;
-      compassRing.position.set(pkX, pkY + 0.285, pkZ);
-      scene.add(compassRing);
-      const compassCenter = new THREE.Mesh(
-        new THREE.CircleGeometry(0.68, 16),
-        new THREE.MeshLambertMaterial({ color: 0xd97706, side: THREE.DoubleSide })
-      );
-      compassCenter.rotation.x = -Math.PI / 2;
-      compassCenter.position.set(pkX, pkY + 0.292, pkZ);
-      scene.add(compassCenter);
-      const spokeMat = new THREE.MeshLambertMaterial({ color: 0xb89662 });
-      for (let ci = 0; ci < 4; ci++) {
-        const ang = (ci / 4) * Math.PI;
-        const spoke = new THREE.Mesh(new THREE.BoxGeometry(ci % 2 === 0 ? 0.22 : 0.14, 0.03, ci % 2 === 0 ? 4.2 : 3.2), spokeMat);
-        spoke.position.set(pkX, pkY + 0.282, pkZ);
-        spoke.rotation.y = ang;
-        scene.add(spoke);
+      // --- Natural Handcrafted Stone & Cedar-Timber Summit Terrace (earthy mossy flagstones, zero white glare!) ---
+      function makeSummitTerraceTex() {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const ctx = c.getContext('2d');
+        const cx = 256, cy = 256;
+        // Earthy warm stone mortar base
+        ctx.fillStyle = '#7c705f';
+        ctx.fillRect(0, 0, 512, 512);
+        // Outer cedar-timber deck border ring
+        ctx.beginPath(); ctx.arc(cx, cy, 252, 0, Math.PI * 2);
+        ctx.fillStyle = '#7c5838'; ctx.fill();
+        ctx.strokeStyle = '#5c3f26'; ctx.lineWidth = 4;
+        for (let i = 0; i < 32; i++) {
+          const a = (i / 32) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(a) * 212, cy + Math.sin(a) * 212);
+          ctx.lineTo(cx + Math.cos(a) * 252, cy + Math.sin(a) * 252);
+          ctx.stroke();
+        }
+        // Concentric rings of warm natural mossy flagstones
+        const stoneCols = ['#a6977d', '#988970', '#b2a38a', '#8d7f68', '#9e9078'];
+        let sr = 1337;
+        const srnd = () => { sr = (sr * 16807) % 2147483647; return (sr - 1) / 2147483646; };
+        const rings = [
+          { r0: 170, r1: 212, n: 24 },
+          { r0: 126, r1: 166, n: 18 },
+          { r0: 84,  r1: 122, n: 14 }
+        ];
+        rings.forEach((rg) => {
+          for (let i = 0; i < rg.n; i++) {
+            const a0 = (i / rg.n) * Math.PI * 2 + 0.025;
+            const a1 = ((i + 1) / rg.n) * Math.PI * 2 - 0.025;
+            ctx.beginPath();
+            ctx.arc(cx, cy, rg.r1, a0, a1);
+            ctx.arc(cx, cy, rg.r0, a1, a0, true);
+            ctx.closePath();
+            ctx.fillStyle = stoneCols[Math.floor(srnd() * stoneCols.length)];
+            ctx.fill();
+            ctx.strokeStyle = '#6f6454'; ctx.lineWidth = 3; ctx.stroke();
+          }
+        });
+        // Subtle natural moss tufts tucked into outer stone crevices
+        for (let m = 0; m < 44; m++) {
+          const ma = srnd() * Math.PI * 2;
+          const mr = 122 + srnd() * 90;
+          ctx.fillStyle = srnd() < 0.5 ? 'rgba(101, 138, 62, 0.55)' : 'rgba(124, 158, 78, 0.45)';
+          ctx.beginPath();
+          ctx.arc(cx + Math.cos(ma) * mr, cy + Math.sin(ma) * mr, 3 + srnd() * 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Center carved-wood & sandstone compass medallion
+        ctx.beginPath(); ctx.arc(cx, cy, 80, 0, Math.PI * 2);
+        ctx.fillStyle = '#9b8b72'; ctx.fill();
+        ctx.strokeStyle = '#6b4c30'; ctx.lineWidth = 6; ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, cy, 62, 0, Math.PI * 2);
+        ctx.strokeStyle = '#85603c'; ctx.lineWidth = 4; ctx.stroke();
+        for (let ci = 0; ci < 8; ci++) {
+          const ang = (ci / 8) * Math.PI * 2;
+          const len = ci % 2 === 0 ? 58 : 40;
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+          ctx.beginPath(); ctx.moveTo(0, -len); ctx.lineTo(8, 0); ctx.lineTo(-8, 0); ctx.closePath();
+          ctx.fillStyle = ci % 2 === 0 ? '#7c5330' : '#b28e5a';
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+        ctx.fillStyle = '#9a6b39'; ctx.fill();
+        ctx.strokeStyle = '#5c3d22'; ctx.lineWidth = 3; ctx.stroke();
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = maxAniso;
+        return tex;
       }
+      const summitTerraceTex = makeSummitTerraceTex();
+      const summitPlazaRimMat = new THREE.MeshLambertMaterial({ color: 0x766c60 });
+      const summitPlazaTopMat = new THREE.MeshLambertMaterial({ map: summitTerraceTex });
+      const summitPlaza = new THREE.Mesh(
+        new THREE.CylinderGeometry(7.9, 8.6, 0.46, 32),
+        [summitPlazaRimMat, summitPlazaTopMat, summitPlazaRimMat]
+      );
+      summitPlaza.position.set(pkX, pkY + 0.04, pkZ);
+      scene.add(summitPlaza);
       // Warm alpine wooden lantern posts framing the northern lookout & summit terrace
       const summitLanternGlowMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
       [[-3.2, -6.2], [4.0, -5.8], [-5.8, 1.4]].forEach(([lox, loz]) => {
@@ -29599,6 +29649,13 @@
       const slideEndPt = mountainSlideCurve.getPoint(1);
       const slideStartX = slideStartPt.x, slideStartZ = slideStartPt.z;
       const slideSamplePts = mountainSlideCurve.getPoints(110);
+      function isNearMountainSlide(x, z, pad = 6.8) {
+        for (let si = 0; si < slideSamplePts.length; si += 2) {
+          if (Math.hypot(x - slideSamplePts[si].x, z - slideSamplePts[si].z) < pad) return true;
+        }
+        if (Math.hypot(x - slideEndPt.x, z - slideEndPt.z) < Math.max(pad, 7.6)) return true;
+        return false;
+      }
       const slideStartGroup = new THREE.Group();
       const slideSparkleFX = [];
       let slideStartOrb = null;
@@ -29654,134 +29711,259 @@
       }
 
       (function buildMountainLogSlide() {
+        // Procedural natural forest-craft textures (polished cedar planks, split-log bark, woven fallen-leaf/straw mat)
+        function makeNaturalWoodChuteTex() {
+          const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+          const ctx = c.getContext('2d');
+          // Rich warm cedar base (never blows out to white in sunlight!)
+          const g = ctx.createLinearGradient(0, 0, 256, 0);
+          g.addColorStop(0.0, '#85552d');
+          g.addColorStop(0.14, '#a67242');
+          g.addColorStop(0.50, '#b5804d');
+          g.addColorStop(0.86, '#a67242');
+          g.addColorStop(1.0, '#85552d');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 256, 256);
+          // 4 parallel carved cedar floor planks + natural wood grain streaks
+          ctx.strokeStyle = 'rgba(72, 43, 20, 0.52)';
+          ctx.lineWidth = 3;
+          for (const px of [64, 128, 192]) {
+            ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, 256); ctx.stroke();
+          }
+          for (let i = 0; i < 42; i++) {
+            const gx = (i * 37) % 256;
+            ctx.strokeStyle = i % 2 === 0 ? 'rgba(92, 56, 26, 0.22)' : 'rgba(218, 176, 120, 0.16)';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(gx, 0);
+            ctx.bezierCurveTo(gx + 4, 85, gx - 4, 170, gx, 256);
+            ctx.stroke();
+          }
+          // Subtle transverse handmade plank join line
+          ctx.strokeStyle = 'rgba(72, 43, 20, 0.34)';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(0, 128); ctx.lineTo(256, 128); ctx.stroke();
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.anisotropy = maxAniso;
+          return tex;
+        }
+        function makeNaturalBarkTex() {
+          const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#6b4526';
+          ctx.fillRect(0, 0, 256, 128);
+          for (let i = 0; i < 46; i++) {
+            const y = (i * 19) % 128;
+            ctx.strokeStyle = i % 3 === 0 ? 'rgba(48, 28, 13, 0.45)' : 'rgba(138, 94, 54, 0.32)';
+            ctx.lineWidth = 2 + (i % 3);
+            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y + ((i % 2) ? 4 : -4)); ctx.stroke();
+          }
+          // Occasional tiny forest moss dabs along the log bark
+          for (let m = 0; m < 14; m++) {
+            ctx.fillStyle = 'rgba(101, 138, 56, 0.48)';
+            ctx.beginPath();
+            ctx.ellipse((m * 47) % 240 + 8, (m * 29) % 108 + 10, 10, 4, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+          tex.anisotropy = maxAniso;
+          return tex;
+        }
+        function makeForestLandingTex() {
+          const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+          const ctx = c.getContext('2d');
+          const rad = ctx.createRadialGradient(128, 128, 18, 128, 128, 128);
+          rad.addColorStop(0, '#c29b52');
+          rad.addColorStop(0.65, '#a8833e');
+          rad.addColorStop(1, '#7f6736');
+          ctx.fillStyle = rad;
+          ctx.fillRect(0, 0, 256, 256);
+          // Natural straw wisps & autumn/forest fallen leaves
+          let lr = 9001;
+          const lrnd = () => { lr = (lr * 16807) % 2147483647; return (lr - 1) / 2147483646; };
+          for (let i = 0; i < 160; i++) {
+            const x = lrnd() * 256, y = lrnd() * 256, a = lrnd() * Math.PI * 2;
+            ctx.strokeStyle = i % 3 === 0 ? 'rgba(222, 186, 112, 0.62)' : 'rgba(122, 88, 36, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+            ctx.lineTo(x + Math.cos(a) * 14, y + Math.sin(a) * 14);
+            ctx.stroke();
+          }
+          const leafCols = ['#65a30d', '#84cc16', '#d97706', '#b45309'];
+          for (let i = 0; i < 38; i++) {
+            const lx = 26 + lrnd() * 204, ly = 26 + lrnd() * 204;
+            ctx.save(); ctx.translate(lx, ly); ctx.rotate(lrnd() * Math.PI);
+            ctx.fillStyle = leafCols[i % leafCols.length];
+            ctx.beginPath(); ctx.ellipse(0, 0, 6, 3.2, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
         const SEGS = 120;
-        const halfW = 1.05;
-        const wallH = 0.80;
-        const wallOut = 1.42;
+        const halfW = 1.02;
+        const wallH = 0.72;
+        const wallOut = 1.34;
         const upVec = new THREE.Vector3(0, 1, 0);
 
-        const floorPos = [];
-        const floorIdx = [];
-        const railPos = [];
-        const railIdx = [];
-
+        const floorPos = [], floorUv = [], floorIdx = [];
+        const railPos = [], railUv = [], railIdx = [];
         const slideFrames = [];
+        let distAccum = 0;
+
         for (let i = 0; i <= SEGS; i++) {
           const u = i / SEGS;
           const pt = mountainSlideCurve.getPoint(u);
           const tan = mountainSlideCurve.getTangent(u).normalize();
           const right = new THREE.Vector3().crossVectors(tan, upVec).normalize();
-          // Ensure terrain never pokes through the wooden trough
           const gY = getTerrainY(pt.x, pt.z);
           if (i > 0 && i < SEGS && pt.y < gY + 0.65) pt.y = gY + 0.65;
+          if (i > 0) distAccum += pt.distanceTo(slideFrames[i - 1].pt);
           slideFrames.push({ u, pt, tan, right });
-          // Floor strip: Left inner (-halfW), Right inner (+halfW)
+
+          const vCoord = distAccum * 0.24;
           floorPos.push(
             pt.x - right.x * halfW, pt.y, pt.z - right.z * halfW,
             pt.x + right.x * halfW, pt.y, pt.z + right.z * halfW
           );
-          // Left wall (2 verts) + Right wall (2 verts)
+          floorUv.push(0, vCoord, 1, vCoord);
+
           railPos.push(
             pt.x - right.x * halfW, pt.y, pt.z - right.z * halfW,
             pt.x - right.x * wallOut, pt.y + wallH, pt.z - right.z * wallOut,
             pt.x + right.x * halfW, pt.y, pt.z + right.z * halfW,
             pt.x + right.x * wallOut, pt.y + wallH, pt.z + right.z * wallOut
           );
+          railUv.push(vCoord, 0, vCoord, 1, vCoord, 0, vCoord, 1);
+
           if (i < SEGS) {
             const f0 = i * 2;
             floorIdx.push(f0, f0 + 1, f0 + 2, f0 + 1, f0 + 3, f0 + 2);
             const r0 = i * 4;
-            // Left wall quad
             railIdx.push(r0, r0 + 1, r0 + 4, r0 + 1, r0 + 5, r0 + 4);
-            // Right wall quad
             railIdx.push(r0 + 2, r0 + 6, r0 + 3, r0 + 3, r0 + 6, r0 + 7);
           }
         }
 
         const floorGeo = new THREE.BufferGeometry();
         floorGeo.setAttribute('position', new THREE.Float32BufferAttribute(floorPos, 3));
+        floorGeo.setAttribute('uv', new THREE.Float32BufferAttribute(floorUv, 2));
         floorGeo.setIndex(floorIdx);
         floorGeo.computeVertexNormals();
-        const slideFloorMat = new THREE.MeshLambertMaterial({ color: 0xe2a85c, side: THREE.DoubleSide });
+        const slideFloorMat = new THREE.MeshLambertMaterial({ map: makeNaturalWoodChuteTex(), side: THREE.DoubleSide });
         scene.add(new THREE.Mesh(floorGeo, slideFloorMat));
 
         const railGeo = new THREE.BufferGeometry();
         railGeo.setAttribute('position', new THREE.Float32BufferAttribute(railPos, 3));
+        railGeo.setAttribute('uv', new THREE.Float32BufferAttribute(railUv, 2));
         railGeo.setIndex(railIdx);
         railGeo.computeVertexNormals();
-        const slideWallMat = new THREE.MeshLambertMaterial({ color: 0x9c6230, side: THREE.DoubleSide });
+        const slideWallMat = new THREE.MeshLambertMaterial({ map: makeNaturalBarkTex(), side: THREE.DoubleSide });
         scene.add(new THREE.Mesh(railGeo, slideWallMat));
 
-        const ribMat = new THREE.MeshLambertMaterial({ color: 0x7c4a21 });
-        const flagCols = [0xef4444, 0xf59e0b, 0x38bdf8, 0x34d399, 0xf472b6];
+        // Natural rounded log handrails running smoothly along both sides of the wooden trough!
+        const leftRailPts = slideFrames.map((f) => new THREE.Vector3(f.pt.x - f.right.x * wallOut, f.pt.y + wallH + 0.04, f.pt.z - f.right.z * wallOut));
+        const rightRailPts = slideFrames.map((f) => new THREE.Vector3(f.pt.x + f.right.x * wallOut, f.pt.y + wallH + 0.04, f.pt.z + f.right.z * wallOut));
+        const handrailMat = new THREE.MeshLambertMaterial({ color: 0x6b4423 });
+        scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(leftRailPts), 90, 0.13, 6, false), handrailMat));
+        scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rightRailPts), 90, 0.13, 6, false), handrailMat));
 
-        // Transverse log ribs (visual speed sensation!) & wooden trestle support legs
+        const ropeMat = new THREE.MeshLambertMaterial({ color: 0xc2a878 });
+        const mossMat = new THREE.MeshLambertMaterial({ color: 0x65a30d });
+        const leafMats = [
+          new THREE.MeshLambertMaterial({ color: 0x4d7c0f }),
+          new THREE.MeshLambertMaterial({ color: 0x65a30d }),
+          new THREE.MeshLambertMaterial({ color: 0x84cc16 })
+        ];
+        const blossomMat = new THREE.MeshBasicMaterial({ color: 0xfef3c7 });
+
+        // Hand-lashed wooden log cross-ties & rustic cedar trestle support posts with hemp rope bindings
         for (let i = 1; i < SEGS; i++) {
           const fr = slideFrames[i];
-          if (i % 3 === 0) {
-            const rib = new THREE.Mesh(new THREE.BoxGeometry(halfW * 2.15, 0.08, 0.16), ribMat);
-            rib.position.set(fr.pt.x, fr.pt.y - 0.03, fr.pt.z);
+          if (i % 4 === 0) {
+            const rib = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, halfW * 2.45, 6), handrailMat);
+            rib.rotation.z = Math.PI / 2;
             rib.rotation.y = Math.atan2(fr.tan.x, fr.tan.z);
+            rib.position.set(fr.pt.x, fr.pt.y - 0.10, fr.pt.z);
             scene.add(rib);
           }
-          if (i % 8 === 0) {
+          if (i % 9 === 0) {
             const gY = getTerrainY(fr.pt.x, fr.pt.z);
-            const h = Math.max(0.8, fr.pt.y - gY + 0.4);
-            for (const s of [-0.72, 0.72]) {
+            const h = Math.max(0.85, fr.pt.y - gY + 0.45);
+            for (const s of [-0.88, 0.88]) {
               const lx = fr.pt.x + fr.right.x * s;
               const lz = fr.pt.z + fr.right.z * s;
-              const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, h, 6), postMat);
+              const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, h, 7), postMat);
               leg.position.set(lx, fr.pt.y - h * 0.5, lz);
               scene.add(leg);
+              // Hemp rope lashing ring right below the chute
+              const rope = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.045, 5, 8), ropeMat);
+              rope.rotation.x = Math.PI / 2;
+              rope.position.set(lx, fr.pt.y - 0.16, lz);
+              scene.add(rope);
             }
           }
         }
 
-        // Helper to build cheerful wooden course arches with colorful bunting pennants!
+        // Natural Forest-Craft Arches: rustic timber posts wrapped in forest ivy vines & tiny woodland blossoms!
         function addSlideArch(uPos, isStart) {
           const idx = Math.max(0, Math.min(SEGS, Math.round(uPos * SEGS)));
           const fr = slideFrames[idx];
           const grp = isStart ? slideStartGroup : new THREE.Group();
           grp.position.set(fr.pt.x, fr.pt.y, fr.pt.z);
           grp.rotation.y = Math.atan2(fr.tan.x, fr.tan.z);
-          const archH = isStart ? 3.2 : 2.95;
-          [-1.35, 1.35].forEach((sx) => {
-            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.17, archH, 8), postMat);
+          const archH = isStart ? 3.25 : 3.0;
+          [-1.48, 1.48].forEach((sx) => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.20, archH, 8), postMat);
             post.position.set(sx, archH * 0.5 - 0.2, 0);
             grp.add(post);
+            // Hemp rope lashing at the top beam joint
+            const lash = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.055, 5, 8), ropeMat);
+            lash.position.set(sx, archH - 0.25, 0);
+            grp.add(lash);
           });
-          const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 3.3, 8), plankMat);
+          const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.15, 3.65, 8), handrailMat);
           beam.rotation.z = Math.PI / 2;
           beam.position.set(0, archH - 0.22, 0);
           grp.add(beam);
-          // Colorful festive triangular pennant flags hanging from the arch beam!
-          for (let fi = 0; fi < 5; fi++) {
-            const fx = -1.0 + fi * 0.5;
-            const flag = new THREE.Mesh(
-              new THREE.ConeGeometry(0.22, 0.44, 3),
-              new THREE.MeshLambertMaterial({ color: flagCols[fi % flagCols.length] })
-            );
-            flag.rotation.x = Math.PI;
-            flag.position.set(fx, archH - 0.52, 0);
-            grp.add(flag);
+          // Natural forest ivy leaf garland & tiny cream woodland flowers draped across the timber arch!
+          for (let li = 0; li < 9; li++) {
+            const lx = -1.25 + li * 0.31;
+            const droop = Math.sin((li / 8) * Math.PI) * 0.22;
+            const lf = new THREE.Mesh(new THREE.DodecahedronGeometry(0.24 + (li % 2) * 0.06, 0), leafMats[li % leafMats.length]);
+            lf.scale.set(1.2, 0.8, 0.9);
+            lf.position.set(lx, archH - 0.26 - droop, ((li % 2) - 0.5) * 0.16);
+            grp.add(lf);
+            if (li % 2 === 1) {
+              const bl = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 5), blossomMat);
+              bl.position.set(lx, archH - 0.36 - droop, 0.16);
+              grp.add(bl);
+            }
           }
           if (isStart) {
-            // Wooden launch deck floor & floating golden sparkle orb
-            const deck = new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.24, 2.2), plankMat);
-            deck.position.set(0, -0.1, -0.8);
+            // Natural weathered cedar launch deck + gentle warm golden stepping ring
+            const deck = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.26, 2.2), handrailMat);
+            deck.position.set(0, -0.10, -0.85);
             grp.add(deck);
             const ring = new THREE.Mesh(
-              new THREE.RingGeometry(0.85, 1.18, 22),
-              new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
+              new THREE.RingGeometry(0.82, 1.10, 22),
+              new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.78 })
             );
             ring.rotation.x = -Math.PI / 2;
-            ring.position.set(0, 0.05, -0.8);
+            ring.position.set(0, 0.05, -0.85);
             grp.add(ring);
             slideStartOrb = new THREE.Mesh(
-              new THREE.OctahedronGeometry(0.32, 0),
-              new THREE.MeshBasicMaterial({ color: 0xfde047 })
+              new THREE.OctahedronGeometry(0.28, 0),
+              new THREE.MeshBasicMaterial({ color: 0xfef08a })
             );
-            slideStartOrb.position.set(0, archH + 0.55, 0);
+            slideStartOrb.position.set(0, archH + 0.52, 0);
             grp.add(slideStartOrb);
           }
           scene.add(grp);
@@ -29791,24 +29973,35 @@
         addSlideArch(0.36, false);
         addSlideArch(0.72, false);
 
-        // Soft Hay-Bale & Wildflower Landing Pad at the bottom of the slide!
+        // Natural Forest Fallen-Leaves & Woven-Straw Landing Mound (earthy warm straw + mossy rocks + log border, ZERO neon yellow!)
         const lpY = getTerrainY(slideEndPt.x, slideEndPt.z);
-        const hayMat = new THREE.MeshLambertMaterial({ color: 0xfacc15 });
-        const hayTrimMat = new THREE.MeshLambertMaterial({ color: 0xeab308 });
-        const pad = new THREE.Mesh(new THREE.CylinderGeometry(2.8, 3.2, 0.45, 16), hayMat);
-        pad.position.set(slideEndPt.x, lpY + 0.20, slideEndPt.z);
+        const landingTopMat = new THREE.MeshLambertMaterial({ map: makeForestLandingTex() });
+        const landingSideMat = new THREE.MeshLambertMaterial({ color: 0x7c5c34 });
+        const pad = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.9, 3.5, 0.48, 20),
+          [landingSideMat, landingTopMat, landingSideMat]
+        );
+        pad.position.set(slideEndPt.x, lpY + 0.16, slideEndPt.z);
         scene.add(pad);
-        const padInner = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.3, 0.52, 16), hayTrimMat);
-        padInner.position.set(slideEndPt.x, lpY + 0.24, slideEndPt.z);
-        scene.add(padInner);
-        // Cute hay bales & flowers ringing the landing cushion
-        [[-2.8, 0.6], [2.8, 0.4], [-1.8, 2.4], [1.9, 2.3]].forEach(([hx, hz]) => {
-          const hy = getTerrainY(slideEndPt.x + hx, slideEndPt.z + hz);
-          const bale = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.95, 10), hayTrimMat);
-          bale.rotation.z = Math.PI / 2;
-          bale.rotation.y = hx * 0.4;
-          bale.position.set(slideEndPt.x + hx, hy + 0.48, slideEndPt.z + hz);
-          scene.add(bale);
+        // Natural mossy boulders, rustic log border & woodland flowers framing the soft leaf landing mound
+        [[-3.0, 0.6, 0.65], [3.1, 0.5, 0.72], [-2.2, 2.4, 0.55], [2.3, 2.3, 0.58]].forEach(([ox, oz, sc]) => {
+          const ry = getTerrainY(slideEndPt.x + ox, slideEndPt.z + oz);
+          const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(sc, 0), alpineRockMat);
+          rk.scale.set(1.25, 0.72, 1.05);
+          rk.position.set(slideEndPt.x + ox, ry + sc * 0.34, slideEndPt.z + oz);
+          scene.add(rk);
+          const ms = new THREE.Mesh(new THREE.SphereGeometry(sc * 0.52, 7, 5), mossMat);
+          ms.scale.set(1.15, 0.42, 1.0);
+          ms.position.set(slideEndPt.x + ox, ry + sc * 0.62, slideEndPt.z + oz);
+          scene.add(ms);
+        });
+        [[-1.6, 2.9], [0.0, 3.2], [1.6, 2.9]].forEach(([lx, lz], li) => {
+          const ly = getTerrainY(slideEndPt.x + lx, slideEndPt.z + lz);
+          const edging = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 1.45, 7), handrailMat);
+          edging.rotation.z = Math.PI / 2;
+          edging.rotation.y = (li - 1) * -0.45;
+          edging.position.set(slideEndPt.x + lx, ly + 0.18, slideEndPt.z + lz);
+          scene.add(edging);
         });
       })();
 
@@ -29831,11 +30024,7 @@
           // Keep winding trail from deck (-3,-52) to summit (-30,-84) clear
           if (mz < -50 && mz > -86 && Math.abs(mx - (-3 - ((-52 - mz) / 32) * 27)) < 4.5) continue;
           // Keep the Winding Mountain Log Slide & landing pad clear of tree trunks!
-          let nearSlide = false;
-          for (let si = 0; si < slideSamplePts.length; si += 3) {
-            if (Math.hypot(mx - slideSamplePts[si].x, mz - slideSamplePts[si].z) < 6.8) { nearSlide = true; break; }
-          }
-          if (nearSlide || Math.hypot(mx - slideEndPt.x, mz - slideEndPt.z) < 6.0) continue;
+          if (isNearMountainSlide(mx, mz, 7.2)) continue;
           const my = getTerrainY(mx, mz);
           if (my < 6.5 || my > 41.5) continue;
           const isHigh = my > 20.0;
@@ -31306,7 +31495,8 @@
         if (Math.hypot(x + 42, z + 16) < 7.2) return true;   // North Secret Blue-Flower Glade
         if (Math.hypot(x + 132, z - 6) < 12.0) return true;  // Deepest West Sun-Dappled Treehouse Sanctuary!
         if (Math.hypot(x + 104, z - 46) < 8.5) return true;  // Deep SW Hidden Wildflower Glade
-        if (Math.abs(x + 88) < 6.8 && z < -20 && z > -42) return true; // Clear sightline to NW Cloud Sky Bridge!
+        if (Math.abs(x + 124) < 7.2 && z < -16 && z > -36) return true; // Clear sightline to relocated NW Cloud Sky Bridge!
+        if (typeof isNearMountainSlide === 'function' && isNearMountainSlide(x, z, 7.4)) return true; // Keep Mountain Log Slide & landing clear!
         for (const [ax, az, bx, bz] of forestTrailSegs) {
           if (distToSeg(x, z, ax, az, bx, bz) < 4.2) return true;
         }
@@ -31480,7 +31670,10 @@
         ['wc_pine', 14, -48, 5.8, 8.0],  ['wc_pine', 26, -42, 6.0, 8.2],  ['wc_pine', 38, -36, 5.8, 8.0],
         ['wc_pine', -14, -34, 5.6, 7.8], ['wc_pine', 11, -34, 5.4, 7.6],  ['wc_oak', 42, -24, 6.6, 6.4],
         ['wc_oak', -18, -20, 6.4, 6.2],  ['wc_pine', -32, -38, 6.0, 8.4], ['wc_oak', 72, 16, 6.4, 6.2]
-      ].forEach(([k, tx, tz, tw, th]) => addWatercolorProp(k, tx, tz, tw, th, -0.06));
+      ].forEach(([k, tx, tz, tw, th]) => {
+        if (typeof isNearMountainSlide === 'function' && isNearMountainSlide(tx, tz, 7.2)) return;
+        addWatercolorProp(k, tx, tz, tw, th, -0.06);
+      });
 
       // --- 9. Cute Hand-Painted Watercolor Picture-Book Characters (Keigo + Roaming Companions) ---
       const watercolorMatCache = new Map();
@@ -34506,7 +34699,7 @@
             playChime([523, 659, 784, 1046, 1318]);
             spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.2, player.z);
             if (typeof speakEnglish === 'function') speakEnglish('Wheee! That was awesome!');
-            show25DToast('🛝 ビューン！ふかふかワラに着地！もう1回すべろう！');
+            show25DToast('🛝 ビューン！ふかふか落ち葉マットに着地！もう1回すべろう！');
           }
         } else {
           keigoObj.group.position.set(player.x, py, player.z);
