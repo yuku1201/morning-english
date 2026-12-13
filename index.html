@@ -27606,7 +27606,7 @@
         // 4 overlapping natural lobes: Center-South, West Forest Peninsula, North Mountain Ridge, East Prairie Cape
         const dCenter = Math.hypot((x - 5) / 46, (z - 28) / 58); // Naturally extended southward to the South Sea beach
         const dWest   = Math.hypot((x + 84) / 68, (z - 14) / 56);
-        const dNorth  = Math.hypot((x + 12) / 78, (z + 66) / 56);
+        const dNorth  = Math.hypot((x + 16) / 92, (z + 72) / 64);
         const dEast   = Math.hypot((x - 56) / 36, (z - 16) / 30);
         const dCapeSE = Math.hypot((x - 76) / 34, (z - 48) / 26); // Far South-East Sunset Cape for Campfire & Hammock Hill!
         const k = 4.5;
@@ -27640,13 +27640,13 @@
         const mRamp2T = smoothstep(-34.0, -49.0, z);
         const sumH = Math.max(sumMask * 12.2, (6.0 + mRamp2T * 6.2) * mRamp2Band * smoothstep(0, 1, midMtH / 4.8));
 
-        // Grand, Broad, Majestic Northern Alpine Mountain (with walkable summit plaza at (-30, -84)!) & East Peak
-        const dPeakW = Math.hypot((x + 30) / 48, (z + 84) / 38);
-        const dPeakWFlat = Math.max(0, dPeakW - 0.14);
-        const dPeakE = Math.hypot((x - 30) / 26, (z + 64) / 20);
+        // Grand, Vast, Majestic Northern Alpine Mountain (walkable summit at (-30, -84) + unreachable back-slope meadow at z=-98..-112!)
+        const dPeakW = Math.hypot((x + 30) / 58, (z + 88) / 46);
+        const dPeakWFlat = Math.max(0, dPeakW - 0.16);
+        const dPeakE = Math.hypot((x - 32) / 30, (z + 68) / 24);
         const peaksH = Math.max(
-          42.0 * Math.exp(-(dPeakWFlat * dPeakWFlat) * 1.12),
-          24.0 * Math.exp(-(dPeakE * dPeakE) * 1.15)
+          46.0 * Math.exp(-(dPeakWFlat * dPeakWFlat) * 1.05),
+          27.0 * Math.exp(-(dPeakE * dPeakE) * 1.10)
         );
 
         // Natural river valley channel
@@ -29400,75 +29400,133 @@
         }
       })();
 
-      // MONSTER HIDE & SEEK Summit Landmark Monument (2-Tier Mossy Stone Altar + Expressive Floating Thunder Cloud Totem!)
-      const mhSpotX = pkX + 1.8, mhSpotZ = pkZ + 0.6, mhSpotY = getTerrainY(mhSpotX, mhSpotZ);
+      // MONSTER HIDE & SEEK Summit Lookout Binoculars Stand (right at the northern railing facing the Giant Thunder Cloud!)
+      const mhSpotX = pkX + 0.4, mhSpotZ = pkZ - 6.6, mhSpotY = getTerrainY(mhSpotX, mhSpotZ);
       const mhLandmarkGroup = new THREE.Group();
       mhLandmarkGroup.position.set(mhSpotX, mhSpotY, mhSpotZ);
-      const mhStoneMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
       const mhStoneDarkMat = new THREE.MeshLambertMaterial({ color: 0x64748b });
-      const mhPedestalBase = new THREE.Mesh(new THREE.CylinderGeometry(2.05, 2.35, 0.42, 12), mhStoneDarkMat);
-      mhPedestalBase.position.set(0, 0.21, 0); mhLandmarkGroup.add(mhPedestalBase);
-      const mhPedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.38, 1.65, 0.58, 10), mhStoneMat);
-      mhPedestal.position.set(0, 0.68, 0); mhLandmarkGroup.add(mhPedestal);
-      // Mossy cap & cobblestone ring
-      const mhMossRing = new THREE.Mesh(new THREE.CylinderGeometry(1.42, 1.46, 0.1, 10), alpineMossMat);
-      mhMossRing.position.set(0, 0.96, 0); mhLandmarkGroup.add(mhMossRing);
-      for (let ci = 0; ci < 10; ci++) {
-        const ang = (ci / 10) * Math.PI * 2;
-        const stn = new THREE.Mesh(new THREE.DodecahedronGeometry(0.28, 0), mhStoneDarkMat);
-        stn.scale.set(1.2, 0.55, 1.1);
-        stn.position.set(Math.cos(ang) * 2.55, 0.12, Math.sin(ang) * 2.55);
-        mhLandmarkGroup.add(stn);
-      }
+      const mhMetalMat = new THREE.MeshLambertMaterial({ color: 0x475569 });
+      const mhLensMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      // Stone footing + brass/wood lookout binoculars stand
+      const mhBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.78, 0.32, 10), mhStoneDarkMat);
+      mhBase.position.set(0, 0.16, 0); mhLandmarkGroup.add(mhBase);
+      const mhStandPole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.16, 1.55, 8), postMat);
+      mhStandPole.position.set(0, 0.96, 0); mhLandmarkGroup.add(mhStandPole);
+      const mhPivotYoke = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.14, 0.22), brassMat);
+      mhPivotYoke.position.set(0, 1.72, 0); mhLandmarkGroup.add(mhPivotYoke);
+      // Twin binoculars barrels angled north toward the Giant Thunder Cloud & back-slope meadow!
+      const mhBinocHead = new THREE.Group();
+      mhBinocHead.position.set(0, 1.88, 0);
+      mhBinocHead.rotation.x = 0.08;
+      [-0.19, 0.19].forEach((bx) => {
+        const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.11, 1.05, 10), brassMat);
+        barrel.rotation.x = Math.PI / 2;
+        barrel.position.set(bx, 0, -0.15);
+        mhBinocHead.add(barrel);
+        const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.17, 0.14, 10), mhMetalMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.set(bx, 0, -0.66);
+        mhBinocHead.add(rim);
+        const lens = new THREE.Mesh(new THREE.CircleGeometry(0.14, 10), mhLensMat);
+        lens.rotation.y = Math.PI;
+        lens.position.set(bx, 0, -0.74);
+        mhBinocHead.add(lens);
+      });
+      const mhBridgeBar = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.12, 0.36), mhMetalMat);
+      mhBridgeBar.position.set(0, 0, -0.15); mhBinocHead.add(mhBridgeBar);
+      mhLandmarkGroup.add(mhBinocHead);
+      // Glowing golden ground ring right in front of the binoculars
       const mhRing = new THREE.Mesh(
-        new THREE.RingGeometry(2.15, 2.65, 28),
-        new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+        new THREE.RingGeometry(0.95, 1.32, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
       );
-      mhRing.rotation.x = -Math.PI / 2; mhRing.position.set(0, 0.08, 0); mhLandmarkGroup.add(mhRing);
-
-      // Expressive Floating Thunder Cloud Totem (brows + glowing eyes + zigzag lightning bolt!)
-      const mhCloudTotem = new THREE.Group();
+      mhRing.rotation.x = -Math.PI / 2; mhRing.position.set(0, 0.09, 0.65); mhLandmarkGroup.add(mhRing);
+      // Subtle floating binocular icon orb above stand
+      const mhCloudTotem = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.28, 0),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
       mhCloudTotem.position.set(0, 2.55, 0);
-      const mhCloudMat = new THREE.MeshLambertMaterial({ color: 0x4c1d95, emissive: 0x312e81, emissiveIntensity: 0.48 });
-      [[-0.72, 0, 0, 0.62], [0, 0.26, 0, 0.78], [0.72, 0, 0, 0.60], [-0.32, -0.14, 0.28, 0.54], [0.34, -0.12, 0.26, 0.54]].forEach(([cx, cy, cz, cr]) => {
-        const puff = new THREE.Mesh(new THREE.SphereGeometry(cr, 12, 10), mhCloudMat);
-        puff.position.set(cx, cy, cz); mhCloudTotem.add(puff);
-      });
-      const mhEyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
-      const mhBrowMat = new THREE.MeshLambertMaterial({ color: 0x1e1b4b });
-      [-0.26, 0.26].forEach((ex, ei) => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 8), mhEyeMat);
-        eye.position.set(ex, 0.08, 0.78); mhCloudTotem.add(eye);
-        const brow = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.08, 0.1), mhBrowMat);
-        brow.position.set(ex, 0.24, 0.80); brow.rotation.z = ei === 0 ? -0.32 : 0.32; mhCloudTotem.add(brow);
-      });
-      const mhBoltMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
-      const mhBoltUpper = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.52, 0.14), mhBoltMat);
-      mhBoltUpper.position.set(-0.08, -0.68, 0.12); mhBoltUpper.rotation.z = -0.38; mhCloudTotem.add(mhBoltUpper);
-      const mhBoltLower = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.68, 4), mhBoltMat);
-      mhBoltLower.rotation.x = Math.PI; mhBoltLower.rotation.z = 0.22;
-      mhBoltLower.position.set(0.08, -1.12, 0.12); mhCloudTotem.add(mhBoltLower);
       mhLandmarkGroup.add(mhCloudTotem);
       scene.add(mhLandmarkGroup);
+
+      // --- Unreachable Back-Slope Preposition Diorama (visible beyond the northern summit railing at z = -98..-110!) ---
+      (function buildBackSlopePrepositionPreview() {
+        const bsBaseZ = pkZ - 16.5; // z = -100.5 (safely beyond the walkable fence z = -91.2!)
+        // 1. Big Storybook Tree (left)
+        addWatercolorProp('wc_oak', pkX - 10.5, bsBaseZ - 1.0, 7.6, 8.4, -0.06);
+        // 2. Mossy Boulder Rock (center)
+        const rkX = pkX - 0.8, rkZ = bsBaseZ - 2.0, rkY = getTerrainY(rkX, rkZ);
+        const bsRock = new THREE.Mesh(new THREE.DodecahedronGeometry(2.1, 1), alpineRockMat);
+        bsRock.scale.set(1.25, 0.82, 1.1);
+        bsRock.position.set(rkX, rkY + 1.05, rkZ);
+        scene.add(bsRock);
+        const bsMoss = new THREE.Mesh(new THREE.SphereGeometry(1.15, 8, 6), alpineMossMat);
+        bsMoss.scale.set(1.2, 0.35, 1.0);
+        bsMoss.position.set(rkX + 0.3, rkY + 2.05, rkZ);
+        scene.add(bsMoss);
+        // 3. Open Wooden Crate Box (right)
+        const bxX = pkX + 9.2, bxZ = bsBaseZ - 1.5, bxY = getTerrainY(bxX, bxZ);
+        const bsBoxGrp = new THREE.Group();
+        bsBoxGrp.position.set(bxX, bxY + 1.1, bxZ);
+        bsBoxGrp.rotation.y = -0.25;
+        const crateMat = new THREE.MeshLambertMaterial({ color: 0xb67b3e });
+        const crateDarkMat = new THREE.MeshLambertMaterial({ color: 0x5c3615 });
+        const crateBody = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.0, 2.4), crateMat);
+        bsBoxGrp.add(crateBody);
+        const crateHole = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.9), crateDarkMat);
+        crateHole.rotation.x = -Math.PI / 2; crateHole.position.y = 1.02; bsBoxGrp.add(crateHole);
+        [[-1.3, 1.3, 0, 0, 0, 0.55], [1.3, 1.3, 0, 0, 0, -0.55]].forEach(([fx, fy, fz, rx, ry, rz]) => {
+          const flap = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.14, 2.3), plankMat);
+          flap.position.set(fx, fy, fz); flap.rotation.set(rx, ry, rz); bsBoxGrp.add(flap);
+        });
+        scene.add(bsBoxGrp);
+        // 4. Sparkling Little Pond (front-left of back slope)
+        const pdX = pkX - 7.0, pdZ = bsBaseZ + 4.8, pdY = getTerrainY(pdX, pdZ);
+        const bsPond = new THREE.Mesh(
+          new THREE.PlaneGeometry(6.8, 5.2),
+          new THREE.MeshBasicMaterial({ map: pondTex, transparent: true, alphaTest: 0.05, side: THREE.DoubleSide })
+        );
+        bsPond.rotation.x = -Math.PI / 2;
+        bsPond.position.set(pdX, pdY + 0.35, pdZ);
+        scene.add(bsPond);
+        // 5. Little Wooden Arch Bridge (front-right of back slope)
+        const brX = pkX + 4.5, brZ = bsBaseZ + 4.5, brY = getTerrainY(brX, brZ);
+        const bsBridgeGrp = new THREE.Group();
+        bsBridgeGrp.position.set(brX, brY + 0.35, brZ);
+        bsBridgeGrp.rotation.y = 0.2;
+        for (let bi = -3; bi <= 3; bi++) {
+          const pl = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.16, 2.4), plankMat);
+          pl.position.set(bi * 0.78, Math.cos((bi / 3.5) * Math.PI * 0.5) * 0.95, 0);
+          bsBridgeGrp.add(pl);
+        }
+        [-1.1, 1.1].forEach((rz) => {
+          const rl = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.14, 0.14), postMat);
+          rl.position.set(0, 1.35, rz); bsBridgeGrp.add(rl);
+        });
+        scene.add(bsBridgeGrp);
+      })();
 
       // Lush Alpine Mountain Trees (Pines & Oaks across the grand expanded northern mountain, keeping summit plaza & trail clear!)
       (function scatterMountainTrees() {
         let s = 4219;
         const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
         let placed = 0, tries = 0;
-        while (placed < 110 && tries < 1000) {
+        while (placed < 180 && tries < 1600) {
           tries++;
-          const mx = -82 + rnd() * 144;
-          const mz = -114 + rnd() * 82;
+          const mx = -98 + rnd() * 172;
+          const mz = -128 + rnd() * 98;
           if (getContinentDist(mx, mz) > 0.87) continue;
           if (Math.hypot(mx - pkX, mz - pkZ) < 10.5) continue;
+          // Keep the unreachable back-slope preposition diorama clear so you can see the tree/rock/box/pond/bridge!
+          if (mx > pkX - 15 && mx < pkX + 15 && mz < pkZ - 8 && mz > pkZ - 26) continue;
           if (Math.hypot(mx - deckX, mz - deckZ) < 7.5) continue;
           if (Math.abs(mx - getRiverCenterX(mz)) < 5.5) continue;
           if (mx > -10 && mx < 12 && mz > -50 && mz < -22) continue;
           // Keep winding trail from deck (-3,-52) to summit (-30,-84) clear
           if (mz < -50 && mz > -86 && Math.abs(mx - (-3 - ((-52 - mz) / 32) * 27)) < 4.5) continue;
           const my = getTerrainY(mx, mz);
-          if (my < 7.0 || my > 36.5) continue;
+          if (my < 6.5 || my > 41.5) continue;
           const isHigh = my > 20.0;
           const key = (isHigh || rnd() < 0.76) ? 'wc_pine' : 'wc_oak';
           const sc = isHigh ? (0.76 + rnd() * 0.32) : (0.95 + rnd() * 0.42);
@@ -30736,12 +30794,16 @@
       const nyudoTopMat  = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xf8fafc, emissiveIntensity: 0.22 });
       const nyudoBaseMat = new THREE.MeshLambertMaterial({ color: 0xdbeafe, emissive: 0xe0f2fe, emissiveIntensity: 0.14 });
       const nyudogumoClouds = [];
+      const giantStormTopMat  = new THREE.MeshLambertMaterial({ color: 0x3b2768, emissive: 0x24164a, emissiveIntensity: 0.45 });
+      const giantStormBaseMat = new THREE.MeshLambertMaterial({ color: 0x1e1538, emissive: 0x160e2c, emissiveIntensity: 0.35 });
+      let giantStormBolt = null;
       const nyudoSpecs = [
-        { x:  104, y: -2, z: -152, sc: 1.35, spd: 0.0045 },
-        { x: -128, y: -2, z: -148, sc: 1.25, spd: 0.0038 },
-        { x:  142, y:  5, z:   12, sc: 1.15, spd: 0.0042 },
-        { x:  -22, y: -6, z: -172, sc: 1.42, spd: 0.0035 },
-        { x:  112, y:  5, z:   84, sc: 1.05, spd: 0.0040 }
+        { x:  104, y: -2, z: -152, sc: 1.35, spd: 0.0045, isThunder: false },
+        { x: -128, y: -2, z: -148, sc: 1.25, spd: 0.0038, isThunder: false },
+        { x:  142, y:  5, z:   12, sc: 1.15, spd: 0.0042, isThunder: false },
+        // MASSIVE Giant Thunder Cloud looming in the distant northern sky right beyond the Grand Summit!
+        { x:  -30, y: 24, z: -156, sc: 1.68, spd: 0.0055, isThunder: true },
+        { x:  112, y:  5, z:   84, sc: 1.05, spd: 0.0040, isThunder: false }
       ];
       nyudoSpecs.forEach((sp, ni) => {
         const grp = new THREE.Group();
@@ -30756,15 +30818,39 @@
           [-1.5, 24.5, 0, 8.2, true], [2.5, 29.5, 0.5, 6.4, true], [-3.5, 27.0, -1, 5.8, true]
         ];
         puffs.forEach(([px, py, pz, r, isTop]) => {
-          const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), isTop ? nyudoTopMat : nyudoBaseMat);
+          const mat = sp.isThunder
+            ? (isTop ? giantStormTopMat : giantStormBaseMat)
+            : (isTop ? nyudoTopMat : nyudoBaseMat);
+          const m = new THREE.Mesh(new THREE.SphereGeometry(r, 10, 8), mat);
           m.position.set(px, py, pz);
           m.scale.set(1.12, 0.92, 1.05);
           grp.add(m);
         });
+        if (sp.isThunder) {
+          // Glowing menacing golden eyes + angry furrowed brows facing SOUTH toward the summit!
+          const gEyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+          const gBrowMat = new THREE.MeshBasicMaterial({ color: 0x0f0a1e });
+          [-4.8, 4.8].forEach((ex, ei) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(2.1, 10, 8), gEyeMat);
+            eye.scale.set(1.3, 0.85, 0.6);
+            eye.position.set(ex, 11.5, 11.8); grp.add(eye);
+            const brow = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.4, 1.2), gBrowMat);
+            brow.position.set(ex, 14.2, 12.2); brow.rotation.z = ei === 0 ? -0.34 : 0.34; grp.add(brow);
+          });
+          // Huge jagged golden lightning bolt hanging beneath the Giant Thunder Cloud!
+          giantStormBolt = new THREE.Group();
+          const boltMat = new THREE.MeshBasicMaterial({ color: 0xfde047 });
+          const b1 = new THREE.Mesh(new THREE.BoxGeometry(2.8, 9.5, 1.8), boltMat);
+          b1.position.set(-1.4, -3.5, 4.0); b1.rotation.z = -0.35; giantStormBolt.add(b1);
+          const b2 = new THREE.Mesh(new THREE.ConeGeometry(2.8, 11.0, 4), boltMat);
+          b2.rotation.x = Math.PI; b2.rotation.z = 0.22;
+          b2.position.set(1.4, -10.5, 4.0); giantStormBolt.add(b2);
+          grp.add(giantStormBolt);
+        }
         grp.scale.setScalar(sp.sc);
         grp.position.set(sp.x, sp.y, sp.z);
         scene.add(grp);
-        nyudogumoClouds.push({ group: grp, baseY: sp.y, baseX: sp.x, spd: sp.spd, ph: ni * 1.7 });
+        nyudogumoClouds.push({ group: grp, baseY: sp.y, baseX: sp.x, spd: sp.spd, ph: ni * 1.7, isThunder: sp.isThunder });
       });
 
       // Red Dragonflies (赤とんぼ) — slender vermilion body + 4 fluttering translucent wings
@@ -31392,7 +31478,7 @@
         { id: 'east_cape', x: 61.5, z: 9.0, icon: '⛺', en: 'A cozy camp by the water!', title: '⛺ 東のみさきキャンプ', body: 'みずべを ぬけたさきの キャンプ場だよ！もっと 南東へ すすむと、あたたかい おかが あるみたい…' },
         { id: 'campfire_hill', x: 80.5, z: 51.5, icon: '🔥', en: 'Warm campfire! Let\'s rest!', title: '🔥 たき火とハンモックのおか', body: '雲の海を 見わたせる あたたかい おかだよ！パチパチもえる たき火と ハンモックで ひとやすみしよう。' },
         { id: 'scarecrow', x: 35.5, z: 22.0, icon: '🌾', en: 'Hello, friendly scarecrow!', title: '🌾 東のひろばの かかしさん', body: 'むぎわらぼうしの やさしい かかしさん！風に ゆれながら、東のひろばと 川を 見まもっているよ。' },
-        { id: 'summit_flag', x: pkX - 3.6, z: pkZ - 2.4, icon: '🚩', en: 'I made it to the top!', title: '🚩 いちばん高い 山の頂上！', body: '島で いちばん高い 山のてっぺんに のぼりきったよ！となりの ⛈️かみなり雲モニュメントで「MONSTER HIDE & SEEK」が あそべるよ！' }
+        { id: 'summit_flag', x: pkX - 3.6, z: pkZ - 2.4, icon: '🚩', en: 'I made it to the top!', title: '🚩 いちばん高い 山の頂上！', body: '島で いちばん高い 山のてっぺんに のぼりきったよ！北の柵の 🔭見張り望遠鏡から 奥の巨大かみなり雲をのぞくと「MONSTER HIDE & SEEK」が あそべるよ！' }
       ];
       const discoveredSet = new Set();
 
@@ -31433,7 +31519,7 @@
           const dSum = Math.hypot(toX - pkX, toZ - pkZ);
           if (toZ < pkZ + 1.8 && dSum > 6.8 && dSum < 8.4) return false;
         }
-        if (Math.hypot(toX - mhSpotX, toZ - mhSpotZ) < 2.25) return false;
+        if (Math.hypot(toX - mhSpotX, toZ - mhSpotZ) < 1.25) return false;
         if (toX > -12.8 && toX < -4.8 && toZ > -5.6 && toZ < -1.0) return false; // Cottage
         if (toX > 10.8 && toX < 15.6 && toZ > 17.8 && toZ < 21.0) return false; // Pasture Animal Shelter Barn
         // Solid Pasture Wooden Fences (cannot jump over; enter/exit cleanly through the wide West Gate z=21.6..26.4!)
@@ -31862,7 +31948,7 @@
                 if (typeof openMonsterHideSeekGame === 'function') openMonsterHideSeekGame('easy');
                 return;
               } else {
-                show25DToast('⛈️ 頂上のモニュメントに もう少し近づいて タップしてみよう！');
+                show25DToast('🔭 北の柵にある 望遠鏡にもう少し近づいて タップしてみよう！');
               }
             }
           }
@@ -32019,14 +32105,14 @@
       (function buildMiniMapBase() {
         const W = mmBg.width, H = mmBg.height;
         const ctx = mmBg.getContext('2d');
-        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 122) / 236) * H];
+        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 132) / 246) * H];
         ctx.fillStyle = '#bae6fd'; ctx.fillRect(0, 0, W, H);
 
         // Render organic continent shape & biome colors directly from getContinentDist!
         const imgData = ctx.getImageData(0, 0, W, H);
         const d = imgData.data;
         for (let py = 0; py < H; py++) {
-          const wz = (py / H) * 236 - 122;
+          const wz = (py / H) * 246 - 132;
           for (let px = 0; px < W; px++) {
             const wx = (px / W) * 278 - 160;
             const cd = getContinentDist(wx, wz);
@@ -33398,7 +33484,7 @@
 
       function drawMiniMap() {
         const W = mmCanvas.width, H = mmCanvas.height;
-        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 122) / 236) * H];
+        const toM = (wx, wz) => [((wx + 160) / 278) * W, ((wz + 132) / 246) * H];
         mmCtx.drawImage(mmBg, 0, 0);
         SPOTS.forEach((sp) => {
           const [sx, sy] = toM(sp.x, sp.z);
@@ -34345,7 +34431,7 @@
           } else if (activeFarmTarget.kind === 'traveler_home') {
             btnFarmAct.textContent = '🪵 Play Pachinko! (木パチンコ)';
           } else if (activeFarmTarget.kind === 'monster_hide_seek') {
-            btnFarmAct.textContent = '⛈️ Play Hide & Seek! (かくれんぼであそぶ)';
+            btnFarmAct.textContent = '🔭 Look Out! Hide & Seek (かみなり雲を見張る)';
           } else {
             const st = activeFarmTarget.item.state;
             if (st === 'weeds') btnFarmAct.textContent = '🧹 Clear Weeds (くさかり)';
@@ -34797,9 +34883,13 @@
         });
         // Drift towering summer cumulonimbus clouds (入道雲) slowly across distant sky
         nyudogumoClouds.forEach((nc) => {
-          nc.group.position.x = nc.baseX + Math.sin(t * nc.spd + nc.ph) * 10.0;
-          nc.group.position.y = nc.baseY + Math.sin(t * 0.18 + nc.ph) * 0.65;
+          nc.group.position.x = nc.baseX + Math.sin(t * nc.spd + nc.ph) * (nc.isThunder ? 6.5 : 10.0);
+          nc.group.position.y = nc.baseY + Math.sin(t * (nc.isThunder ? 0.55 : 0.18) + nc.ph) * (nc.isThunder ? 1.4 : 0.65);
         });
+        if (giantStormBolt) {
+          const flashCycle = (t * 0.45) % 6.0;
+          giantStormBolt.visible = (flashCycle < 0.35) || (flashCycle > 0.55 && flashCycle < 0.78);
+        }
         // Glide & hover Red Dragonflies (赤とんぼ) — active in Morning, peak in Golden Sunset, resting at Night
         dragonflies.forEach((df) => {
           const showDf = (timeIdx === 1) || (timeIdx === 0 && !df.sunsetOnly);
@@ -36532,7 +36622,7 @@
           x: pickedPts[idx].x,
           y: pickedPts[idx].y,
           val,
-          digReq: val === 50 ? 86 : (val === 20 ? 44 : 12), // in 60fps ticks (~1.45s / ~0.75s / ~0.2s)
+          digReq: val === 50 ? 180 : (val === 20 ? 120 : 60), // in 60fps ticks (3.0s / 2.0s / 1.0s)
           digProg: 0,
           collected: false,
           digSfxTick: 0
