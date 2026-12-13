@@ -4526,6 +4526,7 @@
             <p id="farm-reveal-desc" class="text-xs font-bold text-slate-600 leading-snug"></p>
           </div>
           <div id="farm-reveal-quiz-result" class="hidden relative z-10 rounded-2xl px-3 py-2 bg-gradient-to-r from-indigo-50 via-sky-50 to-amber-50 border border-sky-200 text-left space-y-1"></div>
+          <div id="farm-reveal-recipe-hint" class="hidden relative z-10 rounded-2xl px-3 py-2 bg-gradient-to-r from-amber-50 via-yellow-50 to-orange-50 border-2 border-amber-300 text-left space-y-0.5 shadow-sm"></div>
           <div id="farm-reveal-stage-unlock" class="hidden relative z-10 rounded-2xl p-3 bg-gradient-to-br from-amber-100 via-yellow-50 to-rose-100 border-2 border-amber-400 shadow-md text-center space-y-1.5 pop-in"></div>
           <button id="btn-farm-cook-reveal-ok" type="button" class="relative z-10 w-full py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-black text-sm shadow-md border-b-[3px] border-emerald-700 active:translate-y-[1px] transition">
             🍽️ やったね！トレイへ入れる
@@ -19985,13 +19986,13 @@
         { id: 'rice',     icon: '🌾', name: 'Rice',     days: 3, minStamps: 0,  flavor: 'ふっくら',           kind: 'grain',   color: '#EAB308', accent: '#FEF08A' },
         { id: 'wheat',    icon: '🥖', name: 'Wheat',    days: 3, minStamps: 0,  flavor: 'もちもち',           kind: 'grain',   color: '#D97706', accent: '#FDE68A' },
         { id: 'carrot',   icon: '🥕', name: 'Carrot',   days: 3, minStamps: 0,  flavor: 'あまうま',           kind: 'root',    color: '#EA580C', accent: '#FDBA74' },
-        { id: 'garlic',   icon: '🧄', name: 'Garlic',   days: 4, minStamps: 0,  stage: 2, flavor: 'スタミナ',           kind: 'root',    color: '#E7DCC8', accent: '#FFFDF7' },
-        { id: 'chili',    icon: '🌶️', name: 'Chili',    days: 4, minStamps: 0,  stage: 2, flavor: 'ピリから',           kind: 'bush',    color: '#DC2626', accent: '#FCA5A5' },
+        { id: 'garlic',   icon: '🧄', name: 'Garlic',   days: 4, minStamps: 0,  stage: 2, countryStamps: 2, flavor: 'スタミナ',           kind: 'root',    color: '#E7DCC8', accent: '#FFFDF7' },
+        { id: 'chili',    icon: '🌶️', name: 'Chili',    days: 4, minStamps: 0,  stage: 2, countryStamps: 2, flavor: 'ピリから',           kind: 'bush',    color: '#DC2626', accent: '#FCA5A5' },
         { id: 'soybean',  icon: '🫘', name: 'Soybean',  days: 5, minStamps: 0,  flavor: 'こくうま',           kind: 'bush',    color: '#84CC16', accent: '#D9F99D' },
-        { id: 'bamboo',   icon: '🎋', name: 'Bamboo',   days: 6, minStamps: 0,  stage: 2, flavor: 'コリコリ',           kind: 'shoot',   color: '#65A30D', accent: '#D9F99D' },
-        { id: 'mango',    icon: '🥭', name: 'Mango',    days: 7, minStamps: 0,  stage: 2, flavor: 'トロピカル',         kind: 'bush',    color: '#F59E0B', accent: '#FB7185' },
-        { id: 'lime',     icon: '🍋', name: 'Lime',     days: 3, minStamps: 0,  stage: 2, flavor: 'さわやか',           kind: 'bush',    color: '#84CC16', accent: '#ECFCCB' },
-        { id: 'coconut',    icon: '🥥', name: 'Coconut',    days: 8, minStamps: 0,  stage: 2, flavor: 'まろやか',           kind: 'bush',    color: '#78350F', accent: '#D6B18B' },
+        { id: 'bamboo',   icon: '🎋', name: 'Bamboo',   days: 6, minStamps: 0,  stage: 2, countryStamps: 4, flavor: 'コリコリ',           kind: 'shoot',   color: '#65A30D', accent: '#D9F99D' },
+        { id: 'mango',    icon: '🥭', name: 'Mango',    days: 7, minStamps: 0,  stage: 2, countryStamps: 6, flavor: 'トロピカル',         kind: 'bush',    color: '#F59E0B', accent: '#FB7185' },
+        { id: 'lime',     icon: '🍋', name: 'Lime',     days: 3, minStamps: 0,  stage: 2, countryStamps: 7, flavor: 'さわやか',           kind: 'bush',    color: '#84CC16', accent: '#ECFCCB' },
+        { id: 'coconut',    icon: '🥥', name: 'Coconut',    days: 8, minStamps: 0,  stage: 2, countryStamps: 6, flavor: 'まろやか',           kind: 'bush',    color: '#78350F', accent: '#D6B18B' },
         // === Recipe-Book Completion Reward Seeds (1 recipe = 1 new seed!) ===
         { id: 'tomato',     icon: '🍅', name: 'Tomato',     days: 3, minStamps: 0,  flavor: 'ジューシー',         kind: 'bush',    color: '#EF4444', accent: '#FECACA', unlockRecipeId: 'miso_onigiri' },
         { id: 'potato',     icon: '🥔', name: 'Potato',     days: 3, minStamps: 0,  flavor: 'ホクホク',           kind: 'root',    color: '#B45309', accent: '#FDE68A', unlockRecipeId: 'carrot_bread' },
@@ -20137,12 +20138,12 @@
         { id: 'veggie_soup',  rewardCropId: 'strawberry', icon: '🥣', name: 'やさしい野菜スープ',       enName: 'Veggie Soup',       desc: 'お野菜の甘みたっぷり ほっこり汁！',         ingredients: ['negi', 'cabbage'],           stage: 1, minStamps: 0 },
         { id: 'carrot_rice',  rewardCropId: 'corn',       icon: '🍚', name: 'いろどりキャロットライス', enName: 'Carrot Rice',       desc: 'きれいなオレンジ色の やさしいごはん！',     ingredients: ['rice', 'carrot'],            stage: 1, minStamps: 0 },
         // === Island Fruit & Bamboo Recipes (Immediately cookable!) ===
-        { id: 'bamboo_rice',     icon: '🍚', name: 'たけのこごはん',                  enName: 'Bamboo Rice',       desc: '春の香りたっぷり ほっこりごはん！',         ingredients: ['rice', 'bamboo'],            stage: 2, minStamps: 0 },
-        { id: 'bamboo_stirfry',  icon: '🥡', name: 'シャキッとちゅうか炒め',          enName: 'Veggie Stir-Fry',   desc: 'コリコリ食感が楽しい 中華の定番！',         ingredients: ['bamboo', 'cabbage', 'carrot'], stage: 2, minStamps: 0 },
-        { id: 'mango_rice',      icon: '🥭', name: 'マンゴーもちごはん',              enName: 'Mango Sticky Rice', desc: '甘くてふしぎな南国ごはん！',                ingredients: ['mango', 'rice'],             stage: 2, minStamps: 0 },
-        { id: 'mango_tart',      icon: '🥧', name: 'とろけるマンゴータルト',          enName: 'Mango Tart',        desc: 'こんがり生地にとろ〜りマンゴー！',          ingredients: ['mango', 'wheat'],            stage: 2, minStamps: 0 },
-        { id: 'mango_lime',      icon: '🍧', name: 'さわやかマンゴーシャーベット',    enName: 'Mango Sorbet',      desc: 'ライムが香る ひんやりトロピカル！',         ingredients: ['mango', 'lime'],             stage: 2, minStamps: 0 },
-        { id: 'coconut_curry',   icon: '🥥', name: '南国ココナッツカレー',         enName: 'Coconut Curry',     desc: 'まろやかで香りゆたかな南国カレー！',        ingredients: ['rice', 'coconut', 'chili'],  stage: 2, minStamps: 0 },
+        { id: 'bamboo_rice',     icon: '🍚', name: 'たけのこごはん',                  enName: 'Bamboo Rice',       desc: '春の香りたっぷり ほっこりごはん！',         ingredients: ['rice', 'bamboo'],            stage: 1, minStamps: 0 },
+        { id: 'bamboo_stirfry',  icon: '🥡', name: 'シャキッとちゅうか炒め',          enName: 'Veggie Stir-Fry',   desc: 'コリコリ食感が楽しい 中華の定番！',         ingredients: ['bamboo', 'cabbage', 'carrot'], stage: 1, minStamps: 0 },
+        { id: 'mango_rice',      icon: '🥭', name: 'マンゴーもちごはん',              enName: 'Mango Sticky Rice', desc: '甘くてふしぎな南国ごはん！',                ingredients: ['mango', 'rice'],             stage: 1, minStamps: 0 },
+        { id: 'mango_tart',      icon: '🥧', name: 'とろけるマンゴータルト',          enName: 'Mango Tart',        desc: 'こんがり生地にとろ〜りマンゴー！',          ingredients: ['mango', 'wheat'],            stage: 1, minStamps: 0 },
+        { id: 'mango_lime',      icon: '🍧', name: 'さわやかマンゴーシャーベット',    enName: 'Mango Sorbet',      desc: 'ライムが香る ひんやりトロピカル！',         ingredients: ['mango', 'lime'],             stage: 1, minStamps: 0 },
+        { id: 'coconut_curry',   icon: '🥥', name: '南国ココナッツカレー',         enName: 'Coconut Curry',     desc: 'まろやかで香りゆたかな南国カレー！',        ingredients: ['rice', 'coconut', 'chili'],  stage: 1, minStamps: 0 },
         // === Stage 2: Unlocked when all 4 Stage-1 recipes are discovered! ===
         { id: 'mapo_tofu', rewardCropId: 'banana',       icon: '🥘', name: '🇨🇳 ピリからマーボーどうふ', enName: 'Mapo Tofu',     desc: 'ごはんがすすむ 本格ちゅうか！',       ingredients: ['soybean', 'negi', 'chili'],           stage: 2, minStamps: 0 },
         { id: 'kimchi', rewardCropId: 'pumpkin',          icon: '🌶️', name: '🇰🇷 ピリからキムチ',       enName: 'Spicy Kimchi',    desc: '韓国のシャキシャキ ピリ辛つけもの！', ingredients: ['cabbage', 'chili', 'garlic'],         stage: 2, minStamps: 0 },
@@ -20787,6 +20788,7 @@
         const fs = getFarmState();
         const found = Array.isArray(fs.discoveredRecipes) ? fs.discoveredRecipes : [];
         const boughtRare = Array.isArray(fs.boughtRareSeeds) ? fs.boughtRareSeeds : [];
+        const stampCount = (appState && Array.isArray(appState.stamps)) ? appState.stamps.length : 0;
         return FARM_CROPS.filter((c) => {
           if (c.shopPrice) return boughtRare.includes(c.id);
           if (c.unlockRecipeId) {
@@ -20795,6 +20797,7 @@
             if (c.id === 'corn' && found.includes('onion_rice')) return true;
             return false;
           }
+          if (typeof c.countryStamps === 'number' && stampCount >= c.countryStamps) return true;
           return (c.stage || 1) <= stage;
         });
       }
@@ -25666,13 +25669,122 @@
         if ($('modal-farm-cook-reveal')) $('modal-farm-cook-reveal').classList.add('hidden');
       }
 
-      function evaluateFreeCookAlchemy(usedIds) {
+      const FARM_ING_JA_NAMES = {
+        negi: 'たまねぎ',
+        cabbage: 'キャベツ',
+        rice: 'ごはん',
+        wheat: '小麦',
+        carrot: 'にんじん',
+        garlic: 'にんにく',
+        chili: 'とうがらし',
+        soybean: '大豆',
+        bamboo: 'たけのこ',
+        mango: 'マンゴー',
+        lime: 'ライム',
+        coconut: 'ココナッツ',
+        tomato: 'トマト',
+        potato: 'じゃがいも',
+        strawberry: 'いちご',
+        corn: 'コーン',
+        banana: 'バナナ',
+        pumpkin: 'かぼちゃ',
+        watermelon: 'すいか',
+        cacao: 'チョコ',
+        crown_melon: 'メロン',
+        gold_pine: 'パイン',
+        shine_muscat: 'ぶどう',
+        starfruit: 'スターフルーツ',
+        apple: 'りんご',
+        orange: 'オレンジ',
+        peach: 'もも',
+        cherry: 'さくらんぼ',
+        egg: 'たまご',
+        milk: 'ミルク',
+        meat: 'お肉',
+        forest_mushroom: 'きのこ'
+      };
+
+      function getFarmIngredientJaName(id) {
+        if (FARM_ING_JA_NAMES[id]) return FARM_ING_JA_NAMES[id];
+        const it = getFarmIngredientById(id);
+        if (!it) return String(id || '食材');
+        return it.jpName || it.name || String(id);
+      }
+
+      function stripRecipeTitlePrefix(name) {
+        return String(name || '')
+          .replace(/^(?:🌟|🇯🇵|🇨🇳|🇰🇷|🇮🇳|🇵🇭|🇻🇳|🇹🇭)\s*/gu, '')
+          .trim();
+      }
+
+      function findArrangedBaseRecipe(usedIds, discoveredRecipes) {
+        if (!Array.isArray(usedIds) || usedIds.length < 3) return null;
+        const usedCounts = {};
+        usedIds.forEach((id) => { usedCounts[id] = (usedCounts[id] || 0) + 1; });
+
+        const candidates = [];
+        for (let i = 0; i < FARM_RECIPES.length; i++) {
+          const r = FARM_RECIPES[i];
+          if (!r || !Array.isArray(r.ingredients) || r.ingredients.length >= usedIds.length) continue;
+          const reqCounts = {};
+          r.ingredients.forEach((id) => { reqCounts[id] = (reqCounts[id] || 0) + 1; });
+          let ok = true;
+          const reqKeys = Object.keys(reqCounts);
+          for (let k = 0; k < reqKeys.length; k++) {
+            const key = reqKeys[k];
+            if ((usedCounts[key] || 0) < reqCounts[key]) {
+              ok = false;
+              break;
+            }
+          }
+          if (!ok) continue;
+          // Build exact extraIds via multiset subtraction
+          const rem = { ...usedCounts };
+          r.ingredients.forEach((id) => { rem[id] = (rem[id] || 0) - 1; });
+          const extraIds = [];
+          usedIds.forEach((id) => {
+            if ((rem[id] || 0) > 0) {
+              extraIds.push(id);
+              rem[id] -= 1;
+            }
+          });
+          candidates.push({ recipe: r, extraIds });
+        }
+        if (candidates.length === 0) return null;
+
+        const discSet = new Set(Array.isArray(discoveredRecipes) ? discoveredRecipes : []);
+        candidates.sort((a, b) => {
+          // 1. Prefer closer base recipe (more matched ingredients)
+          if (b.recipe.ingredients.length !== a.recipe.ingredients.length) {
+            return b.recipe.ingredients.length - a.recipe.ingredients.length;
+          }
+          // 2. Prefer official non-secret recipes so the base dish is recognizable
+          const aSec = a.recipe.secret ? 1 : 0;
+          const bSec = b.recipe.secret ? 1 : 0;
+          if (aSec !== bSec) return aSec - bSec;
+          // 3. Prefer undiscovered normal recipe (gives helpful hint!) or lower stage
+          const aStage = a.recipe.stage || 9;
+          const bStage = b.recipe.stage || 9;
+          if (aStage !== bStage) return aStage - bStage;
+          const aDisc = discSet.has(a.recipe.id) ? 1 : 0;
+          const bDisc = discSet.has(b.recipe.id) ? 1 : 0;
+          return aDisc - bDisc;
+        });
+        return candidates[0];
+      }
+
+      function evaluateFreeCookAlchemy(usedIds, discoveredRecipes) {
         const has = (id) => usedIds.includes(id);
+        const hasAny = (arr) => arr.some((id) => usedIds.includes(id));
         const hasFish = usedIds.some((id) => String(id).startsWith('fish_'));
         const sweetFruits = ['mango', 'apple', 'orange', 'peach', 'cherry', 'strawberry', 'banana', 'watermelon', 'crown_melon', 'gold_pine', 'shine_muscat', 'starfruit'];
-        const hasSweetFruit = usedIds.some((id) => sweetFruits.includes(id));
+        const strongSweetFruits = ['strawberry', 'banana', 'watermelon', 'peach', 'cherry', 'crown_melon', 'shine_muscat', 'starfruit'];
+        const savoryVeggies = ['negi', 'cabbage', 'carrot', 'soybean', 'bamboo', 'tomato', 'potato', 'corn', 'pumpkin', 'forest_mushroom'];
+        const hasSweetFruit = hasAny(sweetFruits);
+        const hasStrongSweet = hasAny(strongSweetFruits);
         const luxuryIds = ['crown_melon', 'gold_pine', 'shine_muscat', 'starfruit', 'fish_tuna', 'meat'];
-        const hasLuxury = usedIds.some((id) => luxuryIds.includes(id));
+        const hasLuxury = hasAny(luxuryIds);
+        const isCurryStyle = has('chili') && (has('rice') || has('meat') || has('coconut'));
 
         // 1. Hidden Miracle Combos (Unexpectedly Delicious!)
         if (has('milk') && has('chili')) {
@@ -25693,7 +25805,7 @@
             desc: 'なんと！カカオがお肉の隠し味になって、レストラン級の濃厚ソースに大化けしたよ！'
           };
         }
-        if (has('strawberry') && has('cabbage')) {
+        if (has('strawberry') && has('cabbage') && !hasFish && !has('garlic') && !has('negi')) {
           return {
             outcome: 'miracle', isDarkMatter: false, hearts: 15,
             badge: '🌟 まさかの大化け！',
@@ -25712,7 +25824,7 @@
           };
         }
 
-        // 2. Landmine Combos (Unexpectedly Disastrous Dark Matter!)
+        // 2. Funny Clash Combos ONLY (No random unfair Dark Matter!)
         if (has('egg') && (has('lime') || has('orange'))) {
           return {
             outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
@@ -25740,11 +25852,88 @@
             desc: 'ボフッ！キャベツとバナナが禁断の化学反応！見たこともない緑色のダークマターに…！'
           };
         }
+        if (hasFish && (has('cacao') || hasSweetFruit)) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: '海とスイーツの大げんか・ダークマター',
+            desc: 'ボフッ！お魚と甘いスイーツが鍋の中で大げんか！あやしく光る謎の物体ができちゃった…！'
+          };
+        }
+        if ((has('negi') || has('garlic')) && (has('cacao') || hasStrongSweet)) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: 'あまから迷子・ダークマター',
+            desc: 'ボフッ！たまねぎ・にんにくと甘いスイーツがぶつかって、紫のケムリがもくもく…！'
+          };
+        }
+        if (has('cacao') && !isCurryStyle && hasAny(['soybean', 'cabbage', 'bamboo', 'tomato'])) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: 'カカオ大暴走・ダークマター',
+            desc: 'ボフッ！チョコとおかず野菜が鍋で大暴走！びっくりのダークマターが誕生…！'
+          };
+        }
+        if (has('chili') && !isCurryStyle && hasStrongSweet) {
+          return {
+            outcome: 'dark_matter', isDarkMatter: true, hearts: -3,
+            badge: '💀 ゲキマズ・ダークマター',
+            icon: '💀',
+            name: '激辛スイーツ・ダークマター',
+            desc: 'ボフッ！ピリ辛とうがらしと甘いフルーツが合体して、火をふきそうなダークマターに…！'
+          };
+        }
 
-        // 3. Probability Fluctuation (Surprise Alchemy!)
+        // 3. Plus-One Arranged Dish (Base Recipe + Compatible Extra Ingredient(s)!)
+        const arrangedBase = findArrangedBaseRecipe(usedIds, discoveredRecipes);
+        if (arrangedBase) {
+          const base = arrangedBase.recipe;
+          const extraIds = arrangedBase.extraIds;
+          const uniqueExtras = [...new Set(extraIds)];
+          const extraJaList = uniqueExtras.map((id) => getFarmIngredientJaName(id));
+          const extraJaText = extraJaList.join('＆');
+          const baseClean = stripRecipeTitlePrefix(base.name);
+          const isDoubleSame = uniqueExtras.every((id) => base.ingredients.includes(id));
+          const arrangedName = isDoubleSame
+            ? `${extraJaText}たっぷり 特製${baseClean}`
+            : `${extraJaText}入り 特製${baseClean}`;
+          const hearts = Math.min(8, 4 + extraIds.length);
+          const discSet = new Set(Array.isArray(discoveredRecipes) ? discoveredRecipes : []);
+          let recipeHint = null;
+          if (!discSet.has(base.id)) {
+            const baseIngLabels = base.ingredients.map((id) => {
+              const it = getFarmIngredientById(id);
+              return `${it ? it.icon : '🍽️'} ${it ? it.name : id}`;
+            });
+            recipeHint = {
+              baseId: base.id,
+              count: base.ingredients.length,
+              ingredientsText: baseIngLabels.join(' ＋ '),
+              isSecret: Boolean(base.secret)
+            };
+          }
+          return {
+            outcome: 'arranged',
+            isDarkMatter: false,
+            hearts,
+            badge: '👨‍🍳 特製アレンジ大成功！',
+            icon: base.icon,
+            name: arrangedName,
+            desc: isDoubleSame
+              ? `『${baseClean}』に${extraJaText}をたっぷり増量！うまみ倍増の特製アレンジだよ！`
+              : `『${baseClean}』に${extraJaText}をちょい足し！センスばつぐんの特製アレンジ料理ができたよ！`,
+            recipeHint
+          };
+        }
+
+        // 4. Delicious Original Dish (with exciting Miracle bonus chance, ZERO unfair failures!)
         const r = Math.random();
-        const miracleChance = (usedIds.length >= 4 || hasLuxury) ? 0.30 : 0.20;
-        const failChance = hasLuxury ? 0.15 : 0.25;
+        const miracleChance = (usedIds.length >= 4 || hasLuxury) ? 0.25 : 0.15;
         const orig = buildOriginalFarmDish(usedIds);
 
         if (r < miracleChance) {
@@ -25756,119 +25945,125 @@
             desc: 'えっ、この組み合わせがこんなに美味しいの！？天才シェフ誕生のミラクル料理だよ！'
           };
         }
-        if (r < miracleChance + failChance) {
-          return {
-            outcome: 'dark_matter', isDarkMatter: true, hearts: -2,
-            badge: '💀 ゲキマズ・ダークマター',
-            icon: '💀',
-            name: 'なぞのダークマター',
-            desc: 'ボフッ！鍋から紫のケムリがもくもく…！不思議なにおいのダークマターができちゃった！'
-          };
-        }
+        const origHearts = Math.min(7, 3 + Math.max(1, usedIds.length - 1));
         return {
-          outcome: 'original', isDarkMatter: false, hearts: 4,
-          badge: '🙂 アレンジ料理',
+          outcome: 'original', isDarkMatter: false, hearts: origHearts,
+          badge: '👨‍🍳 シェフ特製オリジナル！',
           icon: orig.icon,
           name: orig.name,
-          desc: orig.desc || 'レシピにはないけど、まあまあ食べられるアレンジ料理ができたよ！'
+          desc: orig.desc || 'ナイスひらめき！素材のうまみが広がるオリジナル料理ができたよ！'
         };
       }
 
       function buildOriginalFarmDish(usedIds) {
         const has = (id) => usedIds.includes(id);
+        const hasAny = (arr) => arr.some((id) => usedIds.includes(id));
         const items = usedIds.map((id) => getFarmIngredientById(id)).filter(Boolean);
-        const pickOther = (excludeIds) => {
+        const pickOtherJa = (excludeIds) => {
           const other = items.find((it) => !excludeIds.includes(it.id));
-          return other ? other.name : (items[0] ? items[0].name : 'Farm');
+          return other ? getFarmIngredientJaName(other.id) : (items[0] ? getFarmIngredientJaName(items[0].id) : 'お野菜');
         };
-        const first = items[0] ? items[0].name : 'Farm';
-        const second = items[1] ? items[1].name : 'Veggie';
+        const firstJa = items[0] ? getFarmIngredientJaName(items[0].id) : 'お野菜';
+        const secondJa = items[1] ? getFarmIngredientJaName(items[1].id) : firstJa;
         const hash = usedIds.join('').split('').reduce((a, ch) => a + ch.charCodeAt(0), 0);
+        const fishItem = items.find((it) => String(it.id).startsWith('fish_'));
+        const sweetIds = ['strawberry', 'banana', 'watermelon', 'peach', 'cherry', 'apple', 'orange', 'mango', 'crown_melon', 'gold_pine', 'shine_muscat', 'starfruit', 'cacao'];
 
-        if (has('apple') && has('wheat')) {
-          return { icon: '🥧', name: 'Apple さくさくミニパイ', desc: '甘ずっぱいりんごが香る 焼きたてパイ！' };
+        if (has('cacao') && (has('milk') || has('wheat') || hasAny(sweetIds.filter((x) => x !== 'cacao')))) {
+          const sub = pickOtherJa(['cacao']);
+          return { icon: '🍫', name: `${sub}＆チョコの特製スイーツ`, desc: 'カカオの甘い香りがひろがる ごほうびデザート！' };
         }
-        if (has('apple') && has('milk')) {
-          return { icon: '🍨', name: 'Apple & Milk ふわとろスイーツ', desc: 'りんごの甘みとミルクの 特製デザート！' };
+        if (has('milk') && hasAny(sweetIds)) {
+          const fruit = pickOtherJa(['milk']);
+          return { icon: '🍨', name: `${fruit}の特製ミルクパフェ`, desc: 'まろやかミルクとフルーツの とろける特製スイーツ！' };
         }
-        if (has('apple')) {
-          const sub = pickOther(['apple']);
-          return { icon: '🥗', name: `Apple & ${sub} シャキッとサラダ`, desc: 'りんごの甘ずっぱさが楽しい カラフルごちそう！' };
+        if (has('wheat') && hasAny(sweetIds)) {
+          const fruit = pickOtherJa(['wheat']);
+          return { icon: '🍰', name: `${fruit}のこんがり特製タルト`, desc: 'サクッと焼きたて！甘くてしあわせな特製スイーツ！' };
         }
-        if (has('milk') && (has('mango') || has('coconut') || has('lime'))) {
-          const fruit = pickOther(['milk']);
-          return { icon: '🍨', name: `Milk & ${fruit} パフェ`, desc: 'まろやかでひんやり 特製スイーツ！' };
+        if (usedIds.every((id) => sweetIds.includes(id) || id === 'lime' || id === 'coconut' || id === 'milk')) {
+          return { icon: '🍧', name: `${firstJa}＆${secondJa}のキラキラパフェ`, desc: 'フルーツの甘みたっぷり！元気が出る特製デザート！' };
         }
-        if (has('mango')) {
-          const sub = pickOther(['mango']);
-          return { icon: '🥭', name: `Mango & ${sub} 南国プレート`, desc: 'マンゴーの甘い香りが広がる トロピカル料理！' };
+        if (fishItem && has('rice')) {
+          const fJa = getFarmIngredientJaName(fishItem.id);
+          return { icon: '🍚', name: `${fJa}のぜいたく海鮮丼`, desc: '海のうまみたっぷり！ほかほかごちそう丼！' };
         }
-        if (has('lime')) {
-          const sub = pickOther(['lime']);
-          return { icon: '🍋', name: `Lime & ${sub} さわやかマリネ`, desc: 'ライムをキュッとしぼった さっぱりごちそう！' };
+        if (fishItem && has('wheat')) {
+          const fJa = getFarmIngredientJaName(fishItem.id);
+          return { icon: '🍝', name: `${fJa}の特製シーフードパスタ`, desc: '海の香りがふわっと広がる シェフ特製パスタ！' };
         }
-        if (has('coconut')) {
-          const sub = pickOther(['coconut']);
-          return { icon: '🥥', name: `Coconut & ${sub} まろやか煮こみ`, desc: 'ココナッツのコクがたまらない 南国シチュー！' };
+        if (fishItem) {
+          const fJa = getFarmIngredientJaName(fishItem.id);
+          const sub = pickOtherJa([fishItem.id]);
+          return { icon: '🐟', name: `${fJa}と${sub}のこんがりグリル`, desc: '外は香ばしく中はふわっ！海のめぐみプレート！' };
         }
         if (has('meat') && has('rice')) {
-          const sub = pickOther(['meat', 'rice']);
-          return { icon: '🍚', name: `Meat & ${sub} スタミナ丼`, desc: 'ボリューム満点の まきば特製どんぶり！' };
+          const sub = pickOtherJa(['meat', 'rice']);
+          return { icon: '🍚', name: `お肉と${sub}のスタミナ丼`, desc: 'ボリューム満点！おなかいっぱい特製どんぶり！' };
         }
         if (has('meat') && has('wheat')) {
-          return { icon: '🥙', name: `Meat たっぷり手づくりサンド`, desc: 'もちもちパンの ごちそうサンド！' };
+          const sub = pickOtherJa(['meat', 'wheat']);
+          return { icon: '🥙', name: `お肉と${sub}の手づくりサンド`, desc: 'もちもちパンにジューシーお肉の ごちそうサンド！' };
         }
         if (has('meat') && has('milk')) {
-          const sub = pickOther(['meat', 'milk']);
-          return { icon: '🍲', name: `Meat & ${sub} クリームシチュー`, desc: 'とろとろあったか 特製シチュー！' };
+          const sub = pickOtherJa(['meat', 'milk']);
+          return { icon: '🍲', name: `お肉と${sub}のクリームシチュー`, desc: 'とろとろあったか！コクたっぷりの特製シチュー！' };
         }
         if (has('meat')) {
-          const sub = pickOther(['meat']);
+          const sub = pickOtherJa(['meat']);
           const variants = [
-            { icon: '🥘', name: `Meat & ${sub} じゅわっと炒め`, desc: '香ばしく焼きあげた ジューシーな一皿！' },
-            { icon: '🍖', name: `Meat & ${sub} こんがりグリル`, desc: 'こんがり焼き目がおいしそうな ごちそう！' }
+            { icon: '🥘', name: `お肉と${sub}のじゅわっと炒め`, desc: '香ばしく焼きあげた ジューシーな一皿！' },
+            { icon: '🍖', name: `お肉と${sub}のこんがりグリル`, desc: 'こんがり焼き目がおいしそうな ごちそうプレート！' }
           ];
           return variants[hash % variants.length];
         }
         if (has('egg') && has('rice')) {
-          const sub = pickOther(['egg', 'rice']);
-          return { icon: '🍚', name: `Egg & ${sub} ふわとろ丼`, desc: 'ふわふわ食感の やさしいどんぶり！' };
+          const sub = pickOtherJa(['egg', 'rice']);
+          return { icon: '🍳', name: `たまごと${sub}のふわとろチャーハン`, desc: 'ふわふわ卵と具材が香ばしい 特製ごはん！' };
         }
         if (has('egg')) {
-          const sub = pickOther(['egg']);
-          return { icon: '🍳', name: `Egg & ${sub} オムレツ`, desc: 'ふわふわほっぺが落ちる オムレツ！' };
+          const sub = pickOtherJa(['egg']);
+          return { icon: '🍳', name: `${sub}たっぷり ふわふわオムレツ`, desc: 'ほっぺが落ちる！やさしい味の特製オムレツ！' };
+        }
+        if (has('tomato') && has('wheat')) {
+          const sub = pickOtherJa(['tomato', 'wheat']);
+          return { icon: '🍝', name: `${sub}入り 濃厚トマトパスタ`, desc: 'ジューシートマトがからむ 特製パスタ！' };
+        }
+        if (has('tomato') && has('rice')) {
+          const sub = pickOtherJa(['tomato', 'rice']);
+          return { icon: '🍛', name: `${sub}とトマトの彩りリゾット`, desc: 'トマトのうまみがしみこむ おしゃれな特製リゾット！' };
         }
         if (has('milk')) {
-          const sub = pickOther(['milk']);
-          return { icon: '🍲', name: `Milk & ${sub} ポタージュ`, desc: 'まろやかでやさしい あったかスープ！' };
+          const sub = pickOtherJa(['milk']);
+          return { icon: '🍲', name: `${sub}のまろやかポタージュ`, desc: 'とろ〜りやさしい！心までぽかぽかの特製スープ！' };
         }
         if (has('rice')) {
-          const sub = pickOther(['rice']);
+          const sub = pickOtherJa(['rice']);
           const variants = [
-            { icon: '🍙', name: `${sub} ほかほかおむすび`, desc: 'ふっくらむすんだ 手づくりおにぎり！' },
-            { icon: '🍚', name: `${sub} いろどりまぜごはん`, desc: '素材のうまみが広がる まぜごはん！' }
+            { icon: '🍚', name: `${sub}たっぷり 彩り野菜ピラフ`, desc: 'お野菜の甘みがしみこんだ ほかほか特製ピラフ！' },
+            { icon: '🍚', name: `${sub}のほっこり炊きこみごはん`, desc: '素材のうまみがぎゅっとつまった 特製まぜごはん！' }
           ];
           return variants[hash % variants.length];
         }
         if (has('wheat')) {
-          const sub = pickOther(['wheat']);
+          const sub = pickOtherJa(['wheat']);
           const variants = [
-            { icon: '🍜', name: `${sub} あったかうどん`, desc: 'もちもち麺がうれしい ほっこり一杯！' },
-            { icon: '🥞', name: `${sub} こんがりおやき`, desc: '外カリッ中モチッの 香ばしいおやき！' }
+            { icon: '🍜', name: `${sub}たっぷり あったかうどん`, desc: 'もちもち麺とおだしの香りがうれしい ほっこり一杯！' },
+            { icon: '🥖', name: `${sub}のこんがり特製ガレット`, desc: '外カリッ中モチッ！香ばしく焼いた特製プレート！' }
           ];
           return variants[hash % variants.length];
         }
-        if (has('mango') || has('coconut') || has('lime')) {
-          return { icon: '🍧', name: `${first} & ${second} フルーツボウル`, desc: 'さわやかな香りいっぱいの 南国ボウル！' };
-        }
         if (has('chili')) {
-          const sub = pickOther(['chili']);
-          return { icon: '🥘', name: `${sub} ピリからいため`, desc: 'スパイシーで食欲そそる 炒めもの！' };
+          const sub = pickOtherJa(['chili']);
+          return { icon: '🥘', name: `${sub}のピリからスタミナ炒め`, desc: 'スパイシーで食欲そそる 本格炒めもの！' };
+        }
+        if (has('potato') || has('pumpkin') || has('corn')) {
+          return { icon: '🍲', name: `${firstJa}＆${secondJa}のほくほくグラタン`, desc: 'あつあつホクホク！やさしい甘みの特製グリル！' };
         }
         const veggieVariants = [
-          { icon: '🍲', name: `${first} & ${second} あったかスープ`, desc: 'うまみがとけだした ほっこりスープ！' },
-          { icon: '🥗', name: `${first} & ${second} シャキシャキサラダ`, desc: 'とれたてみずみずしい ごちそうサラダ！' },
-          { icon: '🥘', name: `${first} & ${second} こんがり野菜いため`, desc: 'シャキッと香ばしく仕上げた 野菜いため！' }
+          { icon: '🍲', name: `${firstJa}＆${secondJa}のあったか特製スープ`, desc: 'お野菜のうまみがとけだした ほっこりスープ！' },
+          { icon: '🥗', name: `${firstJa}＆${secondJa}のシャキシャキサラダ`, desc: 'とれたてみずみずしい カラフルごちそうサラダ！' },
+          { icon: '🥘', name: `${firstJa}＆${secondJa}のこんがり野菜いため`, desc: 'シャキッと香ばしく仕上げた 特製野菜いため！' }
         ];
         return veggieVariants[hash % veggieVariants.length];
       }
@@ -26115,16 +26310,17 @@
           const isBigDiscovery = kind === 'secret_new' || kind === 'early_new';
           const isDark = kind === 'dark_matter';
           const isMiracle = kind === 'miracle';
+          const isArranged = kind === 'arranged';
           if (raysEl) {
             raysEl.style.background = isDark
               ? 'repeating-conic-gradient(from 0deg, rgba(147,51,234,0.52) 0deg 15deg, rgba(30,27,75,0.22) 15deg 30deg)'
               : (isBigDiscovery || isMiracle)
                 ? 'repeating-conic-gradient(from 0deg, rgba(244,63,94,0.42) 0deg 15deg, rgba(251,191,36,0.45) 15deg 30deg)'
-                : kind === 'recipe_new'
-                  ? 'repeating-conic-gradient(from 0deg, rgba(251,191,36,0.5) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)'
+                : (kind === 'recipe_new' || isArranged)
+                  ? 'repeating-conic-gradient(from 0deg, rgba(251,191,36,0.5) 0deg 15deg, rgba(52,211,153,0.25) 15deg 30deg)'
                   : kind === 'recipe_ok'
                     ? 'repeating-conic-gradient(from 0deg, rgba(52,211,153,0.4) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)'
-                    : 'repeating-conic-gradient(from 0deg, rgba(251,146,60,0.4) 0deg 15deg, rgba(255,255,255,0) 15deg 30deg)';
+                    : 'repeating-conic-gradient(from 0deg, rgba(251,146,60,0.42) 0deg 15deg, rgba(251,191,36,0.2) 15deg 30deg)';
           }
           if (badgeEl) {
             if (isDark) {
@@ -26145,9 +26341,12 @@
             } else if (kind === 'recipe_ok') {
               badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-emerald-500 text-white text-[11px] font-black shadow';
               badgeEl.textContent = '✨ かんせい！おいしい料理！';
+            } else if (isArranged) {
+              badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500 text-white text-[11px] font-black shadow-md';
+              badgeEl.textContent = '👨‍🍳 特製アレンジ大成功！！';
             } else {
-              badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-orange-500 text-white text-[11px] font-black shadow';
-              badgeEl.textContent = '🙂 そこそこアレンジ料理！';
+              badgeEl.className = 'inline-block px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[11px] font-black shadow';
+              badgeEl.textContent = '👨‍🍳 シェフ特製オリジナル！';
             }
           }
           const okRevealBtn = $('btn-farm-cook-reveal-ok');
@@ -26195,7 +26394,25 @@
                       ? 'レシピ本の「？」が開いたよ！さっそく仲間にふるまおう！'
                       : kind === 'recipe_ok'
                         ? 'いいにおい〜！できたてを仲間にあげよう！'
-                        : 'レシピにはないけど、まあまあ食べられるアレンジ料理ができたよ！');
+                        : (dish.desc || 'ナイスひらめき！素材のうまみが広がる特製オリジナル料理ができたよ！'));
+          }
+          const recipeHintBox = $('farm-reveal-recipe-hint');
+          if (recipeHintBox) {
+            const rh = dish && dish.recipeHint;
+            if (rh && !isDark && !stageUnlockInfo) {
+              const label = rh.isSecret ? '💡 ひみつレシピのヒント！' : '💡 公式レシピのヒント！';
+              const body = rh.isSecret
+                ? `『${rh.ingredientsText}』の ${rh.count}つだけで、ひみつのレシピが発見できそうだよ！`
+                : `『${rh.ingredientsText}』の ${rh.count}つだけで、レシピ本の「？」がひらきそうだよ！`;
+              recipeHintBox.innerHTML = `
+                <p class="text-[11px] font-black text-amber-800">${label}</p>
+                <p class="text-[11px] font-extrabold text-amber-950 leading-snug">${body}</p>
+              `;
+              recipeHintBox.classList.remove('hidden');
+            } else {
+              recipeHintBox.classList.add('hidden');
+              recipeHintBox.innerHTML = '';
+            }
           }
           if (sparklesEl) {
             const icons = isDark
@@ -26280,8 +26497,13 @@
             if (typeof confetti === 'function') {
               try { confetti({ particleCount: isMiracle ? 85 : 55, spread: 78, origin: { y: 0.45 } }); } catch (_) {}
             }
+          } else if (isArranged) {
+            playSfx('clear');
+            if (typeof confetti === 'function') {
+              try { confetti({ particleCount: 35, spread: 64, origin: { y: 0.48 } }); } catch (_) {}
+            }
           } else {
-            playSfx(kind === 'original' ? 'quiz_correct' : 'clear');
+            playSfx('clear');
           }
         };
 
@@ -26437,7 +26659,7 @@
                   ? `うわぁ！『${matched.icon} ${matched.name}』大せいこう！レシピ本の「？」が開いたよ！だれにあげる？`
                   : `いいにおい〜！『${matched.icon} ${matched.name}』1人前できたよ！だれにあげる？`);
           } else {
-            const alch = evaluateFreeCookAlchemy(usedIds);
+            const alch = evaluateFreeCookAlchemy(usedIds, fs.discoveredRecipes);
             revealKind = alch.outcome;
             newDish = {
               uid: `dish_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
@@ -26451,14 +26673,17 @@
               isMiracle: alch.outcome === 'miracle',
               isNew: false,
               recipeId: '',
+              recipeHint: alch.recipeHint || null,
               usedIds: [...usedIds]
             };
             if (alch.isDarkMatter) {
               setFarmBubble(`💀 ボフッ！紫のケムリが…『${alch.name}』ができちゃった！捨てる？それとも勇気を出してあげる？`);
             } else if (alch.outcome === 'miracle') {
               setFarmBubble(`🌟 ミラクル大成功！！『${alch.name}』ができちゃった！（❤️+${alch.hearts}）だれにあげる？`);
+            } else if (alch.outcome === 'arranged') {
+              setFarmBubble(`👨‍🍳 特製アレンジ大成功！！『${alch.name}』ができたよ！（❤️+${alch.hearts}）だれにあげる？`);
             } else {
-              setFarmBubble(`🙂 アレンジ料理『${alch.name}』ができたよ！（❤️+${alch.hearts}）だれにあげる？`);
+              setFarmBubble(`👨‍🍳 シェフ特製『${alch.name}』ができたよ！（❤️+${alch.hearts}）だれにあげる？`);
             }
           }
           fs.cookedDishes.unshift(newDish);
