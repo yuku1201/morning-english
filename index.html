@@ -3677,7 +3677,6 @@
                     <button id="f25-btn-cam" class="f25-pill f25-btn-pill f25-icon-chip" type="button" title="カメラの広さをきりかえ">📷</button>
                     <button id="f25-btn-sound" class="f25-pill f25-btn-pill f25-icon-chip" type="button" title="環境音ON/OFF">🔊</button>
                     <button id="f25-btn-bike" class="hidden f25-pill f25-btn-pill f25-icon-chip" type="button" title="田舎道サイクリング ON/OFF">🚲</button>
-                    <button id="f25-btn-monster-hs" class="f25-pill f25-btn-pill f25-icon-chip" type="button" title="MONSTER HIDE &amp; SEEK（テスト起動）">👻</button>
                   </div>
                 </div>
                 <div id="f25-toast-pill" class="hidden"></div>
@@ -27607,7 +27606,7 @@
         // 4 overlapping natural lobes: Center-South, West Forest Peninsula, North Mountain Ridge, East Prairie Cape
         const dCenter = Math.hypot((x - 5) / 46, (z - 28) / 58); // Naturally extended southward to the South Sea beach
         const dWest   = Math.hypot((x + 84) / 68, (z - 14) / 56);
-        const dNorth  = Math.hypot((x + 6) / 60, (z + 48) / 38);
+        const dNorth  = Math.hypot((x + 12) / 78, (z + 66) / 56);
         const dEast   = Math.hypot((x - 56) / 36, (z - 16) / 30);
         const dCapeSE = Math.hypot((x - 76) / 34, (z - 48) / 26); // Far South-East Sunset Cape for Campfire & Hammock Hill!
         const k = 4.5;
@@ -27641,12 +27640,13 @@
         const mRamp2T = smoothstep(-34.0, -49.0, z);
         const sumH = Math.max(sumMask * 12.2, (6.0 + mRamp2T * 6.2) * mRamp2Band * smoothstep(0, 1, midMtH / 4.8));
 
-        // Broad, Gentle, Tall Alpine Mountain (West Summit with Flag) & East Peak
-        const dPeakW = Math.hypot((x + 32) / 32, (z + 64) / 24);
-        const dPeakE = Math.hypot((x - 28) / 22, (z + 58) / 16);
+        // Grand, Broad, Majestic Northern Alpine Mountain (with walkable summit plaza at (-30, -84)!) & East Peak
+        const dPeakW = Math.hypot((x + 30) / 48, (z + 84) / 38);
+        const dPeakWFlat = Math.max(0, dPeakW - 0.14);
+        const dPeakE = Math.hypot((x - 30) / 26, (z + 64) / 20);
         const peaksH = Math.max(
-          29.5 * Math.exp(-(dPeakW * dPeakW) * 0.85),
-          20.5 * Math.exp(-(dPeakE * dPeakE) * 1.15)
+          42.0 * Math.exp(-(dPeakWFlat * dPeakWFlat) * 1.12),
+          24.0 * Math.exp(-(dPeakE * dPeakE) * 1.15)
         );
 
         // Natural river valley channel
@@ -27730,8 +27730,9 @@
           const shoreF = smoothstep(0.68, 0.88, cDistS) * smoothstep(48, 63, z) * coveX;
           tmpC.lerp(new THREE.Color(0xf9e8be), Math.min(0.98, shoreF * 1.15));
         }
-        // Alpine Peaks & Steep Cliff Walls
-        if (y > 14.0) tmpC.lerp(colPeak, smoothstep(14.0, 18.5, y));
+        // Alpine Peaks, Snow-Dusted Grand Summit & Steep Cliff Walls
+        if (y > 16.0) tmpC.lerp(colPeak, smoothstep(16.0, 26.0, y) * 0.85);
+        if (y > 31.0) tmpC.lerp(new THREE.Color(0xf4f7fb), smoothstep(31.0, 41.0, y) * 0.55);
         tmpC.lerp(colCliff, cliffF * 0.9);
 
         colors[i * 3] = tmpC.r; colors[i * 3 + 1] = tmpC.g; colors[i * 3 + 2] = tmpC.b;
@@ -27856,8 +27857,8 @@
         const toPx = (wx, wz) => [((wx + WORLD_W / 2) / WORLD_W) * S, ((wz + WORLD_D / 2) / WORLD_D) * S];
 
         const paths = [
-          // Spacious Farm Plain Main Spine -> Straight North Ramp 1 (x=5) -> Summit!
-          [[0, 44], [0, 12], [5, -4], [5, -28], [-3, -31], [-3, -52]],
+          // Spacious Farm Plain Main Spine -> Straight North Ramp 1 (x=5) -> Lookout Deck -> Grand Northern Summit!
+          [[0, 44], [0, 12], [5, -4], [5, -28], [-3, -31], [-3, -52], [-12, -62], [-22, -73], [-30, -84]],
           // West Branch -> Vast Labyrinthine Deep Forest Trails leading all the way to the Treehouse Secret Base (-132, 6)!
           [[0, 15], [-16, 15], [-34, 15], [-48, 12], [-72, 16], [-96, 10], [-116, 14], [-132, 6]],
           [[-48, 12], [-58, -6], [-72, -18], [-88, -22], [-88, -36]],
@@ -29270,31 +29271,64 @@
       scope.position.set(1.3, 1.92, -1.35); deckGroup.add(scope);
       scene.add(deckGroup);
 
-      const pkX = -32.0, pkZ = -64.0, pkY = getTerrainY(pkX, pkZ);
-      const flagPole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 3.8, 8), postMat);
-      flagPole.position.set(pkX, pkY + 1.85, pkZ); scene.add(flagPole);
-      const flagCloth = new THREE.Mesh(new THREE.PlaneGeometry(1.75, 1.0), new THREE.MeshLambertMaterial({ color: 0xf97316, side: THREE.DoubleSide }));
-      flagCloth.position.set(pkX + 0.9, pkY + 3.15, pkZ); scene.add(flagCloth);
+      const pkX = -30.0, pkZ = -84.0, pkY = getTerrainY(pkX, pkZ);
+      const flagPole = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 4.4, 8), postMat);
+      flagPole.position.set(pkX - 2.6, pkY + 2.1, pkZ - 1.2); scene.add(flagPole);
+      const flagCloth = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 1.15), new THREE.MeshLambertMaterial({ color: 0xf97316, side: THREE.DoubleSide }));
+      flagCloth.position.set(pkX - 1.55, pkY + 3.6, pkZ - 1.2); scene.add(flagCloth);
 
-      // Lush Alpine Mountain Trees (Pines & Oaks across the gentle mountain slopes, keeping summit flag & deck clear!)
+      // MONSTER HIDE & SEEK Summit Landmark Monument (Wooden Stone Shrine + Floating Thunder Cloud Totem!)
+      const mhSpotX = pkX + 1.8, mhSpotZ = pkZ + 0.8, mhSpotY = getTerrainY(mhSpotX, mhSpotZ);
+      const mhLandmarkGroup = new THREE.Group();
+      mhLandmarkGroup.position.set(mhSpotX, mhSpotY, mhSpotZ);
+      const mhStoneMat = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+      const mhPedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.85, 0.72, 10), mhStoneMat);
+      mhPedestal.position.set(0, 0.36, 0); mhLandmarkGroup.add(mhPedestal);
+      const mhRing = new THREE.Mesh(
+        new THREE.RingGeometry(1.9, 2.35, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfde047, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+      );
+      mhRing.rotation.x = -Math.PI / 2; mhRing.position.set(0, 0.12, 0); mhLandmarkGroup.add(mhRing);
+      // Floating cartoon Thunder Cloud totem hovering above the summit stone pedestal
+      const mhCloudTotem = new THREE.Group();
+      mhCloudTotem.position.set(0, 2.35, 0);
+      const mhCloudMat = new THREE.MeshLambertMaterial({ color: 0x4c1d95, emissive: 0x312e81, emissiveIntensity: 0.45 });
+      [[-0.65, 0, 0, 0.58], [0, 0.22, 0, 0.72], [0.65, 0, 0, 0.56], [0, -0.1, 0.25, 0.55]].forEach(([cx, cy, cz, cr]) => {
+        const puff = new THREE.Mesh(new THREE.SphereGeometry(cr, 12, 10), mhCloudMat);
+        puff.position.set(cx, cy, cz); mhCloudTotem.add(puff);
+      });
+      const mhEyeMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      [-0.24, 0.24].forEach((ex) => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 8), mhEyeMat);
+        eye.position.set(ex, 0.08, 0.72); mhCloudTotem.add(eye);
+      });
+      const mhBoltMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+      const mhBoltMesh = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.9, 4), mhBoltMat);
+      mhBoltMesh.rotation.x = Math.PI; mhBoltMesh.position.set(0, -0.78, 0.1); mhCloudTotem.add(mhBoltMesh);
+      mhLandmarkGroup.add(mhCloudTotem);
+      scene.add(mhLandmarkGroup);
+
+      // Lush Alpine Mountain Trees (Pines & Oaks across the grand expanded northern mountain, keeping summit plaza & trail clear!)
       (function scatterMountainTrees() {
         let s = 4219;
         const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
         let placed = 0, tries = 0;
-        while (placed < 64 && tries < 600) {
+        while (placed < 110 && tries < 1000) {
           tries++;
-          const mx = -60 + rnd() * 102;
-          const mz = -82 + rnd() * 48;
+          const mx = -82 + rnd() * 144;
+          const mz = -114 + rnd() * 82;
           if (getContinentDist(mx, mz) > 0.87) continue;
-          if (Math.hypot(mx - pkX, mz - pkZ) < 6.2) continue;
-          if (Math.hypot(mx - deckX, mz - deckZ) < 7.2) continue;
+          if (Math.hypot(mx - pkX, mz - pkZ) < 10.5) continue;
+          if (Math.hypot(mx - deckX, mz - deckZ) < 7.5) continue;
           if (Math.abs(mx - getRiverCenterX(mz)) < 5.5) continue;
           if (mx > -10 && mx < 12 && mz > -50 && mz < -22) continue;
+          // Keep winding trail from deck (-3,-52) to summit (-30,-84) clear
+          if (mz < -50 && mz > -86 && Math.abs(mx - (-3 - ((-52 - mz) / 32) * 27)) < 4.5) continue;
           const my = getTerrainY(mx, mz);
-          if (my < 7.0) continue;
-          const isHigh = my > 17.0;
-          const key = (isHigh || rnd() < 0.72) ? 'wc_pine' : 'wc_oak';
-          const sc = isHigh ? (0.78 + rnd() * 0.34) : (0.95 + rnd() * 0.42);
+          if (my < 7.0 || my > 36.5) continue;
+          const isHigh = my > 20.0;
+          const key = (isHigh || rnd() < 0.76) ? 'wc_pine' : 'wc_oak';
+          const sc = isHigh ? (0.76 + rnd() * 0.32) : (0.95 + rnd() * 0.42);
           addWatercolorProp(key, mx, mz, 4.6 * sc, 5.6 * sc, -0.08);
           placed++;
         }
@@ -31215,7 +31249,7 @@
         { id: 'east_cape', x: 61.5, z: 9.0, icon: '⛺', en: 'A cozy camp by the water!', title: '⛺ 東のみさきキャンプ', body: 'みずべを ぬけたさきの キャンプ場だよ！もっと 南東へ すすむと、あたたかい おかが あるみたい…' },
         { id: 'campfire_hill', x: 80.5, z: 51.5, icon: '🔥', en: 'Warm campfire! Let\'s rest!', title: '🔥 たき火とハンモックのおか', body: '雲の海を 見わたせる あたたかい おかだよ！パチパチもえる たき火と ハンモックで ひとやすみしよう。' },
         { id: 'scarecrow', x: 35.5, z: 22.0, icon: '🌾', en: 'Hello, friendly scarecrow!', title: '🌾 東のひろばの かかしさん', body: 'むぎわらぼうしの やさしい かかしさん！風に ゆれながら、東のひろばと 川を 見まもっているよ。' },
-        { id: 'summit_flag', x: pkX, z: pkZ, icon: '🚩', en: 'I made it to the top!', title: '🚩 いちばん高い 山のフラッグ', body: '島で いちばん高い 山のてっぺんに のぼりきったよ！森・川・まきばまで ぜんぶ 見わたせるよ！' }
+        { id: 'summit_flag', x: pkX - 2.6, z: pkZ - 1.2, icon: '🚩', en: 'I made it to the top!', title: '🚩 いちばん高い 山の頂上！', body: '島で いちばん高い 山のてっぺんに のぼりきったよ！となりの ⛈️かみなり雲モニュメントで「MONSTER HIDE & SEEK」が あそべるよ！' }
       ];
       const discoveredSet = new Set();
 
@@ -31536,6 +31570,9 @@
         } else if (activeFarmTarget.kind === 'traveler_home') {
           playChime([440, 587, 784]);
           if (typeof openTravelerPachinkoGame === 'function') openTravelerPachinkoGame();
+        } else if (activeFarmTarget.kind === 'monster_hide_seek') {
+          playChime([392, 523, 659, 784]);
+          if (typeof openMonsterHideSeekGame === 'function') openMonsterHideSeekGame('easy');
         } else if (activeFarmTarget.kind === 'ladder') {
           if (player.mode === 'walk') {
             if (player.onBike) setCyclingMode(false, true);
@@ -31662,6 +31699,22 @@
           tapNdc.x = ((ev.clientX - _tr.left) / Math.max(1, _tr.width)) * 2 - 1;
           tapNdc.y = -((ev.clientY - _tr.top) / Math.max(1, _tr.height)) * 2 + 1;
           raycaster.setFromCamera(tapNdc, camera);
+          // Direct tap on Summit MONSTER HIDE & SEEK Monument!
+          if (typeof mhLandmarkGroup !== 'undefined' && mhLandmarkGroup) {
+            const hitsMh = raycaster.intersectObject(mhLandmarkGroup, true);
+            if (hitsMh.length > 0) {
+              const distMh = Math.hypot(player.x - mhSpotX, player.z - mhSpotZ);
+              if (distMh < 8.5) {
+                joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+                if (joyBase) joyBase.classList.add('hidden');
+                playChime([392, 523, 659, 784]);
+                if (typeof openMonsterHideSeekGame === 'function') openMonsterHideSeekGame('easy');
+                return;
+              } else {
+                show25DToast('⛈️ 頂上のモニュメントに もう少し近づいて タップしてみよう！');
+              }
+            }
+          }
           // Direct tap on Traveler's Note or Wooden Toy Box!
           {
             const fsTap = getFarmState();
@@ -34055,6 +34108,16 @@
           }
         }
 
+        if (!bestTarget && player.mode === 'walk') {
+          if (Math.hypot(player.x - mhSpotX, player.z - mhSpotZ) < 5.6) {
+            bestTarget = { kind: 'monster_hide_seek', item: { x: mhSpotX, z: mhSpotZ } };
+          }
+        }
+        if (typeof mhCloudTotem !== 'undefined' && mhCloudTotem) {
+          mhCloudTotem.position.y = 2.35 + Math.sin(t * 2.5) * 0.22;
+          mhCloudTotem.rotation.y = Math.sin(t * 1.1) * 0.45;
+        }
+
         {
           const fsQb = getFarmState();
           const curStepQb = Math.min(4, Math.max(0, (fsQb.travelerToy25d && fsQb.travelerToy25d.step) || 0));
@@ -34127,6 +34190,8 @@
             btnFarmAct.textContent = '🎁 Open Toy Box! (木箱をあける)';
           } else if (activeFarmTarget.kind === 'traveler_home') {
             btnFarmAct.textContent = '🪵 Play Pachinko! (木パチンコ)';
+          } else if (activeFarmTarget.kind === 'monster_hide_seek') {
+            btnFarmAct.textContent = '⛈️ Play Hide & Seek! (かくれんぼであそぶ)';
           } else {
             const st = activeFarmTarget.item.state;
             if (st === 'weeds') btnFarmAct.textContent = '🧹 Clear Weeds (くさかり)';
@@ -36840,51 +36905,168 @@
         }
       }
 
+      function mhDrawSparkleStar(ctx, x, y, r, col, alpha) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.quadraticCurveTo(x, y, x, y + r);
+        ctx.quadraticCurveTo(x, y, x - r, y);
+        ctx.quadraticCurveTo(x, y, x, y - r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
       function mhDrawCoins(ctx) {
         if (!mhState || !mhState.coins) return;
         mhState.coins.forEach((c) => {
           if (c.collected) return;
           ctx.save();
-          const bob = Math.sin(mhState.tick * 0.14 + c.x) * 3;
-          const r = c.val === 50 ? 20 : (c.val === 20 ? 17 : 15);
+          const t = mhState.tick;
+          const isDigging = c.digProg > 0;
+          const wiggle = isDigging ? Math.sin(t * 1.4) * 2.4 : 0;
+          const bob = Math.sin(t * 0.12 + c.x * 0.1) * 3.2;
+          const r = c.val === 50 ? 22 : (c.val === 20 ? 18.5 : 16);
+          const cx = c.x + wiggle;
           const cy = c.y + bob;
+          const rimDepth = c.val === 50 ? 5.5 : 4.2;
 
-          // Ground glow
-          ctx.fillStyle = c.val === 50 ? 'rgba(250, 204, 21, 0.36)' : 'rgba(254, 240, 138, 0.28)';
-          ctx.beginPath(); ctx.ellipse(c.x, c.y + r * 0.85, r * 0.9, 6, 0, 0, Math.PI * 2); ctx.fill();
+          // Soft sunlit ground shadow + radiant aura for 50-coin royal medallion
+          ctx.fillStyle = 'rgba(20, 44, 16, 0.34)';
+          ctx.beginPath();
+          ctx.ellipse(c.x, c.y + r * 0.88 + 4, r * 0.92, 6.2, 0, 0, Math.PI * 2);
+          ctx.fill();
 
-          // Coin body
-          const grad = ctx.createRadialGradient(c.x - 4, cy - 4, 2, c.x, cy, r);
           if (c.val === 50) {
-            grad.addColorStop(0, '#fef9c3'); grad.addColorStop(0.55, '#facc15'); grad.addColorStop(1, '#ca8a04');
+            const auraR = r + 10 + Math.sin(t * 0.14) * 3;
+            const auraG = ctx.createRadialGradient(cx, cy, r * 0.4, cx, cy, auraR);
+            auraG.addColorStop(0, 'rgba(254, 240, 138, 0.55)');
+            auraG.addColorStop(0.65, 'rgba(250, 204, 21, 0.22)');
+            auraG.addColorStop(1, 'rgba(250, 204, 21, 0)');
+            ctx.fillStyle = auraG;
+            ctx.beginPath(); ctx.arc(cx, cy, auraR, 0, Math.PI * 2); ctx.fill();
+          }
+
+          // 3D Coin Thickness (beveled lower cylinder edge)
+          const edgeCol = c.val === 50 ? '#854d0e' : (c.val === 20 ? '#92400e' : '#7c2d12');
+          const rimCol  = c.val === 50 ? '#fef08a' : (c.val === 20 ? '#fde68a' : '#fed7aa');
+          ctx.fillStyle = edgeCol;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy + rimDepth, r, r * 0.92, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = 'rgba(45, 22, 6, 0.72)';
+          ctx.lineWidth = 1.6;
+          ctx.stroke();
+
+          // Main Metallic Face Gradient
+          const faceG = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+          if (c.val === 50) {
+            faceG.addColorStop(0, '#fffbeb');
+            faceG.addColorStop(0.28, '#fde047');
+            faceG.addColorStop(0.68, '#eab308');
+            faceG.addColorStop(1, '#a16207');
           } else if (c.val === 20) {
-            grad.addColorStop(0, '#fef08a'); grad.addColorStop(0.6, '#f59e0b'); grad.addColorStop(1, '#b45309');
+            faceG.addColorStop(0, '#fef9c3');
+            faceG.addColorStop(0.32, '#fbbf24');
+            faceG.addColorStop(0.72, '#d97706');
+            faceG.addColorStop(1, '#92400e');
           } else {
-            grad.addColorStop(0, '#fed7aa'); grad.addColorStop(0.6, '#fb923c'); grad.addColorStop(1, '#9a3412');
+            faceG.addColorStop(0, '#ffedd5');
+            faceG.addColorStop(0.32, '#fb923c');
+            faceG.addColorStop(0.72, '#c2410c');
+            faceG.addColorStop(1, '#7c2d12');
           }
-          ctx.fillStyle = grad;
-          ctx.strokeStyle = c.val === 50 ? '#ffffff' : '#78350f';
-          ctx.lineWidth = c.val === 50 ? 2.6 : 2;
-          ctx.beginPath(); ctx.arc(c.x, cy, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = faceG;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, r, r * 0.92, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = rimCol;
+          ctx.lineWidth = 2.0;
+          ctx.stroke();
 
+          // Inner Engraved Milled Ring
+          ctx.save();
+          ctx.strokeStyle = 'rgba(120, 53, 15, 0.45)';
+          ctx.lineWidth = 1.3;
+          ctx.setLineDash([2.5, 2.5]);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, r * 0.76, r * 0.70, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // Animated Diagonal Metallic Gleam Sweep clipped to coin face
+          const sweepPhase = ((t * 0.024 + c.x * 0.03) % 2.6) - 0.6;
+          if (sweepPhase > -0.5 && sweepPhase < 1.5) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, r * 0.95, r * 0.87, 0, 0, Math.PI * 2);
+            ctx.clip();
+            const sx = cx - r * 1.4 + sweepPhase * r * 2.8;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.52)';
+            ctx.beginPath();
+            ctx.moveTo(sx - 5, cy - r);
+            ctx.lineTo(sx + 4, cy - r);
+            ctx.lineTo(sx - 6, cy + r);
+            ctx.lineTo(sx - 15, cy + r);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Crisp Embossed Numeral (highlight + dark shadow + rich fill)
+          ctx.font = `900 ${c.val === 50 ? 15 : (c.val === 20 ? 13.5 : 12.5)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = 'rgba(255, 251, 235, 0.75)';
+          ctx.fillText(String(c.val), cx + 0.8, cy + 1.8);
           ctx.fillStyle = '#451a03';
-          ctx.font = `900 ${c.val === 50 ? 12 : 11}px sans-serif`;
-          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(String(c.val), c.x, cy + 1);
+          ctx.fillText(String(c.val), cx, cy + 0.5);
+
+          // Hand-drawn Golden Crown Crest on top of the 50-coin Royal Medallion!
           if (c.val === 50) {
-            ctx.font = '12px sans-serif';
-            ctx.fillText('👑', c.x, cy - r - 6);
+            const ky = cy - r * 0.92 - 2;
+            ctx.save();
+            ctx.fillStyle = '#fde047';
+            ctx.strokeStyle = '#92400e';
+            ctx.lineWidth = 1.6;
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(cx - 10, ky + 3);
+            ctx.lineTo(cx - 12, ky - 6);
+            ctx.lineTo(cx - 5, ky - 1);
+            ctx.lineTo(cx, ky - 9);
+            ctx.lineTo(cx + 5, ky - 1);
+            ctx.lineTo(cx + 12, ky - 6);
+            ctx.lineTo(cx + 10, ky + 3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath(); ctx.arc(cx, ky - 1.5, 2.0, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
           }
 
-          // Digging progress ring when hovering a dragged companion over this coin!
+          // Twinkling 4-point Sparkle Stars
+          const spA1 = 0.35 + Math.abs(Math.sin(t * 0.1 + c.x)) * 0.65;
+          mhDrawSparkleStar(ctx, cx + r * 0.82, cy - r * 0.65, c.val === 50 ? 6.5 : 4.5, '#ffffff', spA1);
+          if (c.val >= 20) {
+            const spA2 = 0.3 + Math.abs(Math.cos(t * 0.13 + c.y)) * 0.7;
+            mhDrawSparkleStar(ctx, cx - r * 0.88, cy + r * 0.35, c.val === 50 ? 5.5 : 4.0, '#fef08a', spA2);
+          }
+
+          // Digging Progress Ring when hovering dragged companion over coin
           if (c.digProg > 0) {
             const frac = Math.min(1, c.digProg / c.digReq);
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.4)';
-            ctx.lineWidth = 4.5;
-            ctx.beginPath(); ctx.arc(c.x, cy, r + 6, 0, Math.PI * 2); ctx.stroke();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+            ctx.lineWidth = 5;
+            ctx.beginPath(); ctx.arc(cx, cy, r + 7, 0, Math.PI * 2); ctx.stroke();
             ctx.strokeStyle = '#4ade80';
-            ctx.lineWidth = 4.5;
-            ctx.beginPath(); ctx.arc(c.x, cy, r + 6, -Math.PI * 0.5, -Math.PI * 0.5 + frac * Math.PI * 2); ctx.stroke();
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.beginPath(); ctx.arc(cx, cy, r + 7, -Math.PI * 0.5, -Math.PI * 0.5 + frac * Math.PI * 2); ctx.stroke();
           }
           ctx.restore();
         });
@@ -37817,13 +37999,6 @@
         if ($('btn-mh-hint-ok')) $('btn-mh-hint-ok').onclick = () => { if ($('mh-hint-card')) $('mh-hint-card').classList.add('hidden'); };
         if ($('btn-mh-reset')) $('btn-mh-reset').onclick = () => mhState && openMonsterHideSeekGame(mhState.diff);
         if ($('btn-mh-close')) $('btn-mh-close').onclick = closeMonsterHideSeekGame;
-        if ($('f25-btn-monster-hs')) {
-          $('f25-btn-monster-hs').onclick = (ev) => {
-            ev.stopPropagation();
-            if (typeof playSfx === 'function') playSfx('tap');
-            openMonsterHideSeekGame('easy');
-          };
-        }
         window.addEventListener('resize', () => {
           if ($('modal-monster-hide-seek') && !$('modal-monster-hide-seek').classList.contains('hidden')) mhResize();
         });
