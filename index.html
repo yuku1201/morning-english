@@ -1075,6 +1075,36 @@
       padding: 4px 9px; border-radius: 999px; background: #fde68a; border: 1.5px solid #b45309;
       color: #713f12; font-size: 10.5px; font-weight: 900; cursor: pointer; flex-shrink: 0;
     }
+    .mh-storm-bar {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: min(92%, 340px); padding: 4px 10px; border-radius: 999px;
+      background: rgba(24, 28, 44, 0.78); border: 1.5px solid rgba(254, 240, 138, 0.7);
+      display: flex; align-items: center; gap: 8px; z-index: 6;
+      pointer-events: none; backdrop-filter: blur(2px);
+    }
+    .mh-storm-track {
+      flex: 1; height: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22); overflow: hidden;
+    }
+    .mh-storm-fill {
+      height: 100%; width: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #4ade80, #facc15);
+      transition: width 0.08s linear;
+    }
+    .mh-storm-fill.danger {
+      background: linear-gradient(90deg, #f97316, #ef4444);
+    }
+    .mh-storm-txt {
+      font-size: 11px; font-weight: 900; color: #fef08a; white-space: nowrap; min-width: 58px; text-align: right;
+    }
+    .mh-wave-banner {
+      position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+      padding: 8px 20px; border-radius: 999px;
+      background: rgba(34, 20, 62, 0.9); border: 2.5px solid #fde047;
+      color: #fef9c3; font-size: 16px; font-weight: 900; letter-spacing: 0.04em;
+      box-shadow: 0 10px 26px rgba(15, 10, 32, 0.45);
+      pointer-events: none; z-index: 9; white-space: nowrap;
+    }
     .mh-ov {
       position: absolute; inset: 0; z-index: 12;
       background: rgba(22, 34, 18, 0.78); backdrop-filter: blur(4px);
@@ -4021,6 +4051,12 @@
 
         <div class="mh-arena" id="mh-arena-wrap">
           <canvas id="mh-stage-canvas"></canvas>
+          <div id="mh-storm-bar" class="mh-storm-bar">
+            <span style="font-size:13px;">⛈️</span>
+            <div class="mh-storm-track"><div id="mh-storm-fill" class="mh-storm-fill"></div></div>
+            <span id="mh-storm-txt" class="mh-storm-txt">20.0s</span>
+          </div>
+          <div id="mh-wave-banner" class="mh-wave-banner hidden">⚡ WAVE 1 / 3</div>
           <div id="mh-hint-card" class="mh-hint-card hidden">
             <div id="mh-hint-svg" class="mh-hint-svg"></div>
             <div class="mh-hint-txt">
@@ -8552,7 +8588,7 @@
           fishDex: {},
           fishDexMilestonesClaimed: {},
           fishDailyMission: null,
-          monsterHideSeek25d: { clears: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' }
+          monsterHideSeek25d: { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' }
         };
       }
 
@@ -8760,12 +8796,13 @@
           monsterHideSeek25d: (raw.monsterHideSeek25d && typeof raw.monsterHideSeek25d === 'object')
             ? {
                 clears: typeof raw.monsterHideSeek25d.clears === 'number' && Number.isFinite(raw.monsterHideSeek25d.clears) && raw.monsterHideSeek25d.clears >= 0 ? Math.floor(raw.monsterHideSeek25d.clears) : 0,
+                bestScore: typeof raw.monsterHideSeek25d.bestScore === 'number' && Number.isFinite(raw.monsterHideSeek25d.bestScore) && raw.monsterHideSeek25d.bestScore >= 0 ? Math.floor(raw.monsterHideSeek25d.bestScore) : 0,
                 easyClears: typeof raw.monsterHideSeek25d.easyClears === 'number' && Number.isFinite(raw.monsterHideSeek25d.easyClears) && raw.monsterHideSeek25d.easyClears >= 0 ? Math.floor(raw.monsterHideSeek25d.easyClears) : 0,
                 normalClears: typeof raw.monsterHideSeek25d.normalClears === 'number' && Number.isFinite(raw.monsterHideSeek25d.normalClears) && raw.monsterHideSeek25d.normalClears >= 0 ? Math.floor(raw.monsterHideSeek25d.normalClears) : 0,
                 hardClears: typeof raw.monsterHideSeek25d.hardClears === 'number' && Number.isFinite(raw.monsterHideSeek25d.hardClears) && raw.monsterHideSeek25d.hardClears >= 0 ? Math.floor(raw.monsterHideSeek25d.hardClears) : 0,
                 playedDate: typeof raw.monsterHideSeek25d.playedDate === 'string' ? raw.monsterHideSeek25d.playedDate : ''
               }
-            : { clears: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' }
+            : { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' }
         };
       }
 
@@ -20526,7 +20563,8 @@
         if (!fs.fishDex || typeof fs.fishDex !== 'object') fs.fishDex = {};
         if (!fs.fishDexMilestonesClaimed || typeof fs.fishDexMilestonesClaimed !== 'object') fs.fishDexMilestonesClaimed = {};
         if (!fs.fishDailyMission || typeof fs.fishDailyMission !== 'object') fs.fishDailyMission = null;
-        if (!fs.monsterHideSeek25d || typeof fs.monsterHideSeek25d !== 'object') fs.monsterHideSeek25d = { clears: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' };
+        if (!fs.monsterHideSeek25d || typeof fs.monsterHideSeek25d !== 'object') fs.monsterHideSeek25d = { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' };
+        if (typeof fs.monsterHideSeek25d.bestScore !== 'number' || !Number.isFinite(fs.monsterHideSeek25d.bestScore)) fs.monsterHideSeek25d.bestScore = 0;
         return fs;
       }
 
@@ -35867,7 +35905,7 @@
 
 
       // =========================================================================
-      // 👻 MONSTER HIDE & SEEK ～英語で仲間を守れ！～ (Storybook Watercolor Diorama)
+      // 👻 MONSTER HIDE & SEEK ～英語で仲間を守れ！～ (3-Wave Storm Defense Diorama)
       // =========================================================================
       const MH_W = 480;
       const MH_H = 600;
@@ -35884,81 +35922,88 @@
       };
 
       const MH_HINT_META = {
-        'in':          { ja: '「なか」：開いた木箱の中に入り込むよ！',        svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
-        'inside':      { ja: '「うちがわ（中）」：箱の中にすっぽり隠れるよ！', svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
-        'on':          { ja: '「うえ（くっつく）」：岩の上にピタッと乗るよ！', svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'on top of':   { ja: '「てっぺんの上」：いちばん上に乗るよ！',        svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'under':       { ja: '「した」：橋や木の下に入り込むよ！',            svg: '<svg viewBox="0 0 64 54" width="56" height="46"><path d="M10 26 Q32 8 54 26" fill="none" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="36" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'below':       { ja: '「したのほう」：橋の下のほうに隠れるよ！',      svg: '<svg viewBox="0 0 64 54" width="56" height="46"><path d="M10 22 Q32 8 54 22" fill="none" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/><path d="M32 25 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/><circle cx="32" cy="40" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'behind':      { ja: '「うしろ」：木や岩の奥側に隠れるよ！',          svg: '<svg viewBox="0 0 64 54" width="56" height="46"><circle cx="42" cy="20" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="26" y="28" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="22" r="14" fill="#22c55e" stroke="#15803d" stroke-width="2"/></svg>' },
-        'in front of': { ja: '「まえ（手前）」：木や岩の手前に立つよ！',      svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="26" y="22" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="18" r="13" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="39" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'between':     { ja: '「あいだ」：2本の木のまん中に入るよ！',         svg: '<svg viewBox="0 0 64 54" width="56" height="46"><circle cx="15" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="49" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="34" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'next to':     { ja: '「となり」：木や岩のすぐ横に並ぶよ！',          svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="12" y="24" width="22" height="20" rx="5" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="46" cy="34" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
-        'near':        { ja: '「ちかく」：池や木のすぐそばにいるよ！',        svg: '<svg viewBox="0 0 64 54" width="56" height="46"><ellipse cx="26" cy="34" rx="18" ry="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/><circle cx="50" cy="30" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'in':          { ja: '「なか」：開いた木箱の中に入り込むよ！',          svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
+        'inside':      { ja: '「うちがわ（中）」：箱の中にすっぽり隠れるよ！',   svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="14" y="22" width="36" height="24" rx="3" fill="#d4a36a" stroke="#6b421c" stroke-width="2.5"/><circle cx="32" cy="27" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="14" y="30" width="36" height="16" rx="2" fill="#b98348" stroke="#6b421c" stroke-width="2.5"/></svg>' },
+        'on':          { ja: '「うえ（くっつく）」：岩の上にピタッと乗るよ！',   svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'on top of':   { ja: '「てっぺんの上」：岩のいちばん上に乗るよ！',       svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="16" y="28" width="32" height="18" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2.5"/><circle cx="32" cy="19" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'under':       { ja: '「した」：木の橋のアーチの下にもぐり込むよ！',     svg: '<svg viewBox="0 0 64 54" width="56" height="46"><path d="M10 26 Q32 8 54 26" fill="none" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/><circle cx="32" cy="36" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'below':       { ja: '「したのほう」：橋の下のほうに隠れるよ！',         svg: '<svg viewBox="0 0 64 54" width="56" height="46"><path d="M10 22 Q32 8 54 22" fill="none" stroke="#8b5a2b" stroke-width="7" stroke-linecap="round"/><path d="M32 25 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/><circle cx="32" cy="40" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'behind':      { ja: '「うしろ」：木や岩の奥側に隠れるよ！',             svg: '<svg viewBox="0 0 64 54" width="56" height="46"><circle cx="42" cy="20" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><rect x="26" y="28" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="22" r="14" fill="#22c55e" stroke="#15803d" stroke-width="2"/></svg>' },
+        'in front of': { ja: '「まえ（手前）」：木や岩の手前に立つよ！',         svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="26" y="22" width="12" height="18" fill="#7c4a22"/><circle cx="32" cy="18" r="13" fill="#22c55e" stroke="#15803d" stroke-width="2"/><circle cx="32" cy="39" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'between':     { ja: '「あいだ」：2つの物のちょうどまん中に入るよ！',    svg: '<svg viewBox="0 0 64 54" width="56" height="46"><circle cx="15" cy="24" r="11" fill="#22c55e" stroke="#15803d" stroke-width="2"/><rect x="40" y="22" width="18" height="16" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="31" cy="34" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'next to':     { ja: '「となり」：木や岩のすぐ横に並ぶよ！',             svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="12" y="24" width="22" height="20" rx="5" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="46" cy="34" r="9" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
+        'near':        { ja: '「ちかく」：池や木のすぐそばにいるよ！',           svg: '<svg viewBox="0 0 64 54" width="56" height="46"><ellipse cx="26" cy="34" rx="18" ry="10" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/><circle cx="50" cy="30" r="8.5" fill="#f59e0b" stroke="#78350f" stroke-width="2"/></svg>' },
         'above':       { ja: '「うえ（くっつかず空中）」：上の方にふわりと浮くよ！', svg: '<svg viewBox="0 0 64 54" width="56" height="46"><rect x="18" y="34" width="28" height="14" rx="4" fill="#9ca3af" stroke="#4b5563" stroke-width="2"/><circle cx="32" cy="14" r="8" fill="#f59e0b" stroke="#78350f" stroke-width="2"/><path d="M32 24 L32 32" stroke="#d97706" stroke-width="2" stroke-dasharray="2 2"/></svg>' }
       };
 
-      // Spacious 3/4 diorama layouts aligned naturally with mh_bg_meadow.jpg (brook runs across y ≈ 405..428!)
-      // Bridge always spans the real sparkling brook while upper/mid meadow props rearrange across 4 layouts × mirror!
+      // Clean 5-prop pastoral diorama layouts (NO confusing twin small trees! Only 1 Tree, 1 Rock, 1 Box, 1 Pond, 1 Bridge!)
+      // Each layout also lists clean adjacent pairs for natural "between A and B!"
       const MH_LAYOUTS = [
-        [
-          { id: 'open_box',  label: 'the box',       x: 108, y: 248, w: 112, h: 112 },
-          { id: 'tree',      label: 'the tree',      x: 248, y: 218, w: 152, h: 152 },
-          { id: 'rock',      label: 'the rock',      x: 388, y: 262, w: 118, h: 118 },
-          { id: 'two_trees', label: 'the two trees', x: 148, y: 348, w: 106, h: 106 },
-          { id: 'pond',      label: 'the pond',      x: 376, y: 344, w: 122, h: 92 },
-          { id: 'bridge',    label: 'the bridge',    x: 266, y: 414, w: 162, h: 122 }
-        ],
-        [
-          { id: 'tree',      label: 'the tree',      x: 114, y: 224, w: 150, h: 150 },
-          { id: 'rock',      label: 'the rock',      x: 258, y: 242, w: 116, h: 116 },
-          { id: 'open_box',  label: 'the box',       x: 386, y: 258, w: 112, h: 112 },
-          { id: 'pond',      label: 'the pond',      x: 118, y: 346, w: 120, h: 90 },
-          { id: 'two_trees', label: 'the two trees', x: 356, y: 348, w: 106, h: 106 },
-          { id: 'bridge',    label: 'the bridge',    x: 224, y: 416, w: 162, h: 122 }
-        ],
-        [
-          { id: 'rock',      label: 'the rock',      x: 112, y: 252, w: 116, h: 116 },
-          { id: 'two_trees', label: 'the two trees', x: 256, y: 222, w: 104, h: 104 },
-          { id: 'tree',      label: 'the tree',      x: 392, y: 236, w: 148, h: 148 },
-          { id: 'open_box',  label: 'the box',       x: 126, y: 344, w: 114, h: 114 },
-          { id: 'pond',      label: 'the pond',      x: 374, y: 346, w: 120, h: 90 },
-          { id: 'bridge',    label: 'the bridge',    x: 254, y: 414, w: 162, h: 122 }
-        ],
-        [
-          { id: 'two_trees', label: 'the two trees', x: 126, y: 224, w: 104, h: 104 },
-          { id: 'open_box',  label: 'the box',       x: 266, y: 244, w: 112, h: 112 },
-          { id: 'rock',      label: 'the rock',      x: 388, y: 256, w: 116, h: 116 },
-          { id: 'tree',      label: 'the tree',      x: 374, y: 336, w: 148, h: 148 },
-          { id: 'pond',      label: 'the pond',      x: 112, y: 346, w: 120, h: 90 },
-          { id: 'bridge',    label: 'the bridge',    x: 236, y: 414, w: 162, h: 122 }
-        ]
+        {
+          props: [
+            { id: 'tree',     label: 'the tree',   x: 112, y: 244, w: 154, h: 154 },
+            { id: 'rock',     label: 'the rock',   x: 254, y: 266, w: 118, h: 118 },
+            { id: 'open_box', label: 'the box',    x: 388, y: 274, w: 114, h: 114 },
+            { id: 'pond',     label: 'the pond',   x: 114, y: 364, w: 124, h: 94 },
+            { id: 'bridge',   label: 'the bridge', x: 282, y: 416, w: 164, h: 124 }
+          ],
+          betweenPairs: [['tree', 'rock'], ['rock', 'open_box']]
+        },
+        {
+          props: [
+            { id: 'open_box', label: 'the box',    x: 110, y: 264, w: 114, h: 114 },
+            { id: 'tree',     label: 'the tree',   x: 248, y: 234, w: 154, h: 154 },
+            { id: 'rock',     label: 'the rock',   x: 388, y: 270, w: 118, h: 118 },
+            { id: 'pond',     label: 'the pond',   x: 376, y: 360, w: 124, h: 94 },
+            { id: 'bridge',   label: 'the bridge', x: 214, y: 416, w: 164, h: 124 }
+          ],
+          betweenPairs: [['open_box', 'tree'], ['tree', 'rock']]
+        },
+        {
+          props: [
+            { id: 'rock',     label: 'the rock',   x: 114, y: 264, w: 118, h: 118 },
+            { id: 'open_box', label: 'the box',    x: 252, y: 268, w: 114, h: 114 },
+            { id: 'tree',     label: 'the tree',   x: 386, y: 242, w: 154, h: 154 },
+            { id: 'pond',     label: 'the pond',   x: 118, y: 364, w: 124, h: 94 },
+            { id: 'bridge',   label: 'the bridge', x: 274, y: 416, w: 164, h: 124 }
+          ],
+          betweenPairs: [['rock', 'open_box'], ['open_box', 'tree']]
+        },
+        {
+          props: [
+            { id: 'tree',     label: 'the tree',   x: 124, y: 240, w: 154, h: 154 },
+            { id: 'open_box', label: 'the box',    x: 364, y: 246, w: 114, h: 114 },
+            { id: 'rock',     label: 'the rock',   x: 244, y: 316, w: 118, h: 118 },
+            { id: 'pond',     label: 'the pond',   x: 390, y: 356, w: 122, h: 92 },
+            { id: 'bridge',   label: 'the bridge', x: 196, y: 416, w: 164, h: 124 }
+          ],
+          betweenPairs: [['tree', 'rock'], ['rock', 'open_box']]
+        }
       ];
 
-      // All target zones strictly relative to each prop's (x, y) — big, clear, child-friendly hit zones!
+      // Spatial rules: "under" / "below" are strictly BRIDGE-exclusive (zero overlap with "in front of the tree"!)
       const MH_TASKS_BASIC = [
-        { prep: 'in',          propId: 'open_box',  dx: 0,   dy: -10, r: 50, depth: 'in_box',       snapDx: 0,   snapDy: -10 },
-        { prep: 'on',          propId: 'rock',      dx: 0,   dy: -24, r: 50, depth: 'front',        snapDx: 0,   snapDy: -24 },
-        { prep: 'under',       propId: 'bridge',    dx: 10,  dy: 20,  r: 52, depth: 'under_bridge', snapDx: 10,  snapDy: 22 },
-        { prep: 'under',       propId: 'tree',      dx: 0,   dy: 32,  r: 50, depth: 'front',        snapDx: 0,   snapDy: 30 },
-        { prep: 'behind',      propId: 'tree',      dx: 0,   dy: -46, r: 54, depth: 'behind',       snapDx: 16,  snapDy: -36 },
-        { prep: 'behind',      propId: 'rock',      dx: 0,   dy: -38, r: 50, depth: 'behind',       snapDx: 12,  snapDy: -30 },
-        { prep: 'in front of', propId: 'tree',      dx: 0,   dy: 58,  r: 52, depth: 'front',        snapDx: 0,   snapDy: 54 },
-        { prep: 'in front of', propId: 'rock',      dx: 0,   dy: 46,  r: 50, depth: 'front',        snapDx: 0,   snapDy: 42 },
-        { prep: 'next to',     propId: 'rock',      dx: 62,  dy: 8,   r: 52, depth: 'front',        snapDx: 60,  snapDy: 8,  symX: true },
-        { prep: 'next to',     propId: 'tree',      dx: 66,  dy: 18,  r: 52, depth: 'front',        snapDx: 62,  snapDy: 18, symX: true },
-        { prep: 'between',     propId: 'two_trees', dx: 0,   dy: 14,  r: 52, depth: 'front',        snapDx: 0,   snapDy: 14 }
+        { prep: 'in',          propId: 'open_box', dx: 0,   dy: -10, r: 50, depth: 'in_box',       snapDx: 0,   snapDy: -10 },
+        { prep: 'on',          propId: 'rock',     dx: 0,   dy: -26, r: 50, depth: 'front',        snapDx: 0,   snapDy: -26 },
+        { prep: 'under',       propId: 'bridge',   dx: 10,  dy: 20,  r: 54, depth: 'under_bridge', snapDx: 10,  snapDy: 22 },
+        { prep: 'behind',      propId: 'tree',     dx: 0,   dy: -48, r: 54, depth: 'behind',       snapDx: 18,  snapDy: -38 },
+        { prep: 'behind',      propId: 'rock',     dx: 0,   dy: -38, r: 50, depth: 'behind',       snapDx: 14,  snapDy: -30 },
+        { prep: 'in front of', propId: 'tree',     dx: 0,   dy: 58,  r: 52, depth: 'front',        snapDx: 0,   snapDy: 54 },
+        { prep: 'in front of', propId: 'rock',     dx: 0,   dy: 46,  r: 50, depth: 'front',        snapDx: 0,   snapDy: 42 },
+        { prep: 'next to',     propId: 'rock',     dx: 62,  dy: 6,   r: 52, depth: 'front',        snapDx: 60,  snapDy: 6,  symX: true },
+        { prep: 'next to',     propId: 'tree',     dx: 66,  dy: 16,  r: 52, depth: 'front',        snapDx: 64,  snapDy: 16, symX: true },
+        { prep: 'between',     isBetween: true,    r: 52,   depth: 'front' }
       ];
 
       const MH_TASKS_HARD = [
-        { prep: 'inside',      propId: 'open_box',  dx: 0,   dy: -10, r: 50, depth: 'in_box',       snapDx: 0,   snapDy: -10 },
-        { prep: 'on top of',   propId: 'rock',      dx: 0,   dy: -24, r: 50, depth: 'front',        snapDx: 0,   snapDy: -24 },
-        { prep: 'near',        propId: 'pond',      dx: -54, dy: 6,   r: 54, depth: 'front',        snapDx: -52, snapDy: 6,  symX: true },
-        { prep: 'near',        propId: 'tree',      dx: 66,  dy: 20,  r: 54, depth: 'front',        snapDx: 62,  snapDy: 20, symX: true },
-        { prep: 'above',       propId: 'rock',      dx: 0,   dy: -72, r: 52, depth: 'above',        snapDx: 0,   snapDy: -70 },
-        { prep: 'above',       propId: 'open_box',  dx: 0,   dy: -72, r: 52, depth: 'above',        snapDx: 0,   snapDy: -70 },
-        { prep: 'above',       propId: 'tree',      dx: 0,   dy: -86, r: 54, depth: 'above',        snapDx: 0,   snapDy: -84 },
-        { prep: 'below',       propId: 'bridge',    dx: 10,  dy: 24,  r: 54, depth: 'under_bridge', snapDx: 10,  snapDy: 24 }
+        { prep: 'inside',      propId: 'open_box', dx: 0,   dy: -10, r: 50, depth: 'in_box',       snapDx: 0,   snapDy: -10 },
+        { prep: 'on top of',   propId: 'rock',     dx: 0,   dy: -26, r: 50, depth: 'front',        snapDx: 0,   snapDy: -26 },
+        { prep: 'near',        propId: 'pond',     dx: -54, dy: 6,   r: 54, depth: 'front',        snapDx: -52, snapDy: 6,  symX: true },
+        { prep: 'near',        propId: 'tree',     dx: 66,  dy: 18,  r: 54, depth: 'front',        snapDx: 64,  snapDy: 18, symX: true },
+        { prep: 'above',       propId: 'rock',     dx: 0,   dy: -72, r: 52, depth: 'above',        snapDx: 0,   snapDy: -70 },
+        { prep: 'above',       propId: 'open_box', dx: 0,   dy: -72, r: 52, depth: 'above',        snapDx: 0,   snapDy: -70 },
+        { prep: 'above',       propId: 'tree',     dx: 0,   dy: -86, r: 54, depth: 'above',        snapDx: 0,   snapDy: -84 },
+        { prep: 'below',       propId: 'bridge',   dx: 10,  dy: 24,  r: 54, depth: 'under_bridge', snapDx: 10,  snapDy: 24 }
       ];
 
       const MH_CONFLICT_GROUPS = [
@@ -35967,6 +36012,13 @@
         ['under', 'below'],
         ['next to', 'near']
       ];
+
+      // 3-Wave Defense Timing Table (seconds per wave: Wave 1 = 1 friend, Wave 2 = 2 friends, Wave 3 = 3 friends)
+      const MH_WAVE_TIMES = {
+        easy:   [26, 30, 34],
+        normal: [15, 21, 26],
+        hard:   [13, 18, 23]
+      };
 
       let mhState = null;
       let mhRaf = null;
@@ -36019,12 +36071,19 @@
             g.gain.setValueAtTime(0.11, now);
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
             osc.start(now); osc.stop(now + 0.31);
+          } else if (kind === 'tense') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(190, now);
+            osc.frequency.exponentialRampToValueAtTime(155, now + 0.22);
+            g.gain.setValueAtTime(0.09, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.start(now); osc.stop(now + 0.25);
           } else if (kind === 'clear') {
             osc.type = 'triangle';
-            [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.09));
+            [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.085));
             g.gain.setValueAtTime(0.15, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-            osc.start(now); osc.stop(now + 0.57);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+            osc.start(now); osc.stop(now + 0.62);
           } else if (kind === 'gameover') {
             osc.type = 'triangle';
             [330, 277, 220, 175].forEach((f, i) => osc.frequency.setValueAtTime(f, now + i * 0.11));
@@ -36127,7 +36186,7 @@
               <div class="mh-avatar">${ava}</div>
               <div class="mh-order-body">
                 <div class="mh-order-name">${a.name}</div>
-                <div class="mh-order-en">Hide <span class="mh-prep">${a.task.prep}</span> ${a.prop.label}!</div>
+                <div class="mh-order-en">Hide <span class="mh-prep">${a.task.prep}</span> ${a.targetLabel}!</div>
               </div>
               <div class="mh-spk-chip">${statusIcon}</div>
             </div>
@@ -36142,7 +36201,7 @@
             mhState.activeIdx = i;
             a.pulse = 1.0;
             mhRenderOrders();
-            mhSpeak(`Hide ${a.task.prep} ${a.prop.label}!`);
+            mhSpeak(`Hide ${a.task.prep} ${a.targetLabel}!`);
           };
         });
       }
@@ -36152,23 +36211,30 @@
         const left = Math.max(0, 2 - mhState.mistakes);
         if ($('mh-hearts')) $('mh-hearts').textContent = '❤️'.repeat(left) + '🖤'.repeat(2 - left);
         if ($('mh-stage-lbl')) {
-          $('mh-stage-lbl').textContent = mhState.diff === 'easy'
-            ? `${mhState.stageIdx + 1}/3`
-            : `${mhState.actors.filter((a) => a.hidden).length}/${mhState.actors.length}`;
+          $('mh-stage-lbl').textContent = `W${mhState.waveIdx + 1}/3 · ${mhState.score}pt`;
+        }
+        const pct = Math.max(0, Math.min(100, (mhState.timeLeft / Math.max(1, mhState.waveTimeMax)) * 100));
+        if ($('mh-storm-fill')) {
+          $('mh-storm-fill').style.width = `${pct}%`;
+          $('mh-storm-fill').classList.toggle('danger', mhState.timeLeft <= 6);
+        }
+        if ($('mh-storm-txt')) {
+          $('mh-storm-txt').textContent = `${Math.max(0, mhState.timeLeft).toFixed(1)}s`;
         }
       }
 
-      function mhSetupStage() {
+      function mhSetupWave() {
         if (!mhState) return;
         const flipX = Math.random() < 0.5;
         const tpl = MH_LAYOUTS[Math.floor(Math.random() * MH_LAYOUTS.length)];
-        const props = tpl.map((p) => ({
+        const props = tpl.props.map((p) => ({
           ...p,
           x: flipX ? (MH_W - p.x) : p.x,
           y: p.y
         }));
 
-        const actorCount = mhState.diff === 'easy' ? 1 : 3;
+        // 3-Wave Escalation: Wave 1 = 1 friend, Wave 2 = 2 friends, Wave 3 = 3 friends!
+        const actorCount = mhState.waveIdx + 1;
         const companions = mhGetIslandCompanions(actorCount);
 
         const chosen = [];
@@ -36177,20 +36243,39 @@
         const tryPickFrom = (pool) => {
           const shuf = [...pool].sort(() => Math.random() - 0.5);
           for (const t of shuf) {
-            if (usedProps.has(t.propId)) continue;
             if (usedPreps.some((up) => mhSameConflictGroup(up, t.prep))) continue;
-            if (mhState.diff === 'easy' && mhState.easyUsedPreps.includes(t.prep)) continue;
-            usedProps.add(t.propId);
-            usedPreps.push(t.prep);
-            chosen.push(t);
-            return true;
+            if (t.isBetween) {
+              const pair = tpl.betweenPairs[Math.floor(Math.random() * tpl.betweenPairs.length)];
+              if (!pair) continue;
+              const pA = props.find((p) => p.id === pair[0]);
+              const pB = props.find((p) => p.id === pair[1]);
+              if (!pA || !pB) continue;
+              if (usedProps.has(`between_${pair[0]}_${pair[1]}`)) continue;
+              usedProps.add(`between_${pair[0]}_${pair[1]}`);
+              usedPreps.push(t.prep);
+              chosen.push({
+                ...t,
+                propA: pA,
+                propB: pB,
+                targetLabel: `${pA.label} and ${pB.label}`
+              });
+              return true;
+            } else {
+              if (usedProps.has(t.propId)) continue;
+              const prop = props.find((p) => p.id === t.propId);
+              if (!prop) continue;
+              usedProps.add(t.propId);
+              usedPreps.push(t.prep);
+              chosen.push({ ...t, prop, targetLabel: prop.label });
+              return true;
+            }
           }
           return false;
         };
 
         if (mhState.diff === 'hard') {
           tryPickFrom(MH_TASKS_HARD);
-          tryPickFrom(MH_TASKS_HARD);
+          if (actorCount >= 2) tryPickFrom(MH_TASKS_HARD);
           while (chosen.length < actorCount) {
             if (!tryPickFrom(MH_TASKS_BASIC)) break;
           }
@@ -36199,14 +36284,10 @@
             if (!tryPickFrom(MH_TASKS_BASIC)) break;
           }
         }
-        if (mhState.diff === 'easy' && chosen[0]) {
-          mhState.easyUsedPreps.push(chosen[0].prep);
-        }
 
-        const startXs = actorCount === 1 ? [240] : [130, 240, 350];
+        const startXs = actorCount === 1 ? [240] : (actorCount === 2 ? [168, 312] : [126, 240, 354]);
         const actors = chosen.map((task, idx) => {
           const comp = companions[idx];
-          const prop = props.find((p) => p.id === task.propId) || props[0];
           if (comp.img) mhGetImage(comp.img);
           return {
             id: comp.id,
@@ -36214,44 +36295,67 @@
             img: comp.img,
             emoji: comp.emoji,
             homeX: startXs[idx],
-            homeY: 534,
+            homeY: 536,
             x: startXs[idx],
-            y: 534,
+            y: 536,
             task,
-            prop,
+            targetLabel: task.targetLabel,
             hidden: false,
             depth: 'front',
             pulse: 0,
             sadTimer: 0,
+            scamperT: 0,
+            scamperFromX: startXs[idx],
+            scamperFromY: 536,
             hopT: 0,
             celebrate: false,
+            shiver: false,
             floating: false
           };
         });
 
+        const times = MH_WAVE_TIMES[mhState.diff] || MH_WAVE_TIMES.normal;
+        mhState.waveTimeMax = times[mhState.waveIdx] || 22;
+        mhState.timeLeft = mhState.waveTimeMax;
         mhState.props = props;
         mhState.actors = actors;
-        mhState.mistakes = 0;
         mhState.activeIdx = 0;
         mhState.warnIdx = -1;
         mhState.shake = 0;
         mhState.vignette = 0;
         mhState.drag = { active: false, idx: -1, pid: null, offX: 0, offY: 0, vx: 0 };
-        mhState.phase = 'intro'; // intro -> play -> patrol -> celebrate -> clear | gameover
-        mhState.introT = 56;
-        mhState.monster = { x: -90, y: 112, targetX: -90, mood: 'intro', tilt: 0 };
+        mhState.phase = 'wave_banner';
+        mhState.bannerT = 46;
+        mhState.patrol = { state: 'fly_in', targetActorIdx: 0, peekT: 0, targetX: 240 };
+        mhState.monster = { x: 240, y: 66, scale: 0.45, mood: 'loom' };
         mhState.particles = [];
+
         if ($('mh-hint-card')) $('mh-hint-card').classList.add('hidden');
         if ($('mh-ov')) $('mh-ov').classList.add('hidden');
-        if ($('mh-feedback')) $('mh-feedback').textContent = '⛈️ ドタバタかみなり雲が近づいてきた！みんなを隠そう！';
+        const wb = $('mh-wave-banner');
+        if (wb) {
+          wb.textContent = mhState.waveIdx === 2 ? '⚡ FINAL WAVE 3/3!' : `⛈️ WAVE ${mhState.waveIdx + 1} / 3`;
+          wb.classList.remove('hidden');
+        }
+        if ($('mh-feedback')) {
+          $('mh-feedback').textContent = mhState.waveIdx === 2
+            ? '⚡ 最終ウェーブ！かみなり雲が本気だ、3匹全員を隠そう！'
+            : `⛈️ WAVE ${mhState.waveIdx + 1}！かみなり雲が来る前に仲間を隠そう！`;
+        }
         mhTone('rumble');
         mhRenderOrders();
         mhUpdateHud();
       }
 
       function mhIsHit(a, x, y) {
-        const p = a.prop;
         const t = a.task;
+        if (t.isBetween && t.propA && t.propB) {
+          const mx = (t.propA.x + t.propB.x) * 0.5;
+          const my = (t.propA.y + t.propB.y) * 0.5 + 14;
+          if (Math.hypot(x - mx, y - my) <= t.r) return { hit: true, snapX: mx, snapY: my };
+          return { hit: false };
+        }
+        const p = t.prop;
         const tx = p.x + t.dx;
         const ty = p.y + t.dy;
         if (Math.hypot(x - tx, y - ty) <= t.r) return { hit: true, snapX: p.x + t.snapDx, snapY: p.y + t.snapDy };
@@ -36265,31 +36369,36 @@
       function mhShowCombinedHint(a) {
         const meta = MH_HINT_META[a.task.prep] || { ja: '英語の位置をよく見てみよう！', svg: '' };
         if ($('mh-hint-svg')) $('mh-hint-svg').innerHTML = meta.svg;
-        if ($('mh-hint-ttl')) $('mh-hint-ttl').textContent = `⚠️ あと1回！ "${a.task.prep}" のヒント`;
+        if ($('mh-hint-ttl')) $('mh-hint-ttl').textContent = `⚠️ あと1回！ "${a.task.prep}" のヒント (-3秒)`;
         if ($('mh-hint-desc')) $('mh-hint-desc').textContent = meta.ja;
         if ($('mh-hint-card')) $('mh-hint-card').classList.remove('hidden');
       }
 
-      function mhTriggerClearOverlay() {
+      function mhTriggerVictory() {
+        mhState.phase = 'clear';
         const fs = getFarmState();
-        if (!fs.monsterHideSeek25d) fs.monsterHideSeek25d = { clears: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' };
+        if (!fs.monsterHideSeek25d) fs.monsterHideSeek25d = { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' };
         fs.monsterHideSeek25d.clears = (fs.monsterHideSeek25d.clears || 0) + 1;
+        const isNewBest = mhState.score > (fs.monsterHideSeek25d.bestScore || 0);
+        if (isNewBest) fs.monsterHideSeek25d.bestScore = mhState.score;
         if (mhState.diff === 'easy') fs.monsterHideSeek25d.easyClears = (fs.monsterHideSeek25d.easyClears || 0) + 1;
         else if (mhState.diff === 'normal') fs.monsterHideSeek25d.normalClears = (fs.monsterHideSeek25d.normalClears || 0) + 1;
         else fs.monsterHideSeek25d.hardClears = (fs.monsterHideSeek25d.hardClears || 0) + 1;
         fs.monsterHideSeek25d.playedDate = typeof getTodayStr === 'function' ? getTodayStr() : '';
         if (typeof saveState === 'function') saveState();
-        if ($('mh-clear-pill')) $('mh-clear-pill').textContent = `🏆 ${fs.monsterHideSeek25d.clears}`;
+        if ($('mh-clear-pill')) $('mh-clear-pill').textContent = `🏆 ${fs.monsterHideSeek25d.bestScore || 0}`;
         mhTone('clear');
-        mhSpeak('Stage clear! You saved your friends!');
+        mhSpeak('All waves clear! You saved the whole island!');
 
         const ov = $('mh-ov');
         if (ov) {
           ov.innerHTML = `
             <div class="mh-ov-box">
-              <div style="font-size:32px; margin-bottom:4px;">🎉🛡️✨</div>
-              <div style="font-size:17px; font-weight:900; color:#15803d;">STAGE CLEAR!</div>
-              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">ドタバタかみなり雲が通りすぎたよ！<br>英語を理解して仲間を守れたね！</div>
+              <div style="font-size:32px; margin-bottom:2px;">🎉🛡️⚡</div>
+              <div style="font-size:17px; font-weight:900; color:#15803d;">ALL 3 WAVES CLEAR!</div>
+              <div style="font-size:34px; font-weight:900; color:#b45309; line-height:1.1; margin:4px 0;">${mhState.score}</div>
+              ${isNewBest ? '<div style="display:inline-block; padding:2px 10px; border-radius:999px; background:#fef08a; border:1.5px solid #ca8a04; color:#713f12; font-size:11px; font-weight:900;">🎉 NEW HIGH SCORE!</div>' : `<div style="font-size:11px; font-weight:900; color:#78552b;">🏆 ベスト：${fs.monsterHideSeek25d.bestScore}</div>`}
+              <div style="font-size:12px; font-weight:800; color:#45290d; margin-top:6px;">ドタバタかみなり雲を追い払ったよ！</div>
               <div class="mh-ov-btns">
                 <button type="button" class="mh-btn-pri" id="btn-mh-again">🔁 もう1回</button>
                 <button type="button" class="mh-btn-sec" id="btn-mh-exit">🌿 島へもどる</button>
@@ -36297,25 +36406,28 @@
             </div>
           `;
           ov.classList.remove('hidden');
-          if ($('btn-mh-again')) $('btn-mh-again').onclick = () => { mhState.stageIdx = 0; mhState.easyUsedPreps = []; mhSetupStage(); };
+          if ($('btn-mh-again')) $('btn-mh-again').onclick = () => openMonsterHideSeekGame(mhState.diff);
           if ($('btn-mh-exit')) $('btn-mh-exit').onclick = closeMonsterHideSeekGame;
         }
       }
 
-      function mhTriggerGameOver() {
+      function mhTriggerGameOver(reason) {
         mhState.phase = 'gameover';
-        mhState.monster.targetX = 240;
         mhState.monster.mood = 'found';
-        mhState.shake = 14;
+        mhState.shake = 16;
         mhTone('gameover');
-        mhSpeak('Oh no! The thunder cloud found you! Try again!');
+        mhSpeak(reason === 'time' ? 'Time is up! The thunder cloud arrived!' : 'Oh no! The thunder cloud found you!');
         const ov = $('mh-ov');
         if (ov) {
+          const msg = reason === 'time'
+            ? 'かみなり雲が広場に到着しちゃった！<br>もう少しすばやく隠してみよう！'
+            : 'かみなり雲に見つかっちゃった！<br>もういちど英語を聞いて挑戦しよう！';
           ov.innerHTML = `
             <div class="mh-ov-box">
               <div style="font-size:32px; margin-bottom:4px;">⛈️💦</div>
               <div style="font-size:17px; font-weight:900; color:#b91c1c;">GAME OVER</div>
-              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">かみなり雲に見つかっちゃった！<br>もういちど英語を聞いて挑戦しよう！</div>
+              <div style="font-size:12.5px; font-weight:800; color:#45290d; margin-top:6px;">${msg}</div>
+              <div style="font-size:12px; font-weight:900; color:#78552b; margin-top:4px;">Score: ${mhState.score}</div>
               <div class="mh-ov-btns">
                 <button type="button" class="mh-btn-pri" id="btn-mh-retry">🔁 もう1回挑戦</button>
                 <button type="button" class="mh-btn-sec" id="btn-mh-exit2">🌿 島へもどる</button>
@@ -36323,7 +36435,7 @@
             </div>
           `;
           ov.classList.remove('hidden');
-          if ($('btn-mh-retry')) $('btn-mh-retry').onclick = () => mhSetupStage();
+          if ($('btn-mh-retry')) $('btn-mh-retry').onclick = () => openMonsterHideSeekGame(mhState.diff);
           if ($('btn-mh-exit2')) $('btn-mh-exit2').onclick = closeMonsterHideSeekGame;
         }
       }
@@ -36340,13 +36452,20 @@
           a.depth = a.task.depth;
           a.floating = (a.task.depth === 'above');
           a.hopT = 1.0;
+          mhState.combo += 1;
+          const pts = 100 + (mhState.combo - 1) * 30;
+          mhState.score += pts;
           mhState.warnIdx = -1;
           if ($('mh-hint-card')) $('mh-hint-card').classList.add('hidden');
           mhTone('ok');
           mhSpawnSparkles(a.x, a.y, '#4ade80', 14);
           mhSpawnSparkles(a.x, a.y, '#fde047', 12);
-          mhSpeak(`Great! ${a.task.prep} ${a.prop.label}!`);
-          if ($('mh-feedback')) $('mh-feedback').textContent = `✨ ${a.name} は "${a.task.prep}" に上手に隠れたよ！`;
+          mhSpeak(`Great! ${a.task.prep} ${a.targetLabel}!`);
+          if ($('mh-feedback')) {
+            $('mh-feedback').textContent = mhState.combo >= 2
+              ? `🔥 ${mhState.combo}コンボ！ +${pts}点！`
+              : `✨ ${a.name} セーフ！ +${pts}点！`;
+          }
 
           const nextIdx = mhState.actors.findIndex((x) => !x.hidden);
           mhState.activeIdx = nextIdx;
@@ -36354,71 +36473,75 @@
           mhUpdateHud();
 
           if (nextIdx === -1) {
+            // Speed bonus + Start Suspenseful Peek-In Patrol!
+            const speedBonus = Math.round(mhState.timeLeft * 10);
+            mhState.score += speedBonus;
+            mhUpdateHud();
             mhState.phase = 'patrol';
+            const peekIdx = Math.floor(Math.random() * mhState.actors.length);
+            const peekActor = mhState.actors[peekIdx];
+            mhState.patrol = {
+              state: 'approach',
+              targetActorIdx: peekIdx,
+              peekT: 58,
+              targetX: Math.max(95, Math.min(MH_W - 95, peekActor ? peekActor.x : 240))
+            };
             mhState.monster.x = -110;
-            mhState.monster.y = 116;
+            mhState.monster.y = 114;
+            mhState.monster.scale = 1.0;
             mhState.monster.mood = 'search';
             mhTone('rumble');
-            if ($('mh-feedback')) $('mh-feedback').textContent = '🤫 しーっ！ドタバタかみなり雲が探しているよ…！';
+            if ($('mh-feedback')) $('mh-feedback').textContent = `🤫 しーっ！スピードボーナス +${speedBonus}点！かみなり雲が来るぞ…！`;
           }
         } else {
-          a.x = a.homeX;
-          a.y = a.homeY;
-          a.sadTimer = 50;
+          // Comical panic scamper back + -3.0s storm surge + combined Stage 1+2 hint!
+          a.scamperFromX = a.x;
+          a.scamperFromY = a.y;
+          a.scamperT = 26;
+          a.sadTimer = 54;
+          mhState.combo = 0;
           mhState.mistakes += 1;
+          mhState.timeLeft = Math.max(0.5, mhState.timeLeft - 3.0);
           mhState.warnIdx = idx;
           mhState.activeIdx = idx;
-          mhState.shake = 10;
+          mhState.shake = 12;
           mhUpdateHud();
           mhRenderOrders();
           if (mhState.mistakes >= 2) {
-            mhTriggerGameOver();
+            mhTriggerGameOver('miss');
           } else {
             mhTone('miss');
-            mhState.monster.targetX = 112;
-            mhState.monster.mood = 'close';
             mhShowCombinedHint(a);
-            if ($('mh-feedback')) $('mh-feedback').textContent = '⚠️ Not there! あと1回で見つかるよ！ヒントを見てね！';
+            if ($('mh-feedback')) $('mh-feedback').textContent = '😱 丸見えだ！雷雲がグッと近づいた（-3秒）！あと1回！';
             setTimeout(() => {
-              if (mhState && mhState.phase === 'play') mhSpeak(`Not there! Hide ${a.task.prep} ${a.prop.label}!`);
+              if (mhState && mhState.phase === 'play') mhSpeak(`Not there! Hide ${a.task.prep} ${a.targetLabel}!`);
             }, 180);
           }
         }
       }
 
-      // --- Storybook Watercolor Prop Drawing ---
-      function mhDrawPropImage(ctx, key, x, y, w, h, shadowRy) {
+      // --- Storybook Watercolor Prop Drawing (with grounded rock shadow fix!) ---
+      function mhDrawPropImage(ctx, key, x, y, w, h, shadowRy, shadowYFrac) {
         const im = mhGetImage(MH_ASSET_PATHS[key]);
         if (shadowRy > 0) {
           ctx.save();
           ctx.fillStyle = 'rgba(24, 52, 20, 0.28)';
           ctx.beginPath();
-          ctx.ellipse(x, y + h * 0.34, w * 0.42, shadowRy, 0, 0, Math.PI * 2);
+          ctx.ellipse(x, y + h * (shadowYFrac || 0.32), w * 0.41, shadowRy, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
         if (im && im.complete && im.naturalWidth > 0) {
           ctx.drawImage(im, x - w * 0.5, y - h * 0.5, w, h);
-          return true;
         }
-        return false;
       }
 
       function mhDrawProp(ctx, p) {
-        if (p.id === 'two_trees') {
-          mhDrawPropImage(ctx, 'tree', p.x - 46, p.y - 4, p.w, p.h, 11);
-          mhDrawPropImage(ctx, 'tree', p.x + 46, p.y - 4, p.w, p.h, 11);
-        } else if (p.id === 'pond') {
-          mhDrawPropImage(ctx, 'pond', p.x, p.y, p.w, p.h, 0);
-        } else if (p.id === 'bridge') {
-          mhDrawPropImage(ctx, 'bridge', p.x, p.y, p.w, p.h, 0);
-        } else if (p.id === 'open_box') {
-          mhDrawPropImage(ctx, 'open_box', p.x, p.y, p.w, p.h, 13);
-        } else if (p.id === 'rock') {
-          mhDrawPropImage(ctx, 'rock', p.x, p.y, p.w, p.h, 13);
-        } else if (p.id === 'tree') {
-          mhDrawPropImage(ctx, 'tree', p.x, p.y, p.w, p.h, 15);
-        }
+        if (p.id === 'pond') mhDrawPropImage(ctx, 'pond', p.x, p.y, p.w, p.h, 0);
+        else if (p.id === 'bridge') mhDrawPropImage(ctx, 'bridge', p.x, p.y, p.w, p.h, 0);
+        else if (p.id === 'open_box') mhDrawPropImage(ctx, 'open_box', p.x, p.y, p.w, p.h, 12, 0.30);
+        else if (p.id === 'rock') mhDrawPropImage(ctx, 'rock', p.x, p.y, p.w, p.h, 12, 0.22); // Grounded tightly under boulder!
+        else if (p.id === 'tree') mhDrawPropImage(ctx, 'tree', p.x, p.y, p.w, p.h, 14, 0.36);
       }
 
       function mhDrawBoxFrontRim(ctx, p) {
@@ -36431,25 +36554,24 @@
 
       function mhDrawActor(ctx, a, isDragging) {
         ctx.save();
-        const idleBob = (!a.hidden && !isDragging) ? Math.sin(mhState.tick * 0.09 + a.homeX) * 2.5 : 0;
+        const idleBob = (!a.hidden && !isDragging && a.scamperT <= 0) ? Math.sin(mhState.tick * 0.09 + a.homeX) * 2.5 : 0;
         const floatBob = a.floating ? Math.sin(mhState.tick * 0.13) * 5 : 0;
         const hopBob = a.hopT > 0 ? -Math.sin(a.hopT * Math.PI) * 18 : 0;
-        const celebBob = a.celebrate ? -Math.abs(Math.sin(mhState.tick * 0.24)) * 20 : 0;
-        const peekSway = (a.hidden && !a.floating && !a.celebrate) ? Math.sin(mhState.tick * 0.12 + a.homeX) * 1.5 : 0;
+        const celebBob = a.celebrate ? -Math.abs(Math.sin(mhState.tick * 0.25)) * 22 : 0;
+        const shiverX = a.shiver ? Math.sin(mhState.tick * 1.4) * 3.2 : 0;
+        const peekSway = (a.hidden && !a.floating && !a.celebrate && !a.shiver) ? Math.sin(mhState.tick * 0.12 + a.homeX) * 1.4 : 0;
         const crouchScaleY = (a.hidden && !a.floating && !a.celebrate && (a.depth === 'under_bridge' || a.depth === 'behind' || a.depth === 'in_box')) ? 0.86 : 1.0;
         const sizeScale = a.hidden && !a.celebrate ? 0.86 : (isDragging ? 1.12 : 1.0);
 
-        const drawX = a.x + peekSway;
+        const drawX = a.x + peekSway + shiverX;
         const drawY = a.y + idleBob + floatBob + hopBob + celebBob + (isDragging ? -12 : 0);
 
-        // Ground contact shadow (detached far below when floating "above"!)
         const shY = a.floating ? (a.y + 62) : (isDragging ? (a.y + 24) : (a.y + 22));
         ctx.fillStyle = 'rgba(20, 42, 16, 0.34)';
         ctx.beginPath();
         ctx.ellipse(a.x, shY, a.floating ? 14 : 22, a.floating ? 5 : 8, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Subtle cloud-puff cushion under floating "above" companion so "in the air" reads instantly!
         if (a.floating) {
           ctx.fillStyle = 'rgba(255, 255, 255, 0.78)';
           ctx.beginPath();
@@ -36459,23 +36581,21 @@
           ctx.fill();
         }
 
-        // Active / pulse glow ring for unhidden companion
         if ((mhState.actors[mhState.activeIdx] === a && !a.hidden) || a.pulse > 0) {
           ctx.strokeStyle = `rgba(250, 204, 21, ${0.6 + Math.sin(mhState.tick * 0.18) * 0.32})`;
           ctx.lineWidth = 3.5;
           ctx.beginPath(); ctx.arc(drawX, drawY, 30 + a.pulse * 8, 0, Math.PI * 2); ctx.stroke();
         }
 
-        // Storybook character cutout sprite (soft warm cream halo, NO clunky thick yellow coin frame!)
         const sz = 54 * sizeScale;
         ctx.save();
         ctx.translate(drawX, drawY);
         if (isDragging) ctx.rotate(Math.max(-0.18, Math.min(0.18, (mhState.drag.vx || 0) * 0.02)));
+        else if (a.scamperT > 0) ctx.rotate(Math.sin(mhState.tick * 0.9) * 0.22);
         ctx.scale(1, crouchScaleY);
 
         const im = a.img ? mhGetImage(a.img) : null;
         if (im && im.complete && im.naturalWidth > 0) {
-          // Soft drop shadow + clean circular feathered storybook portrait
           ctx.save();
           ctx.shadowColor = 'rgba(40, 24, 8, 0.36)';
           ctx.shadowBlur = 6;
@@ -36495,17 +36615,22 @@
         }
         ctx.restore();
 
-        // Status callouts
         if (a.sadTimer > 0) {
           ctx.save();
           ctx.fillStyle = 'rgba(254, 226, 226, 0.96)'; ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 1.8;
-          ctx.beginPath(); ctx.roundRect(drawX - 42, drawY - 46, 84, 21, 10); ctx.fill(); ctx.stroke();
+          ctx.beginPath(); ctx.roundRect(drawX - 44, drawY - 46, 88, 21, 10); ctx.fill(); ctx.stroke();
           ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#b91c1c';
-          ctx.fillText('💦 Not there!', drawX, drawY - 32);
+          ctx.fillText('😱 Not there!', drawX, drawY - 32);
           ctx.restore();
+        } else if (a.shiver) {
+          ctx.font = '16px sans-serif'; ctx.textAlign = 'center';
+          ctx.fillText('💦🤫', drawX + 18, drawY - 22);
         } else if (a.hidden && mhState.phase === 'patrol') {
           ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
           ctx.fillText('🤫', drawX + 18, drawY - 18);
+        } else if (a.celebrate) {
+          ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#15803d';
+          ctx.fillText('🎉 Yay!', drawX, drawY - 32);
         } else if (a.hidden && a.hopT > 0) {
           ctx.font = '900 12px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#15803d';
           ctx.fillText('✨ Safe!', drawX, drawY - 32);
@@ -36520,59 +36645,59 @@
         ctx.restore();
       }
 
-      // 「ドタバタかみなり雲」 Monster Renderer + Sweeping Searchlight Cone!
+      // 「ドタバタかみなり雲」 Monster Renderer (Looming approach + Suspenseful Peek-In Searchlight!)
       function mhDrawMonster(ctx, m, tick) {
-        if (m.x < -115 || m.x > MH_W + 120) return;
+        if (m.x < -125 || m.x > MH_W + 125) return;
         ctx.save();
-        const hover = Math.sin(tick * 0.18) * 7;
-        const tilt = Math.sin(tick * 0.24) * 0.08;
+        const sc = m.scale || 1.0;
+        const hover = Math.sin(tick * 0.18) * (7 * sc);
+        const tilt = Math.sin(tick * 0.25) * (m.mood === 'peek' ? 0.14 : 0.08);
         const mx = m.x, my = m.y + hover;
 
-        // Sweeping golden searchlight beam during patrol or close warning!
-        if (m.mood === 'search' || m.mood === 'close') {
-          const sweep = Math.sin(tick * 0.11) * 58;
-          const beamG = ctx.createLinearGradient(mx, my + 24, mx + sweep, my + 240);
-          beamG.addColorStop(0, 'rgba(254, 240, 138, 0.52)');
+        // Sweeping golden searchlight cone during patrol / peek!
+        if (m.mood === 'search' || m.mood === 'peek') {
+          const sweep = m.mood === 'peek' ? Math.sin(tick * 0.28) * 26 : Math.sin(tick * 0.12) * 58;
+          const beamG = ctx.createLinearGradient(mx, my + 24, mx + sweep, my + 260);
+          beamG.addColorStop(0, m.mood === 'peek' ? 'rgba(254, 240, 138, 0.68)' : 'rgba(254, 240, 138, 0.48)');
           beamG.addColorStop(0.75, 'rgba(254, 240, 138, 0.16)');
           beamG.addColorStop(1, 'rgba(254, 240, 138, 0)');
           ctx.fillStyle = beamG;
           ctx.beginPath();
           ctx.moveTo(mx - 16, my + 24);
           ctx.lineTo(mx + 16, my + 24);
-          ctx.lineTo(mx + sweep + 68, my + 245);
-          ctx.lineTo(mx + sweep - 68, my + 245);
+          ctx.lineTo(mx + sweep + 72, my + 265);
+          ctx.lineTo(mx + sweep - 72, my + 265);
           ctx.closePath();
           ctx.fill();
         }
 
-        // Ground shadow below cloud
-        ctx.fillStyle = 'rgba(30, 18, 54, 0.24)';
-        ctx.beginPath(); ctx.ellipse(mx, my + 86 - hover, 48, 13, 0, 0, Math.PI * 2); ctx.fill();
+        // Ground shadow grows as the thunder cloud approaches!
+        ctx.fillStyle = `rgba(30, 18, 54, ${0.14 + sc * 0.16})`;
+        ctx.beginPath(); ctx.ellipse(mx, my + 84 * sc - hover, 48 * sc, 13 * sc, 0, 0, Math.PI * 2); ctx.fill();
 
-        // Draw high-res watercolor Dotabata Kaminari-gumo illustration!
         ctx.save();
         ctx.translate(mx, my);
         ctx.rotate(tilt);
+        ctx.scale(sc, sc);
         const im = mhGetImage(MH_ASSET_PATHS.monster);
         if (im && im.complete && im.naturalWidth > 0) {
           ctx.drawImage(im, -66, -66, 132, 132);
         }
         ctx.restore();
 
-        // Expressive speech bubble
         let msg = '';
-        if (m.mood === 'intro') msg = 'Grrr... Where are you?!';
-        else if (m.mood === 'search') msg = 'Where are they...?';
-        else if (m.mood === 'close') msg = 'I hear you...!';
+        if (m.mood === 'search') msg = 'Where are they...?';
+        else if (m.mood === 'peek') msg = 'Hmm...? 👀';
+        else if (m.mood === 'leave') msg = 'Nobody here!';
         else if (m.mood === 'found') msg = 'Found you!! ⚡';
         if (msg) {
-          ctx.fillStyle = m.mood === 'close' || m.mood === 'found' ? 'rgba(254, 226, 226, 0.96)' : 'rgba(255, 253, 245, 0.95)';
-          ctx.strokeStyle = m.mood === 'close' || m.mood === 'found' ? '#dc2626' : '#4c1d95';
+          ctx.fillStyle = m.mood === 'peek' || m.mood === 'found' ? 'rgba(254, 226, 226, 0.96)' : 'rgba(255, 253, 245, 0.95)';
+          ctx.strokeStyle = m.mood === 'peek' || m.mood === 'found' ? '#dc2626' : '#4c1d95';
           ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.roundRect(mx - 62, my - 82, 124, 24, 11); ctx.fill(); ctx.stroke();
-          ctx.fillStyle = m.mood === 'close' || m.mood === 'found' ? '#991b1b' : '#3b0764';
+          ctx.beginPath(); ctx.roundRect(mx - 62, my - 78 * sc, 124, 24, 11); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = m.mood === 'peek' || m.mood === 'found' ? '#991b1b' : '#3b0764';
           ctx.font = '900 11px sans-serif'; ctx.textAlign = 'center';
-          ctx.fillText(msg, mx, my - 66);
+          ctx.fillText(msg, mx, my - 78 * sc + 16);
         }
         ctx.restore();
       }
@@ -36586,71 +36711,100 @@
           if (a.pulse > 0) a.pulse = Math.max(0, a.pulse - 0.04 * dtScale);
           if (a.sadTimer > 0) a.sadTimer = Math.max(0, a.sadTimer - dtScale);
           if (a.hopT > 0) a.hopT = Math.max(0, a.hopT - 0.045 * dtScale);
+          if (a.scamperT > 0) {
+            a.scamperT = Math.max(0, a.scamperT - dtScale);
+            const u = 1 - (a.scamperT / 26);
+            // Panic pause for first 35%, then rapid comical scamper back home!
+            const moveU = u < 0.35 ? 0 : (u - 0.35) / 0.65;
+            a.x = a.scamperFromX + (a.homeX - a.scamperFromX) * moveU;
+            a.y = a.scamperFromY + (a.homeY - a.scamperFromY) * moveU - Math.sin(moveU * Math.PI) * 28;
+          }
         });
         mhState.particles.forEach((p) => {
           p.x += p.vx * dtScale; p.y += p.vy * dtScale; p.vy += 0.09 * dtScale; p.life -= 0.028 * dtScale;
         });
         mhState.particles = mhState.particles.filter((p) => p.life > 0);
 
-        // Occasional golden lightning sparks from monster when visible
-        if (mhState.monster.x > -40 && mhState.monster.x < MH_W + 40 && Math.random() < 0.16 * dtScale) {
-          mhSpawnSparkles(mhState.monster.x + (Math.random() - 0.5) * 60, mhState.monster.y + 38, '#fde047', 1);
+        if (mhState.monster.x > -40 && mhState.monster.x < MH_W + 40 && Math.random() < 0.14 * dtScale) {
+          mhSpawnSparkles(mhState.monster.x + (Math.random() - 0.5) * 50, mhState.monster.y + 30 * (mhState.monster.scale || 1), '#fde047', 1);
         }
 
-        if (mhState.phase === 'intro') {
-          mhState.introT -= dtScale;
-          if (mhState.introT > 26) {
-            mhState.monster.x += (135 - mhState.monster.x) * Math.min(1, 0.16 * dtScale);
-          } else {
-            mhState.monster.x += (-105 - mhState.monster.x) * Math.min(1, 0.14 * dtScale);
-          }
-          if (mhState.introT <= 0) {
+        if (mhState.phase === 'wave_banner') {
+          mhState.bannerT -= dtScale;
+          if (mhState.bannerT <= 0) {
+            if ($('mh-wave-banner')) $('mh-wave-banner').classList.add('hidden');
             mhState.phase = 'play';
-            mhState.monster.x = -110;
-            mhState.monster.targetX = -110;
-            mhState.monster.mood = 'lurk';
-            if ($('mh-feedback')) {
-              $('mh-feedback').textContent = mhState.diff === 'easy'
-                ? '👆 英語を聞いて、仲間を正しい場所へドラッグして隠そう！'
-                : '👆 3匹それぞれの英語を読んで、全員を正しく隠そう！';
-            }
-            if (mhState.actors[0]) {
-              mhSpeak(`Hide ${mhState.actors[0].task.prep} ${mhState.actors[0].prop.label}!`);
-            }
+            if (mhState.actors[0]) mhSpeak(`Hide ${mhState.actors[0].task.prep} ${mhState.actors[0].targetLabel}!`);
           }
         } else if (mhState.phase === 'play') {
-          const targetV = mhState.mistakes > 0 ? 0.24 : 0;
+          // Real-time approaching storm countdown!
+          mhState.timeLeft = Math.max(0, mhState.timeLeft - (dtScale / 60));
+          const progress = 1 - (mhState.timeLeft / Math.max(1, mhState.waveTimeMax));
+          // Monster looms closer & larger from distant sky as timer counts down!
+          mhState.monster.x = 240 + Math.sin(mhState.tick * 0.045) * 85;
+          mhState.monster.y = 58 + progress * 68;
+          mhState.monster.scale = 0.42 + progress * 0.56;
+          mhState.monster.mood = 'loom';
+          const targetV = progress > 0.62 ? (progress - 0.62) * 0.9 : 0;
           mhState.vignette += (targetV - mhState.vignette) * Math.min(1, 0.08 * dtScale);
-          mhState.monster.x += (mhState.monster.targetX - mhState.monster.x) * Math.min(1, 0.12 * dtScale);
+          mhUpdateHud();
+          if (mhState.timeLeft <= 0) {
+            mhTriggerGameOver('time');
+          }
         } else if (mhState.phase === 'patrol') {
-          mhState.vignette += (0.36 - mhState.vignette) * Math.min(1, 0.08 * dtScale);
-          mhState.monster.x += 3.1 * dtScale;
-          if (mhState.monster.x > MH_W + 105) {
-            mhState.phase = 'celebrate';
-            mhState.celebT = 52;
-            mhState.actors.forEach((a) => {
-              a.celebrate = true;
-              mhSpawnSparkles(a.x, a.y, '#fde047', 12);
-              mhSpawnSparkles(a.x, a.y, '#4ade80', 10);
-            });
-            mhTone('ok');
-            if ($('mh-feedback')) $('mh-feedback').textContent = '🎉 やったー！かみなり雲が通りすぎたよ！';
+          // Suspenseful Peek-In Patrol: Fly to target hidden companion -> Stop & Peek (companion shivers!) -> Shrug & Leave!
+          mhState.vignette += (0.38 - mhState.vignette) * Math.min(1, 0.08 * dtScale);
+          const pt = mhState.patrol;
+          if (pt.state === 'approach') {
+            mhState.monster.x += 4.0 * dtScale;
+            if (mhState.monster.x >= pt.targetX) {
+              mhState.monster.x = pt.targetX;
+              pt.state = 'peek';
+              mhState.monster.mood = 'peek';
+              const targetA = mhState.actors[pt.targetActorIdx];
+              if (targetA) targetA.shiver = true;
+              mhTone('tense');
+              if ($('mh-feedback')) $('mh-feedback').textContent = '👀 じーっ…！バレないように息をひそめて…！';
+            }
+          } else if (pt.state === 'peek') {
+            pt.peekT -= dtScale;
+            mhState.monster.y = 114 + Math.sin(mhState.tick * 0.25) * 6;
+            if (pt.peekT <= 0) {
+              pt.state = 'leave';
+              mhState.monster.mood = 'leave';
+              mhState.actors.forEach((a) => { a.shiver = false; });
+              if ($('mh-feedback')) $('mh-feedback').textContent = '😮‍💨 見つからなかった！通りすぎていくよ！';
+            }
+          } else {
+            mhState.monster.x += 5.2 * dtScale;
+            if (mhState.monster.x > MH_W + 115) {
+              mhState.phase = 'celebrate';
+              mhState.celebT = 52;
+              mhState.actors.forEach((a) => {
+                a.celebrate = true;
+                mhSpawnSparkles(a.x, a.y, '#fde047', 12);
+                mhSpawnSparkles(a.x, a.y, '#4ade80', 10);
+              });
+              mhTone('ok');
+              if ($('mh-feedback')) $('mh-feedback').textContent = `🎉 WAVE ${mhState.waveIdx + 1} クリア！`;
+            }
           }
         } else if (mhState.phase === 'celebrate') {
           mhState.vignette += (0 - mhState.vignette) * Math.min(1, 0.1 * dtScale);
           mhState.celebT -= dtScale;
           if (mhState.celebT <= 0) {
-            mhState.phase = 'clear';
-            if (mhState.diff === 'easy' && mhState.stageIdx < 2) {
-              mhState.stageIdx += 1;
-              mhSetupStage();
+            if (mhState.waveIdx < 2) {
+              mhState.waveIdx += 1;
+              mhSetupWave();
             } else {
-              mhTriggerClearOverlay();
+              mhTriggerVictory();
             }
           }
         } else if (mhState.phase === 'gameover') {
-          mhState.vignette += (0.45 - mhState.vignette) * Math.min(1, 0.1 * dtScale);
-          mhState.monster.x += (mhState.monster.targetX - mhState.monster.x) * Math.min(1, 0.16 * dtScale);
+          mhState.vignette += (0.46 - mhState.vignette) * Math.min(1, 0.1 * dtScale);
+          mhState.monster.x += (240 - mhState.monster.x) * Math.min(1, 0.14 * dtScale);
+          mhState.monster.y += (156 - mhState.monster.y) * Math.min(1, 0.14 * dtScale);
+          mhState.monster.scale += (1.15 - (mhState.monster.scale || 1)) * Math.min(1, 0.12 * dtScale);
         }
       }
 
@@ -36661,7 +36815,6 @@
         const W = cv.width, H = cv.height;
         ctx.clearRect(0, 0, W, H);
 
-        // 1. Full-bleed background meadow (cover-fill so ZERO empty bands ever show!)
         const bgIm = mhGetImage(MH_ASSET_PATHS.bg);
         if (bgIm && bgIm.complete && bgIm.naturalWidth > 0) {
           const coverScale = Math.max(W / bgIm.naturalWidth, H / bgIm.naturalHeight);
@@ -36681,18 +36834,16 @@
         ctx.translate(vp.offX + sx, vp.offY + sy);
         ctx.scale(vp.scale, vp.scale);
 
-        // 2. Multi-Layer 2.5D Diorama Depth Sorting!
-        // Layer A: Pond (flat on ground)
+        // Layer A: Pond
         mhState.props.filter((p) => p.id === 'pond').forEach((p) => mhDrawProp(ctx, p));
         // Layer B: Actors tucked "behind" trees/rocks
         mhState.actors.forEach((a, idx) => {
           if (mhState.drag.active && mhState.drag.idx === idx) return;
           if (a.hidden && !a.celebrate && a.depth === 'behind') mhDrawActor(ctx, a, false);
         });
-        // Layer C: Upper & Mid Props (trees, two_trees, rock, open_box)
+        // Layer C: Upper & Mid Props (tree, rock, open_box)
         mhState.props.filter((p) => p.id !== 'pond' && p.id !== 'bridge').sort((a, b) => a.y - b.y).forEach((p) => {
           mhDrawProp(ctx, p);
-          // Immediately draw any actor tucked "in_box" inside THIS open_box, then cap with front wooden rim!
           if (p.id === 'open_box') {
             mhState.actors.forEach((a, idx) => {
               if (mhState.drag.active && mhState.drag.idx === idx) return;
@@ -36701,12 +36852,12 @@
             mhDrawBoxFrontRim(ctx, p);
           }
         });
-        // Layer D: Actors tucked "under_bridge" (drawn BEFORE bridge so the wooden arch covers them!)
+        // Layer D: Actors tucked "under_bridge"
         mhState.actors.forEach((a, idx) => {
           if (mhState.drag.active && mhState.drag.idx === idx) return;
           if (a.hidden && !a.celebrate && a.depth === 'under_bridge') mhDrawActor(ctx, a, false);
         });
-        // Layer E: Wooden Arch Bridge spanning the sparkling brook
+        // Layer E: Wooden Arch Bridge spanning the brook
         mhState.props.filter((p) => p.id === 'bridge').forEach((p) => mhDrawProp(ctx, p));
         // Layer F: Foreground, floating ("above"), waiting, and celebrating actors
         mhState.actors.forEach((a, idx) => {
@@ -36726,7 +36877,6 @@
 
         ctx.restore();
 
-        // 3. Atmospheric Storm Vignette when monster approaches or patrols
         if (mhState.vignette > 0.01) {
           const vg = ctx.createRadialGradient(W * 0.5, H * 0.5, Math.min(W, H) * 0.25, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
           vg.addColorStop(0, 'rgba(30, 18, 54, 0)');
@@ -36767,19 +36917,22 @@
         mhLastMs = 0;
 
         const fs = getFarmState();
-        if (!fs.monsterHideSeek25d) fs.monsterHideSeek25d = { clears: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' };
-        if ($('mh-clear-pill')) $('mh-clear-pill').textContent = `🏆 ${fs.monsterHideSeek25d.clears || 0}`;
+        if (!fs.monsterHideSeek25d) fs.monsterHideSeek25d = { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '' };
+        if ($('mh-clear-pill')) $('mh-clear-pill').textContent = `🏆 ${fs.monsterHideSeek25d.bestScore || 0}`;
 
         const diff = initialDiff || 'easy';
         document.querySelectorAll('#mh-diff-tabs .mh-diff-btn').forEach((b) => b.classList.toggle('on', b.dataset.diff === diff));
         mhState = {
           diff,
-          stageIdx: 0,
-          easyUsedPreps: [],
+          waveIdx: 0,
+          score: 0,
+          combo: 0,
           mistakes: 0,
+          waveTimeMax: 24,
+          timeLeft: 24,
           tick: 0,
-          phase: 'intro',
-          introT: 56,
+          phase: 'wave_banner',
+          bannerT: 46,
           celebT: 0,
           shake: 0,
           vignette: 0,
@@ -36788,10 +36941,11 @@
           props: [],
           actors: [],
           particles: [],
-          monster: { x: -110, y: 112, targetX: -110, mood: 'intro' },
+          patrol: { state: 'approach', targetActorIdx: 0, peekT: 58, targetX: 240 },
+          monster: { x: 240, y: 66, scale: 0.45, mood: 'loom' },
           drag: { active: false, idx: -1, pid: null, offX: 0, offY: 0, vx: 0 }
         };
-        mhSetupStage();
+        mhSetupWave();
         mhRaf = requestAnimationFrame(mhLoop);
       }
 
@@ -36802,9 +36956,9 @@
             if (!mhState || mhState.phase !== 'play') return;
             ev.preventDefault();
             const pt = mhCanvasToLogical(ev);
-            let hitIdx = -1, bestD = 42;
+            let hitIdx = -1, bestD = 44;
             mhState.actors.forEach((a, idx) => {
-              if (a.hidden) return;
+              if (a.hidden || a.scamperT > 0) return;
               const d = Math.hypot(pt.x - a.x, pt.y - a.y);
               if (d < bestD) { bestD = d; hitIdx = idx; }
             });
@@ -36815,8 +36969,7 @@
             mhState.activeIdx = hitIdx;
             mhRenderOrders();
             mhTone('pick');
-            // Speak the picked companion's English instruction immediately!
-            mhSpeak(`Hide ${a.task.prep} ${a.prop.label}!`);
+            mhSpeak(`Hide ${a.task.prep} ${a.targetLabel}!`);
           };
           cv.onpointermove = (ev) => {
             if (!mhState || !mhState.drag.active || mhState.drag.pid !== ev.pointerId) return;
@@ -36845,11 +36998,7 @@
             if (!btn || !mhState) return;
             const d = btn.dataset.diff;
             if (!d) return;
-            document.querySelectorAll('#mh-diff-tabs .mh-diff-btn').forEach((b) => b.classList.toggle('on', b === btn));
-            mhState.diff = d;
-            mhState.stageIdx = 0;
-            mhState.easyUsedPreps = [];
-            mhSetupStage();
+            openMonsterHideSeekGame(d);
           };
         }
         if ($('btn-mh-hint-ok')) $('btn-mh-hint-ok').onclick = () => { if ($('mh-hint-card')) $('mh-hint-card').classList.add('hidden'); };
