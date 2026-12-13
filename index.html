@@ -29698,6 +29698,40 @@
           slideWindNodes.gain.setTargetAtTime(0.035 + speedNorm * 0.095, now, 0.08);
         } catch (e) {}
       }
+      const slideLeafGeo = new THREE.PlaneGeometry(0.32, 0.18);
+      const slideStreakGeo = new THREE.BoxGeometry(0.08, 0.06, 0.95);
+      const slideLandingLeafCols = [0x65a30d, 0x84cc16, 0xd97706, 0xb45309, 0xeab308];
+
+      function spawnLandingLeafBurst(cx, cy, cz) {
+        for (let i = 0; i < 22; i++) {
+          const ang = (i / 22) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+          const spd = 0.055 + Math.random() * 0.085;
+          const leaf = new THREE.Mesh(
+            slideLeafGeo,
+            new THREE.MeshBasicMaterial({
+              color: slideLandingLeafCols[i % slideLandingLeafCols.length],
+              side: THREE.DoubleSide,
+              transparent: true,
+              opacity: 0.95
+            })
+          );
+          leaf.position.set(cx + Math.cos(ang) * 0.45, cy + 0.35 + Math.random() * 0.3, cz + Math.sin(ang) * 0.45);
+          leaf.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+          scene.add(leaf);
+          slideSparkleFX.push({
+            mesh: leaf,
+            vx: Math.cos(ang) * spd,
+            vy: 0.11 + Math.random() * 0.10,
+            vz: Math.sin(ang) * spd,
+            grav: -0.0055,
+            life: 44,
+            maxLife: 44,
+            spin: (Math.random() < 0.5 ? 1 : -1) * (0.14 + Math.random() * 0.16),
+            spinX: (Math.random() - 0.5) * 0.18
+          });
+        }
+      }
+
       function stopSlideWindAudio() {
         if (!slideWindNodes) return;
         try {
@@ -29708,6 +29742,28 @@
           setTimeout(() => { try { s.stop(); } catch (e) {} }, 180);
         } catch (e) {}
         slideWindNodes = null;
+      }
+
+      function abortMountainSlide(resetToLanding = false) {
+        stopSlideWindAudio();
+        if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
+        if (player.mode === 'sliding') {
+          player.mode = 'walk';
+          player.landingBounceT = 0;
+          if (resetToLanding) {
+            player.x = slideEndPt.x;
+            player.z = slideEndPt.z + 1.4;
+          }
+          player.dir = 'front';
+          if (keigoObj && keigoObj.sprite) {
+            keigoObj.sprite.rotation.z = 0;
+            keigoObj.sprite.scale.y = 1;
+          }
+          if (camera && Math.abs(camera.fov - 42) > 0.1) {
+            camera.fov = 42;
+            camera.updateProjectionMatrix();
+          }
+        }
       }
 
       (function buildMountainLogSlide() {
@@ -32107,8 +32163,11 @@
         const muted = Boolean(fs && fs.bgmMuted);
         soundOn = !muted;
         if (btnSound) btnSound.textContent = soundOn ? '🔊' : '🔇';
-        if (muted && waterGain && audioCtx) {
-          try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1); } catch (_) {}
+        if (muted) {
+          stopSlideWindAudio();
+          if (waterGain && audioCtx) {
+            try { waterGain.gain.setTargetAtTime(0, audioCtx.currentTime, 0.1); } catch (_) {}
+          }
         }
       }
       btnSound.addEventListener('click', (ev) => {
@@ -32381,7 +32440,7 @@
       wrap.addEventListener('pointerdown', (ev) => {
         if (!ev.isPrimary) return;
         initAudio();
-        if (player.mode === 'fishing') return;
+        if (player.mode === 'fishing' || player.mode === 'sliding') return;
         downX = ev.clientX; downY = ev.clientY;
         if (player.mode === 'balcony') {
           look360.active = true; look360.pointerId = ev.pointerId;
@@ -32458,7 +32517,7 @@
           tapNdc.y = -((ev.clientY - _tr.top) / Math.max(1, _tr.height)) * 2 + 1;
           raycaster.setFromCamera(tapNdc, camera);
           // Direct tap on Summit Mountain Log Slide Start Gate!
-          if (typeof slideStartGroup !== 'undefined' && slideStartGroup && player.mode === 'walk') {
+          if (typeof slideStartGroup !== 'undefined' && slideStartGroup && player.mode === 'walk' && !tagGame.active && !hideGame.active) {
             const hitsSl = raycaster.intersectObject(slideStartGroup, true);
             if (hitsSl.length > 0) {
               const distSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
@@ -33372,6 +33431,10 @@
 
       // Common Start Guard shared by Tag! & Hide! (prevents balcony/ladder soft-locks, resting states, pier traps & decor mis-taps)
       function prepareMiniGameStart(gameLabel) {
+        if (player.mode === 'sliding') {
+          show25DToast(`🛝 すべり台を おりきってから ${gameLabel}しよう！`);
+          return false;
+        }
         if (player.mode === 'balcony' || player.mode === 'climbUp' || player.mode === 'climbDown') {
           show25DToast(`🪜 木のうえから おりてから ${gameLabel}しよう！`);
           return false;
@@ -34667,13 +34730,13 @@
             playChime([659, 880, 1175, 1318]);
             spawnHeartBurst(player.x, py + 1.3, player.z);
           }
-          // Sleek, crisp golden-white wind streaks & fluttering leaves (never blocky!)
+          // Sleek, crisp golden-white wind streaks & fluttering leaves (shared geometries, zero GPU leak!)
           if (Math.random() < 0.72 * dtScale) {
             const isLeaf = Math.random() < 0.32;
             const streak = new THREE.Mesh(
-              isLeaf ? new THREE.PlaneGeometry(0.28, 0.16) : new THREE.BoxGeometry(0.08, 0.06, 0.95),
+              isLeaf ? slideLeafGeo : slideStreakGeo,
               new THREE.MeshBasicMaterial({
-                color: isLeaf ? 0x4ade80 : (Math.random() < 0.45 ? 0xfef08a : 0xffffff),
+                color: isLeaf ? 0x65a30d : (Math.random() < 0.45 ? 0xfef08a : 0xffffff),
                 side: THREE.DoubleSide,
                 transparent: true,
                 opacity: 0.85
@@ -34686,34 +34749,50 @@
             );
             streak.rotation.y = Math.atan2(sTan.x, sTan.z);
             scene.add(streak);
-            slideSparkleFX.push({ mesh: streak, vx: -sTan.x * 0.08, vy: 0.03 + Math.random() * 0.03, vz: -sTan.z * 0.08, life: 16, spin: isLeaf ? 0.25 : 0 });
+            slideSparkleFX.push({ mesh: streak, vx: -sTan.x * 0.08, vy: 0.03 + Math.random() * 0.03, vz: -sTan.z * 0.08, life: 16, maxLife: 16, spin: isLeaf ? 0.25 : 0 });
           }
           if (player.slideT >= 1) {
             player.mode = 'walk';
             player.x = slideEndPt.x;
             player.z = slideEndPt.z + 1.4;
             player.dir = 'front';
+            player.landingBounceT = 1.0;
             keigoObj.sprite.rotation.z = 0;
             stopSlideWindAudio();
             if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
             playChime([523, 659, 784, 1046, 1318]);
-            spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 1.2, player.z);
+            const landY = getTerrainY(player.x, player.z);
+            spawnLandingLeafBurst(slideEndPt.x, landY, slideEndPt.z + 0.6);
+            spawnHeartBurst(player.x, landY + 1.2, player.z);
             if (typeof speakEnglish === 'function') speakEnglish('Wheee! That was awesome!');
-            show25DToast('🛝 ビューン！ふかふか落ち葉マットに着地！もう1回すべろう！');
+            show25DToast('🛝 ビューン！ふかふか落ち葉マットに ぽよん着地！');
           }
         } else {
-          keigoObj.group.position.set(player.x, py, player.z);
+          // Springy "poyon!" landing bounce on the soft fallen-leaf cushion!
+          let bounceYOff = 0;
+          if (player.landingBounceT && player.landingBounceT > 0) {
+            player.landingBounceT = Math.max(0, player.landingBounceT - 0.032 * dtScale);
+            const uB = 1 - player.landingBounceT;
+            bounceYOff = Math.abs(Math.sin(uB * Math.PI * 2.0)) * 0.85 * player.landingBounceT;
+          }
+          keigoObj.group.position.set(player.x, py + bounceYOff, player.z);
         }
-        // Animate sleek slide wind streaks & leaves
+        // Animate sleek slide wind streaks & landing leaf burst (with full material.dispose!)
         for (let si = slideSparkleFX.length - 1; si >= 0; si--) {
           const sf = slideSparkleFX[si];
           sf.mesh.position.x += (sf.vx || 0) * dtScale;
+          if (sf.grav) sf.vy += sf.grav * dtScale;
           sf.mesh.position.y += sf.vy * dtScale;
           sf.mesh.position.z += (sf.vz || 0) * dtScale;
           if (sf.spin) sf.mesh.rotation.z += sf.spin * dtScale;
+          if (sf.spinX) sf.mesh.rotation.x += sf.spinX * dtScale;
           sf.life -= dtScale;
-          sf.mesh.material.opacity = Math.max(0, (sf.life / 16) * 0.85);
-          if (sf.life <= 0) { scene.remove(sf.mesh); slideSparkleFX.splice(si, 1); }
+          sf.mesh.material.opacity = Math.max(0, (sf.life / (sf.maxLife || 16)) * 0.90);
+          if (sf.life <= 0) {
+            scene.remove(sf.mesh);
+            if (sf.mesh.material && typeof sf.mesh.material.dispose === 'function') sf.mesh.material.dispose();
+            slideSparkleFX.splice(si, 1);
+          }
         }
         const activeDir = (player.mode === 'sliding')
           ? 'slide'
@@ -34723,7 +34802,10 @@
         const targetMat = keigoMats[activeDir] || keigoMats.front;
         if (keigoObj.sprite.material !== targetMat) keigoObj.sprite.material = targetMat;
         keigoObj.sprite.scale.x = (activeDir === 'slide') ? (player.slideFacing || 1) : ((activeDir === 'side') ? player.facing : 1);
-        keigoObj.sprite.scale.y = (activeDir === 'slide') ? 0.94 : 1;
+        const bounceSquash = (player.landingBounceT && player.landingBounceT > 0)
+          ? (1 - Math.sin((1 - player.landingBounceT) * Math.PI * 4.0) * 0.14 * player.landingBounceT)
+          : 1;
+        keigoObj.sprite.scale.y = (activeDir === 'slide') ? 0.94 : bounceSquash;
         if ((mvMag <= 0.05 || player.mode !== 'walk') && player.mode !== 'sliding') keigoObj.sprite.rotation.z *= 0.8;
         keigoBikeGroup.scale.x = player.facing;
 
@@ -34747,7 +34829,7 @@
           if (d < bestD) { bestD = d; bestSp = sp; }
         }
         nearestSpot = bestSp;
-        if (nearestSpot && !fish3D.active) {
+        if (nearestSpot && !fish3D.active && player.mode !== 'sliding') {
           if (nearestSpot.id === 'south_sea_pier' && getFarmState().ownedFishingRod) {
             btnInspect.textContent = '🎣 つりをする！';
           } else {
@@ -35747,6 +35829,7 @@
         },
         pause() {
           isRunning25D = false;
+          abortMountainSlide(true);
           lastFrameMs25D = 0;
           if (tagEndVoiceTimer) { clearTimeout(tagEndVoiceTimer); tagEndVoiceTimer = null; }
           if (tagGame.active) stopTagGame(false);
