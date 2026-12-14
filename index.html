@@ -28139,13 +28139,13 @@
       // Clear visual contrast between biomes!
       const normAttr = terrainGeo.attributes.normal;
       const colors = new Float32Array(posAttr.count * 3);
-      const colCenter  = new THREE.Color(0xfffdf2); // Bright sunlit warm center farm
-      const colForest  = new THREE.Color(0xaed89a); // Deep mossy cool emerald forest floor
-      const colPrairie = new THREE.Color(0xdcf3d8); // Fresh lush waterside East Water Zone
-      const colHigh    = new THREE.Color(0xe6e0b8); // Highland alpine grass
-      const colCliff   = new THREE.Color(0x9e744c); // Warm terracotta rock cliffs
-      const colPeak    = new THREE.Color(0xc5bba6); // Rocky summit peaks
-      const colBank    = new THREE.Color(0xead9ad); // Sandy pebble riverbanks
+      const colCenter  = new THREE.Color(0xdcf0ba); // Lush sunlit Ghibli meadow green
+      const colForest  = new THREE.Color(0x7ac078); // Deep velvety emerald forest floor
+      const colPrairie = new THREE.Color(0xbce6ac); // Fresh sunlit waterside prairie
+      const colHigh    = new THREE.Color(0xbad492); // Vibrant alpine highland meadow
+      const colCliff   = new THREE.Color(0x8e6644); // Rich warm terracotta watercolor cliffs
+      const colPeak    = new THREE.Color(0xb8ae9c); // Painterly summit stone
+      const colBank    = new THREE.Color(0xdec798); // Warm sandy pebble riverbanks
       const tmpC = new THREE.Color();
 
       for (let i = 0; i < posAttr.count; i++) {
@@ -28214,16 +28214,16 @@
         c.width = 256; c.height = 512;
         const ctx = c.getContext('2d');
         const g = ctx.createLinearGradient(0, 0, 256, 0);
-        g.addColorStop(0, 'rgba(209, 243, 255, 0.38)');
-        g.addColorStop(0.16, 'rgba(126, 214, 248, 0.90)');
-        g.addColorStop(0.5, 'rgba(92, 202, 242, 0.94)');
-        g.addColorStop(0.84, 'rgba(126, 214, 248, 0.90)');
-        g.addColorStop(1, 'rgba(209, 243, 255, 0.38)');
+        g.addColorStop(0,    'rgba(195, 242, 248, 0.18)');
+        g.addColorStop(0.14, 'rgba(84, 198, 224, 0.88)');
+        g.addColorStop(0.50, 'rgba(42, 162, 212, 0.96)');
+        g.addColorStop(0.86, 'rgba(84, 198, 224, 0.88)');
+        g.addColorStop(1,    'rgba(195, 242, 248, 0.18)');
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 256, 512);
-        // Soft pastel mint-aqua watercolor wash streaks
-        for (let w = 0; w < 14; w++) {
-          ctx.fillStyle = (w % 2 === 0) ? 'rgba(167, 243, 232, 0.24)' : 'rgba(224, 247, 255, 0.26)';
+        // Jewel-like Ghibli aqua & emerald watercolor current ribbons
+        for (let w = 0; w < 16; w++) {
+          ctx.fillStyle = (w % 3 === 0) ? 'rgba(125, 236, 222, 0.28)' : ((w % 3 === 1) ? 'rgba(255, 255, 255, 0.32)' : 'rgba(28, 128, 182, 0.20)');
           ctx.beginPath();
           ctx.ellipse(42 + (w * 53) % 172, (w * 89) % 512, 24 + (w % 3) * 10, 62 + (w % 4) * 18, 0, 0, Math.PI * 2);
           ctx.fill();
@@ -28297,17 +28297,30 @@
       };
       scene.add(new THREE.Mesh(riverGeo, riverMat));
 
-      // Waterfall white spray mist at cliff drop (z ≈ -20) & South Cloud Edge (z ≈ 54)
-      const foamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+      // Delicate hand-painted watercolor waterfall mist (replaces blocky white spheres!)
+      const mistTex = (() => {
+        const c = document.createElement('canvas'); c.width = 96; c.height = 96;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(48, 48, 4, 48, 48, 44);
+        g.addColorStop(0, 'rgba(255,255,255,0.78)');
+        g.addColorStop(0.45, 'rgba(224,248,255,0.38)');
+        g.addColorStop(1, 'rgba(224,248,255,0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 96, 96);
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      })();
+      const foamMat = new THREE.SpriteMaterial({ map: mistTex, transparent: true, opacity: 0.62, depthWrite: false });
       const foamPuffs = [];
       for (const fz of [-51.6, -50.8, -20.5, -18.5]) {
         const fx = getRiverCenterX(fz), fy = getTerrainY(fx, fz);
         for (let k = -1; k <= 1; k++) {
-          const m = new THREE.Mesh(new THREE.SphereGeometry(1.25, 10, 8), foamMat);
-          m.scale.set(1.25, 0.55, 1.0);
-          m.position.set(fx + k * 1.5, fy + 0.48, fz);
+          const m = new THREE.Sprite(foamMat);
+          m.scale.set(2.4, 1.45, 1);
+          m.position.set(fx + k * 1.35, fy + 0.68, fz);
           scene.add(m);
-          foamPuffs.push({ mesh: m, baseY: fy + 0.48, ph: k + fz });
+          foamPuffs.push({ mesh: m, baseY: fy + 0.68, ph: k + fz });
         }
       }
 
@@ -28601,6 +28614,115 @@
       }
       addWoodenBridge(34.0, 4.2);   // Lower Valley Bridge (Center -> East Prairie)
       addWoodenBridge(-28.0, 3.8);  // Upper Mountain Bridge (above Waterfall)
+
+      // Lush 3D Watercolor Grass Tufts, Wildflower Clusters & Riverbank Mossy Pebbles!
+      const meadowTufts3D = [];
+      (function scatterWatercolorMeadowFlora() {
+        function makeTuftMat(withFlowers) {
+          const c = document.createElement('canvas'); c.width = 128; c.height = 128;
+          const ctx = c.getContext('2d');
+          // Soft watercolor grass blades curving upward
+          const blades = [
+            { x: 64, h: 74, lean: -26, w: 7, col: '#4d8b46' },
+            { x: 56, h: 86, lean: -14, w: 7, col: '#5fa14d' },
+            { x: 66, h: 92, lean:   4, w: 8, col: '#6fb354' },
+            { x: 74, h: 82, lean:  18, w: 7, col: '#55964a' },
+            { x: 82, h: 66, lean:  28, w: 6, col: '#467e42' },
+            { x: 46, h: 62, lean: -30, w: 6, col: '#609e4e' },
+            { x: 62, h: 68, lean:  -4, w: 6, col: '#84c65e' }
+          ];
+          blades.forEach((b) => {
+            ctx.beginPath();
+            ctx.moveTo(b.x - b.w * 0.5, 118);
+            ctx.quadraticCurveTo(b.x + b.lean * 0.45, 118 - b.h * 0.6, b.x + b.lean, 118 - b.h);
+            ctx.quadraticCurveTo(b.x + b.lean * 0.45 + b.w * 0.55, 118 - b.h * 0.55, b.x + b.w * 0.5, 118);
+            ctx.closePath();
+            ctx.fillStyle = b.col;
+            ctx.fill();
+            ctx.strokeStyle = 'rgba(42, 74, 38, 0.35)';
+            ctx.lineWidth = 1.4;
+            ctx.stroke();
+          });
+          if (withFlowers) {
+            const fls = withFlowers === 1
+              ? [{ x: 44, y: 48, col: '#fffdf0', c2: '#fbbf24' }, { x: 72, y: 36, col: '#fff8d6', c2: '#f59e0b' }, { x: 88, y: 56, col: '#ffffff', c2: '#fbbf24' }]
+              : [{ x: 46, y: 46, col: '#fbcfe8', c2: '#f472b6' }, { x: 74, y: 34, col: '#fde68a', c2: '#f59e0b' }, { x: 90, y: 54, col: '#bfdbfe', c2: '#60a5fa' }];
+            fls.forEach((f) => {
+              for (let p = 0; p < 5; p++) {
+                const a = (p / 5) * Math.PI * 2;
+                ctx.fillStyle = f.col;
+                ctx.beginPath();
+                ctx.arc(f.x + Math.cos(a) * 5.2, f.y + Math.sin(a) * 5.2, 4.4, 0, Math.PI * 2);
+                ctx.fill();
+              }
+              ctx.fillStyle = f.c2;
+              ctx.beginPath(); ctx.arc(f.x, f.y, 3.2, 0, Math.PI * 2); ctx.fill();
+            });
+          }
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return new THREE.MeshBasicMaterial({ map: tex, transparent: true, alphaTest: 0.14, side: THREE.DoubleSide });
+        }
+        const tuftMats = [makeTuftMat(0), makeTuftMat(1), makeTuftMat(2)];
+        const tuftGeo = new THREE.PlaneGeometry(1.45, 1.32);
+        const pebbleGeo = new THREE.DodecahedronGeometry(0.46, 0);
+        const pebbleMat = new THREE.MeshLambertMaterial({ map: wcRockTex, color: 0xebe4d8 });
+
+        let s = 4201;
+        const rnd = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+
+        // 175 swaying watercolor grass & wildflower tufts across the meadows, hills & trails
+        for (let i = 0; i < 240 && meadowTufts3D.length < 175; i++) {
+          const x = -72 + rnd() * 144;
+          const z = -66 + rnd() * 124;
+          if (getContinentDist(x, z) > 0.84) continue;
+          const rDist = Math.abs(x - getRiverCenterX(z));
+          if (rDist < 3.6 && z > -55 && z < 75) continue; // keep out of river water
+          if (Math.hypot(x - (-8.0), z - 0.8) < 8.5) continue; // keep patio clear
+          if (x > -17.5 && x < -4.5 && z > 19.5 && z < 31.5) continue; // keep garden beds clear
+          if (x > 4.0 && x < 17.0 && z > 17.0 && z < 31.0) continue; // keep pasture clear
+          if (Math.hypot((x - 24.0) / 7.2, (z - 10.0) / 5.6) < 1.0) continue; // lake
+          if (Math.hypot((x - 54.0) / 7.4, (z - 15.0) / 5.7) < 1.0) continue; // east pond
+          const y = getTerrainY(x, z);
+          if (y < 0.1 || y > 26.0) continue;
+          const mat = tuftMats[i % 3 === 0 ? 0 : (i % 3 === 1 ? 1 : 2)];
+          const sc = 0.78 + rnd() * 0.62;
+          const m = new THREE.Mesh(tuftGeo, mat);
+          m.scale.set(sc, sc, 1);
+          m.position.set(x, y + 0.56 * sc, z);
+          m.rotation.x = -0.14;
+          scene.add(m);
+          meadowTufts3D.push({ mesh: m, ph: x * 0.21 + z * 0.17, amp: 0.045 + rnd() * 0.035 });
+        }
+
+        // Watercolor river pebbles & waterside reeds framing both sides of the river!
+        for (let rz = -48; rz <= 56; rz += 4.2) {
+          const rcx = getRiverCenterX(rz);
+          const halfW = (rz > 8 && rz < 22) ? 4.3 : 3.2;
+          for (const side of [-1, 1]) {
+            if (Math.abs(rz - 34.0) < 3.0 || Math.abs(rz - (-28.0)) < 3.0) continue; // bridge approaches clear
+            const px = rcx + side * (halfW + 0.35 + rnd() * 1.1);
+            const pz = rz + (rnd() - 0.5) * 2.2;
+            const py = getTerrainY(px, pz);
+            if (rnd() < 0.65) {
+              const pb = new THREE.Mesh(pebbleGeo, pebbleMat);
+              const ps = 0.75 + rnd() * 0.85;
+              pb.scale.set(ps * 1.25, ps * 0.62, ps);
+              pb.position.set(px, py + 0.16, pz);
+              pb.rotation.y = rnd() * Math.PI;
+              scene.add(pb);
+            } else {
+              const tm = new THREE.Mesh(tuftGeo, tuftMats[rnd() < 0.5 ? 0 : 1]);
+              const ts = 0.95 + rnd() * 0.45;
+              tm.scale.set(ts, ts, 1);
+              tm.position.set(px, py + 0.56 * ts, pz);
+              tm.rotation.x = -0.14;
+              scene.add(tm);
+              meadowTufts3D.push({ mesh: tm, ph: px * 0.2 + pz * 0.15, amp: 0.055 });
+            }
+          }
+        }
+      })();
 
       // Cardinal-aligned flush wooden staircases right on the flat-cut straight ramps!
       function addStraightStairs(x1, z1, x2, z2, steps, width = 3.8) {
@@ -30008,6 +30130,39 @@
       });
       scene.add(sbGrp);
       softPropColliders.push({ x: sbX, z: sbZ, r: 0.88, kind: 'bench' });
+      // Visible rustic alpine cliff railing & mossy boulders along the North Mountain drop-off (z = -87.6) so boundaries match visuals!
+      (function buildNorthCliffBoundary() {
+        const postGeo = new THREE.CylinderGeometry(0.11, 0.13, 1.15, 7);
+        const rockGeo = new THREE.DodecahedronGeometry(0.95, 0);
+        const buildFenceRun = (xStart, xEnd, zLine) => {
+          const step = 3.2;
+          let prev = null;
+          for (let x = xStart; x <= xEnd + 0.01; x += step) {
+            if (getContinentDist(x, zLine) > 0.94) { prev = null; continue; }
+            const y = getTerrainY(x, zLine);
+            const post = new THREE.Mesh(postGeo, postMat);
+            post.position.set(x, y + 0.55, zLine);
+            scene.add(post);
+            if (prev) {
+              const dx = x - prev.x, dy = y - prev.y, len = Math.hypot(dx, dy);
+              const rail = new THREE.Mesh(new THREE.BoxGeometry(len + 0.12, 0.12, 0.12), plankMat);
+              rail.position.set((x + prev.x) * 0.5, (y + prev.y) * 0.5 + 0.88, zLine);
+              rail.rotation.z = Math.atan2(dy, dx);
+              scene.add(rail);
+            }
+            if (Math.abs(Math.round(x)) % 6 === 0) {
+              const rk = new THREE.Mesh(rockGeo, alpineRockMat);
+              rk.scale.set(1.2, 0.72, 1.0);
+              rk.position.set(x, y + 0.34, zLine - 0.65);
+              scene.add(rk);
+            }
+            prev = { x, y };
+          }
+        };
+        // West & East flanks outside the Summit circular fence (dSum > 8.2)
+        buildFenceRun(pkX - 24.0, pkX - 8.6, -87.6);
+        buildFenceRun(pkX + 8.6, pkX + 26.0, -87.6);
+      })();
       // Alpine wildflower wooden planter box next to the summit bench
       {
         const pbX = sbX - 1.55, pbZ = sbZ - 1.05, pbY = getTerrainY(pbX, pbZ);
@@ -31431,7 +31586,7 @@
       }
 
       function placeDecorAt3D(wx, wz) {
-        if (getContinentDist(wx, wz) > 0.94) {
+        if (getContinentDist(wx, wz) > 0.965) {
           show25DToast('☁️ 島の地面のうえをタップしておいてね！');
           return;
         }
@@ -32703,6 +32858,26 @@
         const onCanal = Math.abs(x - cbX) < 2.0 && Math.abs(z - cbZ) < 3.0;
         return onLower || onUpper || onCanal;
       }
+      function getBridgeSurfaceY(x, z) {
+        // Exact wooden plank deck height (matches addWoodenBridge & East Canal Bridge!)
+        if (Math.abs(z - 34.0) < 2.8 && Math.abs(x - getRiverCenterX(34.0)) < 5.4) {
+          const cx = getRiverCenterX(34.0);
+          const baseY = Math.max(getTerrainY(cx - 4.8, 34.0), getTerrainY(cx + 4.8, 34.0)) + 0.55;
+          const u = Math.max(0, Math.min(1, (x - (cx - 4.4)) / 8.8));
+          return baseY + Math.sin(u * Math.PI) * 0.35 + 0.14;
+        }
+        if (Math.abs(z - (-28.0)) < 2.6 && Math.abs(x - getRiverCenterX(-28.0)) < 5.4) {
+          const cx = getRiverCenterX(-28.0);
+          const baseY = Math.max(getTerrainY(cx - 4.8, -28.0), getTerrainY(cx + 4.8, -28.0)) + 0.55;
+          const u = Math.max(0, Math.min(1, (x - (cx - 4.4)) / 8.8));
+          return baseY + Math.sin(u * Math.PI) * 0.35 + 0.14;
+        }
+        if (Math.abs(x - cbX) < 2.0 && Math.abs(z - cbZ) < 3.0) {
+          const u = Math.max(0, Math.min(1, (z - (cbZ - 2.6)) / 5.2));
+          return cbY + Math.sin(u * Math.PI) * 0.26 + 0.12;
+        }
+        return -999;
+      }
       function isOnPier(x, z) {
         return Math.abs(z - pierZ) < 1.35 && x >= pierX1 - 0.6 && x <= pierX2 + 0.3;
       }
@@ -32714,29 +32889,29 @@
       }
 
       function canStepTo(toX, toZ) {
-        if (!isOnSeaPier(toX, toZ) && getContinentDist(toX, toZ) > 0.92) return false;
-        // Keep player cleanly inside the Grand Northern Summit log fence, outside the altar pedestal, & off the north cliff rim
+        if (!isOnSeaPier(toX, toZ) && getContinentDist(toX, toZ) > 0.975) return false;
+        // Keep player cleanly inside the Grand Northern Summit log fence, outside the altar pedestal, & off the visibly fenced north cliff rim
         if (toZ < -91.2) return false;
-        if (toZ < -82.0 && Math.hypot(toX - pkX, toZ - pkZ) > 8.2 && toZ < pkZ - 3.6) return false;
+        if (toZ < -87.6 && Math.hypot(toX - pkX, toZ - pkZ) > 8.2) return false;
         {
           const dSum = Math.hypot(toX - pkX, toZ - pkZ);
           if (toZ < pkZ + 1.8 && dSum > 6.8 && dSum < 8.4) return false;
         }
-        if (Math.hypot(toX - mhSpotX, toZ - mhSpotZ) < 1.25) return false;
-        if (toX > -12.8 && toX < -4.8 && toZ > -5.6 && toZ < -1.0) return false; // Cottage
-        if (toX > 10.8 && toX < 15.6 && toZ > 17.8 && toZ < 21.0) return false; // Pasture Animal Shelter Barn
+        if (Math.hypot(toX - mhSpotX, toZ - mhSpotZ) < 1.1) return false;
+        if (toX > -12.0 && toX < -5.6 && toZ > -5.1 && toZ < -1.6) return false; // Cottage (visual footprint)
+        if (toX > 11.4 && toX < 15.0 && toZ > 18.2 && toZ < 20.6) return false; // Pasture Animal Shelter Barn
         // Solid Pasture Wooden Fences (cannot jump over; enter/exit cleanly through the wide West Gate z=21.6..26.4!)
-        if (toX >= 3.9 && toX <= 17.1 && Math.abs(toZ - 17.5) < 0.65) return false; // North fence
-        if (toX >= 3.9 && toX <= 17.1 && Math.abs(toZ - 30.5) < 0.65) return false; // South fence
-        if (toZ >= 17.0 && toZ <= 31.0 && Math.abs(toX - 16.5) < 0.65) return false; // East fence
-        if (Math.abs(toX - 4.5) < 0.65 && ((toZ >= 17.0 && toZ <= 21.6) || (toZ >= 26.4 && toZ <= 31.0))) return false; // West fence (gate open!)
-        if (Math.hypot(toX - wmX, toZ - wmZ) < 2.9) return false; // East Prairie Windmill tower
-        if (!isOnPier(toX, toZ) && Math.hypot((toX - lakeX) / 6.6, (toZ - lakeZ) / 5.0) < 1.0) return false; // Lake
-        if (Math.hypot((toX - ePondX) / 6.8, (toZ - ePondZ) / 5.1) < 1.0) return false; // East Pond
-        if (!isOnBridge(toX, toZ) && toX > 26.0 && toX < 52.0 && Math.abs(toZ - getEastCanalZ(toX)) < 1.35) return false; // East Canal
-        if (!isOnBridge(toX, toZ) && !isOnPier(toX, toZ) && toZ > -54.5 && toZ < 90 && Math.abs(toX - getRiverCenterX(toZ)) < 2.4) return false; // Full River incl. upstream
-        if (Math.hypot((toX - sprX) / 5.8, (toZ - (sprZ - 0.5)) / 4.2) < 1.0) return false; // Mountain Spring Grotto rocks
-        if (Math.hypot((toX - thX) / 4.0, (toZ - (thZ - 0.4)) / 2.2) < 1.0) return false; // Giant Treehouse solid trunk
+        if (toX >= 3.9 && toX <= 17.1 && Math.abs(toZ - 17.5) < 0.55) return false; // North fence
+        if (toX >= 3.9 && toX <= 17.1 && Math.abs(toZ - 30.5) < 0.55) return false; // South fence
+        if (toZ >= 17.0 && toZ <= 31.0 && Math.abs(toX - 16.5) < 0.55) return false; // East fence
+        if (Math.abs(toX - 4.5) < 0.55 && ((toZ >= 17.0 && toZ <= 21.6) || (toZ >= 26.4 && toZ <= 31.0))) return false; // West fence (gate open!)
+        if (Math.hypot(toX - wmX, toZ - wmZ) < 2.35) return false; // East Prairie Windmill tower
+        if (!isOnPier(toX, toZ) && Math.hypot((toX - lakeX) / 5.5, (toZ - lakeZ) / 4.1) < 1.0) return false; // Lake (right up to shoreline)
+        if (Math.hypot((toX - ePondX) / 5.6, (toZ - ePondZ) / 4.2) < 1.0) return false; // East Pond (right up to shoreline)
+        if (!isOnBridge(toX, toZ) && toX > 26.0 && toX < 52.0 && Math.abs(toZ - getEastCanalZ(toX)) < 1.15) return false; // East Canal
+        if (!isOnBridge(toX, toZ) && !isOnPier(toX, toZ) && toZ > -54.5 && toZ < 90 && Math.abs(toX - getRiverCenterX(toZ)) < 2.0) return false; // Full River (right up to bank)
+        if (Math.hypot((toX - sprX) / 4.6, (toZ - (sprZ - 0.5)) / 3.2) < 1.0) return false; // Mountain Spring Grotto rocks
+        if (Math.hypot((toX - thX) / 3.1, (toZ - (thZ - 0.4)) / 1.75) < 1.0) return false; // Giant Treehouse solid trunk
         return true;
       }
 
@@ -35381,7 +35556,8 @@
           }
         }
         let py = getTerrainY(player.x, player.z);
-        if (isOnBridge(player.x, player.z)) py += 0.72;
+        const brY = getBridgeSurfaceY(player.x, player.z);
+        if (brY > -900) py = Math.max(py, brY);
         else if (isOnPier(player.x, player.z)) py = pierY + 0.14;
         else if (isOnSeaPier(player.x, player.z)) py = seaPierY + 0.14;
         else if (isOnDeck(player.x, player.z)) py = deckY + 0.42;
@@ -36279,7 +36455,8 @@
             c.joyTimer = Math.max(0, c.joyTimer - dtScale);
             c.obj.sprite.position.y = 1.05 + Math.abs(Math.sin(t * 6.5)) * 0.65;
           }
-          const cyNow = getTerrainY(c.x, c.z);
+          const cyBridge = getBridgeSurfaceY(c.x, c.z);
+          const cyNow = cyBridge > -900 ? Math.max(getTerrainY(c.x, c.z), cyBridge) : getTerrainY(c.x, c.z);
           c.obj.group.position.set(c.x, cyNow, c.z);
           if (inTag && tagGame.phase === 'flee' && tagGame.chaser === c) {
             tagBadgeMesh.visible = true;
@@ -36437,6 +36614,10 @@
         };
         for (let ti = 0; ti < swayingTrees.length; ti++) updateTreeSwayAndFade(swayingTrees[ti]);
         for (let pi = 0; pi < placedSwayTrees25D.length; pi++) updateTreeSwayAndFade(placedSwayTrees25D[pi]);
+        for (let gi = 0; gi < meadowTufts3D.length; gi++) {
+          const gt = meadowTufts3D[gi];
+          gt.mesh.rotation.z = Math.sin(t * 1.45 + gt.ph) * gt.amp;
+        }
         butterflies.forEach((b) => {
           const ang = t * b.spd + b.ph;
           const bx = b.hx + Math.cos(ang) * b.r;
