@@ -3755,6 +3755,7 @@
                   <div id="f25-wc-paper" class="f25-wc-paper" aria-hidden="true"></div>
                   <div id="f25-wc-vignette" class="f25-wc-vignette" aria-hidden="true"></div>
                   <div id="f25-slide-speedlines" class="f25-slide-speedlines" aria-hidden="true"></div>
+                  <div id="f25-slide-jump-hud" class="hidden" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:26;pointer-events:none;background:rgba(255,252,240,0.92);border:2.5px solid #d97706;border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;color:#78350f;box-shadow:0 4px 14px rgba(0,0,0,0.18);white-space:nowrap;letter-spacing:0.02em;"></div>
                   <div id="f25-callout-box" class="f25-callout hidden">
                     <div class="f25-callout-title">
                       <span id="f25-callout-title"></span>
@@ -20785,6 +20786,7 @@
         if (typeof fs.cookQuizBest !== 'number' || !Number.isFinite(fs.cookQuizBest)) fs.cookQuizBest = 0;
         if (typeof fs.farmTutorialDone !== 'boolean') fs.farmTutorialDone = false;
         if (typeof fs.bgmMuted !== 'boolean') fs.bgmMuted = false;
+        if (typeof fs.slideBestDist !== 'number' || !isFinite(fs.slideBestDist)) fs.slideBestDist = 0;
         if (!Array.isArray(fs.discoveredRecipes)) fs.discoveredRecipes = [];
         if (!fs.pettedDates || typeof fs.pettedDates !== 'object') fs.pettedDates = {};
         if (!fs.animalCollectedDates || typeof fs.animalCollectedDates !== 'object') fs.animalCollectedDates = {};
@@ -30563,20 +30565,29 @@
         new THREE.Vector3(-49.5, Math.max(getTerrainY(-49.5, -54.0) + 2.40, 31.8), -54.0), // Big Outer Spiral Loop West!
         new THREE.Vector3(-45.5, Math.max(getTerrainY(-45.5, -43.0) + 2.40, 24.8), -43.0), // Swoop Back South-East
         new THREE.Vector3(-26.0, Math.max(getTerrainY(-26.0, -39.5) + 2.00, 21.8), -39.5), // Playful S-Curve East
-        new THREE.Vector3(-13.5, Math.max(getTerrainY(-13.5, -33.0) + 2.00, 16.2), -33.0), // Banked Turn 4
-        new THREE.Vector3(-21.2, Math.max(getTerrainY(-21.2, -25.0) + 1.60, 11.4), -25.0), // Final Sweeping Curve
-        new THREE.Vector3(-16.5, getTerrainY(-16.5, -18.0) + 0.55, -18.0)                   // Soft Hay & Flower Landing Pad!
+        new THREE.Vector3(-42.0, Math.max(getTerrainY(-42.0, -28.0) + 2.20, 13.5), -28.0), // Sweeping Turn West toward Launch Straight
+        new THREE.Vector3(-41.0, Math.max(getTerrainY(-41.0, -14.5) + 1.80, 9.2), -14.5),  // Align onto Eastbound Launch Straight
+        new THREE.Vector3(-34.0, Math.max(getTerrainY(-34.0, -10.5) + 1.50, 6.4), -10.5),  // Long Straight Launch Approach (East!)
+        new THREE.Vector3(-27.0, Math.max(getTerrainY(-27.0, -10.5) + 1.35, 3.6), -10.5),  // Straight Acceleration Chute
+        new THREE.Vector3(-20.5, getTerrainY(-20.5, -10.5) + 2.45, -10.5)                  // Ski-Jump Take-Off Lip!
       ];
       const mountainSlideCurve = new THREE.CatmullRomCurve3(slideWaypoints, false, 'catmullrom', 0.45);
       const slideStartPt = mountainSlideCurve.getPoint(0);
       const slideEndPt = mountainSlideCurve.getPoint(1);
       const slideStartX = slideStartPt.x, slideStartZ = slideStartPt.z;
+      const SLIDE_TAKEOFF_T = 0.962;
+      const SLIDE_RUNWAY_Z = -10.5;
+      const SLIDE_LAUNCH_X = slideEndPt.x;
+      const SLIDE_RUNWAY_LEN = 32.0; // Maps cleanly to 0m..40m across open flat meadow (x = -20.5 .. +11.5)!
+      const SLIDE_MAX_DIST_M = 40.0;
       const slideSamplePts = mountainSlideCurve.getPoints(110);
       function isNearMountainSlide(x, z, pad = 6.8) {
         for (let si = 0; si < slideSamplePts.length; si += 2) {
           if (Math.hypot(x - slideSamplePts[si].x, z - slideSamplePts[si].z) < pad) return true;
         }
         if (Math.hypot(x - slideEndPt.x, z - slideEndPt.z) < Math.max(pad, 7.6)) return true;
+        // Keep the entire 40m eastbound jump landing runway & side-camera sightline clear of trees/rocks!
+        if (x >= SLIDE_LAUNCH_X - 4.0 && x <= SLIDE_LAUNCH_X + SLIDE_RUNWAY_LEN + 5.0 && z >= SLIDE_RUNWAY_Z - 5.5 && z <= SLIDE_RUNWAY_Z + 5.5) return true;
         return false;
       }
       const slideStartGroup = new THREE.Group();
@@ -30670,7 +30681,9 @@
       function abortMountainSlide(resetToLanding = false) {
         stopSlideWindAudio();
         if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
-        if (player.mode === 'sliding') {
+        const _jhReset = document.getElementById('f25-slide-jump-hud');
+        if (_jhReset) _jhReset.classList.add('hidden');
+        if (player.mode === 'sliding' || player.mode === 'slide_jump') {
           player.mode = 'walk';
           player.landingBounceT = 0;
           if (resetToLanding) {
@@ -30952,36 +30965,199 @@
         addSlideArch(0.36, false);
         addSlideArch(0.72, false);
 
-        // Natural Forest Fallen-Leaves & Woven-Straw Landing Mound (earthy warm straw + mossy rocks + log border, ZERO neon yellow!)
-        const lpY = getTerrainY(slideEndPt.x, slideEndPt.z);
-        const landingTopMat = new THREE.MeshLambertMaterial({ map: makeForestLandingTex() });
-        const landingSideMat = new THREE.MeshLambertMaterial({ color: 0x7c5c34 });
-        const pad = new THREE.Mesh(
-          new THREE.CylinderGeometry(2.9, 3.5, 0.48, 20),
-          [landingSideMat, landingTopMat, landingSideMat]
+        // --- Visual Eyeball Take-Off Line (踏切線) right near the end of the straight launch chute! ---
+        const toPt = mountainSlideCurve.getPoint(SLIDE_TAKEOFF_T);
+        const toTan = mountainSlideCurve.getTangent(SLIDE_TAKEOFF_T).normalize();
+        const toGrp = new THREE.Group();
+        toGrp.position.set(toPt.x, toPt.y + 0.06, toPt.z);
+        toGrp.rotation.y = Math.atan2(toTan.x, toTan.z);
+        const lineMain = new THREE.Mesh(
+          new THREE.BoxGeometry(2.15, 0.08, 0.52),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a })
         );
-        pad.position.set(slideEndPt.x, lpY + 0.16, slideEndPt.z);
-        scene.add(pad);
-        // Natural mossy boulders, rustic log border & woodland flowers framing the soft leaf landing mound
-        [[-3.0, 0.6, 0.65], [3.1, 0.5, 0.72], [-2.2, 2.4, 0.55], [2.3, 2.3, 0.58]].forEach(([ox, oz, sc]) => {
-          const ry = getTerrainY(slideEndPt.x + ox, slideEndPt.z + oz);
-          const rk = new THREE.Mesh(new THREE.DodecahedronGeometry(sc, 0), alpineRockMat);
-          rk.scale.set(1.25, 0.72, 1.05);
-          rk.position.set(slideEndPt.x + ox, ry + sc * 0.34, slideEndPt.z + oz);
-          scene.add(rk);
-          const ms = new THREE.Mesh(new THREE.SphereGeometry(sc * 0.52, 7, 5), mossMat);
-          ms.scale.set(1.15, 0.42, 1.0);
-          ms.position.set(slideEndPt.x + ox, ry + sc * 0.62, slideEndPt.z + oz);
-          scene.add(ms);
+        toGrp.add(lineMain);
+        const lineCore = new THREE.Mesh(
+          new THREE.BoxGeometry(2.18, 0.10, 0.22),
+          new THREE.MeshBasicMaterial({ color: 0xffffff })
+        );
+        toGrp.add(lineCore);
+        const postWhiteMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
+        const postRedMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
+        [-1.48, 1.48].forEach((sx) => {
+          for (let seg = 0; seg < 4; seg++) {
+            const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.55, 8), seg % 2 === 0 ? postRedMat : postWhiteMat);
+            pm.position.set(sx, 0.28 + seg * 0.55, 0);
+            toGrp.add(pm);
+          }
+          const finial = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          finial.position.set(sx, 2.48, 0);
+          toGrp.add(finial);
         });
-        [[-1.6, 2.9], [0.0, 3.2], [1.6, 2.9]].forEach(([lx, lz], li) => {
-          const ly = getTerrainY(slideEndPt.x + lx, slideEndPt.z + lz);
-          const edging = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.20, 1.45, 7), handrailMat);
-          edging.rotation.z = Math.PI / 2;
-          edging.rotation.y = (li - 1) * -0.45;
-          edging.position.set(slideEndPt.x + lx, ly + 0.18, slideEndPt.z + lz);
-          scene.add(edging);
+        const jmpCanvas = document.createElement('canvas'); jmpCanvas.width = 256; jmpCanvas.height = 72;
+        const jctx = jmpCanvas.getContext('2d');
+        jctx.fillStyle = '#fffbeb'; jctx.fillRect(4, 4, 248, 64);
+        jctx.strokeStyle = '#d97706'; jctx.lineWidth = 8; jctx.strokeRect(4, 4, 248, 64);
+        jctx.fillStyle = '#dc2626'; jctx.font = '900 40px sans-serif'; jctx.textAlign = 'center'; jctx.textBaseline = 'middle';
+        jctx.fillText('JUMP!', 128, 38);
+        const jmpTex = new THREE.CanvasTexture(jmpCanvas); jmpTex.encoding = THREE.sRGBEncoding;
+        const jmpSign = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.72), new THREE.MeshBasicMaterial({ map: jmpTex, side: THREE.DoubleSide }));
+        jmpSign.position.set(0, 2.38, 0);
+        toGrp.add(jmpSign);
+        scene.add(toGrp);
+
+        // --- 5 Distance-Tiered Landing Cushions along the open 40m Eastbound Meadow Runway! ---
+        const distToX = (m) => SLIDE_LAUNCH_X + (m / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN;
+
+        // 1) ~12m: 🌾 Haystack Cushion (わら山クッション)
+        {
+          const cx = distToX(7.5), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const hayMat = new THREE.MeshLambertMaterial({ color: 0xe3b857 });
+          const hayBandMat = new THREE.MeshLambertMaterial({ color: 0xb47d2a });
+          const mound = new THREE.Mesh(new THREE.SphereGeometry(2.45, 14, 10), hayMat);
+          mound.scale.set(1.45, 0.42, 1.15);
+          mound.position.set(cx, cy + 0.32, cz);
+          scene.add(mound);
+          const ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.18, 8, 18), hayBandMat);
+          ring.rotation.x = Math.PI / 2;
+          ring.scale.set(1.4, 1.1, 1);
+          ring.position.set(cx, cy + 0.16, cz);
+          scene.add(ring);
+        }
+
+        // 2) 12~20m: 🍂 Fluffy Autumn Leaf Bed (ふかふか落ち葉ベッド)
+        {
+          const cx = distToX(16.0), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const leafBed = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.55, 3.0, 0.56, 18),
+            [new THREE.MeshLambertMaterial({ color: 0x854d0e }), new THREE.MeshLambertMaterial({ map: makeForestLandingTex() }), new THREE.MeshLambertMaterial({ color: 0x854d0e })]
+          );
+          leafBed.scale.set(1.18, 1, 0.95);
+          leafBed.position.set(cx, cy + 0.22, cz);
+          scene.add(leafBed);
+          const leafColors = [0xea580c, 0xd97706, 0xca8a04, 0x84cc16];
+          for (let li = 0; li < 12; li++) {
+            const ang = (li / 12) * Math.PI * 2;
+            const lf = new THREE.Mesh(new THREE.SphereGeometry(0.42, 7, 5), new THREE.MeshLambertMaterial({ color: leafColors[li % 4] }));
+            lf.scale.set(1.3, 0.45, 1.0);
+            lf.position.set(cx + Math.cos(ang) * 2.2, cy + 0.46, cz + Math.sin(ang) * 1.7);
+            scene.add(lf);
+          }
+        }
+
+        // 3) 20~28m: ☁️ Giant Fluffy Cloud Mattress (巨大ふわふわ雲クッション)
+        {
+          const cx = distToX(24.0), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const cloudMatW = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xe0f2fe, emissiveIntensity: 0.25 });
+          const cloudMatB = new THREE.MeshLambertMaterial({ color: 0xe0f2fe, emissive: 0xbae6fd, emissiveIntensity: 0.18 });
+          const cGrp = new THREE.Group();
+          cGrp.position.set(cx, cy + 0.45, cz);
+          [[0, 0.25, 0, 1.75], [-1.7, 0.05, 0.2, 1.35], [1.7, 0.05, -0.2, 1.35], [-0.9, 0.15, -0.9, 1.2], [0.9, 0.15, 0.9, 1.2]].forEach(([px, py, pz, pr], pi) => {
+            const pf = new THREE.Mesh(new THREE.SphereGeometry(pr, 12, 9), pi === 0 ? cloudMatW : cloudMatB);
+            pf.scale.set(1.25, 0.58, 1.1);
+            pf.position.set(px, py, pz);
+            cGrp.add(pf);
+          });
+          scene.add(cGrp);
+        }
+
+        // 4) 28~35m: 🌈 Rainbow Trampoline (虹色トランポリン)
+        {
+          const cx = distToX(31.5), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const rbGrp = new THREE.Group();
+          rbGrp.position.set(cx, cy + 0.48, cz);
+          const rbCols = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x3b82f6, 0xa855f7];
+          rbCols.forEach((col, ri) => {
+            const rOuter = 2.65 - ri * 0.34;
+            const disc = new THREE.Mesh(
+              new THREE.CylinderGeometry(rOuter, rOuter + 0.08, 0.16, 22),
+              new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: 0.15 })
+            );
+            disc.position.y = ri * 0.025;
+            rbGrp.add(disc);
+          });
+          for (let li = 0; li < 6; li++) {
+            const ang = (li / 6) * Math.PI * 2;
+            const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.55, 7), handrailMat);
+            leg.position.set(Math.cos(ang) * 2.25, -0.24, Math.sin(ang) * 2.25);
+            rbGrp.add(leg);
+          }
+          scene.add(rbGrp);
+        }
+
+        // 5) 35m+: 👑 Golden Crown Cushion (黄金の王冠クッション — Legendary Target!)
+        {
+          const cx = distToX(38.0), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const gGrp = new THREE.Group();
+          gGrp.position.set(cx, cy + 0.42, cz);
+          const velvet = new THREE.Mesh(
+            new THREE.CylinderGeometry(2.25, 2.55, 0.65, 20),
+            new THREE.MeshLambertMaterial({ color: 0xb91c1c, emissive: 0x7f1d1d, emissiveIntensity: 0.22 })
+          );
+          gGrp.add(velvet);
+          const goldMat = new THREE.MeshLambertMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.32 });
+          const trim = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.20, 8, 22), goldMat);
+          trim.rotation.x = Math.PI / 2; trim.position.y = 0.28; gGrp.add(trim);
+          for (let ci = 0; ci < 6; ci++) {
+            const ang = (ci / 6) * Math.PI * 2;
+            const spk = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.92, 6), goldMat);
+            spk.position.set(Math.cos(ang) * 2.15, 0.72, Math.sin(ang) * 2.15);
+            gGrp.add(spk);
+            const gem = new THREE.Mesh(new THREE.SphereGeometry(0.14, 7, 6), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
+            gem.position.set(Math.cos(ang) * 2.15, 1.18, Math.sin(ang) * 2.15);
+            gGrp.add(gem);
+          }
+          scene.add(gGrp);
+        }
+
+        // --- Distance Marker Flags (10m, 20m, 30m) lined neatly behind the runway (z = SLIDE_RUNWAY_Z - 3.0) ---
+        function makeDistFlagMesh(label, bgHex, borderHex, textHex) {
+          const grp = new THREE.Group();
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.10, 2.8, 7), handrailMat);
+          pole.position.y = 1.4; grp.add(pole);
+          const c = document.createElement('canvas'); c.width = 192; c.height = 88;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = bgHex; ctx.fillRect(4, 4, 184, 80);
+          ctx.strokeStyle = borderHex; ctx.lineWidth = 7; ctx.strokeRect(4, 4, 184, 80);
+          ctx.fillStyle = textHex; ctx.font = '900 34px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(label, 96, 46);
+          const tex = new THREE.CanvasTexture(c); tex.encoding = THREE.sRGBEncoding;
+          const flag = new THREE.Mesh(new THREE.PlaneGeometry(1.85, 0.85), new THREE.MeshBasicMaterial({ map: tex, side: THREE.DoubleSide }));
+          flag.position.set(0.95, 2.35, 0);
+          grp.add(flag);
+          return { grp, canvas: c, ctx, tex };
+        }
+        [10, 20, 30].forEach((dm) => {
+          const fx = distToX(dm), fz = SLIDE_RUNWAY_Z - 3.0, fy = getTerrainY(fx, fz);
+          const fObj = makeDistFlagMesh(`${dm}m`, '#fffbeb', '#b45309', '#78350f');
+          fObj.grp.position.set(fx, fy, fz);
+          scene.add(fObj.grp);
         });
+
+        // --- Personal Best Flag (🚩 BEST XX.Xm) planted right in the meadow & updated live on new records! ---
+        window.__slideBestFlagObj = makeDistFlagMesh('BEST', '#fef2f2', '#dc2626', '#b91c1c');
+        window.__slideBestFlagObj.grp.visible = false;
+        scene.add(window.__slideBestFlagObj.grp);
+        window.__syncSlideBestFlag = function syncSlideBestFlag(bestM) {
+          const obj = window.__slideBestFlagObj;
+          if (!obj) return;
+          if (!bestM || bestM < 1) { obj.grp.visible = false; return; }
+          const clamped = Math.min(SLIDE_MAX_DIST_M + 2, bestM);
+          const bx = SLIDE_LAUNCH_X + (clamped / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN;
+          const bz = SLIDE_RUNWAY_Z - 3.35;
+          const by = getTerrainY(bx, bz);
+          obj.grp.position.set(bx, by + 0.15, bz);
+          obj.grp.visible = true;
+          const { ctx, tex } = obj;
+          ctx.fillStyle = '#fef2f2'; ctx.fillRect(4, 4, 184, 80);
+          ctx.strokeStyle = '#dc2626'; ctx.lineWidth = 7; ctx.strokeRect(4, 4, 184, 80);
+          ctx.fillStyle = '#b91c1c'; ctx.font = '900 22px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText('🚩 BEST', 96, 28);
+          ctx.font = '900 30px sans-serif';
+          ctx.fillText(`${bestM.toFixed(1)}m`, 96, 60);
+          tex.needsUpdate = true;
+        };
+        const initFsBest = typeof getFarmState === 'function' ? getFarmState() : null;
+        if (initFsBest && initFsBest.slideBestDist > 0) window.__syncSlideBestFlag(initFsBest.slideBestDist);
       })();
 
       // Lush Alpine Mountain Trees (Pines & Oaks across the grand expanded northern mountain, keeping summit plaza, trail & log slide clear!)
@@ -33401,6 +33577,9 @@
             player.slideT = 0;
             player.slideArch1 = false;
             player.slideArch2 = false;
+            player.slideJumpLocked = false;
+            player.slideJumpAcc = 0;
+            player.slideJumpGrade = '';
             joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
             if (joyBase) joyBase.classList.add('hidden');
             playChime([523, 659, 784, 1046]);
@@ -33459,7 +33638,32 @@
       wrap.addEventListener('pointerdown', (ev) => {
         if (!ev.isPrimary) return;
         initAudio();
-        if (player.mode === 'fishing' || player.mode === 'sliding') return;
+        if (player.mode === 'sliding') {
+          if (player.slideT >= 0.72 && !player.slideJumpLocked) {
+            player.slideJumpLocked = true;
+            const err = Math.abs(player.slideT - SLIDE_TAKEOFF_T);
+            const acc = Math.max(0, 1 - err / 0.14);
+            player.slideJumpAcc = Math.pow(acc, 1.38);
+            if (err <= 0.020) {
+              player.slideJumpGrade = '✨ PERFECT!!';
+              playChime([784, 1046, 1318, 1568]);
+            } else if (err <= 0.052) {
+              player.slideJumpGrade = '🔥 GREAT!';
+              playChime([659, 880, 1175]);
+            } else if (err <= 0.095) {
+              player.slideJumpGrade = '👍 GOOD!';
+              playChime([523, 659, 784]);
+            } else {
+              player.slideJumpGrade = '💨 はやかった！';
+              playChime([392, 440]);
+            }
+            const jHud = document.getElementById('f25-slide-jump-hud');
+            if (jHud) { jHud.textContent = player.slideJumpGrade; jHud.classList.remove('hidden'); }
+            spawnHeartBurst(player.x, getTerrainY(player.x, player.z) + 3.0, player.z);
+          }
+          return;
+        }
+        if (player.mode === 'fishing' || player.mode === 'slide_jump') return;
         downX = ev.clientX; downY = ev.clientY;
         if (player.mode === 'balcony') {
           look360.active = true; look360.pointerId = ev.pointerId;
@@ -33546,6 +33750,9 @@
                 player.slideT = 0;
                 player.slideArch1 = false;
                 player.slideArch2 = false;
+                player.slideJumpLocked = false;
+                player.slideJumpAcc = 0;
+                player.slideJumpGrade = '';
                 joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
                 if (joyBase) joyBase.classList.add('hidden');
                 playChime([523, 659, 784, 1046]);
@@ -34475,7 +34682,7 @@
 
       // Common Start Guard shared by Tag! & Hide! (prevents balcony/ladder soft-locks, resting states, pier traps & decor mis-taps)
       function prepareMiniGameStart(gameLabel) {
-        if (player.mode === 'sliding') {
+        if (player.mode === 'sliding' || player.mode === 'slide_jump') {
           show25DToast(`🛝 すべり台を おりきってから ${gameLabel}しよう！`);
           return false;
         }
@@ -35828,7 +36035,8 @@
           const uNow = Math.min(1, player.slideT || 0);
           // Punchy, exhilarating downhill speed (~6.2s total): brisk launch -> roaring mid-course rush -> cushiony finish
           const speedWave = Math.sin(Math.min(1, uNow * 1.04) * Math.PI);
-          const spdCurve = 0.00205 + speedWave * 0.00145;
+          const straightBrake = uNow > 0.76 ? (1 - smoothstep(0.76, 0.94, uNow) * 0.34) : 1;
+          const spdCurve = (0.00205 + speedWave * 0.00145) * straightBrake;
           player.slideT = Math.min(1, uNow + spdCurve * dtScale);
           updateSlideWindAudio(speedWave);
           const sPt = mountainSlideCurve.getPoint(player.slideT);
@@ -35882,21 +36090,123 @@
             scene.add(streak);
             slideSparkleFX.push({ mesh: streak, vx: -sTan.x * 0.08, vy: 0.03 + Math.random() * 0.03, vz: -sTan.z * 0.08, life: 16, maxLife: 16, spin: isLeaf ? 0.25 : 0 });
           }
+          // Show clean visual prompt (no bar!) as Keigo enters the long straight launch chute
+          const jHudEl = document.getElementById('f25-slide-jump-hud');
+          if (player.slideT >= 0.72 && !player.slideJumpLocked && jHudEl) {
+            jHudEl.textContent = '⚡ 踏切線に合わせてタップ！';
+            jHudEl.classList.remove('hidden');
+          }
           if (player.slideT >= 1) {
+            // Launch into dramatic Side-View Ski-Jump Arc!
+            const acc = player.slideJumpLocked ? (player.slideJumpAcc || 0) : 0.08;
+            const distM = 7.5 + acc * 31.8 + (Math.random() - 0.5) * 1.1;
+            const clampedM = Math.max(6.5, Math.min(40.0, distM));
+            const targetX = SLIDE_LAUNCH_X + (clampedM / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN;
+            const landYTarget = getTerrainY(targetX, SLIDE_RUNWAY_Z) + 0.55;
+            player.mode = 'slide_jump';
+            player.jumpStartX = SLIDE_LAUNCH_X;
+            player.jumpStartY = slideEndPt.y + 0.25;
+            player.jumpTargetX = targetX;
+            player.jumpTargetY = landYTarget;
+            player.jumpPeakH = 4.2 + acc * 8.6;
+            player.jumpDistM = clampedM;
+            player.jumpT = 0;
+            player.jumpDur = 1.15 + acc * 0.85;
+            player.slideFacing = -1; // Face right (+X) during eastbound jump!
+            if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
+            playChime([523, 784, 1046]);
+          }
+        } else if (player.mode === 'slide_jump') {
+          const dtSecJump = Math.min(0.05, rawDtMs / 1000);
+          player.jumpT = Math.min(1, (player.jumpT || 0) + dtSecJump / Math.max(0.8, player.jumpDur || 1.5));
+          const ju = player.jumpT;
+          player.x = player.jumpStartX + (player.jumpTargetX - player.jumpStartX) * ju;
+          player.z = SLIDE_RUNWAY_Z;
+          const baseLineY = player.jumpStartY * (1 - ju) + player.jumpTargetY * ju;
+          const arcY = 4 * ju * (1 - ju) * (player.jumpPeakH || 6.0);
+          py = baseLineY + arcY;
+          keigoObj.group.position.set(player.x, py, player.z);
+          keigoObj.sprite.position.y = 1.08;
+          keigoObj.sprite.rotation.z = (0.5 - ju) * 0.45;
+          const curM = Math.max(0, (player.jumpDistM || 10) * ju);
+          const jHudEl = document.getElementById('f25-slide-jump-hud');
+          if (jHudEl) {
+            jHudEl.textContent = `🪂 ${curM.toFixed(1)}m`;
+            jHudEl.classList.remove('hidden');
+          }
+          if (Math.random() < 0.55 * dtScale) {
+            const sp = new THREE.Mesh(
+              slideStreakGeo,
+              new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
+            );
+            sp.position.set(player.x - 0.6, py + 0.7, player.z);
+            scene.add(sp);
+            slideSparkleFX.push({ mesh: sp, vx: -0.04, vy: -0.02, vz: 0, life: 16, maxLife: 16, spin: 0.15 });
+          }
+          if (ju >= 1) {
+            const finalM = Number((player.jumpDistM || 10).toFixed(1));
             player.mode = 'walk';
-            player.x = slideEndPt.x;
-            player.z = slideEndPt.z + 1.4;
+            player.x = player.jumpTargetX;
+            player.z = SLIDE_RUNWAY_Z + 1.8;
             player.dir = 'front';
-            player.landingBounceT = 1.0;
             keigoObj.sprite.rotation.z = 0;
             stopSlideWindAudio();
-            if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
-            playChime([523, 659, 784, 1046, 1318]);
-            const landY = getTerrainY(player.x, player.z);
-            spawnLandingLeafBurst(slideEndPt.x, landY, slideEndPt.z + 0.6);
-            spawnHeartBurst(player.x, landY + 1.2, player.z);
-            if (typeof speakEnglish === 'function') speakEnglish('Wheee! That was awesome!');
-            show25DToast('🛝 ビューン！ふかふか落ち葉マットに ぽよん着地！');
+            if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump') jHudEl.classList.add('hidden'); }, 2400);
+
+            // Check & save Personal Best record + update 🚩 BEST flag!
+            const fsRec = typeof getFarmState === 'function' ? getFarmState() : null;
+            let isNewBest = false;
+            if (fsRec && finalM > (fsRec.slideBestDist || 0)) {
+              fsRec.slideBestDist = finalM;
+              isNewBest = true;
+              if (typeof saveState === 'function') saveState();
+              if (typeof window.__syncSlideBestFlag === 'function') window.__syncSlideBestFlag(finalM);
+            }
+
+            // 5 Distance-Tiered Cushion Reactions!
+            const landY = getTerrainY(player.x, SLIDE_RUNWAY_Z);
+            let tierToast = '', tierEn = '';
+            if (finalM >= 35.0) {
+              player.landingBounceT = 1.65;
+              playChime([523, 659, 784, 1046, 1318, 1568]);
+              spawnHeartBurst(player.x, landY + 1.5, SLIDE_RUNWAY_Z);
+              spawnLandingLeafBurst(player.x, landY + 0.4, SLIDE_RUNWAY_Z);
+              if (fsRec) { fsRec.coins = (fsRec.coins || 0) + 10; if (typeof saveState === 'function') saveState(); if (typeof updateFarmHeaderUI === 'function') updateFarmHeaderUI(); }
+              tierToast = `👑 ${finalM.toFixed(1)}m！黄金の王冠クッションに着地！（+10🪙）`;
+              tierEn = 'Unbelievable! Champion jump!';
+            } else if (finalM >= 28.0) {
+              player.landingBounceT = 1.45;
+              playChime([587, 784, 988, 1175, 1568]);
+              spawnHeartBurst(player.x, landY + 1.4, SLIDE_RUNWAY_Z);
+              tierToast = `🌈 ${finalM.toFixed(1)}m！虹色トランポリンで2段バウンド！`;
+              tierEn = 'Super jump! Amazing!';
+            } else if (finalM >= 20.0) {
+              player.landingBounceT = 1.25;
+              playChime([523, 659, 784, 1046]);
+              spawnHeartBurst(player.x, landY + 1.2, SLIDE_RUNWAY_Z);
+              tierToast = `☁️ ${finalM.toFixed(1)}m！巨大ふわふわ雲クッションに びよ〜ん！`;
+              tierEn = 'Awesome! So bouncy!';
+            } else if (finalM >= 12.0) {
+              player.landingBounceT = 1.0;
+              playChime([440, 554, 659, 880]);
+              spawnLandingLeafBurst(player.x, landY, SLIDE_RUNWAY_Z);
+              tierToast = `🍂 ${finalM.toFixed(1)}m！ふかふか落ち葉ベッドに ぽよん着地！`;
+              tierEn = 'Good jump!';
+            } else {
+              player.landingBounceT = 0.75;
+              playChime([392, 440, 523]);
+              spawnLandingLeafBurst(player.x, landY, SLIDE_RUNWAY_Z);
+              tierToast = `🌾 ${finalM.toFixed(1)}m！わら山クッションに ボスッ！踏切線をねらおう！`;
+              tierEn = 'Nice try! Jump at the line!';
+            }
+            if (isNewBest) {
+              tierToast = `🎉 NEW RECORD! ` + tierToast;
+              if (jHudEl) jHudEl.textContent = `🎉 NEW RECORD! ${finalM.toFixed(1)}m`;
+            } else if (jHudEl) {
+              jHudEl.textContent = `📏 ${finalM.toFixed(1)}m`;
+            }
+            show25DToast(tierToast);
+            if (typeof speakEnglish === 'function') speakEnglish(tierEn);
           }
         } else {
           // Springy "poyon!" landing bounce on the soft fallen-leaf cushion!
@@ -35943,7 +36253,7 @@
             relaxEmotes.splice(ri, 1);
           }
         }
-        const activeDir = (player.mode === 'sliding')
+        const activeDir = (player.mode === 'sliding' || player.mode === 'slide_jump')
           ? 'slide'
           : (player.mode === 'hammock')
             ? 'hammock'
@@ -35982,6 +36292,7 @@
 
         elevEl.textContent = `⛰️ 高さ ${Math.max(0, Math.round(py))}m`;
         if (player.mode === 'sliding') areaEl.textContent = '🛝 まるたすべり台 ビューン！';
+        else if (player.mode === 'slide_jump') areaEl.textContent = '🪂 そらへ 大ジャンプ！';
         else if (player.mode === 'hammock') areaEl.textContent = '🛋️ ハンモックで ひとやすみ…';
         else if (player.mode === 'bench') areaEl.textContent = '🪑 ベンチで ひとやすみ…';
         else if (player.mode === 'balcony' || player.mode === 'climbUp' || player.mode === 'climbDown') areaEl.textContent = '🌳 おおきな木のてっぺん';
@@ -37001,15 +37312,24 @@
         let targetCamX = player.x, targetCamY = py + cp.yOff, targetCamZ = player.z + cp.zOff;
         let targetLookX = player.x, targetLookY = py + cp.lookY, targetLookZ = player.z + cp.lookZ;
         if (player.mode === 'sliding') {
-          // Stable, cinematic South-side downhill camera: keeps 2.5D watercolor trees & sitting Keigo lush & face-on (zero whiplash!)
+          // Stable South-side downhill camera -> smoothly lowers into Side-View as Keigo enters the straight launch ramp!
           const sU = Math.min(1, player.slideT || 0);
           const sTanCam = mountainSlideCurve.getTangent(sU).normalize();
-          targetCamX = player.x + sTanCam.x * 2.2;
-          targetCamY = py + 10.6;
-          targetCamZ = player.z + 17.8;
-          targetLookX = player.x + sTanCam.x * 4.4;
-          targetLookY = py - 0.6;
-          targetLookZ = player.z + 1.2;
+          const sideBlend = smoothstep(0.76, 0.96, sU);
+          targetCamX = player.x + sTanCam.x * (2.2 + sideBlend * 3.0);
+          targetCamY = py + (10.6 - sideBlend * 5.2);
+          targetCamZ = player.z + (17.8 + sideBlend * 2.5);
+          targetLookX = player.x + sTanCam.x * (4.4 + sideBlend * 2.6);
+          targetLookY = py - (0.6 - sideBlend * 1.1);
+          targetLookZ = player.z + (1.2 - sideBlend * 1.2);
+        } else if (player.mode === 'slide_jump') {
+          // Dramatic Side-View Ski-Jump Camera tracking Keigo's full sky arc, cushions, and distance/BEST flags!
+          targetCamX = player.x + 2.8;
+          targetCamY = Math.max(3.8, py * 0.68 + 3.2);
+          targetCamZ = SLIDE_RUNWAY_Z + 21.5;
+          targetLookX = player.x + 2.2;
+          targetLookY = Math.max(1.2, py * 0.62 + 0.8);
+          targetLookZ = SLIDE_RUNWAY_Z - 0.6;
         } else if (player.mode === 'hammock') {
           targetCamX = (cfX - 5.4) + Math.sin(t * 0.24) * 0.85;
           targetCamY = cfY + 6.4;
@@ -37043,17 +37363,17 @@
           targetLookY = pivY - Math.sin(look360.pitch) * 34.0 - 1.4;
           targetLookZ = pivZ - Math.cos(look360.yaw) * 42.0;
         }
-        const lerpF = (atCrown || player.mode === 'sliding') ? 0.13 : ((player.mode === 'bench' || player.mode === 'hammock') ? 0.055 : 0.07);
+        const lerpF = (atCrown || player.mode === 'sliding' || player.mode === 'slide_jump') ? 0.14 : ((player.mode === 'bench' || player.mode === 'hammock') ? 0.055 : 0.07);
         const camLerp = 1 - Math.pow(1 - lerpF, dtScale);
         camera.position.x += (targetCamX - camera.position.x) * camLerp;
         camera.position.y += (targetCamY - camera.position.y) * camLerp;
         camera.position.z += (targetCamZ - camera.position.z) * camLerp;
         camera.lookAt(targetLookX, targetLookY, targetLookZ);
         panoCyl.position.set(camera.position.x * 0.35, 30, camera.position.z * 0.35);
-        scene.fog.far += ((atCrown ? 520 : (player.mode === 'sliding' ? 230 : 168)) - scene.fog.far) * 0.06;
-        const targetFov = (player.mode === 'sliding')
+        scene.fog.far += ((atCrown ? 520 : ((player.mode === 'sliding' || player.mode === 'slide_jump') ? 230 : 168)) - scene.fog.far) * 0.06;
+        const targetFov = (player.mode === 'slide_jump') ? 47 : ((player.mode === 'sliding')
           ? (45 + Math.sin(Math.min(1, (player.slideT || 0) * 1.04) * Math.PI) * 12)
-          : ((player.mode === 'bench' || player.mode === 'hammock') ? 37 : 42);
+          : ((player.mode === 'bench' || player.mode === 'hammock') ? 37 : 42));
         if (Math.abs(camera.fov - targetFov) > 0.08) {
           camera.fov += (targetFov - camera.fov) * (1 - Math.pow(0.88, dtScale));
           camera.updateProjectionMatrix();
