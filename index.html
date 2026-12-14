@@ -4456,6 +4456,57 @@
       </div>
     </div>
 
+    <!-- 🪵 Mountain Log Slide Wooden Record Signboard Modal (Front: Player Top 5 / Secret Back: Past Residents) -->
+    <div id="modal-slide-record-board" class="hidden fixed inset-0 z-[67] bg-slate-900/72 backdrop-blur-sm flex items-center justify-center p-3">
+      <div id="slide-rec-card" class="w-full max-w-sm rounded-[26px] border-[3px] border-[#8D5B34] bg-[#FFF8E7] shadow-2xl overflow-hidden transition-colors duration-200">
+        <div id="slide-rec-header" class="px-4 py-2.5 bg-gradient-to-r from-[#7B4F2B] via-[#946239] to-[#6E4423] text-[#FFF8E7] flex items-center justify-between gap-2">
+          <p id="slide-rec-title" class="text-sm font-black tracking-wide">🪵 Slide Records!（きろくかんばん）</p>
+          <button id="btn-close-slide-record-board" type="button" class="w-6 h-6 rounded-full bg-[#FFF7E2] text-[#6B4423] text-xs font-black flex items-center justify-center active:scale-95">✕</button>
+        </div>
+        <div class="p-4 space-y-3">
+          <!-- Front Side: Player's Personal Top 5 -->
+          <div id="slide-rec-front" class="space-y-2.5">
+            <div class="rounded-2xl bg-[#FBF1DA] border-2 border-[#D7B37E] px-3.5 py-3 shadow-inner space-y-2">
+              <div class="flex items-center justify-between border-b border-dashed border-[#CFA66E] pb-1.5">
+                <p class="text-xs font-black text-[#6B4423]">🏆 My Best 5（じぶんの きろく）</p>
+                <span class="text-[10px] font-black text-[#9A6A3A] bg-[#F3DFB8] px-2 py-0.5 rounded-full">おもて</span>
+              </div>
+              <div id="slide-rec-my-list" class="space-y-1.5"></div>
+            </div>
+            <p class="text-[11px] font-bold text-[#8A623B] text-center">
+              👀 かんばんの うら側にも なにか ほってあるみたい…？
+            </p>
+          </div>
+
+          <!-- Secret Back Side: Past Residents' Carved Top 5 -->
+          <div id="slide-rec-back" class="hidden space-y-2.5">
+            <div class="rounded-2xl px-3.5 py-3 shadow-inner space-y-2" style="background:linear-gradient(160deg,#4A311E 0%,#362113 100%); border:2px solid #7C5536;">
+              <div class="flex items-center justify-between border-b border-dashed border-[#7C5536] pb-1.5">
+                <p class="text-xs font-black text-[#F6DFB5]">✨ Past Residents（むかしの きろく）</p>
+                <span class="text-[10px] font-black text-[#F6DFB5] bg-[#5F3D24] px-2 py-0.5 rounded-full">うら側</span>
+              </div>
+              <div id="slide-rec-legend-list" class="space-y-1.5"></div>
+              <div id="slide-rec-beat-earth" class="hidden mt-2 rounded-xl px-2.5 py-2 text-center bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-300 border-2 border-amber-500 text-[#5A3208] text-xs font-black shadow">
+                👑 AMAZING!! Earth の 大記録を こえた！
+              </div>
+              <p class="text-[10px] font-bold text-[#C9A882] italic text-right pt-1">
+                （むかし ここに すんでいた 人たちが ほった みたい…）
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="btn-slide-record-flip" type="button" class="flex-1 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-[#D4A968] text-[#5C3A21] text-xs font-black active:scale-95 transition">
+              🔄 うら側を のぞく…
+            </button>
+            <button id="btn-slide-record-ok" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-black shadow border-b-[3px] border-emerald-700 active:scale-95 transition">
+              ✨ とじる
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- 📖 World Farm Fish Encyclopedia Modal (Opened from Pier Fishing HUD) -->
     <div id="modal-farm-fishing" class="hidden fixed inset-0 z-[66] bg-slate-900/72 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
       <div class="w-full max-w-sm md:max-w-md max-h-[88dvh] flex flex-col rounded-[26px] bg-[#FFFDF6] border-4 border-[#9C6B3B] shadow-2xl overflow-hidden pop-in">
@@ -20561,6 +20612,97 @@
       function closeFarmSignboardModal() {
         if ($('modal-farm-signboard')) $('modal-farm-signboard').classList.add('hidden');
       }
+
+      const SLIDE_PAST_RESIDENTS_TOP5 = [
+        { name: 'Earth', dist: 38.8, crown: true },
+        { name: 'Earth', dist: 37.4, crown: false },
+        { name: 'Sora', dist: 34.2, crown: false },
+        { name: 'Leo', dist: 31.6, crown: false },
+        { name: 'Sora', dist: 28.9, crown: false }
+      ];
+      let slideRecordBoardShowingBack = false;
+
+      function renderSlideRecordBoardModal() {
+        const fs = typeof getFarmState === 'function' ? getFarmState() : null;
+        const myTop5 = (fs && Array.isArray(fs.slideTop5)) ? fs.slideTop5.slice(0, 5) : [];
+        const myBest = fs && typeof fs.slideBestDist === 'number' ? fs.slideBestDist : (myTop5[0] || 0);
+        const myListEl = $('slide-rec-my-list');
+        if (myListEl) {
+          if (myTop5.length === 0) {
+            myListEl.innerHTML = '<div class="py-4 text-center text-xs font-bold text-[#8A623B]">まだ きろくが ないよ！<br/>すべりだいで ジャンプして 記録をつくろう！</div>';
+          } else {
+            const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+            myListEl.innerHTML = myTop5.map((d, idx) => {
+              const distStr = Number(d).toFixed(1) + 'm';
+              const badge = d >= 35 ? '👑' : (d >= 28 ? '🌈' : (d >= 20 ? '☁️' : (d >= 12 ? '🍂' : '🌾')));
+              const rowCls = idx === 0
+                ? 'bg-[#FFF7DC] border-[#E0A83E] text-[#6B3E0E]'
+                : 'bg-[#FFFDF6] border-[#E3C89B] text-[#5C3A21]';
+              return `<div class="flex items-center justify-between px-3 py-1.5 rounded-xl border ${rowCls}">
+                <div class="flex items-center gap-2">
+                  <span class="w-6 text-center text-xs font-black">${medals[idx] || (idx + 1) + '.'}</span>
+                  <span class="text-xs font-black">You ${badge}</span>
+                </div>
+                <span class="text-sm font-black tracking-wide">${distStr}</span>
+              </div>`;
+            }).join('');
+          }
+        }
+        const legListEl = $('slide-rec-legend-list');
+        if (legListEl) {
+          const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+          legListEl.innerHTML = SLIDE_PAST_RESIDENTS_TOP5.map((rec, idx) => {
+            const isTop = idx === 0;
+            const rowCls = isTop
+              ? 'bg-[#5B3B21]/90 border-[#D9A756] text-[#FFE8A3]'
+              : 'bg-[#462C19]/85 border-[#6F4B2F] text-[#F2DAC0]';
+            return `<div class="flex items-center justify-between px-3 py-1.5 rounded-xl border ${rowCls}">
+              <div class="flex items-center gap-2">
+                <span class="w-6 text-center text-xs font-black">${medals[idx]}</span>
+                <span class="text-xs font-black tracking-wide">${rec.name}${rec.crown ? ' 👑' : ''}</span>
+              </div>
+              <span class="text-sm font-black tracking-wide">${rec.dist.toFixed(1)}m</span>
+            </div>`;
+          }).join('');
+        }
+        const beatEl = $('slide-rec-beat-earth');
+        if (beatEl) {
+          beatEl.classList.toggle('hidden', !(myBest > SLIDE_PAST_RESIDENTS_TOP5[0].dist));
+        }
+
+        const frontEl = $('slide-rec-front');
+        const backEl = $('slide-rec-back');
+        const flipBtn = $('btn-slide-record-flip');
+        const cardEl = $('slide-rec-card');
+        const titleEl = $('slide-rec-title');
+        if (frontEl) frontEl.classList.toggle('hidden', slideRecordBoardShowingBack);
+        if (backEl) backEl.classList.toggle('hidden', !slideRecordBoardShowingBack);
+        if (flipBtn) {
+          flipBtn.textContent = slideRecordBoardShowingBack ? '🔄 おもてに もどす' : '🔄 うら側を のぞく…';
+        }
+        if (cardEl) {
+          cardEl.style.background = slideRecordBoardShowingBack ? '#3B2516' : '#FFF8E7';
+          cardEl.style.borderColor = slideRecordBoardShowingBack ? '#6B472B' : '#8D5B34';
+        }
+        if (titleEl) {
+          titleEl.textContent = slideRecordBoardShowingBack
+            ? '🪵 Old Carved Back...（うら側の きろく）'
+            : '🪵 Slide Records!（きろくかんばん）';
+        }
+      }
+
+      function openSlideRecordBoardModal() {
+        const modal = $('modal-slide-record-board');
+        if (!modal) return;
+        slideRecordBoardShowingBack = false;
+        renderSlideRecordBoardModal();
+        playSfx('page_open');
+        modal.classList.remove('hidden');
+      }
+
+      function closeSlideRecordBoardModal() {
+        if ($('modal-slide-record-board')) $('modal-slide-record-board').classList.add('hidden');
+      }
       let activeFarmShopSubTab = 'sell';
       const farmDecorFxState = {
         lanternLit: {},
@@ -20787,6 +20929,9 @@
         if (typeof fs.farmTutorialDone !== 'boolean') fs.farmTutorialDone = false;
         if (typeof fs.bgmMuted !== 'boolean') fs.bgmMuted = false;
         if (typeof fs.slideBestDist !== 'number' || !isFinite(fs.slideBestDist)) fs.slideBestDist = 0;
+        if (!Array.isArray(fs.slideTop5)) {
+          fs.slideTop5 = fs.slideBestDist > 0 ? [Math.round(fs.slideBestDist * 10) / 10] : [];
+        }
         if (!Array.isArray(fs.discoveredRecipes)) fs.discoveredRecipes = [];
         if (!fs.pettedDates || typeof fs.pettedDates !== 'object') fs.pettedDates = {};
         if (!fs.animalCollectedDates || typeof fs.animalCollectedDates !== 'object') fs.animalCollectedDates = {};
@@ -25630,6 +25775,33 @@
         $('btn-farm-signboard-ok').addEventListener('click', () => {
           playSfx('tap');
           closeFarmSignboardModal();
+        });
+      }
+      if ($('btn-close-slide-record-board')) {
+        $('btn-close-slide-record-board').addEventListener('click', () => {
+          playSfx('tap');
+          closeSlideRecordBoardModal();
+        });
+      }
+      if ($('btn-slide-record-ok')) {
+        $('btn-slide-record-ok').addEventListener('click', () => {
+          playSfx('tap');
+          closeSlideRecordBoardModal();
+        });
+      }
+      if ($('btn-slide-record-flip')) {
+        $('btn-slide-record-flip').addEventListener('click', () => {
+          playSfx('page_open');
+          slideRecordBoardShowingBack = !slideRecordBoardShowingBack;
+          renderSlideRecordBoardModal();
+        });
+      }
+      if ($('modal-slide-record-board')) {
+        $('modal-slide-record-board').addEventListener('click', (ev) => {
+          if (ev.target === $('modal-slide-record-board')) {
+            playSfx('tap');
+            closeSlideRecordBoardModal();
+          }
         });
       }
       if ($('modal-farm-signboard')) {
@@ -30591,6 +30763,9 @@
         return false;
       }
       const slideStartGroup = new THREE.Group();
+      const slideRecordBoardGroup = new THREE.Group();
+      const slideRecBoardX = -27.6;
+      const slideRecBoardZ = -78.45;
       const slideSparkleFX = [];
       let slideStartOrb = null;
       let slideWindNodes = null;
@@ -30686,6 +30861,7 @@
         if (player.mode === 'sliding' || player.mode === 'slide_jump') {
           player.mode = 'walk';
           player.landingBounceT = 0;
+          player.slideArenaHoldUntil = 0;
           if (resetToLanding) {
             player.x = slideEndPt.x;
             player.z = slideEndPt.z + 1.4;
@@ -30965,6 +31141,112 @@
         addSlideArch(0.36, false);
         addSlideArch(0.72, false);
 
+        // --- 🪵 Wooden Standing Record Signboard beside the Summit Slide Entrance! ---
+        (function buildSlideRecordSignboard() {
+          const by = getTerrainY(slideRecBoardX, slideRecBoardZ);
+          slideRecordBoardGroup.position.set(slideRecBoardX, by, slideRecBoardZ);
+          slideRecordBoardGroup.rotation.y = 0.42;
+
+          const legMat = new THREE.MeshLambertMaterial({ color: 0x6F4827 });
+          const roofMat = new THREE.MeshLambertMaterial({ color: 0x5A391E });
+          const frameMat = new THREE.MeshLambertMaterial({ color: 0x7E522E });
+
+          // Twin rustic posts
+          [-0.78, 0.78].forEach((px) => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.105, 2.15, 7), legMat);
+            post.position.set(px, 1.05, 0);
+            post.castShadow = true;
+            slideRecordBoardGroup.add(post);
+          });
+
+          // Main wooden board body
+          const boardBody = new THREE.Mesh(new THREE.BoxGeometry(1.76, 1.18, 0.12), frameMat);
+          boardBody.position.set(0, 1.48, 0);
+          boardBody.castShadow = true;
+          slideRecordBoardGroup.add(boardBody);
+
+          // Little pitched wooden roof cap
+          const roofL = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.08, 0.42), roofMat);
+          roofL.position.set(0, 2.15, 0.14);
+          roofL.rotation.x = 0.38;
+          roofL.castShadow = true;
+          slideRecordBoardGroup.add(roofL);
+          const roofR = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.08, 0.42), roofMat);
+          roofR.position.set(0, 2.15, -0.14);
+          roofR.rotation.x = -0.38;
+          roofR.castShadow = true;
+          slideRecordBoardGroup.add(roofR);
+
+          // Front face canvas (warm wood planks + "TOP 5 RECORDS" title)
+          const fCv = document.createElement('canvas');
+          fCv.width = 256; fCv.height = 172;
+          const fCtx = fCv.getContext('2d');
+          fCtx.fillStyle = '#E8C58E';
+          fCtx.fillRect(0, 0, 256, 172);
+          fCtx.strokeStyle = '#B88952';
+          fCtx.lineWidth = 4;
+          fCtx.strokeRect(6, 6, 244, 160);
+          fCtx.strokeStyle = 'rgba(130,85,40,0.22)';
+          fCtx.lineWidth = 2;
+          for (let py = 36; py < 165; py += 26) {
+            fCtx.beginPath(); fCtx.moveTo(10, py); fCtx.lineTo(246, py); fCtx.stroke();
+          }
+          fCtx.fillStyle = '#5A3418';
+          fCtx.font = 'bold 26px sans-serif';
+          fCtx.textAlign = 'center';
+          fCtx.fillText('🏆 TOP 5', 128, 46);
+          fCtx.font = 'bold 20px sans-serif';
+          fCtx.fillStyle = '#7A4922';
+          fCtx.fillText('SLIDE RECORDS', 128, 82);
+          fCtx.fillStyle = '#9A6B3B';
+          for (let li = 0; li < 3; li++) {
+            fCtx.fillRect(42, 102 + li * 18, 172, 6);
+          }
+          const fTex = new THREE.CanvasTexture(fCv);
+          fTex.colorSpace = THREE.SRGBColorSpace;
+          const frontFace = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.62, 1.06),
+            new THREE.MeshBasicMaterial({ map: fTex })
+          );
+          frontFace.position.set(0, 1.48, 0.065);
+          slideRecordBoardGroup.add(frontFace);
+
+          // Secret Back face canvas (weathered dark wood with faint carved lines)
+          const bCv = document.createElement('canvas');
+          bCv.width = 256; bCv.height = 172;
+          const bCtx = bCv.getContext('2d');
+          bCtx.fillStyle = '#5B3B21';
+          bCtx.fillRect(0, 0, 256, 172);
+          bCtx.strokeStyle = '#3F2714';
+          bCtx.lineWidth = 5;
+          bCtx.strokeRect(6, 6, 244, 160);
+          bCtx.fillStyle = 'rgba(240,215,175,0.45)';
+          bCtx.font = 'italic bold 22px serif';
+          bCtx.textAlign = 'center';
+          bCtx.fillText('Earth 38.8m', 128, 62);
+          bCtx.font = 'italic 16px serif';
+          bCtx.fillText('Sora / Leo ...', 128, 104);
+          const bTex = new THREE.CanvasTexture(bCv);
+          bTex.colorSpace = THREE.SRGBColorSpace;
+          const backFace = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.62, 1.06),
+            new THREE.MeshBasicMaterial({ map: bTex })
+          );
+          backFace.position.set(0, 1.48, -0.065);
+          backFace.rotation.y = Math.PI;
+          slideRecordBoardGroup.add(backFace);
+
+          // Invisible generous tap collider for easy mobile tapping
+          const hitBox = new THREE.Mesh(
+            new THREE.BoxGeometry(2.3, 2.5, 1.2),
+            new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })
+          );
+          hitBox.position.set(0, 1.3, 0);
+          slideRecordBoardGroup.add(hitBox);
+
+          scene.add(slideRecordBoardGroup);
+        })();
+
         // --- Visual Eyeball Take-Off Line (踏切線) right near the end of the straight launch chute! ---
         const toPt = mountainSlideCurve.getPoint(SLIDE_TAKEOFF_T);
         const toTan = mountainSlideCurve.getTangent(SLIDE_TAKEOFF_T).normalize();
@@ -31005,7 +31287,11 @@
         toGrp.add(jmpSign);
         scene.add(toGrp);
 
-        // --- 5 Distance-Tiered Landing Cushions along the open 40m Eastbound Meadow Runway! ---
+        // --- 5 Distance-Tiered Landing Cushions & Flags (visible ONLY during sliding / jump / brief landing celebration!) ---
+        const slideArenaGroup = new THREE.Group();
+        slideArenaGroup.visible = false;
+        scene.add(slideArenaGroup);
+        window.__slideArenaGroup = slideArenaGroup;
         const distToX = (m) => SLIDE_LAUNCH_X + (m / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN;
 
         // 1) ~12m: 🌾 Haystack Cushion (わら山クッション)
@@ -31016,12 +31302,12 @@
           const mound = new THREE.Mesh(new THREE.SphereGeometry(2.45, 14, 10), hayMat);
           mound.scale.set(1.45, 0.42, 1.15);
           mound.position.set(cx, cy + 0.32, cz);
-          scene.add(mound);
+          slideArenaGroup.add(mound);
           const ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.18, 8, 18), hayBandMat);
           ring.rotation.x = Math.PI / 2;
           ring.scale.set(1.4, 1.1, 1);
           ring.position.set(cx, cy + 0.16, cz);
-          scene.add(ring);
+          slideArenaGroup.add(ring);
         }
 
         // 2) 12~20m: 🍂 Fluffy Autumn Leaf Bed (ふかふか落ち葉ベッド)
@@ -31033,14 +31319,14 @@
           );
           leafBed.scale.set(1.18, 1, 0.95);
           leafBed.position.set(cx, cy + 0.22, cz);
-          scene.add(leafBed);
+          slideArenaGroup.add(leafBed);
           const leafColors = [0xea580c, 0xd97706, 0xca8a04, 0x84cc16];
           for (let li = 0; li < 12; li++) {
             const ang = (li / 12) * Math.PI * 2;
             const lf = new THREE.Mesh(new THREE.SphereGeometry(0.42, 7, 5), new THREE.MeshLambertMaterial({ color: leafColors[li % 4] }));
             lf.scale.set(1.3, 0.45, 1.0);
             lf.position.set(cx + Math.cos(ang) * 2.2, cy + 0.46, cz + Math.sin(ang) * 1.7);
-            scene.add(lf);
+            slideArenaGroup.add(lf);
           }
         }
 
@@ -31057,7 +31343,7 @@
             pf.position.set(px, py, pz);
             cGrp.add(pf);
           });
-          scene.add(cGrp);
+          slideArenaGroup.add(cGrp);
         }
 
         // 4) 28~35m: 🌈 Rainbow Trampoline (虹色トランポリン)
@@ -31081,7 +31367,7 @@
             leg.position.set(Math.cos(ang) * 2.25, -0.24, Math.sin(ang) * 2.25);
             rbGrp.add(leg);
           }
-          scene.add(rbGrp);
+          slideArenaGroup.add(rbGrp);
         }
 
         // 5) 35m+: 👑 Golden Crown Cushion (黄金の王冠クッション — Legendary Target!)
@@ -31106,7 +31392,7 @@
             gem.position.set(Math.cos(ang) * 2.15, 1.18, Math.sin(ang) * 2.15);
             gGrp.add(gem);
           }
-          scene.add(gGrp);
+          slideArenaGroup.add(gGrp);
         }
 
         // --- Distance Marker Flags (10m, 20m, 30m) lined neatly behind the runway (z = SLIDE_RUNWAY_Z - 3.0) ---
@@ -31130,13 +31416,13 @@
           const fx = distToX(dm), fz = SLIDE_RUNWAY_Z - 3.0, fy = getTerrainY(fx, fz);
           const fObj = makeDistFlagMesh(`${dm}m`, '#fffbeb', '#b45309', '#78350f');
           fObj.grp.position.set(fx, fy, fz);
-          scene.add(fObj.grp);
+          slideArenaGroup.add(fObj.grp);
         });
 
         // --- Personal Best Flag (🚩 BEST XX.Xm) planted right in the meadow & updated live on new records! ---
         window.__slideBestFlagObj = makeDistFlagMesh('BEST', '#fef2f2', '#dc2626', '#b91c1c');
         window.__slideBestFlagObj.grp.visible = false;
-        scene.add(window.__slideBestFlagObj.grp);
+        slideArenaGroup.add(window.__slideBestFlagObj.grp);
         window.__syncSlideBestFlag = function syncSlideBestFlag(bestM) {
           const obj = window.__slideBestFlagObj;
           if (!obj) return;
@@ -33570,6 +33856,8 @@
         } else if (activeFarmTarget.kind === 'monster_hide_seek') {
           playChime([392, 523, 659, 784]);
           if (typeof openMonsterHideSeekGame === 'function') openMonsterHideSeekGame('easy');
+        } else if (activeFarmTarget.kind === 'slide_record_board') {
+          if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal();
         } else if (activeFarmTarget.kind === 'mountain_slide') {
           if (player.mode === 'walk') {
             if (player.onBike) setCyclingMode(false, true);
@@ -33642,15 +33930,15 @@
           if (player.slideT >= 0.72 && !player.slideJumpLocked) {
             player.slideJumpLocked = true;
             const err = Math.abs(player.slideT - SLIDE_TAKEOFF_T);
-            const acc = Math.max(0, 1 - err / 0.14);
-            player.slideJumpAcc = Math.pow(acc, 1.38);
-            if (err <= 0.020) {
+            const acc = Math.max(0, 1 - err / 0.115);
+            player.slideJumpAcc = Math.pow(acc, 1.45);
+            if (err <= 0.015) {
               player.slideJumpGrade = '✨ PERFECT!!';
               playChime([784, 1046, 1318, 1568]);
-            } else if (err <= 0.052) {
+            } else if (err <= 0.042) {
               player.slideJumpGrade = '🔥 GREAT!';
               playChime([659, 880, 1175]);
-            } else if (err <= 0.095) {
+            } else if (err <= 0.080) {
               player.slideJumpGrade = '👍 GOOD!';
               playChime([523, 659, 784]);
             } else {
@@ -33739,6 +34027,21 @@
           tapNdc.x = ((ev.clientX - _tr.left) / Math.max(1, _tr.width)) * 2 - 1;
           tapNdc.y = -((ev.clientY - _tr.top) / Math.max(1, _tr.height)) * 2 + 1;
           raycaster.setFromCamera(tapNdc, camera);
+          // Direct tap on Summit Slide Wooden Record Signboard!
+          if (typeof slideRecordBoardGroup !== 'undefined' && slideRecordBoardGroup && player.mode === 'walk' && !tagGame.active && !hideGame.active) {
+            const hitsRec = raycaster.intersectObject(slideRecordBoardGroup, true);
+            if (hitsRec.length > 0) {
+              const distRec = Math.hypot(player.x - slideRecBoardX, player.z - slideRecBoardZ);
+              if (distRec < 11.0) {
+                if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal();
+                return;
+              } else {
+                player.walkTarget = { x: slideRecBoardX + 0.8, z: slideRecBoardZ + 1.4 };
+                if (typeof showFarmBubble === 'function') showFarmBubble('🪵 かんばんの ちかくへ いくよ！', 1400);
+                return;
+              }
+            }
+          }
           // Direct tap on Summit Mountain Log Slide Start Gate!
           if (typeof slideStartGroup !== 'undefined' && slideStartGroup && player.mode === 'walk' && !tagGame.active && !hideGame.active) {
             const hitsSl = raycaster.intersectObject(slideStartGroup, true);
@@ -36034,9 +36337,9 @@
         } else if (player.mode === 'sliding') {
           const uNow = Math.min(1, player.slideT || 0);
           // Punchy, exhilarating downhill speed (~6.2s total): brisk launch -> roaring mid-course rush -> cushiony finish
-          const speedWave = Math.sin(Math.min(1, uNow * 1.04) * Math.PI);
-          const straightBrake = uNow > 0.76 ? (1 - smoothstep(0.76, 0.94, uNow) * 0.34) : 1;
-          const spdCurve = (0.00205 + speedWave * 0.00145) * straightBrake;
+          // Full thrilling speed all the way through the Take-Off Line (no slowdown on the launch straight!)
+          const speedWave = uNow < 0.5 ? Math.sin(uNow * Math.PI) : 1.0;
+          const spdCurve = 0.00225 + speedWave * 0.00155;
           player.slideT = Math.min(1, uNow + spdCurve * dtScale);
           updateSlideWindAudio(speedWave);
           const sPt = mountainSlideCurve.getPoint(player.slideT);
@@ -36151,16 +36454,23 @@
             player.dir = 'front';
             keigoObj.sprite.rotation.z = 0;
             stopSlideWindAudio();
+            player.slideArenaHoldUntil = performance.now() + 2600;
             if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump') jHudEl.classList.add('hidden'); }, 2400);
 
             // Check & save Personal Best record + update 🚩 BEST flag!
             const fsRec = typeof getFarmState === 'function' ? getFarmState() : null;
             let isNewBest = false;
-            if (fsRec && finalM > (fsRec.slideBestDist || 0)) {
-              fsRec.slideBestDist = finalM;
-              isNewBest = true;
+            if (fsRec) {
+              if (!Array.isArray(fsRec.slideTop5)) fsRec.slideTop5 = [];
+              fsRec.slideTop5.push(finalM);
+              fsRec.slideTop5.sort((a, b) => b - a);
+              fsRec.slideTop5 = fsRec.slideTop5.slice(0, 5);
+              if (finalM > (fsRec.slideBestDist || 0)) {
+                fsRec.slideBestDist = finalM;
+                isNewBest = true;
+                if (typeof window.__syncSlideBestFlag === 'function') window.__syncSlideBestFlag(finalM);
+              }
               if (typeof saveState === 'function') saveState();
-              if (typeof window.__syncSlideBestFlag === 'function') window.__syncSlideBestFlag(finalM);
             }
 
             // 5 Distance-Tiered Cushion Reactions!
@@ -36252,6 +36562,9 @@
             if (re.mesh.geometry && typeof re.mesh.geometry.dispose === 'function') re.mesh.geometry.dispose();
             relaxEmotes.splice(ri, 1);
           }
+        }
+        if (window.__slideArenaGroup) {
+          window.__slideArenaGroup.visible = (player.mode === 'sliding' || player.mode === 'slide_jump' || (player.slideArenaHoldUntil && performance.now() < player.slideArenaHoldUntil));
         }
         const activeDir = (player.mode === 'sliding' || player.mode === 'slide_jump')
           ? 'slide'
@@ -36559,7 +36872,10 @@
         if (!bestTarget && player.mode === 'walk') {
           const dMh = Math.hypot(player.x - mhSpotX, player.z - mhSpotZ);
           const dSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
-          if (dSl < 6.2 && (dSl <= dMh || dMh >= 5.6)) {
+          const dRb = Math.hypot(player.x - slideRecBoardX, player.z - slideRecBoardZ);
+          if (dRb < 3.9 && dRb < dSl) {
+            bestTarget = { kind: 'slide_record_board', item: { x: slideRecBoardX, z: slideRecBoardZ } };
+          } else if (dSl < 6.2 && (dSl <= dMh || dMh >= 5.6)) {
             bestTarget = { kind: 'mountain_slide', item: { x: slideStartX, z: slideStartZ } };
           } else if (dMh < 5.6) {
             bestTarget = { kind: 'monster_hide_seek', item: { x: mhSpotX, z: mhSpotZ } };
@@ -36651,6 +36967,8 @@
             btnFarmAct.textContent = '🪵 Play Pachinko! (木パチンコ)';
           } else if (activeFarmTarget.kind === 'monster_hide_seek') {
             btnFarmAct.textContent = '🔭 Look Out! Hide & Seek (かみなり雲を見張る)';
+          } else if (activeFarmTarget.kind === 'slide_record_board') {
+            btnFarmAct.textContent = '🪵 Records! (きろくかんばん)';
           } else if (activeFarmTarget.kind === 'mountain_slide') {
             btnFarmAct.textContent = '🛝 Slide Down! (まるたすべりだい)';
           } else {
