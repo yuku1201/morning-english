@@ -19606,11 +19606,17 @@
       // === 🎵 Cloud Farm Acoustic BGM & Custom Tactile Foley SFX Engine (Web Audio API) ===
       const farmBgmEngine = {
         timer: null,
+        duckTimer: null,
         masterGain: null,
         step: 0,
         isRunning: false,
         rainNoiseNode: null,
-        rainGainNode: null
+        rainGainNode: null,
+        mp3Audio: null,
+        mp3Paths: ['./tanni.mp3', './assets/audio/tanni.mp3', './assets/tanni.mp3'],
+        mp3PathIdx: 0,
+        mp3Failed: false,
+        mp3BaseVol: 0.36
       };
 
       function updateFarmBgmButtonUI() {
@@ -19780,7 +19786,14 @@
           clearInterval(farmBgmEngine.timer);
           farmBgmEngine.timer = null;
         }
+        if (farmBgmEngine.duckTimer) {
+          clearInterval(farmBgmEngine.duckTimer);
+          farmBgmEngine.duckTimer = null;
+        }
         try {
+          if (farmBgmEngine.mp3Audio) {
+            farmBgmEngine.mp3Audio.pause();
+          }
           if (farmBgmEngine.rainNoiseNode) {
             farmBgmEngine.rainNoiseNode.stop();
             farmBgmEngine.rainNoiseNode.disconnect();
@@ -19807,6 +19820,56 @@
           stopFarmBgm();
           return;
         }
+
+        // Primary Cloud Island BGM: custom tanni.mp3 (all lowercase, auto-loop, auto-duck during English speech)
+        if (!farmBgmEngine.mp3Failed) {
+          if (!farmBgmEngine.mp3Audio) {
+            const aud = new Audio(farmBgmEngine.mp3Paths[farmBgmEngine.mp3PathIdx]);
+            aud.loop = true;
+            aud.preload = 'auto';
+            aud.volume = farmBgmEngine.mp3BaseVol;
+            aud.addEventListener('error', () => {
+              if (farmBgmEngine.mp3PathIdx + 1 < farmBgmEngine.mp3Paths.length) {
+                farmBgmEngine.mp3PathIdx += 1;
+                aud.src = farmBgmEngine.mp3Paths[farmBgmEngine.mp3PathIdx];
+                aud.load();
+                if (farmBgmEngine.isRunning) {
+                  aud.play().catch(() => {});
+                }
+              } else {
+                farmBgmEngine.mp3Failed = true;
+                farmBgmEngine.mp3Audio = null;
+                if (farmBgmEngine.isRunning) {
+                  farmBgmEngine.isRunning = false;
+                  startFarmBgm();
+                }
+              }
+            });
+            farmBgmEngine.mp3Audio = aud;
+          }
+          farmBgmEngine.isRunning = true;
+          try {
+            const p = farmBgmEngine.mp3Audio.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+          } catch (_) {}
+          if (!farmBgmEngine.duckTimer) {
+            farmBgmEngine.duckTimer = setInterval(() => {
+              const m = $('modal-world-farm');
+              const curFs = typeof getFarmState === 'function' ? getFarmState() : null;
+              if (!farmBgmEngine.isRunning || !m || m.classList.contains('hidden') || (curFs && curFs.bgmMuted)) {
+                stopFarmBgm();
+                return;
+              }
+              const aud = farmBgmEngine.mp3Audio;
+              if (!aud) return;
+              const isSpeaking = Boolean(window.speechSynthesis && window.speechSynthesis.speaking);
+              const targetVol = isSpeaking ? 0.09 : farmBgmEngine.mp3BaseVol;
+              aud.volume += (targetVol - aud.volume) * 0.25;
+            }, 180);
+          }
+          return;
+        }
+
         const ctx = getAudioCtx();
         if (!ctx) return;
         if (farmBgmEngine.isRunning && farmBgmEngine.timer) return;
@@ -25523,7 +25586,9 @@
           const fs = getFarmState();
           if (!fs.bgmMuted) {
             getAudioCtx();
-            if (!farmBgmEngine.isRunning) startFarmBgm();
+            if (!farmBgmEngine.isRunning || (farmBgmEngine.mp3Audio && farmBgmEngine.mp3Audio.paused)) {
+              startFarmBgm();
+            }
           }
         }, { passive: true });
       }
@@ -28108,7 +28173,7 @@
         // Organic floating continent edge cliff dropoff (gentle sandy slope into the South Sea!)
         const cDist = getContinentDist(x, z);
         const isSouthBeachSlope = smoothstep(52, 66, z) * smoothstep(-32, -10, x) * smoothstep(74, 52, x);
-        const cliffDrop = cDist > 0.94 ? -Math.pow((cDist - 0.94) * 5.6, 2.0) * 2.6 : 0;
+        const cliffDrop = cDist > 0.965 ? -Math.pow((cDist - 0.965) * 18.0, 2.0) * 3.8 : 0;
         const gentleBeachDrop = cDist > 0.80 ? -smoothstep(0.80, 1.10, cDist) * 2.4 : 0;
         const rimDrop = cliffDrop * (1 - isSouthBeachSlope) + gentleBeachDrop * isSouthBeachSlope;
 
@@ -28832,7 +28897,7 @@
       const seaCloudW = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xeaf6ff, emissiveIntensity: 0.25 });
       const seaCloudB = new THREE.MeshLambertMaterial({ color: 0xe4f3fe, emissive: 0xd6ecfc, emissiveIntensity: 0.2 });
       const cloudFloor = new THREE.Mesh(new THREE.CircleGeometry(310, 60), new THREE.MeshBasicMaterial({ color: 0xeaf6fe }));
-      cloudFloor.rotation.x = -Math.PI / 2; cloudFloor.position.y = -7.5;
+      cloudFloor.rotation.x = -Math.PI / 2; cloudFloor.position.y = -3.8;
       scene.add(cloudFloor);
 
       // --- 7B. Great South Sea (Opaque Depth-Graded Ghibli Ocean + Dual Drifting Watercolor Ripple/Caustic Layers + Shoreline Surf!) ---
@@ -29910,21 +29975,21 @@
       for (let i = 0; i < 92; i++) {
         const ang = (i / 92) * Math.PI * 2;
         let r = 24;
-        while (r < 176 && getContinentDist(Math.cos(ang) * r, Math.sin(ang) * r) < 1.02) r += 2.5;
-        const cx = Math.cos(ang) * (r + 12.0), cz = Math.sin(ang) * (r + 12.0);
+        while (r < 180 && getContinentDist(Math.cos(ang) * r, Math.sin(ang) * r) < 1.02) r += 2.0;
+        const cx = Math.cos(ang) * (r + 4.8), cz = Math.sin(ang) * (r + 4.8);
         // Open up the South Ocean horizon (no blocking clouds along the south beach!)
         if (cz > 46 && cx > -62 && cx < 88) continue;
-        // Guard against any rim cloud intruding onto walkable land or blocking the East/West Sky Bridge entrances
-        if (getContinentDist(cx, cz) < 1.06) continue;
-        if (Math.hypot(cx - 86.0, cz + 2.0) < 15.0 || Math.hypot(cx + 132.0, cz + 25.0) < 15.0) continue;
+        // Hug the cliff lip cleanly without intruding onto walkable grass or blocking the narrow Sky Bridge entrances
+        if (getContinentDist(cx, cz) < 1.03) continue;
+        if (Math.hypot(cx - 86.0, cz + 2.0) < 7.0 || Math.hypot(cx + 132.0, cz + 25.0) < 7.0) continue;
         const cg = new THREE.Group();
         for (let p = 0; p < 3; p++) {
-          const m = new THREE.Mesh(new THREE.SphereGeometry(5.2 + p * 0.7, 9, 7), p === 0 ? seaCloudW : seaCloudB);
-          m.scale.set(1.45, 0.52, 1.15);
-          m.position.set((p - 1) * 4.2, p === 1 ? 0.8 : 0, (p % 2) * 1.8);
+          const m = new THREE.Mesh(new THREE.SphereGeometry(4.6 + p * 0.6, 9, 7), p === 0 ? seaCloudW : seaCloudB);
+          m.scale.set(1.38, 0.48, 1.12);
+          m.position.set((p - 1) * 3.8, p === 1 ? 0.65 : 0, (p % 2) * 1.6);
           cg.add(m);
         }
-        const baseY = -2.8 + Math.sin(i * 1.4) * 0.85;
+        const baseY = -2.6 + Math.sin(i * 1.4) * 0.65;
         cg.position.set(cx, baseY, cz);
         scene.add(cg);
         rimClouds.push({ mesh: cg, baseY, phase: i * 0.45 });
