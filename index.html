@@ -28835,15 +28835,49 @@
       cloudFloor.rotation.x = -Math.PI / 2; cloudFloor.position.y = -7.5;
       scene.add(cloudFloor);
 
-      // --- 7B. Great South Sea (Luminous Ghibli Watercolor Ocean + Live Caustics Shader + Shoreline Surf + River-Mouth Delta!) ---
-      function makeSouthSeaTexture() {
+      // --- 7B. Great South Sea (Opaque Depth-Graded Ghibli Ocean + Dual Drifting Watercolor Ripple/Caustic Layers + Shoreline Surf!) ---
+      function makeSouthSeaBaseTexture() {
+        const c = document.createElement('canvas');
+        c.width = 512; c.height = 1024;
+        const ctx = c.getContext('2d');
+        // Rich depth gradient calibrated directly to visible nearshore/pier/horizon Z (62..242)
+        // Top 0..0.18 = nearshore & pier (luminous turquoise-cerulean matching the river!) -> deeper cobalt offshore
+        const g = ctx.createLinearGradient(0, 0, 0, 1024);
+        g.addColorStop(0.00, '#5fdce0');
+        g.addColorStop(0.06, '#39c0de');
+        g.addColorStop(0.14, '#209fd4');
+        g.addColorStop(0.26, '#187ec2');
+        g.addColorStop(0.45, '#1360a8');
+        g.addColorStop(0.72, '#0f4c8f');
+        g.addColorStop(1.00, '#0c3c76');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 512, 1024);
+        // Broad horizontal painterly watercolor ocean swell bands (wrapped seamlessly in X)
+        for (let i = 0; i < 64; i++) {
+          const cx = (i * 89 + 19) % 512;
+          const cy = 18 + (i * 47) % 980;
+          const rx = 70 + (i % 5) * 24;
+          const ry = 10 + (i % 4) * 5;
+          const col = (i % 3 === 0) ? 'rgba(130, 232, 245, 0.18)' : (i % 3 === 1 ? 'rgba(14, 78, 145, 0.16)' : 'rgba(56, 189, 232, 0.18)');
+          for (const ox of [-512, 0, 512]) {
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.ellipse(cx + ox, cy, rx, ry, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.ClampToEdgeWrapping;
+        tex.repeat.set(3, 1);
+        return tex;
+      }
+      function makeSouthSeaRippleTexture(seedOffset) {
         const c = document.createElement('canvas');
         c.width = 512; c.height = 512;
         const ctx = c.getContext('2d');
-        // Neutral luminous base (world-Z depth color grading is applied live in the ocean shader!)
-        ctx.fillStyle = '#c8f0fa';
-        ctx.fillRect(0, 0, 512, 512);
-        // Seamless tileable helper (draws wrapped across 512x512 edges)
+        ctx.clearRect(0, 0, 512, 512);
         const wrapDraw = (fn) => {
           for (const ox of [-512, 0, 512]) {
             for (const oy of [-512, 0, 512]) {
@@ -28851,106 +28885,79 @@
             }
           }
         };
-        // Layered painterly watercolor swell washes (cool cerulean shadows & warm turquoise troughs)
-        for (let i = 0; i < 46; i++) {
-          const cx = (i * 97 + 23) % 512, cy = (i * 71 + 41) % 512;
-          const rx = 56 + (i % 5) * 20, ry = 14 + (i % 4) * 6;
-          const col = (i % 3 === 0) ? 'rgba(32, 138, 198, 0.24)' : (i % 3 === 1 ? 'rgba(218, 252, 255, 0.26)' : 'rgba(64, 192, 214, 0.22)');
+        // Translucent sunlit caustic pools
+        for (let i = 0; i < 36; i++) {
+          const cx = ((i + seedOffset) * 97 + 23) % 512;
+          const cy = ((i + seedOffset) * 71 + 41) % 512;
+          const rx = 44 + (i % 4) * 16;
+          const ry = 10 + (i % 3) * 4;
           wrapDraw(() => {
-            ctx.fillStyle = col;
+            ctx.fillStyle = (i % 2 === 0) ? 'rgba(205, 250, 255, 0.22)' : 'rgba(110, 228, 242, 0.18)';
             ctx.beginPath();
-            ctx.ellipse(cx, cy, rx, ry, ((i % 5) - 2) * 0.06, 0, Math.PI * 2);
+            ctx.ellipse(cx, cy, rx, ry, ((i % 5) - 2) * 0.05, 0, Math.PI * 2);
             ctx.fill();
           });
         }
-        // Soft sunlit caustic ribbons
-        ctx.lineCap = 'round';
-        for (let i = 0; i < 54; i++) {
-          const wx = (i * 89 + 17) % 512, wy = (i * 59 + 13) % 512;
-          const wlen = 28 + (i % 5) * 14;
-          wrapDraw(() => {
-            ctx.strokeStyle = 'rgba(186, 244, 255, 0.34)';
-            ctx.lineWidth = 4.2 + (i % 3) * 1.4;
-            ctx.beginPath();
-            ctx.moveTo(wx, wy);
-            ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 4.5, wx + wlen, wy + 1.0);
-            ctx.stroke();
-          });
-        }
         // Crisp storybook white-painted sunlit wave crests (matching the river's painterly ripples!)
-        for (let i = 0; i < 96; i++) {
-          const wx = (i * 73 + 31) % 512, wy = (i * 43 + 19) % 512;
-          const wlen = 16 + (i % 5) * 8;
-          const lw = 1.6 + (i % 3) * 0.8;
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 84; i++) {
+          const wx = ((i + seedOffset) * 73 + 31) % 512;
+          const wy = ((i + seedOffset) * 43 + 19) % 512;
+          const wlen = 18 + (i % 5) * 9;
+          const lw = 1.8 + (i % 3) * 0.9;
           wrapDraw(() => {
-            ctx.strokeStyle = (i % 3 === 0) ? 'rgba(255, 255, 255, 0.72)' : 'rgba(236, 252, 255, 0.52)';
+            ctx.strokeStyle = (i % 3 === 0) ? 'rgba(255, 255, 255, 0.72)' : 'rgba(224, 250, 255, 0.46)';
             ctx.lineWidth = lw;
             ctx.beginPath();
             ctx.moveTo(wx, wy);
-            ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 3.6, wx + wlen, wy);
+            ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 4.0, wx + wlen, wy);
             ctx.stroke();
           });
         }
-        // Delicate white watercolor sun-glint specks
-        for (let i = 0; i < 64; i++) {
-          const sx = (i * 61 + 11) % 512, sy = (i * 83 + 29) % 512;
-          ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
+        // Sparkling sunlit water glints
+        for (let i = 0; i < 48; i++) {
+          const sx = ((i + seedOffset) * 61 + 11) % 512;
+          const sy = ((i + seedOffset) * 83 + 29) % 512;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.68)';
           ctx.beginPath();
-          ctx.ellipse(sx, sy, 3.2 + (i % 3) * 1.5, 1.3 + (i % 2) * 0.6, 0, 0, Math.PI * 2);
+          ctx.ellipse(sx, sy, 3.6 + (i % 3) * 1.4, 1.4 + (i % 2) * 0.6, 0, 0, Math.PI * 2);
           ctx.fill();
         }
         const tex = new THREE.CanvasTexture(c);
         tex.encoding = THREE.sRGBEncoding;
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = THREE.RepeatWrapping;
-        // High-detail repeat: each tile is ~36x30 world units so ripples are crisp right by the beach & pier!
-        tex.repeat.set(10, 7);
         return tex;
       }
-      const southSeaTex = makeSouthSeaTexture();
+      const southSeaTex = makeSouthSeaBaseTexture();
+      const southSeaRippleTex1 = makeSouthSeaRippleTexture(0);
+      southSeaRippleTex1.repeat.set(14, 9);
+      const southSeaRippleTex2 = makeSouthSeaRippleTexture(17);
+      southSeaRippleTex2.repeat.set(10, 7);
+
       const southSeaY = -1.18;
-      const southSeaUniforms = { uSeaTime: { value: 0 } };
-      const southSeaGeo = new THREE.PlaneGeometry(360, 210, 1, 1);
+      const southSeaGeo = new THREE.PlaneGeometry(360, 180, 1, 1);
       southSeaGeo.rotateX(-Math.PI / 2);
-      const southSeaMat = new THREE.MeshBasicMaterial({ map: southSeaTex, transparent: true, opacity: 0.96 });
-      southSeaMat.onBeforeCompile = (shader) => {
-        shader.uniforms.uSeaTime = southSeaUniforms.uSeaTime;
-        shader.vertexShader = 'varying vec3 vSeaWPos;\n' + shader.vertexShader.replace(
-          '#include <begin_vertex>',
-          '#include <begin_vertex>\nvec4 seaWp = modelMatrix * vec4(transformed, 1.0);\nvSeaWPos = seaWp.xyz;'
-        );
-        shader.fragmentShader = 'uniform float uSeaTime;\nvarying vec3 vSeaWPos;\n' + shader.fragmentShader.replace(
-          '#include <map_fragment>',
-          `#include <map_fragment>
-          // World-Z depth color grading: luminous shallow aqua -> rich Ghibli turquoise-cerulean -> deep summer cobalt
-          float d1 = smoothstep(66.0, 84.0, vSeaWPos.z);
-          float d2 = smoothstep(82.0, 118.0, vSeaWPos.z);
-          float d3 = smoothstep(115.0, 185.0, vSeaWPos.z);
-          vec3 colShallow = vec3(0.32, 0.84, 0.87);
-          vec3 colMid     = vec3(0.14, 0.66, 0.86);
-          vec3 colDeep    = vec3(0.09, 0.44, 0.74);
-          vec3 colAbyss   = vec3(0.06, 0.31, 0.58);
-          vec3 seaTint = mix(colShallow, colMid, d1);
-          seaTint = mix(seaTint, colDeep, d2);
-          seaTint = mix(seaTint, colAbyss, d3);
-          // Multiply painted tile brightness by depth tint so swells & ripples pop clearly
-          diffuseColor.rgb = diffuseColor.rgb * seaTint * 1.18;
-          // Two live-drifting sunlit caustic & wave-glint interference layers
-          float wA = sin(vSeaWPos.x * 0.24 + vSeaWPos.z * 0.42 - uSeaTime * 0.85) * cos(vSeaWPos.x * 0.14 - vSeaWPos.z * 0.28 + uSeaTime * 0.55);
-          float wB = sin(vSeaWPos.x * 0.52 - vSeaWPos.z * 0.34 + uSeaTime * 1.15) * sin(vSeaWPos.z * 0.58 + uSeaWPos.x * 0.19 - uSeaTime * 0.72);
-          float caustic = smoothstep(0.28, 0.86, wA * 0.55 + wB * 0.45 + 0.32);
-          float glint   = smoothstep(0.66, 0.96, wA * 0.5 + wB * 0.5 + 0.15) * (1.0 - d3 * 0.55);
-          // Gentle horizontal watercolor swell bands rolling softly toward shore
-          float swell = sin(vSeaWPos.z * 0.46 + sin(vSeaWPos.x * 0.12) * 1.6 + uSeaTime * 0.95) * 0.5 + 0.5;
-          diffuseColor.rgb += vec3(0.10, 0.20, 0.22) * caustic * 0.36;
-          diffuseColor.rgb += vec3(0.28, 0.34, 0.36) * glint * 0.48;
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.90, 0.96, 1.04), (1.0 - swell) * 0.16);
-          `
-        );
-      };
-      const southSeaMesh = new THREE.Mesh(southSeaGeo, southSeaMat);
-      southSeaMesh.position.set(16, southSeaY, 165);
+      // Layer 1: Solid opaque depth-graded Ghibli ocean base (zero seabed bleed-through!)
+      const southSeaMesh = new THREE.Mesh(
+        southSeaGeo,
+        new THREE.MeshBasicMaterial({ map: southSeaTex, transparent: false })
+      );
+      southSeaMesh.position.set(16, southSeaY, 152);
       scene.add(southSeaMesh);
+      // Layer 2 & 3: Dual drifting crisp watercolor wave-crest & caustic shimmer overlays
+      const southSeaRippleMesh1 = new THREE.Mesh(
+        southSeaGeo,
+        new THREE.MeshBasicMaterial({ map: southSeaRippleTex1, transparent: true, opacity: 0.72, depthWrite: false })
+      );
+      southSeaRippleMesh1.position.set(16, southSeaY + 0.022, 152);
+      scene.add(southSeaRippleMesh1);
+      const southSeaRippleMesh2 = new THREE.Mesh(
+        southSeaGeo,
+        new THREE.MeshBasicMaterial({ map: southSeaRippleTex2, transparent: true, opacity: 0.42, depthWrite: false })
+      );
+      southSeaRippleMesh2.position.set(16, southSeaY + 0.032, 152);
+      scene.add(southSeaRippleMesh2);
 
       // Soft hand-painted watercolor shoreline surf foam & river-mouth confluence eddies!
       const seaWaveRibbons = [];
@@ -28994,7 +29001,7 @@
           shoreFoamGeo,
           new THREE.MeshBasicMaterial({ map: shoreFoamTex, transparent: true, opacity: 0.62, depthWrite: false })
         );
-        fm.position.set(sx, southSeaY + 0.035, shoreZ + 0.75);
+        fm.position.set(sx, southSeaY + 0.055, shoreZ + 0.75);
         fm.rotation.y = -ang;
         scene.add(fm);
         seaWaveRibbons.push({ mesh: fm, baseZ: shoreZ + 0.75, baseX: sx, dirX: -Math.sin(ang), dirZ: Math.cos(ang), phase: sx * 0.23, baseOp: 0.58 });
@@ -29009,7 +29016,7 @@
         );
         const sc = 0.85 + ri * 0.24;
         em.scale.set(sc, 1, sc * 0.95);
-        em.position.set(rx, southSeaY + 0.045, rz);
+        em.position.set(rx, southSeaY + 0.062, rz);
         em.rotation.y = (ri % 2 === 0 ? 0.14 : -0.14);
         scene.add(em);
         seaWaveRibbons.push({ mesh: em, baseZ: rz, baseX: rx, dirX: 0, dirZ: 1, phase: ri * 1.45, baseOp: 0.48 });
@@ -29148,7 +29155,7 @@
         const tail = new THREE.Mesh(tailShape, fishShadowMat);
         fg.add(tail);
         fg.scale.setScalar(fc.sc);
-        fg.position.set(fc.cx, southSeaY + 0.04, fc.cz);
+        fg.position.set(fc.cx, southSeaY + 0.05, fc.cz);
         scene.add(fg);
         seaFishShadows.push({ group: fg, tail, ...fc });
       });
@@ -35151,9 +35158,11 @@
 
         // FIXED: Negative offset scrolls water unmistakably DOWNWARD from high North Mountain -> low South Lake!
         waterFlowTex.offset.y = -(t * 0.14) % 1;
-        southSeaTex.offset.x = (t * 0.016) % 1;
-        southSeaTex.offset.y = (t * 0.008) % 1;
-        southSeaUniforms.uSeaTime.value = t;
+        southSeaTex.offset.x = (t * 0.006) % 1;
+        southSeaRippleTex1.offset.x = (t * 0.028) % 1;
+        southSeaRippleTex1.offset.y = (t * 0.016) % 1;
+        southSeaRippleTex2.offset.x = -(t * 0.019) % 1;
+        southSeaRippleTex2.offset.y = (t * 0.024) % 1;
         seaWaveRibbons.forEach((w) => {
           const lap = Math.sin(t * 1.35 + w.phase);
           w.mesh.position.x = w.baseX + w.dirX * lap * 0.42;
