@@ -4473,12 +4473,9 @@
               </div>
               <div id="slide-rec-my-list" class="space-y-1.5"></div>
             </div>
-            <p class="text-[11px] font-bold text-[#8A623B] text-center">
-              👀 かんばんの うら側にも なにか ほってあるみたい…？
-            </p>
           </div>
 
-          <!-- Secret Back Side: Past Residents' Carved Top 5 -->
+          <!-- Secret Back Side: Past Residents' Carved Top 5 (only revealed by walking behind the signboard!) -->
           <div id="slide-rec-back" class="hidden space-y-2.5">
             <div class="rounded-2xl px-3.5 py-3 shadow-inner space-y-2" style="background:linear-gradient(160deg,#4A311E 0%,#362113 100%); border:2px solid #7C5536;">
               <div class="flex items-center justify-between border-b border-dashed border-[#7C5536] pb-1.5">
@@ -4495,11 +4492,8 @@
             </div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button id="btn-slide-record-flip" type="button" class="flex-1 py-2.5 rounded-2xl bg-amber-100 hover:bg-amber-200 border-2 border-[#D4A968] text-[#5C3A21] text-xs font-black active:scale-95 transition">
-              🔄 うら側を のぞく…
-            </button>
-            <button id="btn-slide-record-ok" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-black shadow border-b-[3px] border-emerald-700 active:scale-95 transition">
+          <div class="flex items-center">
+            <button id="btn-slide-record-ok" type="button" class="w-full py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white text-xs font-black shadow border-b-[3px] border-emerald-700 active:scale-95 transition">
               ✨ とじる
             </button>
           </div>
@@ -20672,14 +20666,10 @@
 
         const frontEl = $('slide-rec-front');
         const backEl = $('slide-rec-back');
-        const flipBtn = $('btn-slide-record-flip');
         const cardEl = $('slide-rec-card');
         const titleEl = $('slide-rec-title');
         if (frontEl) frontEl.classList.toggle('hidden', slideRecordBoardShowingBack);
         if (backEl) backEl.classList.toggle('hidden', !slideRecordBoardShowingBack);
-        if (flipBtn) {
-          flipBtn.textContent = slideRecordBoardShowingBack ? '🔄 おもてに もどす' : '🔄 うら側を のぞく…';
-        }
         if (cardEl) {
           cardEl.style.background = slideRecordBoardShowingBack ? '#3B2516' : '#FFF8E7';
           cardEl.style.borderColor = slideRecordBoardShowingBack ? '#6B472B' : '#8D5B34';
@@ -20691,10 +20681,10 @@
         }
       }
 
-      function openSlideRecordBoardModal() {
+      function openSlideRecordBoardModal(showBack = false) {
         const modal = $('modal-slide-record-board');
         if (!modal) return;
-        slideRecordBoardShowingBack = false;
+        slideRecordBoardShowingBack = Boolean(showBack);
         renderSlideRecordBoardModal();
         playSfx('page_open');
         modal.classList.remove('hidden');
@@ -25789,13 +25779,7 @@
           closeSlideRecordBoardModal();
         });
       }
-      if ($('btn-slide-record-flip')) {
-        $('btn-slide-record-flip').addEventListener('click', () => {
-          playSfx('page_open');
-          slideRecordBoardShowingBack = !slideRecordBoardShowingBack;
-          renderSlideRecordBoardModal();
-        });
-      }
+
       if ($('modal-slide-record-board')) {
         $('modal-slide-record-board').addEventListener('click', (ev) => {
           if (ev.target === $('modal-slide-record-board')) {
@@ -30747,7 +30731,7 @@
       const slideStartPt = mountainSlideCurve.getPoint(0);
       const slideEndPt = mountainSlideCurve.getPoint(1);
       const slideStartX = slideStartPt.x, slideStartZ = slideStartPt.z;
-      const SLIDE_TAKEOFF_T = 0.962;
+      const SLIDE_TAKEOFF_T = 0.985;
       const SLIDE_RUNWAY_Z = -10.5;
       const SLIDE_LAUNCH_X = slideEndPt.x;
       const SLIDE_RUNWAY_LEN = 32.0; // Maps cleanly to 0m..40m across open flat meadow (x = -20.5 .. +11.5)!
@@ -30766,6 +30750,13 @@
       const slideRecordBoardGroup = new THREE.Group();
       const slideRecBoardX = -27.6;
       const slideRecBoardZ = -78.45;
+      const slideRecBoardRotY = 0.42;
+      function isPlayerBehindSlideRecordBoard() {
+        const dx = player.x - slideRecBoardX;
+        const dz = player.z - slideRecBoardZ;
+        const frontDot = dx * Math.sin(slideRecBoardRotY) + dz * Math.cos(slideRecBoardRotY);
+        return frontDot < -0.15;
+      }
       const slideSparkleFX = [];
       let slideStartOrb = null;
       let slideWindNodes = null;
@@ -30988,8 +30979,8 @@
 
         for (let i = 0; i <= SEGS; i++) {
           const u = i / SEGS;
-          const pt = mountainSlideCurve.getPoint(u);
-          const tan = mountainSlideCurve.getTangent(u).normalize();
+          const pt = mountainSlideCurve.getPointAt(u);
+          const tan = mountainSlideCurve.getTangentAt(u).normalize();
           const right = new THREE.Vector3().crossVectors(tan, upVec).normalize();
           const gY = getTerrainY(pt.x, pt.z);
           if (i > 0 && i < SEGS && pt.y < gY + 0.65) pt.y = gY + 0.65;
@@ -31203,7 +31194,7 @@
             fCtx.fillRect(42, 102 + li * 18, 172, 6);
           }
           const fTex = new THREE.CanvasTexture(fCv);
-          fTex.colorSpace = THREE.SRGBColorSpace;
+          fTex.encoding = THREE.sRGBEncoding;
           const frontFace = new THREE.Mesh(
             new THREE.PlaneGeometry(1.62, 1.06),
             new THREE.MeshBasicMaterial({ map: fTex })
@@ -31227,7 +31218,7 @@
           bCtx.font = 'italic 16px serif';
           bCtx.fillText('Sora / Leo ...', 128, 104);
           const bTex = new THREE.CanvasTexture(bCv);
-          bTex.colorSpace = THREE.SRGBColorSpace;
+          bTex.encoding = THREE.sRGBEncoding;
           const backFace = new THREE.Mesh(
             new THREE.PlaneGeometry(1.62, 1.06),
             new THREE.MeshBasicMaterial({ map: bTex })
@@ -31248,8 +31239,8 @@
         })();
 
         // --- Visual Eyeball Take-Off Line (踏切線) right near the end of the straight launch chute! ---
-        const toPt = mountainSlideCurve.getPoint(SLIDE_TAKEOFF_T);
-        const toTan = mountainSlideCurve.getTangent(SLIDE_TAKEOFF_T).normalize();
+        const toPt = mountainSlideCurve.getPointAt(SLIDE_TAKEOFF_T);
+        const toTan = mountainSlideCurve.getTangentAt(SLIDE_TAKEOFF_T).normalize();
         const toGrp = new THREE.Group();
         toGrp.position.set(toPt.x, toPt.y + 0.06, toPt.z);
         toGrp.rotation.y = Math.atan2(toTan.x, toTan.z);
@@ -33857,7 +33848,7 @@
           playChime([392, 523, 659, 784]);
           if (typeof openMonsterHideSeekGame === 'function') openMonsterHideSeekGame('easy');
         } else if (activeFarmTarget.kind === 'slide_record_board') {
-          if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal();
+          if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal(isPlayerBehindSlideRecordBoard());
         } else if (activeFarmTarget.kind === 'mountain_slide') {
           if (player.mode === 'walk') {
             if (player.onBike) setCyclingMode(false, true);
@@ -33873,6 +33864,8 @@
             playChime([523, 659, 784, 1046]);
             startSlideWindAudio();
             if (slideSpeedLinesEl) slideSpeedLinesEl.classList.add('active');
+            const _jhStart1 = document.getElementById('f25-slide-jump-hud');
+            if (_jhStart1) _jhStart1.classList.add('hidden');
             if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
             show25DToast('🛝 まるたすべり台スタート！ビューン！');
           }
@@ -33927,18 +33920,18 @@
         if (!ev.isPrimary) return;
         initAudio();
         if (player.mode === 'sliding') {
-          if (player.slideT >= 0.72 && !player.slideJumpLocked) {
+          if (player.slideT >= 0.80 && !player.slideJumpLocked) {
             player.slideJumpLocked = true;
             const err = Math.abs(player.slideT - SLIDE_TAKEOFF_T);
-            const acc = Math.max(0, 1 - err / 0.115);
+            const acc = Math.max(0, 1 - err / 0.105);
             player.slideJumpAcc = Math.pow(acc, 1.45);
             if (err <= 0.015) {
               player.slideJumpGrade = '✨ PERFECT!!';
               playChime([784, 1046, 1318, 1568]);
-            } else if (err <= 0.042) {
+            } else if (err <= 0.036) {
               player.slideJumpGrade = '🔥 GREAT!';
               playChime([659, 880, 1175]);
-            } else if (err <= 0.080) {
+            } else if (err <= 0.068) {
               player.slideJumpGrade = '👍 GOOD!';
               playChime([523, 659, 784]);
             } else {
@@ -34033,11 +34026,10 @@
             if (hitsRec.length > 0) {
               const distRec = Math.hypot(player.x - slideRecBoardX, player.z - slideRecBoardZ);
               if (distRec < 11.0) {
-                if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal();
+                if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal(isPlayerBehindSlideRecordBoard());
                 return;
               } else {
-                player.walkTarget = { x: slideRecBoardX + 0.8, z: slideRecBoardZ + 1.4 };
-                if (typeof showFarmBubble === 'function') showFarmBubble('🪵 かんばんの ちかくへ いくよ！', 1400);
+                show25DToast('🪵 記録かんばんに もう少し近づいてタップしよう！');
                 return;
               }
             }
@@ -34061,6 +34053,8 @@
                 playChime([523, 659, 784, 1046]);
                 startSlideWindAudio();
                 if (slideSpeedLinesEl) slideSpeedLinesEl.classList.add('active');
+                const _jhStart2 = document.getElementById('f25-slide-jump-hud');
+                if (_jhStart2) _jhStart2.classList.add('hidden');
                 if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
                 show25DToast('🛝 まるたすべり台スタート！ビューン！');
                 return;
@@ -34352,7 +34346,7 @@
         });
       })();
 
-      const player = { x: 0.0, z: 10.0, facing: 1, dir: 'front', phase: 0, mode: 'walk', climbT: 0, onBike: false, vx: 0, vz: 0, wheelRot: 0 };
+      const player = { x: 0.0, z: 10.0, facing: 1, dir: 'front', phase: 0, mode: 'walk', climbT: 0, onBike: false, vx: 0, vz: 0, wheelRot: 0, slideArenaHoldUntil: 0 };
       const companions = [
         { compIdx: 0, name: '相棒',       obj: dragonObj,   defaultMat: dragonObj.sprite.material,   x: 9.5,  z: 22.0, tx: 12.2, tz: 25.5, pause: 60,  speed: 0.040, pasture: true,  joyTimer: 0, unlocked: false },
         { compIdx: 1, name: 'パンダ',     obj: pandaObj,    defaultMat: pandaObj.sprite.material,    x: -7.5, z: 13.0, tx: -5.5, tz: 15.0, pause: 100, speed: 0.036, pasture: false, joyTimer: 0, unlocked: false },
@@ -34505,7 +34499,7 @@
         });
         if (travelerPillEl) {
           const lbl = TRAVELER_GOAL_LABELS[curStep];
-          if (lbl && !tagGame.active && !hideGame.active && player.mode !== 'sliding') {
+          if (lbl && !tagGame.active && !hideGame.active && player.mode !== 'sliding' && player.mode !== 'slide_jump') {
             travelerPillEl.textContent = lbl;
             travelerPillEl.classList.remove('hidden');
           } else {
@@ -36337,14 +36331,14 @@
         } else if (player.mode === 'sliding') {
           const uNow = Math.min(1, player.slideT || 0);
           // Punchy, exhilarating downhill speed (~6.2s total): brisk launch -> roaring mid-course rush -> cushiony finish
-          // Full thrilling speed all the way through the Take-Off Line (no slowdown on the launch straight!)
-          const speedWave = uNow < 0.5 ? Math.sin(uNow * Math.PI) : 1.0;
-          const spdCurve = 0.00225 + speedWave * 0.00155;
+          // True arc-length constant high speed (+18% sprint boost on the final launch straight — zero slowdown!)
+          const speedWave = uNow < 0.25 ? (uNow / 0.25) : (uNow > 0.78 ? 1.18 : 1.0);
+          const spdCurve = 0.0026 + speedWave * 0.0018;
           player.slideT = Math.min(1, uNow + spdCurve * dtScale);
-          updateSlideWindAudio(speedWave);
-          const sPt = mountainSlideCurve.getPoint(player.slideT);
-          const sTan = mountainSlideCurve.getTangent(player.slideT).normalize();
-          const sTanNext = mountainSlideCurve.getTangent(Math.min(1, player.slideT + 0.03)).normalize();
+          updateSlideWindAudio(Math.min(1.0, speedWave));
+          const sPt = mountainSlideCurve.getPointAt(player.slideT);
+          const sTan = mountainSlideCurve.getTangentAt(player.slideT).normalize();
+          const sTanNext = mountainSlideCurve.getTangentAt(Math.min(1, player.slideT + 0.03)).normalize();
           const turnCrossY = sTan.x * sTanNext.z - sTan.z * sTanNext.x;
           const gYSlide = getTerrainY(sPt.x, sPt.z);
           const slideY = (player.slideT > 0.01 && player.slideT < 0.99) ? Math.max(sPt.y, gYSlide + 0.65) : sPt.y;
@@ -36395,7 +36389,7 @@
           }
           // Show clean visual prompt (no bar!) as Keigo enters the long straight launch chute
           const jHudEl = document.getElementById('f25-slide-jump-hud');
-          if (player.slideT >= 0.72 && !player.slideJumpLocked && jHudEl) {
+          if (player.slideT >= 0.80 && !player.slideJumpLocked && jHudEl) {
             jHudEl.textContent = '⚡ 踏切線に合わせてタップ！';
             jHudEl.classList.remove('hidden');
           }
@@ -36564,7 +36558,11 @@
           }
         }
         if (window.__slideArenaGroup) {
-          window.__slideArenaGroup.visible = (player.mode === 'sliding' || player.mode === 'slide_jump' || (player.slideArenaHoldUntil && performance.now() < player.slideArenaHoldUntil));
+          window.__slideArenaGroup.visible = Boolean(
+            player.mode === 'sliding' ||
+            player.mode === 'slide_jump' ||
+            (player.slideArenaHoldUntil > 0 && performance.now() < player.slideArenaHoldUntil)
+          );
         }
         const activeDir = (player.mode === 'sliding' || player.mode === 'slide_jump')
           ? 'slide'
@@ -36598,7 +36596,7 @@
           keigoObj.sprite.rotation.z = Math.sin(t * 1.35) * 0.065;
         } else if (player.mode === 'bench') {
           keigoObj.sprite.rotation.z = Math.sin(t * 1.5) * 0.022;
-        } else if ((mvMag <= 0.05 || player.mode !== 'walk') && player.mode !== 'sliding') {
+        } else if ((mvMag <= 0.05 || player.mode !== 'walk') && player.mode !== 'sliding' && player.mode !== 'slide_jump') {
           keigoObj.sprite.rotation.z *= 0.8;
         }
         keigoBikeGroup.scale.x = player.facing;
@@ -36626,7 +36624,7 @@
           if (d < bestD) { bestD = d; bestSp = sp; }
         }
         nearestSpot = bestSp;
-        if (nearestSpot && !fish3D.active && player.mode !== 'sliding') {
+        if (nearestSpot && !fish3D.active && player.mode !== 'sliding' && player.mode !== 'slide_jump') {
           if (nearestSpot.id === 'south_sea_pier' && getFarmState().ownedFishingRod) {
             btnInspect.textContent = '🎣 つりをする！';
           } else {
@@ -36968,7 +36966,9 @@
           } else if (activeFarmTarget.kind === 'monster_hide_seek') {
             btnFarmAct.textContent = '🔭 Look Out! Hide & Seek (かみなり雲を見張る)';
           } else if (activeFarmTarget.kind === 'slide_record_board') {
-            btnFarmAct.textContent = '🪵 Records! (きろくかんばん)';
+            btnFarmAct.textContent = isPlayerBehindSlideRecordBoard()
+              ? '🪵 かんばんの うら側を見る'
+              : '🪵 Records! (きろくかんばん)';
           } else if (activeFarmTarget.kind === 'mountain_slide') {
             btnFarmAct.textContent = '🛝 Slide Down! (まるたすべりだい)';
           } else {
@@ -37585,7 +37585,7 @@
           crownPerch.visible = false;
           panoCyl.visible = true;
           skyBird.visible = false;
-          if (player.mode !== 'hammock' && player.mode !== 'bench' && player.mode !== 'sliding') keigoObj.sprite.rotation.set(-0.12, 0, 0);
+          if (player.mode !== 'hammock' && player.mode !== 'bench' && player.mode !== 'sliding' && player.mode !== 'slide_jump') keigoObj.sprite.rotation.set(-0.12, 0, 0);
           if (billboardProps.length > 0 && Math.abs(billboardProps[0].rotation.y) > 0.002) {
             for (let bi = 0; bi < billboardProps.length; bi++) {
               billboardProps[bi].rotation.y *= 0.86;
@@ -37632,8 +37632,8 @@
         if (player.mode === 'sliding') {
           // Stable South-side downhill camera -> smoothly lowers into Side-View as Keigo enters the straight launch ramp!
           const sU = Math.min(1, player.slideT || 0);
-          const sTanCam = mountainSlideCurve.getTangent(sU).normalize();
-          const sideBlend = smoothstep(0.76, 0.96, sU);
+          const sTanCam = mountainSlideCurve.getTangentAt(sU).normalize();
+          const sideBlend = smoothstep(0.84, 0.96, sU);
           targetCamX = player.x + sTanCam.x * (2.2 + sideBlend * 3.0);
           targetCamY = py + (10.6 - sideBlend * 5.2);
           targetCamZ = player.z + (17.8 + sideBlend * 2.5);
