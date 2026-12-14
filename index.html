@@ -28337,7 +28337,7 @@
           [[0, 44], [0, 12], [5, -4], [5, -28], [-3, -31], [-3, -52], [-12, -62], [-22, -73], [-30, -84]],
           // West Branch -> Vast Labyrinthine Deep Forest Trails leading all the way to the Treehouse Secret Base (-132, 6)!
           [[0, 15], [-16, 15], [-34, 15], [-48, 12], [-72, 16], [-96, 10], [-116, 14], [-132, 6]],
-          [[-48, 12], [-68, 2], [-92, -10], [-116, -18], [-124, -26]],
+          [[-48, 12], [-68, 2], [-92, -10], [-116, -18], [-132, -25]],
           [[-58, -6], [-42, -16], [-38, 0]],
           [[-48, 12], [-56, 32], [-76, 44], [-104, 46], [-122, 28], [-116, 14]],
           // East Water Zone & Long Scenic Trail to Far South-East Campfire & Hammock Hill (82, 50)!
@@ -28346,8 +28346,8 @@
           [[62, 23], [68, 36], [76, 46], [82, 50]],
           // Upper Mountain Bridge (z=-28) -> East Highland Orchard
           [[5, -28], [24, -28], [38, -26]],
-          // East Prairie -> Straight North to East Cloud-Hidden Sky Bridge!
-          [[48, 2], [56, 0], [56, -10]],
+          // East Prairie -> Outer NE Coast to East Cloud-Hidden Sky Bridge!
+          [[48, 2], [68, 2], [86, -2]],
           // Cottage Front Patio & Garden Spur
           [[0, 4], [-8, 1], [-9, -2]],
           [[0, 25], [-4.5, 25]]
@@ -28835,59 +28835,185 @@
       cloudFloor.rotation.x = -Math.PI / 2; cloudFloor.position.y = -7.5;
       scene.add(cloudFloor);
 
-      // --- 7B. Great South Sea (Depth-Graded Watercolor Ocean + Fish Shadows + Sparkles + Sea Rocks + Cozy Fishing Pier!) ---
+      // --- 7B. Great South Sea (Luminous Ghibli Watercolor Ocean + Live Caustics Shader + Shoreline Surf + River-Mouth Delta!) ---
       function makeSouthSeaTexture() {
         const c = document.createElement('canvas');
         c.width = 512; c.height = 512;
         const ctx = c.getContext('2d');
-        // Rich depth gradient tuned to the visible horizon (shallow mint-emerald -> turquoise -> cobalt -> deep sea)
-        const g = ctx.createLinearGradient(0, 0, 0, 512);
-        g.addColorStop(0.00, '#a7f3e8');
-        g.addColorStop(0.09, '#67d5ee');
-        g.addColorStop(0.20, '#3ab7e8');
-        g.addColorStop(0.36, '#218acc');
-        g.addColorStop(0.62, '#1768ad');
-        g.addColorStop(1.00, '#124f8c');
-        ctx.fillStyle = g;
+        // Neutral luminous base (world-Z depth color grading is applied live in the ocean shader!)
+        ctx.fillStyle = '#c8f0fa';
         ctx.fillRect(0, 0, 512, 512);
-        // Soft watercolor caustic washes
-        for (let i = 0; i < 40; i++) {
-          ctx.fillStyle = (i % 2 === 0) ? 'rgba(224, 250, 255, 0.16)' : 'rgba(153, 246, 228, 0.14)';
-          ctx.beginPath();
-          ctx.ellipse((i * 73) % 512, 14 + (i * 41) % 360, 40 + (i % 4) * 16, 9 + (i % 3) * 4, 0, 0, Math.PI * 2);
-          ctx.fill();
+        // Seamless tileable helper (draws wrapped across 512x512 edges)
+        const wrapDraw = (fn) => {
+          for (const ox of [-512, 0, 512]) {
+            for (const oy of [-512, 0, 512]) {
+              ctx.save(); ctx.translate(ox, oy); fn(); ctx.restore();
+            }
+          }
+        };
+        // Layered painterly watercolor swell washes (cool cerulean shadows & warm turquoise troughs)
+        for (let i = 0; i < 46; i++) {
+          const cx = (i * 97 + 23) % 512, cy = (i * 71 + 41) % 512;
+          const rx = 56 + (i % 5) * 20, ry = 14 + (i % 4) * 6;
+          const col = (i % 3 === 0) ? 'rgba(32, 138, 198, 0.24)' : (i % 3 === 1 ? 'rgba(218, 252, 255, 0.26)' : 'rgba(64, 192, 214, 0.22)');
+          wrapDraw(() => {
+            ctx.fillStyle = col;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, rx, ry, ((i % 5) - 2) * 0.06, 0, Math.PI * 2);
+            ctx.fill();
+          });
         }
-        // Delicate storybook sunlit ripples (richer near shore & mid-sea)
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.56)';
+        // Soft sunlit caustic ribbons
         ctx.lineCap = 'round';
-        for (let i = 0; i < 72; i++) {
-          ctx.lineWidth = 1.4 + (i % 3) * 0.7;
-          const wx = (i * 83) % 480;
-          const wy = 16 + (i * 37) % 380;
-          const wlen = 16 + (i % 5) * 9;
+        for (let i = 0; i < 54; i++) {
+          const wx = (i * 89 + 17) % 512, wy = (i * 59 + 13) % 512;
+          const wlen = 28 + (i % 5) * 14;
+          wrapDraw(() => {
+            ctx.strokeStyle = 'rgba(186, 244, 255, 0.34)';
+            ctx.lineWidth = 4.2 + (i % 3) * 1.4;
+            ctx.beginPath();
+            ctx.moveTo(wx, wy);
+            ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 4.5, wx + wlen, wy + 1.0);
+            ctx.stroke();
+          });
+        }
+        // Crisp storybook white-painted sunlit wave crests (matching the river's painterly ripples!)
+        for (let i = 0; i < 96; i++) {
+          const wx = (i * 73 + 31) % 512, wy = (i * 43 + 19) % 512;
+          const wlen = 16 + (i % 5) * 8;
+          const lw = 1.6 + (i % 3) * 0.8;
+          wrapDraw(() => {
+            ctx.strokeStyle = (i % 3 === 0) ? 'rgba(255, 255, 255, 0.72)' : 'rgba(236, 252, 255, 0.52)';
+            ctx.lineWidth = lw;
+            ctx.beginPath();
+            ctx.moveTo(wx, wy);
+            ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 3.6, wx + wlen, wy);
+            ctx.stroke();
+          });
+        }
+        // Delicate white watercolor sun-glint specks
+        for (let i = 0; i < 64; i++) {
+          const sx = (i * 61 + 11) % 512, sy = (i * 83 + 29) % 512;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.62)';
           ctx.beginPath();
-          ctx.moveTo(wx, wy);
-          ctx.quadraticCurveTo(wx + wlen * 0.5, wy - 3.0, wx + wlen, wy);
-          ctx.stroke();
+          ctx.ellipse(sx, sy, 3.2 + (i % 3) * 1.5, 1.3 + (i % 2) * 0.6, 0, 0, Math.PI * 2);
+          ctx.fill();
         }
         const tex = new THREE.CanvasTexture(c);
         tex.encoding = THREE.sRGBEncoding;
         tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = THREE.ClampToEdgeWrapping;
-        tex.repeat.set(3, 1);
+        tex.wrapT = THREE.RepeatWrapping;
+        // High-detail repeat: each tile is ~36x30 world units so ripples are crisp right by the beach & pier!
+        tex.repeat.set(10, 7);
         return tex;
       }
       const southSeaTex = makeSouthSeaTexture();
       const southSeaY = -1.18;
+      const southSeaUniforms = { uSeaTime: { value: 0 } };
       const southSeaGeo = new THREE.PlaneGeometry(360, 210, 1, 1);
       southSeaGeo.rotateX(-Math.PI / 2);
-      const southSeaMesh = new THREE.Mesh(
-        southSeaGeo,
-        new THREE.MeshBasicMaterial({ map: southSeaTex, transparent: true, opacity: 0.96 })
-      );
+      const southSeaMat = new THREE.MeshBasicMaterial({ map: southSeaTex, transparent: true, opacity: 0.96 });
+      southSeaMat.onBeforeCompile = (shader) => {
+        shader.uniforms.uSeaTime = southSeaUniforms.uSeaTime;
+        shader.vertexShader = 'varying vec3 vSeaWPos;\n' + shader.vertexShader.replace(
+          '#include <begin_vertex>',
+          '#include <begin_vertex>\nvec4 seaWp = modelMatrix * vec4(transformed, 1.0);\nvSeaWPos = seaWp.xyz;'
+        );
+        shader.fragmentShader = 'uniform float uSeaTime;\nvarying vec3 vSeaWPos;\n' + shader.fragmentShader.replace(
+          '#include <map_fragment>',
+          `#include <map_fragment>
+          // World-Z depth color grading: luminous shallow aqua -> rich Ghibli turquoise-cerulean -> deep summer cobalt
+          float d1 = smoothstep(66.0, 84.0, vSeaWPos.z);
+          float d2 = smoothstep(82.0, 118.0, vSeaWPos.z);
+          float d3 = smoothstep(115.0, 185.0, vSeaWPos.z);
+          vec3 colShallow = vec3(0.32, 0.84, 0.87);
+          vec3 colMid     = vec3(0.14, 0.66, 0.86);
+          vec3 colDeep    = vec3(0.09, 0.44, 0.74);
+          vec3 colAbyss   = vec3(0.06, 0.31, 0.58);
+          vec3 seaTint = mix(colShallow, colMid, d1);
+          seaTint = mix(seaTint, colDeep, d2);
+          seaTint = mix(seaTint, colAbyss, d3);
+          // Multiply painted tile brightness by depth tint so swells & ripples pop clearly
+          diffuseColor.rgb = diffuseColor.rgb * seaTint * 1.18;
+          // Two live-drifting sunlit caustic & wave-glint interference layers
+          float wA = sin(vSeaWPos.x * 0.24 + vSeaWPos.z * 0.42 - uSeaTime * 0.85) * cos(vSeaWPos.x * 0.14 - vSeaWPos.z * 0.28 + uSeaTime * 0.55);
+          float wB = sin(vSeaWPos.x * 0.52 - vSeaWPos.z * 0.34 + uSeaTime * 1.15) * sin(vSeaWPos.z * 0.58 + uSeaWPos.x * 0.19 - uSeaTime * 0.72);
+          float caustic = smoothstep(0.28, 0.86, wA * 0.55 + wB * 0.45 + 0.32);
+          float glint   = smoothstep(0.66, 0.96, wA * 0.5 + wB * 0.5 + 0.15) * (1.0 - d3 * 0.55);
+          // Gentle horizontal watercolor swell bands rolling softly toward shore
+          float swell = sin(vSeaWPos.z * 0.46 + sin(vSeaWPos.x * 0.12) * 1.6 + uSeaTime * 0.95) * 0.5 + 0.5;
+          diffuseColor.rgb += vec3(0.10, 0.20, 0.22) * caustic * 0.36;
+          diffuseColor.rgb += vec3(0.28, 0.34, 0.36) * glint * 0.48;
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.90, 0.96, 1.04), (1.0 - swell) * 0.16);
+          `
+        );
+      };
+      const southSeaMesh = new THREE.Mesh(southSeaGeo, southSeaMat);
       southSeaMesh.position.set(16, southSeaY, 165);
       scene.add(southSeaMesh);
+
+      // Soft hand-painted watercolor shoreline surf foam & river-mouth confluence eddies!
       const seaWaveRibbons = [];
+      const shoreFoamTex = (() => {
+        const c = document.createElement('canvas'); c.width = 192; c.height = 64;
+        const ctx = c.getContext('2d');
+        const g = ctx.createRadialGradient(96, 34, 4, 96, 34, 86);
+        g.addColorStop(0.0, 'rgba(255, 255, 255, 0.78)');
+        g.addColorStop(0.45, 'rgba(232, 252, 255, 0.42)');
+        g.addColorStop(1.0, 'rgba(210, 248, 255, 0.0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.ellipse(96, 36, 86, 18, 0, 0, Math.PI * 2); ctx.fill();
+        // Crisp scalloped watercolor foam lip along the front edge
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        ctx.lineWidth = 3.2; ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(18, 34);
+        ctx.quadraticCurveTo(56, 20, 96, 26);
+        ctx.quadraticCurveTo(136, 20, 174, 34);
+        ctx.stroke();
+        const t = new THREE.CanvasTexture(c);
+        t.encoding = THREE.sRGBEncoding;
+        return t;
+      })();
+      const shoreFoamGeo = new THREE.PlaneGeometry(7.2, 2.5);
+      shoreFoamGeo.rotateX(-Math.PI / 2);
+      // Trace the actual South Beach waterline so foam hugs the organic curved shore seamlessly
+      for (let sx = -24; sx <= 64; sx += 4.6) {
+        let shoreZ = null;
+        for (let sz = 58; sz <= 90; sz += 0.5) {
+          if (getTerrainY(sx, sz) <= southSeaY + 0.04) { shoreZ = sz; break; }
+        }
+        if (shoreZ === null) continue;
+        // Estimate local shoreline tangent angle
+        let shoreZ2 = shoreZ;
+        for (let sz = 58; sz <= 90; sz += 0.5) {
+          if (getTerrainY(sx + 2.0, sz) <= southSeaY + 0.04) { shoreZ2 = sz; break; }
+        }
+        const ang = Math.atan2(shoreZ2 - shoreZ, 2.0);
+        const fm = new THREE.Mesh(
+          shoreFoamGeo,
+          new THREE.MeshBasicMaterial({ map: shoreFoamTex, transparent: true, opacity: 0.62, depthWrite: false })
+        );
+        fm.position.set(sx, southSeaY + 0.035, shoreZ + 0.75);
+        fm.rotation.y = -ang;
+        scene.add(fm);
+        seaWaveRibbons.push({ mesh: fm, baseZ: shoreZ + 0.75, baseX: sx, dirX: -Math.sin(ang), dirZ: Math.cos(ang), phase: sx * 0.23, baseOp: 0.58 });
+      }
+      // River-mouth foaming confluence eddies where the flowing river blends smoothly into the sea
+      for (let ri = 0; ri < 4; ri++) {
+        const rz = 69.5 + ri * 2.4;
+        const rx = getRiverCenterX(rz) + (ri % 2 === 0 ? -0.8 : 0.9);
+        const em = new THREE.Mesh(
+          shoreFoamGeo,
+          new THREE.MeshBasicMaterial({ map: shoreFoamTex, transparent: true, opacity: 0.52, depthWrite: false })
+        );
+        const sc = 0.85 + ri * 0.24;
+        em.scale.set(sc, 1, sc * 0.95);
+        em.position.set(rx, southSeaY + 0.045, rz);
+        em.rotation.y = (ri % 2 === 0 ? 0.14 : -0.14);
+        scene.add(em);
+        seaWaveRibbons.push({ mesh: em, baseZ: rz, baseX: rx, dirX: 0, dirZ: 1, phase: ri * 1.45, baseOp: 0.48 });
+      }
 
       // Wooden Fishing Pier anchored cleanly on the sandy beach & jutting out over the turquoise sea!
       const seaPierX = 32.0;
@@ -29778,9 +29904,12 @@
         const ang = (i / 92) * Math.PI * 2;
         let r = 24;
         while (r < 176 && getContinentDist(Math.cos(ang) * r, Math.sin(ang) * r) < 1.02) r += 2.5;
-        const cx = Math.cos(ang) * (r + 3.0), cz = Math.sin(ang) * (r + 3.0);
+        const cx = Math.cos(ang) * (r + 12.0), cz = Math.sin(ang) * (r + 12.0);
         // Open up the South Ocean horizon (no blocking clouds along the south beach!)
         if (cz > 46 && cx > -62 && cx < 88) continue;
+        // Guard against any rim cloud intruding onto walkable land or blocking the East/West Sky Bridge entrances
+        if (getContinentDist(cx, cz) < 1.06) continue;
+        if (Math.hypot(cx - 86.0, cz + 2.0) < 15.0 || Math.hypot(cx + 132.0, cz + 25.0) < 15.0) continue;
         const cg = new THREE.Group();
         for (let p = 0; p < 3; p++) {
           const m = new THREE.Mesh(new THREE.SphereGeometry(5.2 + p * 0.7, 9, 7), p === 0 ? seaCloudW : seaCloudB);
@@ -29788,7 +29917,7 @@
           m.position.set((p - 1) * 4.2, p === 1 ? 0.8 : 0, (p % 2) * 1.8);
           cg.add(m);
         }
-        const baseY = -2.2 + Math.sin(i * 1.4) * 0.9;
+        const baseY = -2.8 + Math.sin(i * 1.4) * 0.85;
         cg.position.set(cx, baseY, cz);
         scene.add(cg);
         rimClouds.push({ mesh: cg, baseY, phase: i * 0.45 });
@@ -31905,27 +32034,29 @@
       const cloudBarrierPuffs = [];
       const barrierCloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xf0f9ff, emissiveIntensity: 0.35 });
       const barrierCloudSoft = new THREE.MeshLambertMaterial({ color: 0xe6f4fe, emissive: 0xe0f2fe, emissiveIntensity: 0.28 });
-      // Half-hidden wooden sky bridge stretching STRAIGHT NORTH from (56, -10.5) into thick clouds!
+      // Half-hidden wooden sky bridge stretching STRAIGHT NORTH from outer NE coast (86, -2.0) into thick clouds!
+      const eBridgeX = 86.0, eBridgeStartZ = -2.0;
+      const eBaseY = getTerrainY(eBridgeX, eBridgeStartZ);
       for (let bi = 0; bi < 7; bi++) {
-        const pz = -10.8 - bi * 1.35;
+        const pz = eBridgeStartZ - 1.2 - bi * 1.35;
         const plank = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.18, 0.95), plankMat);
-        plank.position.set(56.0, 0.55 + bi * 0.14, pz);
+        plank.position.set(eBridgeX, eBaseY + 0.55 + bi * 0.14, pz);
         scene.add(plank);
         if (bi === 0 || bi === 2) {
           for (const sx of [-1.45, 1.45]) {
             const p = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.12, 1.15, 8), postMat);
-            p.position.set(56.0 + sx, 1.05 + bi * 0.14, pz); scene.add(p);
+            p.position.set(eBridgeX + sx, eBaseY + 1.05 + bi * 0.14, pz); scene.add(p);
           }
         }
       }
-      // Thick billowing Wall of White Clouds swallowing the sky bridge ahead at z = -13..-20
+      // Thick billowing Wall of White Clouds swallowing the sky bridge cleanly OUTSIDE the expanded island (z = -9.6..-15.3)
       const barrierCoords = [
-        [52.5, -13.8, 2.7], [56.0, -14.8, 3.1], [59.5, -13.8, 2.7],
-        [53.8, -17.2, 3.4], [57.6, -17.6, 3.3], [56.0, -19.5, 3.6],
-        [51.5, -16.2, 2.8], [60.5, -16.4, 2.8]
+        [eBridgeX - 3.5, eBridgeStartZ - 7.6, 2.7], [eBridgeX, eBridgeStartZ - 8.6, 3.1], [eBridgeX + 3.5, eBridgeStartZ - 7.6, 2.7],
+        [eBridgeX - 2.2, eBridgeStartZ - 11.0, 3.4], [eBridgeX + 1.8, eBridgeStartZ - 11.4, 3.3], [eBridgeX, eBridgeStartZ - 13.3, 3.6],
+        [eBridgeX - 4.5, eBridgeStartZ - 10.0, 2.8], [eBridgeX + 4.5, eBridgeStartZ - 10.2, 2.8]
       ];
       barrierCoords.forEach(([bx, bz, br], idx) => {
-        const by = 1.2 + (idx % 3) * 0.38;
+        const by = eBaseY + 1.2 + (idx % 3) * 0.38;
         const puff = new THREE.Mesh(new THREE.SphereGeometry(br, 10, 8), idx % 2 === 0 ? barrierCloudMat : barrierCloudSoft);
         puff.scale.set(1.25, 0.65, 1.1);
         puff.position.set(bx, by, bz);
@@ -31933,10 +32064,10 @@
         cloudBarrierPuffs.push({ mesh: puff, baseY: by, baseX: bx, ph: idx * 0.85 });
       });
       // Mysterious wooden signpost right before the cloud-covered sky bridge
-      addWatercolorProp('wc_signboard', 53.2, -9.2, 2.2, 2.2, -0.08);
+      addWatercolorProp('wc_signboard', eBridgeX - 2.6, eBridgeStartZ + 1.4, 2.2, 2.2, -0.08);
 
-      // Distant Unreachable Floating Mystery Island dead-center ahead at (56, -28.5, y=+1.8) — framed right inside portrait view!
-      const mIslX = 56.0, mIslZ = -28.5, mIslY = 1.8;
+      // Distant Unreachable Floating Mystery Island cleanly beyond outer NE coast at (86, -29.0, y=+1.8)
+      const mIslX = eBridgeX, mIslZ = -29.0, mIslY = 1.8;
       const mysteryGroup = new THREE.Group();
       mysteryGroup.position.set(mIslX, mIslY, mIslZ);
       const mRock = new THREE.Mesh(new THREE.ConeGeometry(8.8, 7.8, 12), new THREE.MeshLambertMaterial({ color: 0xa68968 }));
@@ -31974,10 +32105,10 @@
       });
       scene.add(mysteryGroup);
 
-      // --- 8C-3. 2nd Unreachable Distant Mystery Floating Island (Cleanly relocated to NW Forest Rim at x=-124, z=-26..-52.5, clear of expanded North Mountain!) ---
-      const wBridgeX = -124.0, wBridgeStartZ = -26.2;
+      // --- 8C-3. 2nd Unreachable Distant Mystery Floating Island (Cleanly outside NW Forest Rim at x=-132, z=-25..-56) ---
+      const wBridgeX = -132.0, wBridgeStartZ = -25.0;
       const wBaseY = getTerrainY(wBridgeX, wBridgeStartZ);
-      // Half-hidden wooden sky bridge stretching STRAIGHT NORTH from Deep Forest NW cliff rim (-124, -26.2) into thick clouds!
+      // Half-hidden wooden sky bridge stretching STRAIGHT NORTH from Deep Forest NW cliff rim (-132, -25.0) into thick clouds!
       for (let bi = 0; bi < 7; bi++) {
         const pz = wBridgeStartZ - 1.7 - bi * 1.35;
         const plank = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.18, 0.95), plankMat);
@@ -31990,11 +32121,11 @@
           }
         }
       }
-      // Thick billowing Cloud Wall hiding the West Sky Bridge at z = -31.5..-37.5
+      // Thick billowing Cloud Wall hiding the West Sky Bridge cleanly OUTSIDE walkable land (z = -34.0..-39.6)
       const westBarrierCoords = [
-        [wBridgeX - 3.5, wBridgeStartZ - 5.2, 2.7], [wBridgeX, wBridgeStartZ - 6.2, 3.2], [wBridgeX + 3.5, wBridgeStartZ - 5.2, 2.7],
-        [wBridgeX - 2.2, wBridgeStartZ - 8.8, 3.4], [wBridgeX + 1.8, wBridgeStartZ - 9.1, 3.3], [wBridgeX, wBridgeStartZ - 10.8, 3.6],
-        [wBridgeX - 4.5, wBridgeStartZ - 7.6, 2.8], [wBridgeX + 4.5, wBridgeStartZ - 7.8, 2.8]
+        [wBridgeX - 3.5, wBridgeStartZ - 9.0, 2.7], [wBridgeX, wBridgeStartZ - 10.0, 3.2], [wBridgeX + 3.5, wBridgeStartZ - 9.0, 2.7],
+        [wBridgeX - 2.2, wBridgeStartZ - 12.6, 3.4], [wBridgeX + 1.8, wBridgeStartZ - 12.9, 3.3], [wBridgeX, wBridgeStartZ - 14.6, 3.6],
+        [wBridgeX - 4.5, wBridgeStartZ - 11.4, 2.8], [wBridgeX + 4.5, wBridgeStartZ - 11.6, 2.8]
       ];
       westBarrierCoords.forEach(([bx, bz, br], idx) => {
         const by = wBaseY + 1.0 + (idx % 3) * 0.38;
@@ -32004,10 +32135,10 @@
         scene.add(puff);
         cloudBarrierPuffs.push({ mesh: puff, baseY: by, baseX: bx, ph: idx * 0.95 + 2.0 });
       });
-      addWatercolorProp('wc_signboard', wBridgeX + 2.8, wBridgeStartZ + 0.6, 2.2, 2.2, -0.08);
+      addWatercolorProp('wc_signboard', wBridgeX + 2.8, wBridgeStartZ + 1.0, 2.2, 2.2, -0.08);
 
-      // 2nd Distant Floating Mystery Island dead-center ahead at (-124, -52.5) — Distinct Starlight Tower Silhouette!
-      const mIsl2X = wBridgeX, mIsl2Z = -52.5, mIsl2Y = wBaseY + 1.8;
+      // 2nd Distant Floating Mystery Island cleanly beyond NW Forest rim at (-132, -56.0) — Distinct Starlight Tower Silhouette!
+      const mIsl2X = wBridgeX, mIsl2Z = -56.0, mIsl2Y = wBaseY + 1.8;
       const mysteryGroup2 = new THREE.Group();
       mysteryGroup2.position.set(mIsl2X, mIsl2Y, mIsl2Z);
       const mRock2 = new THREE.Mesh(new THREE.ConeGeometry(8.5, 7.6, 12), new THREE.MeshLambertMaterial({ color: 0x8e867c }));
@@ -32317,7 +32448,7 @@
       }
       const forestTrailSegs = [
         [-16, 15, -34, 15], [-34, 15, -48, 12], [-48, 12, -72, 16], [-72, 16, -96, 10], [-96, 10, -116, 14], [-116, 14, -132, 6],
-        [-48, 12, -68, 2], [-68, 2, -92, -10], [-92, -10, -116, -18], [-116, -18, -124, -26],
+        [-48, 12, -68, 2], [-68, 2, -92, -10], [-92, -10, -116, -18], [-116, -18, -132, -25],
         [-58, -6, -42, -16], [-42, -16, -38, 0],
         [-48, 12, -56, 32], [-56, 32, -76, 44], [-76, 44, -104, 46], [-104, 46, -122, 28], [-122, 28, -116, 14]
       ];
@@ -32325,7 +32456,7 @@
         if (Math.hypot(x + 42, z + 16) < 7.2) return true;   // North Secret Blue-Flower Glade
         if (Math.hypot(x + 132, z - 6) < 12.0) return true;  // Deepest West Sun-Dappled Treehouse Sanctuary!
         if (Math.hypot(x + 104, z - 46) < 8.5) return true;  // Deep SW Hidden Wildflower Glade
-        if (Math.abs(x + 124) < 7.2 && z < -16 && z > -36) return true; // Clear sightline to relocated NW Cloud Sky Bridge!
+        if (Math.abs(x + 132) < 7.2 && z < -15 && z > -36) return true; // Clear sightline to relocated NW Cloud Sky Bridge!
         if (typeof isNearMountainSlide === 'function' && isNearMountainSlide(x, z, 7.4)) return true; // Keep Mountain Log Slide & landing clear!
         for (const [ax, az, bx, bz] of forestTrailSegs) {
           if (distToSeg(x, z, ax, az, bx, bz) < 4.2) return true;
@@ -32448,8 +32579,8 @@
       // Extra thick white mystery cloud veil shrouding the distant unreachable islands from far panoramic views (no spoilers!)
       const farVeilMat = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xf0f9ff, emissiveIntensity: 0.45, transparent: true, opacity: 0.94 });
       [
-        [mIslX, mIslY + 2.8, mIslZ + 4.5, 9.5], [mIslX - 5.5, mIslY + 2.0, mIslZ + 3.0, 7.5], [mIslX + 5.5, mIslY + 2.2, mIslZ + 3.5, 7.5],
-        [mIsl2X, mIsl2Y + 3.2, mIsl2Z + 5.0, 9.8], [mIsl2X - 5.5, mIsl2Y + 2.4, mIsl2Z + 3.5, 7.8], [mIsl2X + 5.5, mIsl2Y + 2.5, mIsl2Z + 3.5, 7.8]
+        [mIslX, mIslY + 2.8, mIslZ + 4.5, 8.2], [mIslX - 5.2, mIslY + 2.0, mIslZ + 3.0, 6.8], [mIslX + 5.2, mIslY + 2.2, mIslZ + 3.5, 6.8],
+        [mIsl2X, mIsl2Y + 3.2, mIsl2Z + 5.0, 8.2], [mIsl2X - 5.2, mIsl2Y + 2.4, mIsl2Z + 3.5, 6.8], [mIsl2X + 5.2, mIsl2Y + 2.5, mIsl2Z + 3.5, 6.8]
       ].forEach(([vx, vy, vz, vr]) => {
         const vm = new THREE.Mesh(new THREE.SphereGeometry(vr, 10, 8), farVeilMat);
         vm.scale.set(1.45, 0.62, 1.15);
@@ -32826,12 +32957,12 @@
         { id: 'lake_spring', x: pierX2 - 0.8, z: pierZ, icon: '💧', en: 'Look! A sparkling lake!', title: '💧 雲のいずみと 木のはし', body: '木のはしの さきから、キラキラひかる みずうみを のぞきこめるよ！ゆったり 川が ながれこんでいるんだ。' },
         { id: 'waterfall', x: getRiverCenterX(-22) - 4.5, z: -22.0, icon: '💦', en: 'Listen! A big waterfall!', title: '💦 ザーザーたきの みはらし', body: 'たかい 山のうえから、したの みずうみへ いきおいよく 川が ながれおちているよ！' },
         { id: 'deep_forest', x: -42.0, z: -16.0, icon: '🌲', en: 'Blue flowers in the forest!', title: '🌲 西のふかい森の ひろば', body: 'びっしり はえた 木々のおくで、あおい 花が さく しずかな ひろばを 見つけたよ！' },
-        { id: 'mystery_west_cloud', x: -123.8, z: -25.6, icon: '☁️', en: 'A secret bridge in the clouds!', title: '☁️ まよいの森の 雲のはし', body: 'ふかい森を ぬけたさきに、雲にかくされた はしが あるよ！むこうに ひかる ふしぎな島、いつか いけるかな？' },
+        { id: 'mystery_west_cloud', x: -129.2, z: -24.0, icon: '☁️', en: 'A secret bridge in the clouds!', title: '☁️ まよいの森の 雲のはし', body: 'ふかい森を ぬけたさきに、雲にかくされた はしが あるよ！むこうに ひかる ふしぎな島、いつか いけるかな？' },
         { id: 'ancient_tree', x: -129.0, z: 7.5, icon: '🌳', en: 'Look! A giant treehouse!', title: '🌳 おおきな木の ツリーハウス', body: 'ふかい森を ぬけたさきに、じぶんだけの ひみつきちを 見つけたよ！ハシゴを のぼってみよう！' },
         { id: 'sw_glade', x: -103.5, z: 46.0, icon: '🌼', en: 'So many pretty flowers!', title: '🌼 ひみつの森の 花ばたけ', body: '森の南おくに、おひさまが さしこむ きれいな 花ばたけが かくれていたよ！' },
         { id: 'summit', x: -3.0, z: -51.5, icon: '🔭', en: 'What a wonderful view!', title: '🔭 山のうえの みはらしデッキ', body: 'ぼうえんきょうから 森・川・ふうしゃ・雲の海まで ぜんぶ 見えるよ！おくの いわ山にも のぼれるよ！' },
         { id: 'east_orchard', x: 33.0, z: -24.0, icon: '🍎', en: 'Red apples! Yummy!', title: '🍎 北東の リンゴばたけ', body: 'うえの 木のはしを わたったさきで、まっかな リンゴの木を 見つけたよ！ちかづくと リンゴが とれるよ！' },
-        { id: 'mystery_cloud', x: 55.5, z: -9.2, icon: '☁️', en: 'A floating island ahead!', title: '☁️ 雲にかくれた 空のはし', body: 'めのまえに ふしぎな 島が 見えるよ！でも はしが 雲に かくれていて まだ わたれないみたい…' },
+        { id: 'mystery_cloud', x: 83.4, z: -0.6, icon: '☁️', en: 'A floating island ahead!', title: '☁️ 雲にかくれた 空のはし', body: 'めのまえに ふしぎな 島が 見えるよ！でも はしが 雲に かくれていて まだ わたれないみたい…' },
         { id: 'east_windmill', x: 48.5, z: 2.2, icon: '🌬️', en: 'Feel the nice breeze!', title: '🌬️ そよ風ふうしゃ', body: '東の ひろばに たつ シンボル！やわらかい 雲の風を うけて、はねが ゆったり まわっているよ！' },
         { id: 'east_cape', x: 61.5, z: 9.0, icon: '⛺', en: 'A cozy camp by the water!', title: '⛺ 東のみさきキャンプ', body: 'みずべを ぬけたさきの キャンプ場だよ！もっと 南東へ すすむと、あたたかい おかが あるみたい…' },
         { id: 'campfire_hill', x: 80.5, z: 51.5, icon: '🔥', en: 'Warm campfire! Let\'s rest!', title: '🔥 たき火とハンモックのおか', body: '雲の海を 見わたせる あたたかい おかだよ！パチパチもえる たき火と ハンモックで ひとやすみしよう。' },
@@ -33585,7 +33716,7 @@
         ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.ellipse(epx, epy, 11, 8.5, 0, 0, Math.PI * 2); ctx.fill();
 
         // Unreachable Distant Mystery Island shrouded in clouds on Mini-Map
-        const [m1x, m1y] = toM(56, -10);
+        const [m1x, m1y] = toM(eBridgeX, eBridgeStartZ);
         const [m2x, m2y] = toM(mIslX, mIslZ);
         ctx.save();
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)'; ctx.lineWidth = 3; ctx.setLineDash([4, 4]);
@@ -35020,9 +35151,14 @@
 
         // FIXED: Negative offset scrolls water unmistakably DOWNWARD from high North Mountain -> low South Lake!
         waterFlowTex.offset.y = -(t * 0.14) % 1;
-        southSeaTex.offset.x = (t * 0.012) % 1;
+        southSeaTex.offset.x = (t * 0.016) % 1;
+        southSeaTex.offset.y = (t * 0.008) % 1;
+        southSeaUniforms.uSeaTime.value = t;
         seaWaveRibbons.forEach((w) => {
-          w.mesh.position.z = w.baseZ + Math.sin(t * 1.4 + w.phase) * 0.55;
+          const lap = Math.sin(t * 1.35 + w.phase);
+          w.mesh.position.x = w.baseX + w.dirX * lap * 0.42;
+          w.mesh.position.z = w.baseZ + w.dirZ * lap * 0.55;
+          w.mesh.material.opacity = w.baseOp * (0.68 + 0.32 * (lap * 0.5 + 0.5));
         });
         seaBuoy.position.y = southSeaY + 0.15 + Math.sin(t * 2.2) * 0.12;
         const dtSec = Math.min(0.05, rawDtMs / 1000);
