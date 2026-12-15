@@ -1561,6 +1561,48 @@
       background: linear-gradient(108deg, transparent 48.2%, rgba(254, 240, 138, 0.85) 49.6%, rgba(249, 115, 22, 0.9) 50.4%, transparent 51.8%);
       filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.95));
     }
+
+    @keyframes f25CongratsPop {
+      0% { opacity: 0; transform: translate(-50%, -18px) scale(0.55); }
+      55% { opacity: 1; transform: translate(-50%, 3px) scale(1.08); }
+      78% { opacity: 1; transform: translate(-50%, -1px) scale(0.98); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .f25-congrats-banner {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 28;
+      pointer-events: none;
+      text-align: center;
+      padding: 10px 22px 11px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 52%, #ea580c 100%);
+      border: 3px solid #ffffff;
+      box-shadow: 0 10px 28px rgba(234, 88, 12, 0.42), 0 0 0 4px rgba(254, 240, 138, 0.55);
+      animation: f25CongratsPop 0.52s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      white-space: nowrap;
+    }
+    .f25-congrats-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 0 rgba(154, 52, 18, 0.72), 0 4px 10px rgba(124, 45, 18, 0.35);
+      line-height: 1.15;
+    }
+    .f25-congrats-sub {
+      margin-top: 3px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #7c2d12;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 999px;
+      padding: 2px 12px;
+      display: inline-block;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    }
 </style>
 </head>
 <body class="h-dvh text-slate-800 antialiased overflow-hidden">
@@ -3756,6 +3798,10 @@
                   <div id="f25-wc-vignette" class="f25-wc-vignette" aria-hidden="true"></div>
                   <div id="f25-slide-speedlines" class="f25-slide-speedlines" aria-hidden="true"></div>
                   <div id="f25-slide-jump-hud" class="hidden" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:26;pointer-events:none;background:rgba(255,252,240,0.92);border:2.5px solid #d97706;border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;color:#78350f;box-shadow:0 4px 14px rgba(0,0,0,0.18);white-space:nowrap;letter-spacing:0.02em;"></div>
+                  <div id="f25-congrats-banner" class="f25-congrats-banner hidden" aria-live="polite">
+                    <div class="f25-congrats-title">🎉 Congratulations!</div>
+                    <div id="f25-congrats-sub" class="f25-congrats-sub">🏆 NEW RECORD!</div>
+                  </div>
                   <div id="f25-callout-box" class="f25-callout hidden">
                     <div class="f25-callout-title">
                       <span id="f25-callout-title"></span>
@@ -31204,50 +31250,168 @@
         }
       }
 
+      function spawnRiverRipple(cx, cy, cz, baseR, growRate, life) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(baseR * 0.72, baseR, 26),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.set(cx, cy + 0.16, cz);
+        scene.add(ring);
+        slideSparkleFX.push({
+          mesh: ring,
+          vx: 0, vy: 0.002, vz: 0, grav: 0,
+          growRate: growRate || 0.042,
+          life: life || 48, maxLife: life || 48, spin: 0
+        });
+      }
+
+      function spawnRiverPopBurst(cx, cy, cz) {
+        const dropGeo = new THREE.SphereGeometry(0.18, 6, 5);
+        const cols = [0xffffff, 0xe0f2fe, 0x38bdf8, 0xfef08a];
+        for (let i = 0; i < 20; i++) {
+          const ang = (i / 20) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+          const spd = 0.05 + Math.random() * 0.09;
+          const m = new THREE.Mesh(
+            dropGeo,
+            new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true, opacity: 0.94 })
+          );
+          m.position.set(cx + Math.cos(ang) * 0.3, cy + 0.55, cz + Math.sin(ang) * 0.3);
+          scene.add(m);
+          slideSparkleFX.push({
+            mesh: m,
+            vx: Math.cos(ang) * spd,
+            vy: 0.16 + Math.random() * 0.14,
+            vz: Math.sin(ang) * spd,
+            grav: -0.011,
+            life: 36, maxLife: 36, spin: 0
+          });
+        }
+        spawnRiverRipple(cx, cy, cz, 0.95, 0.052, 46);
+      }
+
       function spawnRiverSplashBurst(cx, cy, cz) {
         const dropGeo = new THREE.SphereGeometry(0.24, 7, 6);
         const splashCols = [0xffffff, 0xe0f2fe, 0x7dd3fc, 0x38bdf8];
-        for (let i = 0; i < 36; i++) {
-          const ang = (i / 36) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
-          const spd = 0.05 + Math.random() * 0.14;
+        // 1) Towering central water geyser column ("ドボーン!! 大水柱!!")
+        for (let i = 0; i < 24; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const rad = Math.random() * 0.55;
+          const drop = new THREE.Mesh(
+            dropGeo,
+            new THREE.MeshBasicMaterial({
+              color: i % 3 === 0 ? 0xffffff : splashCols[i % splashCols.length],
+              transparent: true,
+              opacity: 0.96
+            })
+          );
+          const sc = 0.85 + Math.random() * 1.25;
+          drop.scale.set(sc * 0.9, sc * 1.65, sc * 0.9);
+          drop.position.set(cx + Math.cos(ang) * rad, cy + 0.35, cz + Math.sin(ang) * rad);
+          scene.add(drop);
+          slideSparkleFX.push({
+            mesh: drop,
+            vx: Math.cos(ang) * (0.018 + Math.random() * 0.045),
+            vy: 0.31 + Math.random() * 0.24,
+            vz: Math.sin(ang) * (0.018 + Math.random() * 0.045),
+            grav: -0.012,
+            life: 62, maxLife: 62, spin: 0
+          });
+        }
+        // 2) Wide foaming radial splash crown
+        for (let i = 0; i < 42; i++) {
+          const ang = (i / 42) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          const spd = 0.07 + Math.random() * 0.16;
           const drop = new THREE.Mesh(
             dropGeo,
             new THREE.MeshBasicMaterial({
               color: splashCols[i % splashCols.length],
               transparent: true,
-              opacity: 0.95
+              opacity: 0.94
             })
           );
-          const sc = 0.7 + Math.random() * 1.15;
-          drop.scale.set(sc, sc * 1.35, sc);
-          drop.position.set(cx + Math.cos(ang) * 0.4, cy + 0.35, cz + Math.sin(ang) * 0.4);
+          const sc = 0.72 + Math.random() * 1.15;
+          drop.scale.set(sc, sc * 1.3, sc);
+          drop.position.set(cx + Math.cos(ang) * 0.45, cy + 0.35, cz + Math.sin(ang) * 0.45);
           scene.add(drop);
           slideSparkleFX.push({
             mesh: drop,
             vx: Math.cos(ang) * spd,
-            vy: 0.22 + Math.random() * 0.22,
+            vy: 0.20 + Math.random() * 0.22,
             vz: Math.sin(ang) * spd,
-            grav: -0.0115,
-            life: 48,
-            maxLife: 48,
-            spin: 0
+            grav: -0.011,
+            life: 54, maxLife: 54, spin: 0
           });
         }
-        // Expanding frothy splash rings on the river surface!
-        [1.1, 2.1].forEach((r0, ri) => {
-          const ring = new THREE.Mesh(
-            new THREE.RingGeometry(r0 * 0.65, r0, 22),
-            new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+        // 3) 3 surprised river fish leaping out of the splash!
+        const fishGeo = new THREE.SphereGeometry(0.26, 7, 5);
+        const fishCols = [0xf97316, 0xfacc15, 0x38bdf8];
+        for (let f = 0; f < 3; f++) {
+          const fAng = (f / 3) * Math.PI * 2 + 0.5;
+          const fish = new THREE.Mesh(
+            fishGeo,
+            new THREE.MeshBasicMaterial({ color: fishCols[f], transparent: true, opacity: 0.98 })
           );
-          ring.rotation.x = -Math.PI / 2;
-          ring.position.set(cx, cy + 0.14 + ri * 0.04, cz);
-          scene.add(ring);
+          fish.scale.set(1.65, 0.72, 0.55);
+          fish.position.set(cx + Math.cos(fAng) * 0.7, cy + 0.45, cz + Math.sin(fAng) * 0.7);
+          scene.add(fish);
           slideSparkleFX.push({
-            mesh: ring,
-            vx: 0, vy: 0.004, vz: 0, grav: 0,
-            life: 42 + ri * 10, maxLife: 42 + ri * 10, spin: 0
+            mesh: fish,
+            vx: Math.cos(fAng) * 0.085,
+            vy: 0.27 + f * 0.035,
+            vz: Math.sin(fAng) * 0.085,
+            grav: -0.0115,
+            life: 52, maxLife: 52,
+            spin: (f % 2 === 0 ? 1 : -1) * 0.14
+          });
+        }
+        // 4) Shimmering rainbow mist droplets rising in sunlight
+        const mistCols = [0xf43f5e, 0xf59e0b, 0xfacc15, 0x22c55e, 0x38bdf8, 0xa855f7];
+        mistCols.forEach((mc, mi) => {
+          const mist = new THREE.Mesh(
+            dropGeo,
+            new THREE.MeshBasicMaterial({ color: mc, transparent: true, opacity: 0.82 })
+          );
+          mist.scale.set(1.3, 1.3, 1.3);
+          const offX = (mi - 2.5) * 0.55;
+          mist.position.set(cx + offX, cy + 1.2 + Math.cos((mi - 2.5) * 0.5) * 0.7, cz - 0.3);
+          scene.add(mist);
+          slideSparkleFX.push({
+            mesh: mist,
+            vx: offX * 0.012,
+            vy: 0.055 + Math.random() * 0.025,
+            vz: -0.01,
+            grav: -0.0008,
+            growRate: 0.016,
+            life: 72, maxLife: 72, spin: 0
           });
         });
+        // 5) 3 expanding concentric frothy splash rings!
+        spawnRiverRipple(cx, cy, cz, 0.85, 0.068, 52);
+        spawnRiverRipple(cx, cy + 0.03, cz, 1.35, 0.058, 60);
+        spawnRiverRipple(cx, cy + 0.06, cz, 1.85, 0.048, 68);
+      }
+
+      let slideCongratsHideTimer = null;
+      function showSlideCongratsBanner(distM, isRiverSplash) {
+        const bEl = document.getElementById('f25-congrats-banner');
+        const subEl = document.getElementById('f25-congrats-sub');
+        if (!bEl) return;
+        if (slideCongratsHideTimer) { clearTimeout(slideCongratsHideTimer); slideCongratsHideTimer = null; }
+        if (subEl) {
+          subEl.textContent = isRiverSplash
+            ? `🌊 K点超え!! NEW RECORD! ${distM.toFixed(1)}m`
+            : `🏆 NEW RECORD! ${distM.toFixed(1)}m`;
+        }
+        bEl.classList.remove('hidden');
+        // Restart pop-in animation cleanly
+        bEl.style.animation = 'none';
+        void bEl.offsetWidth;
+        bEl.style.animation = '';
+        slideCongratsHideTimer = setTimeout(() => {
+          bEl.classList.add('hidden');
+          slideCongratsHideTimer = null;
+        }, isRiverSplash ? 4200 : 3400);
       }
 
       const slideStrawGeo = new THREE.BoxGeometry(0.34, 0.06, 0.08);
@@ -31353,7 +31517,10 @@
         if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
         const _jhReset = document.getElementById('f25-slide-jump-hud');
         if (_jhReset) _jhReset.classList.add('hidden');
-        if (player.mode === 'sliding' || player.mode === 'slide_jump') {
+        const _cbReset = document.getElementById('f25-congrats-banner');
+        if (_cbReset) _cbReset.classList.add('hidden');
+        if (slideCongratsHideTimer) { clearTimeout(slideCongratsHideTimer); slideCongratsHideTimer = null; }
+        if (player.mode === 'sliding' || player.mode === 'slide_jump' || player.mode === 'river_splash') {
           player.mode = 'walk';
           player.landingBounceT = 0;
           player.cushionSquashT = 0;
@@ -34610,7 +34777,7 @@
           }
           return;
         }
-        if (player.mode === 'fishing' || player.mode === 'slide_jump') return;
+        if (player.mode === 'fishing' || player.mode === 'slide_jump' || player.mode === 'river_splash') return;
         downX = ev.clientX; downY = ev.clientY;
         if (player.mode === 'balcony') {
           look360.active = true; look360.pointerId = ev.pointerId;
@@ -35629,7 +35796,7 @@
 
       // Common Start Guard shared by Tag! & Hide! (prevents balcony/ladder soft-locks, resting states, pier traps & decor mis-taps)
       function prepareMiniGameStart(gameLabel) {
-        if (player.mode === 'sliding' || player.mode === 'slide_jump') {
+        if (player.mode === 'sliding' || player.mode === 'slide_jump' || player.mode === 'river_splash') {
           show25DToast(`🛝 すべり台を おりきってから ${gameLabel}しよう！`);
           return false;
         }
@@ -37180,21 +37347,32 @@
           if (ju >= 1) {
             const finalM = Number((player.jumpDistM || 10).toFixed(1));
             const didRiverSplash = Boolean(player.jumpIsRiverSplash || finalM >= SLIDE_KPOINT_M);
-            player.mode = 'walk';
             if (didRiverSplash) {
-              // Safely hop onto the west riverbank right after splashing into the river!
-              player.x = getRiverCenterX(SLIDE_RUNWAY_Z) - 3.1;
-              player.z = SLIDE_RUNWAY_Z + 1.6;
+              // Dramatic River Plunge + Floating Afterglow + Bank Hop-Out sequence!
+              const rsX = player.jumpTargetX || getRiverCenterX(SLIDE_RUNWAY_Z);
+              player.mode = 'river_splash';
+              player.riverSplashElapsed = 0;
+              player.riverSplashX = rsX;
+              player.riverSplashZ = SLIDE_RUNWAY_Z;
+              player.riverSplashY = getTerrainY(rsX, SLIDE_RUNWAY_Z);
+              player.riverPopDone = false;
+              player.riverHopDone = false;
+              player.riverNextRippleAt = 0.85;
+              player.x = rsX;
+              player.z = SLIDE_RUNWAY_Z;
+              player.slideShakeT = 1.0;
+              player.slideArenaHoldUntil = performance.now() + 4600;
             } else {
+              player.mode = 'walk';
               player.x = player.jumpTargetX;
               player.z = SLIDE_RUNWAY_Z + 0.25;
               player.cushionSquashT = 1.0;
+              player.slideArenaHoldUntil = performance.now() + 2600;
             }
             player.dir = 'front';
             keigoObj.sprite.rotation.z = 0;
             stopSlideWindAudio();
-            player.slideArenaHoldUntil = performance.now() + 2600;
-            if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump') jHudEl.classList.add('hidden'); }, 2400);
+            if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') jHudEl.classList.add('hidden'); }, didRiverSplash ? 4200 : 2400);
 
             // Check & save Personal Best record + update 🚩 BEST flag!
             const fsRec = typeof getFarmState === 'function' ? getFarmState() : null;
@@ -37266,14 +37444,83 @@
               tierEn = 'Nice try! Jump at the line!';
             }
             if (isNewBest) {
-              tierToast = `🎉 NEW RECORD! ` + tierToast;
-              if (jHudEl) jHudEl.textContent = `🎉 NEW RECORD! ${finalM.toFixed(1)}m`;
+              tierToast = `🎉 Congratulations! NEW RECORD! ` + tierToast;
+              if (jHudEl) jHudEl.textContent = `🎉 Congratulations! ${finalM.toFixed(1)}m`;
+              showSlideCongratsBanner(finalM, didRiverSplash);
+              spawnCushionTierFX(4, player.x, getTerrainY(player.x, player.z) + 0.4, player.z);
             } else if (jHudEl) {
-              jHudEl.textContent = `📏 ${finalM.toFixed(1)}m`;
+              jHudEl.textContent = didRiverSplash ? `🌊 K点超え!! ${finalM.toFixed(1)}m` : `📏 ${finalM.toFixed(1)}m`;
             }
             show25DToast(tierToast);
-            if (typeof speakEnglish === 'function') speakEnglish(tierEn);
+            if (typeof speakEnglish === 'function') speakEnglish(isNewBest ? ('Congratulations! ' + tierEn) : tierEn);
             rollSlideWind();
+          }
+        } else if (player.mode === 'river_splash') {
+          const dtSecRS = Math.min(0.05, rawDtMs / 1000);
+          player.riverSplashElapsed = (player.riverSplashElapsed || 0) + dtSecRS;
+          const rsT = player.riverSplashElapsed;
+          const rsX = player.riverSplashX || getRiverCenterX(SLIDE_RUNWAY_Z);
+          const rsZ = player.riverSplashZ || SLIDE_RUNWAY_Z;
+          const rsY = player.riverSplashY != null ? player.riverSplashY : getTerrainY(rsX, rsZ);
+          if (rsT < 0.65) {
+            // Phase 1: Dramatic plunge below the river surface!
+            const p1 = rsT / 0.65;
+            const dip = -Math.sin(p1 * Math.PI) * 1.15;
+            player.x = rsX;
+            player.z = rsZ;
+            py = rsY + dip;
+            keigoObj.group.position.set(player.x, py, player.z);
+            keigoObj.sprite.position.y = 1.05;
+            keigoObj.sprite.rotation.z = Math.sin(p1 * Math.PI * 3) * 0.28;
+          } else if (rsT < 2.65) {
+            // Phase 2: "ぷはぁっ！" Pop back up & float happily in the river with lingering afterglow!
+            if (!player.riverPopDone) {
+              player.riverPopDone = true;
+              spawnRiverPopBurst(rsX, rsY, rsZ);
+              spawnHeartBurst(rsX, rsY + 1.8, rsZ);
+              playChime([587, 880, 1175]);
+            }
+            const fT = rsT - 0.65;
+            if (rsT >= (player.riverNextRippleAt || 0.85)) {
+              player.riverNextRippleAt = rsT + 0.52;
+              spawnRiverRipple(rsX, rsY, rsZ, 0.82, 0.044, 48);
+            }
+            const popSpring = Math.min(1, fT / 0.25);
+            const bobY = Math.sin(fT * 5.2) * 0.13;
+            player.x = rsX + Math.sin(fT * 1.8) * 0.16;
+            player.z = rsZ;
+            py = rsY - 0.22 + popSpring * 0.14 + bobY;
+            keigoObj.group.position.set(player.x, py, player.z);
+            keigoObj.sprite.position.y = 1.06;
+            keigoObj.sprite.rotation.z = Math.sin(fT * 4.6) * 0.14;
+          } else {
+            // Phase 3: Cheerful parabolic hop out of the river onto the west riverbank!
+            if (!player.riverHopDone) {
+              player.riverHopDone = true;
+              spawnRiverPopBurst(rsX, rsY, rsZ);
+              playChime([523, 659, 784]);
+            }
+            const hu = Math.min(1, (rsT - 2.65) / 0.72);
+            const bankX = getRiverCenterX(SLIDE_RUNWAY_Z) - 3.1;
+            const bankZ = SLIDE_RUNWAY_Z + 1.6;
+            const bankY = getTerrainY(bankX, bankZ);
+            player.x = rsX + (bankX - rsX) * hu;
+            player.z = rsZ + (bankZ - rsZ) * hu;
+            const arcHop = 4 * hu * (1 - hu) * 2.1;
+            py = rsY * (1 - hu) + bankY * hu + arcHop;
+            keigoObj.group.position.set(player.x, py, player.z);
+            keigoObj.sprite.position.y = 1.08;
+            keigoObj.sprite.rotation.z = (1 - hu) * 0.18;
+            if (hu >= 1) {
+              player.mode = 'walk';
+              player.x = bankX;
+              player.z = bankZ;
+              player.dir = 'front';
+              keigoObj.sprite.rotation.z = 0;
+              player.landingBounceT = 0.45;
+              player.landingBounceAmp = 0.35;
+              if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') jHudEl.classList.add('hidden'); }, 900);
+            }
           }
         } else {
           // Springy "poyon!" landing bounce + cushion squash-and-stretch ("ムギュッ→ボヨヨ〜ン！")
@@ -37305,6 +37552,11 @@
           sf.mesh.position.z += (sf.vz || 0) * dtScale;
           if (sf.spin) sf.mesh.rotation.z += sf.spin * dtScale;
           if (sf.spinX) sf.mesh.rotation.x += sf.spinX * dtScale;
+          if (sf.growRate) {
+            sf.mesh.scale.x += sf.growRate * dtScale;
+            sf.mesh.scale.y += sf.growRate * dtScale;
+            sf.mesh.scale.z += sf.growRate * dtScale;
+          }
           sf.life -= dtScale;
           sf.mesh.material.opacity = Math.max(0, (sf.life / (sf.maxLife || 16)) * 0.90);
           if (sf.life <= 0) {
@@ -37335,6 +37587,7 @@
           window.__slideArenaGroup.visible = Boolean(
             player.mode === 'sliding' ||
             player.mode === 'slide_jump' ||
+            player.mode === 'river_splash' ||
             (player.slideArenaHoldUntil > 0 && performance.now() < player.slideArenaHoldUntil)
           );
         }
@@ -37405,6 +37658,7 @@
         elevEl.textContent = `⛰️ 高さ ${Math.max(0, Math.round(py))}m`;
         if (player.mode === 'sliding') areaEl.textContent = '🛝 まるたすべり台 ビューン！';
         else if (player.mode === 'slide_jump') areaEl.textContent = '🪂 そらへ 大ジャンプ！';
+        else if (player.mode === 'river_splash') areaEl.textContent = '🌊 川にザブーン!! K点超え大ジャンプ！';
         else if (player.mode === 'hammock') areaEl.textContent = '🛋️ ハンモックで ひとやすみ…';
         else if (player.mode === 'bench') areaEl.textContent = '🪑 ベンチで ひとやすみ…';
         else if (player.mode === 'balcony' || player.mode === 'climbUp' || player.mode === 'climbDown') areaEl.textContent = '🌳 おおきな木のてっぺん';
@@ -38449,6 +38703,15 @@
           targetLookX = player.x + 2.2;
           targetLookY = Math.max(1.2, py * 0.62 + 0.8);
           targetLookZ = SLIDE_RUNWAY_Z - 0.6;
+        } else if (player.mode === 'river_splash') {
+          // Lingering cinematic close-up over the sparkling river while Keigo bobs & celebrates!
+          const rsCamY = player.riverSplashY != null ? player.riverSplashY : 0;
+          targetCamX = player.x + 1.4;
+          targetCamY = Math.max(4.4, rsCamY + 4.8);
+          targetCamZ = SLIDE_RUNWAY_Z + 12.8;
+          targetLookX = player.x + 0.15;
+          targetLookY = rsCamY + 0.95;
+          targetLookZ = player.z;
         } else if (player.mode === 'hammock') {
           targetCamX = (cfX - 5.4) + Math.sin(t * 0.24) * 0.85;
           targetCamY = cfY + 6.4;
@@ -38496,9 +38759,9 @@
         camera.lookAt(targetLookX, targetLookY, targetLookZ);
         panoCyl.position.set(camera.position.x * 0.35, 30, camera.position.z * 0.35);
         scene.fog.far += ((atCrown ? 520 : ((player.mode === 'sliding' || player.mode === 'slide_jump') ? 230 : 168)) - scene.fog.far) * 0.06;
-        const targetFov = (player.mode === 'slide_jump') ? 47 : ((player.mode === 'sliding')
+        const targetFov = (player.mode === 'slide_jump') ? 47 : ((player.mode === 'river_splash') ? 40 : ((player.mode === 'sliding')
           ? (45 + Math.sin(Math.min(1, (player.slideT || 0) * 1.04) * Math.PI) * 12)
-          : ((player.mode === 'bench' || player.mode === 'hammock') ? 37 : 42));
+          : ((player.mode === 'bench' || player.mode === 'hammock') ? 37 : 42)));
         if (Math.abs(camera.fov - targetFov) > 0.08) {
           camera.fov += (targetFov - camera.fov) * (1 - Math.pow(0.88, dtScale));
           camera.updateProjectionMatrix();
