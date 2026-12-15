@@ -4501,6 +4501,36 @@
       </div>
     </div>
 
+    <!-- 🛝 Mountain Log Slide Pre-Launch 1-Question Eiken Grade 5 English Quiz Modal -->
+    <div id="modal-slide-english-quiz" class="hidden fixed inset-0 z-[68] bg-slate-900/72 backdrop-blur-sm flex items-center justify-center p-3">
+      <div class="w-full max-w-sm rounded-[26px] border-[3px] border-[#0284c7] bg-[#F8FDFF] shadow-2xl overflow-hidden">
+        <div class="px-4 py-2.5 bg-gradient-to-r from-[#0284c7] via-[#0ea5e9] to-[#0369a1] text-white flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="text-base leading-none">🛝</span>
+            <p class="text-sm font-black tracking-wide truncate">Wind Quiz!（えいご1問チャレンジ）</p>
+          </div>
+          <button id="btn-close-slide-quiz" type="button" class="w-6 h-6 rounded-full bg-white/90 text-[#0369a1] text-xs font-black flex items-center justify-center active:scale-95">✕</button>
+        </div>
+        <div class="p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span id="slide-quiz-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-sky-100 text-sky-800 border border-sky-300">✏️ 穴うめ</span>
+            <button id="btn-slide-quiz-speak" type="button" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 text-[11px] font-black active:scale-95 transition">
+              🔊 きく
+            </button>
+          </div>
+          <div class="rounded-2xl bg-white border-2 border-sky-200 px-3.5 py-3 shadow-inner space-y-1.5 text-center">
+            <p id="slide-quiz-prompt" class="text-base font-black text-slate-800 leading-snug"></p>
+            <p id="slide-quiz-hint" class="text-[11px] font-bold text-slate-500"></p>
+          </div>
+          <div id="slide-quiz-choices" class="space-y-2"></div>
+          <div id="slide-quiz-feedback" class="hidden rounded-xl px-3 py-2 text-center text-xs font-black"></div>
+          <p class="text-[10px] font-bold text-sky-700/80 text-center">
+            🍃 せいかいすると 追い風がふくよ！（答えたらそのままスタート！）
+          </p>
+        </div>
+      </div>
+    </div>
+
     <!-- 📖 World Farm Fish Encyclopedia Modal (Opened from Pier Fishing HUD) -->
     <div id="modal-farm-fishing" class="hidden fixed inset-0 z-[66] bg-slate-900/72 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4">
       <div class="w-full max-w-sm md:max-w-md max-h-[88dvh] flex flex-col rounded-[26px] bg-[#FFFDF6] border-4 border-[#9C6B3B] shadow-2xl overflow-hidden pop-in">
@@ -20693,6 +20723,234 @@
       function closeSlideRecordBoardModal() {
         if ($('modal-slide-record-board')) $('modal-slide-record-board').classList.add('hidden');
       }
+
+      // --- 🛝 Eiken Grade 5 Pre-Slide 1-Question Quiz (20 Fill-in-the-Blank + 20 Conversation Replies) ---
+      const SLIDE_ENGLISH_QUIZ_BANK = [
+        {"id": "f01", "type": "fill", "cat": "be動詞", "prompt": "My sister ( ___ ) a student.", "hint": "わたしの 姉（妹）は 生徒です。", "choices": ["is", "are", "am"], "answer": "is", "speak": "My sister  ...  a student."},
+        {"id": "f02", "type": "fill", "cat": "be動詞", "prompt": "We ( ___ ) good friends.", "hint": "わたしたちは なかよしです。", "choices": ["are", "is", "am"], "answer": "are", "speak": "We  ...  good friends."},
+        {"id": "f03", "type": "fill", "cat": "be動詞", "prompt": "( ___ ) you from Osaka? — Yes, I am.", "hint": "大阪の しゅっしんですか？ — はい。", "choices": ["Are", "Do", "Is"], "answer": "Are", "speak": " ...  you from Osaka? — Yes, I am."},
+        {"id": "f04", "type": "fill", "cat": "be動詞", "prompt": "This dog ( ___ ) not big. It is small.", "hint": "この いぬは 大きくありません。小さいです。", "choices": ["is", "are", "does"], "answer": "is", "speak": "This dog  ...  not big. It is small."},
+        {"id": "f05", "type": "fill", "cat": "どうし", "prompt": "My father ( ___ ) a red car.", "hint": "お父さんは 赤い車を もっています。", "choices": ["has", "have", "is"], "answer": "has", "speak": "My father  ...  a red car."},
+        {"id": "f06", "type": "fill", "cat": "どうし", "prompt": "My mother ( ___ ) dinner every day.", "hint": "お母さんは まいにち 夕ごはんを つくります。", "choices": ["cooks", "cook", "cooking"], "answer": "cooks", "speak": "My mother  ...  dinner every day."},
+        {"id": "f07", "type": "fill", "cat": "どうし", "prompt": "Ken ( ___ ) English after school.", "hint": "ケンは ほうかごに 英語を べんきょうします。", "choices": ["studies", "study", "studying"], "answer": "studies", "speak": "Ken  ...  English after school."},
+        {"id": "f08", "type": "fill", "cat": "どうし", "prompt": "She ( ___ ) like apples.", "hint": "かのじょは りんごが すきではありません。", "choices": ["doesn't", "don't", "isn't"], "answer": "doesn't", "speak": "She  ...  like apples."},
+        {"id": "f09", "type": "fill", "cat": "どうし", "prompt": "I ( ___ ) have a bike.", "hint": "わたしは じてんしゃを もっていません。", "choices": ["don't", "doesn't", "am not"], "answer": "don't", "speak": "I  ...  have a bike."},
+        {"id": "f10", "type": "fill", "cat": "どうし", "prompt": "( ___ ) your brother play soccer? — Yes, he does.", "hint": "お兄さんは サッカーをしますか？ — はい。", "choices": ["Does", "Do", "Is"], "answer": "Does", "speak": " ...  your brother play soccer? — Yes, he does."},
+        {"id": "f11", "type": "fill", "cat": "どうし", "prompt": "Does she ( ___ ) a cat? — No, she doesn't.", "hint": "かのじょは ねこを かっていますか？ — いいえ。", "choices": ["have", "has", "having"], "answer": "have", "speak": "Does she  ...  a cat? — No, she doesn't."},
+        {"id": "f12", "type": "fill", "cat": "can・おねがい", "prompt": "Can you ( ___ ) the piano?", "hint": "ピアノを ひけますか？", "choices": ["play", "plays", "playing"], "answer": "play", "speak": "Can you  ...  the piano?"},
+        {"id": "f13", "type": "fill", "cat": "can・おねがい", "prompt": "Please ( ___ ) the window.", "hint": "まどを あけてください。", "choices": ["open", "opens", "opening"], "answer": "open", "speak": "Please  ...  the window."},
+        {"id": "f14", "type": "fill", "cat": "can・おねがい", "prompt": "Let's ( ___ ) to the park!", "hint": "こうえんへ 行こう！", "choices": ["go", "goes", "going"], "answer": "go", "speak": "Let's  ...  to the park!"},
+        {"id": "f15", "type": "fill", "cat": "can・おねがい", "prompt": "( ___ ) run in the classroom.", "hint": "きょうしつで はしらないで。", "choices": ["Don't", "Doesn't", "Not"], "answer": "Don't", "speak": " ...  run in the classroom."},
+        {"id": "f16", "type": "fill", "cat": "いま〜してる", "prompt": "Ken is ( ___ ) a book now.", "hint": "ケンは いま 本を よんでいます。", "choices": ["reading", "read", "reads"], "answer": "reading", "speak": "Ken is  ...  a book now."},
+        {"id": "f17", "type": "fill", "cat": "いま〜してる", "prompt": "She ( ___ ) making curry now.", "hint": "かのじょは いま カレーを つくっています。", "choices": ["is", "are", "does"], "answer": "is", "speak": "She  ...  making curry now."},
+        {"id": "f18", "type": "fill", "cat": "いま〜してる", "prompt": "What are you ( ___ ) now?", "hint": "いま 何をしていますか？", "choices": ["doing", "do", "does"], "answer": "doing", "speak": "What are you  ...  now?"},
+        {"id": "f19", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) do you live? — In Osaka.", "hint": "どこに すんでいますか？ — 大阪です。", "choices": ["Where", "When", "Who"], "answer": "Where", "speak": " ...  do you live? — In Osaka."},
+        {"id": "f20", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) is your birthday? — In May.", "hint": "たんじょうびは いつですか？ — 5月です。", "choices": ["When", "Where", "Who"], "answer": "When", "speak": " ...  is your birthday? — In May."},
+        {"id": "f21", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) bag is this? — It is mine.", "hint": "これは だれのかばんですか？ — わたしのです。", "choices": ["Whose", "Who", "Where"], "answer": "Whose", "speak": " ...  bag is this? — It is mine."},
+        {"id": "f22", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) many dogs do you have? — Two.", "hint": "いぬを 何びき かっていますか？ — 2ひきです。", "choices": ["How", "What", "Who"], "answer": "How", "speak": " ...  many dogs do you have? — Two."},
+        {"id": "f23", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) do you like, cats or dogs?", "hint": "ねこと いぬ、どちらが すきですか？", "choices": ["Which", "Who", "Where"], "answer": "Which", "speak": " ...  do you like, cats or dogs?"},
+        {"id": "f24", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) time do you go to bed? — At nine.", "hint": "何時に ねますか？ — 9時です。", "choices": ["What", "When", "How"], "answer": "What", "speak": " ...  time do you go to bed? — At nine."},
+        {"id": "f25", "type": "fill", "cat": "だれのもの", "prompt": "This is Ken. ( ___ ) favorite sport is soccer.", "hint": "こちらはケンです。かれの すきなスポーツはサッカーです。", "choices": ["His", "He", "Him"], "answer": "His", "speak": "This is Ken.  ...  favorite sport is soccer."},
+        {"id": "f26", "type": "fill", "cat": "だれのもの", "prompt": "Look at Yumi. I know ( ___ ) very well.", "hint": "ユミを見て。かのじょを よく しっているよ。", "choices": ["her", "she", "hers"], "answer": "her", "speak": "Look at Yumi. I know  ...  very well."},
+        {"id": "f27", "type": "fill", "cat": "だれのもの", "prompt": "That is my brother. I play with ( ___ ) every day.", "hint": "あれは兄（弟）です。まいにち かれと あそびます。", "choices": ["him", "he", "his"], "answer": "him", "speak": "That is my brother. I play with  ...  every day."},
+        {"id": "f28", "type": "fill", "cat": "だれのもの", "prompt": "This cap is ( ___ ). It has my name on it.", "hint": "このぼうしは わたしのです。なまえが 書いてあるよ。", "choices": ["mine", "my", "me"], "answer": "mine", "speak": "This cap is  ... . It has my name on it."},
+        {"id": "f29", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I get up ( ___ ) seven every morning.", "hint": "まいあさ 7時に おきます。", "choices": ["at", "in", "on"], "answer": "at", "speak": "I get up  ...  seven every morning."},
+        {"id": "f30", "type": "fill", "cat": "ばしょ・じかん", "prompt": "My birthday is ( ___ ) July.", "hint": "わたしの たんじょうびは 7月です。", "choices": ["in", "at", "on"], "answer": "in", "speak": "My birthday is  ...  July."},
+        {"id": "f31", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I play tennis ( ___ ) Sunday.", "hint": "日曜日に テニスをします。", "choices": ["on", "at", "in"], "answer": "on", "speak": "I play tennis  ...  Sunday."},
+        {"id": "f32", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I go to school ( ___ ) bus.", "hint": "バスで 学校へ行きます。", "choices": ["by", "on", "at"], "answer": "by", "speak": "I go to school  ...  bus."},
+        {"id": "f33", "type": "fill", "cat": "ばしょ・じかん", "prompt": "Please listen ( ___ ) this song.", "hint": "このうたを きいてください。", "choices": ["to", "at", "in"], "answer": "to", "speak": "Please listen  ...  this song."},
+        {"id": "f34", "type": "fill", "cat": "ばしょ・じかん", "prompt": "Look ( ___ ) that big bird!", "hint": "あの大きな とりを 見て！", "choices": ["at", "in", "on"], "answer": "at", "speak": "Look  ...  that big bird!"},
+        {"id": "f35", "type": "fill", "cat": "たんご・かたち", "prompt": "This is ( ___ ) orange.", "hint": "これは 1つの オレンジです。", "choices": ["an", "a", "many"], "answer": "an", "speak": "This is  ...  orange."},
+        {"id": "f36", "type": "fill", "cat": "たんご・かたち", "prompt": "I have two ( ___ ) in my bag.", "hint": "かばんの中に はこが 2つ あります。", "choices": ["boxes", "box", "a box"], "answer": "boxes", "speak": "I have two  ...  in my bag."},
+        {"id": "f37", "type": "fill", "cat": "たんご・かたち", "prompt": "There ( ___ ) two cats under the tree.", "hint": "木の下に ねこが 2ひき います。", "choices": ["are", "is", "am"], "answer": "are", "speak": "There  ...  two cats under the tree."},
+        {"id": "f38", "type": "fill", "cat": "たんご・かたち", "prompt": "I want ( ___ ) eat curry tonight.", "hint": "こんや カレーを たべたいです。", "choices": ["to", "for", "at"], "answer": "to", "speak": "I want  ...  eat curry tonight."},
+        {"id": "f39", "type": "fill", "cat": "たんご・かたち", "prompt": "I ( ___ ) my hands before dinner.", "hint": "夕ごはんの前に 手を あらいます。", "choices": ["wash", "watch", "walk"], "answer": "wash", "speak": "I  ...  my hands before dinner."},
+        {"id": "r01", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Can you swim?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, I can.", "Yes, I do.", "Yes, I am."], "answer": "Yes, I can.", "speak": "Can you swim?"},
+        {"id": "r02", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Do you like music?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, I do.", "Yes, I am.", "Yes, I can."], "answer": "Yes, I do.", "speak": "Do you like music?"},
+        {"id": "r03", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Does she play tennis?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, she does.", "Yes, she is.", "Yes, I do."], "answer": "Yes, she does.", "speak": "Does she play tennis?"},
+        {"id": "r04", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Does Ken have a dog?\"", "hint": "なんと返すのが しぜん？", "choices": ["No, he doesn't.", "No, he isn't.", "No, I don't."], "answer": "No, he doesn't.", "speak": "Does Ken have a dog?"},
+        {"id": "r05", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Are you hungry?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, I am.", "Yes, I do.", "Yes, it is."], "answer": "Yes, I am.", "speak": "Are you hungry?"},
+        {"id": "r06", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Is this your dog?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, it is.", "Yes, I do.", "Yes, I can."], "answer": "Yes, it is.", "speak": "Is this your dog?"},
+        {"id": "r07", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Is your mother a teacher?\"", "hint": "なんと返すのが しぜん？", "choices": ["No, she isn't.", "No, she doesn't.", "No, he isn't."], "answer": "No, she isn't.", "speak": "Is your mother a teacher?"},
+        {"id": "r08", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Are you watching TV now?\"", "hint": "なんと返すのが しぜん？", "choices": ["No, I'm not.", "No, I don't.", "No, I can't."], "answer": "No, I'm not.", "speak": "Are you watching TV now?"},
+        {"id": "r09", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Can your father cook?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, he can.", "Yes, he does.", "Yes, I can."], "answer": "Yes, he can.", "speak": "Can your father cook?"},
+        {"id": "r10", "type": "reply", "cat": "しつもん返し", "prompt": "\"What time is it?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's seven.", "It's sunny.", "It's Monday."], "answer": "It's seven.", "speak": "What time is it?"},
+        {"id": "r11", "type": "reply", "cat": "しつもん返し", "prompt": "\"What day is it today?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's Friday.", "It's three o'clock.", "It's May."], "answer": "It's Friday.", "speak": "What day is it today?"},
+        {"id": "r12", "type": "reply", "cat": "しつもん返し", "prompt": "\"What subject do you like?\"", "hint": "なんと返すのが しぜん？", "choices": ["I like math.", "I like curry.", "It's Sunday."], "answer": "I like math.", "speak": "What subject do you like?"},
+        {"id": "r13", "type": "reply", "cat": "しつもん返し", "prompt": "\"What are you doing?\"", "hint": "なんと返すのが しぜん？", "choices": ["I'm reading a book.", "I'm eight years old.", "I'm from Japan."], "answer": "I'm reading a book.", "speak": "What are you doing?"},
+        {"id": "r14", "type": "reply", "cat": "しつもん返し", "prompt": "\"Where is my cap?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's on the desk.", "It's blue.", "Yes, it is."], "answer": "It's on the desk.", "speak": "Where is my cap?"},
+        {"id": "r15", "type": "reply", "cat": "しつもん返し", "prompt": "\"Where are you from?\"", "hint": "なんと返すのが しぜん？", "choices": ["I'm from Osaka.", "I'm fine, thank you.", "At seven."], "answer": "I'm from Osaka.", "speak": "Where are you from?"},
+        {"id": "r16", "type": "reply", "cat": "しつもん返し", "prompt": "\"When is your birthday?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's in August.", "It's seven o'clock.", "In the park."], "answer": "It's in August.", "speak": "When is your birthday?"},
+        {"id": "r17", "type": "reply", "cat": "しつもん返し", "prompt": "\"Who is that boy?\"", "hint": "なんと返すのが しぜん？", "choices": ["He is my brother.", "It is a book.", "At six."], "answer": "He is my brother.", "speak": "Who is that boy?"},
+        {"id": "r18", "type": "reply", "cat": "しつもん返し", "prompt": "\"Whose pencil is this?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's mine.", "It's red.", "It's on the desk."], "answer": "It's mine.", "speak": "Whose pencil is this?"},
+        {"id": "r19", "type": "reply", "cat": "しつもん返し", "prompt": "\"Which do you like, cats or dogs?\"", "hint": "なんと返すのが しぜん？", "choices": ["I like dogs.", "Yes, I do.", "Two dogs."], "answer": "I like dogs.", "speak": "Which do you like, cats or dogs?"},
+        {"id": "r20", "type": "reply", "cat": "しつもん返し", "prompt": "\"How old are you?\"", "hint": "なんと返すのが しぜん？", "choices": ["I'm eight.", "I'm fine.", "It's Monday."], "answer": "I'm eight.", "speak": "How old are you?"},
+        {"id": "r21", "type": "reply", "cat": "しつもん返し", "prompt": "\"How many pens do you have?\"", "hint": "なんと返すのが しぜん？", "choices": ["I have three.", "I'm fine.", "It's three o'clock."], "answer": "I have three.", "speak": "How many pens do you have?"},
+        {"id": "r22", "type": "reply", "cat": "しつもん返し", "prompt": "\"How do you go to school?\"", "hint": "なんと返すのが しぜん？", "choices": ["By bus.", "At eight.", "In Tokyo."], "answer": "By bus.", "speak": "How do you go to school?"},
+        {"id": "r23", "type": "reply", "cat": "しつもん返し", "prompt": "\"How much is this cap?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's 500 yen.", "It's five o'clock.", "I have five."], "answer": "It's 500 yen.", "speak": "How much is this cap?"},
+        {"id": "r24", "type": "reply", "cat": "しつもん返し", "prompt": "\"How is the weather?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's sunny.", "It's ten.", "I'm hungry."], "answer": "It's sunny.", "speak": "How is the weather?"},
+        {"id": "r25", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Thank you very much!\"", "hint": "なんと返すのが しぜん？", "choices": ["You're welcome!", "Nice to meet you!", "Good night!"], "answer": "You're welcome!", "speak": "Thank you very much!"},
+        {"id": "r26", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Can I use your eraser?\"", "hint": "なんと返すのが しぜん？", "choices": ["Sure, here you are.", "Yes, I do.", "You're welcome."], "answer": "Sure, here you are.", "speak": "Can I use your eraser?"},
+        {"id": "r27", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Do you want some water?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, please.", "You're welcome.", "Here you are."], "answer": "Yes, please.", "speak": "Do you want some water?"},
+        {"id": "r28", "type": "reply", "cat": "あいさつ会話", "prompt": "\"I'm sorry.\"", "hint": "なんと返すのが しぜん？", "choices": ["That's OK.", "Thank you!", "Me too!"], "answer": "That's OK.", "speak": "I'm sorry."},
+        {"id": "r29", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Let's play dodgeball!\"", "hint": "なんと返すのが しぜん？", "choices": ["Good idea!", "You're welcome!", "I'm sorry."], "answer": "Good idea!", "speak": "Let's play dodgeball!"},
+        {"id": "r30", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Excuse me. Where is the station?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's over there.", "You're welcome.", "I'm fine."], "answer": "It's over there.", "speak": "Excuse me. Where is the station?"}
+      ];
+      let slideQuizOrder = [];
+      let slideQuizTimer = null;
+      let slideQuizCurrentQ = null;
+      let slideQuizLocked = false;
+
+      function getSlideQuizMissedSet() {
+        const fs = typeof getFarmState === 'function' ? getFarmState() : null;
+        if (!fs) return [];
+        if (!Array.isArray(fs.slideQuizMissed)) fs.slideQuizMissed = [];
+        return fs.slideQuizMissed;
+      }
+
+      function recordSlideQuizResult(qId, isCorrect) {
+        const fs = typeof getFarmState === 'function' ? getFarmState() : null;
+        if (!fs) return;
+        if (!Array.isArray(fs.slideQuizMissed)) fs.slideQuizMissed = [];
+        const idxInMissed = fs.slideQuizMissed.indexOf(qId);
+        if (isCorrect) {
+          if (idxInMissed >= 0) {
+            fs.slideQuizMissed.splice(idxInMissed, 1);
+            if (typeof saveState === 'function') saveState();
+          }
+        } else {
+          if (idxInMissed < 0) {
+            fs.slideQuizMissed.push(qId);
+            if (fs.slideQuizMissed.length > 12) fs.slideQuizMissed.shift();
+            if (typeof saveState === 'function') saveState();
+          }
+          // Re-insert missed question 3-5 slides later in the pop-stack for spaced review
+          const qIdx = SLIDE_ENGLISH_QUIZ_BANK.findIndex((item) => item.id === qId);
+          if (qIdx >= 0 && slideQuizOrder.length > 0) {
+            const recentTail = slideQuizOrder.slice(-6);
+            if (!recentTail.includes(qIdx)) {
+              const offset = Math.min(slideQuizOrder.length, 3 + Math.floor(Math.random() * 3));
+              slideQuizOrder.splice(slideQuizOrder.length - offset, 0, qIdx);
+            }
+          }
+        }
+      }
+
+      function nextSlideQuizQuestion() {
+        if (slideQuizOrder.length === 0) {
+          slideQuizOrder = SLIDE_ENGLISH_QUIZ_BANK.map((_, i) => i);
+          for (let i = slideQuizOrder.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = slideQuizOrder[i]; slideQuizOrder[i] = slideQuizOrder[j]; slideQuizOrder[j] = tmp;
+          }
+          // Prioritize up to 2 previously missed questions early in a fresh session (spaced out)
+          const missedIds = getSlideQuizMissedSet();
+          if (missedIds.length > 0) {
+            const picks = missedIds.slice(-2);
+            picks.forEach((mId, slot) => {
+              const qIdx = SLIDE_ENGLISH_QUIZ_BANK.findIndex((item) => item.id === mId);
+              if (qIdx >= 0) {
+                const pos = slideQuizOrder.indexOf(qIdx);
+                if (pos >= 0) slideQuizOrder.splice(pos, 1);
+                const insertFromEnd = Math.min(slideQuizOrder.length, 1 + slot * 3);
+                slideQuizOrder.splice(slideQuizOrder.length - insertFromEnd, 0, qIdx);
+              }
+            });
+          }
+        }
+        return SLIDE_ENGLISH_QUIZ_BANK[slideQuizOrder.pop()];
+      }
+
+      function closeSlideEnglishQuizModal() {
+        if (slideQuizTimer) { clearTimeout(slideQuizTimer); slideQuizTimer = null; }
+        slideQuizLocked = false;
+        if ($('modal-slide-english-quiz')) $('modal-slide-english-quiz').classList.add('hidden');
+      }
+
+      function openSlideEnglishQuizModal(onDoneCallback) {
+        const modal = $('modal-slide-english-quiz');
+        if (!modal) { if (typeof onDoneCallback === 'function') onDoneCallback(true); return; }
+        if (slideQuizTimer) { clearTimeout(slideQuizTimer); slideQuizTimer = null; }
+        slideQuizLocked = false;
+        const q = nextSlideQuizQuestion();
+        slideQuizCurrentQ = q;
+
+        const badgeEl = $('slide-quiz-badge');
+        if (badgeEl) {
+          const isReview = getSlideQuizMissedSet().includes(q.id);
+          const typeIcon = q.type === 'fill' ? '✏️' : '💬';
+          const catLabel = q.cat ? `・${q.cat}` : '';
+          badgeEl.textContent = isReview
+            ? `🔁 もういちど！${catLabel}`
+            : `${typeIcon} 英検5級${catLabel}`;
+        }
+        const promptEl = $('slide-quiz-prompt');
+        if (promptEl) promptEl.textContent = q.prompt;
+        const hintEl = $('slide-quiz-hint');
+        if (hintEl) hintEl.textContent = q.hint || '';
+        const fbEl = $('slide-quiz-feedback');
+        if (fbEl) { fbEl.classList.add('hidden'); fbEl.textContent = ''; }
+
+        const choicesWrap = $('slide-quiz-choices');
+        if (choicesWrap) {
+          const shuffled = q.choices.slice();
+          for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = shuffled[i]; shuffled[i] = shuffled[j]; shuffled[j] = tmp;
+          }
+          choicesWrap.innerHTML = '';
+          shuffled.forEach((ch) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-sky-200 text-slate-800 text-sm font-black shadow-sm active:scale-95 transition text-left flex items-center justify-between';
+            btn.innerHTML = `<span>${ch}</span><span class="text-sky-400 text-xs">▶</span>`;
+            btn.addEventListener('click', () => {
+              if (slideQuizLocked) return;
+              slideQuizLocked = true;
+              const isCorrect = (ch === q.answer);
+              recordSlideQuizResult(q.id, isCorrect);
+              Array.from(choicesWrap.querySelectorAll('button')).forEach((b) => {
+                b.disabled = true;
+                const txt = b.querySelector('span')?.textContent;
+                if (txt === q.answer) {
+                  b.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-emerald-100 border-2 border-emerald-500 text-emerald-900 text-sm font-black shadow-sm text-left flex items-center justify-between';
+                  b.innerHTML = `<span>${txt}</span><span>⭕</span>`;
+                } else if (b === btn && !isCorrect) {
+                  b.className = 'w-full py-2.5 px-3.5 rounded-2xl bg-rose-100 border-2 border-rose-400 text-rose-800 text-sm font-black shadow-sm text-left flex items-center justify-between';
+                  b.innerHTML = `<span>${txt}</span><span>✕</span>`;
+                }
+              });
+              if (fbEl) {
+                fbEl.classList.remove('hidden');
+                if (isCorrect) {
+                  fbEl.className = 'rounded-xl px-3 py-2 text-center text-xs font-black bg-emerald-100 border border-emerald-400 text-emerald-900';
+                  fbEl.textContent = '⭕ せいかい！そのままスタート！';
+                  playSfx('correct');
+                } else {
+                  fbEl.className = 'rounded-xl px-3 py-2 text-center text-xs font-black bg-amber-100 border border-amber-400 text-amber-900';
+                  fbEl.textContent = `💡 せいかいは「${q.answer}」！そのままスタート！`;
+                  playSfx('tap');
+                }
+              }
+              // Non-stop 0.8s auto-launch straight onto the Mountain Log Slide!
+              slideQuizTimer = setTimeout(() => {
+                closeSlideEnglishQuizModal();
+                if (typeof onDoneCallback === 'function') onDoneCallback(isCorrect);
+              }, 800);
+            });
+            choicesWrap.appendChild(btn);
+          });
+        }
+
+        playSfx('page_open');
+        modal.classList.remove('hidden');
+        // Auto-speak the English prompt for listening practice (for 'reply' questions)
+        if (q.type === 'reply' && typeof speakEnglish === 'function') {
+          setTimeout(() => {
+            if (!modal.classList.contains('hidden') && !slideQuizLocked) speakEnglish(q.speak);
+          }, 180);
+        }
+      }
       let activeFarmShopSubTab = 'sell';
       const farmDecorFxState = {
         lanternLit: {},
@@ -25779,6 +26037,19 @@
           closeSlideRecordBoardModal();
         });
       }
+      if ($('btn-close-slide-quiz')) {
+        $('btn-close-slide-quiz').addEventListener('click', () => {
+          playSfx('tap');
+          closeSlideEnglishQuizModal();
+        });
+      }
+      if ($('btn-slide-quiz-speak')) {
+        $('btn-slide-quiz-speak').addEventListener('click', () => {
+          if (slideQuizCurrentQ && typeof speakEnglish === 'function') {
+            speakEnglish(slideQuizCurrentQ.speak);
+          }
+        });
+      }
 
       if ($('modal-slide-record-board')) {
         $('modal-slide-record-board').addEventListener('click', (ev) => {
@@ -30316,28 +30587,7 @@
       wmGroup.add(wmBlades);
       scene.add(wmGroup);
 
-      const deckX = -3.0, deckZ = -52.0, deckY = getTerrainY(deckX, deckZ);
-      const deckGroup = new THREE.Group();
-      deckGroup.position.set(deckX, deckY, deckZ);
-      const deckFloor = new THREE.Mesh(new THREE.BoxGeometry(6.4, 0.36, 4.8), plankMat);
-      deckFloor.position.y = 0.22; deckGroup.add(deckFloor);
-      [[-3.0, -2.2], [0, -2.2], [3.0, -2.2], [-3.0, 0], [3.0, 0], [-3.0, 2.2], [3.0, 2.2]].forEach(([px, pz]) => {
-        const p = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 1.35, 8), postMat);
-        p.position.set(px, 0.9, pz); deckGroup.add(p);
-      });
-      const railN = new THREE.Mesh(new THREE.BoxGeometry(6.2, 0.14, 0.14), postMat);
-      railN.position.set(0, 1.48, -2.2); deckGroup.add(railN);
-      const railW = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 4.5), postMat);
-      railW.position.set(-3.0, 1.48, 0); deckGroup.add(railW);
-      const railE = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 4.5), postMat);
-      railE.position.set(3.0, 1.48, 0); deckGroup.add(railE);
       const brassMat = new THREE.MeshLambertMaterial({ color: 0xe6b647 });
-      const triPost = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.16, 1.55, 8), postMat);
-      triPost.position.set(1.3, 1.05, -1.2); deckGroup.add(triPost);
-      const scope = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.11, 1.35, 10), brassMat);
-      scope.rotation.x = Math.PI / 2 - 0.18; scope.rotation.z = 0.22;
-      scope.position.set(1.3, 1.92, -1.35); deckGroup.add(scope);
-      scene.add(deckGroup);
 
       const pkX = -30.0, pkZ = -84.0, pkY = getTerrainY(pkX, pkZ);
 
@@ -30731,7 +30981,7 @@
       const slideStartPt = mountainSlideCurve.getPoint(0);
       const slideEndPt = mountainSlideCurve.getPoint(1);
       const slideStartX = slideStartPt.x, slideStartZ = slideStartPt.z;
-      const SLIDE_TAKEOFF_T = 0.985;
+      const SLIDE_TAKEOFF_T = 0.968;
       const SLIDE_RUNWAY_Z = -10.5;
       const SLIDE_LAUNCH_X = slideEndPt.x;
       const SLIDE_RUNWAY_LEN = 36.5; // 0m..40m spans right up to the west riverbank (x = -20.5 .. +16.0); 40m+ K-point plunges into the river (x ~ 19.0)!
@@ -30752,34 +31002,35 @@
       const slideRecBoardX = -27.6;
       const slideRecBoardZ = -78.45;
       let slideWindsockPivot = null;
-      const slideWindState = { bonusM: 1.4, kind: 'tailwind' };
-      function rollSlideWind() {
-        const r = Math.random();
-        let b;
-        if (r < 0.45) {
-          // Tailwind (+0.8m .. +2.8m) — exciting chance to beat Earth or reach the River!
-          b = 0.8 + Math.random() * 2.0;
-        } else if (r < 0.72) {
-          // Calm (-0.5m .. +0.6m)
-          b = -0.5 + Math.random() * 1.1;
+      const slideWindState = { bonusM: 0, kind: 'calm', revealed: false };
+      function rollSlideWind(isQuizCorrect) {
+        if (typeof isQuizCorrect === 'boolean') {
+          let b;
+          if (isQuizCorrect) {
+            // Correct answer -> guaranteed Tailwind (+1.0m .. +2.8m)!
+            b = 1.0 + Math.random() * 1.8;
+          } else {
+            // Incorrect answer -> 50% Calm (-0.4..+0.4m) or 50% Headwind (-1.8..-0.9m)
+            b = Math.random() < 0.5 ? (-0.4 + Math.random() * 0.8) : (-1.8 + Math.random() * 0.9);
+          }
+          slideWindState.bonusM = Math.round(b * 10) / 10;
+          slideWindState.kind = slideWindState.bonusM >= 0.8 ? 'tailwind' : (slideWindState.bonusM <= -0.8 ? 'headwind' : 'calm');
+          slideWindState.revealed = true;
         } else {
-          // Headwind (-1.8m .. -0.8m)
-          b = -1.8 + Math.random() * 1.0;
+          // Reset back to mystery idle wind after landing (revealed only when sliding starts!)
+          slideWindState.bonusM = 0;
+          slideWindState.kind = 'calm';
+          slideWindState.revealed = false;
         }
-        slideWindState.bonusM = Math.round(b * 10) / 10;
-        slideWindState.kind = slideWindState.bonusM >= 0.8 ? 'tailwind' : (slideWindState.bonusM <= -0.8 ? 'headwind' : 'calm');
       }
-      rollSlideWind();
       function getSlideWindStartToast() {
         const b = slideWindState.bonusM;
-        if (slideWindState.kind === 'tailwind') return `🍃 Tailwind! 追い風 +${b.toFixed(1)}m！大ジャンプのチャンス！`;
-        if (slideWindState.kind === 'headwind') return `💨 Headwind! 向かい風 ${b.toFixed(1)}m！踏切線をねらえ！`;
-        return '🌤️ Calm wind! まるたすべり台スタート！ビューン！';
+        if (slideWindState.kind === 'tailwind') return `🍃 追い風 +${b.toFixed(1)}m！大ジャンプのチャンス！`;
+        if (slideWindState.kind === 'headwind') return `💨 向かい風 ${b.toFixed(1)}m！踏切線をねらえ！`;
+        return '🌤️ 無風！まるたすべり台スタート！ビューン！';
       }
       function getSlideWindButtonText() {
-        const b = slideWindState.bonusM;
-        if (slideWindState.kind === 'tailwind') return `🛝 Slide! 🍃追い風 +${b.toFixed(1)}m`;
-        if (slideWindState.kind === 'headwind') return `🛝 Slide! 💨向かい風 ${b.toFixed(1)}m`;
+        // Keep wind secret until after the quiz & launch!
         return '🛝 Slide Down! (まるたすべりだい)';
       }
       const slideRecBoardRotY = 0.42;
@@ -31059,6 +31310,31 @@
         }
       }
 
+      const slideRainbowCols = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x3b82f6, 0xa855f7];
+      function spawnJustImpactRing(cx, cy, cz, isGod = false) {
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.65, isGod ? 1.55 : 1.15, 24),
+          new THREE.MeshBasicMaterial({ color: isGod ? 0xfde047 : 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.95 })
+        );
+        ring.position.set(cx, cy, cz);
+        ring.rotation.y = Math.PI / 2;
+        scene.add(ring);
+        slideSparkleFX.push({ mesh: ring, vx: 0, vy: 0.015, vz: 0, grav: 0, life: 22, maxLife: 22, spin: 0.12 });
+        // Radial starburst sparks around the take-off point!
+        const cnt = isGod ? 18 : 12;
+        for (let i = 0; i < cnt; i++) {
+          const ang = (i / cnt) * Math.PI * 2;
+          const spd = (isGod ? 0.14 : 0.10) + Math.random() * 0.06;
+          const sp = new THREE.Mesh(
+            slideStarGeo,
+            new THREE.MeshBasicMaterial({ color: slideRainbowCols[i % slideRainbowCols.length], transparent: true, opacity: 0.96 })
+          );
+          sp.position.set(cx, cy, cz);
+          scene.add(sp);
+          slideSparkleFX.push({ mesh: sp, vx: Math.cos(ang) * spd * 0.4, vy: Math.sin(ang) * spd, vz: Math.cos(ang) * spd, grav: -0.003, life: 26, maxLife: 26, spin: 0.25 });
+        }
+      }
+
       function stopSlideWindAudio() {
         if (!slideWindNodes) return;
         try {
@@ -31081,6 +31357,9 @@
           player.mode = 'walk';
           player.landingBounceT = 0;
           player.cushionSquashT = 0;
+          player.slideSlowUntil = 0;
+          player.slideShakeT = 0;
+          player.jumpIsRainbowTrail = false;
           player.activeCushionGrp = null;
           player.slideArenaHoldUntil = 0;
           if (Array.isArray(window.__slideCushionGroups)) {
@@ -31099,6 +31378,49 @@
             camera.fov = 42;
             camera.updateProjectionMatrix();
           }
+        }
+      }
+
+      function launchMountainSlideAfterQuiz(isQuizCorrect) {
+        if (player.mode !== 'walk') return;
+        rollSlideWind(Boolean(isQuizCorrect));
+        if (player.onBike) setCyclingMode(false, true);
+        player.mode = 'sliding';
+        player.slideT = 0;
+        player.slideArch1 = false;
+        player.slideArch2 = false;
+        player.slideJumpLocked = false;
+        player.slideJumpErr = 1;
+        player.slideJumpAcc = 0;
+        player.slideJumpGrade = '';
+        player.slideStraightChime = false;
+        player.slideSlowUntil = 0;
+        player.slideShakeT = 0;
+        player.jumpIsRainbowTrail = false;
+        player.activeCushionGrp = null;
+        player.cushionSquashT = 0;
+        if (Array.isArray(window.__slideCushionGroups)) {
+          window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
+        }
+        joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+        if (joyBase) joyBase.classList.add('hidden');
+        playChime([523, 659, 784, 1046]);
+        startSlideWindAudio();
+        if (slideSpeedLinesEl) slideSpeedLinesEl.classList.add('active');
+        const _jhStart = document.getElementById('f25-slide-jump-hud');
+        if (_jhStart) _jhStart.classList.add('hidden');
+        if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
+        show25DToast(getSlideWindStartToast());
+      }
+
+      function triggerMountainSlideWithQuiz() {
+        if (player.mode !== 'walk') return;
+        joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+        if (joyBase) joyBase.classList.add('hidden');
+        if (typeof openSlideEnglishQuizModal === 'function') {
+          openSlideEnglishQuizModal((isCorrect) => launchMountainSlideAfterQuiz(isCorrect));
+        } else {
+          launchMountainSlideAfterQuiz(true);
         }
       }
 
@@ -31520,44 +31842,100 @@
           scene.add(wsGrp);
         })();
 
-        // --- Visual Eyeball Take-Off Line (踏切線) right near the end of the straight launch chute! ---
+        // --- Super-Clear Visual Take-Off Line (踏切線): vivid from BOTH behind AND the side-view camera! ---
+        // Lead-in rhythm chevrons ("3.. 2.. 1..") on the final straight chute leading into the Take-Off Line
+        [0.895, 0.920, 0.944].forEach((cu, ci) => {
+          const cPt = mountainSlideCurve.getPointAt(cu);
+          const cTan = mountainSlideCurve.getTangentAt(cu).normalize();
+          const cGrp = new THREE.Group();
+          cGrp.position.set(cPt.x, cPt.y + 0.08, cPt.z);
+          cGrp.rotation.y = Math.atan2(cTan.x, cTan.z);
+          const chCol = ci === 2 ? 0xf97316 : (ci === 1 ? 0xfacc15 : 0xfef08a);
+          const chMat = new THREE.MeshBasicMaterial({ color: chCol });
+          const barL = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.24), chMat);
+          barL.position.set(-0.34, 0, -0.14); barL.rotation.y = -0.45; cGrp.add(barL);
+          const barR = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.08, 0.24), chMat);
+          barR.position.set(0.34, 0, -0.14); barR.rotation.y = 0.45; cGrp.add(barR);
+          scene.add(cGrp);
+        });
+
         const toPt = mountainSlideCurve.getPointAt(SLIDE_TAKEOFF_T);
         const toTan = mountainSlideCurve.getTangentAt(SLIDE_TAKEOFF_T).normalize();
         const toGrp = new THREE.Group();
         toGrp.position.set(toPt.x, toPt.y + 0.06, toPt.z);
         toGrp.rotation.y = Math.atan2(toTan.x, toTan.z);
+        // Bold glowing red-white-yellow floor take-off strip across the entire chute
+        const lineBorder = new THREE.Mesh(
+          new THREE.BoxGeometry(2.35, 0.09, 0.96),
+          new THREE.MeshBasicMaterial({ color: 0xef4444 })
+        );
+        toGrp.add(lineBorder);
         const lineMain = new THREE.Mesh(
-          new THREE.BoxGeometry(2.15, 0.08, 0.52),
+          new THREE.BoxGeometry(2.38, 0.11, 0.56),
           new THREE.MeshBasicMaterial({ color: 0xfef08a })
         );
         toGrp.add(lineMain);
         const lineCore = new THREE.Mesh(
-          new THREE.BoxGeometry(2.18, 0.10, 0.22),
+          new THREE.BoxGeometry(2.42, 0.13, 0.24),
           new THREE.MeshBasicMaterial({ color: 0xffffff })
         );
         toGrp.add(lineCore);
+        // Crisp glowing vertical light-beam curtain right at the exact take-off plane (unmistakable from side view!)
+        const beamCurtain = new THREE.Mesh(
+          new THREE.BoxGeometry(2.55, 2.75, 0.14),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.42, depthWrite: false })
+        );
+        beamCurtain.position.set(0, 1.42, 0);
+        toGrp.add(beamCurtain);
+        // Tall bright red-and-white striped gate posts on both sides
         const postWhiteMat = new THREE.MeshLambertMaterial({ color: 0xffffff });
         const postRedMat = new THREE.MeshLambertMaterial({ color: 0xef4444 });
-        [-1.48, 1.48].forEach((sx) => {
-          for (let seg = 0; seg < 4; seg++) {
-            const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.55, 8), seg % 2 === 0 ? postRedMat : postWhiteMat);
-            pm.position.set(sx, 0.28 + seg * 0.55, 0);
+        [-1.52, 1.52].forEach((sx) => {
+          for (let seg = 0; seg < 5; seg++) {
+            const pm = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.14, 0.56, 8), seg % 2 === 0 ? postRedMat : postWhiteMat);
+            pm.position.set(sx, 0.28 + seg * 0.56, 0);
             toGrp.add(pm);
           }
-          const finial = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
-          finial.position.set(sx, 2.48, 0);
+          const finial = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfde047 }));
+          finial.position.set(sx, 3.02, 0);
           toGrp.add(finial);
         });
-        const jmpCanvas = document.createElement('canvas'); jmpCanvas.width = 256; jmpCanvas.height = 72;
+        // Bright glowing crossbar connecting the two poles
+        const topBeam = new THREE.Mesh(
+          new THREE.BoxGeometry(3.25, 0.18, 0.18),
+          new THREE.MeshBasicMaterial({ color: 0xfef08a })
+        );
+        topBeam.position.set(0, 2.98, 0);
+        toGrp.add(topBeam);
+
+        // Big, high-contrast "▼ JUMP! ▼" board facing DIRECTLY toward the South Side-View Camera!
+        const jmpCanvas = document.createElement('canvas'); jmpCanvas.width = 256; jmpCanvas.height = 112;
         const jctx = jmpCanvas.getContext('2d');
-        jctx.fillStyle = '#fffbeb'; jctx.fillRect(4, 4, 248, 64);
-        jctx.strokeStyle = '#d97706'; jctx.lineWidth = 8; jctx.strokeRect(4, 4, 248, 64);
-        jctx.fillStyle = '#dc2626'; jctx.font = '900 40px sans-serif'; jctx.textAlign = 'center'; jctx.textBaseline = 'middle';
-        jctx.fillText('JUMP!', 128, 38);
+        jctx.fillStyle = '#fef08a'; jctx.fillRect(4, 4, 248, 104);
+        jctx.strokeStyle = '#dc2626'; jctx.lineWidth = 10; jctx.strokeRect(5, 5, 246, 102);
+        jctx.fillStyle = '#dc2626'; jctx.font = '900 44px sans-serif'; jctx.textAlign = 'center'; jctx.textBaseline = 'middle';
+        jctx.fillText('JUMP!', 128, 42);
+        jctx.fillStyle = '#b91c1c'; jctx.font = '900 32px sans-serif';
+        jctx.fillText('▼ ここ！ ▼', 128, 84);
         const jmpTex = new THREE.CanvasTexture(jmpCanvas); jmpTex.encoding = THREE.sRGBEncoding;
-        const jmpSign = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 0.72), new THREE.MeshBasicMaterial({ map: jmpTex, side: THREE.DoubleSide }));
-        jmpSign.position.set(0, 2.38, 0);
-        toGrp.add(jmpSign);
+        const jmpMat = new THREE.MeshBasicMaterial({ map: jmpTex, side: THREE.DoubleSide });
+        // 1) Front-facing sign (visible as you approach from behind)
+        const jmpSignFront = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.12), jmpMat);
+        jmpSignFront.position.set(0, 3.62, 0);
+        toGrp.add(jmpSignFront);
+        // 2) South-camera-facing sign (rotated 90deg so it faces straight at the side-view camera!)
+        const jmpSignSide = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.12), jmpMat);
+        jmpSignSide.position.set(0, 3.62, 0);
+        jmpSignSide.rotation.y = Math.PI / 2;
+        toGrp.add(jmpSignSide);
+        // 3) Bright red/yellow downward pointer arrow right on the south-facing side of the chute!
+        const sideArrow = new THREE.Mesh(
+          new THREE.ConeGeometry(0.42, 0.95, 4),
+          new THREE.MeshBasicMaterial({ color: 0xef4444 })
+        );
+        sideArrow.rotation.x = Math.PI;
+        sideArrow.position.set(1.52, 1.85, 0);
+        toGrp.add(sideArrow);
         scene.add(toGrp);
 
         // --- 5 Distance-Tiered Landing Cushions & Flags (visible ONLY during sliding / jump / brief landing celebration!) ---
@@ -31742,7 +32120,7 @@
           if (Math.hypot(mx - pkX, mz - pkZ) < 10.5) continue;
           // Keep the unreachable back-slope preposition diorama clear so you can see the tree/rock/box/pond/bridge!
           if (mx > pkX - 15 && mx < pkX + 15 && mz < pkZ - 8 && mz > pkZ - 26) continue;
-          if (Math.hypot(mx - deckX, mz - deckZ) < 7.5) continue;
+
           if (Math.abs(mx - getRiverCenterX(mz)) < 5.5) continue;
           if (mx > -10 && mx < 12 && mz > -50 && mz < -22) continue;
           // Keep winding trail from deck (-3,-52) to summit (-30,-84) clear
@@ -33777,7 +34155,7 @@
         { id: 'mystery_west_cloud', x: -129.2, z: -24.0, icon: '☁️', en: 'A secret bridge in the clouds!', title: '☁️ まよいの森の 雲のはし', body: 'ふかい森を ぬけたさきに、雲にかくされた はしが あるよ！むこうに ひかる ふしぎな島、いつか いけるかな？' },
         { id: 'ancient_tree', x: -129.0, z: 7.5, icon: '🌳', en: 'Look! A giant treehouse!', title: '🌳 おおきな木の ツリーハウス', body: 'ふかい森を ぬけたさきに、じぶんだけの ひみつきちを 見つけたよ！ハシゴを のぼってみよう！' },
         { id: 'sw_glade', x: -103.5, z: 46.0, icon: '🌼', en: 'So many pretty flowers!', title: '🌼 ひみつの森の 花ばたけ', body: '森の南おくに、おひさまが さしこむ きれいな 花ばたけが かくれていたよ！' },
-        { id: 'summit', x: -3.0, z: -51.5, icon: '🔭', en: 'What a wonderful view!', title: '🔭 山のうえの みはらしデッキ', body: 'ぼうえんきょうから 森・川・ふうしゃ・雲の海まで ぜんぶ 見えるよ！おくの いわ山にも のぼれるよ！' },
+
         { id: 'east_orchard', x: 33.0, z: -24.0, icon: '🍎', en: 'Red apples! Yummy!', title: '🍎 北東の リンゴばたけ', body: 'うえの 木のはしを わたったさきで、まっかな リンゴの木を 見つけたよ！ちかづくと リンゴが とれるよ！' },
         { id: 'mystery_cloud', x: 83.4, z: -0.6, icon: '☁️', en: 'A floating island ahead!', title: '☁️ 雲にかくれた 空のはし', body: 'めのまえに ふしぎな 島が 見えるよ！でも はしが 雲に かくれていて まだ わたれないみたい…' },
         { id: 'east_windmill', x: 48.5, z: 2.2, icon: '🌬️', en: 'Feel the nice breeze!', title: '🌬️ そよ風ふうしゃ', body: '東の ひろばに たつ シンボル！やわらかい 雲の風を うけて、はねが ゆったり まわっているよ！' },
@@ -33832,9 +34210,7 @@
       function isOnSeaPier(x, z) {
         return Math.abs(x - seaPierX) < 1.75 && z >= seaPierZStart - 2.6 && z <= seaPierZEnd + 0.4;
       }
-      function isOnDeck(x, z) {
-        return Math.abs(x - deckX) < 2.8 && Math.abs(z - deckZ) < 2.1;
-      }
+      function isOnDeck() { return false; }
 
       function canStepTo(toX, toZ) {
         if (!isOnSeaPier(toX, toZ) && getContinentDist(toX, toZ) > 0.975) return false;
@@ -34143,25 +34519,7 @@
           if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal(isPlayerBehindSlideRecordBoard());
         } else if (activeFarmTarget.kind === 'mountain_slide') {
           if (player.mode === 'walk') {
-            if (player.onBike) setCyclingMode(false, true);
-            player.mode = 'sliding';
-            player.slideT = 0;
-            player.slideArch1 = false;
-            player.slideArch2 = false;
-            player.slideJumpLocked = false;
-            player.slideJumpErr = 1;
-            player.slideJumpAcc = 0;
-            player.slideJumpGrade = '';
-            player.slideStraightChime = false; player.activeCushionGrp = null; player.cushionSquashT = 0; if (Array.isArray(window.__slideCushionGroups)) window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
-            joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
-            if (joyBase) joyBase.classList.add('hidden');
-            playChime([523, 659, 784, 1046]);
-            startSlideWindAudio();
-            if (slideSpeedLinesEl) slideSpeedLinesEl.classList.add('active');
-            const _jhStart1 = document.getElementById('f25-slide-jump-hud');
-            if (_jhStart1) _jhStart1.classList.add('hidden');
-            if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
-            show25DToast(getSlideWindStartToast());
+            triggerMountainSlideWithQuiz();
           }
         } else if (activeFarmTarget.kind === 'ladder') {
           if (player.mode === 'walk') {
@@ -34216,24 +34574,34 @@
         if (player.mode === 'sliding') {
           if (player.slideT >= 0.80 && !player.slideJumpLocked) {
             player.slideJumpLocked = true;
-            const err = Math.abs(player.slideT - SLIDE_TAKEOFF_T);
+            const diff = player.slideT - SLIDE_TAKEOFF_T;
+            const err = Math.abs(diff);
+            const dirTag = diff < 0 ? '◀ はやい' : '▶ おそい';
             player.slideJumpErr = err;
             const rawAcc = Math.max(0, 1 - err / 0.070);
             player.slideJumpAcc = Math.pow(rawAcc, 2.35);
             if (err <= 0.0048) {
-              player.slideJumpGrade = '🌟 GOD PERFECT!!';
+              player.slideJumpGrade = '🌟 GOD PERFECT!! ★ JUST!';
+              player.slideSlowUntil = performance.now() + 240;
+              player.slideShakeT = 1.0;
+              player.jumpIsRainbowTrail = true;
               playChime([784, 1046, 1318, 1568, 2093]);
+              spawnJustImpactRing(player.x, getTerrainY(player.x, player.z) + 2.2, player.z, true);
             } else if (err <= 0.012) {
-              player.slideJumpGrade = '✨ PERFECT!!';
+              player.slideJumpGrade = '✨ PERFECT!! ★ JUST!';
+              player.slideSlowUntil = performance.now() + 165;
+              player.slideShakeT = 0.65;
+              player.jumpIsRainbowTrail = true;
               playChime([784, 1046, 1318, 1568]);
+              spawnJustImpactRing(player.x, getTerrainY(player.x, player.z) + 2.1, player.z, false);
             } else if (err <= 0.028) {
-              player.slideJumpGrade = '🔥 GREAT!';
+              player.slideJumpGrade = `🔥 GREAT! (${dirTag})`;
               playChime([659, 880, 1175]);
             } else if (err <= 0.052) {
-              player.slideJumpGrade = '👍 GOOD!';
+              player.slideJumpGrade = `👍 GOOD! (${dirTag})`;
               playChime([523, 659, 784]);
             } else {
-              player.slideJumpGrade = '💨 はやかった！';
+              player.slideJumpGrade = diff < 0 ? '💨 ◀ はやすぎた！ (EARLY)' : '💨 ▶ おそすぎた！ (LATE)';
               playChime([392, 440]);
             }
             const jHud = document.getElementById('f25-slide-jump-hud');
@@ -34338,25 +34706,7 @@
             if (hitsSl.length > 0) {
               const distSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
               if (distSl < 9.5) {
-                if (player.onBike) setCyclingMode(false, true);
-                player.mode = 'sliding';
-                player.slideT = 0;
-                player.slideArch1 = false;
-                player.slideArch2 = false;
-                player.slideJumpLocked = false;
-                player.slideJumpErr = 1;
-                player.slideJumpAcc = 0;
-                player.slideJumpGrade = '';
-                player.slideStraightChime = false; player.activeCushionGrp = null; player.cushionSquashT = 0; if (Array.isArray(window.__slideCushionGroups)) window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
-                joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
-                if (joyBase) joyBase.classList.add('hidden');
-                playChime([523, 659, 784, 1046]);
-                startSlideWindAudio();
-                if (slideSpeedLinesEl) slideSpeedLinesEl.classList.add('active');
-                const _jhStart2 = document.getElementById('f25-slide-jump-hud');
-                if (_jhStart2) _jhStart2.classList.add('hidden');
-                if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
-                show25DToast(getSlideWindStartToast());
+                triggerMountainSlideWithQuiz();
                 return;
               } else {
                 show25DToast('🛝 頂上のすべり台ゲートに もう少し近づいてタップしよう！');
@@ -34661,7 +35011,7 @@
         { id: 'lake_spring',   icon: '💧', short: '桟橋',      label: '💧 雲の泉と 木の桟橋',       x: pierX2 - 1.4, z: pierZ,     game: 'bubbles',  enGreet: "Let's pop bubbles!" },
         { id: 'deep_forest',   icon: '🌲', short: '深い森',    label: '🌲 西の深い森の ひみつ広場', x: -41.5,        z: -15.5,     game: 'catch',    enGreet: "Let's catch items!" },
         { id: 'sw_glade',      icon: '🌼', short: '花ばたけ',  label: '🌼 ひみつの森の 花ばたけ',   x: -102.5,       z: 45.5,      game: 'catch',    enGreet: "Let's play in the flowers!" },
-        { id: 'summit',        icon: '🔭', short: '展望デッキ', label: '🔭 山頂の 木の展望デッキ',   x: deckX + 1.0,  z: deckZ + 0.3, game: 'highfive', enGreet: 'High five! Look at the view!' },
+        { id: 'summit',        icon: '⛰️', short: '山のてっぺん', label: '⛰️ そよ風マウンテンてっぺん', x: pkX + 2.2,    z: pkZ + 2.2,   game: 'highfive', enGreet: 'High five! Look at the view!' },
         { id: 'east_windmill', icon: '🌬️', short: 'ふうしゃ',  label: '🌬️ 大草原の そよ風ふうしゃ', x: 47.0,         z: 3.5,       game: 'catch',    enGreet: 'The wind feels great!' },
         { id: 'campfire_hill', icon: '🔥', short: 'たき火の丘', label: '🔥 たき火とハンモックの丘',   x: cfX - 3.2,    z: cfZ + 2.8, game: 'highfive', enGreet: "Let's play by the fire!" }
       ];
@@ -34761,12 +35111,12 @@
       var TRAVELER_NODES_25D = [
         { step: 0, kind: 'traveler_note', noteIdx: 1, x: pierX2 - 0.8, z: pierZ + 0.5, mesh: makeTravelerNoteSprite() },
         { step: 1, kind: 'traveler_note', noteIdx: 2, x: 47.2,         z: 4.6,         mesh: makeTravelerNoteSprite() },
-        { step: 2, kind: 'traveler_note', noteIdx: 3, x: deckX + 1.1,  z: deckZ + 1.1, mesh: makeTravelerNoteSprite() },
+        { step: 2, kind: 'traveler_note', noteIdx: 3, x: pkX + 1.8,    z: pkZ + 2.6,   mesh: makeTravelerNoteSprite() },
         { step: 3, kind: 'traveler_box',  noteIdx: 4, x: -41.2,        z: -16.8,       mesh: makeTravelerToyBoxGroup() },
         { step: 4, kind: 'traveler_home', noteIdx: 5, x: -5.6,         z: -0.9,        mesh: makeTravelerToyBoxGroup() }
       ];
       TRAVELER_NODES_25D.forEach((n) => {
-        const yBase = n.step === 0 ? pierY + 0.85 : (n.step === 2 ? deckY + 1.15 : getTerrainY(n.x, n.z) + (n.kind === 'traveler_note' ? 1.0 : 0.02));
+        const yBase = n.step === 0 ? pierY + 0.85 : (getTerrainY(n.x, n.z) + (n.kind === 'traveler_note' ? 1.0 : 0.02));
         n.baseY = yBase;
         n.mesh.position.set(n.x, yBase, n.z);
         if (n.kind !== 'traveler_note') n.mesh.rotation.y = n.step === 4 ? 0.35 : -0.45;
@@ -35464,7 +35814,7 @@
         { x: 46.5,  z: 5.0,   label: '🌬️ 東のそよ風ふうしゃ' },
         { x: cfX - 2.5, z: cfZ + 3.0, label: '🔥 たき火の丘' },
         { x: -39.5, z: -14.5, label: '🌲 西の深い森の広場' },
-        { x: deckX + 0.5, z: deckZ + 1.8, label: '🔭 山頂の展望デッキ' },
+        { x: pkX + 1.5, z: pkZ + 2.0, label: '⛰️ そよ風マウンテンてっぺん' },
         { x: -16.0, z: 13.0,  label: '🌿 西の草原' },
         { x: 24.0,  z: 6.5,   label: '🌼 東の小道' }
       ];
@@ -35476,7 +35826,7 @@
         { x: 48.2,  z: 1.5,   label: '🌬️ East Windmill (東のふうしゃ)' },
         { x: cfX - 5.2, z: cfZ - 1.2, label: '🔥 Campfire Hill (たき火の丘)' },
         { x: -42.5, z: -18.0, label: '🌲 Deep Forest (西の深い森)' },
-        { x: deckX - 1.5, z: deckZ - 0.8, label: '🔭 Summit Deck (山頂デッキ)' },
+        { x: pkX - 1.5, z: pkZ + 1.2, label: '⛰️ Summit Plaza (山のてっぺん)' },
         { x: -98.5, z: 44.0,  label: '🌼 Secret Flower Field (花ばたけ)' },
         { x: 26.5,  z: 16.5,  label: '🌳 Under the Big Tree (東の大木)' },
         { x: -24.0, z: 2.5,   label: '🪵 Forest Entrance (森のいりぐち)' }
@@ -36574,7 +36924,7 @@
         if (brY > -900) py = Math.max(py, brY);
         else if (isOnPier(player.x, player.z)) py = pierY + 0.14;
         else if (isOnSeaPier(player.x, player.z)) py = seaPierY + 0.14;
-        else if (isOnDeck(player.x, player.z)) py = deckY + 0.42;
+
         if (player.mode === 'climbUp') {
           const prevClimbUp = player.climbT;
           player.climbT = Math.min(1, player.climbT + 0.0040 * dtScale);
@@ -36634,7 +36984,8 @@
           // Exhilarating arc-length downhill rush (+42% turbo sprint on the final launch straight!)
           const speedWave = uNow < 0.22 ? (uNow / 0.22) : (uNow > 0.72 ? 1.42 : 1.0);
           const spdCurve = 0.0028 + speedWave * 0.0021;
-          player.slideT = Math.min(1, uNow + spdCurve * dtScale);
+          const hitstopSlow = (player.slideSlowUntil && performance.now() < player.slideSlowUntil) ? 0.22 : 1.0;
+          player.slideT = Math.min(1, uNow + spdCurve * dtScale * hitstopSlow);
           updateSlideWindAudio(speedWave);
           if (!player.slideStraightChime && player.slideT >= 0.78) {
             player.slideStraightChime = true;
@@ -36721,6 +37072,11 @@
               : (getTerrainY(targetX, SLIDE_RUNWAY_Z) + 0.55);
             player.mode = 'slide_jump';
             player.jumpIsRiverSplash = isRiverSplash;
+            if (isRiverSplash) player.jumpIsRainbowTrail = true;
+            if (!player.slideJumpLocked) {
+              const _jhMiss = document.getElementById('f25-slide-jump-hud');
+              if (_jhMiss) { _jhMiss.textContent = '💨 ▶ おそすぎた！ (LATE)'; _jhMiss.classList.remove('hidden'); }
+            }
             player.jumpStartX = SLIDE_LAUNCH_X;
             player.jumpStartY = slideEndPt.y + 0.25;
             player.jumpTargetX = targetX;
@@ -36765,7 +37121,8 @@
             playChime(isRiverSplash ? [523, 784, 1046, 1568] : [523, 784, 1046]);
           }
         } else if (player.mode === 'slide_jump') {
-          const dtSecJump = Math.min(0.05, rawDtMs / 1000);
+          const jumpSlow = (player.slideSlowUntil && performance.now() < player.slideSlowUntil) ? 0.28 : 1.0;
+          const dtSecJump = Math.min(0.05, rawDtMs / 1000) * jumpSlow;
           player.jumpT = Math.min(1, (player.jumpT || 0) + dtSecJump / Math.max(0.8, player.jumpDur || 1.5));
           const ju = player.jumpT;
           player.x = player.jumpStartX + (player.jumpTargetX - player.jumpStartX) * ju;
@@ -36798,7 +37155,20 @@
             jHudEl.textContent = `${poseIcon} ${curM.toFixed(1)}m`;
             jHudEl.classList.remove('hidden');
           }
-          if (Math.random() < (jPose === 'spin' ? 0.92 : 0.55) * dtScale) {
+          if (player.jumpIsRainbowTrail) {
+            // Vivid 6-color MinGol/Smash Rainbow Sky Trail!
+            for (let ri = 0; ri < 2; ri++) {
+              const rCol = slideRainbowCols[(Math.floor(ju * 36) + ri * 2) % slideRainbowCols.length];
+              const sp = new THREE.Mesh(
+                slideStreakGeo,
+                new THREE.MeshBasicMaterial({ color: rCol, side: THREE.DoubleSide, transparent: true, opacity: 0.92 })
+              );
+              sp.scale.set(1.45, 1.35, 1.55);
+              sp.position.set(player.x - 0.55, py + 0.55 + (ri - 0.5) * 0.42, player.z + (ri - 0.5) * 0.18);
+              scene.add(sp);
+              slideSparkleFX.push({ mesh: sp, vx: -0.045, vy: -0.01, vz: 0, life: 24, maxLife: 24, spin: 0.12 });
+            }
+          } else if (Math.random() < (jPose === 'spin' ? 0.92 : 0.55) * dtScale) {
             const sp = new THREE.Mesh(
               slideStreakGeo,
               new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
@@ -36969,14 +37339,19 @@
           );
         }
         if (slideWindsockPivot) {
-          const wb = slideWindState.bonusM || 0;
-          const wAbs = Math.abs(wb);
-          // Point East (+X, rotY=0) on Tailwind, West (-X, rotY=PI) on Headwind, gentle droop on Calm
-          const targetYaw = wb >= 0 ? 0 : Math.PI;
-          const flutterSpeed = 4.0 + wAbs * 3.2;
-          const flutterAmp = 0.06 + wAbs * 0.045;
-          slideWindsockPivot.rotation.y = targetYaw + Math.sin(t * flutterSpeed) * flutterAmp;
-          slideWindsockPivot.rotation.z = (wAbs < 0.75 ? -0.78 : -0.18 + Math.min(0.18, wAbs * 0.06)) + Math.sin(t * flutterSpeed * 1.3) * 0.06;
+          if (!slideWindState.revealed) {
+            // Neutral mystery sway until the player answers the quiz and starts sliding!
+            slideWindsockPivot.rotation.y = Math.sin(t * 1.1) * 0.35;
+            slideWindsockPivot.rotation.z = -0.82 + Math.sin(t * 2.2) * 0.05;
+          } else {
+            const wb = slideWindState.bonusM || 0;
+            const wAbs = Math.abs(wb);
+            const targetYaw = wb >= 0 ? 0 : Math.PI;
+            const flutterSpeed = 4.0 + wAbs * 3.2;
+            const flutterAmp = 0.06 + wAbs * 0.045;
+            slideWindsockPivot.rotation.y = targetYaw + Math.sin(t * flutterSpeed) * flutterAmp;
+            slideWindsockPivot.rotation.z = (wAbs < 0.75 ? -0.78 : -0.18 + Math.min(0.18, wAbs * 0.06)) + Math.sin(t * flutterSpeed * 1.3) * 0.06;
+          }
         }
         const isBanzaiJump = (player.mode === 'slide_jump' && player.jumpPose === 'banzai');
         const isSuperJump = (player.mode === 'slide_jump' && player.jumpPose === 'superman');
@@ -38112,6 +38487,12 @@
         camera.position.x += (targetCamX - camera.position.x) * camLerp;
         camera.position.y += (targetCamY - camera.position.y) * camLerp;
         camera.position.z += (targetCamZ - camera.position.z) * camLerp;
+        if (player.slideShakeT && player.slideShakeT > 0) {
+          player.slideShakeT = Math.max(0, player.slideShakeT - 0.075 * dtScale);
+          const sAmt = 0.48 * player.slideShakeT;
+          camera.position.x += (Math.random() - 0.5) * sAmt;
+          camera.position.y += (Math.random() - 0.5) * sAmt;
+        }
         camera.lookAt(targetLookX, targetLookY, targetLookZ);
         panoCyl.position.set(camera.position.x * 0.35, 30, camera.position.z * 0.35);
         scene.fog.far += ((atCrown ? 520 : ((player.mode === 'sliding' || player.mode === 'slide_jump') ? 230 : 168)) - scene.fog.far) * 0.06;
