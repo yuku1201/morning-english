@@ -31196,8 +31196,8 @@
         if (typeof isQuizCorrect === 'boolean') {
           let b;
           if (isQuizCorrect) {
-            // Correct answer -> guaranteed Tailwind (+1.0m .. +2.8m)!
-            b = 1.0 + Math.random() * 1.8;
+            // Correct answer -> guaranteed Tailwind (+0.8m .. +2.0m; strong gusts near +1.8..+2.0m are rare!)
+            b = 0.8 + Math.pow(Math.random(), 1.35) * 1.2;
           } else {
             // Incorrect answer -> 50% Calm (-0.4..+0.4m) or 50% Headwind (-1.8..-0.9m)
             b = Math.random() < 0.5 ? (-0.4 + Math.random() * 0.8) : (-1.8 + Math.random() * 0.9);
@@ -31307,6 +31307,27 @@
           src.start(now); src.stop(now + 0.64);
         } catch (e) {}
       }
+      function playRiverShakeSfx() {
+        if (!soundOn || !appState.sfxEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          // Playful rapid "buru-buru-buru!" water-flick trills
+          const freqs = [520, 680, 560, 740, 600, 820, 660];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'triangle';
+            const t0 = now + idx * 0.068;
+            osc.frequency.setValueAtTime(f, t0);
+            osc.frequency.exponentialRampToValueAtTime(f * 1.25, t0 + 0.055);
+            g.gain.setValueAtTime(0.085, t0);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.062);
+            osc.connect(g); g.connect(audioCtx.destination);
+            osc.start(t0); osc.stop(t0 + 0.068);
+          });
+        } catch (_) {}
+      }
+
       function startSlideWindAudio() {
         stopSlideWindAudio();
         nextSlideLogTickAt = performance.now() + 90;
@@ -31437,6 +31458,29 @@
           });
         }
         spawnRiverRipple(cx, cy, cz, 0.95, 0.052, 46);
+      }
+
+      function spawnRiverShakeDroplets(cx, cy, cz) {
+        const cols = [0xffffff, 0xe0f2fe, 0x38bdf8, 0x7dd3fc];
+        for (let i = 0; i < 16; i++) {
+          const side = i % 2 === 0 ? 1 : -1;
+          const m = new THREE.Mesh(
+            riverPopDropGeo,
+            new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true, opacity: 0.92 })
+          );
+          const sc = 0.55 + Math.random() * 0.55;
+          m.scale.set(sc, sc, sc);
+          m.position.set(cx + side * (0.25 + Math.random() * 0.25), cy + 0.75 + Math.random() * 0.85, cz + (Math.random() - 0.5) * 0.5);
+          scene.add(m);
+          slideSparkleFX.push({
+            mesh: m,
+            vx: side * (0.09 + Math.random() * 0.10),
+            vy: 0.08 + Math.random() * 0.11,
+            vz: (Math.random() - 0.5) * 0.09,
+            grav: -0.011,
+            life: 28, maxLife: 28, spin: 0
+          });
+        }
       }
 
       function spawnRiverSplashBurst(cx, cy, cz) {
@@ -34949,14 +34993,14 @@
             player.slideJumpErr = err;
             const rawAcc = Math.max(0, 1 - err / 0.070);
             player.slideJumpAcc = Math.pow(rawAcc, 2.35);
-            if (err <= 0.0048) {
+            if (err <= 0.0018) {
               player.slideJumpGrade = '🌟 GOD PERFECT!! ★ JUST!';
               player.slideSlowUntil = performance.now() + 240;
               player.slideShakeT = 1.0;
               player.jumpIsRainbowTrail = true;
               playChime([784, 1046, 1318, 1568, 2093]);
               spawnJustImpactRing(player.x, getTerrainY(player.x, player.z) + 2.2, player.z, true);
-            } else if (err <= 0.012) {
+            } else if (err <= 0.009) {
               player.slideJumpGrade = '✨ PERFECT!! ★ JUST!';
               player.slideSlowUntil = performance.now() + 165;
               player.slideShakeT = 0.65;
@@ -37350,8 +37394,8 @@
         } else if (player.mode === 'sliding') {
           const uNow = Math.min(1, player.slideT || 0);
           // Punchy, exhilarating downhill speed (~6.2s total): brisk launch -> roaring mid-course rush -> cushiony finish
-          // Exhilarating arc-length downhill rush (+42% turbo sprint on the final launch straight!)
-          const speedWave = uNow < 0.22 ? (uNow / 0.22) : (uNow > 0.72 ? 1.42 : 1.0);
+          // Brisk downhill rush on the curves, then smoothly eases on the final straight so the JUMP! line is clearly readable!
+          const speedWave = uNow < 0.22 ? (uNow / 0.22) : (uNow > 0.78 ? 0.52 : 1.0);
           const spdCurve = 0.0028 + speedWave * 0.0021;
           const hitstopSlow = (player.slideSlowUntil && performance.now() < player.slideSlowUntil) ? 0.22 : 1.0;
           player.slideT = Math.min(1, uNow + spdCurve * dtScale * hitstopSlow);
@@ -37484,12 +37528,12 @@
             const errJ = player.slideJumpLocked ? (player.slideJumpErr ?? 1) : 1;
             const windBonus = slideWindState.bonusM || 0;
             let distM;
-            if (player.slideJumpLocked && errJ <= 0.0048) {
-              // Razor-sharp 1-frame bullseye + wind: strong Tailwind helps surpass Earth (38.8m) & K-Point (40.0m+) into the river!
-              distM = 37.0 + (1 - errJ / 0.0048) * 4.2 + windBonus + (Math.random() - 0.42) * 1.4;
+            if (player.slideJumpLocked && errJ <= 0.0018) {
+              // Ultra-rare miracle K-Point (40.0m+): requires BOTH dead-center bullseye AND a rare strong Tailwind!
+              distM = 36.2 + (1 - errJ / 0.0018) * 2.2 + windBonus + (Math.random() - 0.5) * 0.5;
             } else {
-              distM = 7.0 + acc * 30.2 + windBonus + (Math.random() - 0.5) * 1.1;
-              distM = Math.min(38.6, distM);
+              distM = 7.0 + acc * 29.5 + windBonus + (Math.random() - 0.5) * 0.8;
+              distM = Math.min(38.2, distM);
             }
             const clampedM = Math.max(6.5, Math.min(43.5, distM));
             const isRiverSplash = clampedM >= SLIDE_KPOINT_M;
@@ -37645,11 +37689,13 @@
               player.riverSplashY = getTerrainY(rsX, SLIDE_RUNWAY_Z);
               player.riverPopDone = false;
               player.riverHopDone = false;
+              player.riverShakeDone = false;
+              player.riverShakeBurst2 = false;
               player.riverNextRippleAt = 0.85;
               player.x = rsX;
               player.z = SLIDE_RUNWAY_Z;
               player.slideShakeT = 1.0;
-              player.slideArenaHoldUntil = performance.now() + 4600;
+              player.slideArenaHoldUntil = performance.now() + 5600;
             } else {
               player.mode = 'walk';
               player.x = player.jumpTargetX;
@@ -37796,7 +37842,7 @@
             keigoObj.group.position.set(player.x, py, player.z);
             keigoObj.sprite.position.y = 1.06;
             keigoObj.sprite.rotation.z = Math.sin(fT * 4.6) * 0.14;
-          } else {
+          } else if (rsT < 3.37) {
             // Phase 3: Cheerful parabolic hop out of the river onto the west riverbank!
             if (!player.riverHopDone) {
               player.riverHopDone = true;
@@ -37814,14 +37860,39 @@
             keigoObj.group.position.set(player.x, py, player.z);
             keigoObj.sprite.position.y = 1.08;
             keigoObj.sprite.rotation.z = (1 - hu) * 0.18;
-            if (hu >= 1) {
+          } else {
+            // Phase 4: Cute "ブルブルッ！" water shake-off on the riverbank!
+            const bankX = getRiverCenterX(SLIDE_RUNWAY_Z) - 3.1;
+            const bankZ = SLIDE_RUNWAY_Z + 1.6;
+            const bankY = getTerrainY(bankX, bankZ);
+            const shT = rsT - 3.37;
+            const shDur = 0.92;
+            if (!player.riverShakeDone) {
+              player.riverShakeDone = true;
+              playRiverShakeSfx();
+              spawnRiverShakeDroplets(bankX, bankY, bankZ);
+              if (typeof spawnRelaxEmote === 'function') spawnRelaxEmote(bankX, bankY + 2.35, bankZ, '💦');
+            }
+            if (!player.riverShakeBurst2 && shT >= 0.36) {
+              player.riverShakeBurst2 = true;
+              spawnRiverShakeDroplets(bankX, bankY, bankZ);
+            }
+            const decay = Math.max(0, 1 - (shT / shDur) * 0.65);
+            player.x = bankX;
+            player.z = bankZ;
+            py = bankY;
+            keigoObj.group.position.set(bankX + Math.sin(shT * 62) * 0.15 * decay, py, bankZ);
+            keigoObj.sprite.position.y = 1.08 + Math.abs(Math.sin(shT * 28)) * 0.10 * decay;
+            keigoObj.sprite.rotation.z = Math.sin(shT * 54) * 0.25 * decay;
+            if (shT >= shDur) {
               player.mode = 'walk';
               player.x = bankX;
               player.z = bankZ;
               player.dir = 'front';
               keigoObj.sprite.rotation.z = 0;
-              player.landingBounceT = 0.45;
-              player.landingBounceAmp = 0.35;
+              keigoObj.sprite.position.y = 1.08;
+              player.landingBounceT = 0.42;
+              player.landingBounceAmp = 0.32;
             }
           }
         } else {
@@ -37960,7 +38031,7 @@
         elevEl.textContent = `⛰️ 高さ ${Math.max(0, Math.round(py))}m`;
         if (player.mode === 'sliding') areaEl.textContent = '🛝 まるたすべり台 ビューン！';
         else if (player.mode === 'slide_jump') areaEl.textContent = '🪂 そらへ 大ジャンプ！';
-        else if (player.mode === 'river_splash') areaEl.textContent = '🌊 川にザブーン!! K点超え大ジャンプ！';
+        else if (player.mode === 'river_splash') areaEl.textContent = player.riverShakeDone ? '💦 ブルブルッ！みずしぶき！' : '🌊 川にザブーン!! K点超え大ジャンプ！';
         else if (player.mode === 'hammock') areaEl.textContent = '🛋️ ハンモックで ひとやすみ…';
         else if (player.mode === 'bench') areaEl.textContent = '🪑 ベンチで ひとやすみ…';
         else if (player.mode === 'balcony' || player.mode === 'climbUp' || player.mode === 'climbDown') areaEl.textContent = '🌳 おおきな木のてっぺん';
