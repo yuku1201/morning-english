@@ -1563,51 +1563,64 @@
     }
 
     @keyframes f25ResultPop {
-      0% { opacity: 0; transform: translate(-50%, -44%) scale(0.62); }
-      58% { opacity: 1; transform: translate(-50%, -51%) scale(1.05); }
-      82% { opacity: 1; transform: translate(-50%, -49.5%) scale(0.98); }
-      100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+      0% { opacity: 0; transform: translateY(18px) scale(0.68); }
+      58% { opacity: 1; transform: translateY(-4px) scale(1.04); }
+      82% { opacity: 1; transform: translateY(1px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes f25CongratsGlow {
       0%, 100% { box-shadow: 0 16px 38px rgba(234, 88, 12, 0.50), 0 0 0 4px rgba(254, 240, 138, 0.78); }
       50% { box-shadow: 0 18px 44px rgba(245, 158, 11, 0.72), 0 0 0 9px rgba(254, 240, 138, 0.96); }
     }
     @keyframes f25ConfettiFall {
-      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      0% { transform: translateY(-24px) rotate(0deg); opacity: 1; }
       85% { opacity: 1; }
-      100% { transform: translateY(380px) rotate(540deg); opacity: 0; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+    .f25-slide-result-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 67;
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .f25-slide-result-overlay.hidden {
+      display: none !important;
     }
     .f25-confetti-layer {
-      position: absolute;
+      position: fixed;
       inset: 0;
-      z-index: 29;
+      z-index: 66;
       pointer-events: none;
       overflow: hidden;
     }
     .f25-confetti-piece {
       position: absolute;
-      top: -16px;
+      top: -18px;
       border-radius: 3px;
       animation-name: f25ConfettiFall;
       animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
       animation-fill-mode: forwards;
     }
     .f25-slide-result-card {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: min(92%, 336px);
+      position: relative;
+      width: 100%;
+      max-width: 332px;
       box-sizing: border-box;
-      z-index: 30;
+      z-index: 68;
       pointer-events: auto;
       text-align: center;
-      padding: 15px 16px 14px;
+      padding: 16px 16px 15px;
       border-radius: 26px;
-      background: rgba(255, 252, 244, 0.97);
+      background: rgba(255, 252, 244, 0.98);
       border: 3.5px solid #f59e0b;
-      box-shadow: 0 16px 38px rgba(15, 23, 42, 0.38);
-      animation: f25ResultPop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.42);
+      animation: f25ResultPop 0.46s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
       white-space: normal;
       word-break: keep-all;
     }
@@ -1619,7 +1632,7 @@
     .f25-slide-result-card.is-new-record {
       background: linear-gradient(145deg, #fef08a 0%, #f59e0b 52%, #ea580c 100%);
       border: 4px solid #ffffff;
-      animation: f25ResultPop 0.50s cubic-bezier(0.22, 1.25, 0.36, 1) forwards, f25CongratsGlow 1.3s ease-in-out infinite 0.5s;
+      animation: f25ResultPop 0.48s cubic-bezier(0.22, 1.25, 0.36, 1) forwards, f25CongratsGlow 1.3s ease-in-out infinite 0.5s;
     }
     .f25-res-kicker {
       font-size: 14px;
@@ -1634,16 +1647,17 @@
       text-shadow: 0 2px 6px rgba(3, 105, 161, 0.55);
     }
     .f25-slide-result-card.is-new-record .f25-res-kicker {
-      font-size: 23px;
+      font-size: 20px;
       color: #ffffff;
       text-shadow: 0 2px 0 rgba(154, 52, 18, 0.78), 0 4px 12px rgba(124, 45, 18, 0.35);
+      white-space: nowrap;
     }
     .f25-res-dist-wrap {
       display: flex;
       align-items: baseline;
       justify-content: center;
       gap: 3px;
-      margin: 2px 0 6px;
+      margin: 4px 0 6px;
     }
     .f25-res-dist {
       font-size: 56px;
@@ -1671,10 +1685,10 @@
       text-shadow: 0 2px 0 rgba(15, 23, 42, 0.30);
     }
     .f25-res-meter-box {
-      margin: 6px 0 8px;
-      background: rgba(255, 255, 255, 0.86);
+      margin: 8px 0 8px;
+      background: rgba(255, 255, 255, 0.90);
       border-radius: 14px;
-      padding: 7px 10px 6px;
+      padding: 8px 10px 7px;
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.08);
     }
     .f25-res-meter-track {
@@ -1709,7 +1723,7 @@
       color: #64748b;
     }
     .f25-res-goal {
-      margin-top: 4px;
+      margin-top: 5px;
       font-size: 11.5px;
       font-weight: 900;
       color: #0369a1;
@@ -1739,11 +1753,11 @@
     .f25-res-actions {
       display: flex;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 12px;
     }
     .f25-res-btn-retry {
       flex: 1;
-      padding: 10px 12px;
+      padding: 11px 12px;
       border-radius: 16px;
       border: 2px solid #ffffff;
       background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
@@ -1755,10 +1769,10 @@
     }
     .f25-res-btn-retry:active { transform: scale(0.96); }
     .f25-res-btn-close {
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 16px;
       border: 2px solid rgba(148, 163, 184, 0.55);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #475569;
       font-size: 13px;
       font-weight: 900;
@@ -3976,31 +3990,6 @@
                   </style>
                   <div id="f25-wc-paper" class="f25-wc-paper" aria-hidden="true"></div>
                   <div id="f25-wc-vignette" class="f25-wc-vignette" aria-hidden="true"></div>
-                  <div id="f25-slide-speedlines" class="f25-slide-speedlines" aria-hidden="true"></div>
-                  <div id="f25-slide-jump-hud" class="hidden" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);max-width:92%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;z-index:26;pointer-events:none;background:rgba(255,252,240,0.94);border:2.5px solid #d97706;border-radius:999px;padding:6px 14px;font-weight:900;font-size:13.5px;color:#78350f;box-shadow:0 4px 14px rgba(0,0,0,0.18);white-space:nowrap;letter-spacing:0.01em;"></div>
-                  <div id="f25-confetti-layer" class="f25-confetti-layer hidden" aria-hidden="true"></div>
-                  <div id="f25-slide-result-card" class="f25-slide-result-card hidden" aria-live="polite">
-                    <div id="f25-res-kicker" class="f25-res-kicker"></div>
-                    <div class="f25-res-dist-wrap">
-                      <span id="f25-res-dist" class="f25-res-dist">0.0</span>
-                      <span class="f25-res-unit">m</span>
-                    </div>
-                    <div id="f25-res-sub" class="f25-res-sub"></div>
-                    <div class="f25-res-meter-box">
-                      <div class="f25-res-meter-track">
-                        <div id="f25-res-meter-fill" class="f25-res-meter-fill" style="width:0%"></div>
-                        <div id="f25-res-meter-best" class="f25-res-meter-best hidden" style="left:0%"></div>
-                      </div>
-                      <div class="f25-res-meter-labels">
-                        <span>0m</span><span>10m</span><span>20m</span><span>30m</span><span>40m 🌊</span>
-                      </div>
-                      <div id="f25-res-goal" class="f25-res-goal"></div>
-                    </div>
-                    <div class="f25-res-actions">
-                      <button id="btn-slide-res-retry" type="button" class="f25-res-btn-retry">🛝 もう1回すべる！</button>
-                      <button id="btn-slide-res-close" type="button" class="f25-res-btn-close">とじる</button>
-                    </div>
-                  </div>
                   <div id="f25-callout-box" class="f25-callout hidden">
                     <div class="f25-callout-title">
                       <span id="f25-callout-title"></span>
@@ -4011,6 +4000,8 @@
                   </div>
                   <div id="f25-hint-bar">👆 ゆびで スワイプして あるこう！はたけや どうぶつに ちかづいてね</div>
                 </div>
+                <div id="f25-slide-speedlines" class="f25-slide-speedlines" aria-hidden="true"></div>
+                <div id="f25-slide-jump-hud" class="hidden" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);max-width:92%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;z-index:26;pointer-events:none;background:rgba(255,252,240,0.94);border:2.5px solid #d97706;border-radius:999px;padding:6px 14px;font-weight:900;font-size:13.5px;color:#78350f;box-shadow:0 4px 14px rgba(0,0,0,0.18);white-space:nowrap;letter-spacing:0.01em;"></div>
                 <!-- 🎣 Seamless In-World 3D Pier Fishing HUD -->
                 <div id="f25-fish-hud" class="hidden" style="position:absolute; inset:0; z-index:30; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:8px;">
                   <!-- Top Controls (Rod + Fish Dex + Exit + English Daily Mission) -->
@@ -4638,9 +4629,9 @@
           </div>
         </div>
 
-        <!-- Tall Dramatic Slingshot Arena (Long Distance & Rich Biome Scenery!) -->
-        <div id="stroll-game-stage" class="relative w-full h-[58dvh] min-h-[410px] max-h-[520px] overflow-hidden select-none bg-[#0f172a]" style="touch-action: none;">
-          <canvas id="stroll-sling-canvas" class="block w-full h-full" style="touch-action: none;"></canvas>
+        <!-- Tall Dramatic Slingshot Arena (1:1 Aspect Ratio preserved on iPad & Smartphone!) -->
+        <div id="stroll-game-stage" class="relative w-full h-[60dvh] min-h-[390px] max-h-[520px] overflow-hidden select-none bg-[#0f172a] flex items-center justify-center" style="touch-action: none;">
+          <canvas id="stroll-sling-canvas" class="block h-full w-auto max-w-full" style="aspect-ratio: 360 / 520; touch-action: none;"></canvas>
           <div id="stroll-game-clear-overlay" class="hidden absolute inset-0 bg-[#FFFDF7]/96 flex flex-col items-center justify-center gap-2.5 p-5 text-center pop-in"></div>
         </div>
 
@@ -4742,6 +4733,33 @@
               ✨ とじる
             </button>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🏆 Mountain Log Slide Giant Centered Result Overlay -->
+    <div id="f25-confetti-layer" class="f25-confetti-layer hidden" aria-hidden="true"></div>
+    <div id="f25-slide-result-overlay" class="f25-slide-result-overlay hidden" aria-live="polite">
+      <div id="f25-slide-result-card" class="f25-slide-result-card">
+        <div id="f25-res-kicker" class="f25-res-kicker"></div>
+        <div class="f25-res-dist-wrap">
+          <span id="f25-res-dist" class="f25-res-dist">0.0</span>
+          <span class="f25-res-unit">m</span>
+        </div>
+        <div id="f25-res-sub" class="f25-res-sub"></div>
+        <div class="f25-res-meter-box">
+          <div class="f25-res-meter-track">
+            <div id="f25-res-meter-fill" class="f25-res-meter-fill" style="width:0%"></div>
+            <div id="f25-res-meter-best" class="f25-res-meter-best hidden" style="left:0%"></div>
+          </div>
+          <div class="f25-res-meter-labels">
+            <span>0m</span><span>10m</span><span>20m</span><span>30m</span><span>40m 🌊</span>
+          </div>
+          <div id="f25-res-goal" class="f25-res-goal"></div>
+        </div>
+        <div class="f25-res-actions">
+          <button id="btn-slide-res-retry" type="button" class="f25-res-btn-retry">🛝 もう1回すべる！</button>
+          <button id="btn-slide-res-close" type="button" class="f25-res-btn-close">とじる</button>
         </div>
       </div>
     </div>
@@ -27705,6 +27723,26 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
             osc.connect(g); g.connect(ctx.destination);
             osc.start(now); osc.stop(now + 0.31);
+          } else if (kind === 'warp') {
+            [[380, 920, 0.14], [570, 1280, 0.10]].forEach(([f1, f2, vol]) => {
+              const o2 = ctx.createOscillator(), g2 = ctx.createGain();
+              o2.type = 'sine';
+              o2.frequency.setValueAtTime(f1, now);
+              o2.frequency.exponentialRampToValueAtTime(f2, now + 0.16);
+              g2.gain.setValueAtTime(vol, now);
+              g2.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+              o2.connect(g2); g2.connect(ctx.destination);
+              o2.start(now); o2.stop(now + 0.19);
+            });
+          } else if (kind === 'mushroom') {
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(280, now);
+            osc.frequency.exponentialRampToValueAtTime(640, now + 0.06);
+            osc.frequency.exponentialRampToValueAtTime(420, now + 0.12);
+            g.gain.setValueAtTime(0.16, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.14);
           } else if (kind === 'smash') {
             [523, 659, 784, 1046].forEach((f, i) => {
               const o2 = ctx.createOscillator(), g2 = ctx.createGain();
@@ -27743,7 +27781,7 @@
         }
 
         const W = 360, H = 520;
-        const LAUNCH_X = W / 2, LAUNCH_Y = H - 62;
+        const LAUNCH_X = W / 2, LAUNCH_Y = H - 76;
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         canvas.width = W * dpr;
         canvas.height = H * dpr;
@@ -27765,10 +27803,15 @@
           correct: 0, combo: 0, score: 0, maxBounce: 0,
           spiceCharged: false, locked: false, finished: false, currentEn: '',
           onWin: opts.onWin || null,
-          ball: { x: LAUNCH_X, y: LAUNCH_Y, vx: 0, vy: 0, r: 23, state: 'ready', bounces: 0, trail: [], spin: 0 },
+          ball: { x: LAUNCH_X, y: LAUNCH_Y, vx: 0, vy: 0, r: 22, state: 'ready', bounces: 0, trail: [], spin: 0, warpCd: 0, flightTicks: 0 },
           pull: { active: false, pointerId: null, sx: 0, sy: 0, cx: 0, cy: 0 },
           targets: [],
           bumpers: [],
+          bars: [],
+          warp: null,
+          windZone: null,
+          stageTitle: '',
+          stageBannerT: 0,
           stars: [],
           particles: [],
           rings: [],
@@ -27896,59 +27939,140 @@
             }
           }
           const spBtn = $('btn-stroll-spice-charge');
-          if (spBtn) spBtn.textContent = '🌶️ Spice!';
+          if (spBtn) {
+            spBtn.textContent = '🌶️ Spice!';
+            spBtn.disabled = false;
+            spBtn.classList.remove('opacity-65');
+          }
 
-          st.ball = { x: LAUNCH_X, y: LAUNCH_Y, vx: 0, vy: 0, r: 22, state: 'ready', bounces: 0, trail: [], spin: 0 };
+          st.ball = { x: LAUNCH_X, y: LAUNCH_Y, vx: 0, vy: 0, r: 22, state: 'ready', bounces: 0, trail: [], spin: 0, warpCd: 0, flightTicks: 0 };
           st.pull.active = false;
+          st.bumpers = [];
+          st.bars = [];
+          st.warp = null;
+          st.windZone = null;
+          st.stars = [];
 
-          // Targets far at top; Q3-Q5 move gently
           const opts3 = [item.past, item.wrong[0], item.wrong[1]].sort(() => Math.random() - 0.5);
-          const moving = st.idx >= 2;
-          const ys = [68, 128, 68];
-          const xs = [72, 180, 288];
-          st.targets = opts3.map((word, i) => ({
+          const stageIdx = st.idx % 5;
+
+          const makeTarget = (word, cfg) => ({
             word,
             isCorrect: word === item.past,
             isRegular: item.isRegular,
-            baseX: xs[i],
-            baseY: ys[i],
-            x: xs[i],
-            y: ys[i],
+            baseX: cfg.x,
+            baseY: cfg.y,
+            x: cfg.x,
+            y: cfg.y,
             r: 31,
-            amp: moving ? (i === 1 ? 52 : 30) : 0,
-            spd: moving ? (0.025 + i * 0.008) : 0,
-            ph: i * 2.1,
+            amp: cfg.amp || 0,
+            spd: cfg.spd || 0,
+            ph: cfg.ph || 0,
+            orbit: cfg.orbit || null,
             hitState: 'idle',
             wobble: 0
-          }));
+          });
 
-          // 3) & 4) Cloud Bumpers + Center Guard Cloud (Q3-Q5) + Bonus Route Stars!
-          if (st.idx < 2) {
-            // Q1-Q2: Two side Cloud Bumpers inviting fun bank shots + 2 bonus stars along angled routes!
-            st.bumpers = [
-              { x: 64,  y: 268, baseX: 64,  r: 22, amp: 0, spd: 0, ph: 0, flash: 0, guard: false },
-              { x: 296, y: 268, baseX: 296, r: 22, amp: 0, spd: 0, ph: 1, flash: 0, guard: false }
+          if (stageIdx === 0) {
+            // STAGE 1: ななめ反射ボード + 階段配置の的
+            st.stageTitle = 'STAGE 1　🪵 ななめ反射ボード';
+            const cfgs = [
+              { x: 82,  y: 74,  ph: 0 },
+              { x: 180, y: 120, ph: 1.6 },
+              { x: 278, y: 166, ph: 3.2 }
+            ];
+            st.targets = opts3.map((w, i) => makeTarget(w, cfgs[i]));
+            st.bars = [
+              { x1: 60,  y1: 220, x2: 26,  y2: 298, r: 9, flash: 0, kind: 'board', kick: 1.05 },
+              { x1: 300, y1: 220, x2: 334, y2: 298, r: 9, flash: 0, kind: 'board', kick: 1.05 }
             ];
             st.stars = [
-              { x: 52,  y: 175, r: 14, got: false, ph: 0 },
-              { x: 308, y: 175, r: 14, got: false, ph: 1.5 }
+              { x: 112, y: 196, r: 14, got: false, ph: 0 },
+              { x: 248, y: 242, r: 14, got: false, ph: 1.6 }
             ];
+            $('stroll-game-feedback').textContent = '🪵 左右のななめボードに当てて反射させよう！星も通ると＋30点！';
+          } else if (stageIdx === 1) {
+            // STAGE 2: ピンボールの森（キノコバンパー×3 + 逆V字の的）
+            st.stageTitle = 'STAGE 2　🍄 ピンボールの森';
+            const cfgs = [
+              { x: 72,  y: 124, ph: 0 },
+              { x: 180, y: 66,  ph: 2.0 },
+              { x: 288, y: 124, ph: 4.0 }
+            ];
+            st.targets = opts3.map((w, i) => makeTarget(w, cfgs[i]));
+            st.bumpers = [
+              { x: 180, y: 214, baseX: 180, r: 24, amp: 0, spd: 0, ph: 0, flash: 0, guard: false, mushroom: true, kick: 1.12 },
+              { x: 102, y: 294, baseX: 102, r: 23, amp: 0, spd: 0, ph: 1, flash: 0, guard: false, mushroom: true, kick: 1.12 },
+              { x: 258, y: 294, baseX: 258, r: 23, amp: 0, spd: 0, ph: 2, flash: 0, guard: false, mushroom: true, kick: 1.12 }
+            ];
+            st.stars = [
+              { x: 52,  y: 210, r: 14, got: false, ph: 0 },
+              { x: 308, y: 210, r: 14, got: false, ph: 1.4 },
+              { x: 180, y: 286, r: 14, got: false, ph: 2.8 }
+            ];
+            $('stroll-game-feedback').textContent = '🍄 キノコに当たるとボヨンと大きく反射！ピンボールみたいに狙おう！';
+          } else if (stageIdx === 2) {
+            // STAGE 3: どんぐりワープ（丸太バリケード + 青→黄ワープ・角度保存）
+            st.stageTitle = 'STAGE 3　🌀 どんぐりワープ';
+            const cfgs = [
+              { x: 96,  y: 84, ph: 0 },
+              { x: 180, y: 62, ph: 1.8 },
+              { x: 264, y: 84, ph: 3.6 }
+            ];
+            st.targets = opts3.map((w, i) => makeTarget(w, cfgs[i]));
+            st.bars = [
+              { x1: 62, y1: 244, x2: 298, y2: 244, r: 10, flash: 0, kind: 'log', kick: 1.0 }
+            ];
+            st.warp = { inX: 180, inY: 362, inHalfW: 58, outX: 180, outY: 202, flashIn: 0, flashOut: 0, bonusGiven: false };
+            st.stars = [
+              { x: 118, y: 152, r: 14, got: false, ph: 0 },
+              { x: 242, y: 152, r: 14, got: false, ph: 1.8 }
+            ];
+            $('stroll-game-feedback').textContent = '🌀 青いワープに入れると丸太の裏から飛び出すよ！角度を調整して狙おう（+50点）！';
+          } else if (stageIdx === 3) {
+            // STAGE 4: うごく木の門（開閉する両開きの門 + 上下2段すれちがい的）
+            st.stageTitle = 'STAGE 4　🚪 うごく木の門';
+            const cfgs = [
+              { x: 100, y: 66,  amp: 42, spd: 0.024, ph: 0 },
+              { x: 260, y: 66,  amp: 42, spd: 0.024, ph: Math.PI },
+              { x: 180, y: 140, amp: 92, spd: 0.028, ph: 1.2 }
+            ];
+            st.targets = opts3.map((w, i) => makeTarget(w, cfgs[i]));
+            st.bars = [
+              { x1: 12,  y1: 266, x2: 140, y2: 266, r: 10, flash: 0, kind: 'gate', side: 'L', kick: 1.02 },
+              { x1: 220, y1: 266, x2: 348, y2: 266, r: 10, flash: 0, kind: 'gate', side: 'R', kick: 1.02 }
+            ];
+            st.stars = [
+              { x: 180, y: 266, r: 14, got: false, ph: 0 },
+              { x: 54,  y: 198, r: 14, got: false, ph: 1.5 },
+              { x: 306, y: 198, r: 14, got: false, ph: 3.0 }
+            ];
+            $('stroll-game-feedback').textContent = '🚪 木の門が開くタイミングを狙ってシュート！閉じた門で反射もOK！';
           } else {
-            // Q3-Q5: Center Guard Cloud blocks easy straight-up shots -> bank around walls/bumpers for BIG points!
-            st.bumpers = [
-              { x: 180, y: 245, baseX: 180, r: 28, amp: st.idx >= 3 ? 28 : 0, spd: 0.022, ph: 0.5, flash: 0, guard: true },
-              { x: 58,  y: 318, baseX: 58,  r: 20, amp: 0, spd: 0, ph: 0, flash: 0, guard: false },
-              { x: 302, y: 318, baseX: 302, r: 20, amp: 0, spd: 0, ph: 2, flash: 0, guard: false }
-            ];
+            // STAGE 5: よこ風＆かんらん車（円軌道3連的 + 横風カーブ帯）
+            st.stageTitle = 'STAGE 5　🍃 よこ風＆かんらん車';
+            st.targets = opts3.map((w, i) => {
+              const ang0 = i * ((Math.PI * 2) / 3) - Math.PI / 2;
+              const cx = 180, cy = 122, or = 64;
+              return makeTarget(w, {
+                x: cx + Math.cos(ang0) * or,
+                y: cy + Math.sin(ang0) * or,
+                ph: i * 2.0,
+                orbit: { cx, cy, r: or, spd: 0.017, ang0 }
+              });
+            });
+            const windDir = Math.random() < 0.5 ? 1 : -1;
+            st.windZone = { y1: 232, y2: 336, dir: windDir, accel: windDir * 0.42 };
             st.stars = [
-              { x: 46,  y: 185, r: 14, got: false, ph: 0 },
-              { x: 314, y: 185, r: 14, got: false, ph: 1.8 }
+              { x: windDir > 0 ? 286 : 74, y: 284, r: 14, got: false, ph: 0 },
+              { x: 180, y: 122, r: 14, got: false, ph: 1.7 }
             ];
+            $('stroll-game-feedback').textContent = windDir > 0
+              ? '🍃 右むきの横風でカーブするよ！点線ガイドを見ながら観覧車の的を狙おう！'
+              : '🍃 左むきの横風でカーブするよ！点線ガイドを見ながら観覧車の的を狙おう！';
           }
-
-          $('stroll-game-feedback').textContent = moving
-            ? '☁️ 中央のじゃま雲をよけて、カベ＆雲バンパー反射で裏から狙おう！'
-            : '✨ 反射1回で×1.5、2回で×2.0、3回で×3.0！星も通ると＋30点！';
+          st.stageBannerT = 95;
+          if ($('stroll-game-title')) $('stroll-game-title').textContent = st.stageTitle || '🎯 ひっぱり反射ショット！';
 
           if (shouldSpeak && typeof speakEnglish === 'function') speakEnglish(item.base);
         }
@@ -27956,10 +28080,15 @@
         if ($('btn-stroll-spice-charge')) {
           $('btn-stroll-spice-charge').onclick = () => {
             const st = strollGameState;
-            if (!st || st.finished || st.locked) return;
+            if (!st || st.finished || st.locked || st.spiceCharged || st.ball.state !== 'ready') return;
             st.spiceCharged = true;
             st.ball.r = 25;
-            if ($('btn-stroll-spice-charge')) $('btn-stroll-spice-charge').textContent = '🔥 Charged!';
+            const spBtn = $('btn-stroll-spice-charge');
+            if (spBtn) {
+              spBtn.textContent = '🔥 Charged!';
+              spBtn.disabled = true;
+              spBtn.classList.add('opacity-65');
+            }
             if (typeof playFarmSfx === 'function') playFarmSfx('pot_drop');
             if (st.currentEn && typeof speakEnglish === 'function') speakEnglish(st.currentEn);
             spawnRing(st.ball.x, st.ball.y, 58, '#f97316');
@@ -27977,11 +28106,33 @@
           };
         };
 
+        function resetBallToReady(msg) {
+          const st = strollGameState;
+          if (!st) return;
+          const b = st.ball;
+          b.x = LAUNCH_X; b.y = LAUNCH_Y;
+          b.vx = 0; b.vy = 0;
+          b.state = 'ready';
+          b.bounces = 0;
+          b.trail = [];
+          b.warpCd = 0;
+          b.flightTicks = 0;
+          if (msg && $('stroll-game-feedback')) $('stroll-game-feedback').textContent = msg;
+        }
+
         canvas.onpointerdown = (ev) => {
           const st = strollGameState;
-          if (!st || st.finished || st.locked || st.ball.state !== 'ready') return;
+          if (!st || st.finished || st.locked) return;
           if (!$('stroll-guide-overlay').classList.contains('hidden')) return;
           ev.preventDefault();
+          // Quick tap-to-recall if ball has been bouncing around for > 1 second
+          if (st.ball.state === 'flying' && st.ball.flightTicks > 60) {
+            resetBallToReady('↩️ もういちど ねらってみよう！');
+            spawnRing(LAUNCH_X, LAUNCH_Y, 36, '#38bdf8');
+            if (typeof playSfx === 'function') playSfx('tap');
+            return;
+          }
+          if (st.ball.state !== 'ready') return;
           const pt = getCanvasPt(ev);
           st.pull = { active: true, pointerId: ev.pointerId, sx: pt.x, sy: pt.y, cx: pt.x, cy: pt.y };
           try { canvas.setPointerCapture(ev.pointerId); } catch (_) {}
@@ -28001,7 +28152,7 @@
           const dy = st.pull.sy - st.pull.cy;
           const dist = Math.hypot(dx, dy);
           if (dist < 18) return;
-          const maxPull = 115;
+          const maxPull = 96;
           const power = Math.min(dist, maxPull) / maxPull;
           const speed = 10.5 + power * 14.5; // Crisp lively speed for multi-bounces!
           st.ball.vx = (dx / dist) * speed;
@@ -28009,11 +28160,19 @@
           st.ball.state = 'flying';
           st.ball.bounces = 0;
           st.ball.trail = [];
+          st.ball.warpCd = 0;
+          st.ball.flightTicks = 0;
           spawnRing(LAUNCH_X, LAUNCH_Y, 44, st.spiceCharged ? '#fb923c' : '#38bdf8');
           playSlingSfx('launch');
         };
+        const cancelPull = (ev) => {
+          const st = strollGameState;
+          if (!st || !st.pull.active) return;
+          if (ev && ev.pointerId !== undefined && ev.pointerId !== st.pull.pointerId) return;
+          st.pull.active = false;
+        };
         canvas.onpointerup = releasePull;
-        canvas.onpointercancel = releasePull;
+        canvas.onpointercancel = cancelPull;
 
         function registerBounce(bx, by, color) {
           const st = strollGameState;
@@ -28032,6 +28191,47 @@
           }
         }
 
+        function collideCircleBar(px, py, vx, vy, br, bar) {
+          const abx = bar.x2 - bar.x1, aby = bar.y2 - bar.y1;
+          const abLen2 = abx * abx + aby * aby;
+          let t = abLen2 > 0.001 ? ((px - bar.x1) * abx + (py - bar.y1) * aby) / abLen2 : 0;
+          t = Math.max(0, Math.min(1, t));
+          const cx = bar.x1 + abx * t;
+          const cy = bar.y1 + aby * t;
+          const dx = px - cx, dy = py - cy;
+          const dist = Math.hypot(dx, dy);
+          const minDist = br + bar.r;
+          if (dist < minDist && dist > 0.001) {
+            const nx = dx / dist, ny = dy / dist;
+            const nxPos = cx + nx * (minDist + 1);
+            const nyPos = cy + ny * (minDist + 1);
+            const dot = vx * nx + vy * ny;
+            if (dot < 0) {
+              const kick = bar.kick || 1.02;
+              return {
+                hit: true,
+                x: nxPos, y: nyPos,
+                vx: (vx - 2 * dot * nx) * kick,
+                vy: (vy - 2 * dot * ny) * kick,
+                hx: cx + nx * bar.r, hy: cy + ny * bar.r
+              };
+            }
+            return { hit: false, pushed: true, x: nxPos, y: nyPos, vx, vy };
+          }
+          return null;
+        }
+
+        function roundRectPath(c, x, y, w, h, r) {
+          const rr = Math.min(r, w / 2, h / 2);
+          c.beginPath();
+          c.moveTo(x + rr, y);
+          c.arcTo(x + w, y, x + w, y + h, rr);
+          c.arcTo(x + w, y + h, x, y + h, rr);
+          c.arcTo(x, y + h, x, y, rr);
+          c.arcTo(x, y, x + w, y, rr);
+          c.closePath();
+        }
+
         function stepSling() {
           const st = strollGameState;
           if (!st || st.finished) { strollSlingRaf = null; return; }
@@ -28043,11 +28243,17 @@
             return;
           }
 
+          const guideOpen = $('stroll-guide-overlay') && !$('stroll-guide-overlay').classList.contains('hidden');
           st.tick += 1;
+          if (st.stageBannerT > 0 && !guideOpen) st.stageBannerT -= 1;
           if (st.shake > 0) st.shake = Math.max(0, st.shake - 0.85);
           if (st.wallFlash.l > 0) st.wallFlash.l -= 0.08;
           if (st.wallFlash.r > 0) st.wallFlash.r -= 0.08;
           if (st.wallFlash.t > 0) st.wallFlash.t -= 0.08;
+          if (st.warp) {
+            if (st.warp.flashIn > 0) st.warp.flashIn = Math.max(0, st.warp.flashIn - 0.07);
+            if (st.warp.flashOut > 0) st.warp.flashOut = Math.max(0, st.warp.flashOut - 0.07);
+          }
 
           bgClouds.forEach((c) => {
             c.x += c.spd;
@@ -28057,10 +28263,16 @@
           st.targets.forEach((tg, i) => {
             if (tg.wobble > 0) tg.wobble = Math.max(0, tg.wobble - 0.12);
             if (tg.hitState === 'idle') {
-              tg.y = tg.baseY + Math.sin(st.tick * 0.055 + i * 1.6) * 4.5;
-              if (tg.amp > 0) {
-                tg.x = tg.baseX + Math.sin(st.tick * tg.spd + tg.ph) * tg.amp;
-                tg.x = Math.max(tg.r + 14, Math.min(W - tg.r - 14, tg.x));
+              if (tg.orbit) {
+                const ang = tg.orbit.ang0 + st.tick * tg.orbit.spd;
+                tg.x = tg.orbit.cx + Math.cos(ang) * tg.orbit.r;
+                tg.y = tg.orbit.cy + Math.sin(ang) * tg.orbit.r;
+              } else {
+                tg.y = tg.baseY + Math.sin(st.tick * 0.055 + i * 1.6) * 4.5;
+                if (tg.amp > 0) {
+                  tg.x = tg.baseX + Math.sin(st.tick * tg.spd + tg.ph) * tg.amp;
+                  tg.x = Math.max(tg.r + 14, Math.min(W - tg.r - 14, tg.x));
+                }
               }
             }
           });
@@ -28070,15 +28282,62 @@
             if (bp.amp > 0) bp.x = bp.baseX + Math.sin(st.tick * bp.spd + bp.ph) * bp.amp;
           });
 
+          // Animate moving wooden gates (Stage 4) & decay bar flashes
+          const gateOpen = 0.5 + 0.5 * Math.sin(st.tick * 0.036);
+          const gateHalfGap = 18 + gateOpen * 68;
+          st.bars.forEach((bar) => {
+            if (bar.flash > 0) bar.flash = Math.max(0, bar.flash - 0.09);
+            if (bar.kind === 'gate') {
+              if (bar.side === 'L') bar.x2 = W / 2 - gateHalfGap;
+              else bar.x1 = W / 2 + gateHalfGap;
+            }
+          });
+
           const b = st.ball;
+          if (b.warpCd > 0) b.warpCd -= 1;
           if (b.state === 'flying' || b.state === 'bounced') {
+            if (b.state === 'flying') b.flightTicks = (b.flightTicks || 0) + 1;
             b.trail.push({ x: b.x, y: b.y, bounces: b.bounces });
             if (b.trail.length > 18) b.trail.shift();
 
-            // Sub-step physics (2 steps/frame) for rock-solid bumper & target collisions at high speeds
+            // Sub-step physics (2 steps/frame) for rock-solid bumper, bar, warp & target collisions
             for (let sub = 0; sub < 2; sub++) {
+              // Stage 5: Horizontal Wind Curve Band (capped at flightTicks < 210 so weak balls never drift forever)
+              if (st.windZone && b.state === 'flying' && b.flightTicks < 210 && b.y >= st.windZone.y1 && b.y <= st.windZone.y2) {
+                b.vx += st.windZone.accel * 0.5;
+                const spdW = Math.hypot(b.vx, b.vy);
+                if (spdW > 25) { b.vx = (b.vx / spdW) * 25; b.vy = (b.vy / spdW) * 25; }
+              }
+
               b.x += b.vx * 0.5;
               b.y += b.vy * 0.5;
+
+              // Stage 3: Blue-to-Yellow Warp Portal (preserves incoming velocity angle!)
+              if (st.warp && b.state === 'flying' && b.warpCd <= 0) {
+                const wp = st.warp;
+                if (Math.abs(b.x - wp.inX) <= wp.inHalfW && Math.abs(b.y - wp.inY) <= 18) {
+                  const relX = (b.x - wp.inX) * 0.35;
+                  spawnRing(b.x, b.y, 44, '#38bdf8');
+                  spawnParticles(b.x, b.y, ['#38bdf8', '#bae6fd', '#ffffff'], 10);
+                  b.x = wp.outX + relX;
+                  b.y = wp.outY;
+                  b.warpCd = 28;
+                  b.trail = [];
+                  wp.flashIn = 1.0;
+                  wp.flashOut = 1.0;
+                  playSlingSfx('warp');
+                  spawnRing(b.x, b.y, 48, '#fde047');
+                  spawnParticles(b.x, b.y, ['#fde047', '#f59e0b', '#ffffff'], 12);
+                  if (!wp.bonusGiven) {
+                    wp.bonusGiven = true;
+                    st.score += 50;
+                    if ($('stroll-game-score-tag')) $('stroll-game-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
+                    spawnPopup(b.x, b.y - 16, '🌀 ワープ +50!', '#fde047');
+                  } else {
+                    spawnPopup(b.x, b.y - 16, '🌀 ワープ!', '#38bdf8');
+                  }
+                }
+              }
 
               // Wall Reflections
               if (b.x - b.r < 10) { b.x = 10 + b.r; b.vx = Math.abs(b.vx) * 0.96; st.wallFlash.l = 1; if (b.state === 'flying') registerBounce(10, b.y); }
@@ -28086,7 +28345,30 @@
               if (b.y - b.r < 10) { b.y = 10 + b.r; b.vy = Math.abs(b.vy) * 0.96; st.wallFlash.t = 1; if (b.state === 'flying') registerBounce(b.x, 10); }
               if (b.y + b.r > H - 10) { b.y = H - 10 - b.r; b.vy = -Math.abs(b.vy) * 0.96; if (b.state === 'flying') registerBounce(b.x, H - 10); }
 
-              // Cloud Bumper Reflections (give a lively 1.04x kick so ricochets feel awesome!)
+              // Wooden Reflectors / Log Barrier / Moving Gates (with Stage 4 anti-pinch ejection)
+              let gateHitCount = 0;
+              for (const bar of st.bars) {
+                const hit = collideCircleBar(b.x, b.y, b.vx, b.vy, b.r, bar);
+                if (hit) {
+                  if (bar.kind === 'gate') gateHitCount += 1;
+                  b.x = hit.x; b.y = hit.y;
+                  if (hit.hit) {
+                    b.vx = hit.vx; b.vy = hit.vy;
+                    const spdNow = Math.hypot(b.vx, b.vy);
+                    if (spdNow > 24) { b.vx = (b.vx / spdNow) * 24; b.vy = (b.vy / spdNow) * 24; }
+                    bar.flash = 1.0;
+                    if (b.state === 'flying') registerBounce(hit.hx, hit.hy, '#fbbf24');
+                  }
+                }
+              }
+              if (gateHitCount >= 2) {
+                // Eject cleanly vertically if both closing gates touch the ball simultaneously
+                const dirY = b.y < 266 ? -1 : 1;
+                b.y = 266 + dirY * (b.r + 12);
+                b.vy = dirY * Math.max(7, Math.abs(b.vy));
+              }
+
+              // Mushroom & Cloud Bumper Reflections
               for (const bp of st.bumpers) {
                 const dxB = b.x - bp.x, dyB = b.y - bp.y;
                 const distB = Math.hypot(dxB, dyB);
@@ -28097,13 +28379,14 @@
                   b.y = bp.y + ny * (minDist + 1);
                   const dot = b.vx * nx + b.vy * ny;
                   if (dot < 0) {
-                    b.vx = (b.vx - 2 * dot * nx) * 1.04;
-                    b.vy = (b.vy - 2 * dot * ny) * 1.04;
-                    // Clamp max speed so it stays controllable
+                    const kick = bp.kick || 1.04;
+                    b.vx = (b.vx - 2 * dot * nx) * kick;
+                    b.vy = (b.vy - 2 * dot * ny) * kick;
                     const spdNow = Math.hypot(b.vx, b.vy);
-                    if (spdNow > 24) { b.vx = (b.vx / spdNow) * 24; b.vy = (b.vy / spdNow) * 24; }
+                    if (spdNow > 25) { b.vx = (b.vx / spdNow) * 25; b.vy = (b.vy / spdNow) * 25; }
                     bp.flash = 1.0;
-                    if (b.state === 'flying') registerBounce(bp.x + nx * bp.r, bp.y + ny * bp.r);
+                    if (bp.mushroom) playSlingSfx('mushroom');
+                    if (b.state === 'flying') registerBounce(bp.x + nx * bp.r, bp.y + ny * bp.r, bp.mushroom ? '#fb7185' : '#38bdf8');
                   }
                 }
               }
@@ -28190,9 +28473,9 @@
             b.vy *= 0.993;
             b.spin += Math.hypot(b.vx, b.vy) * 0.035;
 
-            if (b.state === 'flying' && Math.hypot(b.vx, b.vy) < 1.15) {
-              b.x = LAUNCH_X; b.y = LAUNCH_Y; b.vx = 0; b.vy = 0; b.state = 'ready'; b.bounces = 0; b.trail = [];
-              $('stroll-game-feedback').textContent = 'もうちょっと強く 引っ張ってみよう！';
+            if (b.state === 'flying' && (Math.hypot(b.vx, b.vy) < 1.15 || b.flightTicks > 300)) {
+              const timedOut = b.flightTicks > 300;
+              resetBallToReady(timedOut ? '🔄 もういちど ねらってみよう！' : 'もうちょっと強く 引っ張ってみよう！');
             }
           }
 
@@ -28303,6 +28586,182 @@
           drawRail(W - 8, 12, W - 8, H - 12, st.wallFlash.r);
           drawRail(12, 8, W - 12, 8, st.wallFlash.t);
 
+          // 2.5 Stage 5: Horizontal Wind Curve Band + Ferris Wheel Ring
+          if (st.windZone) {
+            const wz = st.windZone;
+            const wzH = wz.y2 - wz.y1;
+            ctx.save();
+            const wGrad = ctx.createLinearGradient(0, wz.y1, 0, wz.y2);
+            wGrad.addColorStop(0, 'rgba(56, 189, 248, 0.05)');
+            wGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.22)');
+            wGrad.addColorStop(1, 'rgba(56, 189, 248, 0.05)');
+            ctx.fillStyle = wGrad;
+            ctx.fillRect(12, wz.y1, W - 24, wzH);
+
+            ctx.strokeStyle = 'rgba(167, 243, 208, 0.55)';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([7, 7]);
+            ctx.beginPath();
+            ctx.moveTo(14, wz.y1); ctx.lineTo(W - 14, wz.y1);
+            ctx.moveTo(14, wz.y2); ctx.lineTo(W - 14, wz.y2);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Animated wind arrows & ribbons
+            for (let row = 0; row < 3; row++) {
+              const ry = wz.y1 + 22 + row * 30;
+              const shift = ((st.tick * 2.4 + row * 48) % 90);
+              for (let k = -1; k < 5; k++) {
+                const ax = wz.dir > 0 ? (k * 90 + shift) : (W - (k * 90 + shift));
+                if (ax < 18 || ax > W - 18) continue;
+                ctx.strokeStyle = 'rgba(236, 253, 245, 0.65)';
+                ctx.lineWidth = 2.4;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(ax - wz.dir * 16, ry);
+                ctx.lineTo(ax + wz.dir * 8, ry);
+                ctx.moveTo(ax + wz.dir * 2, ry - 5);
+                ctx.lineTo(ax + wz.dir * 9, ry);
+                ctx.lineTo(ax + wz.dir * 2, ry + 5);
+                ctx.stroke();
+              }
+            }
+
+            // Wind direction pill badge
+            ctx.fillStyle = 'rgba(6, 78, 59, 0.72)';
+            roundRectPath(ctx, W / 2 - 58, wz.y1 + 4, 116, 20, 10);
+            ctx.fill();
+            ctx.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#a7f3d0';
+            ctx.fillText(wz.dir > 0 ? '🍃 よこ風 ━━▶' : '◀━━ よこ風 🍃', W / 2, wz.y1 + 14.5);
+            ctx.restore();
+          }
+
+          if (st.targets.length > 0 && st.targets[0].orbit) {
+            const ob = st.targets[0].orbit;
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.38)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([6, 6]);
+            ctx.beginPath(); ctx.arc(ob.cx, ob.cy, ob.r, 0, Math.PI * 2); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.lineWidth = 2;
+            st.targets.forEach((tg) => {
+              if (tg.hitState === 'correct') return;
+              ctx.beginPath(); ctx.moveTo(ob.cx, ob.cy); ctx.lineTo(tg.x, tg.y); ctx.stroke();
+            });
+            ctx.fillStyle = '#fef08a';
+            ctx.strokeStyle = '#b45309';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.arc(ob.cx, ob.cy, 8, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
+
+          // 2.6 Stage 3: Blue Entrance -> Yellow Exit Warp Portals
+          if (st.warp) {
+            const wp = st.warp;
+            const drawPortal = (px, py, hw, mainCol, rimCol, label, flash, spinDir) => {
+              ctx.save();
+              ctx.translate(px, py);
+              const sc = 1 + flash * 0.2;
+              ctx.scale(sc, sc);
+              ctx.shadowColor = mainCol;
+              ctx.shadowBlur = 14 + flash * 12;
+              const pGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, hw);
+              pGrad.addColorStop(0, '#ffffff');
+              pGrad.addColorStop(0.45, mainCol);
+              pGrad.addColorStop(1, 'rgba(15, 23, 42, 0.15)');
+              ctx.fillStyle = pGrad;
+              ctx.strokeStyle = rimCol;
+              ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.ellipse(0, 0, hw, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
+
+              // Swirling dashed inner ring
+              ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+              ctx.lineWidth = 2;
+              ctx.setLineDash([8, 6]);
+              ctx.lineDashOffset = -st.tick * 1.4 * spinDir;
+              ctx.beginPath(); ctx.ellipse(0, 0, hw * 0.72, 9, 0, 0, Math.PI * 2); ctx.stroke();
+              ctx.setLineDash([]);
+
+              ctx.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(15, 23, 42, 0.78)';
+              ctx.strokeText(label, 0, 0);
+              ctx.fillStyle = '#ffffff';
+              ctx.fillText(label, 0, 0);
+              ctx.restore();
+            };
+            // Subtle animated energy stream showing Blue -> Yellow warp link
+            ctx.save();
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([6, 8]);
+            ctx.lineDashOffset = st.tick * 1.1;
+            ctx.beginPath();
+            ctx.moveTo(wp.inX, wp.inY - 16);
+            ctx.lineTo(wp.outX, wp.outY + 16);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+
+            drawPortal(wp.inX, wp.inY, wp.inHalfW, '#0ea5e9', '#bae6fd', '🌀 いりぐち', wp.flashIn, 1);
+            drawPortal(wp.outX, wp.outY, 44, '#f59e0b', '#fef08a', '✨ でぐち', wp.flashOut, -1);
+          }
+
+          // 2.7 Wooden Reflector Boards / Log Barrier / Moving Gates
+          st.bars.forEach((bar) => {
+            ctx.save();
+            const len = Math.hypot(bar.x2 - bar.x1, bar.y2 - bar.y1);
+            if (len < 2) { ctx.restore(); return; }
+            const ang = Math.atan2(bar.y2 - bar.y1, bar.x2 - bar.x1);
+            ctx.translate((bar.x1 + bar.x2) / 2, (bar.y1 + bar.y2) / 2);
+            ctx.rotate(ang);
+            ctx.shadowColor = bar.flash > 0 ? 'rgba(253, 224, 71, 0.95)' : 'rgba(15, 23, 42, 0.32)';
+            ctx.shadowBlur = bar.flash > 0 ? 16 : 6;
+
+            const h = bar.r * 2;
+            const wGrad = ctx.createLinearGradient(0, -bar.r, 0, bar.r);
+            if (bar.kind === 'board') {
+              wGrad.addColorStop(0, bar.flash > 0 ? '#fef08a' : '#fde68a');
+              wGrad.addColorStop(0.5, '#d97706');
+              wGrad.addColorStop(1, '#78350f');
+            } else if (bar.kind === 'gate') {
+              wGrad.addColorStop(0, bar.flash > 0 ? '#fef08a' : '#fcd34d');
+              wGrad.addColorStop(0.5, '#b45309');
+              wGrad.addColorStop(1, '#451a03');
+            } else {
+              wGrad.addColorStop(0, bar.flash > 0 ? '#fef08a' : '#d6a46c');
+              wGrad.addColorStop(0.5, '#92400e');
+              wGrad.addColorStop(1, '#451a03');
+            }
+            ctx.fillStyle = wGrad;
+            ctx.strokeStyle = bar.flash > 0 ? '#ffffff' : '#fef3c7';
+            ctx.lineWidth = 2.5;
+            roundRectPath(ctx, -len / 2 - bar.r, -bar.r, len + h, h, bar.r);
+            ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            // Wood grain highlight
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(-len / 2 + 4, -bar.r * 0.35);
+            ctx.lineTo(len / 2 - 4, -bar.r * 0.35);
+            ctx.stroke();
+
+            // End-cap bolts / rings
+            ctx.fillStyle = '#fef3c7';
+            ctx.beginPath(); ctx.arc(-len / 2, 0, 3.2, 0, Math.PI * 2); ctx.arc(len / 2, 0, 3.2, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          });
+
           // 3. Bonus Route Stars (+30 pts)
           st.stars.forEach((sr) => {
             if (sr.got) return;
@@ -28320,40 +28779,67 @@
             ctx.restore();
           });
 
-          // 4. Bouncy Cloud Bumpers (Side bumpers + Q3-Q5 Center Guard Cloud!)
+          // 4. Bouncy Mushroom & Cloud Bumpers
           st.bumpers.forEach((bp) => {
             ctx.save();
-            const sc = 1 + bp.flash * 0.22;
+            const sc = 1 + bp.flash * 0.24;
             ctx.translate(bp.x, bp.y);
             ctx.scale(sc, sc);
-            ctx.shadowColor = bp.flash > 0 ? 'rgba(253, 224, 71, 0.95)' : (bp.guard ? 'rgba(56, 189, 248, 0.55)' : 'rgba(255,255,255,0.6)');
-            ctx.shadowBlur = bp.flash > 0 ? 18 : 10;
+            if (bp.mushroom) {
+              ctx.shadowColor = bp.flash > 0 ? 'rgba(253, 224, 71, 0.95)' : 'rgba(244, 63, 94, 0.55)';
+              ctx.shadowBlur = bp.flash > 0 ? 18 : 10;
+              const mGrad = ctx.createRadialGradient(-6, -7, 3, 0, 0, bp.r);
+              mGrad.addColorStop(0, '#fda4af');
+              mGrad.addColorStop(0.55, '#ef4444');
+              mGrad.addColorStop(1, '#991b1b');
+              ctx.fillStyle = mGrad;
+              ctx.strokeStyle = bp.flash > 0 ? '#fde047' : '#fff1f2';
+              ctx.lineWidth = 3;
+              ctx.beginPath(); ctx.arc(0, 0, bp.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
 
-            const cGrad = ctx.createRadialGradient(-5, -6, 3, 0, 0, bp.r);
-            cGrad.addColorStop(0, '#ffffff');
-            cGrad.addColorStop(1, bp.guard ? '#bae6fd' : '#e0f2fe');
-            ctx.fillStyle = cGrad;
-            ctx.strokeStyle = bp.flash > 0 ? '#fde047' : (bp.guard ? '#0284c7' : '#38bdf8');
-            ctx.lineWidth = 3;
+              // Cute white mushroom spots
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+              [[-8, -7, 4.5], [8, -5, 4], [0, 8, 4.2], [-9, 6, 3], [9, 7, 3.2]].forEach(([sx, sy, sr]) => {
+                ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+              });
+              ctx.font = '900 10px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#fef08a';
+              ctx.strokeStyle = 'rgba(127, 29, 29, 0.85)';
+              ctx.lineWidth = 2.5;
+              ctx.strokeText('🍄', 0, 1);
+              ctx.fillText('🍄', 0, 1);
+            } else {
+              ctx.shadowColor = bp.flash > 0 ? 'rgba(253, 224, 71, 0.95)' : (bp.guard ? 'rgba(56, 189, 248, 0.55)' : 'rgba(255,255,255,0.6)');
+              ctx.shadowBlur = bp.flash > 0 ? 18 : 10;
 
-            // Fluffy cloud silhouette around physics circle
-            ctx.beginPath();
-            ctx.arc(0, 0, bp.r, 0, Math.PI * 2);
-            ctx.fill(); ctx.stroke();
-            ctx.shadowBlur = 0;
+              const cGrad = ctx.createRadialGradient(-5, -6, 3, 0, 0, bp.r);
+              cGrad.addColorStop(0, '#ffffff');
+              cGrad.addColorStop(1, bp.guard ? '#bae6fd' : '#e0f2fe');
+              ctx.fillStyle = cGrad;
+              ctx.strokeStyle = bp.flash > 0 ? '#fde047' : (bp.guard ? '#0284c7' : '#38bdf8');
+              ctx.lineWidth = 3;
 
-            ctx.fillStyle = 'rgba(255,255,255,0.85)';
-            ctx.beginPath();
-            ctx.arc(-bp.r * 0.48, 2, bp.r * 0.46, 0, Math.PI * 2);
-            ctx.arc(bp.r * 0.48, 2, bp.r * 0.46, 0, Math.PI * 2);
-            ctx.arc(0, -bp.r * 0.35, bp.r * 0.52, 0, Math.PI * 2);
-            ctx.fill();
+              ctx.beginPath();
+              ctx.arc(0, 0, bp.r, 0, Math.PI * 2);
+              ctx.fill(); ctx.stroke();
+              ctx.shadowBlur = 0;
 
-            ctx.font = '900 11px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillStyle = bp.guard ? '#0369a1' : '#0284c7';
-            ctx.fillText(bp.guard ? '☁️ 反射' : '☁️', 0, 1);
+              ctx.fillStyle = 'rgba(255,255,255,0.85)';
+              ctx.beginPath();
+              ctx.arc(-bp.r * 0.48, 2, bp.r * 0.46, 0, Math.PI * 2);
+              ctx.arc(bp.r * 0.48, 2, bp.r * 0.46, 0, Math.PI * 2);
+              ctx.arc(0, -bp.r * 0.35, bp.r * 0.52, 0, Math.PI * 2);
+              ctx.fill();
+
+              ctx.font = '900 11px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = bp.guard ? '#0369a1' : '#0284c7';
+              ctx.fillText(bp.guard ? '☁️ 反射' : '☁️', 0, 1);
+            }
             ctx.restore();
           });
 
@@ -28404,14 +28890,16 @@
               drawStar(Math.cos(sa) * (tg.r + 5), Math.sin(sa) * (tg.r + 5), 5.5);
             }
 
-            ctx.font = '900 14.5px "Hiragino Maru Gothic ProN", sans-serif';
+            const fSize = tg.word.length >= 8 ? 11.5 : (tg.word.length >= 6 ? 13 : 15);
+            const maxW = tg.r * 1.78;
+            ctx.font = `900 ${fSize}px "Hiragino Maru Gothic ProN", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.lineWidth = 3.5;
             ctx.strokeStyle = 'rgba(15, 23, 42, 0.65)';
-            ctx.strokeText(tg.word, 0, 1);
+            ctx.strokeText(tg.word, 0, 1, maxW);
             ctx.fillStyle = textCol;
-            ctx.fillText(tg.word, 0, 1);
+            ctx.fillText(tg.word, 0, 1, maxW);
 
             if (tg.hitState === 'wrong') {
               ctx.font = '900 15px sans-serif'; ctx.fillStyle = '#ffffff';
@@ -28436,27 +28924,64 @@
             const dx = st.pull.sx - st.pull.cx;
             const dy = st.pull.sy - st.pull.cy;
             const dist = Math.hypot(dx, dy);
-            const clamped = Math.min(dist, 115);
-            pullPower = clamped / 115;
+            const clamped = Math.min(dist, 96);
+            pullPower = clamped / 96;
             if (dist > 4) {
-              drawBallX = LAUNCH_X - (dx / dist) * Math.min(clamped * 0.42, 42);
-              drawBallY = LAUNCH_Y - (dy / dist) * Math.min(clamped * 0.42, 42);
+              drawBallX = LAUNCH_X - (dx / dist) * Math.min(clamped * 0.44, 42);
+              drawBallY = LAUNCH_Y - (dy / dist) * Math.min(clamped * 0.44, 42);
             }
-            // ② Show dotted guide up to & just past the 1st bounce (wall OR cloud bumper); hide 2nd+ bounce!
+            if (dist < 18) {
+              ctx.save();
+              ctx.font = '900 11px "Hiragino Maru Gothic ProN", sans-serif';
+              ctx.textAlign = 'center';
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = 'rgba(15, 23, 42, 0.8)';
+              ctx.strokeText('✕ はなすとキャンセル', LAUNCH_X, LAUNCH_Y - 36);
+              ctx.fillStyle = '#e2e8f0';
+              ctx.fillText('✕ はなすとキャンセル', LAUNCH_X, LAUNCH_Y - 36);
+              ctx.restore();
+            }
+            // ② Show dotted guide through 1st bounce (wall/bar/bumper), Stage 5 wind curve & Stage 3 warp!
             if (dist >= 18) {
+              const simSpeed = 10.5 + pullPower * 14.5;
               let px = LAUNCH_X, py = LAUNCH_Y;
-              let vx = (dx / dist) * 14, vy = (dy / dist) * 14;
+              let vx = (dx / dist) * simSpeed, vy = (dy / dist) * simSpeed;
               let simBounces = 0;
-              let postBounceSteps = 0;
+              let postBounceDots = 0;
+              let simWarped = false;
+              let distAcc = 0;
+              let dotsDrawn = 0;
               const maxPostBounce = 7;
-              const maxTotalDots = Math.floor(14 + pullPower * 12);
-              for (let d = 1; d <= maxTotalDots; d++) {
-                // Sub-step 2x for crisp bumper prediction
+              const maxTotalDots = Math.floor(18 + pullPower * 12);
+              for (let step = 0; step < 84 && dotsDrawn < maxTotalDots; step++) {
+                const prevX = px, prevY = py;
                 for (let s = 0; s < 2; s++) {
+                  if (st.windZone && py >= st.windZone.y1 && py <= st.windZone.y2) {
+                    vx += st.windZone.accel * 0.5;
+                    const spdW = Math.hypot(vx, vy);
+                    if (spdW > 25) { vx = (vx / spdW) * 25; vy = (vy / spdW) * 25; }
+                  }
                   px += vx * 0.5; py += vy * 0.5;
-                  if (px - b.r < 10) { px = 10 + b.r; vx = Math.abs(vx); simBounces += 1; }
-                  else if (px + b.r > W - 10) { px = W - 10 - b.r; vx = -Math.abs(vx); simBounces += 1; }
-                  if (py - b.r < 10) { py = 10 + b.r; vy = Math.abs(vy); simBounces += 1; }
+                  if (st.warp && !simWarped) {
+                    const wp = st.warp;
+                    if (Math.abs(px - wp.inX) <= wp.inHalfW && Math.abs(py - wp.inY) <= 18) {
+                      const relX = (px - wp.inX) * 0.35;
+                      px = wp.outX + relX;
+                      py = wp.outY;
+                      simWarped = true;
+                      distAcc = 15;
+                    }
+                  }
+                  if (px - b.r < 10) { px = 10 + b.r; vx = Math.abs(vx) * 0.96; simBounces += 1; }
+                  else if (px + b.r > W - 10) { px = W - 10 - b.r; vx = -Math.abs(vx) * 0.96; simBounces += 1; }
+                  if (py - b.r < 10) { py = 10 + b.r; vy = Math.abs(vy) * 0.96; simBounces += 1; }
+                  for (const bar of st.bars) {
+                    const hit = collideCircleBar(px, py, vx, vy, b.r, bar);
+                    if (hit) {
+                      px = hit.x; py = hit.y;
+                      if (hit.hit) { vx = hit.vx; vy = hit.vy; simBounces += 1; }
+                    }
+                  }
                   for (const bp of st.bumpers) {
                     const dxB = px - bp.x, dyB = py - bp.y;
                     const dB = Math.hypot(dxB, dyB);
@@ -28465,18 +28990,29 @@
                       px = bp.x + nx * (b.r + bp.r + 1);
                       py = bp.y + ny * (b.r + bp.r + 1);
                       const dot = vx * nx + vy * ny;
-                      if (dot < 0) { vx -= 2 * dot * nx; vy -= 2 * dot * ny; simBounces += 1; }
+                      if (dot < 0) {
+                        const kick = bp.kick || 1.04;
+                        vx = (vx - 2 * dot * nx) * kick;
+                        vy = (vy - 2 * dot * ny) * kick;
+                        simBounces += 1;
+                      }
                     }
                   }
                 }
-                if (simBounces >= 2) break; // Hide 2nd+ bounce so big combos stay thrilling!
-                if (simBounces === 1) {
-                  postBounceSteps += 1;
-                  if (postBounceSteps > maxPostBounce) break;
+                vx *= 0.993; vy *= 0.993;
+                if (simBounces >= 2) break;
+                distAcc += Math.hypot(px - prevX, py - prevY);
+                if (distAcc >= 16) {
+                  distAcc = 0;
+                  dotsDrawn += 1;
+                  if (simBounces === 1) {
+                    postBounceDots += 1;
+                    if (postBounceDots > maxPostBounce) break;
+                  }
+                  ctx.fillStyle = simBounces === 1 ? '#fde047' : (simWarped ? '#fbbf24' : (pullPower > 0.78 ? '#fb7185' : '#38bdf8'));
+                  ctx.globalAlpha = simBounces === 1 ? Math.max(0.2, 1 - postBounceDots / (maxPostBounce + 1)) : 0.88;
+                  ctx.beginPath(); ctx.arc(px, py, simBounces === 1 || simWarped ? 4.4 : 4.0, 0, Math.PI * 2); ctx.fill();
                 }
-                ctx.fillStyle = simBounces === 1 ? '#fde047' : (pullPower > 0.78 ? '#fb7185' : '#38bdf8');
-                ctx.globalAlpha = simBounces === 1 ? Math.max(0.2, 1 - postBounceSteps / (maxPostBounce + 1)) : 0.88;
-                ctx.beginPath(); ctx.arc(px, py, simBounces === 1 ? 4.4 : 4.0, 0, Math.PI * 2); ctx.fill();
               }
               ctx.globalAlpha = 1;
             }
@@ -28486,7 +29022,7 @@
             ctx.fillStyle = '#78350f';
             ctx.strokeStyle = '#fde68a';
             ctx.lineWidth = 2;
-            ctx.beginPath(); ctx.roundRect(pt.x - 5, pt.y, 10, 32, 4); ctx.fill(); ctx.stroke();
+            roundRectPath(ctx, pt.x - 5, pt.y, 10, 32, 4); ctx.fill(); ctx.stroke();
           });
 
           if (b.state === 'ready') {
@@ -28606,6 +29142,47 @@
             ctx.fillText(p.text, p.x, p.y);
           });
           ctx.globalAlpha = 1;
+
+          // 9.5 Quick Tap-to-Recall Hint during long flights
+          if (b.state === 'flying' && b.flightTicks > 75 && !st.locked) {
+            ctx.save();
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+            ctx.strokeStyle = 'rgba(125, 211, 252, 0.7)';
+            ctx.lineWidth = 1.5;
+            roundRectPath(ctx, W / 2 - 86, H - 36, 172, 24, 12);
+            ctx.fill(); ctx.stroke();
+            ctx.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#e0f2fe';
+            ctx.fillText('👆 タップで すぐ もどす', W / 2, H - 24);
+            ctx.restore();
+          }
+
+          // 10. Brief Stage Title Banner at the start of each round
+          if (st.stageBannerT > 0 && st.stageTitle) {
+            const alpha = st.stageBannerT > 80
+              ? (95 - st.stageBannerT) / 15
+              : (st.stageBannerT < 20 ? st.stageBannerT / 20 : 1);
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+            const bw = 264, bh = 36, bx = (W - bw) / 2, by = 176;
+            ctx.shadowColor = 'rgba(15, 23, 42, 0.35)';
+            ctx.shadowBlur = 12;
+            ctx.fillStyle = 'rgba(15, 23, 42, 0.82)';
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.5;
+            roundRectPath(ctx, bx, by, bw, bh, 18);
+            ctx.fill(); ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.font = '900 13.5px "Hiragino Maru Gothic ProN", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#fef08a';
+            ctx.fillText(st.stageTitle, W / 2, by + bh / 2 + 0.5);
+            ctx.restore();
+          }
+
           ctx.restore();
         }
 
@@ -31697,8 +32274,8 @@
         if (slideResultHideTimer) { clearTimeout(slideResultHideTimer); slideResultHideTimer = null; }
         if (slideResultCountRaf) { cancelAnimationFrame(slideResultCountRaf); slideResultCountRaf = null; }
         slidePendingResultOpts = null;
-        const card = document.getElementById('f25-slide-result-card');
-        if (card) card.classList.add('hidden');
+        const ov = document.getElementById('f25-slide-result-overlay');
+        if (ov) ov.classList.add('hidden');
         const conf = document.getElementById('f25-confetti-layer');
         if (conf) { conf.classList.add('hidden'); conf.innerHTML = ''; }
       }
@@ -31813,7 +32390,8 @@
           };
         }
 
-        card.classList.remove('hidden');
+        const ov = document.getElementById('f25-slide-result-overlay');
+        if (ov) ov.classList.remove('hidden');
         card.style.animation = 'none';
         void card.offsetWidth;
         card.style.animation = '';
