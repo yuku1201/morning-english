@@ -20628,7 +20628,7 @@
             const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
             myListEl.innerHTML = myTop5.map((d, idx) => {
               const distStr = Number(d).toFixed(1) + 'm';
-              const badge = d >= 35 ? '👑' : (d >= 28 ? '🌈' : (d >= 20 ? '☁️' : (d >= 12 ? '🍂' : '🌾')));
+              const badge = d >= 40 ? '🌊' : (d >= 35 ? '👑' : (d >= 28 ? '🌈' : (d >= 20 ? '☁️' : (d >= 12 ? '🍂' : '🌾'))));
               const rowCls = idx === 0
                 ? 'bg-[#FFF7DC] border-[#E0A83E] text-[#6B3E0E]'
                 : 'bg-[#FFFDF6] border-[#E3C89B] text-[#5C3A21]';
@@ -30734,8 +30734,9 @@
       const SLIDE_TAKEOFF_T = 0.985;
       const SLIDE_RUNWAY_Z = -10.5;
       const SLIDE_LAUNCH_X = slideEndPt.x;
-      const SLIDE_RUNWAY_LEN = 32.0; // Maps cleanly to 0m..40m across open flat meadow (x = -20.5 .. +11.5)!
+      const SLIDE_RUNWAY_LEN = 36.5; // 0m..40m spans right up to the west riverbank (x = -20.5 .. +16.0); 40m+ K-point plunges into the river (x ~ 19.0)!
       const SLIDE_MAX_DIST_M = 40.0;
+      const SLIDE_KPOINT_M = 40.0;
       const slideSamplePts = mountainSlideCurve.getPoints(110);
       function isNearMountainSlide(x, z, pad = 6.8) {
         for (let si = 0; si < slideSamplePts.length; si += 2) {
@@ -30750,6 +30751,37 @@
       const slideRecordBoardGroup = new THREE.Group();
       const slideRecBoardX = -27.6;
       const slideRecBoardZ = -78.45;
+      let slideWindsockPivot = null;
+      const slideWindState = { bonusM: 1.4, kind: 'tailwind' };
+      function rollSlideWind() {
+        const r = Math.random();
+        let b;
+        if (r < 0.45) {
+          // Tailwind (+0.8m .. +2.8m) — exciting chance to beat Earth or reach the River!
+          b = 0.8 + Math.random() * 2.0;
+        } else if (r < 0.72) {
+          // Calm (-0.5m .. +0.6m)
+          b = -0.5 + Math.random() * 1.1;
+        } else {
+          // Headwind (-1.8m .. -0.8m)
+          b = -1.8 + Math.random() * 1.0;
+        }
+        slideWindState.bonusM = Math.round(b * 10) / 10;
+        slideWindState.kind = slideWindState.bonusM >= 0.8 ? 'tailwind' : (slideWindState.bonusM <= -0.8 ? 'headwind' : 'calm');
+      }
+      rollSlideWind();
+      function getSlideWindStartToast() {
+        const b = slideWindState.bonusM;
+        if (slideWindState.kind === 'tailwind') return `🍃 Tailwind! 追い風 +${b.toFixed(1)}m！大ジャンプのチャンス！`;
+        if (slideWindState.kind === 'headwind') return `💨 Headwind! 向かい風 ${b.toFixed(1)}m！踏切線をねらえ！`;
+        return '🌤️ Calm wind! まるたすべり台スタート！ビューン！';
+      }
+      function getSlideWindButtonText() {
+        const b = slideWindState.bonusM;
+        if (slideWindState.kind === 'tailwind') return `🛝 Slide! 🍃追い風 +${b.toFixed(1)}m`;
+        if (slideWindState.kind === 'headwind') return `🛝 Slide! 💨向かい風 ${b.toFixed(1)}m`;
+        return '🛝 Slide Down! (まるたすべりだい)';
+      }
       const slideRecBoardRotY = 0.42;
       function isPlayerBehindSlideRecordBoard() {
         const dx = player.x - slideRecBoardX;
@@ -30762,8 +30794,82 @@
       let slideWindNodes = null;
       const slideSpeedLinesEl = document.getElementById('f25-slide-speedlines');
 
+      let nextSlideLogTickAt = 0;
+      function playSlideLogTick(speedNorm) {
+        if (!soundOn || !appState.sfxEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'triangle';
+          const baseF = 210 + speedNorm * 165 + (Math.random() - 0.5) * 28;
+          osc.frequency.setValueAtTime(baseF, now);
+          osc.frequency.exponentialRampToValueAtTime(baseF * 1.45, now + 0.032);
+          g.gain.setValueAtTime(0.0001, now);
+          g.gain.linearRampToValueAtTime(0.042 + speedNorm * 0.028, now + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } catch (e) {}
+      }
+      function playSlideLaunchWhoosh() {
+        if (!soundOn || !appState.sfxEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.exponentialRampToValueAtTime(980, now + 0.24);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.11, now + 0.04);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.30);
+        } catch (e) {}
+      }
+      function playRiverSplashSfx() {
+        if (!soundOn || !appState.sfxEnabled || !audioCtx) return;
+        try {
+          const now = audioCtx.currentTime;
+          // 1) Juicy water plunge "BLOOP!"
+          const osc = audioCtx.createOscillator();
+          const og = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(88, now + 0.22);
+          og.gain.setValueAtTime(0.18, now);
+          og.gain.exponentialRampToValueAtTime(0.0001, now + 0.26);
+          osc.connect(og); og.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 0.28);
+          // 2) Big sparkling "ZABUUUN!" water spray noise
+          const sr = audioCtx.sampleRate || 44100;
+          const len = Math.floor(sr * 0.65);
+          const buf = audioCtx.createBuffer(1, len, sr);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1);
+          const src = audioCtx.createBufferSource();
+          src.buffer = buf;
+          const flt = audioCtx.createBiquadFilter();
+          flt.type = 'bandpass';
+          flt.frequency.setValueAtTime(1600, now);
+          flt.frequency.exponentialRampToValueAtTime(380, now + 0.60);
+          flt.Q.setValueAtTime(0.9, now);
+          const ng = audioCtx.createGain();
+          ng.gain.setValueAtTime(0.001, now);
+          ng.gain.linearRampToValueAtTime(0.24, now + 0.03);
+          ng.gain.exponentialRampToValueAtTime(0.0001, now + 0.62);
+          src.connect(flt); flt.connect(ng); ng.connect(audioCtx.destination);
+          src.start(now); src.stop(now + 0.64);
+        } catch (e) {}
+      }
       function startSlideWindAudio() {
         stopSlideWindAudio();
+        nextSlideLogTickAt = performance.now() + 90;
         try {
           if (!soundOn || !appState.sfxEnabled) return;
           if (!audioCtx) return;
@@ -30772,30 +30878,45 @@
           const len = sr * 2;
           const buf = audioCtx.createBuffer(1, len, sr);
           const data = buf.getChannelData(0);
-          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.45;
+          for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * 0.55;
           const src = audioCtx.createBufferSource();
           src.buffer = buf;
           src.loop = true;
+          // Crisp high alpine air-rush layer
           const flt = audioCtx.createBiquadFilter();
           flt.type = 'bandpass';
-          flt.frequency.setValueAtTime(420, audioCtx.currentTime);
-          flt.Q.setValueAtTime(1.6, audioCtx.currentTime);
+          flt.frequency.setValueAtTime(520, audioCtx.currentTime);
+          flt.Q.setValueAtTime(1.25, audioCtx.currentTime);
           const gain = audioCtx.createGain();
           gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-          gain.gain.linearRampToValueAtTime(0.085, audioCtx.currentTime + 0.35);
-          src.connect(flt);
-          flt.connect(gain);
-          gain.connect(audioCtx.destination);
+          gain.gain.linearRampToValueAtTime(0.11, audioCtx.currentTime + 0.25);
+          src.connect(flt); flt.connect(gain); gain.connect(audioCtx.destination);
+          // Warm low-speed whoosh body layer
+          const lowFlt = audioCtx.createBiquadFilter();
+          lowFlt.type = 'lowpass';
+          lowFlt.frequency.setValueAtTime(260, audioCtx.currentTime);
+          const lowGain = audioCtx.createGain();
+          lowGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          lowGain.gain.linearRampToValueAtTime(0.075, audioCtx.currentTime + 0.25);
+          src.connect(lowFlt); lowFlt.connect(lowGain); lowGain.connect(audioCtx.destination);
           src.start();
-          slideWindNodes = { src, flt, gain };
+          slideWindNodes = { src, flt, gain, lowFlt, lowGain };
         } catch (e) { slideWindNodes = null; }
       }
       function updateSlideWindAudio(speedNorm) {
+        const clamped = Math.max(0, Math.min(1.5, speedNorm));
+        const nowMs = performance.now();
+        if (nowMs >= nextSlideLogTickAt) {
+          playSlideLogTick(Math.min(1, clamped));
+          nextSlideLogTickAt = nowMs + Math.max(48, 125 - clamped * 55);
+        }
         if (!slideWindNodes || !audioCtx) return;
         try {
           const now = audioCtx.currentTime;
-          slideWindNodes.flt.frequency.setTargetAtTime(360 + speedNorm * 680, now, 0.08);
-          slideWindNodes.gain.setTargetAtTime(0.035 + speedNorm * 0.095, now, 0.08);
+          slideWindNodes.flt.frequency.setTargetAtTime(480 + clamped * 920, now, 0.06);
+          slideWindNodes.gain.setTargetAtTime(0.055 + clamped * 0.105, now, 0.06);
+          if (slideWindNodes.lowFlt) slideWindNodes.lowFlt.frequency.setTargetAtTime(240 + clamped * 260, now, 0.06);
+          if (slideWindNodes.lowGain) slideWindNodes.lowGain.setTargetAtTime(0.045 + clamped * 0.055, now, 0.06);
         } catch (e) {}
       }
       const slideLeafGeo = new THREE.PlaneGeometry(0.32, 0.18);
@@ -30832,11 +30953,118 @@
         }
       }
 
+      function spawnRiverSplashBurst(cx, cy, cz) {
+        const dropGeo = new THREE.SphereGeometry(0.24, 7, 6);
+        const splashCols = [0xffffff, 0xe0f2fe, 0x7dd3fc, 0x38bdf8];
+        for (let i = 0; i < 36; i++) {
+          const ang = (i / 36) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+          const spd = 0.05 + Math.random() * 0.14;
+          const drop = new THREE.Mesh(
+            dropGeo,
+            new THREE.MeshBasicMaterial({
+              color: splashCols[i % splashCols.length],
+              transparent: true,
+              opacity: 0.95
+            })
+          );
+          const sc = 0.7 + Math.random() * 1.15;
+          drop.scale.set(sc, sc * 1.35, sc);
+          drop.position.set(cx + Math.cos(ang) * 0.4, cy + 0.35, cz + Math.sin(ang) * 0.4);
+          scene.add(drop);
+          slideSparkleFX.push({
+            mesh: drop,
+            vx: Math.cos(ang) * spd,
+            vy: 0.22 + Math.random() * 0.22,
+            vz: Math.sin(ang) * spd,
+            grav: -0.0115,
+            life: 48,
+            maxLife: 48,
+            spin: 0
+          });
+        }
+        // Expanding frothy splash rings on the river surface!
+        [1.1, 2.1].forEach((r0, ri) => {
+          const ring = new THREE.Mesh(
+            new THREE.RingGeometry(r0 * 0.65, r0, 22),
+            new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+          );
+          ring.rotation.x = -Math.PI / 2;
+          ring.position.set(cx, cy + 0.14 + ri * 0.04, cz);
+          scene.add(ring);
+          slideSparkleFX.push({
+            mesh: ring,
+            vx: 0, vy: 0.004, vz: 0, grav: 0,
+            life: 42 + ri * 10, maxLife: 42 + ri * 10, spin: 0
+          });
+        });
+      }
+
+      const slideStrawGeo = new THREE.BoxGeometry(0.34, 0.06, 0.08);
+      const slideCloudPuffGeo = new THREE.SphereGeometry(0.32, 8, 6);
+      const slideStarGeo = new THREE.OctahedronGeometry(0.22, 0);
+      const slideCoinGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.07, 10);
+
+      function spawnCushionTierFX(tier, cx, cy, cz) {
+        if (tier === 0) {
+          // 🌾 Haystack: golden straw bits burst outward & flutter down!
+          const cols = [0xeab308, 0xca8a04, 0xfde047, 0xd97706];
+          for (let i = 0; i < 24; i++) {
+            const ang = (i / 24) * Math.PI * 2 + (Math.random() - 0.5) * 0.3;
+            const spd = 0.05 + Math.random() * 0.09;
+            const m = new THREE.Mesh(slideStrawGeo, new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true, opacity: 0.95 }));
+            m.position.set(cx + Math.cos(ang) * 0.5, cy + 0.45, cz + Math.sin(ang) * 0.5);
+            m.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
+            scene.add(m);
+            slideSparkleFX.push({ mesh: m, vx: Math.cos(ang) * spd, vy: 0.11 + Math.random() * 0.09, vz: Math.sin(ang) * spd, grav: -0.006, life: 42, maxLife: 42, spin: 0.22, spinX: 0.18 });
+          }
+        } else if (tier === 1) {
+          // 🍂 Leaf Bed: rich swirling autumn leaf burst!
+          spawnLandingLeafBurst(cx, cy, cz);
+        } else if (tier === 2) {
+          // ☁️ Fluffy Cloud Mattress: slow-motion puffy white/sky cloud burst!
+          const cols = [0xffffff, 0xe0f2fe, 0xbae6fd];
+          for (let i = 0; i < 24; i++) {
+            const ang = (i / 24) * Math.PI * 2 + (Math.random() - 0.5) * 0.35;
+            const spd = 0.04 + Math.random() * 0.075;
+            const m = new THREE.Mesh(slideCloudPuffGeo, new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true, opacity: 0.92 }));
+            const sc = 0.75 + Math.random() * 1.05;
+            m.scale.set(sc, sc * 0.8, sc);
+            m.position.set(cx + Math.cos(ang) * 0.7, cy + 0.55, cz + Math.sin(ang) * 0.7);
+            scene.add(m);
+            slideSparkleFX.push({ mesh: m, vx: Math.cos(ang) * spd, vy: 0.09 + Math.random() * 0.08, vz: Math.sin(ang) * spd, grav: -0.0022, life: 52, maxLife: 52, spin: 0.05 });
+          }
+        } else if (tier === 3) {
+          // 🌈 Rainbow Trampoline: vibrant rainbow star explosion!
+          const cols = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x3b82f6, 0xa855f7];
+          for (let i = 0; i < 28; i++) {
+            const ang = (i / 28) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
+            const spd = 0.065 + Math.random() * 0.11;
+            const m = new THREE.Mesh(slideStarGeo, new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true, opacity: 0.96 }));
+            m.position.set(cx + Math.cos(ang) * 0.5, cy + 0.65, cz + Math.sin(ang) * 0.5);
+            scene.add(m);
+            slideSparkleFX.push({ mesh: m, vx: Math.cos(ang) * spd, vy: 0.18 + Math.random() * 0.14, vz: Math.sin(ang) * spd, grav: -0.0075, life: 48, maxLife: 48, spin: 0.25, spinX: 0.2 });
+          }
+        } else if (tier === 4) {
+          // 👑 Golden Crown Cushion: sparkling 3D gold coin fountain!
+          const cols = [0xfacc15, 0xfde047, 0xf59e0b];
+          for (let i = 0; i < 26; i++) {
+            const ang = (i / 26) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
+            const spd = 0.05 + Math.random() * 0.10;
+            const m = new THREE.Mesh(slideCoinGeo, new THREE.MeshLambertMaterial({ color: cols[i % cols.length], emissive: 0xca8a04, emissiveIntensity: 0.35, transparent: true, opacity: 0.98 }));
+            m.rotation.x = Math.PI / 2;
+            m.position.set(cx + Math.cos(ang) * 0.45, cy + 0.75, cz + Math.sin(ang) * 0.45);
+            scene.add(m);
+            slideSparkleFX.push({ mesh: m, vx: Math.cos(ang) * spd, vy: 0.21 + Math.random() * 0.16, vz: Math.sin(ang) * spd, grav: -0.0095, life: 54, maxLife: 54, spin: 0.32, spinX: 0.14 });
+          }
+        }
+      }
+
       function stopSlideWindAudio() {
         if (!slideWindNodes) return;
         try {
           if (audioCtx) {
             slideWindNodes.gain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.06);
+            if (slideWindNodes.lowGain) slideWindNodes.lowGain.gain.setTargetAtTime(0.0001, audioCtx.currentTime, 0.06);
           }
           const s = slideWindNodes.src;
           setTimeout(() => { try { s.stop(); } catch (e) {} }, 180);
@@ -30852,7 +31080,12 @@
         if (player.mode === 'sliding' || player.mode === 'slide_jump') {
           player.mode = 'walk';
           player.landingBounceT = 0;
+          player.cushionSquashT = 0;
+          player.activeCushionGrp = null;
           player.slideArenaHoldUntil = 0;
+          if (Array.isArray(window.__slideCushionGroups)) {
+            window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
+          }
           if (resetToLanding) {
             player.x = slideEndPt.x;
             player.z = slideEndPt.z + 1.4;
@@ -31238,6 +31471,55 @@
           scene.add(slideRecordBoardGroup);
         })();
 
+        // --- 🎏 3D Ski-Jump Windsock (吹き流し) beside the Summit Slide Gate! ---
+        (function buildSlideWindsock() {
+          const wsX = slideStartX + 2.75;
+          const wsZ = slideStartZ + 0.95;
+          const wsY = getTerrainY(wsX, wsZ);
+          const wsGrp = new THREE.Group();
+          wsGrp.position.set(wsX, wsY, wsZ);
+
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.065, 0.085, 3.35, 8),
+            new THREE.MeshLambertMaterial({ color: 0x7E522E })
+          );
+          pole.position.y = 1.67;
+          pole.castShadow = true;
+          wsGrp.add(pole);
+
+          const cap = new THREE.Mesh(
+            new THREE.SphereGeometry(0.11, 8, 6),
+            new THREE.MeshLambertMaterial({ color: 0xfacc15 })
+          );
+          cap.position.y = 3.38;
+          wsGrp.add(cap);
+
+          // Pivot at top of pole so the windsock rotates cleanly in wind direction (+X Tailwind / -X Headwind)
+          const pivot = new THREE.Group();
+          pivot.position.set(0, 3.22, 0);
+          const sockCv = document.createElement('canvas');
+          sockCv.width = 128; sockCv.height = 64;
+          const sCtx = sockCv.getContext('2d');
+          for (let si = 0; si < 5; si++) {
+            sCtx.fillStyle = si % 2 === 0 ? '#ef4444' : '#ffffff';
+            sCtx.fillRect(0, si * 13, 128, 13);
+          }
+          const sockTex = new THREE.CanvasTexture(sockCv);
+          sockTex.encoding = THREE.sRGBEncoding;
+          // Open-ended tapered cone extending along +X from the pole
+          const coneGeo = new THREE.CylinderGeometry(0.11, 0.24, 1.35, 10, 1, true);
+          coneGeo.rotateZ(-Math.PI / 2);
+          coneGeo.translate(0.75, 0, 0);
+          const coneMesh = new THREE.Mesh(
+            coneGeo,
+            new THREE.MeshLambertMaterial({ map: sockTex, side: THREE.DoubleSide })
+          );
+          pivot.add(coneMesh);
+          wsGrp.add(pivot);
+          slideWindsockPivot = pivot;
+          scene.add(wsGrp);
+        })();
+
         // --- Visual Eyeball Take-Off Line (踏切線) right near the end of the straight launch chute! ---
         const toPt = mountainSlideCurve.getPointAt(SLIDE_TAKEOFF_T);
         const toTan = mountainSlideCurve.getTangentAt(SLIDE_TAKEOFF_T).normalize();
@@ -31285,63 +31567,70 @@
         window.__slideArenaGroup = slideArenaGroup;
         const distToX = (m) => SLIDE_LAUNCH_X + (m / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN;
 
-        // 1) ~12m: 🌾 Haystack Cushion (わら山クッション)
+        // 5 Distance-Tiered Landing Cushions (Spot Pop-Up Mode: ONLY the target cushion pops up right at exact landing X, and squashes on impact!)
+        window.__slideCushionGroups = [];
+
+        // 0) ~12m: 🌾 Haystack Cushion (わら山クッション)
         {
-          const cx = distToX(7.5), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const hayGrp = new THREE.Group();
           const hayMat = new THREE.MeshLambertMaterial({ color: 0xe3b857 });
           const hayBandMat = new THREE.MeshLambertMaterial({ color: 0xb47d2a });
           const mound = new THREE.Mesh(new THREE.SphereGeometry(2.45, 14, 10), hayMat);
           mound.scale.set(1.45, 0.42, 1.15);
-          mound.position.set(cx, cy + 0.32, cz);
-          slideArenaGroup.add(mound);
+          mound.position.set(0, 0.32, 0);
+          hayGrp.add(mound);
           const ring = new THREE.Mesh(new THREE.TorusGeometry(2.3, 0.18, 8, 18), hayBandMat);
           ring.rotation.x = Math.PI / 2;
           ring.scale.set(1.4, 1.1, 1);
-          ring.position.set(cx, cy + 0.16, cz);
-          slideArenaGroup.add(ring);
+          ring.position.set(0, 0.16, 0);
+          hayGrp.add(ring);
+          hayGrp.visible = false;
+          slideArenaGroup.add(hayGrp);
+          window.__slideCushionGroups.push(hayGrp);
         }
 
-        // 2) 12~20m: 🍂 Fluffy Autumn Leaf Bed (ふかふか落ち葉ベッド)
+        // 1) 12~20m: 🍂 Fluffy Autumn Leaf Bed (ふかふか落ち葉ベッド)
         {
-          const cx = distToX(16.0), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
+          const leafGrp = new THREE.Group();
           const leafBed = new THREE.Mesh(
             new THREE.CylinderGeometry(2.55, 3.0, 0.56, 18),
             [new THREE.MeshLambertMaterial({ color: 0x854d0e }), new THREE.MeshLambertMaterial({ map: makeForestLandingTex() }), new THREE.MeshLambertMaterial({ color: 0x854d0e })]
           );
           leafBed.scale.set(1.18, 1, 0.95);
-          leafBed.position.set(cx, cy + 0.22, cz);
-          slideArenaGroup.add(leafBed);
+          leafBed.position.set(0, 0.22, 0);
+          leafGrp.add(leafBed);
           const leafColors = [0xea580c, 0xd97706, 0xca8a04, 0x84cc16];
           for (let li = 0; li < 12; li++) {
             const ang = (li / 12) * Math.PI * 2;
             const lf = new THREE.Mesh(new THREE.SphereGeometry(0.42, 7, 5), new THREE.MeshLambertMaterial({ color: leafColors[li % 4] }));
             lf.scale.set(1.3, 0.45, 1.0);
-            lf.position.set(cx + Math.cos(ang) * 2.2, cy + 0.46, cz + Math.sin(ang) * 1.7);
-            slideArenaGroup.add(lf);
+            lf.position.set(Math.cos(ang) * 2.2, 0.46, Math.sin(ang) * 1.7);
+            leafGrp.add(lf);
           }
+          leafGrp.visible = false;
+          slideArenaGroup.add(leafGrp);
+          window.__slideCushionGroups.push(leafGrp);
         }
 
-        // 3) 20~28m: ☁️ Giant Fluffy Cloud Mattress (巨大ふわふわ雲クッション)
+        // 2) 20~28m: ☁️ Giant Fluffy Cloud Mattress (巨大ふわふわ雲クッション)
         {
-          const cx = distToX(24.0), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
           const cloudMatW = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xe0f2fe, emissiveIntensity: 0.25 });
           const cloudMatB = new THREE.MeshLambertMaterial({ color: 0xe0f2fe, emissive: 0xbae6fd, emissiveIntensity: 0.18 });
           const cGrp = new THREE.Group();
-          cGrp.position.set(cx, cy + 0.45, cz);
-          [[0, 0.25, 0, 1.75], [-1.7, 0.05, 0.2, 1.35], [1.7, 0.05, -0.2, 1.35], [-0.9, 0.15, -0.9, 1.2], [0.9, 0.15, 0.9, 1.2]].forEach(([px, py, pz, pr], pi) => {
+          [[0, 0.70, 0, 1.75], [-1.7, 0.50, 0.2, 1.35], [1.7, 0.50, -0.2, 1.35], [-0.9, 0.60, -0.9, 1.2], [0.9, 0.60, 0.9, 1.2]].forEach(([px, py, pz, pr], pi) => {
             const pf = new THREE.Mesh(new THREE.SphereGeometry(pr, 12, 9), pi === 0 ? cloudMatW : cloudMatB);
             pf.scale.set(1.25, 0.58, 1.1);
             pf.position.set(px, py, pz);
             cGrp.add(pf);
           });
+          cGrp.visible = false;
           slideArenaGroup.add(cGrp);
+          window.__slideCushionGroups.push(cGrp);
         }
 
-        // 4) 28~35m: 🌈 Rainbow Trampoline (虹色トランポリン)
+        // 3) 28~35m: 🌈 Rainbow Trampoline (虹色トランポリン)
         {
-          const cx = distToX(31.5), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
           const rbGrp = new THREE.Group();
-          rbGrp.position.set(cx, cy + 0.48, cz);
           const rbCols = [0xef4444, 0xf97316, 0xfacc15, 0x22c55e, 0x3b82f6, 0xa855f7];
           rbCols.forEach((col, ri) => {
             const rOuter = 2.65 - ri * 0.34;
@@ -31349,41 +31638,44 @@
               new THREE.CylinderGeometry(rOuter, rOuter + 0.08, 0.16, 22),
               new THREE.MeshLambertMaterial({ color: col, emissive: col, emissiveIntensity: 0.15 })
             );
-            disc.position.y = ri * 0.025;
+            disc.position.y = 0.48 + ri * 0.025;
             rbGrp.add(disc);
           });
           for (let li = 0; li < 6; li++) {
             const ang = (li / 6) * Math.PI * 2;
             const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.55, 7), handrailMat);
-            leg.position.set(Math.cos(ang) * 2.25, -0.24, Math.sin(ang) * 2.25);
+            leg.position.set(Math.cos(ang) * 2.25, 0.24, Math.sin(ang) * 2.25);
             rbGrp.add(leg);
           }
+          rbGrp.visible = false;
           slideArenaGroup.add(rbGrp);
+          window.__slideCushionGroups.push(rbGrp);
         }
 
-        // 5) 35m+: 👑 Golden Crown Cushion (黄金の王冠クッション — Legendary Target!)
+        // 4) 35m~39.9m: 👑 Golden Crown Cushion (黄金の王冠クッション)
         {
-          const cx = distToX(38.0), cz = SLIDE_RUNWAY_Z, cy = getTerrainY(cx, cz);
           const gGrp = new THREE.Group();
-          gGrp.position.set(cx, cy + 0.42, cz);
           const velvet = new THREE.Mesh(
             new THREE.CylinderGeometry(2.25, 2.55, 0.65, 20),
             new THREE.MeshLambertMaterial({ color: 0xb91c1c, emissive: 0x7f1d1d, emissiveIntensity: 0.22 })
           );
+          velvet.position.y = 0.42;
           gGrp.add(velvet);
           const goldMat = new THREE.MeshLambertMaterial({ color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.32 });
           const trim = new THREE.Mesh(new THREE.TorusGeometry(2.38, 0.20, 8, 22), goldMat);
-          trim.rotation.x = Math.PI / 2; trim.position.y = 0.28; gGrp.add(trim);
+          trim.rotation.x = Math.PI / 2; trim.position.y = 0.70; gGrp.add(trim);
           for (let ci = 0; ci < 6; ci++) {
             const ang = (ci / 6) * Math.PI * 2;
             const spk = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.92, 6), goldMat);
-            spk.position.set(Math.cos(ang) * 2.15, 0.72, Math.sin(ang) * 2.15);
+            spk.position.set(Math.cos(ang) * 2.15, 1.14, Math.sin(ang) * 2.15);
             gGrp.add(spk);
             const gem = new THREE.Mesh(new THREE.SphereGeometry(0.14, 7, 6), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
-            gem.position.set(Math.cos(ang) * 2.15, 1.18, Math.sin(ang) * 2.15);
+            gem.position.set(Math.cos(ang) * 2.15, 1.60, Math.sin(ang) * 2.15);
             gGrp.add(gem);
           }
+          gGrp.visible = false;
           slideArenaGroup.add(gGrp);
+          window.__slideCushionGroups.push(gGrp);
         }
 
         // --- Distance Marker Flags (10m, 20m, 30m) lined neatly behind the runway (z = SLIDE_RUNWAY_Z - 3.0) ---
@@ -33857,8 +34149,10 @@
             player.slideArch1 = false;
             player.slideArch2 = false;
             player.slideJumpLocked = false;
+            player.slideJumpErr = 1;
             player.slideJumpAcc = 0;
             player.slideJumpGrade = '';
+            player.slideStraightChime = false; player.activeCushionGrp = null; player.cushionSquashT = 0; if (Array.isArray(window.__slideCushionGroups)) window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
             joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
             if (joyBase) joyBase.classList.add('hidden');
             playChime([523, 659, 784, 1046]);
@@ -33867,7 +34161,7 @@
             const _jhStart1 = document.getElementById('f25-slide-jump-hud');
             if (_jhStart1) _jhStart1.classList.add('hidden');
             if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
-            show25DToast('🛝 まるたすべり台スタート！ビューン！');
+            show25DToast(getSlideWindStartToast());
           }
         } else if (activeFarmTarget.kind === 'ladder') {
           if (player.mode === 'walk') {
@@ -33923,15 +34217,19 @@
           if (player.slideT >= 0.80 && !player.slideJumpLocked) {
             player.slideJumpLocked = true;
             const err = Math.abs(player.slideT - SLIDE_TAKEOFF_T);
-            const acc = Math.max(0, 1 - err / 0.105);
-            player.slideJumpAcc = Math.pow(acc, 1.45);
-            if (err <= 0.015) {
+            player.slideJumpErr = err;
+            const rawAcc = Math.max(0, 1 - err / 0.070);
+            player.slideJumpAcc = Math.pow(rawAcc, 2.35);
+            if (err <= 0.0048) {
+              player.slideJumpGrade = '🌟 GOD PERFECT!!';
+              playChime([784, 1046, 1318, 1568, 2093]);
+            } else if (err <= 0.012) {
               player.slideJumpGrade = '✨ PERFECT!!';
               playChime([784, 1046, 1318, 1568]);
-            } else if (err <= 0.036) {
+            } else if (err <= 0.028) {
               player.slideJumpGrade = '🔥 GREAT!';
               playChime([659, 880, 1175]);
-            } else if (err <= 0.068) {
+            } else if (err <= 0.052) {
               player.slideJumpGrade = '👍 GOOD!';
               playChime([523, 659, 784]);
             } else {
@@ -34046,8 +34344,10 @@
                 player.slideArch1 = false;
                 player.slideArch2 = false;
                 player.slideJumpLocked = false;
+                player.slideJumpErr = 1;
                 player.slideJumpAcc = 0;
                 player.slideJumpGrade = '';
+                player.slideStraightChime = false; player.activeCushionGrp = null; player.cushionSquashT = 0; if (Array.isArray(window.__slideCushionGroups)) window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
                 joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
                 if (joyBase) joyBase.classList.add('hidden');
                 playChime([523, 659, 784, 1046]);
@@ -34056,7 +34356,7 @@
                 const _jhStart2 = document.getElementById('f25-slide-jump-hud');
                 if (_jhStart2) _jhStart2.classList.add('hidden');
                 if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
-                show25DToast('🛝 まるたすべり台スタート！ビューン！');
+                show25DToast(getSlideWindStartToast());
                 return;
               } else {
                 show25DToast('🛝 頂上のすべり台ゲートに もう少し近づいてタップしよう！');
@@ -36331,11 +36631,15 @@
         } else if (player.mode === 'sliding') {
           const uNow = Math.min(1, player.slideT || 0);
           // Punchy, exhilarating downhill speed (~6.2s total): brisk launch -> roaring mid-course rush -> cushiony finish
-          // True arc-length constant high speed (+18% sprint boost on the final launch straight — zero slowdown!)
-          const speedWave = uNow < 0.25 ? (uNow / 0.25) : (uNow > 0.78 ? 1.18 : 1.0);
-          const spdCurve = 0.0026 + speedWave * 0.0018;
+          // Exhilarating arc-length downhill rush (+42% turbo sprint on the final launch straight!)
+          const speedWave = uNow < 0.22 ? (uNow / 0.22) : (uNow > 0.72 ? 1.42 : 1.0);
+          const spdCurve = 0.0028 + speedWave * 0.0021;
           player.slideT = Math.min(1, uNow + spdCurve * dtScale);
-          updateSlideWindAudio(Math.min(1.0, speedWave));
+          updateSlideWindAudio(speedWave);
+          if (!player.slideStraightChime && player.slideT >= 0.78) {
+            player.slideStraightChime = true;
+            playChime([659, 880, 1046, 1318]);
+          }
           const sPt = mountainSlideCurve.getPointAt(player.slideT);
           const sTan = mountainSlideCurve.getTangentAt(player.slideT).normalize();
           const sTanNext = mountainSlideCurve.getTangentAt(Math.min(1, player.slideT + 0.03)).normalize();
@@ -36395,23 +36699,70 @@
           }
           if (player.slideT >= 1) {
             // Launch into dramatic Side-View Ski-Jump Arc!
-            const acc = player.slideJumpLocked ? (player.slideJumpAcc || 0) : 0.08;
-            const distM = 7.5 + acc * 31.8 + (Math.random() - 0.5) * 1.1;
-            const clampedM = Math.max(6.5, Math.min(40.0, distM));
-            const targetX = SLIDE_LAUNCH_X + (clampedM / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN;
-            const landYTarget = getTerrainY(targetX, SLIDE_RUNWAY_Z) + 0.55;
+            const acc = player.slideJumpLocked ? (player.slideJumpAcc || 0) : 0.06;
+            const errJ = player.slideJumpLocked ? (player.slideJumpErr ?? 1) : 1;
+            const windBonus = slideWindState.bonusM || 0;
+            let distM;
+            if (player.slideJumpLocked && errJ <= 0.0048) {
+              // Razor-sharp 1-frame bullseye + wind: strong Tailwind helps surpass Earth (38.8m) & K-Point (40.0m+) into the river!
+              distM = 37.0 + (1 - errJ / 0.0048) * 4.2 + windBonus + (Math.random() - 0.42) * 1.4;
+            } else {
+              distM = 7.0 + acc * 30.2 + windBonus + (Math.random() - 0.5) * 1.1;
+              distM = Math.min(38.6, distM);
+            }
+            const clampedM = Math.max(6.5, Math.min(43.5, distM));
+            const isRiverSplash = clampedM >= SLIDE_KPOINT_M;
+            const riverCenterX = getRiverCenterX(SLIDE_RUNWAY_Z);
+            const targetX = isRiverSplash
+              ? (riverCenterX - 0.4 + Math.min(1.6, (clampedM - SLIDE_KPOINT_M) * 0.45))
+              : (SLIDE_LAUNCH_X + (clampedM / SLIDE_MAX_DIST_M) * SLIDE_RUNWAY_LEN);
+            const landYTarget = isRiverSplash
+              ? (getTerrainY(riverCenterX, SLIDE_RUNWAY_Z) + 0.15)
+              : (getTerrainY(targetX, SLIDE_RUNWAY_Z) + 0.55);
             player.mode = 'slide_jump';
+            player.jumpIsRiverSplash = isRiverSplash;
             player.jumpStartX = SLIDE_LAUNCH_X;
             player.jumpStartY = slideEndPt.y + 0.25;
             player.jumpTargetX = targetX;
             player.jumpTargetY = landYTarget;
-            player.jumpPeakH = 4.2 + acc * 8.6;
+            player.jumpPeakH = isRiverSplash ? 14.5 : (4.2 + acc * 8.4);
             player.jumpDistM = clampedM;
             player.jumpT = 0;
-            player.jumpDur = 1.15 + acc * 0.85;
+            player.jumpDur = isRiverSplash ? 2.15 : (1.12 + acc * 0.85);
             player.slideFacing = -1; // Face right (+X) during eastbound jump!
+            // Pick playful airborne pose (+ rare 360°/720° spin!)
+            const pRnd = Math.random();
+            if (isRiverSplash || (clampedM >= 25.0 && pRnd < 0.20)) {
+              player.jumpPose = 'spin';
+            } else if ((clampedM >= 28.0 && pRnd < 0.68) || (clampedM >= 18.0 && pRnd < 0.42)) {
+              player.jumpPose = 'superman';
+            } else if (pRnd < 0.72) {
+              player.jumpPose = 'banzai';
+            } else {
+              player.jumpPose = 'kick';
+            }
             if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
-            playChime([523, 784, 1046]);
+            // Spot Pop-Up Cushion: hide all 5, then pop up ONLY the exact tier cushion at targetX (stay hidden on K-Point river splash!)
+            player.activeCushionGrp = null;
+            player.activeCushionTier = -1;
+            player.cushionPopT = 0;
+            player.cushionSquashT = 0;
+            if (Array.isArray(window.__slideCushionGroups)) {
+              window.__slideCushionGroups.forEach((g) => { g.visible = false; g.scale.set(1, 1, 1); });
+              if (!isRiverSplash) {
+                const cTier = clampedM >= 35.0 ? 4 : (clampedM >= 28.0 ? 3 : (clampedM >= 20.0 ? 2 : (clampedM >= 12.0 ? 1 : 0)));
+                const grp = window.__slideCushionGroups[cTier];
+                if (grp) {
+                  grp.position.set(targetX, getTerrainY(targetX, SLIDE_RUNWAY_Z), SLIDE_RUNWAY_Z);
+                  grp.scale.set(0.01, 0.01, 0.01);
+                  grp.visible = true;
+                  player.activeCushionGrp = grp;
+                  player.activeCushionTier = cTier;
+                }
+              }
+            }
+            playSlideLaunchWhoosh();
+            playChime(isRiverSplash ? [523, 784, 1046, 1568] : [523, 784, 1046]);
           }
         } else if (player.mode === 'slide_jump') {
           const dtSecJump = Math.min(0.05, rawDtMs / 1000);
@@ -36424,14 +36775,30 @@
           py = baseLineY + arcY;
           keigoObj.group.position.set(player.x, py, player.z);
           keigoObj.sprite.position.y = 1.08;
-          keigoObj.sprite.rotation.z = (0.5 - ju) * 0.45;
+          const jPose = player.jumpPose || 'kick';
+          if (jPose === 'spin') {
+            keigoObj.sprite.rotation.z = -ju * Math.PI * (player.jumpIsRiverSplash ? 4 : 2);
+          } else if (jPose === 'superman') {
+            keigoObj.sprite.rotation.z = -0.62 + Math.sin(ju * Math.PI) * 0.14;
+          } else if (jPose === 'banzai') {
+            keigoObj.sprite.rotation.z = Math.sin(ju * Math.PI * 3.0) * 0.22;
+          } else {
+            keigoObj.sprite.rotation.z = (0.5 - ju) * 0.55 + Math.sin(ju * Math.PI * 8.0) * 0.10;
+          }
+          // Cute elastic "POP!" reveal of the single target cushion right under the landing spot
+          if (player.activeCushionGrp && ju >= 0.18) {
+            const pU = Math.min(1, (ju - 0.18) / 0.30);
+            const popS = pU < 1 ? (1 - Math.pow(1 - pU, 3) * Math.cos(pU * Math.PI * 1.5)) : 1.0;
+            player.activeCushionGrp.scale.set(Math.max(0.01, popS), Math.max(0.01, popS), Math.max(0.01, popS));
+          }
           const curM = Math.max(0, (player.jumpDistM || 10) * ju);
           const jHudEl = document.getElementById('f25-slide-jump-hud');
           if (jHudEl) {
-            jHudEl.textContent = `🪂 ${curM.toFixed(1)}m`;
+            const poseIcon = jPose === 'spin' ? '🌀' : (jPose === 'superman' ? '🦸' : (jPose === 'banzai' ? '🙌' : '🪂'));
+            jHudEl.textContent = `${poseIcon} ${curM.toFixed(1)}m`;
             jHudEl.classList.remove('hidden');
           }
-          if (Math.random() < 0.55 * dtScale) {
+          if (Math.random() < (jPose === 'spin' ? 0.92 : 0.55) * dtScale) {
             const sp = new THREE.Mesh(
               slideStreakGeo,
               new THREE.MeshBasicMaterial({ color: 0xfef08a, side: THREE.DoubleSide, transparent: true, opacity: 0.82 })
@@ -36442,9 +36809,17 @@
           }
           if (ju >= 1) {
             const finalM = Number((player.jumpDistM || 10).toFixed(1));
+            const didRiverSplash = Boolean(player.jumpIsRiverSplash || finalM >= SLIDE_KPOINT_M);
             player.mode = 'walk';
-            player.x = player.jumpTargetX;
-            player.z = SLIDE_RUNWAY_Z + 1.8;
+            if (didRiverSplash) {
+              // Safely hop onto the west riverbank right after splashing into the river!
+              player.x = getRiverCenterX(SLIDE_RUNWAY_Z) - 3.1;
+              player.z = SLIDE_RUNWAY_Z + 1.6;
+            } else {
+              player.x = player.jumpTargetX;
+              player.z = SLIDE_RUNWAY_Z + 0.25;
+              player.cushionSquashT = 1.0;
+            }
             player.dir = 'front';
             keigoObj.sprite.rotation.z = 0;
             stopSlideWindAudio();
@@ -36467,40 +36842,57 @@
               if (typeof saveState === 'function') saveState();
             }
 
-            // 5 Distance-Tiered Cushion Reactions!
+            // 5 Distance-Tiered Cushion Reactions + Secret K-Point (40m+) River Splash!!
             const landY = getTerrainY(player.x, SLIDE_RUNWAY_Z);
             let tierToast = '', tierEn = '';
-            if (finalM >= 35.0) {
-              player.landingBounceT = 1.65;
+            if (didRiverSplash) {
+              const splashX = player.jumpTargetX || getRiverCenterX(SLIDE_RUNWAY_Z);
+              const splashY = getTerrainY(splashX, SLIDE_RUNWAY_Z);
+              player.landingBounceT = 1.9;
+              playRiverSplashSfx();
+              playChime([523, 659, 784, 1046, 1318, 1568, 2093]);
+              spawnRiverSplashBurst(splashX, splashY, SLIDE_RUNWAY_Z);
+              spawnHeartBurst(splashX, splashY + 2.2, SLIDE_RUNWAY_Z);
+              if (fsRec) { fsRec.coins = (fsRec.coins || 0) + 25; if (typeof saveState === 'function') saveState(); if (typeof updateFarmHeaderUI === 'function') updateFarmHeaderUI(); }
+              tierToast = `🌊 K点超え!! ${finalM.toFixed(1)}m！川にザブーン！！（+25🪙）`;
+              tierEn = 'Splash! Unbelievable world record jump!';
+            } else if (finalM >= 35.0) {
+              player.landingBounceT = 1.55;
+              player.landingBounceAmp = 1.15;
               playChime([523, 659, 784, 1046, 1318, 1568]);
-              spawnHeartBurst(player.x, landY + 1.5, SLIDE_RUNWAY_Z);
-              spawnLandingLeafBurst(player.x, landY + 0.4, SLIDE_RUNWAY_Z);
+              spawnCushionTierFX(4, player.x, landY, SLIDE_RUNWAY_Z);
+              spawnHeartBurst(player.x, landY + 1.6, SLIDE_RUNWAY_Z);
               if (fsRec) { fsRec.coins = (fsRec.coins || 0) + 10; if (typeof saveState === 'function') saveState(); if (typeof updateFarmHeaderUI === 'function') updateFarmHeaderUI(); }
-              tierToast = `👑 ${finalM.toFixed(1)}m！黄金の王冠クッションに着地！（+10🪙）`;
+              tierToast = `👑 ${finalM.toFixed(1)}m！黄金の王冠クッションで金貨ザクザク！（+10🪙）`;
               tierEn = 'Unbelievable! Champion jump!';
             } else if (finalM >= 28.0) {
-              player.landingBounceT = 1.45;
+              player.landingBounceT = 1.85;
+              player.landingBounceAmp = 1.65;
               playChime([587, 784, 988, 1175, 1568]);
-              spawnHeartBurst(player.x, landY + 1.4, SLIDE_RUNWAY_Z);
-              tierToast = `🌈 ${finalM.toFixed(1)}m！虹色トランポリンで2段バウンド！`;
+              spawnCushionTierFX(3, player.x, landY, SLIDE_RUNWAY_Z);
+              spawnHeartBurst(player.x, landY + 1.5, SLIDE_RUNWAY_Z);
+              tierToast = `🌈 ${finalM.toFixed(1)}m！虹色トランポリンで大バウンド！`;
               tierEn = 'Super jump! Amazing!';
             } else if (finalM >= 20.0) {
-              player.landingBounceT = 1.25;
+              player.landingBounceT = 1.35;
+              player.landingBounceAmp = 1.15;
               playChime([523, 659, 784, 1046]);
-              spawnHeartBurst(player.x, landY + 1.2, SLIDE_RUNWAY_Z);
+              spawnCushionTierFX(2, player.x, landY, SLIDE_RUNWAY_Z);
               tierToast = `☁️ ${finalM.toFixed(1)}m！巨大ふわふわ雲クッションに びよ〜ん！`;
               tierEn = 'Awesome! So bouncy!';
             } else if (finalM >= 12.0) {
               player.landingBounceT = 1.0;
+              player.landingBounceAmp = 0.85;
               playChime([440, 554, 659, 880]);
-              spawnLandingLeafBurst(player.x, landY, SLIDE_RUNWAY_Z);
+              spawnCushionTierFX(1, player.x, landY, SLIDE_RUNWAY_Z);
               tierToast = `🍂 ${finalM.toFixed(1)}m！ふかふか落ち葉ベッドに ぽよん着地！`;
               tierEn = 'Good jump!';
             } else {
-              player.landingBounceT = 0.75;
-              playChime([392, 440, 523]);
-              spawnLandingLeafBurst(player.x, landY, SLIDE_RUNWAY_Z);
-              tierToast = `🌾 ${finalM.toFixed(1)}m！わら山クッションに ボスッ！踏切線をねらおう！`;
+              player.landingBounceT = 0.58;
+              player.landingBounceAmp = 0.42;
+              playChime([330, 294]);
+              spawnCushionTierFX(0, player.x, landY, SLIDE_RUNWAY_Z);
+              tierToast = `🌾 ${finalM.toFixed(1)}m！わら山クッションに ボフッ！踏切線をねらおう！`;
               tierEn = 'Nice try! Jump at the line!';
             }
             if (isNewBest) {
@@ -36511,14 +36903,26 @@
             }
             show25DToast(tierToast);
             if (typeof speakEnglish === 'function') speakEnglish(tierEn);
+            rollSlideWind();
           }
         } else {
-          // Springy "poyon!" landing bounce on the soft fallen-leaf cushion!
+          // Springy "poyon!" landing bounce + cushion squash-and-stretch ("ムギュッ→ボヨヨ〜ン！")
           let bounceYOff = 0;
           if (player.landingBounceT && player.landingBounceT > 0) {
-            player.landingBounceT = Math.max(0, player.landingBounceT - 0.032 * dtScale);
+            player.landingBounceT = Math.max(0, player.landingBounceT - 0.030 * dtScale);
             const uB = 1 - player.landingBounceT;
-            bounceYOff = Math.abs(Math.sin(uB * Math.PI * 2.0)) * 0.85 * player.landingBounceT;
+            const bAmp = player.landingBounceAmp || 0.85;
+            bounceYOff = Math.abs(Math.sin(uB * Math.PI * 2.0)) * bAmp * Math.min(1.25, player.landingBounceT);
+          }
+          if (player.cushionSquashT && player.cushionSquashT > 0 && player.activeCushionGrp) {
+            player.cushionSquashT = Math.max(0, player.cushionSquashT - 0.026 * dtScale);
+            const uS = 1 - player.cushionSquashT;
+            const elastic = Math.sin(uS * Math.PI * 3.5) * Math.exp(-uS * 2.5);
+            const squashAmt = player.activeCushionTier === 3 ? 0.56 : (player.activeCushionTier === 0 ? 0.52 : 0.44);
+            const sy = Math.max(0.45, 1.0 - elastic * squashAmt);
+            const sxz = 1.0 + elastic * squashAmt * 0.55;
+            player.activeCushionGrp.scale.set(sxz, sy, sxz);
+            if (player.cushionSquashT <= 0) player.activeCushionGrp.scale.set(1, 1, 1);
           }
           keigoObj.group.position.set(player.x, py + bounceYOff, player.z);
         }
@@ -36564,29 +36968,51 @@
             (player.slideArenaHoldUntil > 0 && performance.now() < player.slideArenaHoldUntil)
           );
         }
-        const activeDir = (player.mode === 'sliding' || player.mode === 'slide_jump')
-          ? 'slide'
-          : (player.mode === 'hammock')
-            ? 'hammock'
-            : (player.mode === 'bench')
-              ? 'bench'
-              : ((player.mode === 'climbUp' || player.mode === 'climbDown')
-                ? 'back'
-                : ((player.mode === 'balcony' || player.mode === 'fishing') ? 'front' : (player.dir || 'front')));
+        if (slideWindsockPivot) {
+          const wb = slideWindState.bonusM || 0;
+          const wAbs = Math.abs(wb);
+          // Point East (+X, rotY=0) on Tailwind, West (-X, rotY=PI) on Headwind, gentle droop on Calm
+          const targetYaw = wb >= 0 ? 0 : Math.PI;
+          const flutterSpeed = 4.0 + wAbs * 3.2;
+          const flutterAmp = 0.06 + wAbs * 0.045;
+          slideWindsockPivot.rotation.y = targetYaw + Math.sin(t * flutterSpeed) * flutterAmp;
+          slideWindsockPivot.rotation.z = (wAbs < 0.75 ? -0.78 : -0.18 + Math.min(0.18, wAbs * 0.06)) + Math.sin(t * flutterSpeed * 1.3) * 0.06;
+        }
+        const isBanzaiJump = (player.mode === 'slide_jump' && player.jumpPose === 'banzai');
+        const isSuperJump = (player.mode === 'slide_jump' && player.jumpPose === 'superman');
+        const activeDir = isBanzaiJump
+          ? 'front'
+          : (player.mode === 'sliding' || player.mode === 'slide_jump')
+            ? 'slide'
+            : (player.mode === 'hammock')
+              ? 'hammock'
+              : (player.mode === 'bench')
+                ? 'bench'
+                : ((player.mode === 'climbUp' || player.mode === 'climbDown')
+                  ? 'back'
+                  : ((player.mode === 'balcony' || player.mode === 'fishing') ? 'front' : (player.dir || 'front')));
         const targetMat = keigoMats[activeDir] || keigoMats.front;
         if (keigoObj.sprite.material !== targetMat) keigoObj.sprite.material = targetMat;
-        keigoObj.sprite.scale.x = (activeDir === 'slide')
-          ? (player.slideFacing || 1)
-          : (activeDir === 'hammock')
-            ? 1.85
-            : (activeDir === 'bench')
-              ? (activeBench && activeBench.flip ? -1.04 : 1.04)
-              : ((activeDir === 'side') ? player.facing : 1);
+        keigoObj.sprite.scale.x = isBanzaiJump
+          ? 1.06
+          : isSuperJump
+            ? -1.16
+            : (activeDir === 'slide')
+              ? (player.slideFacing || 1)
+              : (activeDir === 'hammock')
+                ? 1.85
+                : (activeDir === 'bench')
+                  ? (activeBench && activeBench.flip ? -1.04 : 1.04)
+                  : ((activeDir === 'side') ? player.facing : 1);
         const bounceSquash = (player.landingBounceT && player.landingBounceT > 0)
           ? (1 - Math.sin((1 - player.landingBounceT) * Math.PI * 4.0) * 0.14 * player.landingBounceT)
           : 1;
-        keigoObj.sprite.scale.y = (activeDir === 'slide')
-          ? 0.94
+        keigoObj.sprite.scale.y = isBanzaiJump
+          ? (1.06 + Math.sin((player.jumpT || 0) * Math.PI) * 0.08)
+          : isSuperJump
+            ? 0.86
+            : (activeDir === 'slide')
+              ? 0.94
           : (activeDir === 'hammock')
             ? 0.67
             : (activeDir === 'bench')
@@ -36970,7 +37396,7 @@
               ? '🪵 かんばんの うら側を見る'
               : '🪵 Records! (きろくかんばん)';
           } else if (activeFarmTarget.kind === 'mountain_slide') {
-            btnFarmAct.textContent = '🛝 Slide Down! (まるたすべりだい)';
+            btnFarmAct.textContent = getSlideWindButtonText();
           } else {
             const st = activeFarmTarget.item.state;
             if (st === 'weeds') btnFarmAct.textContent = '🧹 Clear Weeds (くさかり)';
