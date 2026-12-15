@@ -1562,46 +1562,118 @@
       filter: drop-shadow(0 0 8px rgba(251, 146, 60, 0.95));
     }
 
-    @keyframes f25CongratsPop {
-      0% { opacity: 0; transform: translate(-50%, -18px) scale(0.55); }
-      55% { opacity: 1; transform: translate(-50%, 3px) scale(1.08); }
-      78% { opacity: 1; transform: translate(-50%, -1px) scale(0.98); }
+    @keyframes f25ResultPop {
+      0% { opacity: 0; transform: translate(-50%, -22px) scale(0.55); }
+      58% { opacity: 1; transform: translate(-50%, 4px) scale(1.06); }
+      80% { opacity: 1; transform: translate(-50%, -1px) scale(0.98); }
       100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
     }
-    .f25-congrats-banner {
+    @keyframes f25CongratsGlow {
+      0%, 100% { box-shadow: 0 12px 30px rgba(234, 88, 12, 0.45), 0 0 0 4px rgba(254, 240, 138, 0.72); }
+      50% { box-shadow: 0 14px 36px rgba(245, 158, 11, 0.65), 0 0 0 8px rgba(254, 240, 138, 0.92); }
+    }
+    @keyframes f25ConfettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(340px) rotate(540deg); opacity: 0; }
+    }
+    .f25-confetti-layer {
       position: absolute;
-      top: 96px;
+      inset: 0;
+      z-index: 27;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .f25-confetti-piece {
+      position: absolute;
+      top: -16px;
+      border-radius: 3px;
+      animation-name: f25ConfettiFall;
+      animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+      animation-fill-mode: forwards;
+    }
+    .f25-slide-result-card {
+      position: absolute;
+      top: 52px;
       left: 50%;
       transform: translateX(-50%);
+      width: min(92%, 328px);
+      box-sizing: border-box;
       z-index: 28;
       pointer-events: none;
       text-align: center;
-      padding: 10px 22px 11px;
-      border-radius: 22px;
-      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 52%, #ea580c 100%);
+      padding: 12px 14px 13px;
+      border-radius: 24px;
+      background: rgba(255, 252, 242, 0.96);
+      border: 3px solid #f59e0b;
+      box-shadow: 0 12px 28px rgba(120, 53, 15, 0.28);
+      animation: f25ResultPop 0.5s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+      white-space: normal;
+      word-break: keep-all;
+    }
+    .f25-slide-result-card.is-river {
+      background: linear-gradient(155deg, #e0f2fe 0%, #38bdf8 52%, #0284c7 100%);
       border: 3px solid #ffffff;
-      box-shadow: 0 10px 28px rgba(234, 88, 12, 0.42), 0 0 0 4px rgba(254, 240, 138, 0.55);
-      animation: f25CongratsPop 0.52s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
-      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.45), 0 0 0 4px rgba(186, 230, 253, 0.7);
     }
-    .f25-congrats-title {
-      font-size: 21px;
+    .f25-slide-result-card.is-new-record {
+      background: linear-gradient(145deg, #fef08a 0%, #f59e0b 52%, #ea580c 100%);
+      border: 3.5px solid #ffffff;
+      animation: f25ResultPop 0.52s cubic-bezier(0.22, 1.25, 0.36, 1) forwards, f25CongratsGlow 1.3s ease-in-out infinite 0.5s;
+    }
+    .f25-res-kicker {
+      font-size: 13px;
       font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.03em;
-      text-shadow: 0 2px 0 rgba(154, 52, 18, 0.72), 0 4px 10px rgba(124, 45, 18, 0.35);
-      line-height: 1.15;
+      color: #b45309;
+      line-height: 1.2;
+      letter-spacing: 0.02em;
     }
-    .f25-congrats-sub {
-      margin-top: 3px;
+    .f25-slide-result-card.is-river .f25-res-kicker {
+      font-size: 15px;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(3, 105, 161, 0.55);
+    }
+    .f25-slide-result-card.is-new-record .f25-res-kicker {
+      font-size: 22px;
+      color: #ffffff;
+      text-shadow: 0 2px 0 rgba(154, 52, 18, 0.78), 0 4px 12px rgba(124, 45, 18, 0.35);
+      letter-spacing: 0.02em;
+    }
+    .f25-res-dist {
+      margin: 2px 0 5px;
+      font-size: 42px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.04;
+      color: #78350f;
+      letter-spacing: -0.02em;
+    }
+    .f25-slide-result-card.is-river .f25-res-dist,
+    .f25-slide-result-card.is-new-record .f25-res-dist {
+      font-size: 48px;
+      color: #ffffff;
+      text-shadow: 0 3px 0 rgba(15, 23, 42, 0.34), 0 6px 14px rgba(15, 23, 42, 0.25);
+    }
+    .f25-res-sub {
+      display: inline-block;
+      max-width: 100%;
       font-size: 12px;
       font-weight: 900;
-      color: #7c2d12;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 999px;
-      padding: 2px 12px;
-      display: inline-block;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+      line-height: 1.35;
+      color: #78350f;
+      background: rgba(254, 243, 199, 0.92);
+      border-radius: 14px;
+      padding: 4px 12px;
+    }
+    .f25-slide-result-card.is-river .f25-res-sub {
+      color: #0c4a6e;
+      background: rgba(255, 255, 255, 0.95);
+    }
+    .f25-slide-result-card.is-new-record .f25-res-sub {
+      font-size: 13px;
+      color: #9a3412;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
 </style>
 </head>
@@ -3793,14 +3865,34 @@
                         radial-gradient(ellipse at 50% 42%, rgba(255,252,240,0) 56%, rgba(196,170,132,0.18) 100%),
                         linear-gradient(180deg, rgba(255,248,225,0.10) 0%, rgba(255,255,255,0) 22%);
                     }
+                                      .f25-slide-speedlines.is-tailwind {
+                      background:
+                        repeating-conic-gradient(
+                          from 0deg at 50% 50%,
+                          rgba(253, 224, 71, 0.44) 0deg 1.6deg,
+                          rgba(110, 231, 183, 0.22) 1.6deg 2.3deg,
+                          rgba(255, 255, 255, 0) 2.3deg 10deg
+                        );
+                    }
+                    .f25-slide-speedlines.is-headwind {
+                      background:
+                        repeating-conic-gradient(
+                          from 0deg at 50% 50%,
+                          rgba(125, 211, 252, 0.48) 0deg 1.7deg,
+                          rgba(224, 242, 254, 0.24) 1.7deg 2.4deg,
+                          rgba(255, 255, 255, 0) 2.4deg 10.5deg
+                        );
+                    }
                   </style>
                   <div id="f25-wc-paper" class="f25-wc-paper" aria-hidden="true"></div>
                   <div id="f25-wc-vignette" class="f25-wc-vignette" aria-hidden="true"></div>
                   <div id="f25-slide-speedlines" class="f25-slide-speedlines" aria-hidden="true"></div>
-                  <div id="f25-slide-jump-hud" class="hidden" style="position:absolute;top:54px;left:50%;transform:translateX(-50%);z-index:26;pointer-events:none;background:rgba(255,252,240,0.92);border:2.5px solid #d97706;border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;color:#78350f;box-shadow:0 4px 14px rgba(0,0,0,0.18);white-space:nowrap;letter-spacing:0.02em;"></div>
-                  <div id="f25-congrats-banner" class="f25-congrats-banner hidden" aria-live="polite">
-                    <div class="f25-congrats-title">🎉 Congratulations!</div>
-                    <div id="f25-congrats-sub" class="f25-congrats-sub">🏆 NEW RECORD!</div>
+                  <div id="f25-slide-jump-hud" class="hidden" style="position:absolute;top:52px;left:50%;transform:translateX(-50%);max-width:92%;box-sizing:border-box;overflow:hidden;text-overflow:ellipsis;z-index:26;pointer-events:none;background:rgba(255,252,240,0.94);border:2.5px solid #d97706;border-radius:999px;padding:6px 14px;font-weight:900;font-size:13.5px;color:#78350f;box-shadow:0 4px 14px rgba(0,0,0,0.18);white-space:nowrap;letter-spacing:0.01em;"></div>
+                  <div id="f25-confetti-layer" class="f25-confetti-layer hidden" aria-hidden="true"></div>
+                  <div id="f25-slide-result-card" class="f25-slide-result-card hidden" aria-live="polite">
+                    <div id="f25-res-kicker" class="f25-res-kicker"></div>
+                    <div id="f25-res-dist" class="f25-res-dist"></div>
+                    <div id="f25-res-sub" class="f25-res-sub"></div>
                   </div>
                   <div id="f25-callout-box" class="f25-callout hidden">
                     <div class="f25-callout-title">
@@ -4570,8 +4662,26 @@
           </div>
           <div id="slide-quiz-choices" class="space-y-2"></div>
           <div id="slide-quiz-feedback" class="hidden rounded-xl px-3 py-2 text-center text-xs font-black"></div>
-          <p class="text-[10px] font-bold text-sky-700/80 text-center">
-            🍃 せいかいすると 追い風がふくよ！（答えたらそのままスタート！）
+          <div id="slide-quiz-review-box" class="hidden rounded-2xl bg-amber-50 border-2 border-amber-400 p-3 space-y-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <p class="text-[10.5px] font-black text-emerald-700">⭕ せいかいの ぶん</p>
+                <p id="slide-quiz-correct-sentence" class="text-sm font-black text-slate-900 leading-snug break-words mt-0.5"></p>
+              </div>
+              <button id="btn-slide-quiz-speak-ans" type="button" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 border border-emerald-400 text-emerald-900 text-[11px] font-black active:scale-95 transition">
+                🔊 きく
+              </button>
+            </div>
+            <div class="rounded-xl bg-white/95 border border-amber-200 px-3 py-2">
+              <p class="text-[10px] font-black text-amber-700 mb-0.5">💡 つぎに まちがえないコツ！</p>
+              <p id="slide-quiz-explain" class="text-xs font-bold text-slate-700 leading-relaxed"></p>
+            </div>
+            <button id="btn-slide-quiz-go" type="button" class="w-full py-2.5 px-4 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white text-sm font-black shadow-md active:scale-95 transition">
+              わかった！すべり台へGO! 🛝
+            </button>
+          </div>
+          <p id="slide-quiz-footer-note" class="text-[10px] font-bold text-sky-700/80 text-center">
+            🍃 せいかいすると 追い風がふくよ！（せいかいなら そのままスタート！）
           </p>
         </div>
       </div>
@@ -20772,75 +20882,75 @@
 
       // --- 🛝 Eiken Grade 5 Pre-Slide 1-Question Quiz (20 Fill-in-the-Blank + 20 Conversation Replies) ---
       const SLIDE_ENGLISH_QUIZ_BANK = [
-        {"id": "f01", "type": "fill", "cat": "be動詞", "prompt": "My sister ( ___ ) a student.", "hint": "わたしの 姉（妹）は 生徒です。", "choices": ["is", "are", "am"], "answer": "is", "speak": "My sister  ...  a student."},
-        {"id": "f02", "type": "fill", "cat": "be動詞", "prompt": "We ( ___ ) good friends.", "hint": "わたしたちは なかよしです。", "choices": ["are", "is", "am"], "answer": "are", "speak": "We  ...  good friends."},
-        {"id": "f03", "type": "fill", "cat": "be動詞", "prompt": "( ___ ) you from Osaka? — Yes, I am.", "hint": "大阪の しゅっしんですか？ — はい。", "choices": ["Are", "Do", "Is"], "answer": "Are", "speak": " ...  you from Osaka? — Yes, I am."},
-        {"id": "f04", "type": "fill", "cat": "be動詞", "prompt": "This dog ( ___ ) not big. It is small.", "hint": "この いぬは 大きくありません。小さいです。", "choices": ["is", "are", "does"], "answer": "is", "speak": "This dog  ...  not big. It is small."},
-        {"id": "f05", "type": "fill", "cat": "どうし", "prompt": "My father ( ___ ) a red car.", "hint": "お父さんは 赤い車を もっています。", "choices": ["has", "have", "is"], "answer": "has", "speak": "My father  ...  a red car."},
-        {"id": "f06", "type": "fill", "cat": "どうし", "prompt": "My mother ( ___ ) dinner every day.", "hint": "お母さんは まいにち 夕ごはんを つくります。", "choices": ["cooks", "cook", "cooking"], "answer": "cooks", "speak": "My mother  ...  dinner every day."},
-        {"id": "f07", "type": "fill", "cat": "どうし", "prompt": "Ken ( ___ ) English after school.", "hint": "ケンは ほうかごに 英語を べんきょうします。", "choices": ["studies", "study", "studying"], "answer": "studies", "speak": "Ken  ...  English after school."},
-        {"id": "f08", "type": "fill", "cat": "どうし", "prompt": "She ( ___ ) like apples.", "hint": "かのじょは りんごが すきではありません。", "choices": ["doesn't", "don't", "isn't"], "answer": "doesn't", "speak": "She  ...  like apples."},
-        {"id": "f09", "type": "fill", "cat": "どうし", "prompt": "I ( ___ ) have a bike.", "hint": "わたしは じてんしゃを もっていません。", "choices": ["don't", "doesn't", "am not"], "answer": "don't", "speak": "I  ...  have a bike."},
-        {"id": "f10", "type": "fill", "cat": "どうし", "prompt": "( ___ ) your brother play soccer? — Yes, he does.", "hint": "お兄さんは サッカーをしますか？ — はい。", "choices": ["Does", "Do", "Is"], "answer": "Does", "speak": " ...  your brother play soccer? — Yes, he does."},
-        {"id": "f11", "type": "fill", "cat": "どうし", "prompt": "Does she ( ___ ) a cat? — No, she doesn't.", "hint": "かのじょは ねこを かっていますか？ — いいえ。", "choices": ["have", "has", "having"], "answer": "have", "speak": "Does she  ...  a cat? — No, she doesn't."},
-        {"id": "f12", "type": "fill", "cat": "can・おねがい", "prompt": "Can you ( ___ ) the piano?", "hint": "ピアノを ひけますか？", "choices": ["play", "plays", "playing"], "answer": "play", "speak": "Can you  ...  the piano?"},
-        {"id": "f13", "type": "fill", "cat": "can・おねがい", "prompt": "Please ( ___ ) the window.", "hint": "まどを あけてください。", "choices": ["open", "opens", "opening"], "answer": "open", "speak": "Please  ...  the window."},
-        {"id": "f14", "type": "fill", "cat": "can・おねがい", "prompt": "Let's ( ___ ) to the park!", "hint": "こうえんへ 行こう！", "choices": ["go", "goes", "going"], "answer": "go", "speak": "Let's  ...  to the park!"},
-        {"id": "f15", "type": "fill", "cat": "can・おねがい", "prompt": "( ___ ) run in the classroom.", "hint": "きょうしつで はしらないで。", "choices": ["Don't", "Doesn't", "Not"], "answer": "Don't", "speak": " ...  run in the classroom."},
-        {"id": "f16", "type": "fill", "cat": "いま〜してる", "prompt": "Ken is ( ___ ) a book now.", "hint": "ケンは いま 本を よんでいます。", "choices": ["reading", "read", "reads"], "answer": "reading", "speak": "Ken is  ...  a book now."},
-        {"id": "f17", "type": "fill", "cat": "いま〜してる", "prompt": "She ( ___ ) making curry now.", "hint": "かのじょは いま カレーを つくっています。", "choices": ["is", "are", "does"], "answer": "is", "speak": "She  ...  making curry now."},
-        {"id": "f18", "type": "fill", "cat": "いま〜してる", "prompt": "What are you ( ___ ) now?", "hint": "いま 何をしていますか？", "choices": ["doing", "do", "does"], "answer": "doing", "speak": "What are you  ...  now?"},
-        {"id": "f19", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) do you live? — In Osaka.", "hint": "どこに すんでいますか？ — 大阪です。", "choices": ["Where", "When", "Who"], "answer": "Where", "speak": " ...  do you live? — In Osaka."},
-        {"id": "f20", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) is your birthday? — In May.", "hint": "たんじょうびは いつですか？ — 5月です。", "choices": ["When", "Where", "Who"], "answer": "When", "speak": " ...  is your birthday? — In May."},
-        {"id": "f21", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) bag is this? — It is mine.", "hint": "これは だれのかばんですか？ — わたしのです。", "choices": ["Whose", "Who", "Where"], "answer": "Whose", "speak": " ...  bag is this? — It is mine."},
-        {"id": "f22", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) many dogs do you have? — Two.", "hint": "いぬを 何びき かっていますか？ — 2ひきです。", "choices": ["How", "What", "Who"], "answer": "How", "speak": " ...  many dogs do you have? — Two."},
-        {"id": "f23", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) do you like, cats or dogs?", "hint": "ねこと いぬ、どちらが すきですか？", "choices": ["Which", "Who", "Where"], "answer": "Which", "speak": " ...  do you like, cats or dogs?"},
-        {"id": "f24", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) time do you go to bed? — At nine.", "hint": "何時に ねますか？ — 9時です。", "choices": ["What", "When", "How"], "answer": "What", "speak": " ...  time do you go to bed? — At nine."},
-        {"id": "f25", "type": "fill", "cat": "だれのもの", "prompt": "This is Ken. ( ___ ) favorite sport is soccer.", "hint": "こちらはケンです。かれの すきなスポーツはサッカーです。", "choices": ["His", "He", "Him"], "answer": "His", "speak": "This is Ken.  ...  favorite sport is soccer."},
-        {"id": "f26", "type": "fill", "cat": "だれのもの", "prompt": "Look at Yumi. I know ( ___ ) very well.", "hint": "ユミを見て。かのじょを よく しっているよ。", "choices": ["her", "she", "hers"], "answer": "her", "speak": "Look at Yumi. I know  ...  very well."},
-        {"id": "f27", "type": "fill", "cat": "だれのもの", "prompt": "That is my brother. I play with ( ___ ) every day.", "hint": "あれは兄（弟）です。まいにち かれと あそびます。", "choices": ["him", "he", "his"], "answer": "him", "speak": "That is my brother. I play with  ...  every day."},
-        {"id": "f28", "type": "fill", "cat": "だれのもの", "prompt": "This cap is ( ___ ). It has my name on it.", "hint": "このぼうしは わたしのです。なまえが 書いてあるよ。", "choices": ["mine", "my", "me"], "answer": "mine", "speak": "This cap is  ... . It has my name on it."},
-        {"id": "f29", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I get up ( ___ ) seven every morning.", "hint": "まいあさ 7時に おきます。", "choices": ["at", "in", "on"], "answer": "at", "speak": "I get up  ...  seven every morning."},
-        {"id": "f30", "type": "fill", "cat": "ばしょ・じかん", "prompt": "My birthday is ( ___ ) July.", "hint": "わたしの たんじょうびは 7月です。", "choices": ["in", "at", "on"], "answer": "in", "speak": "My birthday is  ...  July."},
-        {"id": "f31", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I play tennis ( ___ ) Sunday.", "hint": "日曜日に テニスをします。", "choices": ["on", "at", "in"], "answer": "on", "speak": "I play tennis  ...  Sunday."},
-        {"id": "f32", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I go to school ( ___ ) bus.", "hint": "バスで 学校へ行きます。", "choices": ["by", "on", "at"], "answer": "by", "speak": "I go to school  ...  bus."},
-        {"id": "f33", "type": "fill", "cat": "ばしょ・じかん", "prompt": "Please listen ( ___ ) this song.", "hint": "このうたを きいてください。", "choices": ["to", "at", "in"], "answer": "to", "speak": "Please listen  ...  this song."},
-        {"id": "f34", "type": "fill", "cat": "ばしょ・じかん", "prompt": "Look ( ___ ) that big bird!", "hint": "あの大きな とりを 見て！", "choices": ["at", "in", "on"], "answer": "at", "speak": "Look  ...  that big bird!"},
-        {"id": "f35", "type": "fill", "cat": "たんご・かたち", "prompt": "This is ( ___ ) orange.", "hint": "これは 1つの オレンジです。", "choices": ["an", "a", "many"], "answer": "an", "speak": "This is  ...  orange."},
-        {"id": "f36", "type": "fill", "cat": "たんご・かたち", "prompt": "I have two ( ___ ) in my bag.", "hint": "かばんの中に はこが 2つ あります。", "choices": ["boxes", "box", "a box"], "answer": "boxes", "speak": "I have two  ...  in my bag."},
-        {"id": "f37", "type": "fill", "cat": "たんご・かたち", "prompt": "There ( ___ ) two cats under the tree.", "hint": "木の下に ねこが 2ひき います。", "choices": ["are", "is", "am"], "answer": "are", "speak": "There  ...  two cats under the tree."},
-        {"id": "f38", "type": "fill", "cat": "たんご・かたち", "prompt": "I want ( ___ ) eat curry tonight.", "hint": "こんや カレーを たべたいです。", "choices": ["to", "for", "at"], "answer": "to", "speak": "I want  ...  eat curry tonight."},
-        {"id": "f39", "type": "fill", "cat": "たんご・かたち", "prompt": "I ( ___ ) my hands before dinner.", "hint": "夕ごはんの前に 手を あらいます。", "choices": ["wash", "watch", "walk"], "answer": "wash", "speak": "I  ...  my hands before dinner."},
-        {"id": "r01", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Can you swim?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, I can.", "Yes, I do.", "Yes, I am."], "answer": "Yes, I can.", "speak": "Can you swim?"},
-        {"id": "r02", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Do you like music?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, I do.", "Yes, I am.", "Yes, I can."], "answer": "Yes, I do.", "speak": "Do you like music?"},
-        {"id": "r03", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Does she play tennis?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, she does.", "Yes, she is.", "Yes, I do."], "answer": "Yes, she does.", "speak": "Does she play tennis?"},
-        {"id": "r04", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Does Ken have a dog?\"", "hint": "なんと返すのが しぜん？", "choices": ["No, he doesn't.", "No, he isn't.", "No, I don't."], "answer": "No, he doesn't.", "speak": "Does Ken have a dog?"},
-        {"id": "r05", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Are you hungry?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, I am.", "Yes, I do.", "Yes, it is."], "answer": "Yes, I am.", "speak": "Are you hungry?"},
-        {"id": "r06", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Is this your dog?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, it is.", "Yes, I do.", "Yes, I can."], "answer": "Yes, it is.", "speak": "Is this your dog?"},
-        {"id": "r07", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Is your mother a teacher?\"", "hint": "なんと返すのが しぜん？", "choices": ["No, she isn't.", "No, she doesn't.", "No, he isn't."], "answer": "No, she isn't.", "speak": "Is your mother a teacher?"},
-        {"id": "r08", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Are you watching TV now?\"", "hint": "なんと返すのが しぜん？", "choices": ["No, I'm not.", "No, I don't.", "No, I can't."], "answer": "No, I'm not.", "speak": "Are you watching TV now?"},
-        {"id": "r09", "type": "reply", "cat": "Yes/No返し", "prompt": "\"Can your father cook?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, he can.", "Yes, he does.", "Yes, I can."], "answer": "Yes, he can.", "speak": "Can your father cook?"},
-        {"id": "r10", "type": "reply", "cat": "しつもん返し", "prompt": "\"What time is it?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's seven.", "It's sunny.", "It's Monday."], "answer": "It's seven.", "speak": "What time is it?"},
-        {"id": "r11", "type": "reply", "cat": "しつもん返し", "prompt": "\"What day is it today?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's Friday.", "It's three o'clock.", "It's May."], "answer": "It's Friday.", "speak": "What day is it today?"},
-        {"id": "r12", "type": "reply", "cat": "しつもん返し", "prompt": "\"What subject do you like?\"", "hint": "なんと返すのが しぜん？", "choices": ["I like math.", "I like curry.", "It's Sunday."], "answer": "I like math.", "speak": "What subject do you like?"},
-        {"id": "r13", "type": "reply", "cat": "しつもん返し", "prompt": "\"What are you doing?\"", "hint": "なんと返すのが しぜん？", "choices": ["I'm reading a book.", "I'm eight years old.", "I'm from Japan."], "answer": "I'm reading a book.", "speak": "What are you doing?"},
-        {"id": "r14", "type": "reply", "cat": "しつもん返し", "prompt": "\"Where is my cap?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's on the desk.", "It's blue.", "Yes, it is."], "answer": "It's on the desk.", "speak": "Where is my cap?"},
-        {"id": "r15", "type": "reply", "cat": "しつもん返し", "prompt": "\"Where are you from?\"", "hint": "なんと返すのが しぜん？", "choices": ["I'm from Osaka.", "I'm fine, thank you.", "At seven."], "answer": "I'm from Osaka.", "speak": "Where are you from?"},
-        {"id": "r16", "type": "reply", "cat": "しつもん返し", "prompt": "\"When is your birthday?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's in August.", "It's seven o'clock.", "In the park."], "answer": "It's in August.", "speak": "When is your birthday?"},
-        {"id": "r17", "type": "reply", "cat": "しつもん返し", "prompt": "\"Who is that boy?\"", "hint": "なんと返すのが しぜん？", "choices": ["He is my brother.", "It is a book.", "At six."], "answer": "He is my brother.", "speak": "Who is that boy?"},
-        {"id": "r18", "type": "reply", "cat": "しつもん返し", "prompt": "\"Whose pencil is this?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's mine.", "It's red.", "It's on the desk."], "answer": "It's mine.", "speak": "Whose pencil is this?"},
-        {"id": "r19", "type": "reply", "cat": "しつもん返し", "prompt": "\"Which do you like, cats or dogs?\"", "hint": "なんと返すのが しぜん？", "choices": ["I like dogs.", "Yes, I do.", "Two dogs."], "answer": "I like dogs.", "speak": "Which do you like, cats or dogs?"},
-        {"id": "r20", "type": "reply", "cat": "しつもん返し", "prompt": "\"How old are you?\"", "hint": "なんと返すのが しぜん？", "choices": ["I'm eight.", "I'm fine.", "It's Monday."], "answer": "I'm eight.", "speak": "How old are you?"},
-        {"id": "r21", "type": "reply", "cat": "しつもん返し", "prompt": "\"How many pens do you have?\"", "hint": "なんと返すのが しぜん？", "choices": ["I have three.", "I'm fine.", "It's three o'clock."], "answer": "I have three.", "speak": "How many pens do you have?"},
-        {"id": "r22", "type": "reply", "cat": "しつもん返し", "prompt": "\"How do you go to school?\"", "hint": "なんと返すのが しぜん？", "choices": ["By bus.", "At eight.", "In Tokyo."], "answer": "By bus.", "speak": "How do you go to school?"},
-        {"id": "r23", "type": "reply", "cat": "しつもん返し", "prompt": "\"How much is this cap?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's 500 yen.", "It's five o'clock.", "I have five."], "answer": "It's 500 yen.", "speak": "How much is this cap?"},
-        {"id": "r24", "type": "reply", "cat": "しつもん返し", "prompt": "\"How is the weather?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's sunny.", "It's ten.", "I'm hungry."], "answer": "It's sunny.", "speak": "How is the weather?"},
-        {"id": "r25", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Thank you very much!\"", "hint": "なんと返すのが しぜん？", "choices": ["You're welcome!", "Nice to meet you!", "Good night!"], "answer": "You're welcome!", "speak": "Thank you very much!"},
-        {"id": "r26", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Can I use your eraser?\"", "hint": "なんと返すのが しぜん？", "choices": ["Sure, here you are.", "Yes, I do.", "You're welcome."], "answer": "Sure, here you are.", "speak": "Can I use your eraser?"},
-        {"id": "r27", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Do you want some water?\"", "hint": "なんと返すのが しぜん？", "choices": ["Yes, please.", "You're welcome.", "Here you are."], "answer": "Yes, please.", "speak": "Do you want some water?"},
-        {"id": "r28", "type": "reply", "cat": "あいさつ会話", "prompt": "\"I'm sorry.\"", "hint": "なんと返すのが しぜん？", "choices": ["That's OK.", "Thank you!", "Me too!"], "answer": "That's OK.", "speak": "I'm sorry."},
-        {"id": "r29", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Let's play dodgeball!\"", "hint": "なんと返すのが しぜん？", "choices": ["Good idea!", "You're welcome!", "I'm sorry."], "answer": "Good idea!", "speak": "Let's play dodgeball!"},
-        {"id": "r30", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Excuse me. Where is the station?\"", "hint": "なんと返すのが しぜん？", "choices": ["It's over there.", "You're welcome.", "I'm fine."], "answer": "It's over there.", "speak": "Excuse me. Where is the station?"}
+        {"id": "f01", "type": "fill", "cat": "am・is・are", "prompt": "My sister ( ___ ) a student.", "hint": "わたしの おねえちゃん（いもうと）は がくせいです。", "choices": ["is", "are", "am"], "answer": "is", "speak": "My sister  ...  a student.", "exp": "I と you いがいの「1人・1つ」のときは is！I は am、2人いじょうは are だよ。"},
+        {"id": "f02", "type": "fill", "cat": "am・is・are", "prompt": "We ( ___ ) good friends.", "hint": "わたしたちは なかよしです。", "choices": ["are", "is", "am"], "answer": "are", "speak": "We  ...  good friends.", "exp": "We（わたしたち＝2人いじょう）のときは are をつかうよ！"},
+        {"id": "f03", "type": "fill", "cat": "am・is・are", "prompt": "( ___ ) you from Osaka? — Yes, I am.", "hint": "大阪の うまれですか？ — はい。", "choices": ["Are", "Do", "Is"], "answer": "Are", "speak": " ...  you from Osaka? — Yes, I am.", "exp": "答えが Yes, I am. だから、Are you 〜? で聞くよ！Do だと Yes, I do. になるよ。"},
+        {"id": "f04", "type": "fill", "cat": "am・is・are", "prompt": "This dog ( ___ ) not big. It is small.", "hint": "この いぬは 大きくありません。小さいです。", "choices": ["is", "are", "does"], "answer": "is", "speak": "This dog  ...  not big. It is small.", "exp": "「〜です／〜ではありません」を言うときは is not！This dog は1ぴきだから is だよ。"},
+        {"id": "f05", "type": "fill", "cat": "どうし", "prompt": "My father ( ___ ) a red car.", "hint": "お父さんは 赤い車を もっています。", "choices": ["has", "have", "is"], "answer": "has", "speak": "My father  ...  a red car.", "exp": "My father（I・you いがいの1人）のときは have じゃなくて has になるよ！"},
+        {"id": "f06", "type": "fill", "cat": "どうし", "prompt": "My mother ( ___ ) dinner every day.", "hint": "お母さんは まいにち 夕ごはんを つくります。", "choices": ["cooks", "cook", "cooking"], "answer": "cooks", "speak": "My mother  ...  dinner every day.", "exp": "My mother（I・you いがいの1人）のときは、うごきのことばに s をつけて cooks だよ！"},
+        {"id": "f07", "type": "fill", "cat": "どうし", "prompt": "Ken ( ___ ) English after school.", "hint": "ケンは ほうかごに えいごを べんきょうします。", "choices": ["studies", "study", "studying"], "answer": "studies", "speak": "Ken  ...  English after school.", "exp": "Ken（1人）のとき、study はさいごの y を ies にかえて studies になるよ！"},
+        {"id": "f08", "type": "fill", "cat": "どうし", "prompt": "She ( ___ ) like apples.", "hint": "かのじょは りんごが すきではありません。", "choices": ["doesn't", "don't", "isn't"], "answer": "doesn't", "speak": "She  ...  like apples.", "exp": "She（かのじょ）の「〜しない」は don't じゃなくて doesn't だよ！"},
+        {"id": "f09", "type": "fill", "cat": "どうし", "prompt": "I ( ___ ) have a bike.", "hint": "わたしは じてんしゃを もっていません。", "choices": ["don't", "doesn't", "am not"], "answer": "don't", "speak": "I  ...  have a bike.", "exp": "I（わたし）の「もっていない」は don't have だよ！doesn't は he や she のとき。"},
+        {"id": "f10", "type": "fill", "cat": "どうし", "prompt": "( ___ ) your brother play soccer? — Yes, he does.", "hint": "おにいさんは サッカーをしますか？ — はい。", "choices": ["Does", "Do", "Is"], "answer": "Does", "speak": " ...  your brother play soccer? — Yes, he does.", "exp": "your brother（1人）に play のようなうごきで聞くときは Does ではじめるよ！"},
+        {"id": "f11", "type": "fill", "cat": "どうし", "prompt": "Does she ( ___ ) a cat? — No, she doesn't.", "hint": "かのじょは ねこを かっていますか？ — いいえ。", "choices": ["have", "has", "having"], "answer": "have", "speak": "Does she  ...  a cat? — No, she doesn't.", "exp": "Does をつかった文では、うしろのことばは もとの形（have）にもどるよ！has にしないよ。"},
+        {"id": "f12", "type": "fill", "cat": "can・おねがい", "prompt": "Can you ( ___ ) the piano?", "hint": "ピアノを ひけますか？", "choices": ["play", "plays", "playing"], "answer": "play", "speak": "Can you  ...  the piano?", "exp": "Can のうしろは、いつでも もとの形（play）！s や ing はつけないよ。"},
+        {"id": "f13", "type": "fill", "cat": "can・おねがい", "prompt": "Please ( ___ ) the window.", "hint": "まどを あけてください。", "choices": ["open", "opens", "opening"], "answer": "open", "speak": "Please  ...  the window.", "exp": "Please のうしろは、いつでも もとの形（open）だよ！"},
+        {"id": "f14", "type": "fill", "cat": "can・おねがい", "prompt": "Let's ( ___ ) to the park!", "hint": "こうえんへ 行こう！", "choices": ["go", "goes", "going"], "answer": "go", "speak": "Let's  ...  to the park!", "exp": "Let's のうしろは、いつでも もとの形（go）だよ！"},
+        {"id": "f15", "type": "fill", "cat": "can・おねがい", "prompt": "( ___ ) run in the classroom.", "hint": "きょうしつで はしらないで。", "choices": ["Don't", "Doesn't", "Not"], "answer": "Don't", "speak": " ...  run in the classroom.", "exp": "「〜しないで！」と止めるときは、いちばん前に Don't をつけるよ！"},
+        {"id": "f16", "type": "fill", "cat": "いま〜してる", "prompt": "Ken is ( ___ ) a book now.", "hint": "ケンは いま 本を よんでいます。", "choices": ["reading", "read", "reads"], "answer": "reading", "speak": "Ken is  ...  a book now.", "exp": "is ＋ 〜ing で「いま〜している」になるよ！reading をえらぼう。"},
+        {"id": "f17", "type": "fill", "cat": "いま〜してる", "prompt": "She ( ___ ) making curry now.", "hint": "かのじょは いま カレーを つくっています。", "choices": ["is", "are", "does"], "answer": "is", "speak": "She  ...  making curry now.", "exp": "「いま〜している」は am・is・are ＋ 〜ing！She だから is をえらぶよ。"},
+        {"id": "f18", "type": "fill", "cat": "いま〜してる", "prompt": "What are you ( ___ ) now?", "hint": "いま 何をしていますか？", "choices": ["doing", "do", "does"], "answer": "doing", "speak": "What are you  ...  now?", "exp": "are you ＋ 〜ing で「いま何をしているの？」になるから doing だよ！"},
+        {"id": "f19", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) do you live? — In Osaka.", "hint": "どこに すんでいますか？ — 大阪です。", "choices": ["Where", "When", "Who"], "answer": "Where", "speak": " ...  do you live? — In Osaka.", "exp": "答えが In Osaka（ばしょ）だから、「どこ？」の Where をつかうよ！"},
+        {"id": "f20", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) is your birthday? — In May.", "hint": "たんじょうびは いつですか？ — 5月です。", "choices": ["When", "Where", "Who"], "answer": "When", "speak": " ...  is your birthday? — In May.", "exp": "答えが In May（5月）だから、「いつ？」の When をつかうよ！"},
+        {"id": "f21", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) bag is this? — It is mine.", "hint": "これは だれのかばんですか？ — わたしのです。", "choices": ["Whose", "Who", "Where"], "answer": "Whose", "speak": " ...  bag is this? — It is mine.", "exp": "答えが mine（わたしのもの）だから、「だれの？」の Whose をつかうよ！"},
+        {"id": "f22", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) many dogs do you have? — Two.", "hint": "いぬを 何びき かっていますか？ — 2ひきです。", "choices": ["How", "What", "Who"], "answer": "How", "speak": " ...  many dogs do you have? — Two.", "exp": "数を聞くときは How many 〜? でセットだよ！"},
+        {"id": "f23", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) do you like, cats or dogs?", "hint": "ねこと いぬ、どちらが すきですか？", "choices": ["Which", "Who", "Where"], "answer": "Which", "speak": " ...  do you like, cats or dogs?", "exp": "cats or dogs（どっち？）と 2つからえらぶときは Which だよ！"},
+        {"id": "f24", "type": "fill", "cat": "ぎもんし", "prompt": "( ___ ) time do you go to bed? — At nine.", "hint": "何時に ねますか？ — 9時です。", "choices": ["What", "When", "How"], "answer": "What", "speak": " ...  time do you go to bed? — At nine.", "exp": "何時か聞くときは What time 〜? でセットだよ！"},
+        {"id": "f25", "type": "fill", "cat": "だれのもの", "prompt": "This is Ken. ( ___ ) favorite sport is soccer.", "hint": "こちらはケンです。かれの すきなスポーツはサッカーです。", "choices": ["His", "He", "Him"], "answer": "His", "speak": "This is Ken.  ...  favorite sport is soccer.", "exp": "「かれの〜」と ものの前につけるときは His！He は「かれは」、Him は「かれを」だよ。"},
+        {"id": "f26", "type": "fill", "cat": "だれのもの", "prompt": "Look at Yumi. I know ( ___ ) very well.", "hint": "ユミを見て。かのじょを よく しっているよ。", "choices": ["her", "she", "hers"], "answer": "her", "speak": "Look at Yumi. I know  ...  very well.", "exp": "know（しっている）のうしろで「かのじょを」と言うときは her だよ！"},
+        {"id": "f27", "type": "fill", "cat": "だれのもの", "prompt": "That is my brother. I play with ( ___ ) every day.", "hint": "あれは おにいちゃん（おとうと）です。まいにち かれと あそびます。", "choices": ["him", "he", "his"], "answer": "him", "speak": "That is my brother. I play with  ...  every day.", "exp": "with（〜といっしょに）のうしろで「かれと」と言うときは him だよ！"},
+        {"id": "f28", "type": "fill", "cat": "だれのもの", "prompt": "This cap is ( ___ ). It has my name on it.", "hint": "このぼうしは わたしのです。なまえが 書いてあるよ。", "choices": ["mine", "my", "me"], "answer": "mine", "speak": "This cap is  ... . It has my name on it.", "exp": "うしろに cap などのことばがつかない「わたしのもの」は my じゃなくて mine だよ！"},
+        {"id": "f29", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I get up ( ___ ) seven every morning.", "hint": "まいあさ 7時に おきます。", "choices": ["at", "in", "on"], "answer": "at", "speak": "I get up  ...  seven every morning.", "exp": "何時（seven＝7時）の前は at！月なら in、曜日なら on だよ。"},
+        {"id": "f30", "type": "fill", "cat": "ばしょ・じかん", "prompt": "My birthday is ( ___ ) July.", "hint": "わたしの たんじょうびは 7月です。", "choices": ["in", "at", "on"], "answer": "in", "speak": "My birthday is  ...  July.", "exp": "月（July＝7月）の前は in！何時なら at、曜日なら on だよ。"},
+        {"id": "f31", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I play tennis ( ___ ) Sunday.", "hint": "日曜日に テニスをします。", "choices": ["on", "at", "in"], "answer": "on", "speak": "I play tennis  ...  Sunday.", "exp": "曜日（Sunday＝日曜日）の前は on！何時は at、月は in だよ。"},
+        {"id": "f32", "type": "fill", "cat": "ばしょ・じかん", "prompt": "I go to school ( ___ ) bus.", "hint": "バスで 学校へ行きます。", "choices": ["by", "on", "at"], "answer": "by", "speak": "I go to school  ...  bus.", "exp": "のりもの（バスや電車）で行くときは by bus のように by をつかうよ！"},
+        {"id": "f33", "type": "fill", "cat": "ばしょ・じかん", "prompt": "Please listen ( ___ ) this song.", "hint": "このうたを きいてください。", "choices": ["to", "at", "in"], "answer": "to", "speak": "Please listen  ...  this song.", "exp": "「〜を聞く」は listen to でセット！to をわすれずにね。"},
+        {"id": "f34", "type": "fill", "cat": "ばしょ・じかん", "prompt": "Look ( ___ ) that big bird!", "hint": "あの大きな とりを 見て！", "choices": ["at", "in", "on"], "answer": "at", "speak": "Look  ...  that big bird!", "exp": "「〜を見る」は look at でセット！at をわすれずにね。"},
+        {"id": "f35", "type": "fill", "cat": "たんご・かたち", "prompt": "This is ( ___ ) orange.", "hint": "これは 1つの オレンジです。", "choices": ["an", "a", "many"], "answer": "an", "speak": "This is  ...  orange.", "exp": "orange は「あ・い・う・え・お」の音ではじまるから a じゃなくて an だよ！"},
+        {"id": "f36", "type": "fill", "cat": "たんご・かたち", "prompt": "I have two ( ___ ) in my bag.", "hint": "かばんの中に はこが 2つ あります。", "choices": ["boxes", "box", "a box"], "answer": "boxes", "speak": "I have two  ...  in my bag.", "exp": "two（2つ）だから s や es をつけるよ！box は x でおわるから boxes だよ。"},
+        {"id": "f37", "type": "fill", "cat": "たんご・かたち", "prompt": "There ( ___ ) two cats under the tree.", "hint": "木の下に ねこが 2ひき います。", "choices": ["are", "is", "am"], "answer": "are", "speak": "There  ...  two cats under the tree.", "exp": "two cats（2ひき＝2つ以上）がいるから There is じゃなくて There are だよ！"},
+        {"id": "f38", "type": "fill", "cat": "たんご・かたち", "prompt": "I want ( ___ ) eat curry tonight.", "hint": "こんや カレーを たべたいです。", "choices": ["to", "for", "at"], "answer": "to", "speak": "I want  ...  eat curry tonight.", "exp": "「〜したい」は want to ＋ うごきのことば（eat など）でセットだよ！"},
+        {"id": "f39", "type": "fill", "cat": "たんご・かたち", "prompt": "I ( ___ ) my hands before dinner.", "hint": "夕ごはんの前に 手を あらいます。", "choices": ["wash", "watch", "walk"], "answer": "wash", "speak": "I  ...  my hands before dinner.", "exp": "wash＝あらう、watch＝見る、walk＝あるく。手をあらうから wash だよ！"},
+        {"id": "r01", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Can you swim?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, I can.", "Yes, I do.", "Yes, I am."], "answer": "Yes, I can.", "speak": "Can you swim?", "exp": "Can you 〜? と聞かれたら、同じ can をつかって Yes, I can. でかえすよ！"},
+        {"id": "r02", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Do you like music?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, I do.", "Yes, I am.", "Yes, I can."], "answer": "Yes, I do.", "speak": "Do you like music?", "exp": "Do you 〜? と聞かれたら、同じ do をつかって Yes, I do. でかえすよ！"},
+        {"id": "r03", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Does she play tennis?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, she does.", "Yes, she is.", "Yes, I do."], "answer": "Yes, she does.", "speak": "Does she play tennis?", "exp": "Does she 〜? と聞かれたら、she と does をそろえて Yes, she does. だよ！"},
+        {"id": "r04", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Does Ken have a dog?\"", "hint": "なんと かえすのが しぜん？", "choices": ["No, he doesn't.", "No, he isn't.", "No, I don't."], "answer": "No, he doesn't.", "speak": "Does Ken have a dog?", "exp": "Ken は男の子だから he にかえて、Does に合わせて No, he doesn't. だよ！"},
+        {"id": "r05", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Are you hungry?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, I am.", "Yes, I do.", "Yes, it is."], "answer": "Yes, I am.", "speak": "Are you hungry?", "exp": "Are you 〜? と聞かれたら、I に合う am で Yes, I am. とかえすよ！"},
+        {"id": "r06", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Is this your dog?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, it is.", "Yes, I do.", "Yes, I can."], "answer": "Yes, it is.", "speak": "Is this your dog?", "exp": "Is this 〜? と聞かれたら、this を it にかえて Yes, it is. とかえすよ！"},
+        {"id": "r07", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Is your mother a teacher?\"", "hint": "なんと かえすのが しぜん？", "choices": ["No, she isn't.", "No, she doesn't.", "No, he isn't."], "answer": "No, she isn't.", "speak": "Is your mother a teacher?", "exp": "your mother は女の人だから she、Is で聞かれたから No, she isn't. だよ！"},
+        {"id": "r08", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Are you watching TV now?\"", "hint": "なんと かえすのが しぜん？", "choices": ["No, I'm not.", "No, I don't.", "No, I can't."], "answer": "No, I'm not.", "speak": "Are you watching TV now?", "exp": "Are you 〜? と聞かれたから、No, I don't. じゃなくて No, I'm not. だよ！"},
+        {"id": "r09", "type": "reply", "cat": "Yes/Noかえし", "prompt": "\"Can your father cook?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, he can.", "Yes, he does.", "Yes, I can."], "answer": "Yes, he can.", "speak": "Can your father cook?", "exp": "your father は男の人だから he、Can で聞かれたから Yes, he can. だよ！"},
+        {"id": "r10", "type": "reply", "cat": "しつもんかえし", "prompt": "\"What time is it?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's seven.", "It's sunny.", "It's Monday."], "answer": "It's seven.", "speak": "What time is it?", "exp": "What time（何時？）だから、じかんの It's seven.（7時）でかえすよ！"},
+        {"id": "r11", "type": "reply", "cat": "しつもんかえし", "prompt": "\"What day is it today?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's Friday.", "It's three o'clock.", "It's May."], "answer": "It's Friday.", "speak": "What day is it today?", "exp": "What day（何曜日？）だから、曜日の It's Friday.（金曜日）でかえすよ！"},
+        {"id": "r12", "type": "reply", "cat": "しつもんかえし", "prompt": "\"What subject do you like?\"", "hint": "なんと かえすのが しぜん？", "choices": ["I like math.", "I like curry.", "It's Sunday."], "answer": "I like math.", "speak": "What subject do you like?", "exp": "subject は「きょうか（べんきょう）」のこと！だから math（算数）でかえすよ。"},
+        {"id": "r13", "type": "reply", "cat": "しつもんかえし", "prompt": "\"What are you doing?\"", "hint": "なんと かえすのが しぜん？", "choices": ["I'm reading a book.", "I'm eight years old.", "I'm from Japan."], "answer": "I'm reading a book.", "speak": "What are you doing?", "exp": "What are you doing?（いま何してる？）には I'm 〜ing でかえすよ！"},
+        {"id": "r14", "type": "reply", "cat": "しつもんかえし", "prompt": "\"Where is my cap?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's on the desk.", "It's blue.", "Yes, it is."], "answer": "It's on the desk.", "speak": "Where is my cap?", "exp": "Where（どこ？）と聞かれたら、ばしょ（on the desk＝つくえの上）でかえすよ！"},
+        {"id": "r15", "type": "reply", "cat": "しつもんかえし", "prompt": "\"Where are you from?\"", "hint": "なんと かえすのが しぜん？", "choices": ["I'm from Osaka.", "I'm fine, thank you.", "At seven."], "answer": "I'm from Osaka.", "speak": "Where are you from?", "exp": "Where are you from?（どこのまち・くに？）には I'm from 〜 でかえすよ！"},
+        {"id": "r16", "type": "reply", "cat": "しつもんかえし", "prompt": "\"When is your birthday?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's in August.", "It's seven o'clock.", "In the park."], "answer": "It's in August.", "speak": "When is your birthday?", "exp": "When（いつ？）と聞かれたら、月や日（in August＝8月）でかえすよ！"},
+        {"id": "r17", "type": "reply", "cat": "しつもんかえし", "prompt": "\"Who is that boy?\"", "hint": "なんと かえすのが しぜん？", "choices": ["He is my brother.", "It is a book.", "At six."], "answer": "He is my brother.", "speak": "Who is that boy?", "exp": "Who（だれ？）と聞かれたら、人のこと（He is my brother.）でかえすよ！"},
+        {"id": "r18", "type": "reply", "cat": "しつもんかえし", "prompt": "\"Whose pencil is this?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's mine.", "It's red.", "It's on the desk."], "answer": "It's mine.", "speak": "Whose pencil is this?", "exp": "Whose（だれの？）と聞かれたら、だれのものか（It's mine.）でかえすよ！"},
+        {"id": "r19", "type": "reply", "cat": "しつもんかえし", "prompt": "\"Which do you like, cats or dogs?\"", "hint": "なんと かえすのが しぜん？", "choices": ["I like dogs.", "Yes, I do.", "Two dogs."], "answer": "I like dogs.", "speak": "Which do you like, cats or dogs?", "exp": "Which 〜, A or B?（どっち？）には Yes じゃなく、えらんだ方を答えるよ！"},
+        {"id": "r20", "type": "reply", "cat": "しつもんかえし", "prompt": "\"How old are you?\"", "hint": "なんと かえすのが しぜん？", "choices": ["I'm eight.", "I'm fine.", "It's Monday."], "answer": "I'm eight.", "speak": "How old are you?", "exp": "How old（何さい？）と聞かれたら、I'm eight.（8さい）のように答えるよ！"},
+        {"id": "r21", "type": "reply", "cat": "しつもんかえし", "prompt": "\"How many pens do you have?\"", "hint": "なんと かえすのが しぜん？", "choices": ["I have three.", "I'm fine.", "It's three o'clock."], "answer": "I have three.", "speak": "How many pens do you have?", "exp": "How many（いくつ？）と聞かれたら、数（I have three.）でかえすよ！"},
+        {"id": "r22", "type": "reply", "cat": "しつもんかえし", "prompt": "\"How do you go to school?\"", "hint": "なんと かえすのが しぜん？", "choices": ["By bus.", "At eight.", "In Tokyo."], "answer": "By bus.", "speak": "How do you go to school?", "exp": "How do you go（どうやって行く？）には、行き方（By bus.）でかえすよ！"},
+        {"id": "r23", "type": "reply", "cat": "しつもんかえし", "prompt": "\"How much is this cap?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's 500 yen.", "It's five o'clock.", "I have five."], "answer": "It's 500 yen.", "speak": "How much is this cap?", "exp": "How much（いくら？）と聞かれたら、ねだん（It's 500 yen.）でかえすよ！"},
+        {"id": "r24", "type": "reply", "cat": "しつもんかえし", "prompt": "\"How is the weather?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's sunny.", "It's ten.", "I'm hungry."], "answer": "It's sunny.", "speak": "How is the weather?", "exp": "weather は「天気」のこと！だから It's sunny.（晴れ）でかえすよ。"},
+        {"id": "r25", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Thank you very much!\"", "hint": "なんと かえすのが しぜん？", "choices": ["You're welcome!", "Nice to meet you!", "Good night!"], "answer": "You're welcome!", "speak": "Thank you very much!", "exp": "Thank you!（ありがとう）には You're welcome!（どういたしまして）をセットでおぼえよう！"},
+        {"id": "r26", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Can I use your eraser?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Sure, here you are.", "Yes, I do.", "You're welcome."], "answer": "Sure, here you are.", "speak": "Can I use your eraser?", "exp": "Can I use 〜?（かりていい？）にOKするときは Sure, here you are.（いいよ、どうぞ）！"},
+        {"id": "r27", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Do you want some water?\"", "hint": "なんと かえすのが しぜん？", "choices": ["Yes, please.", "You're welcome.", "Here you are."], "answer": "Yes, please.", "speak": "Do you want some water?", "exp": "Do you want some 〜?（いる？）に「ほしい！」と言うときは Yes, please. だよ！"},
+        {"id": "r28", "type": "reply", "cat": "あいさつ会話", "prompt": "\"I'm sorry.\"", "hint": "なんと かえすのが しぜん？", "choices": ["That's OK.", "Thank you!", "Me too!"], "answer": "That's OK.", "speak": "I'm sorry.", "exp": "I'm sorry.（ごめんね）には That's OK.（だいじょうぶだよ）でかえすよ！"},
+        {"id": "r29", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Let's play dodgeball!\"", "hint": "なんと かえすのが しぜん？", "choices": ["Good idea!", "You're welcome!", "I'm sorry."], "answer": "Good idea!", "speak": "Let's play dodgeball!", "exp": "Let's 〜!（〜しよう！）に「いいよ！」とのるときは Good idea!（いいね！）だよ！"},
+        {"id": "r30", "type": "reply", "cat": "あいさつ会話", "prompt": "\"Excuse me. Where is the station?\"", "hint": "なんと かえすのが しぜん？", "choices": ["It's over there.", "You're welcome.", "I'm fine."], "answer": "It's over there.", "speak": "Excuse me. Where is the station?", "exp": "Where is the station?（えきはどこ？）には It's over there.（あそこだよ）でかえすよ！"}
       ];
       let slideQuizOrder = [];
       let slideQuizTimer = null;
@@ -20936,6 +21046,10 @@
         if (hintEl) hintEl.textContent = q.hint || '';
         const fbEl = $('slide-quiz-feedback');
         if (fbEl) { fbEl.classList.add('hidden'); fbEl.textContent = ''; }
+        const revBox = $('slide-quiz-review-box');
+        if (revBox) revBox.classList.add('hidden');
+        const footNote = $('slide-quiz-footer-note');
+        if (footNote) footNote.classList.remove('hidden');
 
         const choicesWrap = $('slide-quiz-choices');
         if (choicesWrap) {
@@ -20966,23 +21080,52 @@
                   b.innerHTML = `<span>${txt}</span><span>✕</span>`;
                 }
               });
-              if (fbEl) {
-                fbEl.classList.remove('hidden');
-                if (isCorrect) {
+              if (isCorrect) {
+                if (fbEl) {
+                  fbEl.classList.remove('hidden');
                   fbEl.className = 'rounded-xl px-3 py-2 text-center text-xs font-black bg-emerald-100 border border-emerald-400 text-emerald-900';
                   fbEl.textContent = '⭕ せいかい！そのままスタート！';
-                  playSfx('correct');
-                } else {
-                  fbEl.className = 'rounded-xl px-3 py-2 text-center text-xs font-black bg-amber-100 border border-amber-400 text-amber-900';
-                  fbEl.textContent = `💡 せいかいは「${q.answer}」！そのままスタート！`;
-                  playSfx('tap');
+                }
+                playSfx('correct');
+                // Non-stop 0.8s auto-launch on correct answer!
+                slideQuizTimer = setTimeout(() => {
+                  closeSlideEnglishQuizModal();
+                  if (typeof onDoneCallback === 'function') onDoneCallback(true);
+                }, 800);
+              } else {
+                playSfx('tap');
+                if (fbEl) {
+                  fbEl.classList.remove('hidden');
+                  fbEl.className = 'rounded-xl px-3 py-2 text-center text-xs font-black bg-rose-100 border border-rose-300 text-rose-800';
+                  fbEl.textContent = `おしい！せいかいは「${q.answer}」だよ`;
+                }
+                const fullCorrectEn = q.type === 'fill'
+                  ? q.prompt.replace(/\(\s*___\s*\)/g, q.answer)
+                  : q.answer;
+                const sentEl = $('slide-quiz-correct-sentence');
+                if (sentEl) sentEl.textContent = fullCorrectEn;
+                const expEl = $('slide-quiz-explain');
+                if (expEl) expEl.textContent = q.exp || '声に出してよんで おぼえよう！';
+                if (revBox) revBox.classList.remove('hidden');
+                if (footNote) footNote.classList.add('hidden');
+                const speakAnsBtn = $('btn-slide-quiz-speak-ans');
+                if (speakAnsBtn) {
+                  speakAnsBtn.onclick = () => {
+                    if (typeof speakEnglish === 'function') speakEnglish(fullCorrectEn);
+                  };
+                }
+                const goBtn = $('btn-slide-quiz-go');
+                if (goBtn) {
+                  goBtn.onclick = () => {
+                    playSfx('tap');
+                    closeSlideEnglishQuizModal();
+                    if (typeof onDoneCallback === 'function') onDoneCallback(false);
+                  };
+                }
+                if (typeof speakEnglish === 'function') {
+                  speakEnglish(fullCorrectEn);
                 }
               }
-              // Non-stop 0.8s auto-launch straight onto the Mountain Log Slide!
-              slideQuizTimer = setTimeout(() => {
-                closeSlideEnglishQuizModal();
-                if (typeof onDoneCallback === 'function') onDoneCallback(isCorrect);
-              }, 800);
             });
             choicesWrap.appendChild(btn);
           });
@@ -31250,12 +31393,19 @@
         }
       }
 
+      const riverDropGeo = new THREE.SphereGeometry(0.24, 7, 6);
+      const riverPopDropGeo = new THREE.SphereGeometry(0.18, 6, 5);
+      const riverFishGeo = new THREE.SphereGeometry(0.26, 7, 5);
+      const riverRingGeo = new THREE.RingGeometry(0.72, 1.0, 26);
+
       function spawnRiverRipple(cx, cy, cz, baseR, growRate, life) {
         const ring = new THREE.Mesh(
-          new THREE.RingGeometry(baseR * 0.72, baseR, 26),
+          riverRingGeo,
           new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide, transparent: true, opacity: 0.85 })
         );
         ring.rotation.x = -Math.PI / 2;
+        const r0 = baseR || 1.0;
+        ring.scale.set(r0, r0, 1);
         ring.position.set(cx, cy + 0.16, cz);
         scene.add(ring);
         slideSparkleFX.push({
@@ -31267,13 +31417,12 @@
       }
 
       function spawnRiverPopBurst(cx, cy, cz) {
-        const dropGeo = new THREE.SphereGeometry(0.18, 6, 5);
         const cols = [0xffffff, 0xe0f2fe, 0x38bdf8, 0xfef08a];
         for (let i = 0; i < 20; i++) {
           const ang = (i / 20) * Math.PI * 2 + (Math.random() - 0.5) * 0.2;
           const spd = 0.05 + Math.random() * 0.09;
           const m = new THREE.Mesh(
-            dropGeo,
+            riverPopDropGeo,
             new THREE.MeshBasicMaterial({ color: cols[i % cols.length], transparent: true, opacity: 0.94 })
           );
           m.position.set(cx + Math.cos(ang) * 0.3, cy + 0.55, cz + Math.sin(ang) * 0.3);
@@ -31291,14 +31440,13 @@
       }
 
       function spawnRiverSplashBurst(cx, cy, cz) {
-        const dropGeo = new THREE.SphereGeometry(0.24, 7, 6);
         const splashCols = [0xffffff, 0xe0f2fe, 0x7dd3fc, 0x38bdf8];
         // 1) Towering central water geyser column ("ドボーン!! 大水柱!!")
         for (let i = 0; i < 24; i++) {
           const ang = Math.random() * Math.PI * 2;
           const rad = Math.random() * 0.55;
           const drop = new THREE.Mesh(
-            dropGeo,
+            riverDropGeo,
             new THREE.MeshBasicMaterial({
               color: i % 3 === 0 ? 0xffffff : splashCols[i % splashCols.length],
               transparent: true,
@@ -31323,7 +31471,7 @@
           const ang = (i / 42) * Math.PI * 2 + (Math.random() - 0.5) * 0.25;
           const spd = 0.07 + Math.random() * 0.16;
           const drop = new THREE.Mesh(
-            dropGeo,
+            riverDropGeo,
             new THREE.MeshBasicMaterial({
               color: splashCols[i % splashCols.length],
               transparent: true,
@@ -31344,12 +31492,11 @@
           });
         }
         // 3) 3 surprised river fish leaping out of the splash!
-        const fishGeo = new THREE.SphereGeometry(0.26, 7, 5);
         const fishCols = [0xf97316, 0xfacc15, 0x38bdf8];
         for (let f = 0; f < 3; f++) {
           const fAng = (f / 3) * Math.PI * 2 + 0.5;
           const fish = new THREE.Mesh(
-            fishGeo,
+            riverFishGeo,
             new THREE.MeshBasicMaterial({ color: fishCols[f], transparent: true, opacity: 0.98 })
           );
           fish.scale.set(1.65, 0.72, 0.55);
@@ -31369,7 +31516,7 @@
         const mistCols = [0xf43f5e, 0xf59e0b, 0xfacc15, 0x22c55e, 0x38bdf8, 0xa855f7];
         mistCols.forEach((mc, mi) => {
           const mist = new THREE.Mesh(
-            dropGeo,
+            riverDropGeo,
             new THREE.MeshBasicMaterial({ color: mc, transparent: true, opacity: 0.82 })
           );
           mist.scale.set(1.3, 1.3, 1.3);
@@ -31392,26 +31539,77 @@
         spawnRiverRipple(cx, cy + 0.06, cz, 1.85, 0.048, 68);
       }
 
-      let slideCongratsHideTimer = null;
-      function showSlideCongratsBanner(distM, isRiverSplash) {
-        const bEl = document.getElementById('f25-congrats-banner');
-        const subEl = document.getElementById('f25-congrats-sub');
-        if (!bEl) return;
-        if (slideCongratsHideTimer) { clearTimeout(slideCongratsHideTimer); slideCongratsHideTimer = null; }
-        if (subEl) {
-          subEl.textContent = isRiverSplash
-            ? `🌊 K点超え!! NEW RECORD! ${distM.toFixed(1)}m`
-            : `🏆 NEW RECORD! ${distM.toFixed(1)}m`;
+      let slideResultHideTimer = null;
+      function hideSlideResultCard() {
+        if (slideResultHideTimer) { clearTimeout(slideResultHideTimer); slideResultHideTimer = null; }
+        const card = document.getElementById('f25-slide-result-card');
+        if (card) card.classList.add('hidden');
+        const conf = document.getElementById('f25-confetti-layer');
+        if (conf) { conf.classList.add('hidden'); conf.innerHTML = ''; }
+      }
+
+      function spawnStageConfetti(count) {
+        const conf = document.getElementById('f25-confetti-layer');
+        if (!conf) return;
+        conf.innerHTML = '';
+        conf.classList.remove('hidden');
+        const cols = ['#facc15', '#f43f5e', '#38bdf8', '#22c55e', '#a855f7', '#fb923c', '#ffffff'];
+        const n = count || 34;
+        for (let i = 0; i < n; i++) {
+          const el = document.createElement('span');
+          el.className = 'f25-confetti-piece';
+          const w = 7 + Math.floor(Math.random() * 6);
+          const h = 10 + Math.floor(Math.random() * 7);
+          el.style.width = w + 'px';
+          el.style.height = h + 'px';
+          el.style.left = (4 + Math.random() * 92) + '%';
+          el.style.background = cols[i % cols.length];
+          el.style.animationDuration = (1.6 + Math.random() * 1.4).toFixed(2) + 's';
+          el.style.animationDelay = (Math.random() * 0.55).toFixed(2) + 's';
+          conf.appendChild(el);
         }
-        bEl.classList.remove('hidden');
-        // Restart pop-in animation cleanly
-        bEl.style.animation = 'none';
-        void bEl.offsetWidth;
-        bEl.style.animation = '';
-        slideCongratsHideTimer = setTimeout(() => {
-          bEl.classList.add('hidden');
-          slideCongratsHideTimer = null;
-        }, isRiverSplash ? 4200 : 3400);
+      }
+
+      function showSlideResultCard(opts) {
+        const card = document.getElementById('f25-slide-result-card');
+        const kEl = document.getElementById('f25-res-kicker');
+        const dEl = document.getElementById('f25-res-dist');
+        const sEl = document.getElementById('f25-res-sub');
+        if (!card) return;
+        hideSlideResultCard();
+        const distM = Number(opts.distM || 0);
+        const isNewBest = Boolean(opts.isNewBest);
+        const isRiver = Boolean(opts.isRiverSplash);
+        const prevBest = Number(opts.prevBest || 0);
+        const tierLabel = opts.tierLabel || 'ナイスジャンプ！';
+
+        card.className = 'f25-slide-result-card' + (isNewBest ? ' is-new-record' : (isRiver ? ' is-river' : ''));
+        if (kEl) {
+          if (isNewBest) kEl.textContent = '🎉 Congratulations!';
+          else if (isRiver) kEl.textContent = '🌊 K点超え!! 川にザブーン!!';
+          else kEl.textContent = '🪂 ジャンプ きろく';
+        }
+        if (dEl) dEl.textContent = `${distM.toFixed(1)}m`;
+        if (sEl) {
+          if (isNewBest) {
+            const deltaStr = prevBest > 0 ? `（+${(distM - prevBest).toFixed(1)}m UP!）` : '';
+            sEl.textContent = (isRiver ? '🌊 K点超え！NEW RECORD!' : '🏆 NEW RECORD!') + deltaStr;
+          } else {
+            sEl.textContent = tierLabel;
+          }
+        }
+        card.classList.remove('hidden');
+        card.style.animation = 'none';
+        void card.offsetWidth;
+        card.style.animation = '';
+
+        if (isNewBest || isRiver) {
+          spawnStageConfetti(isNewBest ? 42 : 28);
+        }
+        const holdMs = (isNewBest || isRiver) ? 4300 : 3000;
+        slideResultHideTimer = setTimeout(() => {
+          hideSlideResultCard();
+        }, holdMs);
       }
 
       const slideStrawGeo = new THREE.BoxGeometry(0.34, 0.06, 0.08);
@@ -31514,12 +31712,10 @@
 
       function abortMountainSlide(resetToLanding = false) {
         stopSlideWindAudio();
-        if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
+        if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active', 'is-tailwind', 'is-headwind');
         const _jhReset = document.getElementById('f25-slide-jump-hud');
         if (_jhReset) _jhReset.classList.add('hidden');
-        const _cbReset = document.getElementById('f25-congrats-banner');
-        if (_cbReset) _cbReset.classList.add('hidden');
-        if (slideCongratsHideTimer) { clearTimeout(slideCongratsHideTimer); slideCongratsHideTimer = null; }
+        hideSlideResultCard();
         if (player.mode === 'sliding' || player.mode === 'slide_jump' || player.mode === 'river_splash') {
           player.mode = 'walk';
           player.landingBounceT = 0;
@@ -31573,9 +31769,15 @@
         if (joyBase) joyBase.classList.add('hidden');
         playChime([523, 659, 784, 1046]);
         startSlideWindAudio();
-        if (slideSpeedLinesEl) slideSpeedLinesEl.classList.add('active');
+        if (slideSpeedLinesEl) {
+          slideSpeedLinesEl.classList.remove('is-tailwind', 'is-headwind');
+          if (slideWindState.kind === 'tailwind') slideSpeedLinesEl.classList.add('is-tailwind');
+          else if (slideWindState.kind === 'headwind') slideSpeedLinesEl.classList.add('is-headwind');
+          slideSpeedLinesEl.classList.add('active');
+        }
         const _jhStart = document.getElementById('f25-slide-jump-hud');
         if (_jhStart) _jhStart.classList.add('hidden');
+        hideSlideResultCard();
         if (typeof speakEnglish === 'function') speakEnglish('Here we go!');
         show25DToast(getSlideWindStartToast());
       }
@@ -35316,7 +35518,7 @@
         });
         if (travelerPillEl) {
           const lbl = TRAVELER_GOAL_LABELS[curStep];
-          if (lbl && !tagGame.active && !hideGame.active && player.mode !== 'sliding' && player.mode !== 'slide_jump') {
+          if (lbl && !tagGame.active && !hideGame.active && player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') {
             travelerPillEl.textContent = lbl;
             travelerPillEl.classList.remove('hidden');
           } else {
@@ -37188,26 +37390,87 @@
             playChime([659, 880, 1175, 1318]);
             spawnHeartBurst(player.x, py + 1.3, player.z);
           }
-          // Sleek, crisp golden-white wind streaks & fluttering leaves (shared geometries, zero GPU leak!)
-          if (Math.random() < 0.72 * dtScale) {
-            const isLeaf = Math.random() < 0.32;
-            const streak = new THREE.Mesh(
-              isLeaf ? slideLeafGeo : slideStreakGeo,
-              new THREE.MeshBasicMaterial({
-                color: isLeaf ? 0x65a30d : (Math.random() < 0.45 ? 0xfef08a : 0xffffff),
-                side: THREE.DoubleSide,
-                transparent: true,
-                opacity: 0.85
-              })
-            );
-            streak.position.set(
-              player.x - sTan.x * 1.1 + (Math.random() - 0.5) * 0.9,
-              py + 0.45 + Math.random() * 0.75,
-              player.z - sTan.z * 1.1 + (Math.random() - 0.5) * 0.9
-            );
-            streak.rotation.y = Math.atan2(sTan.x, sTan.z);
-            scene.add(streak);
-            slideSparkleFX.push({ mesh: streak, vx: -sTan.x * 0.08, vy: 0.03 + Math.random() * 0.03, vz: -sTan.z * 0.08, life: 16, maxLife: 16, spin: isLeaf ? 0.25 : 0 });
+          // Differentiated Wind Visuals: Tailwind (golden-emerald push from behind) vs Headwind (icy-blue blast from front) vs Calm
+          const wKind = slideWindState.kind;
+          const fxRate = wKind === 'calm' ? 0.48 : 0.92;
+          if (Math.random() < fxRate * dtScale) {
+            if (wKind === 'tailwind') {
+              // 🍃 Tailwind: glowing gold & mint wind ribbons overtaking Keigo from behind (+sTan)!
+              const isLeaf = Math.random() < 0.36;
+              const twCols = [0xfef08a, 0xfacc15, 0x6ee7b7, 0xffffff];
+              const streak = new THREE.Mesh(
+                isLeaf ? slideLeafGeo : slideStreakGeo,
+                new THREE.MeshBasicMaterial({
+                  color: isLeaf ? (Math.random() < 0.5 ? 0x84cc16 : 0xfacc15) : twCols[Math.floor(Math.random() * twCols.length)],
+                  side: THREE.DoubleSide,
+                  transparent: true,
+                  opacity: 0.92
+                })
+              );
+              streak.scale.set(isLeaf ? 1.15 : 1.45, 1.15, isLeaf ? 1.15 : 1.65);
+              streak.position.set(
+                player.x - sTan.x * (2.2 + Math.random() * 1.4) + (Math.random() - 0.5) * 1.6,
+                py + 0.35 + Math.random() * 1.15,
+                player.z - sTan.z * (2.2 + Math.random() * 1.4) + (Math.random() - 0.5) * 1.6
+              );
+              streak.rotation.y = Math.atan2(sTan.x, sTan.z);
+              scene.add(streak);
+              slideSparkleFX.push({
+                mesh: streak,
+                vx: sTan.x * (0.24 + Math.random() * 0.10),
+                vy: 0.045 + Math.random() * 0.04,
+                vz: sTan.z * (0.24 + Math.random() * 0.10),
+                life: 20, maxLife: 20, spin: isLeaf ? 0.28 : 0
+              });
+            } else if (wKind === 'headwind') {
+              // 💨 Headwind: icy-blue & white gust lines + dust motes blasting straight into Keigo from ahead (-sTan)!
+              const isDust = Math.random() < 0.34;
+              const hwCols = [0x38bdf8, 0x7dd3fc, 0xe0f2fe, 0xffffff];
+              const streak = new THREE.Mesh(
+                isDust ? slideStrawGeo : slideStreakGeo,
+                new THREE.MeshBasicMaterial({
+                  color: isDust ? 0xd6d3d1 : hwCols[Math.floor(Math.random() * hwCols.length)],
+                  side: THREE.DoubleSide,
+                  transparent: true,
+                  opacity: 0.92
+                })
+              );
+              streak.scale.set(isDust ? 0.9 : 1.55, 1.1, isDust ? 0.9 : 1.85);
+              streak.position.set(
+                player.x + sTan.x * (3.4 + Math.random() * 1.6) + (Math.random() - 0.5) * 1.7,
+                py + 0.45 + Math.random() * 1.25,
+                player.z + sTan.z * (3.4 + Math.random() * 1.6) + (Math.random() - 0.5) * 1.7
+              );
+              streak.rotation.y = Math.atan2(-sTan.x, -sTan.z);
+              scene.add(streak);
+              slideSparkleFX.push({
+                mesh: streak,
+                vx: -sTan.x * (0.26 + Math.random() * 0.12),
+                vy: 0.015 + Math.random() * 0.035,
+                vz: -sTan.z * (0.26 + Math.random() * 0.12),
+                life: 18, maxLife: 18, spin: isDust ? 0.32 : 0
+              });
+            } else {
+              // 🌤️ Calm: gentle white breeze & occasional soft leaf
+              const isLeaf = Math.random() < 0.24;
+              const streak = new THREE.Mesh(
+                isLeaf ? slideLeafGeo : slideStreakGeo,
+                new THREE.MeshBasicMaterial({
+                  color: isLeaf ? 0x65a30d : 0xffffff,
+                  side: THREE.DoubleSide,
+                  transparent: true,
+                  opacity: 0.65
+                })
+              );
+              streak.position.set(
+                player.x - sTan.x * 1.1 + (Math.random() - 0.5) * 1.0,
+                py + 0.45 + Math.random() * 0.75,
+                player.z - sTan.z * 1.1 + (Math.random() - 0.5) * 1.0
+              );
+              streak.rotation.y = Math.atan2(sTan.x, sTan.z);
+              scene.add(streak);
+              slideSparkleFX.push({ mesh: streak, vx: -sTan.x * 0.07, vy: 0.03 + Math.random() * 0.025, vz: -sTan.z * 0.07, life: 15, maxLife: 15, spin: isLeaf ? 0.20 : 0 });
+            }
           }
           // Show clean visual prompt (no bar!) as Keigo enters the long straight launch chute
           const jHudEl = document.getElementById('f25-slide-jump-hud');
@@ -37251,7 +37514,7 @@
             player.jumpPeakH = isRiverSplash ? 14.5 : (4.2 + acc * 8.4);
             player.jumpDistM = clampedM;
             player.jumpT = 0;
-            player.jumpDur = isRiverSplash ? 2.15 : (1.12 + acc * 0.85);
+            player.jumpDur = isRiverSplash ? 3.35 : (2.05 + acc * 1.15);
             player.slideFacing = -1; // Face right (+X) during eastbound jump!
             // Pick playful airborne pose (+ rare 360°/720° spin!)
             const pRnd = Math.random();
@@ -37264,7 +37527,7 @@
             } else {
               player.jumpPose = 'kick';
             }
-            if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active');
+            if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active', 'is-tailwind', 'is-headwind');
             // Spot Pop-Up Cushion: hide all 5, then pop up ONLY the exact tier cushion at targetX (stay hidden on K-Point river splash!)
             player.activeCushionGrp = null;
             player.activeCushionTier = -1;
@@ -37288,7 +37551,9 @@
             playChime(isRiverSplash ? [523, 784, 1046, 1568] : [523, 784, 1046]);
           }
         } else if (player.mode === 'slide_jump') {
-          const jumpSlow = (player.slideSlowUntil && performance.now() < player.slideSlowUntil) ? 0.28 : 1.0;
+          const juPrev = player.jumpT || 0;
+          const apexSlow = 0.56 + 0.44 * Math.pow(Math.abs(juPrev - 0.50) * 2.0, 1.35);
+          const jumpSlow = (player.slideSlowUntil && performance.now() < player.slideSlowUntil) ? 0.20 : apexSlow;
           const dtSecJump = Math.min(0.05, rawDtMs / 1000) * jumpSlow;
           player.jumpT = Math.min(1, (player.jumpT || 0) + dtSecJump / Math.max(0.8, player.jumpDur || 1.5));
           const ju = player.jumpT;
@@ -37321,6 +37586,29 @@
             const poseIcon = jPose === 'spin' ? '🌀' : (jPose === 'superman' ? '🦸' : (jPose === 'banzai' ? '🙌' : '🪂'));
             jHudEl.textContent = `${poseIcon} ${curM.toFixed(1)}m`;
             jHudEl.classList.remove('hidden');
+          }
+          if (slideWindState.kind === 'tailwind' && Math.random() < 0.55 * dtScale) {
+            const wCol = Math.random() < 0.5 ? 0xfef08a : 0x6ee7b7;
+            const ws = new THREE.Mesh(
+              slideStreakGeo,
+              new THREE.MeshBasicMaterial({ color: wCol, side: THREE.DoubleSide, transparent: true, opacity: 0.86 })
+            );
+            ws.scale.set(1.5, 1.2, 1.7);
+            ws.rotation.y = Math.PI / 2;
+            ws.position.set(player.x - 2.6 - Math.random() * 1.4, py + (Math.random() - 0.3) * 1.8, player.z + (Math.random() - 0.5) * 1.2);
+            scene.add(ws);
+            slideSparkleFX.push({ mesh: ws, vx: 0.28 + Math.random() * 0.10, vy: 0.015, vz: 0, life: 20, maxLife: 20, spin: 0 });
+          } else if (slideWindState.kind === 'headwind' && Math.random() < 0.60 * dtScale) {
+            const wCol = Math.random() < 0.5 ? 0x38bdf8 : 0xe0f2fe;
+            const ws = new THREE.Mesh(
+              slideStreakGeo,
+              new THREE.MeshBasicMaterial({ color: wCol, side: THREE.DoubleSide, transparent: true, opacity: 0.88 })
+            );
+            ws.scale.set(1.6, 1.2, 1.8);
+            ws.rotation.y = -Math.PI / 2;
+            ws.position.set(player.x + 3.4 + Math.random() * 1.6, py + (Math.random() - 0.3) * 1.8, player.z + (Math.random() - 0.5) * 1.2);
+            scene.add(ws);
+            slideSparkleFX.push({ mesh: ws, vx: -0.28 - Math.random() * 0.12, vy: -0.01, vz: 0, life: 19, maxLife: 19, spin: 0 });
           }
           if (player.jumpIsRainbowTrail) {
             // Vivid 6-color MinGol/Smash Rainbow Sky Trail!
@@ -37372,17 +37660,18 @@
             player.dir = 'front';
             keigoObj.sprite.rotation.z = 0;
             stopSlideWindAudio();
-            if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') jHudEl.classList.add('hidden'); }, didRiverSplash ? 4200 : 2400);
 
             // Check & save Personal Best record + update 🚩 BEST flag!
             const fsRec = typeof getFarmState === 'function' ? getFarmState() : null;
             let isNewBest = false;
+            let prevBestDist = 0;
             if (fsRec) {
+              prevBestDist = Number(fsRec.slideBestDist || 0);
               if (!Array.isArray(fsRec.slideTop5)) fsRec.slideTop5 = [];
               fsRec.slideTop5.push(finalM);
               fsRec.slideTop5.sort((a, b) => b - a);
               fsRec.slideTop5 = fsRec.slideTop5.slice(0, 5);
-              if (finalM > (fsRec.slideBestDist || 0)) {
+              if (finalM > prevBestDist) {
                 fsRec.slideBestDist = finalM;
                 isNewBest = true;
                 if (typeof window.__syncSlideBestFlag === 'function') window.__syncSlideBestFlag(finalM);
@@ -37443,13 +37732,27 @@
               tierToast = `🌾 ${finalM.toFixed(1)}m！わら山クッションに ボフッ！踏切線をねらおう！`;
               tierEn = 'Nice try! Jump at the line!';
             }
+            // Hide small flight HUD pill immediately so the Big Result Card owns the screen cleanly!
+            if (jHudEl) jHudEl.classList.add('hidden');
+            const shortTierLabel = didRiverSplash
+              ? '🌊 川にザブーン!!（+25🪙）'
+              : (finalM >= 35.0
+                ? '👑 黄金の王冠クッション！（+10🪙）'
+                : (finalM >= 28.0
+                  ? '🌈 虹色トランポリンで大バウンド！'
+                  : (finalM >= 20.0
+                    ? '☁️ 巨大ふわふわ雲クッション！'
+                    : (finalM >= 12.0 ? '🍂 ふかふか落ち葉ベッド！' : '🌾 わら山クッション！踏切線をねらおう！'))));
+            showSlideResultCard({
+              distM: finalM,
+              isNewBest: isNewBest,
+              isRiverSplash: didRiverSplash,
+              prevBest: prevBestDist,
+              tierLabel: shortTierLabel
+            });
             if (isNewBest) {
               tierToast = `🎉 Congratulations! NEW RECORD! ` + tierToast;
-              if (jHudEl) jHudEl.textContent = `🎉 Congratulations! ${finalM.toFixed(1)}m`;
-              showSlideCongratsBanner(finalM, didRiverSplash);
               spawnCushionTierFX(4, player.x, getTerrainY(player.x, player.z) + 0.4, player.z);
-            } else if (jHudEl) {
-              jHudEl.textContent = didRiverSplash ? `🌊 K点超え!! ${finalM.toFixed(1)}m` : `📏 ${finalM.toFixed(1)}m`;
             }
             show25DToast(tierToast);
             if (typeof speakEnglish === 'function') speakEnglish(isNewBest ? ('Congratulations! ' + tierEn) : tierEn);
@@ -37519,7 +37822,6 @@
               keigoObj.sprite.rotation.z = 0;
               player.landingBounceT = 0.45;
               player.landingBounceAmp = 0.35;
-              if (jHudEl) setTimeout(() => { if (player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') jHudEl.classList.add('hidden'); }, 900);
             }
           }
         } else {
@@ -37650,7 +37952,7 @@
           keigoObj.sprite.rotation.z = Math.sin(t * 1.35) * 0.065;
         } else if (player.mode === 'bench') {
           keigoObj.sprite.rotation.z = Math.sin(t * 1.5) * 0.022;
-        } else if ((mvMag <= 0.05 || player.mode !== 'walk') && player.mode !== 'sliding' && player.mode !== 'slide_jump') {
+        } else if ((mvMag <= 0.05 || player.mode !== 'walk') && player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') {
           keigoObj.sprite.rotation.z *= 0.8;
         }
         keigoBikeGroup.scale.x = player.facing;
@@ -37679,7 +37981,7 @@
           if (d < bestD) { bestD = d; bestSp = sp; }
         }
         nearestSpot = bestSp;
-        if (nearestSpot && !fish3D.active && player.mode !== 'sliding' && player.mode !== 'slide_jump') {
+        if (nearestSpot && !fish3D.active && player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') {
           if (nearestSpot.id === 'south_sea_pier' && getFarmState().ownedFishingRod) {
             btnInspect.textContent = '🎣 つりをする！';
           } else {
@@ -38640,7 +38942,7 @@
           crownPerch.visible = false;
           panoCyl.visible = true;
           skyBird.visible = false;
-          if (player.mode !== 'hammock' && player.mode !== 'bench' && player.mode !== 'sliding' && player.mode !== 'slide_jump') keigoObj.sprite.rotation.set(-0.12, 0, 0);
+          if (player.mode !== 'hammock' && player.mode !== 'bench' && player.mode !== 'sliding' && player.mode !== 'slide_jump' && player.mode !== 'river_splash') keigoObj.sprite.rotation.set(-0.12, 0, 0);
           if (billboardProps.length > 0 && Math.abs(billboardProps[0].rotation.y) > 0.002) {
             for (let bi = 0; bi < billboardProps.length; bi++) {
               billboardProps[bi].rotation.y *= 0.86;
@@ -38758,7 +39060,7 @@
         }
         camera.lookAt(targetLookX, targetLookY, targetLookZ);
         panoCyl.position.set(camera.position.x * 0.35, 30, camera.position.z * 0.35);
-        scene.fog.far += ((atCrown ? 520 : ((player.mode === 'sliding' || player.mode === 'slide_jump') ? 230 : 168)) - scene.fog.far) * 0.06;
+        scene.fog.far += ((atCrown ? 520 : ((player.mode === 'sliding' || player.mode === 'slide_jump' || player.mode === 'river_splash') ? 230 : 168)) - scene.fog.far) * 0.06;
         const targetFov = (player.mode === 'slide_jump') ? 47 : ((player.mode === 'river_splash') ? 40 : ((player.mode === 'sliding')
           ? (45 + Math.sin(Math.min(1, (player.slideT || 0) * 1.04) * Math.PI) * 12)
           : ((player.mode === 'bench' || player.mode === 'hammock') ? 37 : 42)));
