@@ -6344,75 +6344,74 @@
             buildTurns: () => [
               {
                 id: 'ev_ir_0', role: 'answer', tag: '🏜️ 1/5', specialBg: true,
-                q: 'We are in an Iranian desert! How does it look?',
-                jp: 'イランの広い砂漠に着いたよ！どんなふうに見える？',
-                starter: 'It looks ____!',
-                helpers: ['very hot', 'huge', 'dry', 'sunny'],
-                model: 'It looks very hot!',
-                replyEn: 'Oh no! A sandstorm! We are lost in the desert!',
-                replyJp: 'たいへん！！急に砂嵐がきて、道がわからなくなっちゃった！迷子だよ！'
+                q: 'We are in the desert! What do you see?',
+                jp: 'イランの大きな砂漠に着いたよ！なにが見える？',
+                starter: 'I see ____!',
+                helpers: ['sand', 'a lot of sand', 'the sun', 'a camel'],
+                model: 'I see a lot of sand!',
+                replyEn: 'Wow! Oh no—a big wind! I cannot see the road!',
+                replyJp: 'ほんとだ！……うわっ、たいへん！急に強い風と砂嵐がきて、道がまったく見えなくなっちゃった！'
               },
               {
-                id: 'ev_ir_1', role: 'answer', tag: '🦉 2/5', specialBg: true,
+                id: 'ev_ir_1', role: 'answer', tag: '🌪️ 2/5', specialBg: true,
+                q: 'Oh no! We are lost! Are you okay?',
+                jp: 'たいへん、砂漠で迷子になっちゃった！だいじょうぶ？',
+                starter: 'I am ____!',
+                helpers: ['scared', 'okay', 'tired', 'worried'],
+                model: 'I am scared!',
+                replyEn: 'Me too! Which way should we go? Left or right?',
+                replyJp: '先生もドキドキしてるよ……！どっちへ行けばいいんだろう？左かな、右かな？'
+              },
+              {
+                id: 'ev_ir_2', role: 'ask', tag: '🧭 3/5', specialBg: true,
+                missionJp: 'あたり一面ぜんぶ砂だよ！エマ先生に「道はどこ？」って英語できいてみよう！',
+                starter: '____ is the road?',
+                helpers: ['Where', 'Where is'],
+                model: 'Where is the road?',
+                replyEn: 'I do not know! Everything is sand! Wait—look up in the sky!',
+                replyJp: 'わからないよ……どっちを見ても砂ばかり！……あっ、待って！空の上を見て！'
+              },
+              {
+                id: 'ev_ir_3', role: 'answer', tag: '🦉 4/5', specialBg: true,
                 eventGuest: 'なぞの白いフクロウ', eventImg: owlImg,
                 eventIntroScenes: [
                   {
                     tag: '🇮🇷 イラン・砂漠のピンチ！',
                     mode: 'emma',
                     emmaImg: TEACHER_POSES.curious,
-                    badge: '🌪️ 砂漠で迷子になっちゃった！',
-                    en: `Oh no, ${childName}! We cannot see the road!`,
-                    jp: `エマ先生「たいへん、${childName}くん！「${curBuddy}」も不安そう……！\n砂嵐で道がまったく見えなくなっちゃった！……あっ！空の上から真っ白な鳥が音もなく舞い降りてきたよ！」`,
-                    btnText: '見上げてみよう！ 👀'
+                    badge: '🌪️ 砂漠で迷子！どうしよう…',
+                    en: `Oh no, ${childName}! We cannot find the way out!`,
+                    jp: `エマ先生「こまったね、${childName}くん……「${curBuddy}」も不安そう。\nどっちを見ても砂ばかりで出口がわからないよ！……あっ！空から真っ白な鳥が音もなく舞い降りてきた！」`,
+                    btnText: '空を見上げよう！ 👀'
                   },
                   {
                     tag: '🇮🇷 イラン・砂漠のピンチ！',
                     mode: 'guest',
                     guestImg: owlImg,
-                    badge: '🦉 まっしろな『シロフクロウ』が現れた！',
-                    en: 'Whoa! A snow-white owl landed right in front of us!',
-                    jp: `フワッ……！どこからともなく真っ白な「シロフクロウ」が現れた！\nすごくかしこい目でこっちを見て、羽を広げて安全な道を示しているよ！`,
-                    btnText: '話しかけてみよう！ 🦉'
+                    badge: '🦉 シロフクロウが安全な道を示した！',
+                    en: 'A snow-white owl landed and showed us the safe road!',
+                    jp: `フワッ……！どこからともなく真っ白な「シロフクロウ」が舞い降りた！\n静かに羽を広げて、砂嵐の向こうの安全な道を指し示しているよ！`,
+                    btnText: 'あとをついていこう！ 🧭'
                   }
                 ],
-                q: 'Look! A white owl! How does it look?',
-                jp: 'どこからともなく真っ白なフクロウが現れたよ！どう見える？',
-                starter: 'It looks ____!',
-                helpers: ['smart', 'cute', 'so cool', 'like a hero'],
-                model: 'It looks so smart!',
-                replyEn: 'It is showing us the safe road! Let us follow it!',
-                replyJp: '安全なオアシスへの道を案内してくれているみたい！ついていこう！'
+                q: 'The white owl shows us the road! Are you ready?',
+                jp: '白いフクロウが安全な道を教えてくれてるよ！ついていく準備はいい？',
+                starter: 'Yes, ____!',
+                helpers: ['I am ready', 'let us go', 'I am'],
+                model: 'Yes, I am ready!',
+                replyEn: 'Let us follow it! Look—we see the oasis!',
+                replyJp: 'よし、白いフクロウについていこう！……あっ、見て！安全なオアシスが見えてきたよ！'
               },
               {
-                id: 'ev_ir_2', role: 'answer', tag: '🧭 3/5', specialBg: true,
-                eventGuest: 'シロフクロウ', eventImg: owlImg,
-                q: 'We are safe! What do you say to the owl?',
-                jp: 'おかげで無事に助かったよ！シロフクロウに何て伝えたい？',
-                starter: '____!',
-                helpers: ['Thank you', 'You are cool', 'You are smart', 'Good job'],
-                model: 'Thank you! You are smart!',
-                replyEn: 'Hoo! Actually… this snowy owl is MY partner!',
-                replyJp: 'ホーッ！……実はね、このかしこいシロフクロウ、エマ先生の相棒なんだよ！'
-              },
-              {
-                id: 'ev_ir_3', role: 'answer', tag: '✨ 4/5', specialBg: true,
+                id: 'ev_ir_4', role: 'answer', tag: '✨ 5/5', specialBg: true,
                 eventGuest: 'エマ先生の相棒・シロフクロウ', eventImg: owlImg,
-                q: 'She is my smart partner! Are you surprised?',
-                jp: 'エマ先生のヒミツの相棒だったんだ！びっくりした？',
-                starter: 'Yes, I am ____!',
-                helpers: ['surprised', 'so surprised', 'happy'],
-                model: 'Yes, I am so surprised!',
-                replyEn: 'Haha! She will always watch over us from the sky!',
-                replyJp: 'これからも空から見守ってくれるよ！先生のプロフィールからも見られるようになったよ！'
-              },
-              {
-                id: 'ev_ir_4', role: 'ask', tag: '🙋 5/5', specialBg: true,
-                missionJp: 'エマ先生に「シロフクロウは強い？」って英語できいてみよう！',
-                starter: '____ your owl strong?',
-                helpers: ['Is', 'Is your'],
-                model: 'Is your owl strong?',
-                replyEn: 'Yes! She is super smart and super strong!',
-                replyJp: 'うん！すごくかしこくて、実はめちゃくちゃ強い頼もしい相棒なんだよ！'
+                q: 'We are safe! This snowy owl is my partner! How do you feel?',
+                jp: 'おかげで無事に助かったよ！実はこのシロフクロウ、エマ先生の相棒なんだ！今の気持ちは？',
+                starter: 'I am ____!',
+                helpers: ['happy', 'so happy', 'surprised', 'safe'],
+                model: 'I am so happy!',
+                replyEn: 'Me too! She will always watch over us from the sky!',
+                replyJp: '先生もうれしいよ！これからも空から見守ってくれるよ！プロフィールからも見られるようになったよ！'
               }
             ]
           };
