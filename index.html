@@ -40126,11 +40126,11 @@
       ];
 
       const TP_STAGE_NAMES = [
-        'Stage 1：カベ反射コース',
-        'Stage 2：サイド金スズ (+80)',
-        'Stage 3：わた雲バンパー',
-        'Stage 4：風車＆天井金スズ',
-        'Stage 5：フィナーレ盤！'
+        'STAGE 1　🪵 ななめ反射ボード',
+        'STAGE 2　🍄 ピンボールの森',
+        'STAGE 3　🌀 どんぐりワープ',
+        'STAGE 4　🚪 うごく木の門',
+        'STAGE 5　🍃 よこ風＆かんらん車'
       ];
 
       const TP_GUIDE_SVGS = [
@@ -40215,6 +40215,21 @@
               g.gain.setValueAtTime(0.11, now + i * 0.06); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.24);
               o.connect(g); g.connect(ac.destination); o.start(now + i * 0.06); o.stop(now + i * 0.06 + 0.26);
             });
+          } else if (kind === 'warp') {
+            [[380, 920, 0.11], [570, 1280, 0.08]].forEach(([f1, f2, vol]) => {
+              const o = ac.createOscillator(), g = ac.createGain();
+              o.type = 'sine'; o.frequency.setValueAtTime(f1, now); o.frequency.exponentialRampToValueAtTime(f2, now + 0.16);
+              g.gain.setValueAtTime(vol, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+              o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.19);
+            });
+          } else if (kind === 'mushroom') {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(270, now);
+            o.frequency.exponentialRampToValueAtTime(620, now + 0.055);
+            o.frequency.exponentialRampToValueAtTime(410, now + 0.11);
+            g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            o.connect(g); g.connect(ac.destination); o.start(now); o.stop(now + 0.13);
           } else if (kind === 'miss') {
             const o = ac.createOscillator(), g = ac.createGain();
             o.type = 'sawtooth'; o.frequency.setValueAtTime(210, now); o.frequency.exponentialRampToValueAtTime(115, now + 0.19);
@@ -40294,7 +40309,7 @@
         const rect = wrap.getBoundingClientRect();
         tpW = Math.max(300, Math.round(rect.width));
         tpH = Math.max(380, Math.round(rect.height));
-        tpLaunchX = tpW / 2; tpLaunchY = tpH - 72;
+        tpLaunchX = tpW / 2; tpLaunchY = tpH - 76;
         tpDpr = Math.min(window.devicePixelRatio || 1, 2);
         cv.width = Math.round(tpW * tpDpr); cv.height = Math.round(tpH * tpDpr);
         tpBuildWoodBoard(tpW, tpH);
@@ -40438,10 +40453,12 @@
 
         tpState = {
           deck: tpBuildDeck(), idx: 0, correct: 0, combo: 0, score: 0, displayScore: 0, maxBounce: 0,
-          preGame: showGuide, locked: false, finished: false, curEn: '', roundBellPts: 0,
-          ball: { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0 },
+          preGame: showGuide, locked: false, finished: false, curEn: '', roundBellPts: 0, roundWarpPts: 0,
+          ball: { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0, warpCd: 0, flightTicks: 0 },
           pull: { active: false, pid: null, sx: 0, sy: 0, cx: 0, cy: 0, lastTickBin: 0 },
-          bandSnap: 0, targets: [], splitHalves: [], bumpers: [], pins: [], spinners: [], bells: [], shards: [], rings: [], popups: [],
+          bandSnap: 0, targets: [], splitHalves: [], bumpers: [], bars: [], warp: null, windZone: null,
+          stageTitle: '', stageBannerT: 0,
+          pins: [], spinners: [], bells: [], shards: [], rings: [], popups: [],
           wf: { l: 0, r: 0, t: 0 }, flashAlpha: 0, hitstop: 0, shake: 0, tick: 0
         };
         if ($('tp-clear-ov')) $('tp-clear-ov').classList.add('hidden');
@@ -40455,13 +40472,53 @@
       }
       window.openTravelerPachinkoGame = openTravelerPachinkoGame;
 
+      function tpRoundRect(c, x, y, w, h, r) {
+        const rr = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+        c.beginPath();
+        c.moveTo(x + rr, y);
+        c.arcTo(x + w, y, x + w, y + h, rr);
+        c.arcTo(x + w, y + h, x, y + h, rr);
+        c.arcTo(x, y + h, x, y, rr);
+        c.arcTo(x, y, x + w, y, rr);
+        c.closePath();
+      }
+
+      function tpCollideBar(px, py, vx, vy, br, bar) {
+        const abx = bar.x2 - bar.x1, aby = bar.y2 - bar.y1;
+        const abLen2 = abx * abx + aby * aby;
+        let t = abLen2 > 0.001 ? ((px - bar.x1) * abx + (py - bar.y1) * aby) / abLen2 : 0;
+        t = Math.max(0, Math.min(1, t));
+        const cx = bar.x1 + abx * t, cy = bar.y1 + aby * t;
+        const dx = px - cx, dy = py - cy, dist = Math.hypot(dx, dy), minD = br + bar.r;
+        if (dist < minD && dist > 0.001) {
+          const nx = dx / dist, ny = dy / dist;
+          const nxp = cx + nx * (minD + 1), nyp = cy + ny * (minD + 1);
+          const dot = vx * nx + vy * ny;
+          if (dot < 0) {
+            const kick = bar.kick || 1.03;
+            return { hit: true, x: nxp, y: nyp, vx: (vx - 2 * dot * nx) * kick, vy: (vy - 2 * dot * ny) * kick, hx: cx + nx * bar.r, hy: cy + ny * bar.r };
+          }
+          return { hit: false, x: nxp, y: nyp, vx, vy };
+        }
+        return null;
+      }
+
+      function tpResetBall(msg) {
+        const st = tpState; if (!st) return;
+        const b = st.ball;
+        b.state = 'ready'; b.x = tpLaunchX; b.y = tpLaunchY;
+        b.vx = 0; b.vy = 0; b.bounces = 0; b.trail = []; b.warpCd = 0; b.flightTicks = 0;
+        if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
+        if (msg && $('tp-feedback')) $('tp-feedback').textContent = msg;
+      }
+
       function tpSetupRound(speak) {
         const st = tpState; if (!st || st.finished) return;
         if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
         if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
         if (st.idx >= 5) { tpFinishGame(); return; }
 
-        st.locked = false; st.roundBellPts = 0; st.splitHalves = [];
+        st.locked = false; st.roundBellPts = 0; st.roundWarpPts = 0; st.splitHalves = [];
         if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
         const item = st.deck[st.idx];
         st.curEn = item.base;
@@ -40470,76 +40527,122 @@
         if ($('tp-prog-pill')) $('tp-prog-pill').textContent = `${st.idx + 1} / 5`;
         if ($('tp-score-tag')) $('tp-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
 
-        st.ball = { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0 };
-        const opts = [item.past, item.wrong[0], item.wrong[1]].sort(() => Math.random() - 0.5);
-        const moving = st.idx >= 2;
-        const xs = [tpW * 0.22, tpW * 0.50, tpW * 0.78], ys = [tpH * 0.155, tpH * 0.27, tpH * 0.155];
-        st.targets = opts.map((w, i) => ({
-          word: w, ok: w === item.past, reg: item.reg,
-          bx: xs[i], by: ys[i], x: xs[i], y: ys[i], hw: 42, hh: 23,
-          amp: moving ? (i === 1 ? tpW * 0.12 : tpW * 0.07) : 0,
-          spd: moving ? (0.021 + i * 0.007) : 0, ph: i * 2.1,
-          tilt: (i - 1) * 0.05, hit: 'idle', wobble: 0
-        }));
+        st.ball = { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0, warpCd: 0, flightTicks: 0 };
+        st.pull.active = false;
+        st.bumpers = []; st.bars = []; st.warp = null; st.windZone = null; st.pins = []; st.spinners = []; st.bells = [];
 
-        st.bumpers = []; st.pins = []; st.spinners = []; st.bells = [];
-        if (st.idx === 0) {
+        const opts = [item.past, item.wrong[0], item.wrong[1]].sort(() => Math.random() - 0.5);
+        const stageIdx = st.idx % 5;
+        st.stageTitle = TP_STAGE_NAMES[stageIdx] || '🪵 旅人の木パチンコ';
+        st.stageBannerT = 95;
+        const hdrTitle = document.querySelector('#modal-traveler-pachinko .tp-hdr-title');
+        if (hdrTitle) hdrTitle.textContent = st.stageTitle;
+
+        const makePlaque = (w, cfg) => ({
+          word: w, ok: w === item.past, reg: item.reg,
+          bx: cfg.x, by: cfg.y, x: cfg.x, y: cfg.y, hw: cfg.hw || 42, hh: cfg.hh || 23,
+          amp: cfg.amp || 0, spd: cfg.spd || 0, ph: cfg.ph || 0,
+          orbit: cfg.orbit || null, tilt: cfg.tilt || 0, hit: 'idle', wobble: 0
+        });
+
+        if (stageIdx === 0) {
+          // STAGE 1: ななめ反射ボード（階段配置の静止木札 + 左右のななめ木製ボード）
+          const cfgs = [
+            { x: tpW * 0.24, y: tpH * 0.145, ph: 0,   tilt: -0.05 },
+            { x: tpW * 0.50, y: tpH * 0.235, ph: 1.6, tilt:  0.00 },
+            { x: tpW * 0.76, y: tpH * 0.325, ph: 3.2, tilt:  0.05 }
+          ];
+          st.targets = opts.map((w, i) => makePlaque(w, cfgs[i]));
+          st.bars = [
+            { x1: tpW * 0.18, y1: tpH * 0.44, x2: tpW * 0.08, y2: tpH * 0.60, r: 8.5, flash: 0, kind: 'board', kick: 1.06 },
+            { x1: tpW * 0.82, y1: tpH * 0.44, x2: tpW * 0.92, y2: tpH * 0.60, r: 8.5, flash: 0, kind: 'board', kick: 1.06 }
+          ];
+          st.bells = [
+            { x: tpW * 0.26, y: tpH * 0.36, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.74, y: tpH * 0.50, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 1.6 }
+          ];
+          if ($('tp-feedback')) $('tp-feedback').textContent = '🪵 左右のななめボードに当てて反射させよう！スズで＋30点！';
+        } else if (stageIdx === 1) {
+          // STAGE 2: ピンボールの森（中央キノコバンパー×3 + 逆V字の木札）
+          const cfgs = [
+            { x: tpW * 0.20, y: tpH * 0.24,  ph: 0,   tilt: -0.05 },
+            { x: tpW * 0.50, y: tpH * 0.135, ph: 2.0, tilt:  0.00 },
+            { x: tpW * 0.80, y: tpH * 0.24,  ph: 4.0, tilt:  0.05 }
+          ];
+          st.targets = opts.map((w, i) => makePlaque(w, cfgs[i]));
           st.bumpers = [
-            { x: tpW * 0.14, y: tpH * 0.58, bx: tpW * 0.14, r: 22, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'mushroom' },
-            { x: tpW * 0.86, y: tpH * 0.58, bx: tpW * 0.86, r: 22, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'clover' }
+            { x: tpW * 0.50, y: tpH * 0.42, bx: tpW * 0.50, r: 23, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'mushroom', kick: 1.14 },
+            { x: tpW * 0.28, y: tpH * 0.57, bx: tpW * 0.28, r: 22, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'mushroom', kick: 1.14 },
+            { x: tpW * 0.72, y: tpH * 0.57, bx: tpW * 0.72, r: 22, amp: 0, spd: 0, ph: 2, flash: 0, kind: 'mushroom', kick: 1.14 }
           ];
           st.bells = [
-            { x: tpW * 0.12, y: tpH * 0.36, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
-            { x: tpW * 0.88, y: tpH * 0.36, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 1.6 }
+            { x: tpW * 0.14, y: tpH * 0.42, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.86, y: tpH * 0.42, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 1.5 },
+            { x: tpW * 0.50, y: tpH * 0.56, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 2.6 }
           ];
-        } else if (st.idx === 1) {
-          st.bumpers = [
-            { x: tpW * 0.14, y: tpH * 0.62, bx: tpW * 0.14, r: 21, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'clover' },
-            { x: tpW * 0.86, y: tpH * 0.62, bx: tpW * 0.86, r: 21, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'mushroom' }
+          if ($('tp-feedback')) $('tp-feedback').textContent = '🍄 キノコに当たると大きく反射！ピンボールみたいに狙おう！';
+        } else if (stageIdx === 2) {
+          // STAGE 3: どんぐりワープ（丸太バリケード + 青い入口→黄色の出口・角度保存）
+          const cfgs = [
+            { x: tpW * 0.24, y: tpH * 0.175, ph: 0,   tilt: -0.04 },
+            { x: tpW * 0.50, y: tpH * 0.125, ph: 1.8, tilt:  0.00 },
+            { x: tpW * 0.76, y: tpH * 0.175, ph: 3.6, tilt:  0.04 }
           ];
-          st.pins = [
-            { x: tpW * 0.18, y: tpH * 0.47, r: 6.5, flash: 0 },
-            { x: tpW * 0.82, y: tpH * 0.47, r: 6.5, flash: 0 }
+          st.targets = opts.map((w, i) => makePlaque(w, cfgs[i]));
+          st.bars = [
+            { x1: tpW * 0.17, y1: tpH * 0.47, x2: tpW * 0.83, y2: tpH * 0.47, r: 9.5, flash: 0, kind: 'log', kick: 1.0 }
+          ];
+          st.warp = {
+            inX: tpW * 0.50, inY: tpH * 0.68, inHalfW: Math.max(52, tpW * 0.16),
+            outX: tpW * 0.50, outY: tpH * 0.37, flashIn: 0, flashOut: 0, bonusGiven: false
+          };
+          st.bells = [
+            { x: tpW * 0.28, y: tpH * 0.29, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.72, y: tpH * 0.29, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 1.8 }
+          ];
+          if ($('tp-feedback')) $('tp-feedback').textContent = '🌀 青いワープに入れると丸太の裏から飛び出すよ（角度そのまま・+50点）！';
+        } else if (stageIdx === 3) {
+          // STAGE 4: うごく木の門（開閉する両開き木門 + 上下2段すれちがい木札）
+          const cfgs = [
+            { x: tpW * 0.28, y: tpH * 0.13,  amp: tpW * 0.11, spd: 0.023, ph: 0,       tilt: -0.03 },
+            { x: tpW * 0.72, y: tpH * 0.13,  amp: tpW * 0.11, spd: 0.023, ph: Math.PI, tilt:  0.03 },
+            { x: tpW * 0.50, y: tpH * 0.275, amp: tpW * 0.24, spd: 0.027, ph: 1.2,     tilt:  0.00 }
+          ];
+          st.targets = opts.map((w, i) => makePlaque(w, cfgs[i]));
+          const gateY = tpH * 0.51;
+          st.bars = [
+            { x1: 20,        y1: gateY, x2: tpW * 0.38, y2: gateY, r: 9.5, flash: 0, kind: 'gate', side: 'L', yFixed: gateY, kick: 1.03 },
+            { x1: tpW * 0.62, y1: gateY, x2: tpW - 20,  y2: gateY, r: 9.5, flash: 0, kind: 'gate', side: 'R', yFixed: gateY, kick: 1.03 }
           ];
           st.bells = [
-            { x: tpW * 0.12, y: tpH * 0.35, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 0 },
-            { x: tpW * 0.88, y: tpH * 0.35, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 1.5 }
+            { x: tpW * 0.50, y: gateY,       r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 0.7 },
+            { x: tpW * 0.14, y: tpH * 0.38,  r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
+            { x: tpW * 0.86, y: tpH * 0.38,  r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 2.0 }
           ];
-        } else if (st.idx === 2) {
-          st.bumpers = [
-            { x: tpW * 0.14, y: tpH * 0.55, bx: tpW * 0.14, r: 24, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'cotton' },
-            { x: tpW * 0.86, y: tpH * 0.55, bx: tpW * 0.86, r: 24, amp: 0, spd: 0, ph: 2, flash: 0, kind: 'cotton' }
-          ];
-          st.bells = [
-            { x: tpW * 0.12, y: tpH * 0.35, r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
-            { x: tpW * 0.88, y: tpH * 0.35, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 1.8 }
-          ];
-        } else if (st.idx === 3) {
-          st.spinners = [
-            { x: tpW * 0.14, y: tpH * 0.55, len: 28, ang: 0,   spd:  0.036, flash: 0 },
-            { x: tpW * 0.86, y: tpH * 0.55, len: 28, ang: 1.2, spd: -0.036, flash: 0 }
-          ];
-          st.bells = [
-            { x: tpW * 0.50, y: tpH * 0.085, r: 16, pts: 80, gold: true,  cd: 0, swing: 0, ph: 0.7 },
-            { x: tpW * 0.12, y: tpH * 0.35,  r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 0 },
-            { x: tpW * 0.88, y: tpH * 0.35,  r: 15, pts: 30, gold: false, cd: 0, swing: 0, ph: 2 }
-          ];
+          if ($('tp-feedback')) $('tp-feedback').textContent = '🚪 木の門が開くタイミングを狙ってシュート！閉じた門で反射もOK！';
         } else {
-          st.bumpers = [
-            { x: tpW * 0.14, y: tpH * 0.62, bx: tpW * 0.14, r: 21, amp: 0, spd: 0, ph: 0, flash: 0, kind: 'mushroom' },
-            { x: tpW * 0.86, y: tpH * 0.62, bx: tpW * 0.86, r: 21, amp: 0, spd: 0, ph: 1, flash: 0, kind: 'clover' }
-          ];
-          st.pins = [
-            { x: tpW * 0.18, y: tpH * 0.45, r: 6.5, flash: 0 },
-            { x: tpW * 0.82, y: tpH * 0.45, r: 6.5, flash: 0 }
-          ];
+          // STAGE 5: よこ風＆かんらん車（円軌道3連木札 + 横風カーブ帯）
+          const cx = tpW * 0.50, cy = tpH * 0.245;
+          const or = Math.min(tpW * 0.20, tpH * 0.13);
+          st.targets = opts.map((w, i) => {
+            const ang0 = i * ((Math.PI * 2) / 3) - Math.PI / 2;
+            return makePlaque(w, {
+              x: cx + Math.cos(ang0) * or,
+              y: cy + Math.sin(ang0) * or,
+              hw: 40, hh: 22, ph: i * 2.0,
+              orbit: { cx, cy, r: or, spd: 0.016, ang0 }
+            });
+          });
+          const windDir = Math.random() < 0.5 ? 1 : -1;
+          st.windZone = { y1: tpH * 0.45, y2: tpH * 0.65, dir: windDir, accel: windDir * 0.44 };
           st.bells = [
-            { x: tpW * 0.50, y: tpH * 0.085, r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 0.7 },
-            { x: tpW * 0.12, y: tpH * 0.35,  r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 0 },
-            { x: tpW * 0.88, y: tpH * 0.35,  r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 1.5 }
+            { x: cx,                                     y: cy,         r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 0.5 },
+            { x: windDir > 0 ? tpW * 0.80 : tpW * 0.20,  y: tpH * 0.55, r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 1.8 }
           ];
+          if ($('tp-feedback')) $('tp-feedback').textContent = windDir > 0
+            ? '🍃 右むきの横風でカーブするよ！点線ガイドを見ながら観覧車の木札を狙おう！'
+            : '🍃 左むきの横風でカーブするよ！点線ガイドを見ながら観覧車の木札を狙おう！';
         }
-        if ($('tp-feedback')) $('tp-feedback').textContent = `${TP_STAGE_NAMES[st.idx]} ｜ 端の反射＆スズで高得点！`;
         if (speak) tpSpeak(item.base);
       }
 
@@ -40549,6 +40652,7 @@
           <div class="tp-rb-rows">
             <div class="tp-rb-row"><span>🎯 基本ヒット</span><span>+100</span></div>
             <div class="tp-rb-row"><span>🪵 反射ボーナス（${data.bounces}回）</span><span style="color:#c2410c;">×${data.mult}</span></div>
+            ${data.warpPts > 0 ? `<div class="tp-rb-row"><span>🌀 ワープボーナス</span><span style="color:#0284c7;">+${data.warpPts}</span></div>` : ''}
             ${data.bellPts > 0 ? `<div class="tp-rb-row"><span>🔔 スズボーナス</span><span style="color:#b45309;">+${data.bellPts}</span></div>` : ''}
             ${data.comboPts > 0 ? `<div class="tp-rb-row"><span>🔥 ${data.combo}連続コンボ</span><span style="color:#e11d48;">+${data.comboPts}</span></div>` : ''}
           </div>
@@ -40581,6 +40685,8 @@
       function tpFinishGame() {
         const st = tpState; if (!st) return;
         st.finished = true;
+        const hdrTitle = document.querySelector('#modal-traveler-pachinko .tp-hdr-title');
+        if (hdrTitle) hdrTitle.textContent = '🪵 旅人の木パチンコ';
         if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
         if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
         const fs = getFarmState(), today = getTodayKey();
@@ -40677,7 +40783,7 @@
           if (flash > 0) { g.addColorStop(0, '#fef08a'); g.addColorStop(0.5, '#eab308'); g.addColorStop(1, '#a16207'); }
           else { g.addColorStop(0, '#a26b3c'); g.addColorStop(0.45, '#7c4c26'); g.addColorStop(1, '#543015'); }
           c.fillStyle = g; c.strokeStyle = '#3d210c'; c.lineWidth = 1.8;
-          c.beginPath(); c.roundRect(x, y, w, h, 4); c.fill(); c.stroke();
+          tpRoundRect(c, x, y, w, h, 4); c.fill(); c.stroke();
           c.restore();
         };
         drawRail(5, 7, 12, tpH - 14, true, st.wf.l);
@@ -40695,14 +40801,120 @@
         [[11, 11], [tpW - 11, 11], [11, tpH * 0.36], [tpW - 11, tpH * 0.36], [11, tpH * 0.70], [tpW - 11, tpH * 0.70], [11, tpH - 12], [tpW - 11, tpH - 12]]
           .forEach(([nx, ny]) => tpDrawNail(c, nx, ny, 3.4, 0));
 
+        // Stage 5: Horizontal Wind Curve Band
+        if (st.windZone) {
+          const wz = st.windZone, wzH = wz.y2 - wz.y1;
+          c.save();
+          const wGrad = c.createLinearGradient(0, wz.y1, 0, wz.y2);
+          wGrad.addColorStop(0, 'rgba(45, 106, 79, 0.03)');
+          wGrad.addColorStop(0.5, 'rgba(45, 106, 79, 0.16)');
+          wGrad.addColorStop(1, 'rgba(45, 106, 79, 0.03)');
+          c.fillStyle = wGrad; c.fillRect(17, wz.y1, tpW - 34, wzH);
+          c.strokeStyle = 'rgba(45, 106, 79, 0.42)'; c.lineWidth = 1.5; c.setLineDash([6, 6]);
+          c.beginPath(); c.moveTo(20, wz.y1); c.lineTo(tpW - 20, wz.y1); c.moveTo(20, wz.y2); c.lineTo(tpW - 20, wz.y2); c.stroke();
+          c.setLineDash([]);
+          for (let row = 0; row < 3; row++) {
+            const ry = wz.y1 + wzH * (0.24 + row * 0.26);
+            const shift = ((st.tick * 2.3 + row * 46) % 88);
+            for (let k = -1; k < 6; k++) {
+              const ax = wz.dir > 0 ? (k * 88 + shift) : (tpW - (k * 88 + shift));
+              if (ax < 24 || ax > tpW - 24) continue;
+              c.strokeStyle = 'rgba(45, 106, 79, 0.52)'; c.lineWidth = 2.2; c.lineCap = 'round';
+              c.beginPath();
+              c.moveTo(ax - wz.dir * 15, ry); c.lineTo(ax + wz.dir * 8, ry);
+              c.moveTo(ax + wz.dir * 2, ry - 4.5); c.lineTo(ax + wz.dir * 9, ry); c.lineTo(ax + wz.dir * 2, ry + 4.5);
+              c.stroke();
+            }
+          }
+          c.fillStyle = 'rgba(27, 67, 50, 0.84)';
+          tpRoundRect(c, tpW / 2 - 58, wz.y1 + 4, 116, 20, 10); c.fill();
+          c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#d8f3dc';
+          c.fillText(wz.dir > 0 ? '🍃 よこ風 ━━▶' : '◀━━ よこ風 🍃', tpW / 2, wz.y1 + 14.5);
+          c.restore();
+        }
+
+        // Stage 5: Wooden Ferris Wheel Frame behind orbiting plaques
+        if (st.targets.length > 0 && st.targets[0].orbit) {
+          const ob = st.targets[0].orbit;
+          c.save();
+          c.strokeStyle = 'rgba(116, 70, 34, 0.34)'; c.lineWidth = 4;
+          c.beginPath(); c.arc(ob.cx, ob.cy, ob.r, 0, Math.PI * 2); c.stroke();
+          c.strokeStyle = 'rgba(180, 128, 66, 0.32)'; c.lineWidth = 1.6; c.setLineDash([5, 5]);
+          c.beginPath(); c.arc(ob.cx, ob.cy, ob.r - 6, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+          c.strokeStyle = 'rgba(116, 70, 34, 0.32)'; c.lineWidth = 2.6;
+          st.targets.forEach((tg) => {
+            if (tg.hit === 'ok') return;
+            c.beginPath(); c.moveTo(ob.cx, ob.cy); c.lineTo(tg.x, tg.y); c.stroke();
+          });
+          tpDrawNail(c, ob.cx, ob.cy, 7, 0);
+          c.restore();
+        }
+
+        // Stage 3: Blue Entrance -> Yellow Exit Warp Portals
+        if (st.warp) {
+          const wp = st.warp;
+          c.save();
+          c.strokeStyle = 'rgba(14, 165, 233, 0.32)'; c.lineWidth = 2.4; c.setLineDash([6, 7]);
+          c.lineDashOffset = st.tick * 1.1;
+          c.beginPath(); c.moveTo(wp.inX, wp.inY - 15); c.lineTo(wp.outX, wp.outY + 15); c.stroke();
+          c.setLineDash([]); c.restore();
+
+          const drawWarp = (px, py, hw, mainCol, rimCol, label, flash, spinDir) => {
+            c.save(); c.translate(px, py);
+            const sc = 1 + flash * 0.2; c.scale(sc, sc);
+            c.shadowColor = mainCol; c.shadowBlur = 12 + flash * 12;
+            const pg = c.createRadialGradient(0, 0, 3, 0, 0, hw);
+            pg.addColorStop(0, '#ffffff'); pg.addColorStop(0.5, mainCol); pg.addColorStop(1, 'rgba(30, 41, 59, 0.2)');
+            c.fillStyle = pg; c.strokeStyle = rimCol; c.lineWidth = 2.8;
+            c.beginPath(); c.ellipse(0, 0, hw, 14, 0, 0, Math.PI * 2); c.fill(); c.stroke(); c.shadowBlur = 0;
+            c.strokeStyle = 'rgba(255,255,255,0.78)'; c.lineWidth = 1.8; c.setLineDash([7, 6]); c.lineDashOffset = -st.tick * 1.3 * spinDir;
+            c.beginPath(); c.ellipse(0, 0, hw * 0.72, 8.5, 0, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
+            c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            c.lineWidth = 3; c.strokeStyle = 'rgba(30, 20, 10, 0.8)'; c.strokeText(label, 0, 0.5);
+            c.fillStyle = '#ffffff'; c.fillText(label, 0, 0.5);
+            c.restore();
+          };
+          drawWarp(wp.inX, wp.inY, wp.inHalfW, '#0ea5e9', '#bae6fd', '🌀 いりぐち', wp.flashIn, 1);
+          drawWarp(wp.outX, wp.outY, 44, '#f59e0b', '#fef08a', '✨ でぐち', wp.flashOut, -1);
+        }
+
+        // Wooden Reflector Boards / Log Barrier / Moving Wooden Gates
+        st.bars.forEach((bar) => {
+          const len = Math.hypot(bar.x2 - bar.x1, bar.y2 - bar.y1);
+          if (len < 2) return;
+          c.save();
+          const ang = Math.atan2(bar.y2 - bar.y1, bar.x2 - bar.x1);
+          c.translate((bar.x1 + bar.x2) / 2, (bar.y1 + bar.y2) / 2);
+          c.rotate(ang);
+          c.fillStyle = 'rgba(54,30,10,0.22)';
+          tpRoundRect(c, -len / 2 - bar.r + 2, -bar.r + 3, len + bar.r * 2, bar.r * 2, bar.r); c.fill();
+          const bg = c.createLinearGradient(0, -bar.r, 0, bar.r);
+          if (bar.flash > 0) {
+            bg.addColorStop(0, '#fef08a'); bg.addColorStop(0.5, '#f59e0b'); bg.addColorStop(1, '#92400e');
+          } else if (bar.kind === 'board') {
+            bg.addColorStop(0, '#f3d299'); bg.addColorStop(0.5, '#c27e38'); bg.addColorStop(1, '#6e3f18');
+          } else if (bar.kind === 'gate') {
+            bg.addColorStop(0, '#e8bc78'); bg.addColorStop(0.5, '#a6632a'); bg.addColorStop(1, '#572f10');
+          } else {
+            bg.addColorStop(0, '#d8ab72'); bg.addColorStop(0.5, '#8c5324'); bg.addColorStop(1, '#4a260c');
+          }
+          c.fillStyle = bg; c.strokeStyle = '#3d210c'; c.lineWidth = 2;
+          tpRoundRect(c, -len / 2 - bar.r, -bar.r, len + bar.r * 2, bar.r * 2, bar.r); c.fill(); c.stroke();
+          c.strokeStyle = 'rgba(255,248,230,0.38)'; c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(-len / 2 + 4, -bar.r * 0.35); c.lineTo(len / 2 - 4, -bar.r * 0.35); c.stroke();
+          tpDrawNail(c, -len / 2, 0, 3.3, bar.flash);
+          tpDrawNail(c, len / 2, 0, 3.3, bar.flash);
+          c.restore();
+        });
+
         st.pins.forEach((pn) => tpDrawNail(c, pn.x, pn.y, pn.r, pn.flash));
         st.spinners.forEach((sp) => {
           c.save(); c.translate(sp.x, sp.y); c.rotate(sp.ang);
-          c.fillStyle = 'rgba(54,30,10,0.22)'; c.beginPath(); c.roundRect(-sp.len + 2, -5.5, sp.len * 2, 14, 6); c.fill();
+          c.fillStyle = 'rgba(54,30,10,0.22)'; tpRoundRect(c, -sp.len + 2, -5.5, sp.len * 2, 14, 6); c.fill();
           const pg = c.createLinearGradient(0, -7, 0, 7);
           pg.addColorStop(0, sp.flash > 0 ? '#fde047' : '#e6bd82'); pg.addColorStop(0.5, sp.flash > 0 ? '#f59e0b' : '#b8763c'); pg.addColorStop(1, '#6e3f18');
           c.fillStyle = pg; c.strokeStyle = '#45260d'; c.lineWidth = 1.9;
-          c.beginPath(); c.roundRect(-sp.len, -6.5, sp.len * 2, 13, 6.5); c.fill(); c.stroke();
+          tpRoundRect(c, -sp.len, -6.5, sp.len * 2, 13, 6.5); c.fill(); c.stroke();
           tpDrawNail(c, 0, 0, 5.4, sp.flash); c.restore();
         });
         st.bells.forEach((bl) => {
@@ -40762,56 +40974,96 @@
         st.splitHalves.forEach((h) => {
           c.save(); c.globalAlpha = Math.max(0, h.life / 55); c.translate(h.x, h.y); c.rotate(h.rot);
           c.fillStyle = h.col; c.strokeStyle = '#6e4220'; c.lineWidth = 2.6;
-          c.beginPath(); c.roundRect(-h.hw, -h.hh, h.hw * 2, h.hh * 2, 8); c.fill(); c.stroke(); c.restore();
+          tpRoundRect(c, -h.hw, -h.hh, h.hw * 2, h.hh * 2, 8); c.fill(); c.stroke(); c.restore();
         });
 
         st.targets.forEach((tg) => {
           if (tg.hit === 'ok') return;
-          c.save(); tpDrawNail(c, tg.x, 11, 3.0, 0);
-          c.strokeStyle = '#9c7143'; c.lineWidth = 1.9; c.beginPath(); c.moveTo(tg.x, 12); c.lineTo(tg.x, tg.y - tg.hh + 2); c.stroke();
+          c.save();
+          if (!tg.orbit) {
+            tpDrawNail(c, tg.x, 11, 3.0, 0);
+            c.strokeStyle = '#9c7143'; c.lineWidth = 1.9; c.beginPath(); c.moveTo(tg.x, 12); c.lineTo(tg.x, tg.y - tg.hh + 2); c.stroke();
+          }
           const wx = 1 + Math.sin(tg.wobble * 24) * tg.wobble * 0.16, wy = 1 - Math.sin(tg.wobble * 24) * tg.wobble * 0.13;
-          c.translate(tg.x, tg.y); c.rotate(tg.tilt); c.scale(wx, wy);
-          c.fillStyle = 'rgba(52,28,10,0.22)'; c.beginPath(); c.roundRect(-tg.hw + 3, -tg.hh + 6, tg.hw * 2, tg.hh * 2, 11); c.fill();
+          c.translate(tg.x, tg.y); c.rotate(tg.orbit ? 0 : tg.tilt); c.scale(wx, wy);
+          c.fillStyle = 'rgba(52,28,10,0.22)'; tpRoundRect(c, -tg.hw + 3, -tg.hh + 6, tg.hw * 2, tg.hh * 2, 11); c.fill();
           let topCol = '#fffdf7', botCol = '#f4e4c2', bdCol = '#744622', txtCol = '#361e0c';
           if (tg.hit === 'ng') { topCol = '#fff1f2'; botCol = '#fecdd3'; bdCol = '#be123c'; txtCol = '#881337'; }
           else if (tg.hit === 'rev') { topCol = '#f0fdf4'; botCol = '#bbf7d0'; bdCol = '#15803d'; txtCol = '#14532d'; }
           const pg = c.createLinearGradient(0, -tg.hh, 0, tg.hh); pg.addColorStop(0, topCol); pg.addColorStop(1, botCol);
           c.fillStyle = pg; c.strokeStyle = bdCol; c.lineWidth = 3.2;
-          c.beginPath(); c.roundRect(-tg.hw, -tg.hh, tg.hw * 2, tg.hh * 2, 11); c.fill(); c.stroke();
+          tpRoundRect(c, -tg.hw, -tg.hh, tg.hw * 2, tg.hh * 2, 11); c.fill(); c.stroke();
           c.strokeStyle = 'rgba(116,70,34,0.22)'; c.lineWidth = 1.2;
-          c.beginPath(); c.roundRect(-tg.hw + 4.5, -tg.hh + 4.5, tg.hw * 2 - 9, tg.hh * 2 - 9, 7.5); c.stroke();
+          tpRoundRect(c, -tg.hw + 4.5, -tg.hh + 4.5, tg.hw * 2 - 9, tg.hh * 2 - 9, 7.5); c.stroke();
           tpDrawNail(c, 0, -tg.hh + 5.5, 2.7, 0);
-          c.font = '900 16.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txtCol;
-          c.fillText(tg.word, 0, 3.5); c.restore();
+          const fSz = tg.word.length >= 8 ? 13.5 : (tg.word.length >= 6 ? 15 : 16.5);
+          c.font = `900 ${fSz}px "Hiragino Maru Gothic ProN", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txtCol;
+          c.fillText(tg.word, 0, 3.5, tg.hw * 1.78); c.restore();
         });
 
         const b = st.ball, forkL = { x: tpLaunchX - 33, y: tpLaunchY - 7 }, forkR = { x: tpLaunchX + 33, y: tpLaunchY - 7 };
         let dbx = b.x, dby = b.y, pp = 0;
         if (st.pull.active && b.state === 'ready') {
           const dx = st.pull.sx - st.pull.cx, dy = st.pull.sy - st.pull.cy, dist = Math.hypot(dx, dy);
-          pp = Math.min(dist, 125) / 125;
-          if (dist > 4) { dbx = tpLaunchX - (dx / dist) * Math.min(dist * 0.44, 46); dby = tpLaunchY - (dy / dist) * Math.min(dist * 0.44, 46); }
+          pp = Math.min(dist, 100) / 100;
+          if (dist > 4) { dbx = tpLaunchX - (dx / dist) * Math.min(dist * 0.44, 44); dby = tpLaunchY - (dy / dist) * Math.min(dist * 0.44, 44); }
+          if (dist < 20) {
+            c.save(); c.fillStyle = 'rgba(66,36,13,0.78)';
+            tpRoundRect(c, tpLaunchX - 64, tpLaunchY - 46, 128, 22, 11); c.fill();
+            c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fef3c7';
+            c.fillText('✕ はなすとキャンセル', tpLaunchX, tpLaunchY - 35); c.restore();
+          }
           if (dist >= 20) {
-            let px = tpLaunchX, py = tpLaunchY, vx = (dx / dist) * 14, vy = (dy / dist) * 14, sb = 0, post = 0;
-            const maxDots = Math.floor(15 + pp * 15);
-            for (let d = 1; d <= maxDots; d++) {
+            const simSpd = 13.2 + pp * 14.8;
+            let px = tpLaunchX, py = tpLaunchY, vx = (dx / dist) * simSpd, vy = (dy / dist) * simSpd;
+            let sb = 0, post = 0, simWarped = false, distAcc = 0, drawn = 0;
+            const maxDots = Math.floor(18 + pp * 14);
+            for (let step = 0; step < 90 && drawn < maxDots; step++) {
+              const prevX = px, prevY = py;
               for (let s = 0; s < 2; s++) {
+                if (st.windZone && py >= st.windZone.y1 && py <= st.windZone.y2) {
+                  vx += st.windZone.accel * 0.5;
+                  const sw = Math.hypot(vx, vy); if (sw > 26) { vx = (vx / sw) * 26; vy = (vy / sw) * 26; }
+                }
                 px += vx * 0.5; py += vy * 0.5;
-                if (px - b.r < 17) { px = 17 + b.r; vx = Math.abs(vx); sb += 1; } else if (px + b.r > tpW - 17) { px = tpW - 17 - b.r; vx = -Math.abs(vx); sb += 1; }
-                if (py - b.r < 17) { py = 17 + b.r; vy = Math.abs(vy); sb += 1; }
+                if (st.warp && !simWarped) {
+                  const wp = st.warp;
+                  if (Math.abs(px - wp.inX) <= wp.inHalfW && Math.abs(py - wp.inY) <= 18) {
+                    px = wp.outX + (px - wp.inX) * 0.35;
+                    py = wp.outY;
+                    simWarped = true;
+                    distAcc = 15;
+                  }
+                }
+                if (px - b.r < 17) { px = 17 + b.r; vx = Math.abs(vx) * 0.96; sb += 1; }
+                else if (px + b.r > tpW - 17) { px = tpW - 17 - b.r; vx = -Math.abs(vx) * 0.96; sb += 1; }
+                if (py - b.r < 17) { py = 17 + b.r; vy = Math.abs(vy) * 0.96; sb += 1; }
+                for (const bar of st.bars) {
+                  const hit = tpCollideBar(px, py, vx, vy, b.r, bar);
+                  if (hit) { px = hit.x; py = hit.y; if (hit.hit) { vx = hit.vx; vy = hit.vy; sb += 1; } }
+                }
                 for (const bp of st.bumpers) {
                   const dB = Math.hypot(px - bp.x, py - bp.y);
                   if (dB < b.r + bp.r && dB > 0.001) {
                     const nx = (px - bp.x) / dB, ny = (py - bp.y) / dB;
                     px = bp.x + nx * (b.r + bp.r + 1); py = bp.y + ny * (b.r + bp.r + 1);
-                    const dot = vx * nx + vy * ny; if (dot < 0) { vx -= 2 * dot * nx; vy -= 2 * dot * ny; sb += 1; }
+                    const dot = vx * nx + vy * ny;
+                    if (dot < 0) { const k = bp.kick || 1.06; vx = (vx - 2 * dot * nx) * k; vy = (vy - 2 * dot * ny) * k; sb += 1; }
                   }
                 }
               }
-              if (sb >= 2) break; if (sb === 1 && ++post > 9) break;
-              c.save(); c.globalAlpha = sb === 1 ? Math.max(0.28, 1 - post / 10) : 0.88;
-              c.fillStyle = sb === 1 ? '#d97706' : '#fffdf7'; c.strokeStyle = sb === 1 ? '#78350f' : 'rgba(92,54,24,0.45)'; c.lineWidth = 1.2;
-              c.beginPath(); c.arc(px, py, sb === 1 ? 4.2 : 3.4, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+              vx *= 0.992; vy *= 0.992;
+              if (sb >= 2) break;
+              distAcc += Math.hypot(px - prevX, py - prevY);
+              if (distAcc >= 16) {
+                distAcc = 0; drawn += 1;
+                if (sb === 1 && ++post > 8) break;
+                c.save(); c.globalAlpha = sb === 1 ? Math.max(0.26, 1 - post / 9) : 0.9;
+                c.fillStyle = sb === 1 ? '#d97706' : (simWarped ? '#0ea5e9' : '#fffdf7');
+                c.strokeStyle = sb === 1 ? '#78350f' : (simWarped ? '#0369a1' : 'rgba(92,54,24,0.48)');
+                c.lineWidth = 1.2;
+                c.beginPath(); c.arc(px, py, sb === 1 || simWarped ? 4.2 : 3.5, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
+              }
             }
           }
         }
@@ -40864,7 +41116,7 @@
           if (b.state === 'ready' && !st.pull.active && st.idx === 0) {
             const bob = dby + 37 + Math.sin(st.tick * 0.1) * 3;
             c.save(); c.fillStyle = 'rgba(255,250,238,0.92)'; c.strokeStyle = '#9c6a38'; c.lineWidth = 1.6;
-            c.beginPath(); c.roundRect(dbx - 62, bob - 11, 124, 22, 11); c.fill(); c.stroke();
+            tpRoundRect(c, dbx - 62, bob - 11, 124, 22, 11); c.fill(); c.stroke();
             c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#593416';
             c.fillText('↓ 下にひっぱってね', dbx, bob + 0.5); c.restore();
           }
@@ -40874,7 +41126,7 @@
         c.globalAlpha = 1;
         st.shards.forEach((p) => {
           c.save(); c.globalAlpha = Math.max(0, p.life / p.max); c.translate(p.x, p.y); c.rotate(p.rot); c.fillStyle = p.col;
-          if (p.wood) { c.beginPath(); c.roundRect(-p.r, -p.r * 0.45, p.r * 2, p.r * 0.9, 2); c.fill(); }
+          if (p.wood) { tpRoundRect(c, -p.r, -p.r * 0.45, p.r * 2, p.r * 0.9, 2); c.fill(); }
           else { c.beginPath(); c.ellipse(0, 0, p.r * 1.15, p.r * 0.55, 0, 0, Math.PI * 2); c.fill(); }
           c.restore();
         });
@@ -40885,6 +41137,27 @@
           c.fillStyle = p.col; c.fillText(p.txt, p.x, p.y);
         });
         c.globalAlpha = 1;
+
+        // Quick tap-to-recall hint during long flights
+        if (b.state === 'flying' && b.flightTicks > 70 && !st.locked) {
+          c.save(); c.fillStyle = 'rgba(66,36,13,0.82)'; c.strokeStyle = '#f3cf7a'; c.lineWidth = 1.6;
+          tpRoundRect(c, tpW / 2 - 84, tpH - 36, 168, 24, 12); c.fill(); c.stroke();
+          c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fffbeb';
+          c.fillText('👆 タップで すぐ もどす', tpW / 2, tpH - 24); c.restore();
+        }
+
+        // Brief Stage Title Banner at the start of each round
+        if (st.stageBannerT > 0 && st.stageTitle) {
+          const alpha = st.stageBannerT > 80 ? (95 - st.stageBannerT) / 15 : (st.stageBannerT < 20 ? st.stageBannerT / 20 : 1);
+          c.save(); c.globalAlpha = Math.max(0, Math.min(1, alpha));
+          const bw = Math.min(tpW - 32, 268), bh = 36, bx = (tpW - bw) / 2, by = tpH * 0.36;
+          c.fillStyle = 'rgba(54, 29, 10, 0.88)'; c.strokeStyle = '#f3cf7a'; c.lineWidth = 2.4;
+          tpRoundRect(c, bx, by, bw, bh, 18); c.fill(); c.stroke();
+          c.font = '900 13.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fef3c7';
+          c.fillText(st.stageTitle, tpW / 2, by + bh / 2 + 0.5, bw - 20);
+          c.restore();
+        }
+
         if (st.flashAlpha > 0) { c.fillStyle = `rgba(255,252,242,${st.flashAlpha})`; c.fillRect(0, 0, tpW, tpH); }
         c.restore();
       }
@@ -40908,32 +41181,109 @@
         if (st.bandSnap > 0) st.bandSnap = Math.max(0, st.bandSnap - 0.09 * dtScale);
         st.wf.l = Math.max(0, st.wf.l - 0.07 * dtScale); st.wf.r = Math.max(0, st.wf.r - 0.07 * dtScale); st.wf.t = Math.max(0, st.wf.t - 0.07 * dtScale);
 
+        const tpGuideOpen = $('tp-guide-ov') && !$('tp-guide-ov').classList.contains('hidden');
+        if (st.stageBannerT > 0 && !tpGuideOpen) st.stageBannerT = Math.max(0, st.stageBannerT - dtScale);
+        if (st.warp) {
+          if (st.warp.flashIn > 0) st.warp.flashIn = Math.max(0, st.warp.flashIn - 0.07 * dtScale);
+          if (st.warp.flashOut > 0) st.warp.flashOut = Math.max(0, st.warp.flashOut - 0.07 * dtScale);
+        }
+
         st.targets.forEach((tg, i) => {
           if (tg.wobble > 0) tg.wobble = Math.max(0, tg.wobble - 0.10 * dtScale);
           if (tg.hit === 'idle') {
-            tg.y = tg.by + Math.sin(st.tick * 0.045 + i * 1.7) * 4;
-            tg.tilt = Math.sin(st.tick * 0.04 + i * 2.1) * 0.065;
-            if (tg.amp > 0) tg.x = Math.max(tg.hw + 22, Math.min(tpW - tg.hw - 22, tg.bx + Math.sin(st.tick * tg.spd + tg.ph) * tg.amp));
+            if (tg.orbit) {
+              const ang = tg.orbit.ang0 + st.tick * tg.orbit.spd;
+              tg.x = tg.orbit.cx + Math.cos(ang) * tg.orbit.r;
+              tg.y = tg.orbit.cy + Math.sin(ang) * tg.orbit.r;
+              tg.tilt = 0;
+            } else {
+              tg.y = tg.by + Math.sin(st.tick * 0.045 + i * 1.7) * 4;
+              tg.tilt = Math.sin(st.tick * 0.04 + i * 2.1) * 0.065;
+              if (tg.amp > 0) tg.x = Math.max(tg.hw + 22, Math.min(tpW - tg.hw - 22, tg.bx + Math.sin(st.tick * tg.spd + tg.ph) * tg.amp));
+            }
           }
         });
         st.splitHalves.forEach((h) => { h.x += h.vx * dtScale; h.y += h.vy * dtScale; h.vy += 0.28 * dtScale; h.rot += h.vrot * dtScale; h.life -= dtScale; });
         st.splitHalves = st.splitHalves.filter((h) => h.life > 0);
         st.bumpers.forEach((bp) => { if (bp.flash > 0) bp.flash = Math.max(0, bp.flash - 0.08 * dtScale); });
+        const gateOpen = 0.5 + 0.5 * Math.sin(st.tick * 0.036);
+        const gateHalfGap = 15 + gateOpen * Math.max(58, tpW * 0.21);
+        st.bars.forEach((bar) => {
+          if (bar.flash > 0) bar.flash = Math.max(0, bar.flash - 0.08 * dtScale);
+          if (bar.kind === 'gate') {
+            if (bar.side === 'L') bar.x2 = tpW / 2 - gateHalfGap;
+            else bar.x1 = tpW / 2 + gateHalfGap;
+          }
+        });
         st.pins.forEach((pn) => { if (pn.flash > 0) pn.flash = Math.max(0, pn.flash - 0.1 * dtScale); });
         st.spinners.forEach((sp) => { sp.ang += sp.spd * dtScale; if (sp.flash > 0) sp.flash = Math.max(0, sp.flash - 0.1 * dtScale); });
         st.bells.forEach((bl) => { if (bl.swing > 0) bl.swing = Math.max(0, bl.swing - 0.035 * dtScale); if (bl.cd > 0) bl.cd = Math.max(0, bl.cd - dtScale); });
 
         const b = st.ball;
         if (b.squash > 0) b.squash = Math.max(0, b.squash - 0.12 * dtScale);
+        if (b.warpCd > 0) b.warpCd = Math.max(0, b.warpCd - dtScale);
         if (b.state === 'flying' || b.state === 'bounced') {
+          if (b.state === 'flying') b.flightTicks = (b.flightTicks || 0) + dtScale;
           b.trail.push({ x: b.x, y: b.y, bounces: b.bounces });
           if (b.trail.length > 16) b.trail.shift();
           for (let sub = 0; sub < 2; sub++) {
+            // Stage 5: Horizontal Wind Curve Band
+            if (st.windZone && b.state === 'flying' && b.flightTicks < 210 && b.y >= st.windZone.y1 && b.y <= st.windZone.y2) {
+              b.vx += st.windZone.accel * 0.5 * dtScale;
+              const sw = Math.hypot(b.vx, b.vy); if (sw > 26) { b.vx = (b.vx / sw) * 26; b.vy = (b.vy / sw) * 26; }
+            }
+
             b.x += b.vx * 0.5 * dtScale; b.y += b.vy * 0.5 * dtScale;
+
+            // Stage 3: Blue-to-Yellow Warp Portal (Option A: preserves exact incoming angle!)
+            if (st.warp && b.state === 'flying' && b.warpCd <= 0) {
+              const wp = st.warp;
+              if (Math.abs(b.x - wp.inX) <= wp.inHalfW && Math.abs(b.y - wp.inY) <= 18) {
+                const relX = (b.x - wp.inX) * 0.35;
+                tpSpawnR(b.x, b.y, 44, '#0ea5e9', 3.5);
+                tpSpawnChips(b.x, b.y, ['#38bdf8', '#bae6fd', '#ffffff'], 8, false);
+                b.x = wp.outX + relX;
+                b.y = wp.outY;
+                b.warpCd = 28;
+                b.trail = [];
+                wp.flashIn = 1.0; wp.flashOut = 1.0;
+                tpTone('warp');
+                tpSpawnR(b.x, b.y, 48, '#f59e0b', 3.5);
+                tpSpawnChips(b.x, b.y, ['#fde047', '#f59e0b', '#ffffff'], 10, false);
+                if (!wp.bonusGiven) {
+                  wp.bonusGiven = true;
+                  st.score += 50; st.roundWarpPts += 50;
+                  tpSpawnPop(b.x, b.y - 16, '🌀 ワープ +50!', '#0284c7', 15.5);
+                } else {
+                  tpSpawnPop(b.x, b.y - 16, '🌀 ワープ!', '#0284c7', 14.5);
+                }
+              }
+            }
+
             if (b.x - b.r < 17) { b.x = 17 + b.r; b.vx = Math.abs(b.vx) * 0.96; st.wf.l = 1; if (b.state === 'flying') tpRegBounce(17, b.y, 'wood'); }
             if (b.x + b.r > tpW - 17) { b.x = tpW - 17 - b.r; b.vx = -Math.abs(b.vx) * 0.96; st.wf.r = 1; if (b.state === 'flying') tpRegBounce(tpW - 17, b.y, 'wood'); }
             if (b.y - b.r < 17) { b.y = 17 + b.r; b.vy = Math.abs(b.vy) * 0.96; st.wf.t = 1; if (b.state === 'flying') tpRegBounce(b.x, 17, 'wood'); }
             if (b.y + b.r > tpH - 17) { b.y = tpH - 17 - b.r; b.vy = -Math.abs(b.vy) * 0.96; if (b.state === 'flying') tpRegBounce(b.x, tpH - 17, 'wood'); }
+
+            // Wooden Reflector Boards / Log Barrier / Moving Gates (with anti-pinch ejection)
+            let gateHits = 0, gateYRef = tpH * 0.51;
+            for (const bar of st.bars) {
+              const hit = tpCollideBar(b.x, b.y, b.vx, b.vy, b.r, bar);
+              if (hit) {
+                if (bar.kind === 'gate') { gateHits += 1; gateYRef = bar.yFixed || gateYRef; }
+                b.x = hit.x; b.y = hit.y;
+                if (hit.hit) {
+                  b.vx = hit.vx; b.vy = hit.vy;
+                  const sN = Math.hypot(b.vx, b.vy); if (sN > 25) { b.vx = (b.vx / sN) * 25; b.vy = (b.vy / sN) * 25; }
+                  bar.flash = 1; if (b.state === 'flying') tpRegBounce(hit.hx, hit.hy, 'wood');
+                }
+              }
+            }
+            if (gateHits >= 2) {
+              const dirY = b.y < gateYRef ? -1 : 1;
+              b.y = gateYRef + dirY * (b.r + 12);
+              b.vy = dirY * Math.max(7, Math.abs(b.vy));
+            }
 
             for (const bp of st.bumpers) {
               const dxB = b.x - bp.x, dyB = b.y - bp.y, dB = Math.hypot(dxB, dyB), minD = b.r + bp.r;
@@ -40942,9 +41292,12 @@
                 b.x = bp.x + nx * (minD + 1); b.y = bp.y + ny * (minD + 1);
                 const dot = b.vx * nx + b.vy * ny;
                 if (dot < 0) {
-                  b.vx = (b.vx - 2 * dot * nx) * 1.06; b.vy = (b.vy - 2 * dot * ny) * 1.06;
-                  const sN = Math.hypot(b.vx, b.vy); if (sN > 25) { b.vx = (b.vx / sN) * 25; b.vy = (b.vy / sN) * 25; }
-                  bp.flash = 1; if (b.state === 'flying') tpRegBounce(bp.x + nx * bp.r, bp.y + ny * bp.r, 'peg');
+                  const k = bp.kick || 1.06;
+                  b.vx = (b.vx - 2 * dot * nx) * k; b.vy = (b.vy - 2 * dot * ny) * k;
+                  const sN = Math.hypot(b.vx, b.vy); if (sN > 26) { b.vx = (b.vx / sN) * 26; b.vy = (b.vy / sN) * 26; }
+                  bp.flash = 1;
+                  if (bp.kind === 'mushroom') tpTone('mushroom');
+                  if (b.state === 'flying') tpRegBounce(bp.x + nx * bp.r, bp.y + ny * bp.r, 'peg');
                 }
               }
             }
@@ -41008,7 +41361,7 @@
                     tpTone('win'); tpSpeak(item.past);
                     tpSpawnR(tg.x, tg.y, 76, '#15803d', 5);
                     tpSpawnChips(tg.x, tg.y, ['#e7c68c', '#c88c4b', '#82b366', '#f59e0b'], 22, true);
-                    tpShowRoundCard({ ok: true, base: item.base, past: item.past, bounces: b.bounces, mult: ri.mult, bellPts: st.roundBellPts, combo: st.combo, comboPts, total: shotPts + st.roundBellPts });
+                    tpShowRoundCard({ ok: true, base: item.base, past: item.past, bounces: b.bounces, mult: ri.mult, bellPts: st.roundBellPts, warpPts: st.roundWarpPts, combo: st.combo, comboPts, total: shotPts + st.roundBellPts + st.roundWarpPts });
                   } else {
                     tg.hit = 'ng'; tg.wobble = 1.0; b.state = 'bounced'; b.vx *= -0.5; b.vy = Math.abs(b.vy) * 0.55 + 4;
                     st.combo = 0; st.shake = 7; tpTone('miss'); tpSpeak(item.past);
@@ -41022,10 +41375,8 @@
           }
           const tpDrag = Math.pow(0.992, dtScale);
           b.vx *= tpDrag; b.vy *= tpDrag; b.spin += Math.hypot(b.vx, b.vy) * 0.05 * dtScale;
-          if (b.state === 'flying' && Math.hypot(b.vx, b.vy) < 1.15) {
-            b.state = 'ready'; b.x = tpLaunchX; b.y = tpLaunchY; b.vx = 0; b.vy = 0; b.bounces = 0; b.trail = [];
-            if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
-            if ($('tp-feedback')) $('tp-feedback').textContent = 'もうちょっと強く ゴムを引っ張ってみよう！';
+          if (b.state === 'flying' && (Math.hypot(b.vx, b.vy) < 1.15 || b.flightTicks > 300)) {
+            tpResetBall(b.flightTicks > 300 ? '🔄 もういちど ねらってみよう！' : 'もうちょっと強く ゴムを引っ張ってみよう！');
           }
         }
         const ringLerp = 1 - Math.pow(1 - 0.22, dtScale);
@@ -41043,8 +41394,16 @@
             return { x: ((ev.clientX - r.left) / Math.max(1, r.width)) * tpW, y: ((ev.clientY - r.top) / Math.max(1, r.height)) * tpH };
           };
           cv.onpointerdown = (ev) => {
-            if (!tpState || tpState.finished || tpState.locked || tpState.ball.state !== 'ready') return;
-            ev.preventDefault(); const pt = getPt(ev);
+            if (!tpState || tpState.finished || tpState.locked) return;
+            ev.preventDefault();
+            if (tpState.ball.state === 'flying' && tpState.ball.flightTicks > 60) {
+              tpResetBall('↩️ もういちど ねらってみよう！');
+              tpSpawnR(tpLaunchX, tpLaunchY, 36, '#8c572d', 2.8);
+              tpTone('tick', 0.5);
+              return;
+            }
+            if (tpState.ball.state !== 'ready') return;
+            const pt = getPt(ev);
             tpState.pull = { active: true, pid: ev.pointerId, sx: pt.x, sy: pt.y, cx: pt.x, cy: pt.y, lastTickBin: 0 };
             try { cv.setPointerCapture(ev.pointerId); } catch (_) {}
           };
@@ -41052,7 +41411,7 @@
             if (!tpState || !tpState.pull.active || ev.pointerId !== tpState.pull.pid) return;
             ev.preventDefault(); const pt = getPt(ev);
             tpState.pull.cx = pt.x; tpState.pull.cy = pt.y;
-            const d = Math.hypot(tpState.pull.sx - pt.x, tpState.pull.sy - pt.y), bin = Math.min(5, Math.floor(d / 24));
+            const d = Math.hypot(tpState.pull.sx - pt.x, tpState.pull.sy - pt.y), bin = Math.min(5, Math.floor(d / 20));
             if (bin > tpState.pull.lastTickBin && bin >= 1) { tpTone('tick', bin / 5); tpState.pull.lastTickBin = bin; }
             else if (bin < tpState.pull.lastTickBin) tpState.pull.lastTickBin = bin;
           };
@@ -41061,12 +41420,18 @@
             tpState.pull.active = false;
             const dx = tpState.pull.sx - tpState.pull.cx, dy = tpState.pull.sy - tpState.pull.cy, d = Math.hypot(dx, dy);
             if (d < 20) return;
-            const pwr = Math.min(d, 125) / 125, spd = 13.2 + pwr * 14.8;
+            const pwr = Math.min(d, 100) / 100, spd = 13.2 + pwr * 14.8;
             tpState.ball.vx = (dx / d) * spd; tpState.ball.vy = (dy / d) * spd;
-            tpState.ball.state = 'flying'; tpState.ball.bounces = 0; tpState.ball.trail = []; tpState.bandSnap = 1.0;
+            tpState.ball.state = 'flying'; tpState.ball.bounces = 0; tpState.ball.trail = [];
+            tpState.ball.warpCd = 0; tpState.ball.flightTicks = 0; tpState.bandSnap = 1.0;
             tpSpawnR(tpLaunchX, tpLaunchY, 44, '#5c381c', 3); tpTone('launch');
           };
-          cv.onpointerup = rel; cv.onpointercancel = rel;
+          const cancelPull = (ev) => {
+            if (!tpState || !tpState.pull.active) return;
+            if (ev && ev.pointerId !== undefined && ev.pointerId !== tpState.pull.pid) return;
+            tpState.pull.active = false;
+          };
+          cv.onpointerup = rel; cv.onpointercancel = cancelPull;
         }
         if ($('btn-tp-speak')) $('btn-tp-speak').onclick = () => tpState && tpState.curEn && tpSpeak(tpState.curEn);
         if ($('btn-tp-guide')) $('btn-tp-guide').onclick = () => tpOpenGuide(null);
