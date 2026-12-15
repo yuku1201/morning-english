@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="おはよう！えいご旅" />
   <title>おはよう！えいご旅</title>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onerror=function(){var u=document.createElement('script');u.src='https://unpkg.com/three@0.128.0/build/three.min.js';document.head.appendChild(u);};document.head.appendChild(s);})();"></script>
 <!-- === DESIGN BIBLE & WORLD TOUR ROADMAP (DEV ONLY) ===
 【アプリ概要】
 - タイトル：おはよう！えいご旅（ケイゴ 8歳・小2・英検5級向け／毎朝5分・5ターン）
@@ -4089,9 +4089,11 @@
               <div class="pointer-events-none absolute inset-0 z-[18] shadow-[inset_0_0_20px_rgba(122,82,42,0.18)]"></div>
 
               <!-- Legacy HUD placeholders kept hidden (request & plot info live inside 2.5D HUD) -->
-              <div id="farm-legacy-hud" class="hidden absolute top-2 left-2 z-20 flex items-center gap-1.5">
+              <div id="farm-legacy-hud" class="hidden absolute top-2 left-2 z-20 flex flex-wrap items-center gap-1.5">
                 <button id="farm-hud-season" type="button" class="hidden" style="display:none !important;" aria-hidden="true"></button>
                 <span id="farm-next-decor-text" class="hidden px-2 py-0.5 rounded-full bg-[#FFFDF5]/90 text-[#5C3A21] text-[9.5px] font-extrabold shadow"></span>
+                <button id="btn-farm-retry-25d" type="button" class="px-2.5 py-1 rounded-full bg-gradient-to-b from-sky-500 to-blue-600 text-white border border-white/80 shadow text-[10px] font-black active:scale-95 transition">🔄 新マップを再読込</button>
+                <span id="farm-fallback-reason" class="hidden px-2 py-0.5 rounded-full bg-amber-100/95 text-amber-900 border border-amber-300 text-[9px] font-bold shadow"></span>
               </div>
 
               <!-- Bottom-Right Story-of-Seasons Style Context Action Button -->
@@ -26112,7 +26114,15 @@
         const bonusMsgs = applyDailyFarmWeatherAndDecorBonuses(fsCheck || getFarmState());
         $('modal-world-farm').classList.remove('hidden');
         if (breakfastTimerId) renderBreakfastCountdownPills();
+        if (window.Farm25D && typeof window.Farm25D.resetFallback === 'function' && initialTab === 'field') {
+          window.Farm25D.resetFallback();
+        }
         setFarmTab(initialTab);
+        requestAnimationFrame(() => {
+          if (window.Farm25D && window.Farm25D.isActive && window.Farm25D.isActive() && activeFarmTab === 'field') {
+            try { window.Farm25D.syncFromState(); } catch (_) {}
+          }
+        });
         if (bonusMsgs.length > 0) {
           setFarmBubble(bonusMsgs[0]);
           showFarmCharacterCallout('buddy', `「${bonusMsgs[0]}」`, 5000);
@@ -29224,20 +29234,65 @@
       window.Farm25D = (function() {
         let instance = null;
         let fallback2D = false;
-        function activate2DFallback() {
-          fallback2D = true;
+        let lastInitError = '';
+        let threeLoadingPromise = null;
+        function deactivate2DFallback() {
+          fallback2D = false;
           const vp = $('farm-25d-viewport');
           const sc = $('farm-scene-scroll');
           const lh = $('farm-legacy-hud');
+          if (vp) vp.classList.remove('hidden');
+          if (sc) sc.classList.add('hidden');
+          if (lh) lh.classList.add('hidden');
+        }
+        function activate2DFallback(reason) {
+          fallback2D = true;
+          if (reason) lastInitError = String(reason);
+          const vp = $('farm-25d-viewport');
+          const sc = $('farm-scene-scroll');
+          const lh = $('farm-legacy-hud');
+          const rs = $('farm-fallback-reason');
           if (vp) vp.classList.add('hidden');
           if (sc) sc.classList.remove('hidden');
           if (lh) lh.classList.remove('hidden');
+          if (rs) {
+            if (lastInitError) {
+              rs.textContent = lastInitError.slice(0, 64);
+              rs.classList.remove('hidden');
+            } else {
+              rs.classList.add('hidden');
+            }
+          }
           if (typeof renderFarmIsoSvg === 'function') renderFarmIsoSvg();
           if (typeof updateFarmActionButton === 'function') updateFarmActionButton();
           if (typeof startFarmAnimLoop === 'function') startFarmAnimLoop();
           setTimeout(() => {
             if (typeof focusFarmScrollOnPoint === 'function') focusFarmScrollOnPoint(635, 365, false);
           }, 40);
+        }
+        function loadThreeIfNeeded() {
+          if (typeof THREE !== 'undefined') return Promise.resolve(true);
+          if (threeLoadingPromise) return threeLoadingPromise;
+          const urls = [
+            'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+            'https://unpkg.com/three@0.128.0/build/three.min.js',
+            'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js'
+          ];
+          threeLoadingPromise = new Promise((resolve) => {
+            let idx = 0;
+            const tryNext = () => {
+              if (typeof THREE !== 'undefined') { resolve(true); return; }
+              if (idx >= urls.length) { resolve(false); return; }
+              const sc = document.createElement('script');
+              sc.src = urls[idx++];
+              sc.async = true;
+              sc.onload = () => resolve(typeof THREE !== 'undefined');
+              sc.onerror = () => tryNext();
+              document.head.appendChild(sc);
+            };
+            tryNext();
+          }).finally(() => { threeLoadingPromise = null; });
+          return threeLoadingPromise;
         }
         function buildArtMap() {
           const base = (typeof FARM_DECOR_ART === 'object' && FARM_DECOR_ART) ? Object.assign({}, FARM_DECOR_ART) : {};
@@ -29347,8 +29402,27 @@
       ];
       let camIdx = 0;
 
-      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       const isAppleTouch25D = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (wrap) wrap.innerHTML = '';
+      let renderer = null;
+      let rendererErr = null;
+      const rendererOptsList = [
+        { antialias: true, powerPreference: isAppleTouch25D ? 'default' : 'high-performance' },
+        { antialias: false, powerPreference: 'default' },
+        { antialias: false, alpha: false, depth: true, stencil: false }
+      ];
+      for (const rOpts of rendererOptsList) {
+        try {
+          renderer = new THREE.WebGLRenderer(rOpts);
+          if (renderer && renderer.getContext && renderer.getContext()) break;
+        } catch (eR) {
+          rendererErr = eR;
+          renderer = null;
+        }
+      }
+      if (!renderer) {
+        throw (rendererErr || new Error('WebGLコンテキスト作成不可'));
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isAppleTouch25D ? 1.5 : 2));
       renderer.setSize(initW, initH);
       renderer.outputEncoding = THREE.sRGBEncoding;
@@ -34382,14 +34456,14 @@
           const isNight = (timeIdx === 2);
           m.mesh.visible = !m.picked && (!m.nightOnly || isNight);
         });
-        syncPlotsFromState();
-        syncPlacedDecors25D();
-        syncBicycleVisibility();
-        if (typeof syncCompanions25D === 'function') syncCompanions25D();
-        syncTravelerQuest25D();
-        if (typeof syncLivestock25D === 'function') syncLivestock25D();
-        syncAudioMuteFromState();
-        updateBagUI();
+        try { syncPlotsFromState(); } catch (e) { console.warn('[Farm25D] syncPlots:', e); }
+        try { syncPlacedDecors25D(); } catch (e) { console.warn('[Farm25D] syncDecors:', e); }
+        try { syncBicycleVisibility(); } catch (e) { console.warn('[Farm25D] syncBike:', e); }
+        try { if (typeof syncCompanions25D === 'function') syncCompanions25D(); } catch (e) { console.warn('[Farm25D] syncComps:', e); }
+        try { syncTravelerQuest25D(); } catch (e) { console.warn('[Farm25D] syncQuest:', e); }
+        try { if (typeof syncLivestock25D === 'function') syncLivestock25D(); } catch (e) { console.warn('[Farm25D] syncLivestock:', e); }
+        try { syncAudioMuteFromState(); } catch (e) { console.warn('[Farm25D] syncAudio:', e); }
+        try { updateBagUI(); } catch (e) { console.warn('[Farm25D] updateBag:', e); }
       }
 
       function interactWithPlot(p) {
@@ -39973,26 +40047,82 @@
 
     
         }
-        return {
+        const api = {
           isActive() {
             return Boolean(instance) && !fallback2D;
+          },
+          resetFallback() {
+            if (!instance && fallback2D) {
+              deactivate2DFallback();
+            }
+          },
+          retryInit() {
+            if (instance) {
+              deactivate2DFallback();
+              if (instance.resume) instance.resume();
+              return true;
+            }
+            deactivate2DFallback();
+            lastInitError = '';
+            if (typeof THREE === 'undefined') {
+              activate2DFallback('3Dエンジン読込中...');
+              loadThreeIfNeeded().then((ok) => {
+                if (ok) {
+                  deactivate2DFallback();
+                  const inst = api.ensureInit();
+                  if (inst && inst.resume && !$('modal-world-farm').classList.contains('hidden') && activeFarmTab === 'field') {
+                    inst.resume();
+                  }
+                } else {
+                  activate2DFallback('Three.js読込失敗（通信を確認）');
+                }
+              });
+              return false;
+            }
+            const inst = api.ensureInit();
+            if (inst && inst.resume) {
+              inst.resume();
+              return true;
+            }
+            return false;
           },
           ensureInit() {
             if (fallback2D) return null;
             if (!instance) {
+              if (typeof THREE === 'undefined') {
+                activate2DFallback('3Dエンジン読込中...');
+                loadThreeIfNeeded().then((ok) => {
+                  if (ok && !instance) {
+                    deactivate2DFallback();
+                    const inst = api.ensureInit();
+                    if (inst && inst.resume && $('modal-world-farm') && !$('modal-world-farm').classList.contains('hidden') && activeFarmTab === 'field') {
+                      inst.resume();
+                    }
+                  } else if (!ok) {
+                    activate2DFallback('Three.js読込失敗（通信を確認）');
+                  }
+                });
+                return null;
+              }
               try {
                 instance = createInstance();
               } catch (err) {
                 console.warn('[Farm25D] 2.5D init failed, switching to 2D fallback:', err);
+                lastInitError = '3D起動エラー: ' + (err && err.message ? err.message : String(err));
                 instance = null;
               }
-              if (!instance) activate2DFallback();
+              if (instance) {
+                deactivate2DFallback();
+              } else {
+                activate2DFallback(lastInitError || 'WebGL起動不可');
+              }
             }
             return instance;
           },
           resume() {
             const inst = this.ensureInit();
             if (inst && inst.resume) {
+              deactivate2DFallback();
               inst.resume();
             } else if (fallback2D) {
               activate2DFallback();
@@ -40021,6 +40151,14 @@
             return (window.__f25ArtCache && window.__f25ArtCache[k]) || '';
           }
         };
+        if ($('btn-farm-retry-25d')) {
+          $('btn-farm-retry-25d').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            if (typeof playSfx === 'function') playSfx('tap');
+            api.retryInit();
+          });
+        }
+        return api;
       })();
 
 
