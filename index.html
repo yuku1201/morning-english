@@ -1285,8 +1285,33 @@
     .tp-clear-ov {
       position: absolute; inset: 0;
       background: radial-gradient(circle at 50% 35%, rgba(255, 252, 244, 0.97), rgba(246, 232, 203, 0.97));
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 8px; padding: 22px; text-align: center; z-index: 25;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      gap: 6px; padding: 14px 16px 16px; text-align: center; z-index: 25; overflow-y: auto;
+    }
+    #tp-best-pill { cursor: pointer; transition: transform 0.1s; }
+    #tp-best-pill:active { transform: scale(0.92); }
+    .tp-rank-card {
+      width: 100%; max-width: 286px; border-radius: 14px;
+      background: rgba(255, 253, 246, 0.92); border: 2px solid #b58852;
+      padding: 8px 10px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .tp-rank-title { font-size: 11.5px; font-weight: 900; color: #5e3718; margin: 0 0 6px; text-align: center; letter-spacing: 0.03em; }
+    .tp-rank-list { display: flex; flex-direction: column; gap: 4px; }
+    .tp-rank-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 5px 8px; border-radius: 10px; background: #f8eed8; border: 1px solid #d8be90;
+      font-size: 11.5px; font-weight: 800; color: #4a2b13;
+    }
+    .tp-rank-row.is-now {
+      background: linear-gradient(90deg, #fef3c7 0%, #fde68a 100%);
+      border: 1.8px solid #d97706; box-shadow: 0 2px 6px rgba(217, 119, 6, 0.22);
+    }
+    .tp-rank-pos { min-width: 40px; text-align: left; font-weight: 900; white-space: nowrap; }
+    .tp-rank-score { font-size: 13px; font-weight: 900; color: #b45309; white-space: nowrap; }
+    .tp-rank-meta { font-size: 10px; font-weight: 800; color: #7a5c3e; white-space: nowrap; }
+    .tp-rank-now-tag {
+      padding: 1px 6px; border-radius: 999px; background: #d97706; color: #fff;
+      font-size: 9px; font-weight: 900; white-space: nowrap;
     }
     .tp-clear-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 248px; margin-top: 6px; }
     .tp-clear-btn {
@@ -4510,7 +4535,7 @@
         <div class="tp-hdr">
           <div class="tp-hdr-title">🪵 旅人の木パチンコ</div>
           <div class="tp-hdr-right">
-            <span id="tp-best-pill" class="tp-pill-best">🏆 0</span>
+            <button id="tp-best-pill" type="button" class="tp-pill-best" title="スコアランキングを見る">🏆 0</button>
             <span id="tp-prog-pill" class="tp-pill-prog">1 / 5</span>
             <button id="btn-tp-guide" type="button" class="tp-icon-btn" title="きのうことばメモ">?</button>
             <button id="btn-tp-reset" type="button" class="tp-icon-btn" title="やり直す">↻</button>
@@ -4568,6 +4593,20 @@
               <span>きのうことば図鑑（30語）をのぞく</span>
             </button>
             <div id="tp-guide-dict-lock" class="hidden" style="font-size:10.5px; font-weight:800; color:#8c6642; padding:4px 8px; border-radius:999px; background:rgba(116,70,34,0.08);">🔒 図鑑は 遊ぶ前か クリア後に見られるよ</div>
+          </div>
+        </div>
+
+        <div id="tp-rank-ov" class="tp-ov hidden" style="z-index:44; padding:14px;">
+          <div class="tp-wood-box">
+            <span class="tp-rivet tl"></span><span class="tp-rivet tr"></span>
+            <span class="tp-rivet bl"></span><span class="tp-rivet br"></span>
+            <div class="tp-g-top">
+              <span class="tp-pill-prog">TOP 5</span>
+              <span class="tp-g-title">🏆 スコアランキング</span>
+              <button id="btn-tp-rank-close" type="button" class="tp-skip">とじる</button>
+            </div>
+            <div id="tp-rank-modal-body" class="tp-g-card" style="padding:10px;"></div>
+            <button id="btn-tp-rank-ok" type="button" class="tp-g-btn">もどる</button>
           </div>
         </div>
 
@@ -9126,7 +9165,7 @@
           unlockedZones: [],
           foundSecrets25d: { date: '', ids: [], clovers: 0 },
           discoveredSpots25d: [],
-          travelerToy25d: { step: 0, bestScore: 0, playedDate: '', guideSeen: false },
+          travelerToy25d: { step: 0, bestScore: 0, playedDate: '', guideSeen: false, rankings: [] },
           tag25d: { playedDate: '', bestTags: 0 },
           hideSeek25d: { playedDate: '', clears: 0 },
           stroll25d: { playedDate: '', bestScore: 0, guideSeen: false },
@@ -9298,9 +9337,22 @@
                   ? Math.floor(raw.travelerToy25d.bestScore)
                   : 0,
                 playedDate: typeof raw.travelerToy25d.playedDate === 'string' ? raw.travelerToy25d.playedDate : '',
-                guideSeen: Boolean(raw.travelerToy25d.guideSeen)
+                guideSeen: Boolean(raw.travelerToy25d.guideSeen),
+                rankings: Array.isArray(raw.travelerToy25d.rankings)
+                  ? raw.travelerToy25d.rankings
+                      .filter((r) => r && typeof r === 'object' && typeof r.score === 'number' && Number.isFinite(r.score) && r.score >= 0)
+                      .map((r) => ({
+                        score: Math.floor(r.score),
+                        correct: typeof r.correct === 'number' && Number.isFinite(r.correct) ? Math.min(5, Math.max(0, Math.floor(r.correct))) : 0,
+                        maxBounce: typeof r.maxBounce === 'number' && Number.isFinite(r.maxBounce) ? Math.max(0, Math.floor(r.maxBounce)) : 0,
+                        date: typeof r.date === 'string' ? r.date.slice(0, 12) : '',
+                        ts: typeof r.ts === 'number' && Number.isFinite(r.ts) ? r.ts : 0
+                      }))
+                      .sort((a, b) => (b.score - a.score) || (b.ts - a.ts))
+                      .slice(0, 5)
+                  : []
               }
-            : { step: 0, bestScore: 0, playedDate: '', guideSeen: false },
+            : { step: 0, bestScore: 0, playedDate: '', guideSeen: false, rankings: [] },
           tag25d: (raw.tag25d && typeof raw.tag25d === 'object')
             ? {
                 playedDate: typeof raw.tag25d.playedDate === 'string' ? raw.tag25d.playedDate : '',
@@ -21514,6 +21566,7 @@
         if (typeof fs.travelerToy25d.bestScore !== 'number' || !Number.isFinite(fs.travelerToy25d.bestScore)) fs.travelerToy25d.bestScore = 0;
         if (typeof fs.travelerToy25d.playedDate !== 'string') fs.travelerToy25d.playedDate = '';
         if (typeof fs.travelerToy25d.guideSeen !== 'boolean') fs.travelerToy25d.guideSeen = false;
+        if (!Array.isArray(fs.travelerToy25d.rankings)) fs.travelerToy25d.rankings = [];
         if (!fs.tag25d || typeof fs.tag25d !== 'object') fs.tag25d = { playedDate: '', bestTags: 0 };
         if (typeof fs.tag25d.playedDate !== 'string') fs.tag25d.playedDate = '';
         if (typeof fs.tag25d.bestTags !== 'number' || !Number.isFinite(fs.tag25d.bestTags)) fs.tag25d.bestTags = 0;
@@ -40304,7 +40357,7 @@
         }
       ];
 
-      let tpState = null, tpRaf = null, tpNextTimer = null, tpBoardCache = null, tpLastFrameMs = 0;
+      let tpState = null, tpRaf = null, tpNextTimer = null, tpCardTimer = null, tpBoardCache = null, tpLastFrameMs = 0;
       let tpW = 380, tpH = 540, tpLaunchX = 190, tpLaunchY = 466, tpDpr = 2;
       let tpMushImg = null, tpCloverImg = null, tpDictFilter = 'all', tpDictOpenBase = null;
 
@@ -40377,6 +40430,10 @@
             tone('sine', 280, 720, 0, 0.07, 0.28);
             tone('triangle', 680, 440, 0.055, 0.11, 0.22);
             tone('sine', 1046, 1568, 0.04, 0.18, 0.13);
+          } else if (kind === 'wind') {
+            tone('sine', 240, 620, 0, 0.16, 0.20);
+            tone('triangle', 380, 760, 0.03, 0.19, 0.14);
+            tone('sine', 620, 310, 0.14, 0.18, 0.12);
           } else if (kind === 'miss') {
             tone('sawtooth', 230, 120, 0, 0.24, 0.19);
             tone('triangle', 190, 95, 0.05, 0.22, 0.16);
@@ -40557,12 +40614,14 @@
 
       function closeTravelerPachinkoGame() {
         if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+        if (tpCardTimer) { clearTimeout(tpCardTimer); tpCardTimer = null; }
         if (tpRaf) { cancelAnimationFrame(tpRaf); tpRaf = null; }
         tpLastFrameMs = 0;
         tpState = null;
         if ($('modal-traveler-pachinko')) $('modal-traveler-pachinko').classList.add('hidden');
         if ($('tp-dict-ov')) $('tp-dict-ov').classList.add('hidden');
         if ($('tp-guide-ov')) $('tp-guide-ov').classList.add('hidden');
+        if ($('tp-rank-ov')) $('tp-rank-ov').classList.add('hidden');
         if (window.Farm25D && $('modal-world-farm') && !$('modal-world-farm').classList.contains('hidden') && $('farm-panel-field') && !$('farm-panel-field').classList.contains('hidden')) {
           window.Farm25D.resume();
         }
@@ -40588,6 +40647,7 @@
         modal.classList.remove('hidden');
         tpResize();
         if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+        if (tpCardTimer) { clearTimeout(tpCardTimer); tpCardTimer = null; }
         if (tpRaf) { cancelAnimationFrame(tpRaf); tpRaf = null; }
         tpLastFrameMs = 0;
 
@@ -40599,10 +40659,10 @@
         tpState = {
           deck: tpBuildDeck(), idx: 0, correct: 0, combo: 0, score: 0, displayScore: 0, maxBounce: 0,
           preGame: showGuide, locked: false, finished: false, curEn: '', roundBellPts: 0, roundWarpPts: 0,
-          ball: { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0, warpCd: 0, flightTicks: 0 },
+          ball: { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0, warpCd: 0, flightTicks: 0, inWind: false },
           pull: { active: false, pid: null, sx: 0, sy: 0, cx: 0, cy: 0, lastTickBin: 0 },
           bandSnap: 0, targets: [], splitHalves: [], bumpers: [], bars: [], blocks: [], warp: null, windZone: null,
-          stageTitle: '', stageBannerT: 0,
+          stageTitle: '', stageBannerT: 0, hitReveal: null,
           pins: [], spinners: [], bells: [], shards: [], rings: [], sparkles: [], popups: [], slowMo: 0,
           wf: { l: 0, r: 0, t: 0 }, flashAlpha: 0, hitstop: 0, shake: 0, tick: 0
         };
@@ -40610,6 +40670,7 @@
         if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
         if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
         if ($('tp-dict-ov')) $('tp-dict-ov').classList.add('hidden');
+        if ($('tp-rank-ov')) $('tp-rank-ov').classList.add('hidden');
 
         tpSetupRound(!showGuide);
         tpLoop();
@@ -40652,7 +40713,7 @@
         const st = tpState; if (!st) return;
         const b = st.ball;
         b.state = 'ready'; b.x = tpLaunchX; b.y = tpLaunchY;
-        b.vx = 0; b.vy = 0; b.bounces = 0; b.trail = []; b.warpCd = 0; b.flightTicks = 0; st.shotBlockCombo = 0; st.slowMo = 0;
+        b.vx = 0; b.vy = 0; b.bounces = 0; b.trail = []; b.warpCd = 0; b.flightTicks = 0; b.inWind = false; st.shotBlockCombo = 0; st.slowMo = 0;
         if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
         if (msg && $('tp-feedback')) $('tp-feedback').textContent = msg;
       }
@@ -40660,10 +40721,11 @@
       function tpSetupRound(speak) {
         const st = tpState; if (!st || st.finished) return;
         if (tpNextTimer) { clearTimeout(tpNextTimer); tpNextTimer = null; }
+        if (tpCardTimer) { clearTimeout(tpCardTimer); tpCardTimer = null; }
         if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
         if (st.idx >= 5) { tpFinishGame(); return; }
 
-        st.locked = false; st.roundBellPts = 0; st.roundWarpPts = 0; st.roundBlockPts = 0; st.shotBlockCombo = 0; st.slowMo = 0; st.splitHalves = []; st.sparkles = [];
+        st.locked = false; st.hitReveal = null; st.roundBellPts = 0; st.roundWarpPts = 0; st.roundBlockPts = 0; st.shotBlockCombo = 0; st.slowMo = 0; st.splitHalves = []; st.sparkles = [];
         if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
         const item = st.deck[st.idx];
         st.curEn = item.base;
@@ -40672,7 +40734,7 @@
         if ($('tp-prog-pill')) $('tp-prog-pill').textContent = `${st.idx + 1} / 5`;
         if ($('tp-score-tag')) $('tp-score-tag').textContent = `Score ${st.score}${st.combo >= 2 ? ` 🔥${st.combo}` : ''}`;
 
-        st.ball = { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0, warpCd: 0, flightTicks: 0 };
+        st.ball = { x: tpLaunchX, y: tpLaunchY, vx: 0, vy: 0, r: 18, state: 'ready', bounces: 0, trail: [], spin: 0, squash: 0, warpCd: 0, flightTicks: 0, inWind: false };
         st.pull.active = false;
         st.bumpers = []; st.bars = []; st.blocks = []; st.warp = null; st.windZone = null; st.pins = []; st.spinners = []; st.bells = [];
 
@@ -40785,20 +40847,30 @@
             });
           });
           const windDir = Math.random() < 0.5 ? 1 : -1;
-          st.windZone = { y1: tpH * 0.45, y2: tpH * 0.65, dir: windDir, accel: windDir * 0.085 };
+          st.windZone = { y1: tpH * 0.40, y2: tpH * 0.68, dir: windDir, accel: windDir * 0.22 };
           st.bells = [
             { x: cx,                                     y: cy,         r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 0.5 },
-            { x: windDir > 0 ? tpW * 0.80 : tpW * 0.20,  y: tpH * 0.55, r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 1.8 }
+            { x: windDir > 0 ? tpW * 0.80 : tpW * 0.20,  y: tpH * 0.54, r: 16, pts: 80, gold: true, cd: 0, swing: 0, ph: 1.8 }
           ];
           if ($('tp-feedback')) $('tp-feedback').textContent = windDir > 0
-            ? '🍃 右むきの横風でカーブするよ！点線ガイドを見ながら観覧車の木札を狙おう！'
-            : '🍃 左むきの横風でカーブするよ！点線ガイドを見ながら観覧車の木札を狙おう！';
+            ? '💨 左のファンからつよい右風！どんぐりが右に大きくカーブするよ！'
+            : '💨 右のファンからつよい左風！どんぐりが左に大きくカーブするよ！';
         }
         if (speak) tpSpeak(item.base);
       }
 
       function tpShowRoundCard(data) {
         const rc = $('tp-round-card'); if (!rc || !tpState) return;
+        if (tpCardTimer) { clearTimeout(tpCardTimer); tpCardTimer = null; }
+        const headColor = data.ok ? '#15803d' : (data.missed ? '#64748b' : '#be123c');
+        const headText = data.ok
+          ? '⭕ せいかい！ナイスショット！'
+          : (data.missed ? '💨 どの的にも当たらず…' : '❌ ざんねん！ハズレの的…');
+        const hitLine = data.ok
+          ? `<div style="font-size:12px;font-weight:900;color:#15803d;margin-bottom:4px;">🎯「${data.hitWord || data.past}」に命中！</div>`
+          : (data.missed
+            ? `<div style="font-size:12px;font-weight:900;color:#64748b;margin-bottom:4px;">つぎのステージへすすもう！</div>`
+            : `<div style="font-size:12px;font-weight:900;color:#be123c;margin-bottom:4px;">💥 当たった的：「${data.hitWord || ''}」</div>`);
         const rowsHtml = data.ok ? `
           <div class="tp-rb-rows">
             <div class="tp-rb-row"><span>🎯 基本ヒット</span><span>+100</span></div>
@@ -40808,6 +40880,11 @@
             ${data.comboPts > 0 ? `<div class="tp-rb-row"><span>🔥 ${data.combo}連続コンボ</span><span style="color:#e11d48;">+${data.comboPts}</span></div>` : ''}
           </div>
           <div class="tp-rb-total">合計 +${data.total} pts!</div>
+        ` : (data.missed ? `
+          <div class="tp-rb-rows">
+            <div class="tp-rb-row"><span>💨 的にあたらず</span><span style="color:#64748b;">0 pts</span></div>
+          </div>
+          <div class="tp-rb-total" style="color:#64748b;">0 pts</div>
         ` : `
           <div class="tp-rb-rows">
             <div class="tp-rb-row"><span>💨 ハズレ木札</span><span style="color:#be123c;">0 pts</span></div>
@@ -40815,11 +40892,12 @@
             ${data.bellPts > 0 ? `<div class="tp-rb-row"><span>🔔 とちゅうのスズ</span><span style="color:#b45309;">+${data.bellPts}</span></div>` : ''}
           </div>
           <div class="tp-rb-total" style="color:#be123c;">${(data.bellPts + (data.blockPts || 0)) > 0 ? `+${data.bellPts + (data.blockPts || 0)} pts` : '0 pts'}</div>
-        `;
+        `);
         rc.innerHTML = `
           <div class="tp-round-box">
-            <p class="tp-rb-head" style="color:${data.ok ? '#15803d' : '#be123c'};">${data.ok ? '🎉 ナイスショット！' : '💥 ボヨ〜ン！ハズレ…'}</p>
-            <div class="tp-rb-verb">${data.base} → <span style="color:#c2410c;">${data.past}</span></div>
+            <p class="tp-rb-head" style="color:${headColor};">${headText}</p>
+            ${hitLine}
+            <div class="tp-rb-verb">こたえ：${data.base} → <span style="color:#c2410c;">${data.past}</span></div>
             ${rowsHtml}
             <p class="tp-rb-tap">👆 タップでつぎの問題へ ▶</p>
           </div>`;
@@ -40831,7 +40909,77 @@
           tpState.idx += 1; tpSetupRound(true);
         };
         rc.onclick = adv;
-        tpNextTimer = setTimeout(adv, data.ok ? 2400 : 2600);
+        tpNextTimer = setTimeout(adv, data.ok ? 2500 : 2700);
+      }
+
+      function tpHandleNoHit() {
+        const st = tpState; if (!st || st.locked || st.finished) return;
+        st.locked = true;
+        st.ball.state = 'done';
+        st.combo = 0;
+        st.slowMo = 0;
+        // Missed all targets: this stage awards 0 pts and advances to next stage
+        const refund = (st.roundBellPts || 0) + (st.roundBlockPts || 0);
+        if (refund > 0) {
+          st.score = Math.max(0, st.score - refund);
+          st.displayScore = Math.min(st.displayScore, st.score);
+        }
+        st.roundBellPts = 0; st.roundBlockPts = 0;
+        if ($('tp-score-tag')) $('tp-score-tag').textContent = `Score ${st.score}`;
+        if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
+        const item = st.deck[st.idx];
+        st.targets.forEach((o) => { if (o.ok) o.hit = 'rev'; });
+        st.hitReveal = { word: '', ok: false, missed: true, x: tpW / 2, y: tpH * 0.44, t: 0 };
+        tpTone('miss');
+        if (item) tpSpeak(item.past);
+        if (tpCardTimer) clearTimeout(tpCardTimer);
+        tpCardTimer = setTimeout(() => {
+          if (!tpState || tpState.finished) return;
+          tpShowRoundCard({ ok: false, missed: true, hitWord: '', base: item ? item.base : '', past: item ? item.past : '', bellPts: 0, blockPts: 0 });
+        }, 1050);
+      }
+
+      function tpEnsureRankings(fs) {
+        if (!fs.travelerToy25d) fs.travelerToy25d = { step: 4, bestScore: 0, playedDate: '', guideSeen: true, rankings: [] };
+        if (!Array.isArray(fs.travelerToy25d.rankings)) fs.travelerToy25d.rankings = [];
+        if (fs.travelerToy25d.rankings.length === 0 && (fs.travelerToy25d.bestScore || 0) > 0) {
+          fs.travelerToy25d.rankings.push({ score: Math.floor(fs.travelerToy25d.bestScore), correct: 0, maxBounce: 0, date: 'きろく', ts: 1 });
+        }
+        return fs.travelerToy25d.rankings;
+      }
+
+      function tpFormatShortDate() {
+        const d = new Date();
+        return `${d.getMonth() + 1}/${d.getDate()}`;
+      }
+
+      function tpRenderRankListHtml(rankings, highlightTs) {
+        if (!rankings || rankings.length === 0) {
+          return '<div style="padding:12px 6px; font-size:12px; font-weight:800; color:#8c6a48; text-align:center;">まだ きろくがないよ！<br/>5ステージあそんで ランキングにのろう！</div>';
+        }
+        const medals = ['🥇 1位', '🥈 2位', '🥉 3位', '4位', '5位'];
+        return `<div class="tp-rank-list">${rankings.slice(0, 5).map((r, i) => {
+          const isNow = highlightTs && r.ts === highlightTs;
+          const meta = r.date === 'きろく'
+            ? 'これまでのベスト'
+            : `${r.correct}/5命中・${r.date || ''}`;
+          return `
+            <div class="tp-rank-row${isNow ? ' is-now' : ''}">
+              <span class="tp-rank-pos">${medals[i] || `${i + 1}位`}</span>
+              <span class="tp-rank-score">${Number(r.score || 0).toLocaleString()} pts</span>
+              <span class="tp-rank-meta">${meta}</span>
+              ${isNow ? '<span class="tp-rank-now-tag">こんかい!</span>' : ''}
+            </div>`;
+        }).join('')}</div>`;
+      }
+
+      function tpOpenRankModal() {
+        const ov = $('tp-rank-ov'), body = $('tp-rank-modal-body');
+        if (!ov || !body) return;
+        const fs = getFarmState();
+        const ranks = tpEnsureRankings(fs);
+        body.innerHTML = tpRenderRankListHtml(ranks, 0);
+        ov.classList.remove('hidden');
       }
 
       function tpFinishGame() {
@@ -40842,9 +40990,14 @@
         if ($('tp-live-mult')) $('tp-live-mult').classList.add('hidden');
         if ($('tp-round-card')) $('tp-round-card').classList.add('hidden');
         const fs = getFarmState(), today = getTodayKey();
-        if (!fs.travelerToy25d) fs.travelerToy25d = { step: 4, bestScore: 0, playedDate: '', guideSeen: true };
+        const ranks = tpEnsureRankings(fs);
+        const nowTs = Date.now();
         const isNew = st.score > (fs.travelerToy25d.bestScore || 0);
         if (isNew) { fs.travelerToy25d.bestScore = st.score; if ($('tp-best-pill')) $('tp-best-pill').textContent = `🏆 ${st.score}`; }
+        ranks.push({ score: Math.floor(st.score), correct: st.correct, maxBounce: st.maxBounce, date: tpFormatShortDate(), ts: nowTs });
+        ranks.sort((a, b) => (b.score - a.score) || (b.ts - a.ts));
+        fs.travelerToy25d.rankings = ranks.slice(0, 5);
+        const myRankIdx = fs.travelerToy25d.rankings.findIndex((r) => r.ts === nowTs);
         let dailyBonus = false;
         if (st.correct >= 1 && fs.travelerToy25d.playedDate !== today) {
           fs.travelerToy25d.playedDate = today;
@@ -40853,16 +41006,25 @@
         if (typeof renderFarmHeaderAndCompanions === 'function') renderFarmHeaderAndCompanions();
 
         const titleBadge = st.maxBounce >= 3 ? '🌈 伝説のパチンコ名人！' : (st.maxBounce >= 2 ? '🔔 木釘反射マスター！' : (st.maxBounce >= 1 ? '🪵 カベカン上手！' : '🌰 ナイスショット！'));
+        const rankBanner = isNew
+          ? '<span style="padding:3px 12px; border-radius:999px; background:#d97706; color:#fff; font-size:11px; font-weight:900;">🏆 NEW BEST! 1位こうしん！</span>'
+          : (myRankIdx >= 0 ? `<span style="padding:3px 12px; border-radius:999px; background:#fef3c7; border:1.5px solid #d97706; color:#92400e; font-size:11px; font-weight:900;">🎉 ランキング ${myRankIdx + 1}位 ランクイン！</span>` : '');
         const ov = $('tp-clear-ov');
         if (ov) {
           ov.innerHTML = `
-            <div style="font-size:52px; line-height:1;">${isNew ? '🏆' : '🪵'}</div>
-            <div style="padding:4px 14px; border-radius:999px; background:#fef3c7; border:2px solid #b45309; color:#6b3e19; font-size:12px; font-weight:900;">${titleBadge}</div>
-            <div style="font-size:21px; font-weight:900; color:#4a2b13;">${st.correct} / 5 命中！</div>
-            <div style="font-size:20px; font-weight:900; color:#b45309;">Score ${st.score} pts</div>
-            <div style="font-size:12px; font-weight:800; color:#2d6a4f;">さいだい反射：${st.maxBounce}回</div>
+            <div style="font-size:38px; line-height:1;">${isNew ? '🏆' : '🪵'}</div>
+            <div style="padding:3px 12px; border-radius:999px; background:#fef3c7; border:2px solid #b45309; color:#6b3e19; font-size:11.5px; font-weight:900;">${titleBadge}</div>
+            <div style="display:flex; align-items:baseline; justify-content:center; gap:10px; flex-wrap:wrap;">
+              <span style="font-size:19px; font-weight:900; color:#4a2b13;">${st.correct} / 5 命中</span>
+              <span style="font-size:20px; font-weight:900; color:#b45309;">${st.score.toLocaleString()} pts</span>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:#2d6a4f;">さいだい反射：${st.maxBounce}回</div>
             ${dailyBonus ? '<span style="padding:4px 13px; border-radius:999px; background:#dcfce7; border:1.5px solid #15803d; color:#14532d; font-size:11.5px; font-weight:900;">🎁 きょうのごほうび ＋25🪙＆❤️＋1</span>' : ''}
-            ${isNew ? '<span style="padding:4px 13px; border-radius:999px; background:#d97706; color:#fff; font-size:11.5px; font-weight:900;">🏆 NEW BEST!</span>' : ''}
+            ${rankBanner}
+            <div class="tp-rank-card">
+              <p class="tp-rank-title">🏆 スコアランキング（TOP 5）</p>
+              ${tpRenderRankListHtml(fs.travelerToy25d.rankings, nowTs)}
+            </div>
             <div class="tp-clear-actions">
               <button id="btn-tp-again" type="button" class="tp-clear-btn">🪵 もう1回あそぶ！</button>
               <button id="btn-tp-clear-dict" type="button" class="tp-clear-btn-sec"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="flex-shrink:0;"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H12v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z" fill="#f7ebd2" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H12v17h5.5A2.5 2.5 0 0 1 20 22V5.5Z" fill="#eed6a8" stroke="#5e3718" stroke-width="2" stroke-linejoin="round"/><path d="M7.5 8h2.5M7.5 11.5h2.5M14 8h2.5M14 11.5h2.5" stroke="#9c6a38" stroke-width="1.6" stroke-linecap="round"/></svg><span>きのうことば図鑑（30語）</span></button>
@@ -40968,35 +41130,66 @@
         [[11, 11], [tpW - 11, 11], [11, tpH * 0.36], [tpW - 11, tpH * 0.36], [11, tpH * 0.70], [tpW - 11, tpH * 0.70], [11, tpH - 12], [tpW - 11, tpH - 12]]
           .forEach(([nx, ny]) => tpDrawNail(c, nx, ny, 3.4, 0));
 
-        // Stage 5: Horizontal Wind Curve Band
+        // Stage 5: Horizontal Wind Curve Band (bold gusts + spinning fan + leaves!)
         if (st.windZone) {
-          const wz = st.windZone, wzH = wz.y2 - wz.y1;
+          const wz = st.windZone, wzH = wz.y2 - wz.y1, wzMid = (wz.y1 + wz.y2) * 0.5;
           c.save();
           const wGrad = c.createLinearGradient(0, wz.y1, 0, wz.y2);
-          wGrad.addColorStop(0, 'rgba(45, 106, 79, 0.03)');
-          wGrad.addColorStop(0.5, 'rgba(45, 106, 79, 0.16)');
-          wGrad.addColorStop(1, 'rgba(45, 106, 79, 0.03)');
+          wGrad.addColorStop(0, 'rgba(14, 165, 233, 0.08)');
+          wGrad.addColorStop(0.5, 'rgba(16, 185, 129, 0.24)');
+          wGrad.addColorStop(1, 'rgba(14, 165, 233, 0.08)');
           c.fillStyle = wGrad; c.fillRect(17, wz.y1, tpW - 34, wzH);
-          c.strokeStyle = 'rgba(45, 106, 79, 0.42)'; c.lineWidth = 1.5; c.setLineDash([6, 6]);
+          c.strokeStyle = 'rgba(13, 148, 136, 0.62)'; c.lineWidth = 2; c.setLineDash([7, 5]);
           c.beginPath(); c.moveTo(20, wz.y1); c.lineTo(tpW - 20, wz.y1); c.moveTo(20, wz.y2); c.lineTo(tpW - 20, wz.y2); c.stroke();
           c.setLineDash([]);
-          for (let row = 0; row < 3; row++) {
-            const ry = wz.y1 + wzH * (0.24 + row * 0.26);
-            const shift = ((st.tick * 2.3 + row * 46) % 88);
+          // Fast sweeping wind ribbons + bold chevrons
+          for (let row = 0; row < 4; row++) {
+            const ry = wz.y1 + wzH * (0.20 + row * 0.21);
+            const shift = ((st.tick * 4.8 + row * 39) % 92);
             for (let k = -1; k < 6; k++) {
-              const ax = wz.dir > 0 ? (k * 88 + shift) : (tpW - (k * 88 + shift));
-              if (ax < 24 || ax > tpW - 24) continue;
-              c.strokeStyle = 'rgba(45, 106, 79, 0.52)'; c.lineWidth = 2.2; c.lineCap = 'round';
+              const ax = wz.dir > 0 ? (k * 92 + shift) : (tpW - (k * 92 + shift));
+              if (ax < 32 || ax > tpW - 32) continue;
+              const wave = Math.sin((ax * 0.05) + st.tick * 0.14 + row) * 3.5;
+              c.strokeStyle = row % 2 === 0 ? 'rgba(13, 148, 136, 0.72)' : 'rgba(255, 255, 255, 0.78)';
+              c.lineWidth = row % 2 === 0 ? 2.8 : 2.1; c.lineCap = 'round';
               c.beginPath();
-              c.moveTo(ax - wz.dir * 15, ry); c.lineTo(ax + wz.dir * 8, ry);
-              c.moveTo(ax + wz.dir * 2, ry - 4.5); c.lineTo(ax + wz.dir * 9, ry); c.lineTo(ax + wz.dir * 2, ry + 4.5);
+              c.moveTo(ax - wz.dir * 24, ry + wave);
+              c.quadraticCurveTo(ax - wz.dir * 6, ry - wave, ax + wz.dir * 12, ry + wave * 0.5);
+              c.moveTo(ax + wz.dir * 4, ry + wave * 0.5 - 5.5);
+              c.lineTo(ax + wz.dir * 13, ry + wave * 0.5);
+              c.lineTo(ax + wz.dir * 4, ry + wave * 0.5 + 5.5);
               c.stroke();
             }
           }
-          c.fillStyle = 'rgba(27, 67, 50, 0.84)';
-          tpRoundRect(c, tpW / 2 - 58, wz.y1 + 4, 116, 20, 10); c.fill();
-          c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#d8f3dc';
-          c.fillText(wz.dir > 0 ? '🍃 よこ風 ━━▶' : '◀━━ よこ風 🍃', tpW / 2, wz.y1 + 14.5);
+          // Drifting green leaves inside the wind stream
+          for (let lf = 0; lf < 5; lf++) {
+            const lxRaw = ((st.tick * (3.6 + (lf % 3) * 0.7) + lf * 78) % (tpW - 56));
+            const lx = wz.dir > 0 ? (28 + lxRaw) : (tpW - 28 - lxRaw);
+            const ly = wz.y1 + 26 + ((lf * 29) % Math.max(24, wzH - 40)) + Math.sin(st.tick * 0.14 + lf * 1.7) * 7;
+            c.save(); c.translate(lx, ly); c.rotate(st.tick * 0.12 * wz.dir + lf);
+            c.fillStyle = lf % 2 === 0 ? '#10b981' : '#34d399'; c.strokeStyle = '#065f46'; c.lineWidth = 1.1;
+            c.beginPath(); c.ellipse(0, 0, 5.8, 3.0, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+            c.restore();
+          }
+          // Spinning wooden pinwheel/fan mounted on the wind source wall
+          const fanX = wz.dir > 0 ? 31 : (tpW - 31);
+          c.save(); c.translate(fanX, wzMid);
+          c.fillStyle = 'rgba(13, 148, 136, 0.22)'; c.beginPath(); c.arc(0, 0, 22, 0, Math.PI * 2); c.fill();
+          c.rotate(st.tick * 0.26 * wz.dir);
+          for (let bl = 0; bl < 4; bl++) {
+            c.rotate(Math.PI / 2);
+            c.fillStyle = bl % 2 === 0 ? '#fef3c7' : '#34d399';
+            c.strokeStyle = '#065f46'; c.lineWidth = 1.6;
+            c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(9, -6, 17, -2); c.quadraticCurveTo(13, 7, 0, 2); c.closePath();
+            c.fill(); c.stroke();
+          }
+          tpDrawNail(c, 0, 0, 4.2, 0.4);
+          c.restore();
+          // Prominent wind badge
+          c.fillStyle = 'rgba(6, 95, 70, 0.92)'; c.strokeStyle = '#a7f3d0'; c.lineWidth = 1.6;
+          tpRoundRect(c, tpW / 2 - 74, wz.y1 + 5, 148, 22, 11); c.fill(); c.stroke();
+          c.font = '900 11px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#ecfdf5';
+          c.fillText(wz.dir > 0 ? '💨 つよい右風 ━━▶' : '◀━━ つよい左風 💨', tpW / 2, wz.y1 + 16.5);
           c.restore();
         }
 
@@ -41010,7 +41203,6 @@
           c.beginPath(); c.arc(ob.cx, ob.cy, ob.r - 6, 0, Math.PI * 2); c.stroke(); c.setLineDash([]);
           c.strokeStyle = 'rgba(116, 70, 34, 0.32)'; c.lineWidth = 2.6;
           st.targets.forEach((tg) => {
-            if (tg.hit === 'ok') return;
             c.beginPath(); c.moveTo(ob.cx, ob.cy); c.lineTo(tg.x, tg.y); c.stroke();
           });
           tpDrawNail(c, ob.cx, ob.cy, 7, 0);
@@ -41163,27 +41355,41 @@
         });
 
         st.targets.forEach((tg) => {
-          if (tg.hit === 'ok') return;
           c.save();
+          if (st.hitReveal && tg.hit === 'idle') c.globalAlpha = 0.36;
           if (!tg.orbit) {
             tpDrawNail(c, tg.x, 11, 3.0, 0);
             c.strokeStyle = '#9c7143'; c.lineWidth = 1.9; c.beginPath(); c.moveTo(tg.x, 12); c.lineTo(tg.x, tg.y - tg.hh + 2); c.stroke();
           }
-          const wx = 1 + Math.sin(tg.wobble * 24) * tg.wobble * 0.16, wy = 1 - Math.sin(tg.wobble * 24) * tg.wobble * 0.13;
+          const pulse = (tg.hit === 'ok' || tg.hit === 'rev') ? (1.08 + Math.sin(st.tick * 0.24) * 0.05) : 1;
+          const wx = (1 + Math.sin(tg.wobble * 24) * tg.wobble * 0.16) * pulse;
+          const wy = (1 - Math.sin(tg.wobble * 24) * tg.wobble * 0.13) * pulse;
           c.translate(tg.x, tg.y); c.rotate(tg.orbit ? 0 : tg.tilt); c.scale(wx, wy);
           c.fillStyle = 'rgba(52,28,10,0.22)'; tpRoundRect(c, -tg.hw + 3, -tg.hh + 6, tg.hw * 2, tg.hh * 2, 11); c.fill();
           let topCol = '#fffdf7', botCol = '#f4e4c2', bdCol = '#744622', txtCol = '#361e0c';
-          if (tg.hit === 'ng') { topCol = '#fff1f2'; botCol = '#fecdd3'; bdCol = '#be123c'; txtCol = '#881337'; }
-          else if (tg.hit === 'rev') { topCol = '#f0fdf4'; botCol = '#bbf7d0'; bdCol = '#15803d'; txtCol = '#14532d'; }
+          if (tg.hit === 'ok') { topCol = '#ecfdf5'; botCol = '#86efac'; bdCol = '#15803d'; txtCol = '#14532d'; c.shadowColor = '#22c55e'; c.shadowBlur = 18; }
+          else if (tg.hit === 'ng') { topCol = '#fff1f2'; botCol = '#fda4af'; bdCol = '#be123c'; txtCol = '#881337'; c.shadowColor = '#f43f5e'; c.shadowBlur = 16; }
+          else if (tg.hit === 'rev') { topCol = '#f0fdf4'; botCol = '#86efac'; bdCol = '#15803d'; txtCol = '#14532d'; c.shadowColor = '#22c55e'; c.shadowBlur = 16; }
           const pg = c.createLinearGradient(0, -tg.hh, 0, tg.hh); pg.addColorStop(0, topCol); pg.addColorStop(1, botCol);
-          c.fillStyle = pg; c.strokeStyle = bdCol; c.lineWidth = 3.2;
+          c.fillStyle = pg; c.strokeStyle = bdCol; c.lineWidth = (tg.hit !== 'idle') ? 4.2 : 3.2;
           tpRoundRect(c, -tg.hw, -tg.hh, tg.hw * 2, tg.hh * 2, 11); c.fill(); c.stroke();
+          c.shadowBlur = 0;
           c.strokeStyle = 'rgba(116,70,34,0.22)'; c.lineWidth = 1.2;
           tpRoundRect(c, -tg.hw + 4.5, -tg.hh + 4.5, tg.hw * 2 - 9, tg.hh * 2 - 9, 7.5); c.stroke();
-          tpDrawNail(c, 0, -tg.hh + 5.5, 2.7, 0);
+          tpDrawNail(c, 0, -tg.hh + 5.5, 2.7, tg.hit === 'ok' ? 1 : 0);
           const fSz = tg.word.length >= 8 ? 13.5 : (tg.word.length >= 6 ? 15 : 16.5);
           c.font = `900 ${fSz}px "Hiragino Maru Gothic ProN", sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = txtCol;
-          c.fillText(tg.word, 0, 3.5, tg.hw * 1.78); c.restore();
+          c.fillText(tg.word, 0, 3.5, tg.hw * 1.78);
+          if (tg.hit === 'ok' || tg.hit === 'ng' || tg.hit === 'rev') {
+            const bTxt = tg.hit === 'ok' ? '⭕ せいかい！' : (tg.hit === 'ng' ? '❌ はずれ' : '⭕ こたえ');
+            const bBg = tg.hit === 'ng' ? '#be123c' : '#15803d';
+            const bW = tg.hit === 'ok' ? 84 : 68;
+            c.fillStyle = bBg; c.strokeStyle = '#ffffff'; c.lineWidth = 2.2;
+            tpRoundRect(c, -bW / 2, -tg.hh - 22, bW, 20, 10); c.fill(); c.stroke();
+            c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.fillStyle = '#ffffff';
+            c.fillText(bTxt, 0, -tg.hh - 11.5);
+          }
+          c.restore();
         });
 
         const b = st.ball, forkL = { x: tpLaunchX - 33, y: tpLaunchY - 7 }, forkR = { x: tpLaunchX + 33, y: tpLaunchY - 7 };
@@ -41203,8 +41409,9 @@
             const simSpd = 4.6 + pp * 4.4;
             let px = tpLaunchX, py = tpLaunchY, vx = (dx / dist) * simSpd, vy = (dy / dist) * simSpd;
             let distAcc = 0, drawn = 0, blocked = false;
-            const maxDots = Math.floor(6 + pp * 4);
-            for (let step = 0; step < 48 && drawn < maxDots; step++) {
+            const maxDots = st.windZone ? Math.floor(10 + pp * 5) : Math.floor(6 + pp * 4);
+            const maxSteps = st.windZone ? 74 : 48;
+            for (let step = 0; step < maxSteps && drawn < maxDots; step++) {
               const prevX = px, prevY = py;
               for (let s = 0; s < 2; s++) {
                 if (st.windZone && py >= st.windZone.y1 && py <= st.windZone.y2) {
@@ -41236,8 +41443,9 @@
                 distAcc = 0; drawn += 1;
                 const fade = Math.max(0.18, 1 - drawn / (maxDots + 1));
                 c.save(); c.globalAlpha = fade * 0.9;
-                c.fillStyle = '#fffdf7';
-                c.strokeStyle = 'rgba(92,54,24,0.52)';
+                const inWz = st.windZone && py >= st.windZone.y1 && py <= st.windZone.y2;
+                c.fillStyle = inWz ? '#6ee7b7' : '#fffdf7';
+                c.strokeStyle = inWz ? 'rgba(6,95,70,0.78)' : 'rgba(92,54,24,0.52)';
                 c.lineWidth = 1.3;
                 c.beginPath(); c.arc(px, py, 3.6 - (drawn / maxDots) * 1.1, 0, Math.PI * 2); c.fill(); c.stroke(); c.restore();
               }
@@ -41351,12 +41559,23 @@
         });
         c.globalAlpha = 1;
 
-        // Quick tap-to-recall hint during long flights
+        // Brief no-hit banner during reveal before round card
+        if (st.hitReveal && st.hitReveal.missed) {
+          c.save();
+          const bw = Math.min(tpW - 40, 232), bh = 38, bx = (tpW - bw) / 2, by = tpH * 0.44 - bh / 2;
+          c.fillStyle = 'rgba(51, 65, 85, 0.92)'; c.strokeStyle = '#e2e8f0'; c.lineWidth = 2.4;
+          tpRoundRect(c, bx, by, bw, bh, 19); c.fill(); c.stroke();
+          c.font = '900 13.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#f8fafc';
+          c.fillText('💨 あたらず… 0てん', tpW / 2, by + bh / 2 + 0.5);
+          c.restore();
+        }
+
+        // Quick tap-to-skip hint during long flights (advances with 0 pts)
         if (b.state === 'flying' && b.flightTicks > 170 && !st.locked) {
           c.save(); c.fillStyle = 'rgba(66,36,13,0.82)'; c.strokeStyle = '#f3cf7a'; c.lineWidth = 1.6;
-          tpRoundRect(c, tpW / 2 - 84, tpH - 36, 168, 24, 12); c.fill(); c.stroke();
+          tpRoundRect(c, tpW / 2 - 96, tpH - 36, 192, 24, 12); c.fill(); c.stroke();
           c.font = '900 10.5px "Hiragino Maru Gothic ProN", sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fffbeb';
-          c.fillText('👆 タップで すぐ もどす', tpW / 2, tpH - 24); c.restore();
+          c.fillText('👆 タップで つぎへ（0てん）', tpW / 2, tpH - 24); c.restore();
         }
 
         // Brief Stage Title Banner at the start of each round
@@ -41461,10 +41680,27 @@
             });
           }
           for (let sub = 0; sub < 2; sub++) {
-            // Stage 5: Horizontal Wind Curve Band
-            if (st.windZone && b.state === 'flying' && b.flightTicks < 340 && b.y >= st.windZone.y1 && b.y <= st.windZone.y2) {
+            // Stage 5: Horizontal Wind Curve Band (strong curve + whoosh SFX + leaf/wind particles!)
+            if (st.windZone && b.state === 'flying' && b.flightTicks < 380 && b.y >= st.windZone.y1 && b.y <= st.windZone.y2) {
+              if (!b.inWind) {
+                b.inWind = true;
+                tpTone('wind');
+                tpSpawnR(b.x, b.y, 44, '#10b981', 3.4);
+                tpSpawnPop(Math.max(76, Math.min(tpW - 76, b.x)), b.y - 16, st.windZone.dir > 0 ? '💨 ビューン →' : '← ビューン 💨', '#047857', 15);
+              }
               b.vx += st.windZone.accel * 0.5 * physScale;
-              const sw = Math.hypot(b.vx, b.vy); if (sw > 10.5) { b.vx = (b.vx / sw) * 10.5; b.vy = (b.vy / sw) * 10.5; }
+              const sw = Math.hypot(b.vx, b.vy); if (sw > 11.2) { b.vx = (b.vx / sw) * 11.2; b.vy = (b.vy / sw) * 11.2; }
+              if (sub === 0 && Math.random() < 0.58 * dtScale) {
+                st.shards.push({
+                  x: b.x + (Math.random() - 0.5) * 12, y: b.y + (Math.random() - 0.5) * 12,
+                  vx: st.windZone.dir * (3.2 + Math.random() * 2.2), vy: (Math.random() - 0.5) * 1.2,
+                  rot: Math.random() * Math.PI, vrot: st.windZone.dir * 0.25,
+                  r: 4.0 + Math.random() * 2.5, life: 20, max: 20,
+                  col: Math.random() < 0.5 ? '#34d399' : '#e0f2fe', star: false, wood: false, grav: 0
+                });
+              }
+            } else if (b.inWind) {
+              b.inWind = false;
             }
 
             b.x += b.vx * 0.5 * physScale; b.y += b.vy * 0.5 * physScale;
@@ -41605,15 +41841,22 @@
                     const ri = tpGetRicochet(b.bounces), baseMultPts = Math.round(100 * ri.mult), comboPts = Math.max(0, st.combo - 1) * 20;
                     const shotPts = baseMultPts + comboPts;
                     st.score += shotPts;
+                    st.hitReveal = { word: tg.word, ok: true, missed: false, x: tg.x, y: tg.y, t: 0 };
                     tpTone('win'); tpSpeak(item.past);
                     tpSpawnR(tg.x, tg.y, 76, '#15803d', 5);
+                    tpSpawnSparkle(tg.x, tg.y, 34, '#fde047');
                     tpSpawnChips(tg.x, tg.y, ['#e7c68c', '#c88c4b', '#82b366', '#f59e0b'], 22, true);
-                    tpShowRoundCard({ ok: true, base: item.base, past: item.past, bounces: b.bounces, mult: ri.mult, bellPts: st.roundBellPts, blockPts: st.roundBlockPts || 0, combo: st.combo, comboPts, total: shotPts + st.roundBellPts + (st.roundBlockPts || 0) });
+                    const cardPayload = { ok: true, missed: false, hitWord: tg.word, base: item.base, past: item.past, bounces: b.bounces, mult: ri.mult, bellPts: st.roundBellPts, blockPts: st.roundBlockPts || 0, combo: st.combo, comboPts, total: shotPts + st.roundBellPts + (st.roundBlockPts || 0) };
+                    if (tpCardTimer) clearTimeout(tpCardTimer);
+                    tpCardTimer = setTimeout(() => { if (tpState && !tpState.finished) tpShowRoundCard(cardPayload); }, 1150);
                   } else {
                     tg.hit = 'ng'; tg.wobble = 1.0; b.state = 'bounced'; b.vx *= -0.5; b.vy = Math.abs(b.vy) * 0.55 + 4;
                     st.combo = 0; st.shake = 7; tpTone('miss'); tpSpeak(item.past);
                     st.targets.forEach((o) => { if (o.ok) o.hit = 'rev'; });
-                    tpShowRoundCard({ ok: false, base: item.base, past: item.past, bellPts: st.roundBellPts, blockPts: st.roundBlockPts || 0 });
+                    st.hitReveal = { word: tg.word, ok: false, missed: false, x: tg.x, y: tg.y, t: 0 };
+                    const cardPayload = { ok: false, missed: false, hitWord: tg.word, base: item.base, past: item.past, bellPts: st.roundBellPts, blockPts: st.roundBlockPts || 0 };
+                    if (tpCardTimer) clearTimeout(tpCardTimer);
+                    tpCardTimer = setTimeout(() => { if (tpState && !tpState.finished) tpShowRoundCard(cardPayload); }, 1250);
                   }
                   break;
                 }
@@ -41622,8 +41865,8 @@
           }
           const tpDrag = Math.pow(0.9978, physScale);
           b.vx *= tpDrag; b.vy *= tpDrag; b.spin += Math.hypot(b.vx, b.vy) * 0.075 * physScale;
-          if (b.state === 'flying' && (Math.hypot(b.vx, b.vy) < 0.55 || b.flightTicks > 680)) {
-            tpResetBall(b.flightTicks > 680 ? '🔄 もういちど ねらってみよう！' : 'もうちょっと強く ゴムを引っ張ってみよう！');
+          if (b.state === 'flying' && !st.locked && (Math.hypot(b.vx, b.vy) < 0.55 || b.flightTicks > 560)) {
+            tpHandleNoHit();
           }
         } else {
           st.slowMo = Math.max(0, (st.slowMo || 0) - 0.12 * dtScale);
@@ -41647,10 +41890,8 @@
             if (!tpState || tpState.finished || tpState.locked) return;
             ev.preventDefault();
             tpUnlockAudio();
-            if (tpState.ball.state === 'flying' && tpState.ball.flightTicks > 150) {
-              tpResetBall('↩️ もういちど ねらってみよう！');
-              tpSpawnR(tpLaunchX, tpLaunchY, 36, '#8c572d', 2.8);
-              tpTone('tick', 0.5);
+            if (tpState.ball.state === 'flying' && tpState.ball.flightTicks > 170) {
+              tpHandleNoHit();
               return;
             }
             if (tpState.ball.state !== 'ready') return;
@@ -41674,7 +41915,7 @@
             const pwr = Math.min(d, 100) / 100, spd = 4.6 + pwr * 4.4;
             tpState.ball.vx = (dx / d) * spd; tpState.ball.vy = (dy / d) * spd;
             tpState.ball.state = 'flying'; tpState.ball.bounces = 0; tpState.ball.trail = [];
-            tpState.ball.warpCd = 0; tpState.ball.flightTicks = 0; tpState.shotBlockCombo = 0; tpState.bandSnap = 1.0;
+            tpState.ball.warpCd = 0; tpState.ball.flightTicks = 0; tpState.ball.inWind = false; tpState.shotBlockCombo = 0; tpState.bandSnap = 1.0;
             tpSpawnR(tpLaunchX, tpLaunchY, 44, '#5c381c', 3); tpTone('launch');
           };
           const cancelPull = (ev) => {
@@ -41685,6 +41926,9 @@
           cv.onpointerup = rel; cv.onpointercancel = cancelPull;
         }
         if ($('btn-tp-speak')) $('btn-tp-speak').onclick = () => tpState && tpState.curEn && tpSpeak(tpState.curEn);
+        if ($('tp-best-pill')) $('tp-best-pill').onclick = () => { tpTone('tick', 0.6); tpOpenRankModal(); };
+        if ($('btn-tp-rank-close')) $('btn-tp-rank-close').onclick = () => { tpTone('tick', 0.4); if ($('tp-rank-ov')) $('tp-rank-ov').classList.add('hidden'); };
+        if ($('btn-tp-rank-ok')) $('btn-tp-rank-ok').onclick = () => { tpTone('tick', 0.4); if ($('tp-rank-ov')) $('tp-rank-ov').classList.add('hidden'); };
         if ($('btn-tp-guide')) $('btn-tp-guide').onclick = () => tpOpenGuide(null);
         if ($('btn-tp-reset')) $('btn-tp-reset').onclick = () => openTravelerPachinkoGame(false);
         if ($('btn-tp-close')) $('btn-tp-close').onclick = closeTravelerPachinkoGame;
