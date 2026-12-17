@@ -36406,7 +36406,7 @@
           }
         }
       }
-      syncTravelerQuest25D();
+      // Note: initial syncTravelerQuest25D() runs inside syncAllFromState() at the end of createInstance(), after tagGame/hideGame are initialized.
 
       function updateStrollUI() {
         if (!strollPillEl) return;
