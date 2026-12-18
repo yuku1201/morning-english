@@ -1353,6 +1353,7 @@
       background: linear-gradient(180deg, #f8f3ea 0%, #f1e8d9 100%);
       -webkit-overflow-scrolling: touch;
     }
+    .det-body > * { flex-shrink: 0; }
     .det-sec-hdr {
       display: flex; align-items: center; justify-content: space-between;
       font-size: 12.5px; font-weight: 900; color: #4a311e; padding: 2px 2px 0;
@@ -1366,7 +1367,7 @@
     .det-card.highlight { border-color: #f59e0b; background: #fffdf7; box-shadow: 0 8px 22px rgba(217,119,6,0.16); }
     .det-sus-card {
       background: #ffffff; border: 1.5px solid #e4d5be; border-radius: 20px;
-      overflow: hidden; box-shadow: 0 8px 22px rgba(36, 22, 10, 0.11);
+      overflow: hidden; flex-shrink: 0; box-shadow: 0 8px 22px rgba(36, 22, 10, 0.11);
       transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .det-sus-card.pickable { cursor: pointer; }
@@ -1376,7 +1377,7 @@
       box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2), 0 10px 24px rgba(220, 38, 38, 0.18);
     }
     .det-sus-media {
-      position: relative; width: 100%; aspect-ratio: 16 / 10; background: #1c1917; overflow: hidden;
+      position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 175px; flex-shrink: 0; background: #1c1917; overflow: hidden;
     }
     .det-sus-media img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
@@ -1435,6 +1436,17 @@
       width: 54px; height: 54px; border-radius: 13px; object-fit: cover; object-position: center 22%;
       border: 2px solid #fff; box-shadow: 0 2px 8px rgba(60,36,12,0.18); flex-shrink: 0;
     }
+    .det-suspense-box {
+      border-radius: 22px; padding: 18px 14px; text-align: center; flex-shrink: 0;
+      background: linear-gradient(180deg, #2b1a0e 0%, #452815 100%);
+      border: 2px solid #d97706; color: #fef3c7;
+      box-shadow: 0 12px 28px rgba(24,14,6,0.34);
+    }
+    @keyframes detHeartBeat {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+    .anim-beat { animation: detHeartBeat 0.55s ease-in-out infinite; }
     .det-en-txt { font-size: 14.5px; font-weight: 900; color: #26170b; line-height: 1.42; }
     .det-spk-btn {
       width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0;
@@ -40840,7 +40852,8 @@
           susTag: '🎵 口笛＆うしろ手',
           honeySpot: 'ほっぺ',
           susCaption: 'あれっ！？ いつもはフワフワかわいいパンダが、急に口笛をふいて目をそらしてる……怪しすぎる！！',
-          innocentReason: '後ろに隠していたのは、おやつ用の「だいすきな竹」だっただけ！'
+          innocentReason: '後ろに隠していたのは、おやつ用の「だいすきな竹」だっただけ！',
+          denyJp: '「ひどいよ〜！ボク食べてないもん！ちゃんとアリバイがあるよ！後ろに隠してたのは、おやつ用の竹なんだってば〜！」'
         },
         {
           id: 'enc_elephant',
@@ -40853,7 +40866,8 @@
           susTag: '🐘 鼻で口かくし＆冷や汗',
           honeySpot: '鼻の先',
           susCaption: 'ええっ！？ いつもはやさしいゾウが、長い鼻で口元をかくしてキョロキョロ……なんでそんな怪しいの！？',
-          innocentReason: '朝ごはんのリンゴの皮が歯にはさまって、恥ずかしかっただけ！'
+          innocentReason: '朝ごはんのリンゴの皮が歯にはさまって、恥ずかしかっただけ！',
+          denyJp: '「パオーン！？ ボクじゃないよ〜！ほんとうにそこにいたもん！口元をかくしてたのは、リンゴの皮が歯にはさまってただけなのに〜！」'
         },
         {
           id: 'enc_tiger',
@@ -40866,7 +40880,8 @@
           susTag: '🕶️ 謎の黒サングラス',
           honeySpot: 'ほっぺ',
           susCaption: 'ちょっと待って！？ なんで急にデカい黒サングラスかけてるの！？ しかも冷や汗かいてるし怪しさMAX！！',
-          innocentReason: 'カッコいい名探偵のマネをして、サングラスをかけたかっただけ！'
+          innocentReason: 'カッコいい名探偵のマネをして、サングラスをかけたかっただけ！',
+          denyJp: '「ガオーッ！オレじゃないぞ！ちゃんとアリバイがあるんだ！サングラスは名探偵のマネをしてただけだ！手がかりメモを見直してくれよな！」'
         }
       ];
 
@@ -40910,9 +40925,13 @@
       let detUi = {
         tab: 'board', introStep: -1, freshClueIdx: -1,
         activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false,
-        pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1
+        pickSuspect: -1, pickClue: -1, solveMsg: '', showdownStage: '', revealStep: -1
       };
       let detLastViewKey = '';
+      let detSuspenseTimer = null;
+      function clearDetSuspenseTimer() {
+        if (detSuspenseTimer) { clearTimeout(detSuspenseTimer); detSuspenseTimer = null; }
+      }
 
       function detSpeak(txt) {
         if (typeof speakEnglish === 'function') { speakEnglish(txt); return; }
@@ -40945,6 +40964,12 @@
           else if (kind === 'ok') { [523, 659, 784, 1046].forEach((f, i) => t('triangle', f, f, i * 0.06, 0.24, 0.22)); }
           else if (kind === 'shock') { t('sawtooth', 420, 140, 0, 0.18, 0.26); t('triangle', 880, 320, 0.04, 0.22, 0.22); }
           else if (kind === 'solve') { [440, 554, 659, 880, 1108, 1318].forEach((f, i) => t('triangle', f, f, i * 0.065, 0.34, 0.24)); }
+          else if (kind === 'drum') {
+            [0, 0.42, 0.84].forEach((d) => {
+              t('sine', 135, 62, d, 0.16, 0.26);
+              t('sine', 110, 52, d + 0.14, 0.14, 0.18);
+            });
+          }
           else if (kind === 'ng') { t('sawtooth', 220, 135, 0, 0.22, 0.16); }
           else { t('triangle', 380, 300, 0, 0.05, 0.14); }
         } catch (_) {}
@@ -41078,6 +41103,8 @@
       }
 
       function closeDetectiveModal() {
+        clearDetSuspenseTimer();
+        detUi.showdownStage = '';
         const m = $('modal-detective');
         if (m) m.classList.add('hidden');
         detLastViewKey = '';
@@ -41093,15 +41120,17 @@
         if (!modal) return;
         if (window.Farm25D) window.Farm25D.pause();
         const c1 = ensureDetectiveCase1(false);
+        clearDetSuspenseTimer();
         detLastViewKey = '';
         if (mode === 'intro' && !c1.started) {
-          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1 };
+          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showdownStage: '', revealStep: -1 };
         } else {
           detUi.introStep = -1;
           detUi.freshClueIdx = -1;
           detUi.activeQuizSlot = -1;
           detUi.quizAnswered = false;
           detUi.quizFromIsland = false;
+          detUi.showdownStage = '';
           detUi.revealStep = -1;
           detUi.quizMsg = '';
           detUi.solveMsg = '';
@@ -41171,10 +41200,11 @@
         const clueN = c1.clues.filter(Boolean).length;
         const intN = c1.interviews.filter(Boolean).length;
         const allReady = (clueN === 3 && intN === 3);
-        const inScene = detUi.introStep >= 0 || detUi.freshClueIdx >= 0 || detUi.activeQuizSlot >= 0 || detUi.revealStep >= 0;
+        const inScene = detUi.introStep >= 0 || detUi.freshClueIdx >= 0 || detUi.activeQuizSlot >= 0 || Boolean(detUi.showdownStage) || detUi.revealStep >= 0;
         const viewKey = detUi.introStep >= 0 ? ('intro:' + detUi.introStep)
           : detUi.freshClueIdx >= 0 ? ('clue:' + detUi.freshClueIdx)
           : detUi.activeQuizSlot >= 0 ? ('quiz:' + detUi.activeQuizSlot + ':' + (detUi.quizAnswered ? 1 : 0))
+          : detUi.showdownStage ? ('showdown:' + detUi.showdownStage)
           : detUi.revealStep >= 0 ? ('reveal:' + detUi.revealStep)
           : ('tab:' + detUi.tab);
         if (viewKey !== detLastViewKey) {
@@ -41379,6 +41409,154 @@
               };
             });
           }
+          return;
+        }
+
+        // 2.5. Deduction Showdown (Accuse in English -> Suspense Beat -> Guilty Shock OR Comical Denial!)
+        if (detUi.showdownStage) {
+          const accIdx = Math.max(0, Math.min(2, detUi.pickSuspect));
+          const locIdx = Math.max(0, Math.min(2, detUi.pickClue));
+          const acc = cast[accIdx] || cast[0];
+          const loc = DET_LOCATIONS[locIdx] || DET_LOCATIONS[0];
+          const rightClue = c1.locOrder[c1.culpritSlot];
+          const accuseEn = `It was you, ${acc.enName}! Because nobody came to ${loc.enPlace}!`;
+
+          const resolveShowdown = () => {
+            clearDetSuspenseTimer();
+            if (accIdx === c1.culpritSlot && locIdx === rightClue) {
+              detTone('shock');
+              c1.solved = true;
+              if (!fs.detective25d.solvedCases.includes('case1')) fs.detective25d.solvedCases.push('case1');
+              saveState();
+              detUi.showdownStage = '';
+              detUi.revealStep = 1;
+              detRenderModal();
+              detSpeak('What?! Me?! No way!');
+            } else if (accIdx === c1.culpritSlot) {
+              detTone('ng');
+              detUi.showdownStage = 'wrong_reason';
+              detRenderModal();
+              detSpeak(`Huh? I didn't go to ${loc.enPlace}! Check your memo!`);
+            } else {
+              detTone('ng');
+              detUi.showdownStage = 'wrong_suspect';
+              detRenderModal();
+              detSpeak('Hey! Not me! I was really there!');
+            }
+          };
+
+          if (detUi.showdownStage === 'accuse') {
+            body.innerHTML = `
+              <div class="det-spotlight det-speedlines">
+                <span style="display:inline-block; padding:3px 14px; border-radius:999px; background:#dc2626; color:#fff; font-size:12px; font-weight:900;">🎤 みんなの前で推理発表!!</span>
+                <div style="font-size:18.5px; font-weight:900; color:#451a03; margin:6px 0 10px;">名探偵 ${detName}「ズバリ！食べたのは『${acc.name}』だ!!」</div>
+                <div class="det-sus-hero anim-shock">
+                  <img src="${DET_IMG.detectivePoint}" alt="名探偵 ${detName}"/>
+                  <span class="det-fx-badge det-pill-glass" style="top:10px; left:10px;">🔍 名探偵 ${detName}</span>
+                </div>
+                <div class="det-en-box tap-spk" id="box-det-sd-accuse" style="text-align:left; background:#fff; margin-top:11px;">
+                  <div>
+                    <div style="font-size:11px; font-weight:900; color:#b45309;">🔍 名探偵 ${detName} の英語の理由</div>
+                    <div class="det-en-txt">"${accuseEn}"</div>
+                  </div>
+                  <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
+                </div>
+                <div style="margin-top:8px;">${detGlossHtml([['because', 'なぜなら'], ['nobody', 'だれも〜ない']])}</div>
+                <button id="btn-det-sd-suspense" type="button" class="det-btn-main" style="margin-top:12px;">💓 ${acc.name} の反応を待つ…… ▶</button>
+              </div>`;
+            if ($('box-det-sd-accuse')) $('box-det-sd-accuse').onclick = () => detSpeak(accuseEn);
+            if ($('btn-det-sd-suspense')) $('btn-det-sd-suspense').onclick = () => {
+              detTone('drum');
+              detUi.showdownStage = 'suspense';
+              detRenderModal();
+            };
+            return;
+          }
+
+          if (detUi.showdownStage === 'suspense') {
+            body.innerHTML = `
+              <div class="det-suspense-box">
+                <div style="font-size:13px; font-weight:900; color:#fcd34d; letter-spacing:0.08em;">……シーン……</div>
+                <div class="det-sus-hero anim-beat" style="margin:12px 0; border:2px solid #f59e0b;">
+                  <img src="${acc.susImg}" alt="${acc.name}"/>
+                  <span class="det-fx-badge det-pill-glass" style="top:10px; left:10px;">💓 ドキドキ…</span>
+                </div>
+                <div style="font-size:15px; font-weight:900; color:#fffbeb; line-height:1.6;">
+                  たき火の前が しずまりかえった……<br/>
+                  <b>${acc.name}</b> がゆっくり口をひらいた……！
+                </div>
+                <button id="btn-det-sd-skip" type="button" class="det-btn-sec" style="margin-top:12px; width:100%;">⚡ すぐに結果を見る</button>
+              </div>`;
+            clearDetSuspenseTimer();
+            detSuspenseTimer = setTimeout(resolveShowdown, 1450);
+            if ($('btn-det-sd-skip')) $('btn-det-sd-skip').onclick = resolveShowdown;
+            return;
+          }
+
+          if (detUi.showdownStage === 'wrong_reason') {
+            const retEn = `Huh? I didn't go to ${loc.enPlace}! Check your memo!`;
+            body.innerHTML = `
+              <div class="det-spotlight" style="background:linear-gradient(180deg,#fffbeb 0%,#ffedd5 100%);">
+                <span style="display:inline-block; padding:3px 14px; border-radius:999px; background:#ea580c; color:#fff; font-size:12px; font-weight:900;">😏 おしい！場所がちがうよ！</span>
+                <div class="det-sus-hero" style="margin-top:10px;">
+                  <img src="${acc.susImg}" alt="${acc.name}"/>
+                  <span class="det-fx-badge" style="top:10px; left:10px; font-size:13px; color:#9a3412; background:#fff; padding:3px 10px; border-radius:10px; border:2px solid #ea580c;">💦 ヒヤッ…でも反論！</span>
+                </div>
+                <div class="det-en-box tap-spk" id="box-det-sd-wr" style="text-align:left; background:#fff; margin-top:11px;">
+                  <div>
+                    <div style="font-size:11px; font-weight:900; color:#c2410c;">💬 ${acc.name}（${acc.enName}）</div>
+                    <div class="det-en-txt">"${retEn}"</div>
+                  </div>
+                  <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
+                </div>
+                <div style="margin-top:8px;">${detGlossHtml([["didn't go", '行っていない'], ['check', 'かくにんする']])}</div>
+                <div class="det-story-box" style="margin-top:10px; text-align:left; font-size:12.5px;">
+                  💡 <b>だれが食べたかは大正解！</b> ${acc.name} が一瞬ヒヤッとしたよ！<br/>
+                  でも英語の理由の場所がちがうみたい。<mark class="det-key-hl">Nobody came</mark> と書いてあった場所の英語をえらび直そう！
+                </div>
+                <button id="btn-det-sd-retry-reason" type="button" class="det-btn-main" style="margin-top:12px;">🔄 英語の理由をえらび直す</button>
+              </div>`;
+            if ($('box-det-sd-wr')) $('box-det-sd-wr').onclick = () => detSpeak(retEn);
+            if ($('btn-det-sd-retry-reason')) $('btn-det-sd-retry-reason').onclick = () => {
+              detTone('tick');
+              detUi.showdownStage = '';
+              detUi.pickClue = -1;
+              detUi.tab = 'solve';
+              detRenderModal();
+            };
+            return;
+          }
+
+          // wrong_suspect: Comical angry/panicked denial!
+          const denyEn = `Hey! Not me! I was really there!!`;
+          body.innerHTML = `
+            <div class="det-spotlight" style="background:linear-gradient(180deg,#fef2f2 0%,#fee2e2 100%); border-color:#ef4444;">
+              <span style="display:inline-block; padding:3px 14px; border-radius:999px; background:#dc2626; color:#fff; font-size:12px; font-weight:900;">💢 えぇっ！？ ボクじゃないよ！！</span>
+              <div class="det-sus-hero anim-shock" style="margin-top:10px;">
+                <img src="${acc.susImg}" alt="${acc.name}"/>
+                <span class="det-fx-badge" style="top:10px; left:10px; font-size:15px; color:#dc2626; background:#fff; padding:3px 10px; border-radius:10px; border:2px solid #dc2626;">💢 ぷんぷん！</span>
+              </div>
+              <div class="det-en-box tap-spk" id="box-det-sd-ws" style="text-align:left; background:#fff; margin-top:11px;">
+                <div>
+                  <div style="font-size:11px; font-weight:900; color:#dc2626;">💢 ${acc.name}（${acc.enName}）</div>
+                  <div class="det-en-txt">"${denyEn}"</div>
+                </div>
+                <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
+              </div>
+              <div style="margin-top:8px;">${detGlossHtml([['not me', 'ぼくじゃない'], ['really', 'ほんとうに']])}</div>
+              <div class="det-story-box" style="margin-top:10px; text-align:left; font-size:12.5px;">
+                ${acc.denyJp || `「ちがうよ！ボクは食べてないもん！」`}<br/>
+                <span style="color:#991b1b;">💡 ヒント：<mark class="det-key-hl">Nobody came</mark> の場所へ「行った」と言っている仲間をさがそう！</span>
+              </div>
+              <button id="btn-det-sd-retry-all" type="button" class="det-btn-main" style="margin-top:12px;">🔄 もういちど推理を発表する</button>
+            </div>`;
+          if ($('box-det-sd-ws')) $('box-det-sd-ws').onclick = () => detSpeak(denyEn);
+          if ($('btn-det-sd-retry-all')) $('btn-det-sd-retry-all').onclick = () => {
+            detTone('tick');
+            detUi.showdownStage = '';
+            detUi.tab = 'solve';
+            detRenderModal();
+          };
           return;
         }
 
@@ -41665,13 +41843,14 @@
           }).join('');
           const cluePicks = DET_LOCATIONS.map((loc, cIdx) => {
             const cd = detGetClueData(c1, cIdx);
+            const reasonEn = `Because nobody came to ${loc.enPlace}!`;
             return `
               <div class="det-card clue-pick${detUi.pickClue === cIdx ? ' selected' : ''}" data-pc="${cIdx}" style="padding:10px 12px;">
                 <div style="display:flex; gap:10px; align-items:center;">
                   <div style="width:38px; height:38px; border-radius:11px; background:#fef3c7; border:1.5px solid #f59e0b; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">${loc.icon}</div>
                   <div style="min-width:0; flex:1;">
-                    <div style="font-size:11.5px; font-weight:900; color:#8c6b4f;">${cd.title}</div>
-                    <div style="font-size:12.5px; font-weight:900; color:#26170b; margin-top:2px;">${detFormatClueEn(cd)}</div>
+                    <div style="font-size:13px; font-weight:900; color:#92400e;">"${reasonEn}"</div>
+                    <div style="font-size:11px; font-weight:800; color:#6b4e34; margin-top:3px;">📝 ${cd.title}：${detFormatClueEn(cd)}</div>
                   </div>
                 </div>
               </div>`;
@@ -41680,16 +41859,16 @@
             <div class="det-kid-bar">
               <img src="${DET_IMG.detectiveThink}" class="det-kid-ava" alt="名探偵 ${detName}"/>
               <div style="min-width:0; flex:1;">
-                <div style="font-size:12.5px; font-weight:900; color:#b45309;">🔍 名探偵 ${detName} の推理タイム！</div>
-                <div style="font-size:11.5px; font-weight:800; color:#5b3818; margin-top:2px;">3匹とも怪しいけど…本当のウソつきは1匹だけ！</div>
+                <div style="font-size:12.5px; font-weight:900; color:#b45309;">🎤 みんな集合！名探偵 ${detName} の推理発表会！</div>
+                <div style="font-size:11.5px; font-weight:800; color:#5b3818; margin-top:2px;">3匹をたき火の前に集めたよ。犯人と英語の理由を発表しよう！</div>
               </div>
             </div>
             <div class="det-sec-hdr"><span>① こっそりパンケーキを食べたのはだれ？</span></div>
             ${susPicks}
-            <div class="det-sec-hdr" style="margin-top:4px;"><span>② ウソを見ぬいた決め手の手がかりは？</span></div>
+            <div class="det-sec-hdr" style="margin-top:4px;"><span>② みんなの前で言う「英語の理由」をえらぼう！</span></div>
+            <div style="margin-top:-6px;">${detGlossHtml([['because', 'なぜなら'], ['nobody', 'だれも〜ない']])}</div>
             ${cluePicks}
-            ${detUi.solveMsg ? `<div style="padding:10px 12px; border-radius:14px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:12px; font-weight:800; line-height:1.5;">${detUi.solveMsg}</div>` : ''}
-            <button id="btn-det-submit-solve" type="button" class="det-btn-main" ${(detUi.pickSuspect < 0 || detUi.pickClue < 0) ? 'disabled' : ''}>👉 ズバリ！食べたのはこの子だ!!（${detName}）</button>`;
+            <button id="btn-det-submit-solve" type="button" class="det-btn-main" ${(detUi.pickSuspect < 0 || detUi.pickClue < 0) ? 'disabled' : ''}>🎤 みんなの前で発表する!!（${detName}）</button>`;
 
           const scrollSolveBtnIfReady = () => {
             if (detUi.pickSuspect >= 0 && detUi.pickClue >= 0) {
@@ -41706,25 +41885,13 @@
             el.onclick = () => { detTone('tick'); detUi.pickClue = Number(el.dataset.pc); detUi.solveMsg = ''; detRenderModal(); scrollSolveBtnIfReady(); };
           });
           if ($('btn-det-submit-solve')) $('btn-det-submit-solve').onclick = () => {
-            const rightClue = c1.locOrder[c1.culpritSlot];
-            if (detUi.pickSuspect === c1.culpritSlot && detUi.pickClue === rightClue) {
-              detTone('shock');
-              c1.solved = true;
-              if (!fs.detective25d.solvedCases.includes('case1')) fs.detective25d.solvedCases.push('case1');
-              saveState();
-              detUi.revealStep = 0;
-              detRenderModal();
-              const culEn = (cast[c1.culpritSlot] && cast[c1.culpritSlot].enName) || '';
-              detSpeak(culEn ? `Aha! It was you, ${culEn}!` : 'Aha! It was you!');
-            } else if (detUi.pickSuspect === c1.culpritSlot) {
-              detTone('ng');
-              detUi.solveMsg = '💡 だれが食べたかは大正解！でも決め手の手がかりがちがうみたい。「Nobody came（だれも来ていない）」と書いてあるメモをえらぼう！';
-              detRenderModal();
-            } else {
-              detTone('ng');
-              detUi.solveMsg = '💡 おや？顔は怪しいけど、その子は本当にそこにいたみたいだよ！「Nobody came（だれも来なかった）」場所へ行ったと言っている仲間はだれかな？';
-              detRenderModal();
-            }
+            if (detUi.pickSuspect < 0 || detUi.pickClue < 0) return;
+            detTone('ok');
+            detUi.showdownStage = 'accuse';
+            detRenderModal();
+            const acc = cast[detUi.pickSuspect] || cast[0];
+            const loc = DET_LOCATIONS[detUi.pickClue] || DET_LOCATIONS[0];
+            detSpeak(`It was you, ${acc.enName}! Because nobody came to ${loc.enPlace}!`);
           };
           return;
         }
@@ -41776,7 +41943,8 @@
           detTone('ok');
           ensureDetectiveCase1(true);
           if (window.Farm25D && window.Farm25D.syncFromState) window.Farm25D.syncFromState();
-          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1 };
+          clearDetSuspenseTimer();
+          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showdownStage: '', revealStep: -1 };
           detRenderModal();
         };
       }
@@ -41791,7 +41959,9 @@
             detUi.introStep = -1;
             detUi.freshClueIdx = -1;
             detUi.activeQuizSlot = -1;
+            clearDetSuspenseTimer();
             detUi.quizAnswered = false;
+            detUi.showdownStage = '';
             detUi.revealStep = -1;
             detRenderModal();
           };
