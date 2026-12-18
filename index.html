@@ -2585,6 +2585,9 @@
                 🔄 雲の島初期化
               </button>
             </div>
+            <button id="btn-settings-test-detective" type="button" class="w-full py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-extrabold active:scale-95 transition">
+              🔍 雲の島・えいご名探偵（テスト用）
+            </button>
           </div>
 
           <!-- 7-Day Weekly Schedule Selector -->
@@ -10793,11 +10796,6 @@
       }
 
       function isWorldFarmPubliclyOpen() {
-        try {
-          const qs = new URLSearchParams(window.location.search);
-          const v = (qs.get('detective') || qs.get('test') || '').toLowerCase();
-          if (v === '1' || v === 'true' || v === 'detective') return true;
-        } catch (_) {}
         return Array.isArray(appState.stamps) && appState.stamps.length >= 11;
       }
 
@@ -26522,10 +26520,22 @@
       }
 
       if ($('btn-open-world-farm')) {
-        $('btn-open-world-farm').addEventListener('click', () => openWorldFarmModal('field', false));
+        $('btn-open-world-farm').addEventListener('click', () => {
+          window.__detectiveTestMode = false;
+          openWorldFarmModal('field', false);
+        });
       }
       if ($('btn-settings-open-world-farm')) {
-        $('btn-settings-open-world-farm').addEventListener('click', () => openWorldFarmModal('field', true));
+        $('btn-settings-open-world-farm').addEventListener('click', () => {
+          window.__detectiveTestMode = false;
+          openWorldFarmModal('field', true);
+        });
+      }
+      if ($('btn-settings-test-detective')) {
+        $('btn-settings-test-detective').addEventListener('click', () => {
+          window.__detectiveTestMode = true;
+          openWorldFarmModal('field', true);
+        });
       }
       if ($('btn-settings-reset-world-farm')) {
         $('btn-settings-reset-world-farm').addEventListener('click', () => {
@@ -26752,6 +26762,8 @@
           closeFarmCookReveal();
           closeFarmDiningModal();
           closeFarmSignboardModal();
+          window.__detectiveTestMode = false;
+          if ($('modal-detective')) $('modal-detective').classList.add('hidden');
           if ($('modal-traveler-note')) $('modal-traveler-note').classList.add('hidden');
           if (typeof closeTravelerPachinkoGame === 'function') closeTravelerPachinkoGame();
           if (typeof closeMonsterHideSeekGame === 'function') closeMonsterHideSeekGame();
@@ -36808,13 +36820,7 @@
         });
       }
       function isDetectiveEventEnabled() {
-        try {
-          const qs = new URLSearchParams(window.location.search);
-          const v = (qs.get('detective') || qs.get('test') || '').toLowerCase();
-          return v === '1' || v === 'true' || v === 'detective';
-        } catch (_) {
-          return false;
-        }
+        return Boolean(window.__detectiveTestMode);
       }
       window.isDetectiveEventEnabled = isDetectiveEventEnabled;
 
