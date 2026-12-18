@@ -2631,9 +2631,6 @@
                 🔄 雲の島初期化
               </button>
             </div>
-            <button id="btn-settings-test-detective" type="button" class="w-full py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-950 text-xs font-extrabold active:scale-95 transition">
-              🔍 雲の島・えいご名探偵（テスト用）
-            </button>
           </div>
 
           <!-- 7-Day Weekly Schedule Selector -->
@@ -22072,21 +22069,7 @@
               spd: (a.stats && typeof a.stats.spd === 'number') ? a.stats.spd : 55
             });
           });
-          if (window.__detectiveTestMode) {
-            ['enc_panda', 'enc_elephant', 'enc_tiger'].forEach((detId) => {
-              if (comps.some((c) => c && c.id === detId) || comps.length >= 5) return;
-              const a = WORLD_ENCOUNTER_DEX.find((x) => x && x.id === detId);
-              if (a) {
-                comps.push({
-                  id: a.id,
-                  name: a.name,
-                  spriteKind: a.id,
-                  img: a.img || '',
-                  spd: (a.stats && typeof a.stats.spd === 'number') ? a.stats.spd : 55
-                });
-              }
-            });
-          }
+
         }
         const fs = getFarmState();
         const benches = getPlacedDecorList(fs, 'bench');
@@ -26582,19 +26565,11 @@
 
       if ($('btn-open-world-farm')) {
         $('btn-open-world-farm').addEventListener('click', () => {
-          window.__detectiveTestMode = false;
           openWorldFarmModal('field', false);
         });
       }
       if ($('btn-settings-open-world-farm')) {
         $('btn-settings-open-world-farm').addEventListener('click', () => {
-          window.__detectiveTestMode = false;
-          openWorldFarmModal('field', true);
-        });
-      }
-      if ($('btn-settings-test-detective')) {
-        $('btn-settings-test-detective').addEventListener('click', () => {
-          window.__detectiveTestMode = true;
           openWorldFarmModal('field', true);
         });
       }
@@ -26823,7 +26798,6 @@
           closeFarmCookReveal();
           closeFarmDiningModal();
           closeFarmSignboardModal();
-          window.__detectiveTestMode = false;
           if ($('modal-detective')) $('modal-detective').classList.add('hidden');
           if ($('modal-traveler-note')) $('modal-traveler-note').classList.add('hidden');
           if (typeof closeTravelerPachinkoGame === 'function') closeTravelerPachinkoGame();
@@ -36918,7 +36892,7 @@
         });
       }
       function isDetectiveEventEnabled() {
-        return Boolean(window.__detectiveTestMode);
+        return Array.isArray(appState.stamps) && appState.stamps.length >= 21;
       }
       window.isDetectiveEventEnabled = isDetectiveEventEnabled;
 
@@ -41225,12 +41199,14 @@
         if (window.Farm25D) window.Farm25D.pause();
         const c1 = ensureDetectiveCase1(false);
         if (!c1.started) { c1.started = true; saveState(); }
+        clearDetSuspenseTimer();
+        clearDetHintTimer();
         detLastViewKey = '';
         detUi = {
           tab: 'board', introStep: -1, freshClueIdx: -1,
           activeQuizSlot: slotIdx, quizAnswered: Boolean(c1.interviews[slotIdx]), quizFromIsland: true,
           orderPicked: [], quizMsg: '', quizErr: false,
-          pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1
+          pickSuspect: -1, pickClue: -1, solveMsg: '', showdownStage: '', revealStep: -1
         };
         modal.classList.remove('hidden');
         detRenderModal();
@@ -41251,11 +41227,14 @@
           c1.clues[clueIdx] = true;
           saveState();
         }
+        clearDetSuspenseTimer();
+        clearDetHintTimer();
         detLastViewKey = '';
         detUi.tab = 'board';
         detUi.introStep = -1;
         detUi.activeQuizSlot = -1;
         detUi.quizFromIsland = false;
+        detUi.showdownStage = '';
         detUi.revealStep = -1;
         detUi.freshClueIdx = clueIdx;
         modal.classList.remove('hidden');
@@ -42027,6 +42006,9 @@
           ensureDetectiveCase1(true);
           if (window.Farm25D && window.Farm25D.syncFromState) window.Farm25D.syncFromState();
           clearDetSuspenseTimer();
+          clearDetHintTimer();
+          detRevealedHints = {};
+          detLastViewKey = '';
           detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showdownStage: '', revealStep: -1 };
           detRenderModal();
         };
