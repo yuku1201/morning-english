@@ -1447,6 +1447,21 @@
       50% { transform: scale(1.04); opacity: 1; }
     }
     .anim-beat { animation: detHeartBeat 0.55s ease-in-out infinite; }
+    .det-jp-hint-btn {
+      width: 100%; margin-top: 7px; padding: 6px 10px; border-radius: 10px;
+      background: #fffbeb; border: 1.5px dashed #d97706; color: #92400e;
+      font-size: 11.5px; font-weight: 900; cursor: pointer; text-align: center;
+      transition: opacity 0.15s, background 0.15s;
+    }
+    .det-jp-hint-btn:disabled {
+      opacity: 0.62; cursor: not-allowed; background: #f5f0e6;
+      border-color: #c9b99f; color: #78634d;
+    }
+    .det-jp-hint-box {
+      margin-top: 7px; padding: 7px 10px; border-radius: 10px;
+      background: #fffbeb; border: 1.5px solid #f59e0b;
+      color: #5b3818; font-size: 12px; font-weight: 800; line-height: 1.48; text-align: left;
+    }
     .det-en-txt { font-size: 14.5px; font-weight: 900; color: #26170b; line-height: 1.42; }
     .det-spk-btn {
       width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0;
@@ -40886,9 +40901,9 @@
       ];
 
       const DET_LOCATIONS = [
-        { id: 'pond',     nameJa: '💧 雲の泉',   dirHint: '東のいけ',     enPlace: 'the pond',     icon: '💧', nearHint: 'by the water',    seenExtra: 'I saw a big fish!',       glossSeen: [['pond', 'いけ']] },
-        { id: 'windmill', nameJa: '🌬️ ふうしゃ', dirHint: '北の丘',       enPlace: 'the windmill', icon: '🌬️', nearHint: 'by the windmill', seenExtra: 'It was very windy!',      glossSeen: [['windmill', 'ふうしゃ'], ['windy', '風がつよい']] },
-        { id: 'beach',    nameJa: '🏖️ 南の海辺', dirHint: '南のさんばし', enPlace: 'the beach',    icon: '🏖️', nearHint: 'on the sand',     seenExtra: 'I found a pretty shell!', glossSeen: [['beach', 'うみべ'], ['shell', 'かいがら']] }
+        { id: 'pond',     nameJa: '💧 雲の泉',   dirHint: '東のいけ',     enPlace: 'the pond',     icon: '💧', nearHint: 'by the water',    seenExtra: 'I saw a big fish!',       seenExtraJa: '大きな魚を見たよ！',         glossSeen: [['pond', 'いけ']] },
+        { id: 'windmill', nameJa: '🌬️ ふうしゃ', dirHint: '北の丘',       enPlace: 'the windmill', icon: '🌬️', nearHint: 'by the windmill', seenExtra: 'It was very windy!',      seenExtraJa: 'すごく風がつよかったよ！',   glossSeen: [['windmill', 'ふうしゃ'], ['windy', '風がつよい']] },
+        { id: 'beach',    nameJa: '🏖️ 南の海辺', dirHint: '南のさんばし', enPlace: 'the beach',    icon: '🏖️', nearHint: 'on the sand',     seenExtra: 'I found a pretty shell!', seenExtraJa: 'きれいな貝がらを見つけたよ！', glossSeen: [['beach', 'うみべ'], ['shell', 'かいがら']] }
       ];
 
       const DET_QUIZZES = [
@@ -40931,6 +40946,56 @@
       let detSuspenseTimer = null;
       function clearDetSuspenseTimer() {
         if (detSuspenseTimer) { clearTimeout(detSuspenseTimer); detSuspenseTimer = null; }
+      }
+      let detHintUnlockAt = 0;
+      let detHintTickTimer = null;
+      let detRevealedHints = {};
+      function clearDetHintTimer() {
+        if (detHintTickTimer) { clearInterval(detHintTickTimer); detHintTickTimer = null; }
+      }
+      function detResetHintLock() {
+        detHintUnlockAt = Date.now() + 3000;
+        clearDetHintTimer();
+        detHintTickTimer = setInterval(() => {
+          const remMs = detHintUnlockAt - Date.now();
+          const btns = document.querySelectorAll('#det-body .det-jp-hint-btn[data-hkey]');
+          if (!btns.length || remMs <= 0) {
+            btns.forEach((b) => {
+              b.disabled = false;
+              b.textContent = '👀 日本語ヒントを見る';
+            });
+            clearDetHintTimer();
+          } else {
+            const sec = Math.ceil(remMs / 1000);
+            btns.forEach((b) => {
+              b.disabled = true;
+              b.textContent = `🔊 まず英語をきいて考えよう…（あと${sec}秒）`;
+            });
+          }
+        }, 250);
+      }
+      function detJpHintHtml(hKey, jaTxt) {
+        if (!jaTxt) return '';
+        if (detRevealedHints[hKey]) {
+          return `<div class="det-jp-hint-box">🇯🇵 ${jaTxt}</div>`;
+        }
+        const remMs = detHintUnlockAt - Date.now();
+        if (remMs > 0) {
+          const sec = Math.ceil(remMs / 1000);
+          return `<button type="button" class="det-jp-hint-btn" data-hkey="${hKey}" disabled>🔊 まず英語をきいて考えよう…（あと${sec}秒）</button>`;
+        }
+        return `<button type="button" class="det-jp-hint-btn" data-hkey="${hKey}">👀 日本語ヒントを見る</button>`;
+      }
+      function detBindJpHints() {
+        document.querySelectorAll('#det-body .det-jp-hint-btn[data-hkey]').forEach((btn) => {
+          btn.onclick = (ev) => {
+            ev.stopPropagation();
+            if (btn.disabled) return;
+            detTone('tick');
+            detRevealedHints[btn.dataset.hkey] = true;
+            detRenderModal();
+          };
+        });
       }
 
       function detSpeak(txt) {
@@ -41033,21 +41098,25 @@
       function detGetTestimony(c1, slotIdx) {
         const locIdx = c1.locOrder[slotIdx];
         const loc = DET_LOCATIONS[locIdx] || DET_LOCATIONS[0];
+        const placeJa = loc.nameJa.replace(/^\S+\s*/, '');
         const isCulprit = (slotIdx === c1.culpritSlot);
         if (isCulprit) {
           return {
-            en: `No! I went to ${loc.enPlace}. I did not eat the pancake!`,
-            gloss: [['went to', '〜へ行った'], [loc.enPlace.replace('the ', ''), loc.nameJa.replace(/^.\s*/, '')]]
+            en: `No! I went to ${loc.enPlace}. I didn't eat it!`,
+            ja: `ちがうよ！ぼくは ${placeJa} に行ったんだ。食べてないよ！`,
+            gloss: [['went to', '〜へ行った'], [loc.enPlace.replace('the ', ''), placeJa]]
           };
         }
         return {
           en: `I was at ${loc.enPlace}. ${loc.seenExtra}`,
+          ja: `ぼくは ${placeJa} にいたよ。${loc.seenExtraJa || ''}`,
           gloss: loc.glossSeen
         };
       }
 
       function detGetClueData(c1, clueLocIdx) {
         const loc = DET_LOCATIONS[clueLocIdx] || DET_LOCATIONS[0];
+        const placeJa = loc.nameJa.replace(/^\S+\s*/, '');
         const suspectSlot = c1.locOrder.indexOf(clueLocIdx);
         const sus = detResolveSuspect(c1.suspects[suspectSlot], suspectSlot);
         const enName = sus.enName || sus.name;
@@ -41057,7 +41126,8 @@
             loc,
             isSmokingGun: true,
             title: `${loc.nameJa} の手がかり`,
-            en: `Nobody came to ${loc.enPlace} today! There are NO footprints at all.`,
+            en: `Nobody came to ${loc.enPlace} today! NO footprints!`,
+            ja: `きょう ${placeJa} には だれも来ていないよ！あしあとがゼロだ！`,
             gloss: [['nobody', 'だれも〜ない'], ['came', '来た'], ['footprints', 'あしあと']]
           };
         }
@@ -41066,16 +41136,18 @@
             loc,
             isSmokingGun: false,
             title: `${loc.nameJa} の手がかり`,
-            en: `${enName} was really here today! I saw ${enName} ${loc.nearHint}.`,
-            gloss: [['really', 'ほんとうに'], ['saw', '見た']]
+            en: `${enName} was really at ${loc.enPlace} today!`,
+            ja: `${sus.name} は きょう ほんとうに ${placeJa} にいたよ！`,
+            gloss: [['really', 'ほんとうに']]
           };
         }
         return {
           loc,
           isSmokingGun: false,
           title: `${loc.nameJa} の手がかり`,
-          en: `${enName} was here! ${enName} dropped a green clover here.`,
-          gloss: [['dropped', '落とした'], ['clover', 'クローバー']]
+          en: `${enName} was here! I saw ${enName}!`,
+          ja: `${sus.name} は ここにいたよ！${sus.name} を見たよ！`,
+          gloss: [['saw', '見た']]
         };
       }
 
@@ -41091,6 +41163,7 @@
           s = s.replace(/Nobody came/g, '<mark class="det-key-hl">Nobody came</mark>');
           s = s.replace(/NO footprints/g, '<mark class="det-key-hl">NO footprints</mark>');
         } else {
+          s = s.replace(/was really at/g, '<mark class="det-ok-hl">was really at</mark>');
           s = s.replace(/was really here/g, '<mark class="det-ok-hl">was really here</mark>');
           s = s.replace(/was here/g, '<mark class="det-ok-hl">was here</mark>');
         }
@@ -41104,6 +41177,8 @@
 
       function closeDetectiveModal() {
         clearDetSuspenseTimer();
+        clearDetHintTimer();
+        detRevealedHints = {};
         detUi.showdownStage = '';
         const m = $('modal-detective');
         if (m) m.classList.add('hidden');
@@ -41210,6 +41285,7 @@
         if (viewKey !== detLastViewKey) {
           body.scrollTop = 0;
           detLastViewKey = viewKey;
+          detResetHintLock();
         }
 
         document.querySelectorAll('#det-tabs .det-tab').forEach((btn) => {
@@ -41296,11 +41372,13 @@
                 <button type="button" class="det-spk-btn" id="btn-det-fresh-spk" tabindex="-1">🔊</button>
               </div>
               <div style="margin-top:8px;">${detGlossHtml(cd.gloss)}</div>
+              ${detJpHintHtml('fresh:' + detUi.freshClueIdx, cd.ja)}
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
                 <button id="btn-det-fresh-board" type="button" class="det-btn-sec">📋 手帳を見る</button>
                 <button id="btn-det-fresh-map" type="button" class="det-btn-main" style="padding:10px;">🏝️ 島にもどる</button>
               </div>
             </div>`;
+          detBindJpHints();
           if ($('box-det-fresh-spk')) $('box-det-fresh-spk').onclick = () => detSpeak(cd.en);
           if ($('btn-det-fresh-board')) $('btn-det-fresh-board').onclick = () => { detTone('tick'); detUi.freshClueIdx = -1; detRenderModal(); };
           if ($('btn-det-fresh-map')) $('btn-det-fresh-map').onclick = () => { detTone('tick'); detUi.freshClueIdx = -1; closeDetectiveModal(); };
@@ -41327,11 +41405,13 @@
                   <button type="button" class="det-spk-btn" id="btn-det-ans-spk" tabindex="-1">🔊</button>
                 </div>
                 <div style="margin-top:8px;">${detGlossHtml(tm.gloss)}</div>
+                ${detJpHintHtml('ans:' + slot, tm.ja)}
               </div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
                 <button id="btn-det-ans-board" type="button" class="det-btn-sec">📋 手帳を見る</button>
                 <button id="btn-det-ans-map" type="button" class="det-btn-main" style="padding:10px;">🏝️ 島にもどる</button>
               </div>`;
+            detBindJpHints();
             if ($('box-det-ans-spk')) $('box-det-ans-spk').onclick = () => detSpeak(tm.en);
             if ($('btn-det-ans-board')) $('btn-det-ans-board').onclick = () => { detTone('tick'); detUi.activeQuizSlot = -1; detUi.quizAnswered = false; detRenderModal(); };
             if ($('btn-det-ans-map')) $('btn-det-ans-map').onclick = () => { detTone('tick'); detUi.activeQuizSlot = -1; detUi.quizAnswered = false; closeDetectiveModal(); };
@@ -41718,6 +41798,7 @@
                     <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
                   </div>
                   ${detGlossHtml(tm.gloss)}
+                  ${detJpHintHtml('test:' + idx, tm.ja)}
                   <div class="det-stamp-row">
                     <button type="button" class="det-stamp-btn${mark === 1 ? ' ok-on' : ''}" data-mark="${idx}:1">⭕ アリバイOK</button>
                     <button type="button" class="det-stamp-btn${mark === 2 ? ' sus-on' : ''}" data-mark="${idx}:2">❓ あやしい！</button>
@@ -41750,6 +41831,7 @@
                   <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
                 </div>
                 <div style="margin-top:8px;">${detGlossHtml(cd.gloss)}</div>
+                ${detJpHintHtml('clue:' + cIdx, cd.ja)}
               </div>`;
           }).join('');
 
@@ -41768,6 +41850,7 @@
             ${cluesHtml}
             <button id="btn-det-board-intro" type="button" class="det-btn-sec" style="width:100%; margin-top:4px;">🎬 はじめのお話を見る</button>`;
 
+          detBindJpHints();
           if ($('btn-det-go-solve')) $('btn-det-go-solve').onclick = () => { detTone('ok'); detUi.tab = 'solve'; detRenderModal(); };
           if ($('btn-det-board-intro')) $('btn-det-board-intro').onclick = () => { detTone('tick'); detUi.introStep = 0; detRenderModal(); };
           document.querySelectorAll('#det-body [data-goto-map]').forEach((b) => {
