@@ -9849,18 +9849,26 @@
           const Ctx = window.AudioContext || window.webkitAudioContext;
           if (!Ctx) return null;
           if (!audioCtx || audioCtx.state === 'closed') audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          if (audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
           return audioCtx;
         } catch (e) {
           return null;
         }
       }
 
-      function playSfx(type, arg) {
+      function playSfx(type, arg, _retried) {
         if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
+          if (ctx.state !== 'running') {
+            if (!_retried) {
+              ctx.resume().then(() => {
+                if (ctx.state === 'running') playSfx(type, arg, true);
+              }).catch(() => {});
+            }
+            return;
+          }
           const now = ctx.currentTime;
 
           const playTone = (freq, start, dur, wave = 'triangle', gainVal = 0.14, freqEnd = null) => {
@@ -15887,9 +15895,18 @@
           clearInterval(profCallRingTimer);
           profCallRingTimer = null;
         }
-        const ctx = typeof getAudioCtx === 'function' ? getAudioCtx() : null;
         const ringBtn = $('btn-prof-ring-sound');
         const ringLbl = $('prof-ring-btn-label');
+
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) {
+          if (ringBtn && ringLbl) {
+            ringBtn.className = 'px-4 py-2 rounded-full bg-slate-700/80 border border-slate-500 text-slate-200 text-xs font-black transition flex items-center gap-1.5';
+            ringLbl.textContent = '🔇 効果音OFF（設定でON）';
+          }
+          return;
+        }
+
+        const ctx = typeof getAudioCtx === 'function' ? getAudioCtx() : null;
 
         const updateRingUi = (isRinging) => {
           if (!ringBtn || !ringLbl) return;
@@ -15911,8 +15928,12 @@
 
         if (forceFromTap) {
           unlockSpeech();
-          if (ctx && ctx.state === 'suspended') {
-            ctx.resume().then(() => { fireRing(); updateRingUi(true); }).catch(() => {});
+          if (ctx && ctx.state !== 'running') {
+            ctx.resume().then(() => {
+              if (!pendingIncomingProfCall) return;
+              fireRing();
+              updateRingUi(true);
+            }).catch(() => { updateRingUi(false); });
           } else {
             fireRing();
             updateRingUi(true);
@@ -15941,11 +15962,13 @@
             rings++;
             fireRing();
             updateRingUi(true);
+          } else if (c && c.state !== 'running') {
+            c.resume().catch(() => {});
           }
         }, 2300);
       }
 
-      function showProfessorIncomingScreen(targetCall) {
+      function showProfessorIncomingScreen(targetCall, fromTap = false) {
         stopProfessorCallTimers();
         pendingIncomingProfCall = targetCall;
         if ($('prof-incoming-img')) $('prof-incoming-img').src = getProfessorFace('normal');
@@ -15954,14 +15977,14 @@
         if ($('prof-call-archive')) $('prof-call-archive').classList.add('hidden');
         if ($('prof-call-incoming')) $('prof-call-incoming').classList.remove('hidden');
 
-        startProfessorRingtoneLoop(false);
+        startProfessorRingtoneLoop(Boolean(fromTap));
       }
 
       function openProfessorCallModal() {
         const unread = getUnreadProfessorCalls();
         if ($('modal-prof-call')) $('modal-prof-call').classList.remove('hidden');
         if (unread.length > 0) {
-          showProfessorIncomingScreen(unread[unread.length - 1]);
+          showProfessorIncomingScreen(unread[unread.length - 1], true);
         } else {
           playSfx('call_connect');
           unlockSpeech();
