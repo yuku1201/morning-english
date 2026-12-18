@@ -1313,223 +1313,242 @@
       padding: 1px 6px; border-radius: 999px; background: #d97706; color: #fff;
       font-size: 9px; font-weight: 900; white-space: nowrap;
     }
-    /* Cloud Island English Detective Mystery Event (#modal-detective) */
+    /* Cloud Island English Detective Mystery Event (#modal-detective, v70 Sleek Illustrated UI) */
     .det-shell {
-      width: 100%; max-width: 440px; max-height: 92vh;
+      width: 100%; max-width: 460px; max-height: 94vh;
       display: flex; flex-direction: column; overflow: hidden;
-      border-radius: 24px; border: 3.5px solid #5b3818;
-      background: linear-gradient(180deg, #fbf4e4 0%, #f1e1c0 100%);
-      box-shadow: 0 24px 56px rgba(28, 16, 5, 0.58), inset 0 0 0 1.5px rgba(255,250,235,0.7);
+      border-radius: 26px; border: 2px solid rgba(255, 245, 224, 0.35);
+      background: #f8f3ea;
+      box-shadow: 0 28px 64px rgba(15, 10, 4, 0.62);
     }
     .det-hdr {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 11px 14px;
-      background: linear-gradient(180deg, #5e3819 0%, #44260e 100%);
-      border-bottom: 2.5px solid #c69249; color: #fef3c7; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, #2b1d14 0%, #432b1c 100%);
+      color: #fffbeb; flex-shrink: 0;
     }
-    .det-hdr-title { font-size: 14.5px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
-    .det-hdr-sub { font-size: 10.5px; font-weight: 800; color: #fcd34d; margin-top: 2px; }
+    .det-hdr-title { font-size: 15px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+    .det-hdr-sub { font-size: 10.5px; font-weight: 800; color: #fcd34d; margin-top: 2px; opacity: 0.95; }
     .det-tabs {
-      display: flex; gap: 5px; padding: 8px 10px 6px;
-      background: #ead5ad; border-bottom: 2px solid #c49a62; flex-shrink: 0;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; padding: 8px 12px;
+      background: #efe6d8; border-bottom: 1px solid #dfd2be; flex-shrink: 0;
     }
     .det-tab {
-      flex: 1; padding: 7px 6px; border-radius: 12px; border: 1.8px solid #b58852;
-      background: #fdf8ec; color: #5e3718; font-size: 11.5px; font-weight: 900;
-      cursor: pointer; transition: all 0.14s; white-space: nowrap;
+      padding: 8px 6px; border-radius: 999px; border: 1.5px solid transparent;
+      background: rgba(255, 255, 255, 0.72); color: #5c4028; font-size: 12px; font-weight: 900;
+      cursor: pointer; transition: all 0.16s ease; white-space: nowrap; text-align: center;
     }
     .det-tab.on {
       background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
-      color: #fff; border-color: #78350f; box-shadow: 0 2px 6px rgba(120,53,15,0.28);
+      color: #fff; box-shadow: 0 3px 10px rgba(180, 83, 9, 0.32);
     }
     .det-tab.ready-pulse:not(.on) {
       background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
-      border-color: #b45309; color: #78350f;
+      border-color: #d97706; color: #78350f;
       animation: detPulse 1.5s infinite;
     }
-    @keyframes detPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    @keyframes detPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
     .det-body {
-      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1; overflow-y: auto; padding: 12px 13px 16px; display: flex; flex-direction: column; gap: 12px;
+      background: linear-gradient(180deg, #f8f3ea 0%, #f1e8d9 100%);
       -webkit-overflow-scrolling: touch;
     }
     .det-sec-hdr {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 12px; font-weight: 900; color: #5b3818; margin: 2px 2px 0;
+      font-size: 12.5px; font-weight: 900; color: #4a311e; padding: 2px 2px 0;
     }
+    .det-sec-sub { font-size: 10.5px; font-weight: 800; color: #8c6b4f; }
     .det-card {
-      background: #fffdf8; border: 2px solid #c49a62; border-radius: 16px;
-      padding: 10px 12px; box-shadow: 0 3px 8px rgba(72,42,16,0.08);
+      background: #ffffff; border: 1.5px solid #e6d8c3; border-radius: 20px;
+      padding: 12px; box-shadow: 0 6px 18px rgba(45, 28, 12, 0.08);
     }
-    .det-card.locked { background: #f3e8d2; border-style: dashed; border-color: #b58852; opacity: 0.9; }
-    .det-card.highlight { border-color: #d97706; background: #fffbeb; box-shadow: 0 4px 12px rgba(217,119,6,0.18); }
-    .det-card.suspect-pick { cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
-    .det-card.suspect-pick.selected { border-color: #dc2626; background: #fef2f2; box-shadow: 0 0 0 2px rgba(220,38,38,0.24); }
+    .det-card.locked { background: #fbf8f2; border-color: #dfd1bc; }
+    .det-card.highlight { border-color: #f59e0b; background: #fffdf7; box-shadow: 0 8px 22px rgba(217,119,6,0.16); }
+    .det-sus-card {
+      background: #ffffff; border: 1.5px solid #e4d5be; border-radius: 20px;
+      overflow: hidden; box-shadow: 0 8px 22px rgba(36, 22, 10, 0.11);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .det-sus-card.pickable { cursor: pointer; }
+    .det-sus-card.pickable:active { transform: scale(0.985); }
+    .det-sus-card.selected {
+      border: 2.5px solid #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2), 0 10px 24px rgba(220, 38, 38, 0.18);
+    }
+    .det-sus-media {
+      position: relative; width: 100%; aspect-ratio: 16 / 10; background: #1c1917; overflow: hidden;
+    }
+    .det-sus-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%; display: block;
+    }
+    .det-sus-media::after {
+      content: ''; position: absolute; inset: auto 0 0 0; height: 52%;
+      background: linear-gradient(180deg, rgba(18,12,8,0) 0%, rgba(18,12,8,0.78) 100%);
+      pointer-events: none;
+    }
+    .det-sus-media-top {
+      position: absolute; top: 9px; left: 9px; right: 9px; z-index: 2;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .det-sus-media-bot {
+      position: absolute; bottom: 9px; left: 11px; right: 11px; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 8px;
+    }
+    .det-sus-name {
+      color: #fff; font-size: 16px; font-weight: 900; line-height: 1.15;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.6);
+    }
+    .det-sus-name small { font-size: 11.5px; font-weight: 800; color: #fde68a; margin-left: 4px; }
+    .det-pill-glass {
+      padding: 3px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900;
+      background: rgba(20, 15, 11, 0.72); color: #fef3c7; backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.18); white-space: nowrap;
+    }
+    .det-pill-ok { background: rgba(21, 128, 61, 0.92); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .det-pill-todo { background: rgba(124, 58, 237, 0.92); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .det-sus-pad { padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 8px; }
     .det-card.clue-pick { cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
-    .det-card.clue-pick.selected { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 2px rgba(5,150,105,0.24); }
-    .det-row-top { display: flex; align-items: center; gap: 9px; }
-    .det-avatar {
-      width: 44px; height: 44px; border-radius: 13px; border: 2px solid #b58852;
-      background: #fef3c7; display: flex; align-items: center; justify-content: center;
-      overflow: hidden; flex-shrink: 0; font-size: 24px;
-    }
-    .det-avatar img { width: 100%; height: 100%; object-fit: contain; }
+    .det-card.clue-pick.selected { border: 2.5px solid #059669; background: #ecfdf5; box-shadow: 0 0 0 3px rgba(5,150,105,0.18); }
     .det-en-box {
-      margin-top: 8px; padding: 9px 11px; border-radius: 12px;
-      background: #f8f2e4; border: 1.5px solid #d9be92;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border-radius: 14px;
+      background: #faf6ee; border: 1.5px solid #e8dcc8;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .det-en-txt { font-size: 14.5px; font-weight: 900; color: #2b1808; line-height: 1.38; }
+    .det-en-box.tap-spk, .det-memo-tap { cursor: pointer; transition: background 0.12s, transform 0.1s; }
+    .det-en-box.tap-spk:active, .det-memo-tap:active { background: #f3ead8; transform: scale(0.99); }
+    .det-key-hl {
+      background: #fef08a; color: #991b1b; padding: 1px 5px; border-radius: 6px;
+      font-weight: 900; box-shadow: inset 0 -2px 0 rgba(220,38,38,0.28);
+    }
+    .det-ok-hl {
+      background: #dcfce7; color: #166534; padding: 1px 5px; border-radius: 6px;
+      font-weight: 900;
+    }
+    .det-kid-bar {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; border-radius: 16px;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 3px 10px rgba(180,83,9,0.10);
+    }
+    .det-kid-ava {
+      width: 54px; height: 54px; border-radius: 13px; object-fit: cover; object-position: center 22%;
+      border: 2px solid #fff; box-shadow: 0 2px 8px rgba(60,36,12,0.18); flex-shrink: 0;
+    }
+    .det-en-txt { font-size: 14.5px; font-weight: 900; color: #26170b; line-height: 1.42; }
     .det-spk-btn {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      background: linear-gradient(180deg, #fffdf8, #f2dfb9); border: 1.8px solid #b58852;
-      color: #5b3818; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 38px; height: 38px; border-radius: 999px; flex-shrink: 0;
+      background: linear-gradient(180deg, #ffffff, #f5e6cc); border: 1.5px solid #d4b88c;
+      color: #5b3818; font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(60,36,12,0.12);
     }
-    .det-gloss-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .det-spk-btn:active { transform: scale(0.92); }
+    .det-gloss-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .det-word-chip {
-      padding: 2px 8px; border-radius: 999px; background: #fef3c7; border: 1px solid #d97706;
-      color: #78350f; font-size: 10.5px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; background: #fef3c7; border: 1px solid #f59e0b;
+      color: #78350f; font-size: 11px; font-weight: 800;
     }
-    .det-stamp-row { display: flex; align-items: center; gap: 5px; margin-top: 7px; }
+    .det-stamp-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
     .det-stamp-btn {
-      padding: 3px 9px; border-radius: 999px; border: 1.5px solid #c49a62;
-      background: #fffdf8; color: #6b4522; font-size: 10.5px; font-weight: 900; cursor: pointer;
+      padding: 6px 10px; border-radius: 11px; border: 1.5px solid #dfd1bc;
+      background: #faf7f1; color: #6b4e34; font-size: 11.5px; font-weight: 900; cursor: pointer; text-align: center;
     }
     .det-stamp-btn.ok-on { background: #dcfce7; border-color: #16a34a; color: #166534; }
     .det-stamp-btn.sus-on { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
     .det-btn-main {
-      width: 100%; padding: 11px 14px; border-radius: 16px;
+      width: 100%; padding: 12px 16px; border-radius: 16px;
       background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-      border: 2px solid #fffbeb; border-bottom: 4px solid #92400e;
-      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.45); border-bottom: 4px solid #92400e;
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; white-space: nowrap;
+      box-shadow: 0 6px 14px rgba(180, 83, 9, 0.24);
     }
-    .det-btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
+    .det-btn-main:active { transform: translateY(1px); }
+    .det-btn-main:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
     .det-btn-sec {
-      padding: 8px 13px; border-radius: 12px;
-      background: linear-gradient(180deg, #fffdf8 0%, #f1ddb6 100%);
-      border: 1.8px solid #9c6a38; border-bottom: 3px solid #6e4520;
-      color: #4f2d11; font-size: 12px; font-weight: 900; cursor: pointer;
+      padding: 10px 14px; border-radius: 14px;
+      background: #ffffff; border: 1.5px solid #d4b88c; border-bottom: 3px solid #a88352;
+      color: #4a2d14; font-size: 12.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
     }
+    .det-btn-sec:active { transform: translateY(1px); }
     .det-quiz-choice {
-      padding: 9px 12px; border-radius: 12px; border: 2px solid #b58852;
-      background: #fffdf8; color: #3d220c; font-size: 15px; font-weight: 900;
+      padding: 11px 12px; border-radius: 14px; border: 2px solid #d4b88c;
+      background: #ffffff; color: #2b1808; font-size: 15.5px; font-weight: 900;
       cursor: pointer; text-align: center; transition: transform 0.1s;
+      box-shadow: 0 3px 8px rgba(45,28,12,0.08);
     }
     .det-quiz-choice:active { transform: scale(0.95); }
     .det-quiz-choice.used { opacity: 0.32; pointer-events: none; }
     .det-order-box {
-      min-height: 44px; padding: 8px 10px; border-radius: 12px;
+      min-height: 46px; padding: 8px 10px; border-radius: 14px;
       background: #fffbeb; border: 2px dashed #d97706;
       display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
     }
     .det-order-pill {
-      padding: 5px 11px; border-radius: 10px; background: #d97706; color: #fff;
+      padding: 6px 12px; border-radius: 10px; background: #d97706; color: #fff;
       font-size: 14.5px; font-weight: 900; cursor: pointer;
     }
     .det-spotlight {
-      border-radius: 18px; padding: 14px 12px; text-align: center; position: relative; overflow: hidden;
-      background: radial-gradient(circle at 50% 28%, #fffbeb 0%, #fde68a 58%, #f59e0b 100%);
-      border: 3px solid #78350f; box-shadow: 0 10px 26px rgba(120,53,15,0.28);
+      border-radius: 22px; padding: 14px 12px; text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #d97706; box-shadow: 0 12px 28px rgba(120,53,15,0.2);
     }
     .det-speedlines {
       background:
-        repeating-conic-gradient(from 0deg at 50% 34%, rgba(255,255,255,0.34) 0deg 6deg, rgba(245,158,11,0.0) 6deg 14deg),
-        radial-gradient(circle at 50% 34%, #fffbeb 0%, #fde68a 55%, #f59e0b 100%);
-    }
-    .det-cork {
-      background:
-        radial-gradient(rgba(120, 72, 28, 0.14) 1px, transparent 1px) 0 0 / 12px 12px,
-        radial-gradient(rgba(255, 240, 210, 0.25) 1px, transparent 1px) 6px 6px / 12px 12px,
-        linear-gradient(180deg, #e2c290 0%, #d3ab72 100%);
+        repeating-conic-gradient(from 0deg at 50% 34%, rgba(255,255,255,0.36) 0deg 6deg, rgba(245,158,11,0.0) 6deg 14deg),
+        radial-gradient(circle at 50% 34%, #fffbeb 0%, #fde68a 58%, #f59e0b 100%);
     }
     .det-scene-img {
-      width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px;
-      border: 2.5px solid #6b421c; box-shadow: 0 6px 16px rgba(48,26,8,0.24); display: block;
-    }
-    .det-stage-box {
-      position: relative; width: 100%; height: 176px; border-radius: 16px; overflow: hidden;
-      border: 2.5px solid #5e3718; box-shadow: 0 6px 16px rgba(48,26,8,0.24);
-      background: #fef3c7 center/cover no-repeat;
-      display: flex; align-items: flex-end; justify-content: center;
-    }
-    .det-stage-char {
-      position: relative; z-index: 2; width: 132px; height: 132px; margin-bottom: 6px;
-      border-radius: 22px; border: 3px solid #fffdf8; background: rgba(255,253,248,0.92);
-      box-shadow: 0 8px 20px rgba(40,20,6,0.34); overflow: hidden;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .det-stage-char img { width: 100%; height: 100%; object-fit: cover; }
-    .det-stage-char.anim-shock { animation: detShock 0.45s ease-in-out 2; border-color: #ef4444; }
-    .det-stage-char.anim-shy { animation: detShy 1.8s ease-in-out infinite; border-color: #f59e0b; }
-    .det-stage-char.anim-happy { animation: detBounce 0.9s ease-in-out infinite; border-color: #16a34a; }
-    @keyframes detShock {
-      0%,100% { transform: translateX(0) scale(1); }
-      20% { transform: translateX(-8px) rotate(-4deg) scale(1.06); }
-      50% { transform: translateX(8px) rotate(4deg) scale(1.08); }
-      80% { transform: translateX(-5px) rotate(-2deg) scale(1.04); }
-    }
-    @keyframes detShy {
-      0%,100% { transform: rotate(-2.5deg) translateY(0); }
-      50% { transform: rotate(2.5deg) translateY(3px); }
-    }
-    @keyframes detBounce {
-      0%,100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-7px) scale(1.03); }
-    }
-    .det-fx-badge {
-      position: absolute; z-index: 4; font-weight: 900; pointer-events: none;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.35);
-    }
-    .det-polaroid {
-      position: relative; background: #fffdf8; border: 2px solid #b58852; border-radius: 14px;
-      padding: 8px 8px 10px; box-shadow: 0 5px 12px rgba(56,30,10,0.18);
-    }
-    .det-polaroid-img {
-      width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px;
-      border: 1.5px solid #d8be90; display: block;
-    }
-    .det-pin {
-      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
-      font-size: 16px; filter: drop-shadow(0 2px 2px rgba(0,0,0,0.28)); z-index: 3;
-    }
-    .det-story-box {
-      background: #fffdf8; border: 2.2px solid #8c5a2b; border-radius: 16px;
-      padding: 12px 14px; text-align: left; font-size: 13px; font-weight: 800;
-      color: #3d220c; line-height: 1.65; box-shadow: 0 4px 10px rgba(56,30,10,0.12);
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 18px;
+      border: 2px solid rgba(91, 56, 24, 0.25); box-shadow: 0 10px 24px rgba(36, 20, 6, 0.22); display: block;
     }
     .det-sus-hero {
-      position: relative; width: 100%; border-radius: 16px; overflow: hidden;
-      border: 3px solid #451a03; background: #1c1917;
-      box-shadow: 0 8px 22px rgba(28, 16, 5, 0.38);
+      position: relative; width: 100%; border-radius: 20px; overflow: hidden;
+      border: 2.5px solid #2b1d14; background: #1c1917;
+      box-shadow: 0 12px 28px rgba(20, 12, 4, 0.34);
     }
     .det-sus-hero img {
       width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block;
     }
     .det-sus-hero.anim-shock { animation: detShock 0.45s ease-in-out 2; border-color: #dc2626; }
     .det-sus-hero.anim-shy { animation: detShy 2.2s ease-in-out infinite; border-color: #d97706; }
-    .det-sus-thumb {
-      width: 68px; height: 54px; border-radius: 11px; border: 2px solid #78350f;
-      overflow: hidden; flex-shrink: 0; background: #292524;
-      box-shadow: 0 3px 8px rgba(40,20,6,0.22);
+    @keyframes detShock {
+      0%,100% { transform: translateX(0) scale(1); }
+      20% { transform: translateX(-8px) rotate(-3deg) scale(1.04); }
+      50% { transform: translateX(8px) rotate(3deg) scale(1.06); }
+      80% { transform: translateX(-5px) rotate(-2deg) scale(1.03); }
     }
-    .det-sus-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    @keyframes detShy {
+      0%,100% { transform: rotate(-1.5deg) translateY(0); }
+      50% { transform: rotate(1.5deg) translateY(3px); }
+    }
+    .det-fx-badge {
+      position: absolute; z-index: 4; font-weight: 900; pointer-events: none;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.35);
+    }
     .det-sus-strip {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px;
     }
     .det-sus-mini {
-      border-radius: 10px; overflow: hidden; border: 2px solid #78350f; background: #1c1917;
-      text-align: center;
+      border-radius: 14px; overflow: hidden; border: 2px solid #451a03; background: #1c1917;
+      text-align: center; box-shadow: 0 4px 12px rgba(20,12,4,0.22);
     }
-    .det-sus-mini img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .det-sus-mini img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block; }
     .det-sus-mini-lbl {
-      font-size: 10px; font-weight: 900; color: #fef3c7; background: #451a03; padding: 2px 3px;
+      font-size: 10.5px; font-weight: 900; color: #fef3c7; background: #2b1d14; padding: 3px 4px;
     }
     .det-memo-card {
-      position: relative; background: #fffdf5; border: 2px solid #b58852; border-radius: 14px;
-      padding: 10px 11px; box-shadow: 0 4px 10px rgba(56,30,10,0.14);
+      background: #ffffff; border: 1.5px solid #e4d5be; border-radius: 18px;
+      padding: 12px; box-shadow: 0 5px 14px rgba(45, 28, 12, 0.08);
+    }
+    .det-story-box {
+      background: #ffffff; border: 1.5px solid #e4d5be; border-radius: 18px;
+      padding: 13px 14px; text-align: left; font-size: 13px; font-weight: 800;
+      color: #362110; line-height: 1.65; box-shadow: 0 5px 14px rgba(45, 28, 12, 0.08);
     }
     .det-excuse-box {
-      margin-top: 8px; padding: 9px 10px; border-radius: 13px;
-      background: rgba(255,253,248,0.92); border: 1.8px dashed #b45309; text-align: left;
+      margin-top: 10px; padding: 11px 12px; border-radius: 16px;
+      background: #ffffff; border: 1.5px solid #f59e0b; text-align: left;
+      box-shadow: 0 4px 12px rgba(180,83,9,0.1);
     }
     .tp-clear-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 248px; margin-top: 6px; }
     .tp-clear-btn {
@@ -4762,11 +4781,11 @@
           <button id="btn-det-close" type="button" class="tp-icon-btn" title="とじる">✕</button>
         </div>
         <div id="det-tabs" class="det-tabs">
-          <button type="button" class="det-tab on" data-tab="board">📋 手がかり・ききこみ</button>
-          <button type="button" class="det-tab" data-tab="solve">🕵️ 推理する！</button>
-          <button type="button" class="det-tab" data-tab="files">📁 事件ファイル</button>
+          <button type="button" class="det-tab on" data-tab="board">📋 手がかり</button>
+          <button type="button" class="det-tab" data-tab="solve">🕵️ 推理する</button>
+          <button type="button" class="det-tab" data-tab="files">📁 ファイル</button>
         </div>
-        <div id="det-body" class="det-body det-cork"></div>
+        <div id="det-body" class="det-body"></div>
       </div>
     </div>
 
@@ -36256,6 +36275,12 @@
         joy.vx = nx * mag; joy.vz = ny * mag;
         joyKnob.style.transform = `translate(${(nx * clamped).toFixed(1)}px, ${(ny * clamped).toFixed(1)}px)`;
       });
+      function resetJoy25D() {
+        joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+        look360.active = false; look360.pointerId = null;
+        if (joyBase) { joyBase.classList.add('hidden'); joyBase.classList.remove('dragging'); }
+        if (joyKnob) joyKnob.style.transform = 'translate(0px, 0px)';
+      }
       const stopJoy = (ev) => {
         if (look360.active && ev.pointerId === look360.pointerId) {
           look360.active = false; look360.pointerId = null;
@@ -36288,6 +36313,7 @@
             const hitsRec = raycaster.intersectObject(slideRecordBoardGroup, true);
             if (hitsRec.length > 0) {
               const distRec = Math.hypot(player.x - slideRecBoardX, player.z - slideRecBoardZ);
+              resetJoy25D();
               if (distRec < 11.0) {
                 if (typeof openSlideRecordBoardModal === 'function') openSlideRecordBoardModal(isPlayerBehindSlideRecordBoard());
                 return;
@@ -36303,10 +36329,13 @@
             if (hitsSl.length > 0) {
               const distSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
               if (distSl < 9.5) {
+                resetJoy25D();
                 triggerMountainSlideWithQuiz();
                 return;
               } else {
+                resetJoy25D();
                 show25DToast('🛝 頂上のすべり台ゲートに もう少し近づいてタップしよう！');
+                return;
               }
             }
           }
@@ -36376,8 +36405,35 @@
                   }
                   return;
                 } else {
+                  resetJoy25D();
                   show25DToast('🔍 もう少し近づいて タップしてみよう！');
+                  return;
                 }
+              }
+            }
+          }
+          // Direct tap on Detective companion (💬 badge or companion model)!
+          if (typeof companions !== 'undefined' && Array.isArray(companions) && player.mode === 'walk') {
+            for (let ci = 0; ci < companions.length; ci++) {
+              const comp = companions[ci];
+              if (!comp || !comp.unlocked || comp.isHiding) continue;
+              const detInfoTap = getDetectiveSlotForCompanion(comp);
+              if (detInfoTap.slot < 0 || detInfoTap.interviewed) continue;
+              const targets = [];
+              if (comp.detBadge && comp.detBadge.visible) targets.push(comp.detBadge);
+              if (comp.obj && comp.obj.group) targets.push(comp.obj.group);
+              if (!targets.length) continue;
+              const hitsC = raycaster.intersectObjects(targets, true);
+              if (hitsC.length > 0) {
+                const distC = Math.hypot(player.x - comp.x, player.z - comp.z);
+                resetJoy25D();
+                if (distC < 9.2) {
+                  playChime([523, 659, 784]);
+                  if (typeof openDetectiveInterviewModal === 'function') openDetectiveInterviewModal(detInfoTap.slot);
+                } else {
+                  show25DToast('💬 もう少し近づいて タップしてみよう！');
+                }
+                return;
               }
             }
           }
@@ -39598,6 +39654,30 @@
           }
         }
 
+        // High-priority active Detective Event targets (💬 uninterviewed companion even if strolling, and 🥞/🔍 nodes)!
+        if (player.mode === 'walk' && !bestTarget && !tagGame.active && !hideGame.active && isDetectiveEventEnabled()) {
+          if (typeof companions !== 'undefined' && Array.isArray(companions)) {
+            let nearDetComp = null, nearDetD = 4.9;
+            companions.forEach((c) => {
+              if (!c || !c.unlocked || c.isHiding) return;
+              const info = getDetectiveSlotForCompanion(c);
+              if (info.slot < 0 || info.interviewed) return;
+              const d = Math.hypot(player.x - c.x, player.z - c.z);
+              if (d < nearDetD) { nearDetD = d; nearDetComp = c; }
+            });
+            if (nearDetComp) bestTarget = { kind: 'buddy', item: nearDetComp };
+          }
+          if (!bestTarget && Array.isArray(DETECTIVE_NODES_25D)) {
+            for (let di = 0; di < DETECTIVE_NODES_25D.length; di++) {
+              const dn = DETECTIVE_NODES_25D[di];
+              if (!dn || !dn.mesh || !dn.mesh.visible) continue;
+              if (Math.hypot(player.x - dn.x, player.z - dn.z) < 5.0) {
+                bestTarget = { kind: dn.kind, item: dn };
+                break;
+              }
+            }
+          }
+        }
         // Treehouse Rope Ladder & Campfire Hill Hammock contextual buttons!
         if (player.mode === 'balcony') {
           bestTarget = { kind: 'ladder' };
@@ -39671,16 +39751,6 @@
           }
         }
 
-        if (!bestTarget && player.mode === 'walk' && Array.isArray(DETECTIVE_NODES_25D)) {
-          for (let di = 0; di < DETECTIVE_NODES_25D.length; di++) {
-            const dn = DETECTIVE_NODES_25D[di];
-            if (!dn || !dn.mesh.visible) continue;
-            if (Math.hypot(player.x - dn.x, player.z - dn.z) < 4.8) {
-              bestTarget = { kind: dn.kind, item: dn };
-              break;
-            }
-          }
-        }
         if (!bestTarget && player.mode === 'walk') {
           const dMh = Math.hypot(player.x - mhSpotX, player.z - mhSpotZ);
           const dSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
@@ -40554,6 +40624,7 @@
       syncAllFromState();
       return {
         resume() {
+          resetJoy25D();
           applyRealTimeOfDay(true);
           syncAllFromState();
           resize25D();
@@ -40564,6 +40635,7 @@
           }
         },
         pause() {
+          resetJoy25D();
           isRunning25D = false;
           abortMountainSlide(true);
           lastFrameMs25D = 0;
@@ -40722,14 +40794,20 @@
 
 
       // =====================================================================
-      // Cloud Island English Detective Mystery Event (v66 Gap-Comedy Edition)
+      // Cloud Island English Detective Mystery Event (v70 Sleek Illustrated UI)
       // =====================================================================
       const DET_IMG = {
         introPlate:    './assets/images/detective/intro_plate.jpg',
+        introShadow:   './assets/images/detective/intro_shadow.jpg',
         endingPancake: './assets/images/detective/ending_pancake.jpg',
+        detectiveThink:'./assets/images/detective/detective_think.jpg',
+        detectivePoint:'./assets/images/detective/detective_point.jpg',
         susPanda:      './assets/images/detective/sus_panda.jpg',
         susElephant:   './assets/images/detective/sus_elephant.jpg',
         susTiger:      './assets/images/detective/sus_tiger.jpg',
+        shockPanda:    './assets/images/detective/shock_panda.jpg',
+        shockElephant: './assets/images/detective/shock_elephant.jpg',
+        shockTiger:    './assets/images/detective/shock_tiger.jpg',
         sorryPanda:    './assets/images/detective/sorry_panda.jpg',
         sorryElephant: './assets/images/detective/sorry_elephant.jpg',
         sorryTiger:    './assets/images/detective/sorry_tiger.jpg'
@@ -40742,8 +40820,10 @@
           dexName: 'ジャイアントパンダ',
           enName: 'Panda',
           susImg: DET_IMG.susPanda,
+          shockImg: DET_IMG.shockPanda,
           sorryImg: DET_IMG.sorryPanda,
           susTag: '🎵 口笛＆うしろ手',
+          honeySpot: 'ほっぺ',
           susCaption: 'あれっ！？ いつもはフワフワかわいいパンダが、急に口笛をふいて目をそらしてる……怪しすぎる！！',
           innocentReason: '後ろに隠していたのは、おやつ用の「だいすきな竹」だっただけ！'
         },
@@ -40753,8 +40833,10 @@
           dexName: 'アジアゾウ',
           enName: 'Elephant',
           susImg: DET_IMG.susElephant,
+          shockImg: DET_IMG.shockElephant,
           sorryImg: DET_IMG.sorryElephant,
           susTag: '🐘 鼻で口かくし＆冷や汗',
+          honeySpot: '鼻の先',
           susCaption: 'ええっ！？ いつもはやさしいゾウが、長い鼻で口元をかくしてキョロキョロ……なんでそんな怪しいの！？',
           innocentReason: '朝ごはんのリンゴの皮が歯にはさまって、恥ずかしかっただけ！'
         },
@@ -40764,17 +40846,19 @@
           dexName: 'ベンガルトラ',
           enName: 'Tiger',
           susImg: DET_IMG.susTiger,
+          shockImg: DET_IMG.shockTiger,
           sorryImg: DET_IMG.sorryTiger,
           susTag: '🕶️ 謎の黒サングラス',
+          honeySpot: 'ほっぺ',
           susCaption: 'ちょっと待って！？ なんで急にデカい黒サングラスかけてるの！？ しかも冷や汗かいてるし怪しさMAX！！',
           innocentReason: 'カッコいい名探偵のマネをして、サングラスをかけたかっただけ！'
         }
       ];
 
       const DET_LOCATIONS = [
-        { id: 'pond',     nameJa: '💧 雲の泉',   enPlace: 'the pond',     icon: '💧', nearHint: 'by the water',    seenExtra: 'I saw a big fish!',       glossSeen: [['pond', 'いけ']] },
-        { id: 'windmill', nameJa: '🌬️ ふうしゃ', enPlace: 'the windmill', icon: '🌬️', nearHint: 'by the windmill', seenExtra: 'It was very windy!',      glossSeen: [['windmill', 'ふうしゃ'], ['windy', '風がつよい']] },
-        { id: 'beach',    nameJa: '🏖️ 南の海辺', enPlace: 'the beach',    icon: '🏖️', nearHint: 'on the sand',     seenExtra: 'I found a pretty shell!', glossSeen: [['beach', 'うみべ'], ['shell', 'かいがら']] }
+        { id: 'pond',     nameJa: '💧 雲の泉',   dirHint: '東のいけ',     enPlace: 'the pond',     icon: '💧', nearHint: 'by the water',    seenExtra: 'I saw a big fish!',       glossSeen: [['pond', 'いけ']] },
+        { id: 'windmill', nameJa: '🌬️ ふうしゃ', dirHint: '北の丘',       enPlace: 'the windmill', icon: '🌬️', nearHint: 'by the windmill', seenExtra: 'It was very windy!',      glossSeen: [['windmill', 'ふうしゃ'], ['windy', '風がつよい']] },
+        { id: 'beach',    nameJa: '🏖️ 南の海辺', dirHint: '南のさんばし', enPlace: 'the beach',    icon: '🏖️', nearHint: 'on the sand',     seenExtra: 'I found a pretty shell!', glossSeen: [['beach', 'うみべ'], ['shell', 'かいがら']] }
       ];
 
       const DET_QUIZZES = [
@@ -40810,9 +40894,10 @@
 
       let detUi = {
         tab: 'board', introStep: -1, freshClueIdx: -1,
-        activeQuizSlot: -1, quizAnswered: false, orderPicked: [], quizMsg: '', quizErr: false,
+        activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false,
         pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1
       };
+      let detLastViewKey = '';
 
       function detSpeak(txt) {
         if (typeof speakEnglish === 'function') { speakEnglish(txt); return; }
@@ -40854,6 +40939,12 @@
         return DET_CAST_CASE1.map((c) => ({ ...c }));
       }
 
+      function detResolveSuspect(savedSus, idx) {
+        const base = DET_CAST_CASE1[idx] || DET_CAST_CASE1[0];
+        if (!savedSus) return { ...base };
+        return { ...base, ...savedSus, susImg: base.susImg, shockImg: base.shockImg, sorryImg: base.sorryImg };
+      }
+
       function detIsSuspectOnIsland(sus) {
         if (!sus) return false;
         const comps = (typeof getFarmCompanionsList === 'function') ? getFarmCompanionsList() : [];
@@ -40866,16 +40957,18 @@
           fs.detective25d = { case1: null, solvedCases: [] };
         }
         let c1 = fs.detective25d.case1;
-        const needsV66Cast = !c1 || !Array.isArray(c1.suspects) || c1.suspects.length < 3 ||
-          c1.suspects.some((s) => !s || !s.susImg || !s.sorryImg || !s.enName);
-        if (forceReset || needsV66Cast || c1.culpritSlot < 0 || c1.culpritSlot > 2) {
-          const suspects = detBuildFixedCast();
+        const needsCast = !c1 || !Array.isArray(c1.suspects) || c1.suspects.length < 3 ||
+          c1.suspects.some((s) => !s || !s.enName);
+        if (forceReset || needsCast || c1.culpritSlot < 0 || c1.culpritSlot > 2) {
+          const suspects = DET_CAST_CASE1.map((c) => ({ id: c.id, name: c.name, dexName: c.dexName, enName: c.enName }));
           const locOrder = (c1 && !forceReset && Array.isArray(c1.locOrder) && c1.locOrder.length === 3)
             ? c1.locOrder.slice(0, 3)
             : [0, 1, 2].sort(() => Math.random() - 0.5);
-          const culpritSlot = (c1 && !forceReset && typeof c1.culpritSlot === 'number' && c1.culpritSlot >= 0 && c1.culpritSlot <= 2)
-            ? c1.culpritSlot
-            : Math.floor(Math.random() * 3);
+          const prevCulprit = (c1 && typeof c1.culpritSlot === 'number' && c1.culpritSlot >= 0 && c1.culpritSlot <= 2) ? c1.culpritSlot : -1;
+          const culpritCandidates = (forceReset && prevCulprit >= 0) ? [0, 1, 2].filter((i) => i !== prevCulprit) : [0, 1, 2];
+          const culpritSlot = (!forceReset && prevCulprit >= 0)
+            ? prevCulprit
+            : culpritCandidates[Math.floor(Math.random() * culpritCandidates.length)];
           c1 = {
             started: forceReset ? true : Boolean(c1 && c1.started),
             solved: forceReset ? false : Boolean(c1 && c1.solved),
@@ -40887,6 +40980,10 @@
             marks: forceReset ? [0, 0, 0] : ((c1 && Array.isArray(c1.marks)) ? c1.marks : [0, 0, 0])
           };
           fs.detective25d.case1 = c1;
+          saveState();
+        } else if (c1.suspects.some((s) => s && s.susImg && s.susImg.length > 200)) {
+          // Keep localStorage lean: never store base64 blobs in localStorage!
+          c1.suspects = DET_CAST_CASE1.map((c) => ({ id: c.id, name: c.name, dexName: c.dexName, enName: c.enName }));
           saveState();
         }
         return c1;
@@ -40912,14 +41009,14 @@
       function detGetClueData(c1, clueLocIdx) {
         const loc = DET_LOCATIONS[clueLocIdx] || DET_LOCATIONS[0];
         const suspectSlot = c1.locOrder.indexOf(clueLocIdx);
-        const sus = c1.suspects[suspectSlot] || DET_CAST_CASE1[0];
+        const sus = detResolveSuspect(c1.suspects[suspectSlot], suspectSlot);
         const enName = sus.enName || sus.name;
         const isCulpritLoc = (suspectSlot === c1.culpritSlot);
         if (isCulpritLoc) {
           return {
             loc,
             isSmokingGun: true,
-            title: `${loc.nameJa} の手がかりメモ`,
+            title: `${loc.nameJa} の手がかり`,
             en: `Nobody came to ${loc.enPlace} today! There are NO footprints at all.`,
             gloss: [['nobody', 'だれも〜ない'], ['came', '来た'], ['footprints', 'あしあと']]
           };
@@ -40928,7 +41025,7 @@
           return {
             loc,
             isSmokingGun: false,
-            title: `${loc.nameJa} の手がかりメモ`,
+            title: `${loc.nameJa} の手がかり`,
             en: `${enName} was really here today! I saw ${enName} ${loc.nearHint}.`,
             gloss: [['really', 'ほんとうに'], ['saw', '見た']]
           };
@@ -40936,10 +41033,28 @@
         return {
           loc,
           isSmokingGun: false,
-          title: `${loc.nameJa} の手がかりメモ`,
+          title: `${loc.nameJa} の手がかり`,
           en: `${enName} was here! ${enName} dropped a green clover here.`,
           gloss: [['dropped', '落とした'], ['clover', 'クローバー']]
         };
+      }
+
+      function detGetDetectiveName() {
+        const raw = (typeof appState !== 'undefined' && appState && appState.childName) ? String(appState.childName).trim() : '';
+        return raw || 'キミ';
+      }
+
+      function detFormatClueEn(cd) {
+        if (!cd || !cd.en) return '';
+        let s = String(cd.en);
+        if (cd.isSmokingGun) {
+          s = s.replace(/Nobody came/g, '<mark class="det-key-hl">Nobody came</mark>');
+          s = s.replace(/NO footprints/g, '<mark class="det-key-hl">NO footprints</mark>');
+        } else {
+          s = s.replace(/was really here/g, '<mark class="det-ok-hl">was really here</mark>');
+          s = s.replace(/was here/g, '<mark class="det-ok-hl">was here</mark>');
+        }
+        return s;
       }
 
       function detGlossHtml(glossList) {
@@ -40950,6 +41065,7 @@
       function closeDetectiveModal() {
         const m = $('modal-detective');
         if (m) m.classList.add('hidden');
+        detLastViewKey = '';
         if (window.Farm25D && $('modal-world-farm') && !$('modal-world-farm').classList.contains('hidden') && $('farm-panel-field') && !$('farm-panel-field').classList.contains('hidden')) {
           if (window.Farm25D.syncFromState) window.Farm25D.syncFromState();
           window.Farm25D.resume();
@@ -40962,15 +41078,15 @@
         if (!modal) return;
         if (window.Farm25D) window.Farm25D.pause();
         const c1 = ensureDetectiveCase1(false);
+        detLastViewKey = '';
         if (mode === 'intro' && !c1.started) {
-          c1.started = true;
-          saveState();
-          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1 };
+          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1 };
         } else {
           detUi.introStep = -1;
           detUi.freshClueIdx = -1;
           detUi.activeQuizSlot = -1;
           detUi.quizAnswered = false;
+          detUi.quizFromIsland = false;
           detUi.revealStep = -1;
           detUi.quizMsg = '';
           detUi.solveMsg = '';
@@ -40990,9 +41106,10 @@
         if (window.Farm25D) window.Farm25D.pause();
         const c1 = ensureDetectiveCase1(false);
         if (!c1.started) { c1.started = true; saveState(); }
+        detLastViewKey = '';
         detUi = {
           tab: 'board', introStep: -1, freshClueIdx: -1,
-          activeQuizSlot: slotIdx, quizAnswered: Boolean(c1.interviews[slotIdx]),
+          activeQuizSlot: slotIdx, quizAnswered: Boolean(c1.interviews[slotIdx]), quizFromIsland: true,
           orderPicked: [], quizMsg: '', quizErr: false,
           pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1
         };
@@ -41015,9 +41132,11 @@
           c1.clues[clueIdx] = true;
           saveState();
         }
+        detLastViewKey = '';
         detUi.tab = 'board';
         detUi.introStep = -1;
         detUi.activeQuizSlot = -1;
+        detUi.quizFromIsland = false;
         detUi.revealStep = -1;
         detUi.freshClueIdx = clueIdx;
         modal.classList.remove('hidden');
@@ -41032,10 +41151,21 @@
         if (!body) return;
         const fs = getFarmState();
         const c1 = ensureDetectiveCase1(false);
+        const detName = detGetDetectiveName();
+        const cast = [0, 1, 2].map((i) => detResolveSuspect(c1.suspects[i], i));
         const clueN = c1.clues.filter(Boolean).length;
         const intN = c1.interviews.filter(Boolean).length;
         const allReady = (clueN === 3 && intN === 3);
         const inScene = detUi.introStep >= 0 || detUi.freshClueIdx >= 0 || detUi.activeQuizSlot >= 0 || detUi.revealStep >= 0;
+        const viewKey = detUi.introStep >= 0 ? ('intro:' + detUi.introStep)
+          : detUi.freshClueIdx >= 0 ? ('clue:' + detUi.freshClueIdx)
+          : detUi.activeQuizSlot >= 0 ? ('quiz:' + detUi.activeQuizSlot + ':' + (detUi.quizAnswered ? 1 : 0))
+          : detUi.revealStep >= 0 ? ('reveal:' + detUi.revealStep)
+          : ('tab:' + detUi.tab);
+        if (viewKey !== detLastViewKey) {
+          body.scrollTop = 0;
+          detLastViewKey = viewKey;
+        }
 
         document.querySelectorAll('#det-tabs .det-tab').forEach((btn) => {
           const t = btn.dataset.tab;
@@ -41060,90 +41190,104 @@
             },
             {
               tag: 'なぜか3匹とも怪しすぎる！（3 / 3）',
-              txt: 'いつもはフワフワかわいい <b>パンダ・ゾウ・トラ</b> なのに……きょうに限って <b>3匹とも、いかにも怪しい顔してる！？</b><br/>島にいる仲間へ聞き込みして、<b>3か所（💧雲の泉・🌬️ふうしゃ・🏖️南の海辺）</b> の手がかりとつき合わせよう！',
-              btn: '🔍 島を歩きまわる！',
+              txt: `いつもはフワフワかわいい <b>パンダ・ゾウ・トラ</b> なのに……きょうに限って <b>3匹とも、いかにも怪しい顔してる！？</b><br/><b>名探偵 ${detName}</b> の出番だ！仲間に聞き込みして、<b>島の3か所（💧雲の泉・🌬️ふうしゃ・🏖️南の海辺）</b> の手がかりとつき合わせよう！`,
+              btn: `🔍 名探偵 ${detName}、しゅつどう！`,
               showStrip: true
             }
           ];
           const p = pages[Math.min(detUi.introStep, pages.length - 1)];
-          const stripHtml = p.showStrip ? `
-            <div class="det-sus-strip">
-              ${c1.suspects.map((s) => `
-                <div class="det-sus-mini">
-                  <img src="${s.susImg}" alt="${s.name}"/>
-                  <div class="det-sus-mini-lbl">${s.name}</div>
-                </div>`).join('')}
+          const visualHtml = p.showStrip ? `
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="det-kid-bar">
+                <img src="${DET_IMG.detectiveThink}" class="det-kid-ava" alt="名探偵 ${detName}"/>
+                <div style="min-width:0;">
+                  <div style="font-size:11px; font-weight:900; color:#b45309;">🔍 名探偵 ${detName}</div>
+                  <div style="font-size:13px; font-weight:900; color:#362110;">「よし！ぼくがウソを見ぬくぞ！」</div>
+                </div>
+              </div>
+              <div style="text-align:center;">
+                <span class="det-pill-glass" style="display:inline-block;">🔦 ${p.tag}</span>
+              </div>
+              <div class="det-sus-strip">
+                ${cast.map((s) => `
+                  <div class="det-sus-mini">
+                    <img src="${s.susImg}" alt="${s.name}"/>
+                    <div class="det-sus-mini-lbl">${s.name}</div>
+                  </div>`).join('')}
+              </div>
             </div>` : `
             <div style="position:relative;">
-              <img src="${DET_IMG.introPlate}" class="det-scene-img" alt="空っぽのお皿"/>
-              <span style="position:absolute; top:8px; left:8px; padding:3px 10px; border-radius:999px; background:rgba(69,26,3,0.86); color:#fef3c7; font-size:10.5px; font-weight:900;">${p.tag}</span>
+              <img src="${detUi.introStep === 1 ? DET_IMG.introShadow : DET_IMG.introPlate}" class="det-scene-img" alt="${detUi.introStep === 1 ? '夜中のこっそりシルエット' : '空っぽのお皿'}"/>
+              <span class="det-pill-glass" style="position:absolute; top:10px; left:10px;">${p.tag}</span>
             </div>`;
           body.innerHTML = `
-            <div style="display:flex; flex-direction:column; gap:10px;">
-              ${p.showStrip ? `<div style="text-align:center;"><span style="display:inline-block; padding:3px 12px; border-radius:999px; background:#451a03; color:#fde68a; font-size:11px; font-weight:900;">🔦 ${p.tag}</span>${stripHtml}</div>` : stripHtml}
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              ${visualHtml}
               <div class="det-story-box">${p.txt}</div>
               <button id="btn-det-intro-next" type="button" class="det-btn-main">${p.btn}</button>
             </div>`;
           if ($('btn-det-intro-next')) $('btn-det-intro-next').onclick = () => {
             detTone(detUi.introStep === 2 ? 'ok' : 'tick');
             if (detUi.introStep < 2) { detUi.introStep += 1; detRenderModal(); }
-            else { detUi.introStep = -1; closeDetectiveModal(); }
+            else {
+              if (!c1.started) { c1.started = true; saveState(); }
+              detUi.introStep = -1;
+              closeDetectiveModal();
+            }
           };
           return;
         }
 
-        // 1. Field Clue Memo Discovery Popup (Crisp Detective Memo, No Boring Landscape Photos!)
+        // 1. Field Clue Memo Discovery Popup
         if (detUi.freshClueIdx >= 0) {
           const cd = detGetClueData(c1, detUi.freshClueIdx);
           body.innerHTML = `
-            <div class="det-memo-card" style="text-align:center; padding:16px 13px;">
-              <span class="det-pin">📌</span>
-              <div style="display:inline-block; margin:4px 0 8px; padding:3px 12px; border-radius:999px; background:#7c3aed; color:#fff; font-size:11px; font-weight:900;">📝 現場の手がかりゲット！（${clueN} / 3）</div>
-              <div style="font-size:40px; line-height:1.1; margin:2px 0;">${cd.loc.icon}</div>
-              <div style="font-size:15px; font-weight:900; color:#451a03; margin-top:4px;">${cd.title}</div>
-              <div class="det-en-box" style="text-align:left; margin-top:10px;">
-                <span class="det-en-txt">${cd.en}</span>
-                <button type="button" class="det-spk-btn" id="btn-det-fresh-spk">🔊</button>
+            <div class="det-memo-card" style="text-align:center; padding:18px 14px;">
+              <span class="det-pill-glass det-pill-todo" style="display:inline-block;">📝 現場の手がかりゲット！（${clueN} / 3）</span>
+              <div style="font-size:44px; line-height:1.15; margin:8px 0 4px;">${cd.loc.icon}</div>
+              <div style="font-size:15.5px; font-weight:900; color:#362110;">${cd.title}</div>
+              <div class="det-en-box tap-spk" id="box-det-fresh-spk" style="text-align:left; margin-top:12px;">
+                <span class="det-en-txt">${detFormatClueEn(cd)}</span>
+                <button type="button" class="det-spk-btn" id="btn-det-fresh-spk" tabindex="-1">🔊</button>
               </div>
-              ${detGlossHtml(cd.gloss)}
-              <div style="display:flex; gap:8px; margin-top:12px;">
-                <button id="btn-det-fresh-board" type="button" class="det-btn-sec" style="flex:1;">📋 手帳を見る</button>
-                <button id="btn-det-fresh-map" type="button" class="det-btn-main" style="flex:1; padding:9px;">🏝️ 島にもどる</button>
+              <div style="margin-top:8px;">${detGlossHtml(cd.gloss)}</div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+                <button id="btn-det-fresh-board" type="button" class="det-btn-sec">📋 手帳を見る</button>
+                <button id="btn-det-fresh-map" type="button" class="det-btn-main" style="padding:10px;">🏝️ 島にもどる</button>
               </div>
             </div>`;
-          if ($('btn-det-fresh-spk')) $('btn-det-fresh-spk').onclick = () => detSpeak(cd.en);
+          if ($('box-det-fresh-spk')) $('box-det-fresh-spk').onclick = () => detSpeak(cd.en);
           if ($('btn-det-fresh-board')) $('btn-det-fresh-board').onclick = () => { detTone('tick'); detUi.freshClueIdx = -1; detRenderModal(); };
           if ($('btn-det-fresh-map')) $('btn-det-fresh-map').onclick = () => { detTone('tick'); detUi.freshClueIdx = -1; closeDetectiveModal(); };
           return;
         }
 
-        // 2. Spotlight Interrogation Room Scene (Full-Width Suspicious Character Illustration!)
+        // 2. Spotlight Interrogation Room Scene (Large Full-Width Suspicious Illustration!)
         if (detUi.activeQuizSlot >= 0) {
           const slot = detUi.activeQuizSlot;
-          const sus = c1.suspects[slot];
+          const sus = cast[slot];
           const q = DET_QUIZZES[slot];
           if (detUi.quizAnswered) {
             const tm = detGetTestimony(c1, slot);
             body.innerHTML = `
               <div class="det-sus-hero">
                 <img src="${sus.susImg}" alt="${sus.name}"/>
-                <span class="det-fx-badge" style="top:8px; left:10px; background:rgba(28,25,23,0.84); color:#fde68a; padding:3px 10px; border-radius:999px; font-size:11px;">🔦 ${sus.name}（${sus.enName}）</span>
-                <span class="det-fx-badge" style="top:8px; right:10px; background:#15803d; color:#fff; padding:3px 10px; border-radius:999px; font-size:11px;">💬 ききこみOK!</span>
+                <span class="det-fx-badge det-pill-glass" style="top:10px; left:10px;">🔦 ${sus.name}（${sus.enName}）</span>
+                <span class="det-fx-badge det-pill-glass det-pill-ok" style="top:10px; right:10px;">💬 ききこみOK!</span>
               </div>
               <div class="det-story-box">
-                <div style="font-size:11.5px; font-weight:900; color:#b45309; margin-bottom:4px;">${sus.susTag} でこたえたよ……</div>
-                <div class="det-en-box" style="margin-top:4px;">
+                <div style="font-size:12px; font-weight:900; color:#b45309; margin-bottom:6px;">${sus.susTag} でこたえたよ……</div>
+                <div class="det-en-box tap-spk" id="box-det-ans-spk">
                   <span class="det-en-txt">"${tm.en}"</span>
-                  <button type="button" class="det-spk-btn" id="btn-det-ans-spk">🔊</button>
+                  <button type="button" class="det-spk-btn" id="btn-det-ans-spk" tabindex="-1">🔊</button>
                 </div>
-                ${detGlossHtml(tm.gloss)}
-                <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:8px;">たんてい手帳に 怪しい顔ごときろくしたよ！</div>
+                <div style="margin-top:8px;">${detGlossHtml(tm.gloss)}</div>
               </div>
-              <div style="display:flex; gap:8px;">
-                <button id="btn-det-ans-board" type="button" class="det-btn-sec" style="flex:1;">📋 手帳を見る</button>
-                <button id="btn-det-ans-map" type="button" class="det-btn-main" style="flex:1; padding:9px;">🏝️ 島にもどる</button>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <button id="btn-det-ans-board" type="button" class="det-btn-sec">📋 手帳を見る</button>
+                <button id="btn-det-ans-map" type="button" class="det-btn-main" style="padding:10px;">🏝️ 島にもどる</button>
               </div>`;
-            if ($('btn-det-ans-spk')) $('btn-det-ans-spk').onclick = () => detSpeak(tm.en);
+            if ($('box-det-ans-spk')) $('box-det-ans-spk').onclick = () => detSpeak(tm.en);
             if ($('btn-det-ans-board')) $('btn-det-ans-board').onclick = () => { detTone('tick'); detUi.activeQuizSlot = -1; detUi.quizAnswered = false; detRenderModal(); };
             if ($('btn-det-ans-map')) $('btn-det-ans-map').onclick = () => { detTone('tick'); detUi.activeQuizSlot = -1; detUi.quizAnswered = false; closeDetectiveModal(); };
             return;
@@ -41158,14 +41302,14 @@
             qContent = `
               <div class="det-order-box" id="det-order-box">${pickedHtml}</div>
               <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px;" id="det-order-bank">${bankHtml}</div>
-              <div style="display:flex; gap:8px; margin-top:8px;">
+              <div style="display:flex; gap:8px; margin-top:10px;">
                 <button id="btn-det-order-clear" type="button" class="det-btn-sec" style="flex:1;">↩️ やりなおす</button>
-                <button id="btn-det-order-check" type="button" class="det-btn-main" style="flex:2; padding:9px;" ${detUi.orderPicked.length < q.tokens.length ? 'disabled' : ''}>💬 きいてみる！</button>
+                <button id="btn-det-order-check" type="button" class="det-btn-main" style="flex:2; padding:10px;" ${detUi.orderPicked.length < q.tokens.length ? 'disabled' : ''}>💬 きいてみる！</button>
               </div>`;
           } else {
             const choicesHtml = q.choices.map((ch) => `<button type="button" class="det-quiz-choice" data-fill="${ch}">${ch}</button>`).join('');
             qContent = `
-              <div class="det-en-box" style="justify-content:center; font-size:16px; font-weight:900; color:#3d220c;">
+              <div class="det-en-box" style="justify-content:center; font-size:16px; font-weight:900; color:#2b1808;">
                 <span>${q.before} <span style="display:inline-block;min-width:52px;border-bottom:3px solid #d97706;color:#d97706;text-align:center;">( ? )</span> ${q.after}</span>
               </div>
               <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px;" id="det-fill-bank">${choicesHtml}</div>`;
@@ -41173,19 +41317,25 @@
           body.innerHTML = `
             <div class="det-sus-hero">
               <img src="${sus.susImg}" alt="${sus.name}"/>
-              <span class="det-fx-badge" style="top:8px; left:10px; background:rgba(28,25,23,0.86); color:#fde68a; padding:3px 10px; border-radius:999px; font-size:11px;">🔦 ${sus.name}（${sus.enName}）</span>
-              <span class="det-fx-badge" style="top:8px; right:10px; background:#7c3aed; color:#fff; padding:3px 10px; border-radius:999px; font-size:10px;">${q.level}</span>
+              <span class="det-fx-badge det-pill-glass" style="top:10px; left:10px;">🔦 ${sus.name}（${sus.enName}）</span>
+              <span class="det-fx-badge det-pill-glass det-pill-todo" style="top:10px; right:10px;">${q.level}</span>
             </div>
-            <div style="padding:7px 10px; border-radius:12px; background:#fef3c7; border:1.5px solid #d97706; font-size:11.8px; font-weight:900; color:#5b3818; line-height:1.45;">
+            <div style="padding:9px 12px; border-radius:14px; background:#fef3c7; border:1.5px solid #f59e0b; font-size:12px; font-weight:900; color:#5b3818; line-height:1.5;">
               ${sus.susCaption}
             </div>
             <div class="det-story-box">
-              <div style="font-size:12.5px; font-weight:900; color:#5b3818; margin-bottom:8px;">${q.jpPrompt}</div>
+              <div style="font-size:13px; font-weight:900; color:#4a2d14; margin-bottom:8px;">${q.jpPrompt}</div>
               ${qContent}
-              ${detUi.quizMsg ? `<div style="margin-top:8px; padding:8px 10px; border-radius:12px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:11.5px; font-weight:800; line-height:1.5;">${detUi.quizMsg}</div>` : ''}
+              ${detUi.quizMsg ? `<div style="margin-top:9px; padding:9px 11px; border-radius:12px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:12px; font-weight:800; line-height:1.5;">${detUi.quizMsg}</div>` : ''}
             </div>
-            <button id="btn-det-quiz-back" type="button" class="det-btn-sec" style="width:100%;">← もどる</button>`;
-          if ($('btn-det-quiz-back')) $('btn-det-quiz-back').onclick = () => { detTone('tick'); detUi.activeQuizSlot = -1; detUi.quizMsg = ''; closeDetectiveModal(); };
+            <button id="btn-det-quiz-back" type="button" class="det-btn-sec" style="width:100%;">${detUi.quizFromIsland ? '🏝️ 島にもどる' : '← 手帳にもどる'}</button>`;
+          if ($('btn-det-quiz-back')) $('btn-det-quiz-back').onclick = () => {
+            detTone('tick');
+            const fromIsl = detUi.quizFromIsland;
+            detUi.activeQuizSlot = -1; detUi.quizMsg = ''; detUi.quizFromIsland = false;
+            if (fromIsl) closeDetectiveModal();
+            else detRenderModal();
+          };
           const onQuizRight = () => {
             detTone('ok');
             c1.interviews[slot] = true;
@@ -41217,64 +41367,88 @@
           return;
         }
 
-        // 3. 3-Step Gap-Comedy Climax (Shocked Suspect -> Lie Clash + Innocent Excuses -> Adorable Teary Apology & Pancakes!)
+        // 3. 4-Step Kid-Detective Gap-Comedy Climax
         if (detUi.revealStep >= 0) {
-          const cul = c1.suspects[c1.culpritSlot];
+          const cul = cast[c1.culpritSlot];
           const culLocIdx = c1.locOrder[c1.culpritSlot];
           const culTest = detGetTestimony(c1, c1.culpritSlot);
           const culClue = detGetClueData(c1, culLocIdx);
-          const innocents = c1.suspects.filter((_, i) => i !== c1.culpritSlot);
+          const innocents = cast.filter((_, i) => i !== c1.culpritSlot);
 
           if (detUi.revealStep === 0) {
-            const shockEn = `W-what?! Me?! No way!!`;
+            const pointEn = `Aha! It was you, ${cul.enName}!`;
             body.innerHTML = `
               <div class="det-spotlight det-speedlines">
-                <div style="display:inline-block; padding:3px 12px; border-radius:999px; background:#dc2626; color:#fff; font-size:11.5px; font-weight:900;">⚡ ズバリ！</div>
-                <div style="font-size:19px; font-weight:900; color:#451a03; margin:6px 0 8px;">こっそり食べたのは「${cul.name}」だ!!</div>
+                <span style="display:inline-block; padding:3px 14px; border-radius:999px; background:#dc2626; color:#fff; font-size:12px; font-weight:900;">⚡ 名探偵 ${detName} のズバリ推理！</span>
+                <div style="font-size:18.5px; font-weight:900; color:#451a03; margin:6px 0 10px;">「こっそり食べたのは『${cul.name}』だ!!」</div>
                 <div class="det-sus-hero anim-shock">
-                  <img src="${cul.susImg}" alt="${cul.name}"/>
-                  <span class="det-fx-badge" style="top:10px; left:10px; font-size:19px; color:#dc2626; background:#fff; padding:2px 10px; border-radius:12px; border:2.5px solid #dc2626;">⚡ ギクッ!!</span>
-                  <span class="det-fx-badge" style="top:12px; right:14px; font-size:28px;">💦</span>
+                  <img src="${DET_IMG.detectivePoint}" alt="名探偵 ${detName}"/>
+                  <span class="det-fx-badge det-pill-glass" style="top:10px; left:10px;">🔍 名探偵 ${detName}</span>
                 </div>
-                <div class="det-en-box" style="text-align:left; background:#fffdf8; margin-top:10px;">
+                <div class="det-en-box tap-spk" id="box-det-r0-point-spk" style="text-align:left; background:#fff; margin-top:11px;">
                   <div>
-                    <div style="font-size:11px; font-weight:900; color:#dc2626;">💦 ${cul.name}（${cul.enName}）</div>
-                    <div class="det-en-txt">"${shockEn}"</div>
+                    <div style="font-size:11px; font-weight:900; color:#b45309;">🔍 名探偵 ${detName}</div>
+                    <div class="det-en-txt">"${pointEn}"</div>
                   </div>
-                  <button type="button" class="det-spk-btn" id="btn-det-r0-spk">🔊</button>
+                  <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
                 </div>
-                ${detGlossHtml([['no way', 'まさか！']])}
-                <button id="btn-det-r0-next" type="button" class="det-btn-main" style="margin-top:10px;">📝 しょうこをつきつける！ ▶</button>
+                <button id="btn-det-r0-point-next" type="button" class="det-btn-main" style="margin-top:12px;">⚡ ${cul.name} の反応を見る！ ▶</button>
               </div>`;
-            if ($('btn-det-r0-spk')) $('btn-det-r0-spk').onclick = () => detSpeak(shockEn);
-            if ($('btn-det-r0-next')) $('btn-det-r0-next').onclick = () => { detTone('clue'); detUi.revealStep = 1; detRenderModal(); detSpeak(culClue.en); };
+            if ($('box-det-r0-point-spk')) $('box-det-r0-point-spk').onclick = () => detSpeak(pointEn);
+            if ($('btn-det-r0-point-next')) $('btn-det-r0-point-next').onclick = () => { detTone('shock'); detUi.revealStep = 1; detRenderModal(); detSpeak('What?! Me?! No way!'); };
             return;
           }
 
           if (detUi.revealStep === 1) {
+            const shockEn = `W-what?! Me?! No way!!`;
             body.innerHTML = `
-              <div class="det-spotlight" style="background:linear-gradient(180deg,#fffbeb,#fde68a);">
-                <div style="display:inline-block; padding:3px 12px; border-radius:999px; background:#b45309; color:#fff; font-size:11px; font-weight:900;">⚡ むじゅんハッケン！</div>
-                <div class="det-memo-card" style="margin-top:8px; text-align:left;">
-                  <div style="font-size:12.5px; font-weight:900; color:#991b1b;">💬 ${cul.name}: "${culTest.en}"</div>
-                  <div style="font-size:12.5px; font-weight:900; color:#065f46; margin-top:6px;">📝 ${culClue.loc.nameJa}: "${culClue.en}"</div>
+              <div class="det-spotlight det-speedlines">
+                <span style="display:inline-block; padding:3px 14px; border-radius:999px; background:#dc2626; color:#fff; font-size:12px; font-weight:900;">⚡ ズバリ的中!!</span>
+                <div style="font-size:19px; font-weight:900; color:#451a03; margin:6px 0 10px;">${cul.name} がびっくりしてる!!</div>
+                <div class="det-sus-hero anim-shock">
+                  <img src="${cul.shockImg || cul.susImg}" alt="${cul.name} ギクッ"/>
+                  <span class="det-fx-badge" style="top:10px; left:10px; font-size:18px; color:#dc2626; background:#fff; padding:3px 11px; border-radius:12px; border:2.5px solid #dc2626;">⚡ ギクッ!!</span>
+                  <span class="det-fx-badge" style="top:12px; right:14px; font-size:30px;">💦</span>
+                </div>
+                <div class="det-en-box tap-spk" id="box-det-r0-spk" style="text-align:left; background:#fff; margin-top:11px;">
+                  <div>
+                    <div style="font-size:11px; font-weight:900; color:#dc2626;">💦 ${cul.name}（${cul.enName}）</div>
+                    <div class="det-en-txt">"${shockEn}"</div>
+                  </div>
+                  <button type="button" class="det-spk-btn" id="btn-det-r0-spk" tabindex="-1">🔊</button>
+                </div>
+                <div style="margin-top:8px;">${detGlossHtml([['no way', 'まさか！']])}</div>
+                <button id="btn-det-r0-next" type="button" class="det-btn-main" style="margin-top:12px;">📝 しょうこをつきつける！ ▶</button>
+              </div>`;
+            if ($('box-det-r0-spk')) $('box-det-r0-spk').onclick = () => detSpeak(shockEn);
+            if ($('btn-det-r0-next')) $('btn-det-r0-next').onclick = () => { detTone('clue'); detUi.revealStep = 2; detRenderModal(); detSpeak(culClue.en); };
+            return;
+          }
+
+          if (detUi.revealStep === 2) {
+            body.innerHTML = `
+              <div class="det-spotlight">
+                <span style="display:inline-block; padding:3px 14px; border-radius:999px; background:#b45309; color:#fff; font-size:11.5px; font-weight:900;">⚡ むじゅんハッケン！</span>
+                <div class="det-memo-card" style="margin-top:10px; text-align:left;">
+                  <div style="font-size:13px; font-weight:900; color:#991b1b;">💬 ${cul.name}: "${culTest.en}"</div>
+                  <div style="font-size:13px; font-weight:900; color:#065f46; margin-top:8px;">📝 ${culClue.loc.nameJa}: "${detFormatClueEn(culClue)}"</div>
                 </div>
                 <div class="det-excuse-box">
-                  <div style="font-size:11.5px; font-weight:900; color:#92400e; margin-bottom:5px;">😂 ちなみに…あとの2匹が怪しかった理由は？</div>
+                  <div style="font-size:12px; font-weight:900; color:#92400e; margin-bottom:6px;">😂 ちなみに…あとの2匹が怪しかった理由は？</div>
                   ${innocents.map((inn) => `
-                    <div style="font-size:11.5px; font-weight:800; color:#451a03; line-height:1.45; margin-top:3px;">
+                    <div style="font-size:12px; font-weight:800; color:#451a03; line-height:1.5; margin-top:4px;">
                       ・<b>${inn.name}</b>：${inn.innocentReason}
                     </div>`).join('')}
                 </div>
-                <div style="margin-top:9px; padding:8px 10px; border-radius:12px; background:#fffdf8; border:1.8px solid #d97706; font-size:12px; font-weight:900; color:#5b3818;">
-                  そして…… ${cul.name} のほっぺに、キラッと <b>ハチミツ 🍯</b> がついているよ……！
+                <div style="margin-top:10px; padding:10px 12px; border-radius:14px; background:#fff; border:1.5px solid #f59e0b; font-size:12.5px; font-weight:900; color:#5b3818;">
+                  そして…… ${cul.name} の${cul.honeySpot || 'ほっぺ'}に、キラッと <b>ハチミツ 🍯</b> がついているよ……！
                 </div>
-                <button id="btn-det-r1-next" type="button" class="det-btn-main" style="margin-top:10px;">🥺 おはなしをきく ▶</button>
+                <button id="btn-det-r1-next" type="button" class="det-btn-main" style="margin-top:12px;">🥺 おはなしをきく ▶</button>
               </div>`;
             if ($('btn-det-r1-next')) $('btn-det-r1-next').onclick = () => {
               detTone('solve');
               if (typeof confetti === 'function') { try { confetti({ particleCount: 70, spread: 75, origin: { y: 0.55 } }); } catch (_) {} }
-              detUi.revealStep = 2; detRenderModal();
+              detUi.revealStep = 3; detRenderModal();
               detSpeak("I'm sorry! I woke up at night and the honey pancake smelled so good. I ate it all!");
             };
             return;
@@ -41282,72 +41456,80 @@
 
           const confessEn = `I'm sorry... I woke up at night and the honey pancake smelled so good! I ate it all.`;
           body.innerHTML = `
-            <div class="det-spotlight" style="background:linear-gradient(180deg,#fffdf8,#fef3c7);">
-              <div style="display:inline-block; padding:3px 12px; border-radius:999px; background:#15803d; color:#fff; font-size:11px; font-weight:900;">🥺 素直にごめんなさい → ほのぼの解決！ ✨</div>
-              <div class="det-sus-hero anim-shy" style="margin-top:8px;">
+            <div class="det-spotlight">
+              <span style="display:inline-block; padding:4px 14px; border-radius:999px; background:#15803d; color:#fff; font-size:11.5px; font-weight:900;">🥺 素直にごめんなさい → ほのぼの解決！ ✨</span>
+              <div class="det-sus-hero anim-shy" style="margin-top:10px;">
                 <img src="${cul.sorryImg}" alt="${cul.name} ごめんなさい"/>
-                <span class="det-fx-badge" style="top:8px; left:10px; background:rgba(255,253,248,0.92); color:#b45309; padding:3px 10px; border-radius:999px; font-size:11px; border:1.5px solid #f59e0b;">🍯 ${cul.name}</span>
+                <span class="det-fx-badge det-pill-glass" style="top:10px; left:10px;">🍯 ${cul.name}（${cul.enName}）</span>
               </div>
-              <div class="det-en-box" style="margin-top:8px; text-align:left; background:#fffdf8;">
+              <div class="det-en-box tap-spk" id="box-det-r2-spk" style="margin-top:10px; text-align:left; background:#fff;">
                 <span class="det-en-txt" style="font-size:13.5px;">"${confessEn}"</span>
-                <button type="button" class="det-spk-btn" id="btn-det-r2-spk">🔊</button>
+                <button type="button" class="det-spk-btn" id="btn-det-r2-spk" tabindex="-1">🔊</button>
               </div>
-              ${detGlossHtml([['woke up', '目がさめた'], ['smelled', 'においがした']])}
-              <img src="${DET_IMG.endingPancake}" class="det-scene-img" style="margin-top:10px;" alt="みんなでパンケーキ"/>
-              <div class="det-story-box" style="margin-top:8px; font-size:12.5px; text-align:center;">
+              <div style="margin-top:8px;">${detGlossHtml([['woke up', '目がさめた'], ['smelled', 'においがした']])}</div>
+              <img src="${DET_IMG.endingPancake}" class="det-scene-img" style="margin-top:12px;" alt="みんなでパンケーキ"/>
+              <div class="det-story-box" style="margin-top:10px; font-size:12.5px; text-align:center;">
                 「いいよいいよ！素直に教えてくれてありがとう！」<br/>
                 こんどはみんなで、あつあつのハチミツパンケーキを焼き直していっしょに食べたよ！
               </div>
-              <div style="margin-top:10px; padding:6px 14px; border-radius:999px; background:#15803d; color:#fff; font-size:12px; font-weight:900; display:inline-block;">🏆 名探偵バッジ ★1 / 3 ゲット！</div>
-              <button id="btn-det-r2-done" type="button" class="det-btn-main" style="margin-top:10px;">📁 事件ファイルを見る</button>
+              <div style="margin-top:10px; padding:6px 16px; border-radius:999px; background:#15803d; color:#fff; font-size:12.5px; font-weight:900; display:inline-block;">🏆 名探偵 ${detName} バッジ ★${Math.max(1, (fs.detective25d.solvedCases || []).length)} / 3 ゲット！</div>
+              <button id="btn-det-r2-done" type="button" class="det-btn-main" style="margin-top:12px;">📁 事件ファイルを見る</button>
             </div>`;
-          if ($('btn-det-r2-spk')) $('btn-det-r2-spk').onclick = () => detSpeak(confessEn);
+          if ($('box-det-r2-spk')) $('box-det-r2-spk').onclick = () => detSpeak(confessEn);
           if ($('btn-det-r2-done')) $('btn-det-r2-done').onclick = () => { detTone('tick'); detUi.revealStep = -1; detUi.tab = 'files'; detRenderModal(); };
           return;
         }
 
-        // 4. Tab: Corkboard Evidence Board (Suspicious Trio Centerpiece + Crisp Field Memos)
+        // 4. Tab: Sleek Illustrated Evidence Board (Big Full-Width Character Cards!)
         if (detUi.tab === 'board') {
-          const susHtml = c1.suspects.map((sus, idx) => {
+          const susHtml = cast.map((sus, idx) => {
             const done = Boolean(c1.interviews[idx]);
             const mark = c1.marks[idx] || 0;
             const onIsland = detIsSuspectOnIsland(sus);
             if (!done) {
               return `
-                <div class="det-card locked">
-                  <div class="det-row-top" style="justify-content:space-between;">
-                    <div class="det-row-top">
-                      <div class="det-sus-thumb"><img src="${sus.susImg}" alt="${sus.name}"/></div>
-                      <div>
-                        <div style="font-size:14px; font-weight:900; color:#3d220c;">${sus.name} <span style="font-size:11px;color:#78350f;">(${sus.enName})</span></div>
-                        <div style="font-size:10.5px; font-weight:900; color:#b45309;">${sus.susTag}</div>
-                        <div style="font-size:10.5px; font-weight:800; color:${onIsland ? '#6d28d9' : '#7a5c3e'};">${onIsland ? '📍 島の💬マークへ話しかけに行こう！' : 'タップして ききこみしよう！'}</div>
-                      </div>
+                <div class="det-sus-card">
+                  <div class="det-sus-media">
+                    <img src="${sus.susImg}" alt="${sus.name}"/>
+                    <div class="det-sus-media-top">
+                      <span class="det-pill-glass">${sus.susTag}</span>
+                      <span class="det-pill-glass det-pill-todo">❓ まだ聞いていない</span>
                     </div>
+                    <div class="det-sus-media-bot">
+                      <div class="det-sus-name">${sus.name}<small>${sus.enName}</small></div>
+                    </div>
+                  </div>
+                  <div class="det-sus-pad">
                     ${onIsland
-                      ? `<button type="button" class="det-btn-sec" style="font-size:11px; padding:6px 10px;" data-goto-map="1">🏝️ さがす</button>`
-                      : `<button type="button" class="det-btn-sec" data-ask="${idx}">💬 ききこみ</button>`}
+                      ? `<button type="button" class="det-btn-main" style="padding:10px;" data-goto-map="1">🏝️ 島にいる${sus.name}の💬へ話しかけに行く</button>`
+                      : `<button type="button" class="det-btn-main" style="padding:10px;" data-ask="${idx}">💬 ${sus.name}に聞き込みする！</button>`}
                   </div>
                 </div>`;
             }
             const tm = detGetTestimony(c1, idx);
             return `
-              <div class="det-card" style="position:relative;">
-                <div class="det-row-top">
-                  <div class="det-sus-thumb"><img src="${sus.susImg}" alt="${sus.name}"/></div>
-                  <div style="flex:1; min-width:0;">
-                    <div style="font-size:14px; font-weight:900; color:#3d220c;">${sus.name}（${sus.enName}）の証言</div>
-                    <div class="det-stamp-row">
-                      <button type="button" class="det-stamp-btn${mark === 1 ? ' ok-on' : ''}" data-mark="${idx}:1">⭕ アリバイOK</button>
-                      <button type="button" class="det-stamp-btn${mark === 2 ? ' sus-on' : ''}" data-mark="${idx}:2">❓ あやしい！</button>
-                    </div>
+              <div class="det-sus-card">
+                <div class="det-sus-media">
+                  <img src="${sus.susImg}" alt="${sus.name}"/>
+                  <div class="det-sus-media-top">
+                    <span class="det-pill-glass">${sus.susTag}</span>
+                    <span class="det-pill-glass det-pill-ok">💬 ききこみOK</span>
+                  </div>
+                  <div class="det-sus-media-bot">
+                    <div class="det-sus-name">${sus.name}<small>${sus.enName}</small></div>
                   </div>
                 </div>
-                <div class="det-en-box">
-                  <span class="det-en-txt">"${tm.en}"</span>
-                  <button type="button" class="det-spk-btn" data-spkt="${idx}">🔊</button>
+                <div class="det-sus-pad">
+                  <div class="det-en-box tap-spk" data-spkt="${idx}">
+                    <span class="det-en-txt">"${tm.en}"</span>
+                    <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
+                  </div>
+                  ${detGlossHtml(tm.gloss)}
+                  <div class="det-stamp-row">
+                    <button type="button" class="det-stamp-btn${mark === 1 ? ' ok-on' : ''}" data-mark="${idx}:1">⭕ アリバイOK</button>
+                    <button type="button" class="det-stamp-btn${mark === 2 ? ' sus-on' : ''}" data-mark="${idx}:2">❓ あやしい！</button>
+                  </div>
                 </div>
-                ${detGlossHtml(tm.gloss)}
               </div>`;
           }).join('');
 
@@ -41355,42 +41537,51 @@
             const found = Boolean(c1.clues[cIdx]);
             if (!found) {
               return `
-                <div class="det-card locked">
-                  <div style="display:flex; align-items:center; justify-content:space-between;">
-                    <span style="font-size:13px; font-weight:900; color:#5b3818;">📝 ${loc.nameJa} の手がかり</span>
-                    <span style="font-size:11px; font-weight:800; color:#7c3aed;">🔍 島を歩いてさがそう！</span>
+                <div class="det-card locked" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                  <div style="min-width:0;">
+                    <div style="font-size:13px; font-weight:900; color:#5b3818;">${loc.nameJa} の手がかり</div>
+                    <div style="font-size:11px; font-weight:800; color:#8c6b4f; margin-top:2px;">🧭 ヒント：${loc.dirHint}</div>
                   </div>
+                  <span style="font-size:11px; font-weight:900; color:#7c3aed; white-space:nowrap;">🔍 島でさがそう</span>
                 </div>`;
             }
             const cd = detGetClueData(c1, cIdx);
             return `
-              <div class="det-memo-card">
-                <span class="det-pin">📌</span>
-                <div style="display:flex; gap:9px; align-items:center;">
-                  <div style="width:40px; height:40px; border-radius:11px; background:#fef3c7; border:1.5px solid #d97706; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">${loc.icon}</div>
+              <div class="det-memo-card det-memo-tap" data-spkc="${cIdx}">
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <div style="width:42px; height:42px; border-radius:13px; background:#fef3c7; border:1.5px solid #f59e0b; display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0;">${loc.icon}</div>
                   <div style="flex:1; min-width:0;">
-                    <div style="font-size:11.5px; font-weight:900; color:#5b3818;">${cd.title}</div>
-                    <div style="font-size:13px; font-weight:900; color:#2b1808; line-height:1.35; margin-top:2px;">${cd.en}</div>
+                    <div style="font-size:11.5px; font-weight:900; color:#8c6b4f;">${cd.title}</div>
+                    <div style="font-size:13.5px; font-weight:900; color:#26170b; line-height:1.38; margin-top:2px;">${detFormatClueEn(cd)}</div>
                   </div>
-                  <button type="button" class="det-spk-btn" data-spkc="${cIdx}">🔊</button>
+                  <button type="button" class="det-spk-btn" tabindex="-1">🔊</button>
                 </div>
-                ${detGlossHtml(cd.gloss)}
+                <div style="margin-top:8px;">${detGlossHtml(cd.gloss)}</div>
               </div>`;
           }).join('');
 
           body.innerHTML = `
+            <div class="det-kid-bar">
+              <img src="${DET_IMG.detectiveThink}" class="det-kid-ava" alt="名探偵 ${detName}"/>
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:13px; font-weight:900; color:#362110;">🔍 名探偵 ${detName} の捜査ボード</div>
+                <div style="font-size:11.5px; font-weight:800; color:#8c6b4f; margin-top:2px;">ききこみ ${intN}/3 ・ 手がかり ${clueN}/3</div>
+              </div>
+            </div>
             ${allReady && !c1.solved ? `<button id="btn-det-go-solve" type="button" class="det-btn-main">🕵️ ぜんぶそろった！推理タイムへ ▶</button>` : ''}
-            <div class="det-sec-hdr"><span>🔦 怪しい仲間へのききこみ（${intN} / 3）</span><span style="font-size:10.5px;color:#5b3818;">スタンプで整理しよう</span></div>
+            <div class="det-sec-hdr"><span>🔦 怪しい仲間へのききこみ（${intN} / 3）</span><span class="det-sec-sub">スタンプで整理</span></div>
             ${susHtml}
-            <div class="det-sec-hdr" style="margin-top:4px;"><span>📝 現場の手がかりメモ（${clueN} / 3）</span><span style="font-size:10.5px;color:#5b3818;">島の3か所で発見</span></div>
-            ${cluesHtml}`;
+            <div class="det-sec-hdr" style="margin-top:4px;"><span>📝 現場の手がかりメモ（${clueN} / 3）</span><span class="det-sec-sub">島の3か所で発見</span></div>
+            ${cluesHtml}
+            <button id="btn-det-board-intro" type="button" class="det-btn-sec" style="width:100%; margin-top:4px;">🎬 はじめのお話を見る</button>`;
 
           if ($('btn-det-go-solve')) $('btn-det-go-solve').onclick = () => { detTone('ok'); detUi.tab = 'solve'; detRenderModal(); };
+          if ($('btn-det-board-intro')) $('btn-det-board-intro').onclick = () => { detTone('tick'); detUi.introStep = 0; detRenderModal(); };
           document.querySelectorAll('#det-body [data-goto-map]').forEach((b) => {
             b.onclick = () => { detTone('tick'); closeDetectiveModal(); };
           });
           document.querySelectorAll('#det-body [data-ask]').forEach((b) => {
-            b.onclick = () => { detTone('tick'); detUi.activeQuizSlot = Number(b.dataset.ask); detUi.quizAnswered = false; detUi.orderPicked = []; detUi.quizMsg = ''; detRenderModal(); };
+            b.onclick = () => { detTone('tick'); detUi.activeQuizSlot = Number(b.dataset.ask); detUi.quizAnswered = false; detUi.quizFromIsland = false; detUi.orderPicked = []; detUi.quizMsg = ''; detRenderModal(); };
           });
           document.querySelectorAll('#det-body [data-mark]').forEach((b) => {
             b.onclick = () => {
@@ -41410,14 +41601,14 @@
           return;
         }
 
-        // 5. Tab: Solve (2-Step Deduction -> 3-Step Gap-Comedy Climax!)
+        // 5. Tab: Solve (Large Illustrated Suspect Cards + Clue Memo Pickers)
         if (detUi.tab === 'solve') {
           if (!allReady) {
             body.innerHTML = `
-              <div class="det-card locked" style="text-align:center; padding:18px 14px;">
-                <div style="font-size:36px;">🕵️‍♂️🔒</div>
-                <div style="font-size:14.5px; font-weight:900; color:#451a03; margin-top:6px;">まだ しょうこが そろっていないよ！</div>
-                <p style="font-size:12px; font-weight:800; color:#5b3818; margin:8px 0;">
+              <div class="det-card locked" style="text-align:center; padding:22px 16px;">
+                <div style="font-size:40px;">🕵️‍♂️🔒</div>
+                <div style="font-size:15px; font-weight:900; color:#362110; margin-top:8px;">まだ しょうこが そろっていないよ！</div>
+                <p style="font-size:12.5px; font-weight:800; color:#6b4e34; margin:10px 0 14px; line-height:1.7;">
                   📝 島の手がかりメモ：<b>${clueN} / 3</b><br/>
                   💬 仲間のききこみ：<b>${intN} / 3</b>
                 </p>
@@ -41427,58 +41618,77 @@
             return;
           }
           if (c1.solved) {
-            const cul = c1.suspects[c1.culpritSlot] || DET_CAST_CASE1[0];
+            const cul = cast[c1.culpritSlot] || cast[0];
             body.innerHTML = `
               <div class="det-card highlight" style="text-align:center; padding:14px;">
                 <div class="det-sus-hero" style="margin-bottom:10px;"><img src="${cul.sorryImg}" alt="${cul.name}"/></div>
-                <div style="font-size:15px; font-weight:900; color:#15803d;">File 01 は かいけつ済みだよ！</div>
+                <div style="font-size:15.5px; font-weight:900; color:#15803d;">File 01 は かいけつ済みだよ！</div>
                 <button id="btn-det-open-reveal" type="button" class="det-btn-sec" style="margin-top:10px;">🎬 解決シーンをもういちど見る</button>
               </div>`;
             if ($('btn-det-open-reveal')) $('btn-det-open-reveal').onclick = () => { detTone('shock'); detUi.revealStep = 0; detRenderModal(); };
             return;
           }
-          const susPicks = c1.suspects.map((sus, idx) => {
+          const susPicks = cast.map((sus, idx) => {
             const tm = detGetTestimony(c1, idx);
+            const picked = detUi.pickSuspect === idx;
             return `
-              <div class="det-card suspect-pick${detUi.pickSuspect === idx ? ' selected' : ''}" data-ps="${idx}" style="padding:8px 10px;">
-                <div class="det-row-top">
-                  <div class="det-sus-thumb"><img src="${sus.susImg}" alt="${sus.name}"/></div>
-                  <div style="min-width:0; flex:1;">
-                    <div style="font-size:13.5px; font-weight:900; color:#3d220c;">${sus.name}（${sus.enName}）</div>
-                    <div style="font-size:11.5px; font-weight:800; color:#5b3818;">"${tm.en}"</div>
+              <div class="det-sus-card pickable${picked ? ' selected' : ''}" data-ps="${idx}">
+                <div class="det-sus-media" style="aspect-ratio:16/9;">
+                  <img src="${sus.susImg}" alt="${sus.name}"/>
+                  <div class="det-sus-media-top">
+                    <span class="det-pill-glass">${sus.susTag}</span>
+                    ${picked ? '<span class="det-pill-glass" style="background:#dc2626;color:#fff;">👉 選択中</span>' : ''}
                   </div>
+                  <div class="det-sus-media-bot">
+                    <div class="det-sus-name">${sus.name}<small>${sus.enName}</small></div>
+                  </div>
+                </div>
+                <div class="det-sus-pad" style="padding:9px 12px;">
+                  <div style="font-size:12.5px; font-weight:900; color:#362110;">"${tm.en}"</div>
                 </div>
               </div>`;
           }).join('');
           const cluePicks = DET_LOCATIONS.map((loc, cIdx) => {
             const cd = detGetClueData(c1, cIdx);
             return `
-              <div class="det-card clue-pick${detUi.pickClue === cIdx ? ' selected' : ''}" data-pc="${cIdx}" style="padding:8px 10px;">
-                <div style="display:flex; gap:9px; align-items:center;">
-                  <div style="width:36px; height:36px; border-radius:10px; background:#fef3c7; border:1.5px solid #d97706; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">${loc.icon}</div>
+              <div class="det-card clue-pick${detUi.pickClue === cIdx ? ' selected' : ''}" data-pc="${cIdx}" style="padding:10px 12px;">
+                <div style="display:flex; gap:10px; align-items:center;">
+                  <div style="width:38px; height:38px; border-radius:11px; background:#fef3c7; border:1.5px solid #f59e0b; display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0;">${loc.icon}</div>
                   <div style="min-width:0; flex:1;">
-                    <div style="font-size:11.5px; font-weight:900; color:#5b3818;">${cd.title}</div>
-                    <div style="font-size:12px; font-weight:900; color:#2b1808; margin-top:2px;">${cd.en}</div>
+                    <div style="font-size:11.5px; font-weight:900; color:#8c6b4f;">${cd.title}</div>
+                    <div style="font-size:12.5px; font-weight:900; color:#26170b; margin-top:2px;">${detFormatClueEn(cd)}</div>
                   </div>
                 </div>
               </div>`;
           }).join('');
           body.innerHTML = `
-            <div style="text-align:center; padding:6px 10px; border-radius:12px; background:#fef3c7; border:1.5px solid #d97706; font-size:12px; font-weight:900; color:#78350f;">
-              🕵️ 3匹とも怪しい顔してるけど…本当のウソつきは1匹だけ！
+            <div class="det-kid-bar">
+              <img src="${DET_IMG.detectiveThink}" class="det-kid-ava" alt="名探偵 ${detName}"/>
+              <div style="min-width:0; flex:1;">
+                <div style="font-size:12.5px; font-weight:900; color:#b45309;">🔍 名探偵 ${detName} の推理タイム！</div>
+                <div style="font-size:11.5px; font-weight:800; color:#5b3818; margin-top:2px;">3匹とも怪しいけど…本当のウソつきは1匹だけ！</div>
+              </div>
             </div>
             <div class="det-sec-hdr"><span>① こっそりパンケーキを食べたのはだれ？</span></div>
             ${susPicks}
             <div class="det-sec-hdr" style="margin-top:4px;"><span>② ウソを見ぬいた決め手の手がかりは？</span></div>
             ${cluePicks}
-            ${detUi.solveMsg ? `<div style="padding:9px 11px; border-radius:12px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:12px; font-weight:800; line-height:1.5;">${detUi.solveMsg}</div>` : ''}
-            <button id="btn-det-submit-solve" type="button" class="det-btn-main" ${(detUi.pickSuspect < 0 || detUi.pickClue < 0) ? 'disabled' : ''}>👉 ズバリ！食べたのはこの子だ！</button>`;
+            ${detUi.solveMsg ? `<div style="padding:10px 12px; border-radius:14px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:12px; font-weight:800; line-height:1.5;">${detUi.solveMsg}</div>` : ''}
+            <button id="btn-det-submit-solve" type="button" class="det-btn-main" ${(detUi.pickSuspect < 0 || detUi.pickClue < 0) ? 'disabled' : ''}>👉 ズバリ！食べたのはこの子だ!!（${detName}）</button>`;
 
+          const scrollSolveBtnIfReady = () => {
+            if (detUi.pickSuspect >= 0 && detUi.pickClue >= 0) {
+              const subBtn = $('btn-det-submit-solve');
+              if (subBtn && subBtn.scrollIntoView) {
+                setTimeout(() => { try { subBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (_) {} }, 40);
+              }
+            }
+          };
           document.querySelectorAll('#det-body [data-ps]').forEach((el) => {
-            el.onclick = () => { detTone('tick'); detUi.pickSuspect = Number(el.dataset.ps); detUi.solveMsg = ''; detRenderModal(); };
+            el.onclick = () => { detTone('tick'); detUi.pickSuspect = Number(el.dataset.ps); detUi.solveMsg = ''; detRenderModal(); scrollSolveBtnIfReady(); };
           });
           document.querySelectorAll('#det-body [data-pc]').forEach((el) => {
-            el.onclick = () => { detTone('tick'); detUi.pickClue = Number(el.dataset.pc); detUi.solveMsg = ''; detRenderModal(); };
+            el.onclick = () => { detTone('tick'); detUi.pickClue = Number(el.dataset.pc); detUi.solveMsg = ''; detRenderModal(); scrollSolveBtnIfReady(); };
           });
           if ($('btn-det-submit-solve')) $('btn-det-submit-solve').onclick = () => {
             const rightClue = c1.locOrder[c1.culpritSlot];
@@ -41489,7 +41699,8 @@
               saveState();
               detUi.revealStep = 0;
               detRenderModal();
-              detSpeak('What?! Me?! No way!');
+              const culEn = (cast[c1.culpritSlot] && cast[c1.culpritSlot].enName) || '';
+              detSpeak(culEn ? `Aha! It was you, ${culEn}!` : 'Aha! It was you!');
             } else if (detUi.pickSuspect === c1.culpritSlot) {
               detTone('ng');
               detUi.solveMsg = '💡 だれが食べたかは大正解！でも決め手の手がかりがちがうみたい。「Nobody came（だれも来ていない）」と書いてあるメモをえらぼう！';
@@ -41506,18 +41717,28 @@
         // 6. Tab: Case Files (3-Case Framework)
         const solvedCnt = (fs.detective25d.solvedCases || []).length;
         body.innerHTML = `
-          <div class="det-card highlight" style="text-align:center;">
-            <div style="font-size:12px; font-weight:900; color:#78350f;">🏆 雲の島・名探偵バッジ</div>
-            <div style="font-size:22px; font-weight:900; color:#b45309; margin-top:2px;">★ ${solvedCnt} / 3</div>
+          <div class="det-kid-bar" style="padding:10px 12px;">
+            <img src="${solvedCnt > 0 ? DET_IMG.detectivePoint : DET_IMG.detectiveThink}" class="det-kid-ava" style="width:62px; height:62px;" alt="名探偵 ${detName}"/>
+            <div style="min-width:0; flex:1;">
+              <div style="font-size:12px; font-weight:900; color:#78350f;">🏆 名探偵 ${detName} バッジ</div>
+              <div style="font-size:22px; font-weight:900; color:#b45309; line-height:1.15; margin-top:2px;">★ ${solvedCnt} / 3</div>
+            </div>
           </div>
           <div class="det-card">
             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-              <span style="font-size:13.5px; font-weight:900; color:#3d220c;">🥞 File 01：きえた ハチミツパンケーキ</span>
-              <span style="padding:2px 8px; border-radius:999px; background:${c1.solved ? '#dcfce7' : '#fef3c7'}; color:${c1.solved ? '#166534' : '#92400e'}; font-size:10.5px; font-weight:900;">${c1.solved ? '⭕ かいけつ！' : '🔍 そうさ中'}</span>
+              <span style="font-size:14px; font-weight:900; color:#362110;">🥞 File 01：きえた ハチミツパンケーキ</span>
+              <span style="padding:3px 9px; border-radius:999px; background:${c1.solved ? '#dcfce7' : '#fef3c7'}; color:${c1.solved ? '#166534' : '#92400e'}; font-size:10.5px; font-weight:900; white-space:nowrap;">${c1.solved ? '⭕ かいけつ！' : '🔍 そうさ中'}</span>
             </div>
-            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:4px;">出演：パンダ・ゾウ・トラ（犯人は毎回ランダム！）</div>
-            <div style="display:flex; gap:8px; margin-top:8px;">
-              ${c1.solved ? `<button id="btn-det-f1-replay" type="button" class="det-btn-sec" style="flex:1;">🔄 別の犯人で もう1回あそぶ</button>` : `<button id="btn-det-f1-go" type="button" class="det-btn-sec" style="flex:1;">📋 そうさをつづける</button>`}
+            <div class="det-sus-strip" style="margin-top:8px;">
+              ${cast.map((s) => `
+                <div class="det-sus-mini">
+                  <img src="${s.susImg}" alt="${s.name}"/>
+                  <div class="det-sus-mini-lbl">${s.name}</div>
+                </div>`).join('')}
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:10px;">
+              ${c1.solved ? `<button id="btn-det-f1-replay" type="button" class="det-btn-main" style="padding:10px;">🔄 別の犯人で もう1回あそぶ</button>` : `<button id="btn-det-f1-go" type="button" class="det-btn-main" style="padding:10px;">📋 そうさをつづける</button>`}
+              <button id="btn-det-f1-intro" type="button" class="det-btn-sec" style="width:100%;">🎬 はじめのお話を見る</button>
             </div>
           </div>
           <div class="det-card locked">
@@ -41525,20 +41746,22 @@
               <span style="font-size:13px; font-weight:900; color:#5b3818;">⏰ File 02：じかんのズレた 宝さがし</span>
               <span style="font-size:10.5px; font-weight:900; color:#8c6a48;">🔒 じゅんび中</span>
             </div>
-            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:3px;">つぎのトリック：朝・昼・夕方のタイムライン推理！</div>
+            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:4px;">つぎのトリック：朝・昼・夕方のタイムライン推理！</div>
           </div>
           <div class="det-card locked">
             <div style="display:flex; align-items:center; justify-content:space-between;">
               <span style="font-size:13px; font-weight:900; color:#5b3818;">🎁 File 03：うっかり言っちゃった ひみつ箱</span>
               <span style="font-size:10.5px; font-weight:900; color:#8c6a48;">🔒 じゅんび中</span>
             </div>
-            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:3px;">つぎのトリック：犯人しか知らない言葉のうっかり失言！</div>
+            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:4px;">つぎのトリック：犯人しか知らない言葉のうっかり失言！</div>
           </div>`;
         if ($('btn-det-f1-go')) $('btn-det-f1-go').onclick = () => { detTone('tick'); detUi.tab = 'board'; detRenderModal(); };
+        if ($('btn-det-f1-intro')) $('btn-det-f1-intro').onclick = () => { detTone('tick'); detUi.introStep = 0; detRenderModal(); };
         if ($('btn-det-f1-replay')) $('btn-det-f1-replay').onclick = () => {
           detTone('ok');
           ensureDetectiveCase1(true);
-          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1 };
+          if (window.Farm25D && window.Farm25D.syncFromState) window.Farm25D.syncFromState();
+          detUi = { tab: 'board', introStep: 0, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', revealStep: -1 };
           detRenderModal();
         };
       }
