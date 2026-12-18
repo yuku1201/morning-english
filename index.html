@@ -1313,6 +1313,123 @@
       padding: 1px 6px; border-radius: 999px; background: #d97706; color: #fff;
       font-size: 9px; font-weight: 900; white-space: nowrap;
     }
+    /* Cloud Island English Detective Mystery Event (#modal-detective) */
+    .det-shell {
+      width: 100%; max-width: 440px; max-height: 92vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      border-radius: 24px; border: 3.5px solid #5b3818;
+      background: linear-gradient(180deg, #fbf4e4 0%, #f1e1c0 100%);
+      box-shadow: 0 24px 56px rgba(28, 16, 5, 0.58), inset 0 0 0 1.5px rgba(255,250,235,0.7);
+    }
+    .det-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 14px;
+      background: linear-gradient(180deg, #5e3819 0%, #44260e 100%);
+      border-bottom: 2.5px solid #c69249; color: #fef3c7; flex-shrink: 0;
+    }
+    .det-hdr-title { font-size: 14.5px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+    .det-hdr-sub { font-size: 10.5px; font-weight: 800; color: #fcd34d; margin-top: 2px; }
+    .det-tabs {
+      display: flex; gap: 5px; padding: 8px 10px 6px;
+      background: #ead5ad; border-bottom: 2px solid #c49a62; flex-shrink: 0;
+    }
+    .det-tab {
+      flex: 1; padding: 7px 6px; border-radius: 12px; border: 1.8px solid #b58852;
+      background: #fdf8ec; color: #5e3718; font-size: 11.5px; font-weight: 900;
+      cursor: pointer; transition: all 0.14s; white-space: nowrap;
+    }
+    .det-tab.on {
+      background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+      color: #fff; border-color: #78350f; box-shadow: 0 2px 6px rgba(120,53,15,0.28);
+    }
+    .det-tab.ready-pulse:not(.on) {
+      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
+      border-color: #b45309; color: #78350f;
+      animation: detPulse 1.5s infinite;
+    }
+    @keyframes detPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .det-body {
+      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .det-sec-hdr {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 900; color: #5b3818; margin: 2px 2px 0;
+    }
+    .det-card {
+      background: #fffdf8; border: 2px solid #c49a62; border-radius: 16px;
+      padding: 10px 12px; box-shadow: 0 3px 8px rgba(72,42,16,0.08);
+    }
+    .det-card.locked { background: #f3e8d2; border-style: dashed; border-color: #b58852; opacity: 0.9; }
+    .det-card.highlight { border-color: #d97706; background: #fffbeb; box-shadow: 0 4px 12px rgba(217,119,6,0.18); }
+    .det-card.suspect-pick { cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
+    .det-card.suspect-pick.selected { border-color: #dc2626; background: #fef2f2; box-shadow: 0 0 0 2px rgba(220,38,38,0.24); }
+    .det-card.clue-pick { cursor: pointer; transition: transform 0.12s, border-color 0.12s; }
+    .det-card.clue-pick.selected { border-color: #059669; background: #ecfdf5; box-shadow: 0 0 0 2px rgba(5,150,105,0.24); }
+    .det-row-top { display: flex; align-items: center; gap: 9px; }
+    .det-avatar {
+      width: 44px; height: 44px; border-radius: 13px; border: 2px solid #b58852;
+      background: #fef3c7; display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; font-size: 24px;
+    }
+    .det-avatar img { width: 100%; height: 100%; object-fit: contain; }
+    .det-en-box {
+      margin-top: 8px; padding: 9px 11px; border-radius: 12px;
+      background: #f8f2e4; border: 1.5px solid #d9be92;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .det-en-txt { font-size: 14.5px; font-weight: 900; color: #2b1808; line-height: 1.38; }
+    .det-spk-btn {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: linear-gradient(180deg, #fffdf8, #f2dfb9); border: 1.8px solid #b58852;
+      color: #5b3818; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .det-gloss-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+    .det-word-chip {
+      padding: 2px 8px; border-radius: 999px; background: #fef3c7; border: 1px solid #d97706;
+      color: #78350f; font-size: 10.5px; font-weight: 800;
+    }
+    .det-stamp-row { display: flex; align-items: center; gap: 5px; margin-top: 7px; }
+    .det-stamp-btn {
+      padding: 3px 9px; border-radius: 999px; border: 1.5px solid #c49a62;
+      background: #fffdf8; color: #6b4522; font-size: 10.5px; font-weight: 900; cursor: pointer;
+    }
+    .det-stamp-btn.ok-on { background: #dcfce7; border-color: #16a34a; color: #166534; }
+    .det-stamp-btn.sus-on { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+    .det-btn-main {
+      width: 100%; padding: 11px 14px; border-radius: 16px;
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      border: 2px solid #fffbeb; border-bottom: 4px solid #92400e;
+      color: #fff; font-size: 14px; font-weight: 900; cursor: pointer;
+    }
+    .det-btn-main:disabled { opacity: 0.45; cursor: not-allowed; }
+    .det-btn-sec {
+      padding: 8px 13px; border-radius: 12px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f1ddb6 100%);
+      border: 1.8px solid #9c6a38; border-bottom: 3px solid #6e4520;
+      color: #4f2d11; font-size: 12px; font-weight: 900; cursor: pointer;
+    }
+    .det-quiz-choice {
+      padding: 9px 12px; border-radius: 12px; border: 2px solid #b58852;
+      background: #fffdf8; color: #3d220c; font-size: 15px; font-weight: 900;
+      cursor: pointer; text-align: center; transition: transform 0.1s;
+    }
+    .det-quiz-choice:active { transform: scale(0.95); }
+    .det-quiz-choice.used { opacity: 0.32; pointer-events: none; }
+    .det-order-box {
+      min-height: 44px; padding: 8px 10px; border-radius: 12px;
+      background: #fffbeb; border: 2px dashed #d97706;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 6px;
+    }
+    .det-order-pill {
+      padding: 5px 11px; border-radius: 10px; background: #d97706; color: #fff;
+      font-size: 14.5px; font-weight: 900; cursor: pointer;
+    }
+    .det-spotlight {
+      border-radius: 18px; padding: 16px 14px; text-align: center;
+      background: radial-gradient(circle at 50% 25%, #fffbeb 0%, #fde68a 58%, #f59e0b 100%);
+      border: 3px solid #78350f; box-shadow: 0 10px 26px rgba(120,53,15,0.28);
+    }
     .tp-clear-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 248px; margin-top: 6px; }
     .tp-clear-btn {
       padding: 11px 22px; border-radius: 999px;
@@ -3916,6 +4033,7 @@
                       </div>
                     </div>
                     <button id="f25-traveler-pill" class="hidden f25-pill f25-btn-pill" type="button" style="background:linear-gradient(180deg,#fef3c7,#fde68a); border-color:#d97706; color:#78350f; font-size:11px; padding:3px 9px;" title="旅人のメモのヒントを見る"></button>
+                    <button id="f25-detective-pill" class="hidden f25-pill f25-btn-pill" type="button" style="background:linear-gradient(180deg,#ede9fe,#ddd6fe); border-color:#7c3aed; color:#4c1d95; font-size:11px; padding:3px 9px;" title="たんてい手帳をひらく"></button>
                   </div>
                   <div class="f25-hud-right">
                     <button id="f25-btn-cam" class="f25-pill f25-btn-pill f25-icon-chip" type="button" title="カメラの広さをきりかえ">📷</button>
@@ -4526,6 +4644,25 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+
+    <!-- Cloud Island English Detective Mystery Event Modal -->
+    <div id="modal-detective" class="hidden fixed inset-0 flex items-center justify-center p-2" style="z-index:96; background:rgba(28,16,6,0.82); backdrop-filter:blur(4px);">
+      <div class="det-shell">
+        <div class="det-hdr">
+          <div style="min-width:0;">
+            <div class="det-hdr-title">🔍 雲の島・えいご名探偵</div>
+            <div id="det-header-sub" class="det-hdr-sub">File 01：きえた ハチミツパンケーキじけん</div>
+          </div>
+          <button id="btn-det-close" type="button" class="tp-icon-btn" title="とじる">✕</button>
+        </div>
+        <div id="det-tabs" class="det-tabs">
+          <button type="button" class="det-tab on" data-tab="board">📋 手がかり・ききこみ</button>
+          <button type="button" class="det-tab" data-tab="solve">🕵️ 推理する！</button>
+          <button type="button" class="det-tab" data-tab="files">📁 事件ファイル</button>
+        </div>
+        <div id="det-body" class="det-body"></div>
       </div>
     </div>
 
@@ -9166,6 +9303,7 @@
           foundSecrets25d: { date: '', ids: [], clovers: 0 },
           discoveredSpots25d: [],
           travelerToy25d: { step: 0, bestScore: 0, playedDate: '', guideSeen: false, rankings: [] },
+          detective25d: { case1: { started: false, solved: false, culpritSlot: -1, locOrder: [0, 1, 2], suspects: [], clues: [false, false, false], interviews: [false, false, false], marks: [0, 0, 0] }, solvedCases: [] },
           tag25d: { playedDate: '', bestTags: 0 },
           hideSeek25d: { playedDate: '', clears: 0 },
           stroll25d: { playedDate: '', bestScore: 0, guideSeen: false },
@@ -9353,6 +9491,23 @@
                   : []
               }
             : { step: 0, bestScore: 0, playedDate: '', guideSeen: false, rankings: [] },
+          detective25d: (raw.detective25d && typeof raw.detective25d === 'object')
+            ? {
+                case1: (raw.detective25d.case1 && typeof raw.detective25d.case1 === 'object')
+                  ? {
+                      started: Boolean(raw.detective25d.case1.started),
+                      solved: Boolean(raw.detective25d.case1.solved),
+                      culpritSlot: typeof raw.detective25d.case1.culpritSlot === 'number' ? raw.detective25d.case1.culpritSlot : -1,
+                      locOrder: Array.isArray(raw.detective25d.case1.locOrder) && raw.detective25d.case1.locOrder.length === 3 ? raw.detective25d.case1.locOrder.slice(0, 3) : [0, 1, 2],
+                      suspects: Array.isArray(raw.detective25d.case1.suspects) ? raw.detective25d.case1.suspects.slice(0, 3) : [],
+                      clues: Array.isArray(raw.detective25d.case1.clues) && raw.detective25d.case1.clues.length === 3 ? raw.detective25d.case1.clues.map(Boolean) : [false, false, false],
+                      interviews: Array.isArray(raw.detective25d.case1.interviews) && raw.detective25d.case1.interviews.length === 3 ? raw.detective25d.case1.interviews.map(Boolean) : [false, false, false],
+                      marks: Array.isArray(raw.detective25d.case1.marks) && raw.detective25d.case1.marks.length === 3 ? raw.detective25d.case1.marks.map((m) => Number(m) || 0) : [0, 0, 0]
+                    }
+                  : { started: false, solved: false, culpritSlot: -1, locOrder: [0, 1, 2], suspects: [], clues: [false, false, false], interviews: [false, false, false], marks: [0, 0, 0] },
+                solvedCases: Array.isArray(raw.detective25d.solvedCases) ? [...new Set(raw.detective25d.solvedCases.filter((s) => typeof s === 'string'))] : []
+              }
+            : { case1: { started: false, solved: false, culpritSlot: -1, locOrder: [0, 1, 2], suspects: [], clues: [false, false, false], interviews: [false, false, false], marks: [0, 0, 0] }, solvedCases: [] },
           tag25d: (raw.tag25d && typeof raw.tag25d === 'object')
             ? {
                 playedDate: typeof raw.tag25d.playedDate === 'string' ? raw.tag25d.playedDate : '',
@@ -19703,7 +19858,7 @@
           'modal-prof-call', 'modal-hints', 'modal-subtitle', 'modal-buddy-word-hint',
           'modal-world-farm', 'modal-farm-guide', 'modal-farm-signboard', 'modal-farm-fishing', 'modal-farm-cook-reveal',
           'modal-farm-dining', 'modal-farm-teaser', 'modal-farm-intro',
-          'modal-traveler-note', 'modal-traveler-pachinko', 'modal-monster-hide-seek', 'modal-farm-stroll-game', 'modal-tournament'
+          'modal-traveler-note', 'modal-traveler-pachinko', 'modal-detective', 'modal-monster-hide-seek', 'modal-farm-stroll-game', 'modal-tournament'
         ].forEach((id) => {
           if ($(id)) $(id).classList.add('hidden');
         });
@@ -21567,6 +21722,13 @@
         if (typeof fs.travelerToy25d.playedDate !== 'string') fs.travelerToy25d.playedDate = '';
         if (typeof fs.travelerToy25d.guideSeen !== 'boolean') fs.travelerToy25d.guideSeen = false;
         if (!Array.isArray(fs.travelerToy25d.rankings)) fs.travelerToy25d.rankings = [];
+        if (!fs.detective25d || typeof fs.detective25d !== 'object') {
+          fs.detective25d = { case1: { started: false, solved: false, culpritSlot: -1, locOrder: [0, 1, 2], suspects: [], clues: [false, false, false], interviews: [false, false, false], marks: [0, 0, 0] }, solvedCases: [] };
+        }
+        if (!fs.detective25d.case1 || typeof fs.detective25d.case1 !== 'object') {
+          fs.detective25d.case1 = { started: false, solved: false, culpritSlot: -1, locOrder: [0, 1, 2], suspects: [], clues: [false, false, false], interviews: [false, false, false], marks: [0, 0, 0] };
+        }
+        if (!Array.isArray(fs.detective25d.solvedCases)) fs.detective25d.solvedCases = [];
         if (!fs.tag25d || typeof fs.tag25d !== 'object') fs.tag25d = { playedDate: '', bestTags: 0 };
         if (typeof fs.tag25d.playedDate !== 'string') fs.tag25d.playedDate = '';
         if (typeof fs.tag25d.bestTags !== 'number' || !Number.isFinite(fs.tag25d.bestTags)) fs.tag25d.bestTags = 0;
@@ -34514,6 +34676,7 @@
         try { syncBicycleVisibility(); } catch (e) { console.warn('[Farm25D] syncBike:', e); }
         try { if (typeof syncCompanions25D === 'function') syncCompanions25D(); } catch (e) { console.warn('[Farm25D] syncComps:', e); }
         try { syncTravelerQuest25D(); } catch (e) { console.warn('[Farm25D] syncQuest:', e); }
+        try { if (typeof syncDetectiveQuest25D === 'function') syncDetectiveQuest25D(); } catch (e) { console.warn('[Farm25D] syncDetective:', e); }
         try { if (typeof syncLivestock25D === 'function') syncLivestock25D(); } catch (e) { console.warn('[Farm25D] syncLivestock:', e); }
         try { syncAudioMuteFromState(); } catch (e) { console.warn('[Farm25D] syncAudio:', e); }
         try { updateBagUI(); } catch (e) { console.warn('[Farm25D] updateBag:', e); }
@@ -35814,6 +35977,16 @@
         } else if (activeFarmTarget.kind === 'traveler_home') {
           playChime([440, 587, 784]);
           if (typeof openTravelerPachinkoGame === 'function') openTravelerPachinkoGame();
+        } else if (activeFarmTarget.kind === 'detective_start') {
+          const dn = activeFarmTarget.item;
+          playChime([523, 659, 784, 1046]);
+          spawnHeartBurst(dn.x, dn.baseY + 0.4, dn.z);
+          if (typeof openDetectiveEventModal === 'function') openDetectiveEventModal('intro');
+        } else if (activeFarmTarget.kind === 'detective_clue') {
+          const dn = activeFarmTarget.item;
+          playChime([587, 784, 1046]);
+          spawnHeartBurst(dn.x, dn.baseY + 0.4, dn.z);
+          if (typeof openDetectiveClueModal === 'function') openDetectiveClueModal(dn.clueIdx);
         } else if (activeFarmTarget.kind === 'monster_hide_seek') {
           playChime([392, 523, 659, 784]);
           if (typeof openMonsterHideSeekGame === 'function') openMonsterHideSeekGame('easy');
@@ -36058,6 +36231,30 @@
                   return;
                 } else {
                   show25DToast('🪵 もう少し近づいて タップしてみよう！');
+                }
+              }
+            }
+          }
+          if (Array.isArray(DETECTIVE_NODES_25D)) {
+            for (let di = 0; di < DETECTIVE_NODES_25D.length; di++) {
+              const dNode = DETECTIVE_NODES_25D[di];
+              if (!dNode || !dNode.mesh.visible) continue;
+              const hitsD = raycaster.intersectObject(dNode.mesh, true);
+              if (hitsD.length > 0) {
+                const distD = Math.hypot(player.x - dNode.x, player.z - dNode.z);
+                if (distD < 8.5) {
+                  joy.active = false; joy.pointerId = null; joy.vx = 0; joy.vz = 0;
+                  if (joyBase) joyBase.classList.add('hidden');
+                  playChime([523, 659, 784, 1046]);
+                  spawnHeartBurst(dNode.x, dNode.baseY + 0.4, dNode.z);
+                  if (dNode.kind === 'detective_start') {
+                    if (typeof openDetectiveEventModal === 'function') openDetectiveEventModal('intro');
+                  } else {
+                    if (typeof openDetectiveClueModal === 'function') openDetectiveClueModal(dNode.clueIdx);
+                  }
+                  return;
+                } else {
+                  show25DToast('🔍 もう少し近づいて タップしてみよう！');
                 }
               }
             }
@@ -36460,6 +36657,86 @@
         }
       }
       // Note: initial syncTravelerQuest25D() runs inside syncAllFromState() at the end of createInstance(), after tagGame/hideGame are initialized.
+      // Cloud Island Detective Mystery Event (Case 1: Empty Honey Pancake Plate at Campfire Hill + 3 Clue Nodes)
+      function makeDetectiveSprite(emoji, ringCol) {
+        const cv = document.createElement('canvas');
+        cv.width = 128; cv.height = 128;
+        const g = cv.getContext('2d');
+        const halo = g.createRadialGradient(64, 64, 10, 64, 64, 58);
+        halo.addColorStop(0, ringCol || 'rgba(196, 181, 253, 0.95)');
+        halo.addColorStop(0.65, 'rgba(254, 240, 138, 0.45)');
+        halo.addColorStop(1, 'rgba(254, 240, 138, 0)');
+        g.fillStyle = halo; g.beginPath(); g.arc(64, 64, 58, 0, Math.PI * 2); g.fill();
+        g.fillStyle = '#fffbeb'; g.strokeStyle = '#6d28d9'; g.lineWidth = 4.5;
+        g.beginPath(); g.arc(64, 64, 34, 0, Math.PI * 2); g.fill(); g.stroke();
+        g.font = 'bold 42px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+        g.fillText(emoji, 64, 67);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), transparent: true, depthWrite: false }));
+        sp.scale.set(1.9, 1.9, 1);
+        return sp;
+      }
+
+      var DETECTIVE_NODES_25D = [
+        { kind: 'detective_start', clueIdx: -1, x: 78.6,        z: 49.4,          label: '🥞 空っぽのお皿をしらべる', mesh: makeDetectiveSprite('🥞', 'rgba(251, 191, 36, 0.95)') },
+        { kind: 'detective_clue',  clueIdx: 0,  x: pierX2 + 1.2, z: pierZ - 0.8,  label: '🔍 雲の泉の手がかりをみる', mesh: makeDetectiveSprite('🔍', 'rgba(124, 58, 237, 0.92)') },
+        { kind: 'detective_clue',  clueIdx: 1,  x: 49.6,        z: 1.4,           label: '🔍 ふうしゃの手がかりをみる', mesh: makeDetectiveSprite('🔍', 'rgba(124, 58, 237, 0.92)') },
+        { kind: 'detective_clue',  clueIdx: 2,  x: seaPierX + 1.2, z: seaPierZEnd - 2.6, label: '🔍 海辺の手がかりをみる', mesh: makeDetectiveSprite('🔍', 'rgba(124, 58, 237, 0.92)') }
+      ];
+      DETECTIVE_NODES_25D.forEach((n) => {
+        const yBase = (n.clueIdx === 0) ? (pierY + 0.95) : (getTerrainY(n.x, n.z) + 1.12);
+        n.baseY = yBase;
+        n.mesh.position.set(n.x, yBase, n.z);
+        n.mesh.visible = false;
+        scene.add(n.mesh);
+      });
+
+      const detectivePillEl = document.getElementById('f25-detective-pill');
+      if (detectivePillEl) {
+        detectivePillEl.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          if (typeof openDetectiveEventModal === 'function') openDetectiveEventModal();
+        });
+      }
+      function syncDetectiveQuest25D() {
+        if (!Array.isArray(DETECTIVE_NODES_25D) || !DETECTIVE_NODES_25D.length) return;
+        const fs = getFarmState();
+        const c1 = (fs.detective25d && fs.detective25d.case1) ? fs.detective25d.case1 : { started: false, solved: false, clues: [false, false, false], interviews: [false, false, false] };
+        DETECTIVE_NODES_25D.forEach((n) => {
+          if (!n || !n.mesh) return;
+          if (n.kind === 'detective_start') {
+            n.mesh.visible = !c1.started && !c1.solved;
+          } else {
+            n.mesh.visible = Boolean(c1.started && !c1.solved && !(c1.clues && c1.clues[n.clueIdx]));
+          }
+        });
+        if (detectivePillEl) {
+          const busy = (typeof tagGame !== 'undefined' && tagGame.active) || (typeof hideGame !== 'undefined' && hideGame.active) || player.mode === 'sliding' || player.mode === 'slide_jump' || player.mode === 'river_splash';
+          if (!busy && (c1.started || c1.solved)) {
+            const clueN = (c1.clues || []).filter(Boolean).length;
+            const intN = (c1.interviews || []).filter(Boolean).length;
+            if (c1.solved) {
+              detectivePillEl.textContent = `🔍 探偵ファイル ★${(fs.detective25d.solvedCases || []).length || 1}/3`;
+              detectivePillEl.style.background = 'linear-gradient(180deg,#dcfce7,#bbf7d0)';
+              detectivePillEl.style.borderColor = '#15803d';
+              detectivePillEl.style.color = '#14532d';
+            } else if (clueN === 3 && intN === 3) {
+              detectivePillEl.textContent = '🕵️ 推理タイムへ！';
+              detectivePillEl.style.background = 'linear-gradient(180deg,#fef08a,#f59e0b)';
+              detectivePillEl.style.borderColor = '#92400e';
+              detectivePillEl.style.color = '#451a03';
+            } else {
+              detectivePillEl.textContent = `🔍 手帳 (手${clueN}/3・聞${intN}/3)`;
+              detectivePillEl.style.background = 'linear-gradient(180deg,#ede9fe,#ddd6fe)';
+              detectivePillEl.style.borderColor = '#7c3aed';
+              detectivePillEl.style.color = '#4c1d95';
+            }
+            detectivePillEl.classList.remove('hidden');
+          } else {
+            detectivePillEl.classList.add('hidden');
+          }
+        }
+      }
+
 
       function updateStrollUI() {
         if (!strollPillEl) return;
@@ -37651,6 +37928,22 @@
             mmCtx.fillText(curStepM === 3 ? '🎁' : '✉️', qx, qy + 0.5);
             mmCtx.restore();
           }
+        }
+        // Pulsing Detective Mystery Event markers on Mini-Map (🥞 at Campfire Hill before start, 🔍 at uncollected clues during investigation)
+        if (!tagGame.active && !hideGame.active && Array.isArray(DETECTIVE_NODES_25D)) {
+          DETECTIVE_NODES_25D.forEach((dm) => {
+            if (!dm || !dm.mesh || !dm.mesh.visible) return;
+            const [dxm, dym] = toM(dm.x, dm.z);
+            const dPulse = 8.5 + Math.sin(t * 4.0) * 2.8;
+            mmCtx.save();
+            mmCtx.strokeStyle = dm.kind === 'detective_start' ? 'rgba(217, 119, 6, 0.95)' : 'rgba(124, 58, 237, 0.95)';
+            mmCtx.fillStyle = dm.kind === 'detective_start' ? 'rgba(254, 243, 199, 0.48)' : 'rgba(237, 233, 254, 0.50)';
+            mmCtx.lineWidth = 2.3;
+            mmCtx.beginPath(); mmCtx.arc(dxm, dym, dPulse, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
+            mmCtx.font = '12.5px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
+            mmCtx.fillText(dm.kind === 'detective_start' ? '🥞' : '🔍', dxm, dym + 0.5);
+            mmCtx.restore();
+          });
         }
         const [plx, ply] = toM(player.x, player.z);
         mmCtx.fillStyle = '#ef4444'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 3;
@@ -39197,6 +39490,16 @@
           }
         }
 
+        if (!bestTarget && player.mode === 'walk' && Array.isArray(DETECTIVE_NODES_25D)) {
+          for (let di = 0; di < DETECTIVE_NODES_25D.length; di++) {
+            const dn = DETECTIVE_NODES_25D[di];
+            if (!dn || !dn.mesh.visible) continue;
+            if (Math.hypot(player.x - dn.x, player.z - dn.z) < 4.8) {
+              bestTarget = { kind: dn.kind, item: dn };
+              break;
+            }
+          }
+        }
         if (!bestTarget && player.mode === 'walk') {
           const dMh = Math.hypot(player.x - mhSpotX, player.z - mhSpotZ);
           const dSl = Math.hypot(player.x - slideStartX, player.z - slideStartZ);
@@ -39234,6 +39537,13 @@
           }
         }
 
+        if (Array.isArray(DETECTIVE_NODES_25D)) {
+          DETECTIVE_NODES_25D.forEach((dn, di) => {
+            if (dn && dn.mesh && dn.mesh.visible) {
+              dn.mesh.position.y = dn.baseY + Math.sin(t * 2.8 + di * 1.3) * 0.18;
+            }
+          });
+        }
         if (tagGame.active || hideGame.active) {
           bestTarget = null;
           nearestSpot = null;
@@ -39293,6 +39603,10 @@
             btnFarmAct.textContent = '🎁 Open Toy Box! (木箱をあける)';
           } else if (activeFarmTarget.kind === 'traveler_home') {
             btnFarmAct.textContent = '🪵 Play Pachinko! (木パチンコ)';
+          } else if (activeFarmTarget.kind === 'detective_start') {
+            btnFarmAct.textContent = '🥞 空っぽのお皿をしらべる！';
+          } else if (activeFarmTarget.kind === 'detective_clue') {
+            btnFarmAct.textContent = (activeFarmTarget.item && activeFarmTarget.item.label) || '🔍 手がかりをしらべる！';
           } else if (activeFarmTarget.kind === 'monster_hide_seek') {
             btnFarmAct.textContent = '🔭 Look Out! Hide & Seek (かみなり雲を見張る)';
           } else if (activeFarmTarget.kind === 'slide_record_board') {
@@ -40212,6 +40526,682 @@
           });
         }
         return api;
+      })();
+
+
+
+      // =====================================================================
+      // Cloud Island English Detective Mystery Event (Case 1 + 3-Case Framework)
+      // =====================================================================
+      const DET_LOCATIONS = [
+        { id: 'pond',     nameJa: '💧 雲の泉',     enPlace: 'the pond',     icon: '💧', nearHint: 'by the water',    seenExtra: 'I saw a big fish!',        glossSeen: [['pond', 'いけ']] },
+        { id: 'windmill', nameJa: '🌬️ ふうしゃ',   enPlace: 'the windmill', icon: '🌬️', nearHint: 'by the windmill', seenExtra: 'It was very windy!',       glossSeen: [['windmill', 'ふうしゃ'], ['windy', '風がつよい']] },
+        { id: 'beach',    nameJa: '🏖️ 南の海辺',   enPlace: 'the beach',    icon: '🏖️', nearHint: 'on the sand',     seenExtra: 'I found a pretty shell!',  glossSeen: [['beach', 'うみべ'], ['shell', 'かいがら']] }
+      ];
+
+      const DET_QUIZZES = [
+        {
+          type: 'order',
+          level: '英検5級・並べ替え',
+          jpPrompt: '「どこにいたの？」と 英語できいてみよう！',
+          tokens: ['Where', 'were', 'you', '?'],
+          shuffled: ['you', 'Where', '?', 'were'],
+          explain: '「どこに」は <b>Where</b> からスタート！<br/><b>Where → were → you → ?</b> のじゅんだよ。もういちどやってみよう！'
+        },
+        {
+          type: 'fill',
+          level: '英検4級・穴埋め',
+          jpPrompt: '「パンケーキを食べたの？」と 英語できいてみよう！',
+          before: 'Did you',
+          after: 'the pancake?',
+          choices: ['eat', 'ate', 'eating'],
+          answer: 'eat',
+          explain: '<b>Did</b> を使うときは、うしろの動詞はもとの形（原形）になるよ！<br/>ate ではなく <b>eat</b> をえらぼう！'
+        },
+        {
+          type: 'fill',
+          level: '英検4級・穴埋め',
+          jpPrompt: '「何をしたの？」と 過去形で英語できいてみよう！',
+          before: 'What',
+          after: 'you do?',
+          choices: ['did', 'do', 'are'],
+          answer: 'did',
+          explain: '「何をしたの？」と過去のことをきくときは <b>did</b> を使うよ！<br/>（do は「ふだん」、are は「〜ですか」）'
+        }
+      ];
+
+      let detUi = { tab: 'board', activeQuizSlot: -1, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showReveal: false, freshClueIdx: -1, showIntro: false };
+
+      function detSpeak(txt) {
+        if (typeof speakEnglish === 'function') { speakEnglish(txt); return; }
+        try {
+          if (!('speechSynthesis' in window)) return;
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(txt); u.lang = 'en-US'; u.rate = 0.88;
+          window.speechSynthesis.speak(u);
+        } catch (_) {}
+      }
+
+      function detTone(kind) {
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
+        try {
+          const ac = getAudioCtx();
+          if (!ac) return;
+          if (ac.state !== 'running') ac.resume().catch(() => {});
+          const now = ac.currentTime;
+          const t = (type, f1, f2, d, dur, vol) => {
+            const o = ac.createOscillator(), g = ac.createGain();
+            o.type = type; o.frequency.setValueAtTime(f1, now + d);
+            if (f2 !== f1) o.frequency.exponentialRampToValueAtTime(Math.max(40, f2), now + d + dur);
+            g.gain.setValueAtTime(0.0001, now + d);
+            g.gain.linearRampToValueAtTime(vol, now + d + 0.01);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + d + dur);
+            o.connect(g); g.connect(ac.destination);
+            o.start(now + d); o.stop(now + d + dur + 0.02);
+          };
+          if (kind === 'clue') { t('triangle', 523, 784, 0, 0.14, 0.22); t('sine', 1046, 1046, 0.08, 0.24, 0.18); }
+          else if (kind === 'ok') { [523, 659, 784, 1046].forEach((f, i) => t('triangle', f, f, i * 0.06, 0.24, 0.22)); }
+          else if (kind === 'solve') { [440, 554, 659, 880, 1108, 1318].forEach((f, i) => t('triangle', f, f, i * 0.065, 0.34, 0.24)); }
+          else if (kind === 'ng') { t('sawtooth', 220, 135, 0, 0.22, 0.16); }
+          else { t('triangle', 380, 300, 0, 0.05, 0.14); }
+        } catch (_) {}
+      }
+
+      function detPickSuspectsFromIsland() {
+        const comps = (typeof getFarmCompanionsList === 'function') ? getFarmCompanionsList() : [];
+        const list = [];
+        comps.forEach((c) => {
+          if (c && c.name && list.length < 3 && !list.some((x) => x.name === c.name)) {
+            list.push({ id: c.id || `c_${list.length}`, name: c.name, img: c.img || '', emoji: '🐾' });
+          }
+        });
+        const fallbacks = [
+          { id: 'det_koko', name: 'Koko', img: '', emoji: '🦊' },
+          { id: 'det_momo', name: 'Momo', img: '', emoji: '🐰' },
+          { id: 'det_pochi', name: 'Pochi', img: '', emoji: '🐶' }
+        ];
+        fallbacks.forEach((fb) => {
+          if (list.length < 3 && !list.some((x) => x.name === fb.name)) list.push(fb);
+        });
+        return list.slice(0, 3);
+      }
+
+      function ensureDetectiveCase1(forceReset) {
+        const fs = getFarmState();
+        if (!fs.detective25d || typeof fs.detective25d !== 'object') {
+          fs.detective25d = { case1: null, solvedCases: [] };
+        }
+        let c1 = fs.detective25d.case1;
+        if (forceReset || !c1 || !Array.isArray(c1.suspects) || c1.suspects.length < 3 || c1.culpritSlot < 0 || c1.culpritSlot > 2) {
+          const suspects = detPickSuspectsFromIsland();
+          const locOrder = [0, 1, 2].sort(() => Math.random() - 0.5);
+          const culpritSlot = Math.floor(Math.random() * 3);
+          c1 = {
+            started: forceReset ? true : Boolean(c1 && c1.started),
+            solved: forceReset ? false : Boolean(c1 && c1.solved),
+            culpritSlot,
+            locOrder,
+            suspects,
+            clues: [false, false, false],
+            interviews: [false, false, false],
+            marks: [0, 0, 0]
+          };
+          fs.detective25d.case1 = c1;
+          saveState();
+        }
+        return c1;
+      }
+      window.ensureDetectiveCase1 = ensureDetectiveCase1;
+
+      function detGetTestimony(c1, slotIdx) {
+        const locIdx = c1.locOrder[slotIdx];
+        const loc = DET_LOCATIONS[locIdx] || DET_LOCATIONS[0];
+        const isCulprit = (slotIdx === c1.culpritSlot);
+        if (isCulprit) {
+          return {
+            en: `No! I went to ${loc.enPlace}. I did not eat the pancake!`,
+            gloss: [['went to', '〜へ行った'], [loc.enPlace.replace('the ', ''), loc.nameJa.replace(/^.\s*/, '')]]
+          };
+        }
+        return {
+          en: `I was at ${loc.enPlace}. ${loc.seenExtra}`,
+          gloss: loc.glossSeen
+        };
+      }
+
+      function detGetClueData(c1, clueLocIdx) {
+        const loc = DET_LOCATIONS[clueLocIdx] || DET_LOCATIONS[0];
+        const suspectSlot = c1.locOrder.indexOf(clueLocIdx);
+        const sus = c1.suspects[suspectSlot] || { name: 'Friend' };
+        const isCulpritLoc = (suspectSlot === c1.culpritSlot);
+        if (isCulpritLoc) {
+          return {
+            loc,
+            isSmokingGun: true,
+            title: `${loc.nameJa}の メモ`,
+            en: `Nobody came to ${loc.enPlace} today! There are NO footprints at all.`,
+            gloss: [['nobody', 'だれも〜ない'], ['came', '来た'], ['footprints', 'あしあと']]
+          };
+        }
+        if (suspectSlot === 0 || (suspectSlot === 1 && c1.culpritSlot === 0)) {
+          return {
+            loc,
+            isSmokingGun: false,
+            title: `${loc.nameJa}の 目撃メモ`,
+            en: `${sus.name} was really here today! I saw ${sus.name} ${loc.nearHint}.`,
+            gloss: [['really', 'ほんとうに'], ['saw', '見た']]
+          };
+        }
+        return {
+          loc,
+          isSmokingGun: false,
+          title: `${loc.nameJa}の 落としものメモ`,
+          en: `${sus.name} was here! ${sus.name} dropped a green clover here.`,
+          gloss: [['dropped', '落とした'], ['clover', 'クローバー']]
+        };
+      }
+
+      function detGlossHtml(glossList) {
+        if (!Array.isArray(glossList) || !glossList.length) return '';
+        return `<div class="det-gloss-row">${glossList.map(([w, ja]) => `<span class="det-word-chip">${w} ＝ ${ja}</span>`).join('')}</div>`;
+      }
+
+      function detAvatarHtml(sus) {
+        if (sus && sus.img) return `<div class="det-avatar"><img src="${sus.img}" alt="${sus.name}"/></div>`;
+        return `<div class="det-avatar">${(sus && sus.emoji) || '🐾'}</div>`;
+      }
+
+      function closeDetectiveModal() {
+        const m = $('modal-detective');
+        if (m) m.classList.add('hidden');
+        if (window.Farm25D && $('modal-world-farm') && !$('modal-world-farm').classList.contains('hidden') && $('farm-panel-field') && !$('farm-panel-field').classList.contains('hidden')) {
+          if (window.Farm25D.syncFromState) window.Farm25D.syncFromState();
+          window.Farm25D.resume();
+        }
+      }
+
+      function openDetectiveEventModal(mode) {
+        const modal = $('modal-detective');
+        if (!modal) return;
+        if (window.Farm25D) window.Farm25D.pause();
+        const c1 = ensureDetectiveCase1(false);
+        if (mode === 'intro' && !c1.started) {
+          c1.started = true;
+          saveState();
+          detUi = { tab: 'board', activeQuizSlot: -1, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showReveal: false, freshClueIdx: -1, showIntro: true };
+        } else {
+          detUi.showIntro = false;
+          detUi.freshClueIdx = -1;
+          detUi.activeQuizSlot = -1;
+          detUi.quizMsg = '';
+          detUi.solveMsg = '';
+          const clueN = c1.clues.filter(Boolean).length;
+          const intN = c1.interviews.filter(Boolean).length;
+          if (c1.solved) {
+            detUi.tab = 'files';
+          } else if (clueN === 3 && intN === 3) {
+            detUi.tab = 'solve';
+          } else {
+            detUi.tab = 'board';
+          }
+        }
+        modal.classList.remove('hidden');
+        detRenderModal();
+      }
+      window.openDetectiveEventModal = openDetectiveEventModal;
+
+      function openDetectiveClueModal(clueIdx) {
+        const modal = $('modal-detective');
+        if (!modal) return;
+        if (window.Farm25D) window.Farm25D.pause();
+        const c1 = ensureDetectiveCase1(false);
+        if (!c1.started) c1.started = true;
+        if (clueIdx >= 0 && clueIdx <= 2) {
+          c1.clues[clueIdx] = true;
+          saveState();
+        }
+        detUi.tab = 'board';
+        detUi.showIntro = false;
+        detUi.activeQuizSlot = -1;
+        detUi.freshClueIdx = clueIdx;
+        modal.classList.remove('hidden');
+        detRenderModal();
+        const cd = detGetClueData(c1, clueIdx);
+        if (cd && cd.en) detSpeak(cd.en);
+      }
+      window.openDetectiveClueModal = openDetectiveClueModal;
+
+      function detRenderModal() {
+        const body = $('det-body');
+        if (!body) return;
+        const fs = getFarmState();
+        const c1 = ensureDetectiveCase1(false);
+        const clueN = c1.clues.filter(Boolean).length;
+        const intN = c1.interviews.filter(Boolean).length;
+        const allReady = (clueN === 3 && intN === 3);
+
+        // Update tabs
+        document.querySelectorAll('#det-tabs .det-tab').forEach((btn) => {
+          const t = btn.dataset.tab;
+          btn.classList.toggle('on', t === detUi.tab && !detUi.showIntro && detUi.freshClueIdx < 0 && detUi.activeQuizSlot < 0 && !detUi.showReveal);
+          btn.classList.toggle('ready-pulse', t === 'solve' && allReady && !c1.solved);
+        });
+
+        // 0. Event Intro Story Screen (Milky Sugiyama style opening!)
+        if (detUi.showIntro) {
+          body.innerHTML = `
+            <div class="det-spotlight" style="background:linear-gradient(180deg,#fffbeb,#fde68a);">
+              <div style="font-size:46px; line-height:1.1;">🥞🔍</div>
+              <div style="display:inline-block; margin-top:6px; padding:3px 12px; border-radius:999px; background:#78350f; color:#fef3c7; font-size:11px; font-weight:900;">じけん発生！ File 01</div>
+              <h3 style="font-size:18px; font-weight:900; color:#451a03; margin:8px 0 6px;">きえた ハチミツパンケーキじけん</h3>
+              <p style="font-size:12.5px; font-weight:800; color:#5b3818; line-height:1.6; text-align:left; background:rgba(255,255,255,0.75); padding:10px 12px; border-radius:12px;">
+                たき火の丘に置いておいた <b>ハチミツパンケーキ</b> が、きれいさっぱり消えている！<br/>
+                お皿のふちにハチミツが少しだけ残っているぞ…。<br/>
+                どうやら、雲の島にいる <b>仲間の3匹のだれか</b> がつまみ食いして、ウソをついているみたいだ！
+              </p>
+              <div style="margin-top:10px; padding:9px 11px; border-radius:12px; background:#fffdf8; border:1.8px solid #b58852; text-align:left; font-size:11.5px; font-weight:800; color:#5b3818;">
+                <div>🔎 <b>① 島で3つの手がかりをさがそう！</b>（💧雲の泉・🌬️ふうしゃ・🏖️南の海辺）</div>
+                <div style="margin-top:4px;">💬 <b>② 仲間3匹に英語でききこみしよう！</b>（手帳からいつでもOK）</div>
+                <div style="margin-top:4px;">🕵️ <b>③ ぜんぶそろったら「ウソつき」を推理だ！</b></div>
+              </div>
+              <button id="btn-det-start-go" type="button" class="det-btn-main" style="margin-top:12px;">🔍 そうさスタート！</button>
+            </div>`;
+          if ($('btn-det-start-go')) $('btn-det-start-go').onclick = () => { detTone('ok'); detUi.showIntro = false; detRenderModal(); };
+          return;
+        }
+
+        // 1. Fresh Clue Discovery Popup
+        if (detUi.freshClueIdx >= 0) {
+          const cd = detGetClueData(c1, detUi.freshClueIdx);
+          body.innerHTML = `
+            <div class="det-card highlight" style="text-align:center; padding:14px;">
+              <div style="font-size:40px; line-height:1;">${cd.loc.icon}🔍</div>
+              <div style="display:inline-block; margin-top:6px; padding:2px 11px; border-radius:999px; background:#7c3aed; color:#fff; font-size:10.5px; font-weight:900;">手がかりハッケン！（${clueN} / 3）</div>
+              <div style="font-size:15px; font-weight:900; color:#451a03; margin-top:6px;">${cd.title}</div>
+              <div class="det-en-box" style="text-align:left; margin-top:10px;">
+                <span class="det-en-txt">${cd.en}</span>
+                <button type="button" class="det-spk-btn" id="btn-det-fresh-spk">🔊</button>
+              </div>
+              ${detGlossHtml(cd.gloss)}
+              <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:10px;">たんてい手帳に きろくしたよ！</div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button id="btn-det-fresh-board" type="button" class="det-btn-sec" style="flex:1;">📋 手帳を見る</button>
+                <button id="btn-det-fresh-map" type="button" class="det-btn-main" style="flex:1; padding:9px;">🏝️ 島にもどる</button>
+              </div>
+            </div>`;
+          if ($('btn-det-fresh-spk')) $('btn-det-fresh-spk').onclick = () => detSpeak(cd.en);
+          if ($('btn-det-fresh-board')) $('btn-det-fresh-board').onclick = () => { detTone('tick'); detUi.freshClueIdx = -1; detRenderModal(); };
+          if ($('btn-det-fresh-map')) $('btn-det-fresh-map').onclick = () => { detTone('tick'); detUi.freshClueIdx = -1; closeDetectiveModal(); };
+          return;
+        }
+
+        // 2. Interrogation English Quiz Screen (Order = Eiken 5, Fill = Eiken 4)
+        if (detUi.activeQuizSlot >= 0) {
+          const slot = detUi.activeQuizSlot;
+          const sus = c1.suspects[slot];
+          const q = DET_QUIZZES[slot];
+          let qContent = '';
+          if (q.type === 'order') {
+            const pickedHtml = detUi.orderPicked.length
+              ? detUi.orderPicked.map((idx, pos) => `<span class="det-order-pill" data-pos="${pos}">${q.shuffled[idx]}</span>`).join('')
+              : '<span style="font-size:12px;font-weight:800;color:#b45309;">下の単語を じゅんばんにタップしよう！</span>';
+            const bankHtml = q.shuffled.map((w, i) => `<button type="button" class="det-quiz-choice${detUi.orderPicked.includes(i) ? ' used' : ''}" data-oidx="${i}">${w}</button>`).join('');
+            qContent = `
+              <div class="det-order-box" id="det-order-box">${pickedHtml}</div>
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:10px;" id="det-order-bank">${bankHtml}</div>
+              <div style="display:flex; gap:8px; margin-top:10px;">
+                <button id="btn-det-order-clear" type="button" class="det-btn-sec" style="flex:1;">↩️ やりなおす</button>
+                <button id="btn-det-order-check" type="button" class="det-btn-main" style="flex:2; padding:9px;" ${detUi.orderPicked.length < q.tokens.length ? 'disabled' : ''}>💬 これで きいてみる！</button>
+              </div>`;
+          } else {
+            const choicesHtml = q.choices.map((ch) => `<button type="button" class="det-quiz-choice" data-fill="${ch}">${ch}</button>`).join('');
+            qContent = `
+              <div class="det-en-box" style="justify-content:center; font-size:16.5px; font-weight:900; color:#3d220c;">
+                <span>${q.before} <span style="display:inline-block;min-width:56px;border-bottom:3px solid #d97706;color:#d97706;text-align:center;">( ? )</span> ${q.after}</span>
+              </div>
+              <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:12px;" id="det-fill-bank">${choicesHtml}</div>`;
+          }
+          body.innerHTML = `
+            <div class="det-card highlight">
+              <div class="det-row-top">
+                ${detAvatarHtml(sus)}
+                <div>
+                  <span style="display:inline-block;padding:2px 8px;border-radius:999px;background:#7c3aed;color:#fff;font-size:10px;font-weight:900;">${q.level}</span>
+                  <div style="font-size:14.5px; font-weight:900; color:#3d220c; margin-top:2px;">${sus.name} に ききこみ！</div>
+                </div>
+              </div>
+              <p style="font-size:12.5px; font-weight:900; color:#5b3818; margin:10px 0 8px;">${q.jpPrompt}</p>
+              ${qContent}
+              ${detUi.quizMsg ? `<div style="margin-top:10px; padding:9px 11px; border-radius:12px; background:${detUi.quizErr ? '#fef2f2' : '#ecfdf5'}; border:1.5px solid ${detUi.quizErr ? '#ef4444' : '#10b981'}; color:${detUi.quizErr ? '#991b1b' : '#065f46'}; font-size:12px; font-weight:800; line-height:1.5;">${detUi.quizMsg}</div>` : ''}
+              <button id="btn-det-quiz-back" type="button" class="det-btn-sec" style="width:100%; margin-top:10px;">← 手帳にもどる</button>
+            </div>`;
+          if ($('btn-det-quiz-back')) $('btn-det-quiz-back').onclick = () => { detTone('tick'); detUi.activeQuizSlot = -1; detUi.quizMsg = ''; detRenderModal(); };
+          if (q.type === 'order') {
+            document.querySelectorAll('#det-order-bank [data-oidx]').forEach((b) => {
+              b.onclick = () => {
+                detTone('tick');
+                detUi.orderPicked.push(Number(b.dataset.oidx));
+                detUi.quizMsg = '';
+                detRenderModal();
+              };
+            });
+            document.querySelectorAll('#det-order-box [data-pos]').forEach((p) => {
+              p.onclick = () => {
+                detTone('tick');
+                detUi.orderPicked.splice(Number(p.dataset.pos), 1);
+                detRenderModal();
+              };
+            });
+            if ($('btn-det-order-clear')) $('btn-det-order-clear').onclick = () => { detTone('tick'); detUi.orderPicked = []; detUi.quizMsg = ''; detRenderModal(); };
+            if ($('btn-det-order-check')) $('btn-det-order-check').onclick = () => {
+              const built = detUi.orderPicked.map((i) => q.shuffled[i]).join(' ');
+              const target = q.tokens.join(' ');
+              if (built === target) {
+                detTone('ok');
+                c1.interviews[slot] = true;
+                saveState();
+                detUi.activeQuizSlot = -1; detUi.orderPicked = []; detUi.quizMsg = '';
+                detRenderModal();
+                const tm = detGetTestimony(c1, slot);
+                detSpeak(tm.en);
+              } else {
+                detTone('ng');
+                detUi.orderPicked = [];
+                detUi.quizErr = true;
+                detUi.quizMsg = `❌ おしい！<br/>${q.explain}`;
+                detRenderModal();
+              }
+            };
+          } else {
+            document.querySelectorAll('#det-fill-bank [data-fill]').forEach((b) => {
+              b.onclick = () => {
+                if (b.dataset.fill === q.answer) {
+                  detTone('ok');
+                  c1.interviews[slot] = true;
+                  saveState();
+                  detUi.activeQuizSlot = -1; detUi.quizMsg = '';
+                  detRenderModal();
+                  const tm = detGetTestimony(c1, slot);
+                  detSpeak(tm.en);
+                } else {
+                  detTone('ng');
+                  detUi.quizErr = true;
+                  detUi.quizMsg = `❌ おしい！<br/>${q.explain}`;
+                  detRenderModal();
+                }
+              };
+            });
+          }
+          return;
+        }
+
+        // 3. Dramatic Spotlight Reveal & Confession Screen!
+        if (detUi.showReveal) {
+          const cul = c1.suspects[c1.culpritSlot];
+          const culLocIdx = c1.locOrder[c1.culpritSlot];
+          const culTest = detGetTestimony(c1, c1.culpritSlot);
+          const culClue = detGetClueData(c1, culLocIdx);
+          const confessEn = `Busted! The honey pancake smelled so good... I'm sorry!`;
+          body.innerHTML = `
+            <div class="det-spotlight">
+              <div style="display:inline-block; padding:3px 12px; border-radius:999px; background:#dc2626; color:#fff; font-size:11px; font-weight:900;">✨ じけんかいけつ！ ✨</div>
+              <div style="font-size:20px; font-weight:900; color:#451a03; margin:6px 0;">ズバリ！犯人は「${cul.name}」だ！</div>
+              <div style="display:flex; justify-content:center; margin:8px 0;">${detAvatarHtml(cul)}</div>
+              <div style="text-align:left; background:rgba(255,255,255,0.88); border:2px solid #b45309; border-radius:14px; padding:10px 12px; margin-top:8px;">
+                <div style="font-size:11px; font-weight:900; color:#b45309;">🔍 ウソのしょうこ</div>
+                <div style="font-size:12.5px; font-weight:900; color:#991b1b; margin-top:4px;">💬 ${cul.name}: "${culTest.en}"</div>
+                <div style="font-size:12.5px; font-weight:900; color:#065f46; margin-top:4px;">📝 ${culClue.loc.nameJa}: "${culClue.en}"</div>
+              </div>
+              <div class="det-en-box" style="text-align:left; background:#fffdf8; margin-top:10px;">
+                <div>
+                  <div style="font-size:11px; font-weight:900; color:#7c3aed;">💦 ${cul.name} の白状</div>
+                  <div class="det-en-txt" style="margin-top:2px;">"${confessEn}"</div>
+                </div>
+                <button type="button" class="det-spk-btn" id="btn-det-confess-spk">🔊</button>
+              </div>
+              ${detGlossHtml([['busted', 'ばれた！'], ['smelled', 'においがした']])}
+              <div style="margin-top:10px; padding:7px 12px; border-radius:999px; background:#15803d; color:#fff; font-size:12px; font-weight:900; display:inline-block;">🏆 名探偵バッジ ★1 / 3 ゲット！</div>
+              <button id="btn-det-reveal-done" type="button" class="det-btn-main" style="margin-top:12px;">📁 事件ファイルを見る</button>
+            </div>`;
+          if ($('btn-det-confess-spk')) $('btn-det-confess-spk').onclick = () => detSpeak(confessEn);
+          if ($('btn-det-reveal-done')) $('btn-det-reveal-done').onclick = () => { detTone('tick'); detUi.showReveal = false; detUi.tab = 'files'; detRenderModal(); };
+          return;
+        }
+
+        // 4. Tab: Evidence Board (Testimonies + Field Clues)
+        if (detUi.tab === 'board') {
+          const susHtml = c1.suspects.map((sus, idx) => {
+            const done = Boolean(c1.interviews[idx]);
+            const mark = c1.marks[idx] || 0;
+            if (!done) {
+              return `
+                <div class="det-card locked">
+                  <div class="det-row-top" style="justify-content:space-between;">
+                    <div class="det-row-top">
+                      ${detAvatarHtml(sus)}
+                      <div>
+                        <div style="font-size:14px; font-weight:900; color:#3d220c;">${sus.name}</div>
+                        <div style="font-size:11px; font-weight:800; color:#7a5c3e;">まだ ききこみしていないよ</div>
+                      </div>
+                    </div>
+                    <button type="button" class="det-btn-sec" data-ask="${idx}">💬 ききこみ！</button>
+                  </div>
+                </div>`;
+            }
+            const tm = detGetTestimony(c1, idx);
+            return `
+              <div class="det-card">
+                <div class="det-row-top">
+                  ${detAvatarHtml(sus)}
+                  <div style="flex:1; min-width:0;">
+                    <div style="font-size:14px; font-weight:900; color:#3d220c;">${sus.name} の証言</div>
+                    <div class="det-stamp-row">
+                      <button type="button" class="det-stamp-btn${mark === 1 ? ' ok-on' : ''}" data-mark="${idx}:1">⭕ アリバイOK</button>
+                      <button type="button" class="det-stamp-btn${mark === 2 ? ' sus-on' : ''}" data-mark="${idx}:2">❓ あやしい！</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="det-en-box">
+                  <span class="det-en-txt">"${tm.en}"</span>
+                  <button type="button" class="det-spk-btn" data-spkt="${idx}">🔊</button>
+                </div>
+                ${detGlossHtml(tm.gloss)}
+              </div>`;
+          }).join('');
+
+          const cluesHtml = DET_LOCATIONS.map((loc, cIdx) => {
+            const found = Boolean(c1.clues[cIdx]);
+            if (!found) {
+              return `
+                <div class="det-card locked">
+                  <div style="display:flex; align-items:center; justify-content:space-between;">
+                    <span style="font-size:13px; font-weight:900; color:#5b3818;">${loc.nameJa} の手がかり</span>
+                    <span style="font-size:11px; font-weight:800; color:#7c3aed;">🔍 島を歩いてさがそう！</span>
+                  </div>
+                </div>`;
+            }
+            const cd = detGetClueData(c1, cIdx);
+            return `
+              <div class="det-card">
+                <div style="font-size:12.5px; font-weight:900; color:#5b3818;">${cd.title}</div>
+                <div class="det-en-box">
+                  <span class="det-en-txt">${cd.en}</span>
+                  <button type="button" class="det-spk-btn" data-spkc="${cIdx}">🔊</button>
+                </div>
+                ${detGlossHtml(cd.gloss)}
+              </div>`;
+          }).join('');
+
+          body.innerHTML = `
+            ${allReady && !c1.solved ? `<button id="btn-det-go-solve" type="button" class="det-btn-main">🕵️ ぜんぶそろった！推理タイムへ ▶</button>` : ''}
+            <div class="det-sec-hdr"><span>💬 仲間へのききこみ（${intN} / 3）</span><span style="font-size:10.5px;color:#7a5c3e;">スタンプで整理しよう</span></div>
+            ${susHtml}
+            <div class="det-sec-hdr" style="margin-top:4px;"><span>🔍 現場の手がかり（${clueN} / 3）</span><span style="font-size:10.5px;color:#7a5c3e;">島の3か所で発見</span></div>
+            ${cluesHtml}`;
+
+          if ($('btn-det-go-solve')) $('btn-det-go-solve').onclick = () => { detTone('ok'); detUi.tab = 'solve'; detRenderModal(); };
+          document.querySelectorAll('#det-body [data-ask]').forEach((b) => {
+            b.onclick = () => { detTone('tick'); detUi.activeQuizSlot = Number(b.dataset.ask); detUi.orderPicked = []; detUi.quizMsg = ''; detRenderModal(); };
+          });
+          document.querySelectorAll('#det-body [data-mark]').forEach((b) => {
+            b.onclick = () => {
+              detTone('tick');
+              const [sIdx, val] = b.dataset.mark.split(':').map(Number);
+              c1.marks[sIdx] = (c1.marks[sIdx] === val) ? 0 : val;
+              saveState();
+              detRenderModal();
+            };
+          });
+          document.querySelectorAll('#det-body [data-spkt]').forEach((b) => {
+            b.onclick = () => detSpeak(detGetTestimony(c1, Number(b.dataset.spkt)).en);
+          });
+          document.querySelectorAll('#det-body [data-spkc]').forEach((b) => {
+            b.onclick = () => detSpeak(detGetClueData(c1, Number(b.dataset.spkc)).en);
+          });
+          return;
+        }
+
+        // 5. Tab: Solve (Milky Sugiyama 2-Step Deduction!)
+        if (detUi.tab === 'solve') {
+          if (!allReady) {
+            body.innerHTML = `
+              <div class="det-card locked" style="text-align:center; padding:18px 14px;">
+                <div style="font-size:36px;">🕵️‍♂️🔒</div>
+                <div style="font-size:14.5px; font-weight:900; color:#451a03; margin-top:6px;">まだ しょうこが そろっていないよ！</div>
+                <p style="font-size:12px; font-weight:800; color:#5b3818; margin:8px 0;">
+                  🔍 島の手がかり：<b>${clueN} / 3</b><br/>
+                  💬 仲間のききこみ：<b>${intN} / 3</b>
+                </p>
+                <button id="btn-det-back-board" type="button" class="det-btn-sec">📋 手がかり・ききこみへ</button>
+              </div>`;
+            if ($('btn-det-back-board')) $('btn-det-back-board').onclick = () => { detTone('tick'); detUi.tab = 'board'; detRenderModal(); };
+            return;
+          }
+          if (c1.solved) {
+            body.innerHTML = `
+              <div class="det-card highlight" style="text-align:center; padding:16px;">
+                <div style="font-size:38px;">🏆✨</div>
+                <div style="font-size:15px; font-weight:900; color:#15803d; margin-top:4px;">File 01 は かいけつ済みだよ！</div>
+                <button id="btn-det-open-reveal" type="button" class="det-btn-sec" style="margin-top:10px;">🔍 解決シーンをもういちど見る</button>
+              </div>`;
+            if ($('btn-det-open-reveal')) $('btn-det-open-reveal').onclick = () => { detUi.showReveal = true; detRenderModal(); };
+            return;
+          }
+          const susPicks = c1.suspects.map((sus, idx) => {
+            const tm = detGetTestimony(c1, idx);
+            return `
+              <div class="det-card suspect-pick${detUi.pickSuspect === idx ? ' selected' : ''}" data-ps="${idx}" style="padding:8px 10px;">
+                <div class="det-row-top">
+                  ${detAvatarHtml(sus)}
+                  <div style="min-width:0; flex:1;">
+                    <div style="font-size:13.5px; font-weight:900; color:#3d220c;">${sus.name}</div>
+                    <div style="font-size:11.5px; font-weight:800; color:#5b3818;">"${tm.en}"</div>
+                  </div>
+                </div>
+              </div>`;
+          }).join('');
+          const cluePicks = DET_LOCATIONS.map((loc, cIdx) => {
+            const cd = detGetClueData(c1, cIdx);
+            return `
+              <div class="det-card clue-pick${detUi.pickClue === cIdx ? ' selected' : ''}" data-pc="${cIdx}" style="padding:8px 10px;">
+                <div style="font-size:12px; font-weight:900; color:#5b3818;">${cd.title}</div>
+                <div style="font-size:12px; font-weight:900; color:#2b1808; margin-top:2px;">${cd.en}</div>
+              </div>`;
+          }).join('');
+          body.innerHTML = `
+            <div style="text-align:center; padding:6px 10px; border-radius:12px; background:#fef3c7; border:1.5px solid #d97706; font-size:12px; font-weight:900; color:#78350f;">
+              🕵️ 名探偵へのちょうせん！ウソをついている犯人と決め手を選ぼう！
+            </div>
+            <div class="det-sec-hdr"><span>① ウソをついている犯人はだれ？</span></div>
+            ${susPicks}
+            <div class="det-sec-hdr" style="margin-top:4px;"><span>② ウソを見ぬいた決め手の手がかりは？</span></div>
+            ${cluePicks}
+            ${detUi.solveMsg ? `<div style="padding:9px 11px; border-radius:12px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:12px; font-weight:800; line-height:1.5;">${detUi.solveMsg}</div>` : ''}
+            <button id="btn-det-submit-solve" type="button" class="det-btn-main" ${(detUi.pickSuspect < 0 || detUi.pickClue < 0) ? 'disabled' : ''}>👉 ズバリ！犯人はこの子だ！</button>`;
+
+          document.querySelectorAll('#det-body [data-ps]').forEach((el) => {
+            el.onclick = () => { detTone('tick'); detUi.pickSuspect = Number(el.dataset.ps); detUi.solveMsg = ''; detRenderModal(); };
+          });
+          document.querySelectorAll('#det-body [data-pc]').forEach((el) => {
+            el.onclick = () => { detTone('tick'); detUi.pickClue = Number(el.dataset.pc); detUi.solveMsg = ''; detRenderModal(); };
+          });
+          if ($('btn-det-submit-solve')) $('btn-det-submit-solve').onclick = () => {
+            const rightClue = c1.locOrder[c1.culpritSlot];
+            if (detUi.pickSuspect === c1.culpritSlot && detUi.pickClue === rightClue) {
+              detTone('solve');
+              c1.solved = true;
+              if (!fs.detective25d.solvedCases.includes('case1')) fs.detective25d.solvedCases.push('case1');
+              saveState();
+              detUi.showReveal = true;
+              detRenderModal();
+              detSpeak("Busted! The honey pancake smelled so good! I'm sorry!");
+            } else if (detUi.pickSuspect === c1.culpritSlot) {
+              detTone('ng');
+              detUi.solveMsg = '💡 犯人は大正解！でも決め手の手がかりがちがうみたい。「Nobody came（だれも来ていない）」と書いてあるメモをえらぼう！';
+              detRenderModal();
+            } else {
+              detTone('ng');
+              detUi.solveMsg = '💡 おや？その子は本当にそこにいたみたいだよ！「Nobody came（だれも来なかった）」場所へ行ったと言っている仲間はだれかな？';
+              detRenderModal();
+            }
+          };
+          return;
+        }
+
+        // 6. Tab: Case Files (3-Case Framework)
+        const solvedCnt = (fs.detective25d.solvedCases || []).length;
+        body.innerHTML = `
+          <div class="det-card highlight" style="text-align:center;">
+            <div style="font-size:12px; font-weight:900; color:#78350f;">🏆 雲の島・名探偵バッジ</div>
+            <div style="font-size:22px; font-weight:900; color:#b45309; margin-top:2px;">★ ${solvedCnt} / 3</div>
+          </div>
+          <div class="det-card">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+              <span style="font-size:13.5px; font-weight:900; color:#3d220c;">🥞 File 01：きえた ハチミツパンケーキ</span>
+              <span style="padding:2px 8px; border-radius:999px; background:${c1.solved ? '#dcfce7' : '#fef3c7'}; color:${c1.solved ? '#166534' : '#92400e'}; font-size:10.5px; font-weight:900;">${c1.solved ? '⭕ かいけつ！' : '🔍 そうさ中'}</span>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:4px;">トリック：場所のアリバイ矛盾を見ぬけ！</div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              ${c1.solved ? `<button id="btn-det-f1-replay" type="button" class="det-btn-sec" style="flex:1;">🔄 別の犯人で もう1回あそぶ</button>` : `<button id="btn-det-f1-go" type="button" class="det-btn-sec" style="flex:1;">📋 そうさをつづける</button>`}
+            </div>
+          </div>
+          <div class="det-card locked">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:13px; font-weight:900; color:#5b3818;">⏰ File 02：じかんのズレた 宝さがし</span>
+              <span style="font-size:10.5px; font-weight:900; color:#8c6a48;">🔒 じゅんび中</span>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:3px;">つぎのトリック：朝・昼・夕方のタイムライン推理！</div>
+          </div>
+          <div class="det-card locked">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+              <span style="font-size:13px; font-weight:900; color:#5b3818;">🎁 File 03：うっかり言っちゃった ひみつ箱</span>
+              <span style="font-size:10.5px; font-weight:900; color:#8c6a48;">🔒 じゅんび中</span>
+            </div>
+            <div style="font-size:11px; font-weight:800; color:#7a5c3e; margin-top:3px;">つぎのトリック：犯人しか知らない言葉のうっかり失言！</div>
+          </div>`;
+        if ($('btn-det-f1-go')) $('btn-det-f1-go').onclick = () => { detTone('tick'); detUi.tab = 'board'; detRenderModal(); };
+        if ($('btn-det-f1-replay')) $('btn-det-f1-replay').onclick = () => {
+          detTone('ok');
+          ensureDetectiveCase1(true);
+          detUi = { tab: 'board', activeQuizSlot: -1, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showReveal: false, freshClueIdx: -1, showIntro: true };
+          detRenderModal();
+        };
+      }
+
+      (() => {
+        if ($('btn-det-close')) $('btn-det-close').onclick = closeDetectiveModal;
+        if ($('det-tabs')) {
+          $('det-tabs').onclick = (ev) => {
+            const btn = ev.target.closest('.det-tab'); if (!btn) return;
+            detTone('tick');
+            detUi.tab = btn.dataset.tab;
+            detUi.showIntro = false;
+            detUi.freshClueIdx = -1;
+            detUi.activeQuizSlot = -1;
+            detUi.showReveal = false;
+            detRenderModal();
+          };
+        }
       })();
 
 
