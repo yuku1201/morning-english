@@ -22045,6 +22045,21 @@
               spd: (a.stats && typeof a.stats.spd === 'number') ? a.stats.spd : 55
             });
           });
+          if (window.__detectiveTestMode) {
+            ['enc_panda', 'enc_elephant', 'enc_tiger'].forEach((detId) => {
+              if (comps.some((c) => c && c.id === detId) || comps.length >= 5) return;
+              const a = WORLD_ENCOUNTER_DEX.find((x) => x && x.id === detId);
+              if (a) {
+                comps.push({
+                  id: a.id,
+                  name: a.name,
+                  spriteKind: a.id,
+                  img: a.img || '',
+                  spd: (a.stats && typeof a.stats.spd === 'number') ? a.stats.spd : 55
+                });
+              }
+            });
+          }
         }
         const fs = getFarmState();
         const benches = getPlacedDecorList(fs, 'bench');
