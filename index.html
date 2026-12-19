@@ -1389,13 +1389,14 @@
       box-shadow: 0 -4px 16px rgba(38, 22, 10, 0.22);
     }
     .f25-vol-next-btn {
-      display: inline-block; margin-left: 7px; padding: 2px 9px;
-      border-radius: 999px; border: 1.5px solid #f59e0b;
-      background: #fffbeb; color: #92400e;
-      font-size: 11px; font-weight: 900; cursor: pointer;
-      vertical-align: middle; box-shadow: 0 1.5px 0 #d97706;
+      display: block; margin: 6px auto 2px; padding: 6px 18px;
+      border-radius: 999px; border: 2px solid #d97706;
+      background: linear-gradient(180deg, #fef08a, #facc15); color: #78350f;
+      font-size: 13px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 2.5px 0 #b45309; transition: opacity 0.18s ease, transform 0.1s ease;
     }
-    .f25-vol-next-btn:active { transform: translateY(1px); box-shadow: none; }
+    .f25-vol-next-btn:disabled { opacity: 0.52; cursor: default; box-shadow: none; transform: none; }
+    .f25-vol-next-btn:active:not(:disabled) { transform: translateY(1.5px); box-shadow: 0 1px 0 #b45309; }
     .f25-vol-hint {
       font-size: 11.5px; font-weight: 900; color: #7c4d25; text-align: center;
       line-height: 1.2; min-height: 15px;
@@ -5251,7 +5252,7 @@
                 </div>
                 <div class="f25-vol-aim-grid">
                   <button type="button" class="f25-vol-aim-btn" data-vol-aim="INNER_CROSS" id="f25-vol-aim-cross">🔥 クロス ↗</button>
-                  <button type="button" class="f25-vol-aim-btn straight" data-vol-aim="STRAIGHT">🎯 ストレート →</button>
+                  <button type="button" class="f25-vol-aim-btn straight" data-vol-aim="STRAIGHT">🎯 ストレート ↑</button>
                   <button type="button" class="f25-vol-aim-btn feint" data-vol-aim="FEINT">🪶 フェイント ⤵</button>
                 </div>
                 <div class="f25-vol-aim-bar-wrap"><div id="f25-vol-aim-bar" class="f25-vol-aim-bar"></div></div>
@@ -7585,21 +7586,33 @@
           const slImg = slObj ? slObj.img : '';
           return {
             step: 29,
-            title: '🐆 雪山のゴースト！ユキヒョウとの出会い',
+            title: '🐆 雪山のゴースト！ユキヒョウの秘密',
             shortLabel: 'ユキヒョウと出会う',
             guestName: 'ユキヒョウ',
             img: slImg,
-            flightNote: 'キルギスの雪山で、幻のハンター「ユキヒョウ」と心を通わせるスペシャルデー！',
+            flightNote: 'キルギスの雪山で、幻のハンター「ユキヒョウ」の強さの秘密を知るスペシャルデー！',
             buildTurns: () => [
               {
                 id: 'ev_kg_0', role: 'answer', tag: '❄️ 1/5', specialBg: true,
-                q: 'We are on a snowy mountain! Do you like snow?',
-                jp: 'キルギスの雪山に着いたよ！きみは雪が好き？',
-                starter: 'Yes, I ____!',
-                helpers: ['do', 'like snow', 'love snow'],
-                model: 'Yes, I like snow!',
-                replyEn: 'Whoa! Something white just jumped across the cliff!',
-                replyJp: 'わっ！今、白い影が岩場をものすごい速さでジャンプしたよ！'
+                eventIntroScenes: [
+                  {
+                    tag: '🇰🇬 キルギス・雪山ストーリー',
+                    mode: 'emma',
+                    emmaImg: TEACHER_POSES.curious,
+                    badge: '❄️ 吹雪の雪山に…大きな足あと！',
+                    en: `Shh, ${childName}! Look at those big footprints in the snow!`,
+                    jp: `エマ先生「しーっ、${childName}くん！キルギスの高い雪山に着いたよ。
+見て！真っ白な雪の上に大きな足あとがある……めったに姿を見せない『雪山のゴースト』が近くにいるみたい！」`,
+                    btnText: '足あとを追ってみよう！ 🐾'
+                  }
+                ],
+                q: 'Look! Big footprints in the snow! What animal is it?',
+                jp: '雪の上に大きな足あと！白い毛で雪にかくれる「雪山のゴースト」……何の動物かな？',
+                starter: 'It is a ____!',
+                helpers: ['snow leopard', 'big cat', 'fast hunter'],
+                model: 'It is a snow leopard!',
+                replyEn: 'Yes! Its white fur hides it in the snow. Nobody can spot it!',
+                replyJp: 'せいかい！白い毛で雪にまぎれるから、敵からまったく見つからない「雪山のゴースト」なんだ！'
               },
               {
                 id: 'ev_kg_1', role: 'answer', tag: '🐆 2/5', specialBg: true,
@@ -7609,50 +7622,51 @@
                     tag: '🇰🇬 キルギス・雪山ストーリー',
                     mode: 'guest',
                     guestImg: slImg,
-                    badge: '🐆 雪山のゴースト・ユキヒョウ！',
-                    en: `Look, ${childName}! A snow leopard jumped across the snowy cliff!`,
-                    jp: `シュタッ！！吹雪の岩場から、めったに会えない幻のハンター「ユキヒョウ」が飛び降りてきた！\n15メートルも大ジャンプするスピードの達人だよ。ユキヒョウに英語で話しかけてみよう！`,
-                    btnText: '話しかけてみよう！ 🐆'
+                    badge: '🐆 一跳び15メートル！ユキヒョウ登場！',
+                    en: `Whoa, ${childName}! A snow leopard just leaped 15 meters across the cliff!`,
+                    jp: `シュタッ！！吹雪の岩場から、なんと15メートル（バス1.5台ぶん！）も大ジャンプしてユキヒョウが目の前の崖に降り立った！
+圧倒的な脚力とスピードをほこる雪山最強クラスのハンターだよ！`,
+                    btnText: 'すごいジャンプだ！ 🐆'
                   }
                 ],
-                q: 'A wild snow leopard! How does it look?',
-                jp: '本物の野生のユキヒョウだ！どう感じた？（かっこいい？速そう？きれい？）',
-                starter: 'It looks ____!',
-                helpers: ['so cool', 'very fast', 'beautiful', 'a little scary'],
-                model: 'It looks so cool!',
-                replyEn: 'Yes! It can jump 15 meters on snowy rocks!',
-                replyJp: 'すごいよね！雪山で15メートルも大ジャンプできるんだ！'
+                q: 'Whoa! It jumped 15 meters! Can you jump that far?',
+                jp: 'うわっ、15メートルもひとっ飛び！きみもあんなに遠くまで跳べる？',
+                starter: 'No, I ____!',
+                helpers: ["can't", 'cannot', "can't jump 15 meters"],
+                model: "No, I can't!",
+                replyEn: 'Me neither! Its strong legs make it super fast on snowy rocks!',
+                replyJp: '先生もムリだよ！バネみたいに強い足腰のおかげで、雪の岩場でもトップクラスの超スピードなんだ！'
               },
               {
                 id: 'ev_kg_2', role: 'answer', tag: '⚡ 3/5', specialBg: true,
                 eventGuest: 'ユキヒョウ', eventImg: slImg,
-                q: `It is watching ${curBuddy}! What do you say?`,
-                jp: `ユキヒョウが「${curBuddy}」を見ているよ！何て声をかける？`,
-                starter: 'You are ____!',
-                helpers: ['so fast', 'so cool', 'amazing'],
-                model: 'You are so fast!',
-                replyEn: 'Whoa! It leaped right beside you!',
-                replyJp: 'おおっ！華麗なジャンプできみのすぐ隣まで降りてきたよ！'
+                q: 'Where does a snow leopard live?',
+                jp: 'ユキヒョウは「どこ（Where）」にすんでいるのかな？英語で答えてみよう！',
+                starter: 'In the ____!',
+                helpers: ['snowy mountains', 'snow', 'mountains'],
+                model: 'In the snowy mountains!',
+                replyEn: 'Yes! High in the snowy mountains! Its long, fluffy tail keeps its balance in mid-air to ambush from behind!',
+                replyJp: 'せいかい！高い雪山にすんでいるよ。しかも体と同じくらい長いしっぽで空中のバランスをとり、雪山の死角から一気に奇襲できるんだ！'
               },
               {
                 id: 'ev_kg_3', role: 'answer', tag: '✨ 4/5', specialBg: true,
                 eventGuest: 'ユキヒョウ', eventImg: slImg,
-                q: 'It likes your team! What do you want to do?',
-                jp: 'きみたちのことを認めたみたい！いっしょに何したい？',
-                starter: 'I want to ____!',
-                helpers: ['be friends', 'race together', 'win together'],
-                model: 'I want to be friends!',
-                replyEn: 'Awesome! It is staring right into your eyes!',
-                replyJp: 'すごい！ユキヒョウがきみの目をじっと見つめているよ……！'
+                q: `It is watching ${curBuddy} and you! What do you say to it?`,
+                jp: `ユキヒョウがきみと「${curBuddy}」をじっと見つめているよ！仲間にさそう？すごいねと伝える？きみの気持ちで声をかけよう！`,
+                starter: '____!',
+                helpers: ['You are awesome', 'Come with us', 'See you again', 'Good luck'],
+                model: 'You are awesome!',
+                replyEn: 'It nodded quietly! Whether you team up or let it roam free, it is your choice!',
+                replyJp: 'ユキヒョウが静かにうなずいたよ！チームに迎えるか、このまま雪山を見守るかは、きみが自分で決めていいんだよ！'
               },
               {
                 id: 'ev_kg_4', role: 'ask', tag: '🙋 5/5', specialBg: true,
-                missionJp: 'エマ先生に「雪山は好き？」って英語できいてみよう！',
-                starter: '____ you like snow?',
-                helpers: ['Do', 'Do you'],
-                model: 'Do you like snow?',
-                replyEn: 'Yes! And snow leopards are so mysterious!',
-                replyJp: 'うん！ユキヒョウって本当に神秘的だよね！'
+                missionJp: '最後にエマ先生に「好きな動物は何？」って英語できいてみよう！',
+                starter: 'What ____ do you like?',
+                helpers: ['animal', 'snow animal'],
+                model: 'What animal do you like?',
+                replyEn: 'I love snowy owls! They fly silently over snowy mountains. I will introduce mine someday!',
+                replyJp: '先生はね、雪山を音もなく飛ぶ「シロフクロウ」が大好きなんだ！いつか先生の相棒も紹介するね！'
               }
             ]
           };
@@ -30649,6 +30663,8 @@
       wc_elephant_spike: "./assets/images/wc_elephant_spike.webp",
       wc_tiger_spike: "./assets/images/wc_tiger_spike.webp",
       wc_boy_side_spike: "./assets/images/wc_boy_side_spike.webp",
+      wc_boy_side_serve_back: "./assets/images/wc_boy_side_serve_back.webp",
+      wc_boy_side_serve_hit_back: "./assets/images/wc_boy_side_serve_hit_back.webp",
         wc_komodo: "./assets/images/099_wc_komodo_db682658b0.webp",
         wc_snowleopard: "./assets/images/100_wc_snowleopard_25c2e90bed.webp",
         wc_chick: "./assets/images/101_wc_chick_9f5e03964e.webp",
@@ -40255,7 +40271,7 @@
         const actor = {
           artKey,
           group, sprite, shadow: sh, plate, handL, handR, handScale: hScale, baseH: h,
-          normalTex: tex, blockTex: null, digTex: null, spikeTex: null, usingBlockTex: false,
+          normalTex: tex, blockTex: null, digTex: null, spikeTex: null, serveBackTex: null, serveHitBackTex: null, usingBlockTex: false,
           facing: f0,
           x: 0, z: 0, tx: 0, tz: 0, y: 0,
           jumpT: 0, jumpH: 0, jumpFwdX: 0, jumpType: 'spike', jumpDur: 0.58,
@@ -40266,6 +40282,8 @@
         getVolleyActorTex(artKey + '_block', (bt) => { actor.blockTex = bt; });
         getVolleyActorTex(artKey + '_dig',   (dt) => { actor.digTex = dt; });
         getVolleyActorTex(artKey + '_spike', (st) => { actor.spikeTex = st; });
+        getVolleyActorTex(artKey + '_serve_back', (sb) => { actor.serveBackTex = sb; });
+        getVolleyActorTex(artKey + '_serve_hit_back', (sh) => { actor.serveHitBackTex = sh; });
         return actor;
       }
 
@@ -40684,6 +40702,7 @@
         volleyGame.slowMoScale = 1.0;
         volleyGame.camFocus = null;
         volleyGame.camShot = null;
+        volleyGame.serveBackViewT = 0;
         hideVolleyJudge();
         clearVolleyLineFlashes();
         clearVolleyActionFx();
@@ -41030,12 +41049,26 @@
         playVolleySfx('whistle');
 
         if (volleyGame.server === 'you') {
-          volleyGame.ball.x = you.x + 0.55;
-          volleyGame.ball.y = 1.65;
-          volleyGame.ball.z = you.z;
+          volleyGame.ball.x = you.x + 0.45;
+          volleyGame.ball.y = 1.88;
+          volleyGame.ball.z = you.z - 0.72;
           volleyGame.ball.t = 1;
           volleyGame.phase = 'ready';
           if (volHintEl) volHintEl.textContent = '🏐 きみのサーブ！はや押しでジャンプサーブをねらえ！';
+          // v141: Switch Sports-style End-Court camera behind YOU looking straight over the net!
+          volleyGame.serveBackViewT = 0;
+          triggerVolleyCamShot({
+            dur: 16.5,
+            camX: -11.4,
+            camY: 4.15,
+            camZ: you.z + 0.55,
+            lookX: 2.6,
+            lookY: 1.55,
+            lookZ: 0.0,
+            trackBall: 0.0,
+            fovZoom: -5,
+            pov: true
+          });
           addVolleyTimer(() => {
             presentVolleyQuestion('serve', '⚡ はや押しでジャンプサーブ！ふつうなら変化球フローター！', 1.0);
           }, 750);
@@ -41074,7 +41107,7 @@
         if (winner === 'you') {
           volleyGame.youScore++;
           playVolleySfx('point_you');
-          triggerVolleyJuice({ hitStop: 0, shake: 0.65, zoom: 0.6, flash: true, speedlines: true, rainbow: true, speedDur: 650 });
+          triggerVolleyJuice({ hitStop: 0, shake: 0, zoom: 0.30, flash: false, speedlines: true, rainbow: true, speedDur: 550 });
           spawnVolleyConfetti(0, 5.0, 0, volleyGame.youScore >= VOLLEY_WIN_PTS ? 64 : 42);
           spawnVolleyStarBurst(volleyGame.ball.x, Math.max(1.4, volleyGame.ball.y), volleyGame.ball.z, VOLLEY_RAINBOW, 28, 0.20);
           if (volleyGame.actors) {
@@ -41099,24 +41132,28 @@
           volleyGame.server = 'cpu';
         }
         updateVolleyScoreUI();
-        showVolleyCallout(title, sub, isQuizMiss ? 5400 : 1550);
+        showVolleyCallout(title, sub, isQuizMiss ? 600000 : 1550);
 
         const isMatchEnd = (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS);
-        const nextDelay = isQuizMiss ? (isMatchEnd ? 4600 : 5600) : (isMatchEnd ? 1850 : 1950);
+        const nextDelay = isMatchEnd ? 1850 : 1950;
         if (isQuizMiss && volHintEl) {
+          // v140: Hold on explanation until player explicitly taps "わかった！" (with 700ms anti-mash lock)
           volHintEl.textContent = sub || '';
           const nextBtn = document.createElement('button');
           nextBtn.type = 'button';
           nextBtn.className = 'f25-vol-next-btn';
-          nextBtn.textContent = isMatchEnd ? 'けっかへ ▶' : 'つぎへ ▶';
+          nextBtn.textContent = isMatchEnd ? '✅ わかった！けっかへ ▶' : '✅ わかった！つぎへ ▶';
+          nextBtn.disabled = true;
           nextBtn.addEventListener('click', () => {
             if (volleyGame.phase !== 'point') return;
             if (isMatchEnd) showVolleyResult();
             else startVolleyPoint();
           });
           volHintEl.appendChild(nextBtn);
-        }
-        if (isMatchEnd) {
+          addVolleyTimer(() => {
+            if (volleyGame.phase === 'point') nextBtn.disabled = false;
+          }, 700);
+        } else if (isMatchEnd) {
           addVolleyTimer(() => showVolleyResult(), nextDelay);
         } else {
           addVolleyTimer(() => startVolleyPoint(), nextDelay);
@@ -41447,9 +41484,11 @@
 
         // === 1. SERVE (Jump Serve / Floater Serve / Lucky Net-In!) ===
         if (volleyGame.qMode === 'serve') {
+          volleyGame.serveBackViewT = 0.78;
           const doNetIn = Math.random() < 0.10;
           if (doNetIn) {
             triggerVolleyJump(you, 'floater', 1.2, 0.8, 0.52);
+            triggerVolleyCamShot({ dur: 1.75, camX: -10.4, camY: 4.65, camZ: you.z * 0.75, lookX: 2.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.22, fovZoom: -4, pov: true, noFadeIn: true });
             you.tx = -4.6; you.tz = 1.6; // Sprint onto court after serve
             playVolleySfx('hit');
             const netZ = (Math.random() - 0.5) * 4.4;
@@ -41475,18 +41514,20 @@
 
           if (isFast) {
             // Approach run-up + forward Jump Serve!
-            triggerVolleyJump(you, 'spike', 2.0, 1.35, 0.64);
-            triggerVolleyCamShot({ dur: 1.65, camX: -7.8, camY: 3.6, camZ: 6.8, lookX: 2.8, lookY: 1.6, lookZ: 0.0, trackBall: 0.55, fovZoom: 10 });
+            triggerVolleyJump(you, 'serve', 2.0, 1.35, 0.64);
+            startVolleySpikeArc(0x38bdf8);
+            triggerVolleyCamShot({ dur: 1.95, camX: -10.4, camY: 4.80, camZ: you.z * 0.70, lookX: 3.4, lookY: 1.35, lookZ: 0.0, trackBall: 0.24, fovZoom: -5, pov: true, noFadeIn: true });
             you.tx = -4.6; you.tz = 1.7;
             playVolleySfx('spike');
-            triggerVolleyJuice({ hitStop: 0.08, shake: 0.78, zoom: 0.80, flash: true, speedlines: true, goldLines: true, speedDur: 480 });
+            triggerVolleyJuice({ hitStop: 0.07, shake: 0.55, zoom: 0.55, flash: false, speedlines: true, goldLines: true, speedDur: 420 });
             spawnVolleyStarBurst(you.x + 0.6, 2.6, you.z, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.15);
             showVolleyCallout('⚡ JUMP SERVE!!', '助走からの豪快ジャンプサーブ！', 900);
             triggerCpuReturn(true, 'ACE', 'power');
           } else {
             // Knuckleball Floater Serve!
             triggerVolleyJump(you, 'floater', 0.90, 0.45, 0.46);
-            triggerVolleyCamShot({ dur: 1.25, camX: -8.2, camY: 5.0, camZ: 10.6, lookX: 3.0, lookY: 2.0, lookZ: 0.0, trackBall: 0.50 });
+            startVolleySpikeArc(0x7dd3fc);
+            triggerVolleyCamShot({ dur: 1.85, camX: -10.4, camY: 4.85, camZ: you.z * 0.70, lookX: 3.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.24, fovZoom: -5, pov: true, noFadeIn: true });
             you.tx = -4.6; you.tz = 1.7;
             playVolleySfx('hit');
             showVolleyCallout('🌊 FLOATER SERVE!', 'ゆれて落ちる変化球サーブ！', 900);
@@ -41675,6 +41716,18 @@
             blockerStance, straightZ, crossZ, touchChain: volleyGame.touchChain || 1,
             startMs: performance.now(), durMs: _aimDurMs
           };
+          // v139: Only show 1st-person course selection when YOU spike; teammate spikes automatically into the open lane!
+          if (spiker !== you) {
+            const _autoCourse = isBackAtk
+              ? 'BACK_ATTACK'
+              : (blockerStance === 'block_straight'
+                ? 'INNER_CROSS'
+                : (blockerStance === 'block_cross'
+                  ? 'STRAIGHT'
+                  : (Math.random() < 0.5 ? 'STRAIGHT' : 'INNER_CROSS')));
+            executeVolleySpike(_autoCourse);
+            return;
+          }
           if (volHintEl) {
             volHintEl.textContent = isSpecial
               ? '⚡ 必殺スパイク発動！コースをタップ！'
@@ -41690,7 +41743,7 @@
               : (blockerStance === 'block_straight' ? '🧱 ストレートにブロック！' : '🧱 クロスにブロック！');
             volAimReadEl.classList.toggle('open', blockerStance === 'no_block');
           }
-          if (volAimCrossBtn) volAimCrossBtn.textContent = isBackAtk ? '🚀 バックアタック' : '🔥 クロス ↗';
+          if (volAimCrossBtn) volAimCrossBtn.textContent = isBackAtk ? '🚀 バックアタック ↑' : ('🔥 クロス ' + (crossZ < 0 ? '↖' : '↗'));
           if (volAimBarEl) volAimBarEl.style.width = '100%';
           if (volChoicesWrap) volChoicesWrap.classList.add('hidden');
           if (volChainEl) volChainEl.classList.remove('show');
@@ -41959,6 +42012,10 @@
       }
 
       function handleVolleyMiss(subMsg) {
+        if (volleyGame.qMode === 'serve') {
+          volleyGame.camShot = null;
+          volleyGame.serveBackViewT = 0;
+        }
         // Elephant (Libero L) Signature Skill: Once per match, auto-dives to save a missed receive/follow!
         if (
           volleyGame.partnerId === 'elephant' &&
@@ -42928,6 +42985,7 @@
         }
         // v97: Smooth cinematic Slow-Motion time dilation (for blocks, suikomi, and line-in/out landings!)
         let simDt = dtSec;
+        if (volleyGame.serveBackViewT > 0) volleyGame.serveBackViewT = Math.max(0, volleyGame.serveBackViewT - dtSec);
         if (volleyGame.slowMoT > 0) {
           volleyGame.slowMoT = Math.max(0, volleyGame.slowMoT - dtSec);
           const ease = volleyGame.slowMoT < 0.16
@@ -43190,7 +43248,7 @@
           const isYouDefAlert = (volleyGame.phase === 'question' && (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow')) || (b.t < 1 && b.ex < 0);
           const isCpuDefAlert = (volleyGame.phase === 'aim') || (b.t < 1 && b.ex > 0);
           Object.values(volleyGame.actors).forEach((a, idx) => {
-            const _hideSelfFp = _isFpAim && (
+            const _hideSelfFp = _isFpAim && volleyGame.actors && a === volleyGame.actors.you && (
               (volleyGame.aimPending && a === volleyGame.aimPending.spiker) ||
               (volleyGame.spikeWindup && a === volleyGame.spikeWindup.spiker)
             );
@@ -43226,12 +43284,22 @@
               }
             }
             const _isDigPose = (a.digT > 0 || a.diveT > 0 || _isPrimaryRecReady);
+            const _isYouActor = Boolean(volleyGame.actors && a === volleyGame.actors.you);
+            const _isServeBackHit = _isYouActor && (volleyGame.serveBackViewT || 0) > 0 && a.jumpT > 0 && _jumpU < 0.86;
+            const _isServeBackReady = _isYouActor && volleyGame.server === 'you' && (
+              volleyGame.phase === 'ready' ||
+              (volleyGame.phase === 'question' && volleyGame.qMode === 'serve')
+            );
             if (a.sprite && a.sprite.material && a.normalTex) {
-              const _wantTex = (_isBlockingPose && a.blockTex)
-                ? a.blockTex
-                : ((_isSpikePose && a.spikeTex)
-                  ? a.spikeTex
-                  : ((_isDigPose && a.digTex) ? a.digTex : a.normalTex));
+              const _wantTex = (_isServeBackHit && a.serveHitBackTex)
+                ? a.serveHitBackTex
+                : ((_isServeBackReady && a.serveBackTex)
+                  ? a.serveBackTex
+                  : ((_isBlockingPose && a.blockTex)
+                    ? a.blockTex
+                    : ((_isSpikePose && a.spikeTex)
+                      ? a.spikeTex
+                      : ((_isDigPose && a.digTex) ? a.digTex : a.normalTex))));
               if (a.sprite.material.map !== _wantTex) {
                 a.sprite.material.map = _wantTex;
                 a.sprite.material.needsUpdate = true;
@@ -43355,10 +43423,12 @@
                 rotZ = -a.facing * 0.10 * (1 - pop);
               }
             } else if (a.celebT > 0) {
+              // v139: Single gentle happy hop instead of rapid eye-tiring vertical bobbing
               a.celebT = Math.max(0, a.celebT - simDt);
-              const hop = Math.abs(Math.sin(nowSec * 10.5 + idx));
-              py = hop * 0.86;
-              sy = 1 + hop * 0.10; sx = 1 - hop * 0.05;
+              const uC = 1 - Math.min(1, a.celebT / 1.25);
+              const hop = (uC < 0.52) ? Math.sin((uC / 0.52) * Math.PI) : 0;
+              py = hop * 0.48;
+              sy = 1 + hop * 0.06; sx = 1 - hop * 0.03;
             } else if (a.slumpT > 0) {
               // Brief realistic dejected dip when opponent scores
               a.slumpT = Math.max(0, a.slumpT - simDt);
@@ -43422,7 +43492,7 @@
             const bodyY = a.baseH * 0.48 * sy + py;
             a.sprite.position.y = bodyY;
             a.sprite.scale.set(a.facing * sx, sy, 1);
-            a.sprite.rotation.z = rotZ;
+            a.sprite.rotation.z = _isServeBackHit ? (rotZ * 0.25) : rotZ;
             const ash = Math.max(0.34, 1 - py * 0.22);
             a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
             a.shadow.material.opacity = Math.max(0.13, 0.38 - py * 0.09);
