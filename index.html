@@ -39118,9 +39118,9 @@
         tiger:    { id: 'tiger',    name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15 }
       };
       const VOLLEY_DIFFS = {
-        easy:   { timeSec: 10.5, cpuMistake: 0.36, blockRate: 0.14, aceThreshold: 0.44 },
-        normal: { timeSec: 8.5,  cpuMistake: 0.22, blockRate: 0.28, aceThreshold: 0.40 },
-        hard:   { timeSec: 6.8,  cpuMistake: 0.11, blockRate: 0.42, aceThreshold: 0.36 }
+        easy:   { timeSec: 12.0, cpuMistake: 0.36, blockRate: 0.14, aceThreshold: 0.44 },
+        normal: { timeSec: 10.0, cpuMistake: 0.22, blockRate: 0.28, aceThreshold: 0.40 },
+        hard:   { timeSec: 8.0,  cpuMistake: 0.11, blockRate: 0.42, aceThreshold: 0.36 }
       };
 
       // 3D Permanent South Beach Court Group (visible ONLY in Parent Test Mode)
@@ -40089,7 +40089,7 @@
         a.jumpType = type;
         a.jumpH = h;
         a.jumpFwdX = fwdX;
-        a.jumpDur = dur * 1.38;
+        a.jumpDur = dur * 1.68;
         a.jumpT = 1.0;
         a.setT = 0;
         a.digT = 0;
@@ -40503,7 +40503,7 @@
         if (volleyGame.calloutTimer) clearTimeout(volleyGame.calloutTimer);
         volleyGame.calloutTimer = setTimeout(() => {
           volCalloutEl.classList.remove('show');
-        }, durMs);
+        }, Math.round(durMs * 1.22));
       }
 
       function clearVolleyActors() {
@@ -40604,7 +40604,7 @@
         return { receiver, coverer };
       }
 
-      const VOLLEY_PACE_MULT = 1.72;
+      const VOLLEY_PACE_MULT = 2.15;
       function launchVolleyBall(ex, ey, ez, peakY, dur, power, onArrive, showTarget = false, curveType = null, landSlowMo = false) {
         const b = volleyGame.ball;
         b.sx = b.x; b.sy = b.y; b.sz = b.z;
@@ -40735,7 +40735,7 @@
           if (volHintEl) volHintEl.textContent = '🏐 きみのサーブ！はや押しでジャンプサーブをねらえ！';
           addVolleyTimer(() => {
             presentVolleyQuestion('serve', '⚡ はや押しでジャンプサーブ！ふつうなら変化球フローター！', 1.0);
-          }, 460);
+          }, 750);
         } else {
           volleyGame.ball.x = cpu1.x - 0.55;
           volleyGame.ball.y = 1.65;
@@ -40756,7 +40756,7 @@
             launchVolleyBall(tx, 2.65, tz, isCpuFloater ? 4.3 : 3.9, isCpuFloater ? 0.96 : 0.84, !isCpuFloater, () => {
               presentVolleyQuestion('receive', isCpuFloater ? '🌊 ゆれるフローター！こたえてレシーブしよう！' : '🏐 ナイスコース！こたえてレシーブしよう！', 1.0);
             }, true, isCpuFloater ? 'floater' : 'power');
-          }, 820);
+          }, 1150);
         }
       }
 
@@ -40796,9 +40796,9 @@
         showVolleyCallout(title, sub, 1550);
 
         if (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS) {
-          addVolleyTimer(() => showVolleyResult(), 1900);
+          addVolleyTimer(() => showVolleyResult(), 2350);
         } else {
-          addVolleyTimer(() => startVolleyPoint(), 2350);
+          addVolleyTimer(() => startVolleyPoint(), 2950);
         }
       }
 
@@ -42602,7 +42602,7 @@
           separateTargets(volleyGame.actors.you, volleyGame.actors.partner, -7.8, -0.85);
           separateTargets(volleyGame.actors.cpu1, volleyGame.actors.cpu2, 0.85, 7.8);
 
-          const moveLerp = 1 - Math.exp(-6.8 * simDt);
+          const moveLerp = 1 - Math.exp(-5.4 * simDt);
           const isYouDefAlert = (volleyGame.phase === 'question' && (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow')) || (b.t < 1 && b.ex < 0);
           const isCpuDefAlert = (volleyGame.phase === 'aim') || (b.t < 1 && b.ex > 0);
           Object.values(volleyGame.actors).forEach((a, idx) => {
