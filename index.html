@@ -39276,10 +39276,32 @@
         volleySwingArc.mesh.material.color.setHex(isRainbow ? 0xff7a00 : 0xffffff);
         volleySwingArc.mesh.visible = true;
       }
+      // v105: Pinpoint crisp white contact ring at exact hand-ball impact
+      const volleyContactRing = (() => {
+        const mesh = new THREE.Mesh(
+          new THREE.RingGeometry(0.16, 0.27, 24),
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false })
+        );
+        mesh.visible = false;
+        mesh.renderOrder = 15;
+        volleyMatchGroup.add(mesh);
+        return { mesh, t: 0, dur: 0.22, baseSc: 1.0 };
+      })();
+      function triggerVolleyContactRing(lx, ly, lz, scaleMult = 1.0) {
+        volleyContactRing.mesh.position.set(lx, Math.max(0.24, ly), lz + 0.16);
+        volleyContactRing.t = 0.22;
+        volleyContactRing.dur = 0.22;
+        volleyContactRing.baseSc = scaleMult;
+        volleyContactRing.mesh.scale.set(scaleMult * 0.72, scaleMult * 0.72, 1);
+        volleyContactRing.mesh.material.opacity = 0.96;
+        volleyContactRing.mesh.visible = true;
+      }
+
       function clearVolleyActionFx() {
         volleyBlockWall.t = 0; volleyBlockWall.actor = null; volleyBlockWall.mesh.visible = false;
         volleyPancakePad.t = 0; volleyPancakePad.mesh.visible = false;
         volleySwingArc.t = 0; volleySwingArc.mesh.visible = false;
+        volleyContactRing.t = 0; volleyContactRing.mesh.visible = false;
       }
 
       function triggerVolleyImpactRing(lx, lz, colorHex = 0xfef08a) {
@@ -39465,6 +39487,103 @@
         return mesh;
       }
 
+      // v105: Character-matched watercolor hand/paw textures (cached, Safari-safe canvas drawing)
+      const sharedVolHandGeo = new THREE.PlaneGeometry(0.46, 0.58);
+      const volleyHandTexCache = {};
+      function getVolleyHandTex(artKey) {
+        if (volleyHandTexCache[artKey]) return volleyHandTexCache[artKey];
+        const cv = document.createElement('canvas');
+        cv.width = 128; cv.height = 160;
+        const g = cv.getContext('2d');
+        const palettes = {
+          wc_boy_side: { base: '#fbd0b0', shade: '#e8a87c', stroke: '#7c4a2d', accent: '#93c5fd', kind: 'boy' },
+          wc_panda:    { base: '#44403c', shade: '#292524', stroke: '#1c1917', accent: '#f9a8d4', kind: 'panda' },
+          wc_elephant: { base: '#d6dde6', shade: '#a8b5c4', stroke: '#64748b', accent: '#f8fafc', kind: 'elephant' },
+          wc_tiger:    { base: '#fdba74', shade: '#ea8c3a', stroke: '#9a3412', accent: '#fef3c7', kind: 'tiger' }
+        };
+        const pal = palettes[artKey] || palettes.wc_boy_side;
+        // Soft drop glow for readability against court & net
+        g.save();
+        g.fillStyle = 'rgba(255, 252, 245, 0.34)';
+        g.beginPath();
+        g.ellipse(64, 78, 44, 56, 0, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+
+        // Forearm + rounded mitt/paw silhouette (origin centered; wrist near bottom, fingertips near top)
+        const grad = g.createLinearGradient(34, 24, 96, 138);
+        grad.addColorStop(0, pal.base);
+        grad.addColorStop(1, pal.shade);
+        g.fillStyle = grad;
+        g.strokeStyle = pal.stroke;
+        g.lineWidth = 6.5;
+        g.lineJoin = 'round';
+        g.lineCap = 'round';
+
+        // Main forearm/palm body
+        g.beginPath();
+        g.ellipse(64, 84, 30, 48, 0, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+
+        // Expressive thumb bump on front side so hand orientation reads clearly
+        g.beginPath();
+        g.ellipse(90, 74, 15, 19, 0.42, 0, Math.PI * 2);
+        g.fill();
+        g.stroke();
+
+        // Smooth blend over inner seam
+        g.fillStyle = grad;
+        g.beginPath();
+        g.ellipse(68, 82, 25, 41, 0, 0, Math.PI * 2);
+        g.fill();
+
+        // Character-specific watercolor accents
+        if (pal.kind === 'boy') {
+          // Subtle sleeve cuff at wrist
+          g.fillStyle = pal.accent;
+          g.strokeStyle = pal.stroke;
+          g.lineWidth = 5;
+          g.beginPath();
+          g.ellipse(64, 126, 25, 13, 0, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+        } else if (pal.kind === 'panda') {
+          // Cute subtle paw pad hint
+          g.fillStyle = pal.accent;
+          g.globalAlpha = 0.72;
+          g.beginPath();
+          g.ellipse(64, 76, 12, 10, 0, 0, Math.PI * 2);
+          g.fill();
+          g.globalAlpha = 1.0;
+        } else if (pal.kind === 'tiger') {
+          // Cream paw tip + tiny orange-brown stripes
+          g.fillStyle = pal.accent;
+          g.beginPath();
+          g.ellipse(64, 52, 20, 15, 0, 0, Math.PI * 2);
+          g.fill();
+          g.strokeStyle = pal.stroke;
+          g.lineWidth = 5;
+          g.beginPath();
+          g.moveTo(42, 92); g.lineTo(58, 96);
+          g.moveTo(44, 108); g.lineTo(62, 111);
+          g.stroke();
+        } else if (pal.kind === 'elephant') {
+          // Soft ivory toe/finger arcs
+          g.fillStyle = pal.accent;
+          g.beginPath();
+          g.ellipse(54, 46, 8, 6, -0.2, 0, Math.PI * 2);
+          g.ellipse(72, 44, 8, 6, 0.15, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        const tex = new THREE.CanvasTexture(cv);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.minFilter = THREE.LinearFilter;
+        volleyHandTexCache[artKey] = tex;
+        return tex;
+      }
+
       function makeVolleyActor(artKey, w, h, label, isYouTeam) {
         const tex = texLoader.load(ART[artKey]);
         tex.encoding = THREE.sRGBEncoding;
@@ -39476,6 +39595,28 @@
         sprite.rotation.x = -0.10;
         sprite.position.y = h * 0.48;
         sprite.renderOrder = 7;
+
+        // v105: Articulated watercolor hands/paws (handL = guide/far hand, handR = dominant/near hand)
+        const hTex = getVolleyHandTex(artKey);
+        const hScale = Math.max(0.84, Math.min(1.06, w / 1.9));
+        const handL = new THREE.Mesh(
+          sharedVolHandGeo,
+          new THREE.MeshBasicMaterial({ map: hTex, transparent: true, alphaTest: 0.06, side: THREE.DoubleSide, depthWrite: false })
+        );
+        handL.rotation.x = -0.10;
+        handL.renderOrder = 8;
+        const handR = new THREE.Mesh(
+          sharedVolHandGeo,
+          new THREE.MeshBasicMaterial({ map: hTex, transparent: true, alphaTest: 0.06, side: THREE.DoubleSide, depthWrite: false })
+        );
+        handR.rotation.x = -0.10;
+        handR.renderOrder = 9;
+        const f0 = isYouTeam ? 1 : -1;
+        handL.position.set(f0 * 0.34, h * 0.44, -0.06);
+        handR.position.set(f0 * 0.46, h * 0.42, 0.14);
+        handL.scale.set(f0 * hScale, hScale, 1);
+        handR.scale.set(f0 * hScale, hScale, 1);
+
         const sh = new THREE.Mesh(
           new THREE.CircleGeometry(w * 0.39, 18),
           new THREE.MeshBasicMaterial({ color: 0x3b2310, transparent: true, opacity: 0.38, depthWrite: false })
@@ -39486,12 +39627,14 @@
         plate.position.set(0, 0.25, 0.45);
         const group = new THREE.Group();
         group.add(sh);
+        group.add(handL);
         group.add(sprite);
+        group.add(handR);
         group.add(plate);
         volleyMatchGroup.add(group);
         return {
-          group, sprite, shadow: sh, plate, baseH: h,
-          facing: isYouTeam ? 1 : -1,
+          group, sprite, shadow: sh, plate, handL, handR, handScale: hScale, baseH: h,
+          facing: f0,
           x: 0, z: 0, tx: 0, tz: 0, y: 0,
           jumpT: 0, jumpH: 0, jumpFwdX: 0, jumpType: 'spike', jumpDur: 0.58,
           setT: 0, digT: 0, recoilT: 0, slumpT: 0, stepSandAcc: 0,
@@ -39500,7 +39643,7 @@
         };
       }
 
-      // v96: Realistic volleyball motion triggers (block hang-time, spike arch-whip, overhand set, underhand dig)
+      // v96+v105: Realistic volleyball motion triggers + 1-step dig lunge + pinpoint white contact ring
       function triggerVolleyJump(a, type, h, fwdX = 0, dur = 0.58) {
         if (!a) return;
         a.jumpType = type;
@@ -39512,18 +39655,29 @@
         a.digT = 0;
         a.slumpT = 0;
         spawnVolleyBurst(a.x, 0.08, a.z, 0xf3d8a3, type === 'block' ? 6 : 8, 0.065);
-        if (type === 'block') triggerVolleyBlockWall(a, false);
-        else if (type === 'spike') triggerVolleySwingArc(a.x, 2.55, a.z, a.facing, h >= 2.2);
+        if (type === 'block') {
+          triggerVolleyBlockWall(a, false);
+        } else if (type === 'spike') {
+          triggerVolleySwingArc(a.x, 2.55, a.z, a.facing, h >= 2.2);
+          triggerVolleyContactRing(a.x + a.facing * 0.52, Math.max(2.65, a.baseH * 0.85 + h * 0.65), a.z, 1.18);
+        } else if (type === 'feint' || type === 'floater') {
+          triggerVolleyContactRing(a.x + a.facing * 0.52, Math.max(2.35, a.baseH * 0.82 + h * 0.55), a.z, 0.90);
+        }
       }
       function triggerVolleySet(a) {
         if (!a) return;
         a.setT = 1.0;
         a.slumpT = 0;
+        triggerVolleyContactRing(a.x + a.facing * 0.34, a.baseH * 1.08, a.z, 0.82);
       }
       function triggerVolleyDig(a) {
         if (!a) return;
         a.digT = 1.0;
         a.slumpT = 0;
+        // #3 Footwork: 1-step forward lunge into the receive (staying cleanly behind net plane)
+        const stepX = a.x + a.facing * 0.58;
+        a.tx = (a.facing > 0) ? Math.min(-1.05, Math.max(-7.6, stepX)) : Math.max(1.05, Math.min(7.6, stepX));
+        triggerVolleyContactRing(a.x + a.facing * 0.62, Math.max(0.85, a.baseH * 0.42), a.z, 0.92);
         spawnVolleyBurst(a.x, 0.08, a.z, 0xf3d8a3, 7, 0.065);
       }
 
@@ -39547,7 +39701,24 @@
             o.connect(gn); gn.connect(ctx.destination);
             o.start(now + delay); o.stop(now + delay + dur + 0.02);
           };
-          if (kind === 'hit') {
+          if (kind === 'dig') {
+            // Soft cushioned forearm dig ("ボフッ / トンッ"): warm low thump + brief low-pass air puff
+            tone(168, 76, 0.105, 'sine', 0.25);
+            tone(245, 130, 0.065, 'triangle', 0.13);
+            const bufLen = Math.floor(ctx.sampleRate * 0.065);
+            const buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+            const src = ctx.createBufferSource();
+            src.buffer = buf;
+            const lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass'; lp.frequency.value = 440;
+            const gn = ctx.createGain();
+            gn.gain.setValueAtTime(0.16, now);
+            gn.gain.exponentialRampToValueAtTime(0.001, now + 0.065);
+            src.connect(lp); lp.connect(gn); gn.connect(ctx.destination);
+            src.start(now);
+          } else if (kind === 'hit') {
             tone(220, 95, 0.11, 'triangle', 0.24);
             tone(440, 260, 0.07, 'sine', 0.14);
           } else if (kind === 'spike') {
@@ -39906,6 +40077,8 @@
               if (a.shadow.geometry) a.shadow.geometry.dispose();
               if (a.shadow.material) a.shadow.material.dispose();
             }
+            if (a.handL && a.handL.material) a.handL.material.dispose();
+            if (a.handR && a.handR.material) a.handR.material.dispose();
             if (a.plate) {
               if (a.plate.geometry) a.plate.geometry.dispose();
               if (a.plate.material) {
@@ -40322,7 +40495,7 @@
         // CPU 3-Touch Rally: 1st defender digs -> 2nd setter sets (or rare legal Two-Attack!) -> 3rd defender spikes!
         defender.tx = lx; defender.tz = lz;
         launchVolleyBall(lx, 1.3, lz, peakY, dur + 0.06, incomingPower, () => {
-          playVolleySfx('hit');
+          playVolleySfx('dig');
           triggerVolleyDig(defender);
           triggerVolleyCamShot({ dur: 0.95, camX: Math.min(7.5, lx + 2.4), camY: 3.1, camZ: 9.8, lookX: lx - 1.2, lookY: 2.3, lookZ: lz * 0.5, trackBall: 0.50 });
           spawnVolleyBurst(lx, 0.25, lz, 0xfef3c7, 8, 0.08);
@@ -40330,9 +40503,11 @@
           const setX = 2.0;
           const setZ = Math.max(-2.1, Math.min(2.1, -lz * 0.45));
           setter.tx = setX; setter.tz = setZ;
-          // Meanwhile defender approaches the attack line in the opposite lane (never overlaps setter!)
+          // #3 Footwork: CPU attacker pulls back 2 steps for approach runway while ball flies to setter
           const atkStartX = 2.3;
           const atkStartZ = (setZ >= 0) ? -1.85 : 1.85;
+          defender.tx = Math.min(6.4, atkStartX + 1.65);
+          defender.tz = atkStartZ;
           launchVolleyBall(setX, 2.75, setZ, 4.75, 0.68, false, () => {
             const doTwoAttack = (volleyGame.diffId !== 'easy') && Math.random() < 0.20;
             if (doTwoAttack) {
@@ -40486,6 +40661,7 @@
             receiver.slideVX = 0.055; receiver.slideVZ = (receiver.z > 0 ? -0.02 : 0.02);
             receiver.sandTrailT = 0.42;
             triggerVolleyPancakePad(volleyGame.ball.x, volleyGame.ball.z, 1.85);
+            triggerVolleyContactRing(volleyGame.ball.x, 0.34, volleyGame.ball.z, 1.05);
             playVolleySfx('pancake');
             triggerVolleyJuice({ hitStop: 0.08, shake: 0.72, zoom: 0.75, flash: true, speedlines: true, rainbow: true, speedDur: 560 });
             spawnVolleyBurst(receiver.x, 0.12, receiver.z, 0xf3d8a3, 18, 0.14);
@@ -40504,7 +40680,7 @@
             showVolleyCallout('🏃 OUT-OF-COURT COVER!!', 'コート外から必死につないだ！', 1100);
           } else {
             triggerVolleyDig(receiver);
-            playVolleySfx('hit');
+            playVolleySfx('dig');
             triggerVolleyCamShot({ dur: 1.05, camX: Math.max(-7.6, receiver.x - 2.4), camY: 2.8, camZ: 9.6, lookX: receiver.x + 1.8, lookY: 2.4, lookZ: receiver.z * 0.45, trackBall: 0.55 });
             spawnVolleyBurst(receiver.x, 0.25, receiver.z, 0xfef3c7, 8, 0.08);
           }
@@ -40518,10 +40694,10 @@
           const setX = -1.75;
           const setZ = Math.max(-2.0, Math.min(2.0, -receiver.z * 0.45));
           setter.tx = setX; setter.tz = setZ;
-          // Spiker positions for approach while ball flies to setter
+          // #3 Footwork: Spiker pulls back 2 steps while ball flies to setter to build real approach runway!
           const atkX = setupBackAtk ? -3.45 : -1.55;
           const atkZ = setupBackAtk ? ((setZ >= 0) ? -0.9 : 0.9) : ((setZ >= 0) ? -1.85 : 1.85);
-          spiker.tx = setupBackAtk ? -4.5 : (atkX - 0.8);
+          spiker.tx = setupBackAtk ? -5.35 : Math.max(-6.2, atkX - 1.75);
           spiker.tz = atkZ;
 
           // CPU immediately shifts to real 1-blocker + 1-back-defender formation!
@@ -40544,7 +40720,8 @@
             if (isPandaSetter && isYouRec && !isClutch) {
               showVolleyCallout('🐼 絶妙トス！', 'セッターの完璧セットで打ちやすい！', 820);
             }
-            spiker.tx = setupBackAtk ? -3.9 : (atkX - 0.45);
+            // #3 Footwork: Spiker sprints forward from 2-step pull-back right into the takeoff spot!
+            spiker.tx = setupBackAtk ? -3.95 : (atkX - 0.35);
             spiker.tz = atkZ;
             launchVolleyBall(atkX, 3.25, atkZ, 4.85, 0.54, false, () => {
               const pInfoNow = VOLLEY_BUDDIES[volleyGame.partnerId] || VOLLEY_BUDDIES.panda;
@@ -40667,6 +40844,7 @@
           triggerVolleyJump(blocker, 'block', 2.12, 0, 0.76);
           launchVolleyBall(0.22, 2.85, spiker.tz, 3.3, 0.30, true, () => {
             if (blocker) { blocker.recoilT = 1.0; triggerVolleyBlockWall(blocker, true); }
+            triggerVolleyContactRing(0.22, 2.82, spiker.tz, 1.25);
             playVolleySfx('block');
             volleyGame.netRippleT = 1.25;
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: false, speedDur: 520 });
@@ -41181,6 +41359,14 @@
           volleySwingArc.mesh.material.opacity = Math.sin(sU * Math.PI) * 0.95;
           if (volleySwingArc.t <= 0) volleySwingArc.mesh.visible = false;
         }
+        if (volleyContactRing.t > 0) {
+          volleyContactRing.t = Math.max(0, volleyContactRing.t - dtSec);
+          const cU = 1 - volleyContactRing.t / Math.max(0.01, volleyContactRing.dur);
+          const cSc = volleyContactRing.baseSc * (0.72 + cU * 1.42);
+          volleyContactRing.mesh.scale.set(cSc, cSc, 1);
+          volleyContactRing.mesh.material.opacity = Math.max(0, (1 - cU) * 0.96);
+          if (volleyContactRing.t <= 0) volleyContactRing.mesh.visible = false;
+        }
 
         // Net ripple
         const netMesh = volleyCourtGroup.userData.netMesh;
@@ -41378,12 +41564,216 @@
               sx += s; sy -= s;
             }
             a.group.position.set(a.x + fwdOffX, 0, a.z);
-            a.sprite.position.y = a.baseH * 0.48 * sy + py;
+            const bodyY = a.baseH * 0.48 * sy + py;
+            a.sprite.position.y = bodyY;
             a.sprite.scale.set(a.facing * sx, sy, 1);
             a.sprite.rotation.z = rotZ;
             const ash = Math.max(0.34, 1 - py * 0.22);
             a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
             a.shadow.material.opacity = Math.max(0.13, 0.38 - py * 0.09);
+
+            // v105: Real articulated volleyball hand/paw choreography (handL = guide/far, handR = dominant/near)
+            if (a.handL && a.handR) {
+              const f = a.facing;
+              const hs = a.handScale || 0.95;
+              const hTop = a.baseH * 0.50 * sy;
+              let lx = f * 0.30, ly = bodyY - 0.12, lz = -0.06, lRot = -f * 0.25, lSc = 1.0;
+              let rx = f * 0.44, ry = bodyY - 0.14, rz =  0.14, rRot = -f * 0.32, rSc = 1.0;
+
+              if (a.diveT > 0) {
+                // Pancake floor slide: dominant hand stretches flat right along the sand!
+                const dArc = Math.sin(Math.min(1, a.diveT) * Math.PI);
+                rx = f * (0.44 + 0.54 * dArc);
+                ry = bodyY * (1 - dArc) + 0.20 * dArc;
+                rz = 0.18;
+                rRot = -f * (0.32 + 1.18 * dArc);
+                rSc = 1.0 + 0.24 * dArc;
+                lx = -f * 0.25 * dArc + f * 0.22 * (1 - dArc);
+                ly = Math.max(0.28, bodyY - 0.18 * dArc);
+                lz = -0.04;
+                lRot = f * 0.65 * dArc;
+              } else if (a.jumpT > 0) {
+                const u = 1 - a.jumpT;
+                const jType = a.jumpType || 'spike';
+                if (jType === 'block') {
+                  if (u < 0.16) {
+                    // Pre-jump load at chest
+                    lx = f * 0.22; ly = bodyY + 0.04; lz = 0.08; lRot = -f * 0.15;
+                    rx = f * 0.38; ry = bodyY + 0.04; rz = 0.16; rRot = -f * 0.18;
+                  } else if (u < 0.84) {
+                    // Two-hand block wall thrust high over the net!
+                    const airU = (u - 0.16) / 0.68;
+                    const reach = Math.pow(Math.sin(airU * Math.PI), 0.52);
+                    const recBend = (a.recoilT > 0) ? Math.sin(a.recoilT * Math.PI) * 0.55 : 0;
+                    lx = f * (0.34 + 0.10 * reach - recBend * 0.35);
+                    rx = f * (0.50 + 0.10 * reach - recBend * 0.35);
+                    ly = bodyY + hTop * (0.42 + 0.92 * reach);
+                    ry = bodyY + hTop * (0.42 + 0.95 * reach);
+                    lz = 0.10; rz = 0.18;
+                    lRot = -f * (0.20 * reach) + f * recBend;
+                    rRot = -f * (0.24 * reach) + f * recBend;
+                    lSc = 1.0 + 0.18 * reach;
+                    rSc = 1.0 + 0.20 * reach;
+                  } else {
+                    lx = f * 0.28; ly = bodyY; lz = 0.04; lRot = -f * 0.18;
+                    rx = f * 0.42; ry = bodyY; rz = 0.14; rRot = -f * 0.22;
+                  }
+                } else if (jType === 'feint' || jType === 'floater') {
+                  // Crisp fingertip push / floater contact high in front
+                  const arc = Math.sin(u * Math.PI);
+                  lx = f * 0.18; ly = bodyY + 0.05; lz = -0.06; lRot = -f * 0.20;
+                  rx = f * (0.38 + 0.36 * arc);
+                  ry = bodyY + hTop * (0.25 + 0.72 * arc);
+                  rz = 0.18;
+                  rRot = -f * (0.18 + 0.42 * arc);
+                  rSc = 1.0 + 0.14 * arc;
+                } else {
+                  // Authentic Spike / Jump Serve: backswing -> bow-and-arrow guide+draw -> explosive whip-down!
+                  if (u < 0.14) {
+                    const c = Math.sin((u / 0.14) * Math.PI);
+                    lx = -f * 0.44 * c; ly = bodyY - 0.14; lz = -0.06; lRot = f * 0.78 * c;
+                    rx = -f * 0.54 * c; ry = bodyY - 0.16; rz =  0.14; rRot = f * 0.85 * c;
+                  } else {
+                    const airU = (u - 0.14) / 0.86;
+                    if (airU < 0.48) {
+                      // Left guide hand points up at ball; right hitting arm draws far back behind head!
+                      const wU = Math.sin((airU / 0.48) * Math.PI * 0.5);
+                      lx = f * (0.25 + 0.40 * wU);
+                      ly = bodyY + hTop * (0.20 + 0.75 * wU);
+                      lz = -0.04;
+                      lRot = -f * (0.25 + 0.25 * wU);
+                      rx = -f * (0.12 + 0.44 * wU);
+                      ry = bodyY + hTop * (0.28 + 0.62 * wU);
+                      rz = 0.18;
+                      rRot = f * (0.25 + 0.88 * wU);
+                      rSc = 1.0 + 0.14 * wU;
+                    } else if (airU < 0.78) {
+                      // Explosive whip-down swing of right hand while left tucks in!
+                      const sw = (airU - 0.48) / 0.30;
+                      const swArc = Math.sin(sw * Math.PI);
+                      lx = f * (0.65 * (1 - sw) + 0.08 * sw);
+                      ly = bodyY + hTop * (0.95 * (1 - sw) - 0.22 * sw);
+                      lz = -0.06;
+                      lRot = -f * 0.45 * (1 - sw);
+                      rx = f * (-0.56 + 1.38 * sw);
+                      ry = bodyY + hTop * (0.90 + 0.32 * swArc - 1.15 * sw);
+                      rz = 0.20;
+                      rRot = f * (1.13 - 2.45 * sw);
+                      rSc = 1.14 + 0.22 * swArc;
+                    } else {
+                      // Follow-through recovery
+                      const rec = (airU - 0.78) / 0.22;
+                      lx = f * (0.08 + 0.22 * rec);
+                      ly = bodyY - 0.18;
+                      lz = -0.06;
+                      lRot = -f * 0.20 * rec;
+                      rx = f * (0.82 * (1 - rec) + 0.40 * rec);
+                      ry = bodyY - 0.20;
+                      rz = 0.16;
+                      rRot = -f * (1.32 * (1 - rec) + 0.30 * rec);
+                    }
+                  }
+                }
+              } else if (a.setT > 0) {
+                // Overhand Set: cup both hands above forehead -> crisp upward push!
+                const u = 1 - a.setT;
+                if (u < 0.34) {
+                  const d = Math.sin((u / 0.34) * Math.PI * 0.5);
+                  lx = f * (0.24 + 0.08 * d);
+                  rx = f * (0.40 + 0.10 * d);
+                  ly = bodyY + hTop * (0.20 + 0.55 * d);
+                  ry = bodyY + hTop * (0.20 + 0.58 * d);
+                  lz = 0.08; rz = 0.16;
+                  lRot = -f * 0.32; rRot = f * 0.28;
+                } else {
+                  const ext = Math.sin(((u - 0.34) / 0.66) * Math.PI);
+                  lx = f * (0.32 + 0.12 * ext);
+                  rx = f * (0.50 + 0.14 * ext);
+                  ly = bodyY + hTop * (0.72 + 0.58 * ext);
+                  ry = bodyY + hTop * (0.75 + 0.62 * ext);
+                  lz = 0.10; rz = 0.18;
+                  lRot = -f * (0.18 + 0.18 * ext);
+                  rRot = -f * (0.14 + 0.16 * ext);
+                  lSc = 1.0 + 0.12 * ext; rSc = 1.0 + 0.12 * ext;
+                }
+              } else if (a.digT > 0) {
+                // Underhand Dig: join both hands low in front to form a flat forearm platform, then lift through!
+                const u = 1 - a.digT;
+                if (u < 0.36) {
+                  const d = Math.sin((u / 0.36) * Math.PI * 0.5);
+                  lx = f * (0.34 + 0.28 * d);
+                  rx = f * (0.44 + 0.30 * d);
+                  ly = bodyY - 0.28 * d;
+                  ry = bodyY - 0.24 * d;
+                  lz = 0.10; rz = 0.18;
+                  lRot = -f * (0.35 + 0.65 * d);
+                  rRot = -f * (0.38 + 0.65 * d);
+                  lSc = 1.08; rSc = 1.12;
+                } else {
+                  const lift = Math.sin(((u - 0.36) / 0.64) * Math.PI);
+                  lx = f * (0.62 + 0.14 * lift);
+                  rx = f * (0.74 + 0.14 * lift);
+                  ly = bodyY - 0.24 + 0.54 * lift;
+                  ry = bodyY - 0.20 + 0.56 * lift;
+                  lz = 0.10; rz = 0.18;
+                  lRot = -f * (1.0 - 0.52 * lift);
+                  rRot = -f * (1.03 - 0.52 * lift);
+                  lSc = 1.10; rSc = 1.14;
+                }
+              } else if (a.celebT > 0) {
+                // Victory guts-pose / banzai!
+                const hop = Math.abs(Math.sin(nowSec * 10.5 + idx));
+                lx = -f * 0.42; rx = f * 0.48;
+                ly = bodyY + hTop * (0.62 + 0.26 * hop);
+                ry = bodyY + hTop * (0.68 + 0.28 * hop);
+                lz = 0.04; rz = 0.16;
+                lRot = f * (0.28 + 0.15 * hop);
+                rRot = -f * (0.26 + 0.15 * hop);
+                lSc = 1.10; rSc = 1.12;
+              } else if (a.slumpT > 0) {
+                // Dejected hands dropped low
+                lx = f * 0.18; rx = f * 0.30;
+                ly = bodyY - 0.34; ry = bodyY - 0.36;
+                lRot = -f * 0.65; rRot = -f * 0.70;
+              } else if (moveSpd > 1.35) {
+                // Rhythmic running arm pump
+                const sw = Math.sin(nowSec * 17 + idx * 2.1);
+                lx = f * (0.14 - 0.32 * sw);
+                rx = f * (0.24 + 0.36 * sw);
+                ly = bodyY - 0.06 + 0.10 * Math.abs(sw);
+                ry = bodyY - 0.06 + 0.10 * Math.abs(sw);
+                lRot = f * 0.55 * sw;
+                rRot = -f * 0.55 * sw;
+              } else {
+                const isAlert = (a.facing > 0) ? isYouDefAlert : isCpuDefAlert;
+                if (isAlert && volleyGame.phase !== 'setup' && volleyGame.phase !== 'point' && volleyGame.phase !== 'result') {
+                  // Low defensive ready stance: both hands forward & ready to dig!
+                  const br = Math.sin(nowSec * 3.8 + idx * 1.5) * 0.03;
+                  lx = f * 0.36; rx = f * 0.52;
+                  ly = bodyY - 0.20 + br; ry = bodyY - 0.18 + br;
+                  lz = 0.06; rz = 0.15;
+                  lRot = -f * 0.58; rRot = -f * 0.64;
+                } else {
+                  const br = Math.sin(nowSec * 4.5 + idx * 1.4) * 0.04;
+                  lx = f * 0.28; rx = f * 0.42;
+                  ly = bodyY - 0.12 + br; ry = bodyY - 0.10 - br;
+                  lRot = -f * 0.24; rRot = -f * 0.28;
+                }
+              }
+
+              const hLerp = 1 - Math.exp(-24 * simDt);
+              a.handL.position.x += (lx - a.handL.position.x) * hLerp;
+              a.handL.position.y += (ly - a.handL.position.y) * hLerp;
+              a.handL.position.z += (lz - a.handL.position.z) * hLerp;
+              a.handL.rotation.z += (lRot - a.handL.rotation.z) * hLerp;
+              a.handL.scale.set(f * hs * lSc, hs * lSc, 1);
+
+              a.handR.position.x += (rx - a.handR.position.x) * hLerp;
+              a.handR.position.y += (ry - a.handR.position.y) * hLerp;
+              a.handR.position.z += (rz - a.handR.position.z) * hLerp;
+              a.handR.rotation.z += (rRot - a.handR.rotation.z) * hLerp;
+              a.handR.scale.set(f * hs * rSc, hs * rSc, 1);
+            }
           });
 
         }
