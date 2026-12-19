@@ -840,21 +840,24 @@
       color: #5c3415; background: #f3e4c8; border: 2px solid #b58852; cursor: pointer;
       white-space: nowrap;
     }
-    /* Match HUD: Top bar + Question strip + Floating Callout + Bottom Answers */
+    /* Match HUD: Slim external top dock above 3D viewport (zero overlap with high ball arcs!) */
     #f25-volley-hud {
-      position: absolute; inset: 0; pointer-events: none;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding: 6px 8px 8px;
+      position: relative; z-index: 25; flex-shrink: 0;
+      display: flex; flex-direction: column; gap: 3px;
+      padding: 3px 7px 4px;
+      background: linear-gradient(180deg, #ecd6aa 0%, #f8ecd2 100%);
+      border-bottom: 2px solid #b58852;
     }
     #f25-volley-hud.hidden { display: none !important; }
+    #farm-scene-stage.volley-compact { min-height: 210px !important; }
     .f25-vol-top {
-      pointer-events: auto; display: flex; flex-direction: column; gap: 5px;
+      pointer-events: auto; display: flex; flex-direction: column; gap: 3px;
     }
     .f25-vol-scorebar {
       display: flex; align-items: center; justify-content: space-between; gap: 6px;
-      background: rgba(74, 42, 18, 0.90); border: 2px solid #c99b62;
-      border-radius: 999px; padding: 4px 8px; color: #fffdf5;
-      box-shadow: 0 4px 12px rgba(38, 22, 10, 0.28);
+      background: rgba(74, 42, 18, 0.92); border: 1.5px solid #c99b62;
+      border-radius: 999px; padding: 2.5px 7px; color: #fffdf5;
+      box-shadow: 0 2px 8px rgba(38, 22, 10, 0.22);
     }
     .f25-vol-quit {
       background: #fffdf5; color: #5c3415; border: 1.5px solid #b58852;
@@ -878,13 +881,13 @@
       white-space: nowrap; flex-shrink: 0; color: #fef08a;
     }
     .f25-vol-qbox {
-      background: rgba(255, 253, 244, 0.92); border: 2px solid #b58852;
-      border-radius: 14px; padding: 4px 8px 5px;
-      box-shadow: 0 3px 10px rgba(38, 22, 10, 0.18);
+      background: rgba(255, 253, 244, 0.95); border: 1.5px solid #b58852;
+      border-radius: 12px; padding: 3px 7px 4px;
+      box-shadow: 0 2px 8px rgba(38, 22, 10, 0.14);
     }
     .f25-vol-qrow1 {
       display: flex; align-items: center; justify-content: space-between; gap: 5px;
-      margin-bottom: 3px;
+      margin-bottom: 1.5px;
     }
     .f25-vol-tag {
       font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
@@ -903,8 +906,8 @@
     }
     .f25-vol-mini.speak { background: #e0f2fe; border-color: #38bdf8; color: #0369a1; padding: 3.5px 11px; font-size: 11.5px; }
     .f25-vol-qtext {
-      font-size: 14px; font-weight: 900; color: #4a2e19; line-height: 1.25;
-      min-height: 18px; text-align: center;
+      font-size: 13px; font-weight: 900; color: #4a2e19; line-height: 1.2;
+      min-height: 16px; text-align: center;
     }
     .f25-vol-timer-wrap {
       margin-top: 5px; height: 6px; border-radius: 999px;
@@ -1012,8 +1015,8 @@
     }
     /* v95: Special Spike Gauge (3 consecutive correct answers = MAX!) */
     .f25-vol-sp-row {
-      margin-top: 4px; display: flex; align-items: center; gap: 6px;
-      padding: 2px 6px; border-radius: 999px;
+      margin-top: 3px; display: flex; align-items: center; gap: 5px;
+      padding: 1.5px 6px; border-radius: 999px;
       background: rgba(92, 52, 21, 0.08);
       border: 1.5px solid rgba(181, 136, 82, 0.45);
       transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
@@ -1180,13 +1183,29 @@
       display: flex; flex-direction: column; gap: 5px;
     }
     .f25-vol-cbtn {
-      width: 100%; min-height: 40px; padding: 7px 12px; border-radius: 13px;
+      width: 100%; min-height: 41px; padding: 6px 11px; border-radius: 14px;
+      display: flex; align-items: center; gap: 9px; text-align: left;
       font-size: 14.5px; font-weight: 900; color: #4a2e19;
-      background: #fffdf8; border: 2px solid #c99b62;
-      box-shadow: 0 2.5px 0 #b58852; cursor: pointer;
-      transition: transform 0.08s ease, background 0.12s ease;
+      background: linear-gradient(180deg, #ffffff 0%, #fff6e2 100%);
+      border: 2px solid #c99b62;
+      box-shadow: 0 3.5px 0 #b58852, 0 5px 10px rgba(74, 42, 18, 0.14);
+      cursor: pointer;
+      transition: transform 0.07s ease, box-shadow 0.07s ease, background 0.12s ease;
     }
-    .f25-vol-cbtn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 0.5px 0 #b58852; }
+    .f25-vol-cbtn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 0.5px 0 #b58852; }
+    .f25-vol-cnum {
+      width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12.5px; font-weight: 900; color: #fff;
+      box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18);
+    }
+    .f25-vol-cnum.n1 { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); }
+    .f25-vol-cnum.n2 { background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%); }
+    .f25-vol-cnum.n3 { background: linear-gradient(180deg, #34d399 0%, #059669 100%); }
+    .f25-vol-ctxt { flex: 1; text-align: center; padding-right: 18px; line-height: 1.2; }
+    @media (min-width: 640px) {
+      .f25-vol-ctxt { padding-right: 4px; }
+    }
     .f25-vol-cbtn:disabled { opacity: 0.62; cursor: default; }
     .f25-vol-cbtn.correct { background: #10b981; border-color: #047857; color: #fff; box-shadow: 0 2px 0 #047857; }
     .f25-vol-cbtn.wrong { background: #ef4444; border-color: #b91c1c; color: #fff; box-shadow: 0 2px 0 #b91c1c; }
@@ -4592,6 +4611,43 @@
           <!-- TAB 1: Storybook Watercolor Isometric Farm Scene + Seed Pouch -->
           <div id="farm-panel-field" class="flex-1 min-h-0 flex flex-col">
             <!-- Tall Full-Height Watercolor Illustrated Farmyard + Seamless Side-Scrolling Ranch Stage -->
+                  <div id="f25-volley-hud" class="hidden">
+                    <div class="f25-vol-top">
+                      <div class="f25-vol-scorebar">
+                        <button id="f25-vol-btn-quit" type="button" class="f25-vol-quit">◀ チーム</button>
+                        <div class="f25-vol-score-mid">
+                          <span>YOU</span>
+                          <span id="f25-vol-sc-you" class="f25-vol-sc-num you">0</span>
+                          <span>-</span>
+                          <span id="f25-vol-sc-cpu" class="f25-vol-sc-num cpu">0</span>
+                          <span>CPU</span>
+                        </div>
+                        <div id="f25-vol-ok-count" class="f25-vol-ok-pill">✅ 0問</div>
+                      </div>
+                      <div class="f25-vol-qbox">
+                        <div class="f25-vol-qrow1">
+                          <span id="f25-vol-phase-tag" class="f25-vol-tag">YOUR SERVE</span>
+                          <div class="f25-vol-qbtns">
+                            <span id="f25-vol-libero-pill" class="hidden f25-vol-mini" style="background:#d1fae5; border-color:#10b981; color:#065f46; cursor:default;">🐘 救済1</span>
+                            <button id="f25-vol-btn-text" type="button" class="f25-vol-mini">👀 文字</button>
+                            <button id="f25-vol-btn-speak" type="button" class="f25-vol-mini speak">🔊 きく</button>
+                          </div>
+                        </div>
+                        <div id="f25-vol-qtext" class="f25-vol-qtext">🔊 えいごを聞いてこたえよう！</div>
+                        <div class="f25-vol-timer-wrap"><div id="f25-vol-timer-bar" class="f25-vol-timer-bar"></div></div>
+                        <div id="f25-vol-sp-row" class="f25-vol-sp-row">
+                          <span id="f25-vol-sp-label" class="f25-vol-sp-label">⚡ ひっさつ</span>
+                          <div class="f25-vol-sp-segs">
+                            <span id="f25-vol-sp-s1" class="f25-vol-sp-seg"></span>
+                            <span id="f25-vol-sp-s2" class="f25-vol-sp-seg"></span>
+                            <span id="f25-vol-sp-s3" class="f25-vol-sp-seg"></span>
+                          </div>
+                          <span id="f25-vol-sp-state" class="f25-vol-sp-state">0 / 3</span>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
             <div id="farm-scene-stage" class="relative w-full flex-1 min-h-[340px] overflow-hidden bg-[#C5EBFF] select-none">
               <!-- 2.5D Hybrid Watercolor Cloud Continent Viewport -->
               <div id="farm-25d-viewport">
@@ -4716,43 +4772,7 @@
                       </div>
                     </div>
                   </div>
-                  <div id="f25-volley-hud" class="hidden">
-                    <div class="f25-vol-top">
-                      <div class="f25-vol-scorebar">
-                        <button id="f25-vol-btn-quit" type="button" class="f25-vol-quit">◀ チーム</button>
-                        <div class="f25-vol-score-mid">
-                          <span>YOU</span>
-                          <span id="f25-vol-sc-you" class="f25-vol-sc-num you">0</span>
-                          <span>-</span>
-                          <span id="f25-vol-sc-cpu" class="f25-vol-sc-num cpu">0</span>
-                          <span>CPU</span>
-                        </div>
-                        <div id="f25-vol-ok-count" class="f25-vol-ok-pill">✅ 0問</div>
-                      </div>
-                      <div class="f25-vol-qbox">
-                        <div class="f25-vol-qrow1">
-                          <span id="f25-vol-phase-tag" class="f25-vol-tag">YOUR SERVE</span>
-                          <div class="f25-vol-qbtns">
-                            <span id="f25-vol-libero-pill" class="hidden f25-vol-mini" style="background:#d1fae5; border-color:#10b981; color:#065f46; cursor:default;">🐘 救済1</span>
-                            <button id="f25-vol-btn-text" type="button" class="f25-vol-mini">👀 文字</button>
-                            <button id="f25-vol-btn-speak" type="button" class="f25-vol-mini speak">🔊 きく</button>
-                          </div>
-                        </div>
-                        <div id="f25-vol-qtext" class="f25-vol-qtext">🔊 えいごを聞いてこたえよう！</div>
-                        <div class="f25-vol-timer-wrap"><div id="f25-vol-timer-bar" class="f25-vol-timer-bar"></div></div>
-                        <div id="f25-vol-sp-row" class="f25-vol-sp-row">
-                          <span id="f25-vol-sp-label" class="f25-vol-sp-label">⚡ ひっさつ</span>
-                          <div class="f25-vol-sp-segs">
-                            <span id="f25-vol-sp-s1" class="f25-vol-sp-seg"></span>
-                            <span id="f25-vol-sp-s2" class="f25-vol-sp-seg"></span>
-                            <span id="f25-vol-sp-s3" class="f25-vol-sp-seg"></span>
-                          </div>
-                          <span id="f25-vol-sp-state" class="f25-vol-sp-state">0 / 3</span>
-                        </div>
-                      </div>
-                    </div>
 
-                  </div>
                   <div id="f25-volley-speedlines"></div>
                   <div id="f25-volley-flash"></div>
                   <div id="f25-volley-rally-badge">🔥 2 RALLY!</div>
@@ -4992,9 +5012,9 @@
             <div id="f25-volley-dock" class="hidden">
               <div id="f25-vol-hint" class="f25-vol-hint">🏐 サーブ！はや押しでサービスエースをねらえ！</div>
               <div id="f25-vol-choices" class="f25-vol-choices">
-                <button type="button" class="f25-vol-cbtn" data-vol-ans="0">—</button>
-                <button type="button" class="f25-vol-cbtn" data-vol-ans="1">—</button>
-                <button type="button" class="f25-vol-cbtn" data-vol-ans="2">—</button>
+                <button type="button" class="f25-vol-cbtn" data-vol-ans="0"><span class="f25-vol-cnum n1">1</span><span class="f25-vol-ctxt">—</span></button>
+                <button type="button" class="f25-vol-cbtn" data-vol-ans="1"><span class="f25-vol-cnum n2">2</span><span class="f25-vol-ctxt">—</span></button>
+                <button type="button" class="f25-vol-cbtn" data-vol-ans="2"><span class="f25-vol-cnum n3">3</span><span class="f25-vol-ctxt">—</span></button>
               </div>
             </div>
 
@@ -39062,6 +39082,47 @@
       volleyImpactRing.visible = false;
       volleyMatchGroup.add(volleyImpactRing);
       let volleyImpactT = 0;
+      // v101: 4 glowing 3D court boundary line strips that flash brightly on close line-in / out & Challenge calls!
+      const volleyLineFlashes = (() => {
+        const halfW = 7.024, halfD = 3.773, thick = 0.28;
+        const makeLine = (w, d, x, z) => {
+          const m = new THREE.Mesh(
+            new THREE.PlaneGeometry(w, d),
+            new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0, depthWrite: false })
+          );
+          m.rotation.x = -Math.PI / 2;
+          m.position.set(x, 0.058, z);
+          m.visible = false;
+          m.renderOrder = 6;
+          volleyMatchGroup.add(m);
+          return { mesh: m, t: 0, isOut: false };
+        };
+        return {
+          north: makeLine(halfW * 2 + thick, thick, 0, -halfD),
+          south: makeLine(halfW * 2 + thick, thick, 0,  halfD),
+          east:  makeLine(thick, halfD * 2 + thick,  halfW, 0),
+          west:  makeLine(thick, halfD * 2 + thick, -halfW, 0)
+        };
+      })();
+      function triggerVolleyLineFlash(lx, lz, isOut = false, durSec = 1.45) {
+        const hitKeys = [];
+        if (lz <= -1.6) hitKeys.push('north');
+        if (lz >=  1.6) hitKeys.push('south');
+        if (lx >=  4.6) hitKeys.push('east');
+        if (lx <= -4.6) hitKeys.push('west');
+        if (!hitKeys.length) hitKeys.push(lz >= 0 ? 'south' : 'north');
+        hitKeys.forEach((k) => {
+          const lf = volleyLineFlashes[k];
+          if (!lf) return;
+          lf.t = Math.max(lf.t, durSec);
+          lf.isOut = Boolean(isOut);
+          lf.mesh.visible = true;
+        });
+      }
+      function clearVolleyLineFlashes() {
+        Object.values(volleyLineFlashes).forEach((lf) => { lf.t = 0; lf.mesh.visible = false; lf.mesh.material.opacity = 0; });
+      }
+
       function triggerVolleyImpactRing(lx, lz, colorHex = 0xfef08a) {
         volleyImpactRing.position.set(lx, 0.07, lz);
         volleyImpactRing.material.color.setHex(colorHex);
@@ -39257,11 +39318,11 @@
         sprite.position.y = h * 0.48;
         sprite.renderOrder = 7;
         const sh = new THREE.Mesh(
-          new THREE.CircleGeometry(w * 0.34, 16),
-          new THREE.MeshBasicMaterial({ color: 0x4a3520, transparent: true, opacity: 0.25, depthWrite: false })
+          new THREE.CircleGeometry(w * 0.39, 18),
+          new THREE.MeshBasicMaterial({ color: 0x3b2310, transparent: true, opacity: 0.38, depthWrite: false })
         );
         sh.rotation.x = -Math.PI / 2;
-        sh.position.y = 0.06;
+        sh.position.y = 0.062;
         const plate = makeVolleyNameplate(label, isYouTeam);
         plate.position.set(0, 0.25, 0.45);
         const group = new THREE.Group();
@@ -39586,6 +39647,7 @@
         volleyGame.slowMoScale = 1.0;
         volleyGame.camFocus = null;
         hideVolleyJudge();
+        clearVolleyLineFlashes();
         volleyGame.zoomPunchT = 0;
         volleyGame.shakeT = 0;
         if (volleyGame.calloutTimer) { clearTimeout(volleyGame.calloutTimer); volleyGame.calloutTimer = null; }
@@ -39721,12 +39783,12 @@
         };
         if (volleyGame.server === 'you') {
           setPos(you, -7.4, 1.8);       // Behind left endline ready for serve run-up
-          setPos(partner, -2.6, -1.9);  // Front-left net coverage
-          setPos(cpu1, 3.2, -2.0);      // Right-court top receiver
-          setPos(cpu2, 5.4, 1.9);       // Right-court deep bottom receiver
+          setPos(partner, -2.5, -1.9);  // Front-left net coverage
+          setPos(cpu1, 2.35, -2.15);    // Right-court front-top receiver (clear X separation!)
+          setPos(cpu2, 5.85, 1.95);     // Right-court deep-bottom receiver
         } else {
-          setPos(you, -4.8, 1.8);       // Left-court deep receiver
-          setPos(partner, -3.2, -1.9);  // Left-court top receiver
+          setPos(you, -5.2, 1.85);      // Left-court deep receiver
+          setPos(partner, -2.6, -1.95); // Left-court front-top receiver
           setPos(cpu1, 7.4, -1.8);      // Behind right endline ready to serve
           setPos(cpu2, 2.6, 1.9);       // Front-right net coverage
         }
@@ -39738,10 +39800,10 @@
         const { cpu1, cpu2 } = volleyGame.actors;
         const blocker = (Math.abs(cpu1.z - attackZ) <= Math.abs(cpu2.z - attackZ)) ? cpu1 : cpu2;
         const backDef = (blocker === cpu1) ? cpu2 : cpu1;
-        blocker.tx = 1.05;
+        blocker.tx = 1.10;
         blocker.tz = Math.max(-2.6, Math.min(2.6, attackZ));
-        backDef.tx = 5.3;
-        backDef.tz = (attackZ >= 0) ? -2.0 : 2.0; // Diagonal deep coverage!
+        backDef.tx = 5.80;
+        backDef.tz = (attackZ >= 0) ? -2.1 : 2.1; // Wide diagonal deep coverage (zero overlap!)
         return { blocker, backDef };
       }
 
@@ -39852,7 +39914,9 @@
         }
         volleyGame.curChoices = opts;
         volChoiceBtns.forEach((btn, idx) => {
-          btn.textContent = opts[idx] || '';
+          const txtEl = btn.querySelector('.f25-vol-ctxt');
+          if (txtEl) txtEl.textContent = opts[idx] || '';
+          else btn.textContent = opts[idx] || '';
           btn.disabled = false;
           btn.classList.remove('correct', 'wrong');
         });
@@ -39865,6 +39929,7 @@
         volleyGame.slowMoT = 0;
         volleyGame.slowMoScale = 1.0;
         hideVolleyJudge();
+        clearVolleyLineFlashes();
         volleyGame.rally = 0;
         volleyGame.nextSpikeBackAttack = false;
         resetVolleyFormation();
@@ -40062,6 +40127,7 @@
               }
             };
             const isCloseLineShot = (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
+            if (isCloseLineShot) triggerVolleyLineFlash(lx, lz, false, 1.85);
             if (isCloseLineShot && canTriggerVolleyChallenge(0.56)) {
               runVolleyChallenge({
                 kind: 'line',
@@ -40412,6 +40478,7 @@
                 launchVolleyBall(4.8, 0.4, outZ, 4.8, 0.72, true, () => {
                   spawnVolleyBurst(4.8, 0.2, outZ, 0xfef08a, 14, 0.11);
                   triggerVolleyImpactRing(4.8, outZ, 0xf97316);
+                  triggerVolleyLineFlash(4.8, outZ, true, 1.6);
                   awardVolleyPoint('you', '🖐️ BLOCK OUT!!', 'ブロックの手を弾いてアウト！');
                 }, true, 'power', true);
               };
@@ -40536,6 +40603,8 @@
         stopVolleyInFlight();
         if (typeof window.setFarmBgmVolleyDuck === 'function') window.setFarmBgmVolleyDuck(false);
         volleyGame.phase = 'result';
+        const stageEl = $('farm-scene-stage');
+        if (stageEl) stageEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
         if (volResultEl) volResultEl.classList.remove('hidden');
         if (volDockEl) volDockEl.classList.add('hidden');
@@ -40594,6 +40663,8 @@
         if (volDockEl) volDockEl.classList.add('hidden');
         if (volOverlayEl) volOverlayEl.classList.remove('hidden');
         if (volSetupEl) volSetupEl.classList.remove('hidden');
+        const _stEl = $('farm-scene-stage');
+        if (_stEl) _stEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
         if (volResultEl) volResultEl.classList.add('hidden');
         requestAnimationFrame(() => resize25D());
@@ -40619,6 +40690,8 @@
         buildVolleyActors();
         if (volSetupEl) volSetupEl.classList.add('hidden');
         if (volResultEl) volResultEl.classList.add('hidden');
+        const stageEl = $('farm-scene-stage');
+        if (stageEl) stageEl.classList.add('volley-compact');
         if (volHudEl) volHudEl.classList.remove('hidden');
         if (volDockEl) volDockEl.classList.remove('hidden');
         requestAnimationFrame(() => resize25D());
@@ -40646,6 +40719,8 @@
         player.z = VOLLEY_COURT_Z - VOLLEY_HALF_D - 2.6;
         if (volOverlayEl) volOverlayEl.classList.add('hidden');
         if (volSetupEl) volSetupEl.classList.add('hidden');
+        const _stEl = $('farm-scene-stage');
+        if (_stEl) _stEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
         if (volResultEl) volResultEl.classList.add('hidden');
         if (volDockEl) volDockEl.classList.add('hidden');
@@ -40843,6 +40918,19 @@
           if (volleyImpactT <= 0) { volleyImpactRing.visible = false; volleyImpactRing2.visible = false; }
         }
 
+        // v101: Animate glowing court boundary lines (IN = emerald/gold pulse, OUT = red/orange pulse)
+        Object.values(volleyLineFlashes).forEach((lf) => {
+          if (lf.t > 0) {
+            lf.t = Math.max(0, lf.t - dtSec);
+            const pulse = 0.52 + 0.48 * Math.abs(Math.sin(nowSec * 15));
+            const fade = Math.min(1, lf.t / 0.35);
+            lf.mesh.material.opacity = pulse * fade * 0.95;
+            const blink = Math.floor(nowSec * 10) % 2 === 0;
+            lf.mesh.material.color.setHex(lf.isOut ? (blink ? 0xef4444 : 0xf97316) : (blink ? 0x10b981 : 0xfef08a));
+            if (lf.t <= 0) { lf.mesh.visible = false; lf.mesh.material.opacity = 0; }
+          }
+        });
+
         // Net ripple
         const netMesh = volleyCourtGroup.userData.netMesh;
         if (netMesh) {
@@ -41020,21 +41108,28 @@
             a.sprite.position.y = a.baseH * 0.48 * sy + py;
             a.sprite.scale.set(a.facing * sx, sy, 1);
             a.sprite.rotation.z = rotZ;
-            const ash = Math.max(0.45, 1 - py * 0.18);
-            a.shadow.scale.set(ash, ash, 1);
+            const ash = Math.max(0.34, 1 - py * 0.22);
+            a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
+            a.shadow.material.opacity = Math.max(0.13, 0.38 - py * 0.09);
           });
           // Anti-overlap separation guard so teammates (e.g. Elephant & Tiger) never stack visually!
           const separatePair = (a, b, minX, maxX) => {
             const dx = b.x - a.x, dz = b.z - a.z;
             const d = Math.hypot(dx, dz);
-            if (d < 2.25) {
-              const push = (2.25 - d) * 0.22;
+            if (d < 2.65) {
+              const push = (2.65 - d) * 0.24;
               const nz = (d > 0.01) ? (dz / d) : 1.0;
-              const nx = (d > 0.01) ? (dx / d) : 0.35;
+              const nx = (d > 0.01) ? (dx / d) : 0.65;
               a.z = Math.max(-4.2, Math.min(4.2, a.z - nz * push));
               b.z = Math.max(-4.2, Math.min(4.2, b.z + nz * push));
-              a.x = Math.max(minX, Math.min(maxX, a.x - nx * push * 0.5));
-              b.x = Math.max(minX, Math.min(maxX, b.x + nx * push * 0.5));
+              a.x = Math.max(minX, Math.min(maxX, a.x - nx * push * 0.85));
+              b.x = Math.max(minX, Math.min(maxX, b.x + nx * push * 0.85));
+            } else if (Math.abs(dx) < 1.55 && Math.abs(dz) < 2.6) {
+              // Prevent vertical Z-stacking from camera view by gently spreading X!
+              const xPush = (1.55 - Math.abs(dx)) * 0.14;
+              const dir = (dx >= 0) ? 1 : -1;
+              a.x = Math.max(minX, Math.min(maxX, a.x - dir * xPush));
+              b.x = Math.max(minX, Math.min(maxX, b.x + dir * xPush));
             }
           };
           separatePair(volleyGame.actors.you, volleyGame.actors.partner, -7.8, -0.8);
@@ -43632,13 +43727,13 @@
           const isNarrow = vAspect < 0.92;
           const bOffX = Math.max(-3.5, Math.min(3.5, volleyGame.ball.x)) * 0.12;
           targetCamX = VOLLEY_COURT_X + bOffX;
-          targetCamY = VOLLEY_COURT_Y + (isNarrow ? 11.4 : 8.8);
+          targetCamY = VOLLEY_COURT_Y + (isNarrow ? 10.6 : 8.4);
           if (volleyGame.zoomPunchT > 0) volleyGame.zoomPunchT = Math.max(0, volleyGame.zoomPunchT - 0.055 * dtScale);
           const vZoomPunch = Math.sin(volleyGame.zoomPunchT * Math.PI) * 2.4;
-          targetCamZ = VOLLEY_COURT_Z + (isNarrow ? 25.8 : 18.8) - vZoomPunch;
+          targetCamZ = VOLLEY_COURT_Z + (isNarrow ? 24.4 : 18.2) - vZoomPunch;
           targetLookX = VOLLEY_COURT_X + bOffX * 0.55;
-          targetLookY = VOLLEY_COURT_Y + (isNarrow ? 1.55 : 1.15);
-          targetLookZ = VOLLEY_COURT_Z - 0.4;
+          targetLookY = VOLLEY_COURT_Y + (isNarrow ? 2.15 : 1.95);
+          targetLookZ = VOLLEY_COURT_Z - 0.3;
           if (volleyGame.camFocus && volleyGame.camFocus.t > 0) {
             const cf = volleyGame.camFocus;
             const elapsedCf = cf.dur - cf.t;
