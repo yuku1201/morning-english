@@ -779,53 +779,73 @@
       font-family: "M PLUS Rounded 1c", sans-serif;
     }
     .f25-vq-hdr {
-      padding: 11px 16px;
-      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #f59e0b 100%);
-      color: #fff; font-weight: 900; font-size: 15px;
+      padding: 10px 14px; gap: 8px;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 58%, #f59e0b 100%);
+      color: #fff; font-weight: 900; font-size: 14.5px;
       display: flex; align-items: center; justify-content: space-between;
       text-shadow: 0 1px 3px rgba(0,0,0,0.35);
     }
-    .f25-vq-body { padding: 14px 16px 16px; }
+    #f25-vq-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #f25-vq-score-pill {
+      white-space: nowrap; flex-shrink: 0;
+      font-size: 12px; font-weight: 900;
+      background: rgba(15, 23, 42, 0.34);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .f25-vq-body { padding: 12px 14px 15px; }
     .f25-vq-stage {
-      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      display: flex; flex-direction: column; align-items: center; gap: 9px;
     }
     .f25-vq-avatars {
-      display: flex; align-items: flex-end; justify-content: center; gap: 8px;
-      min-height: 92px; padding: 6px 12px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 86px; padding: 8px 12px; border-radius: 16px;
       background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 68%, #fde68a 100%);
       border: 2px solid #f59e0b; width: 100%; box-sizing: border-box;
     }
     .f25-vq-avatars img {
-      width: 74px; height: 74px; object-fit: contain;
+      width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
     }
+    .f25-vq-host-info {
+      display: flex; flex-direction: column; justify-content: center; gap: 4px;
+      text-align: left; flex: 1; min-width: 0;
+    }
+    .f25-vq-host-badge {
+      display: inline-block; align-self: flex-start;
+      background: #78350f; color: #fff; font-size: 11px; font-weight: 900;
+      padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+    }
+    .f25-vq-host-line {
+      font-size: 13.5px; font-weight: 900; color: #451a03; line-height: 1.38;
+    }
     .f25-vq-ball-icon {
-      font-size: 56px; line-height: 1;
+      font-size: 54px; line-height: 1;
       filter: drop-shadow(0 5px 8px rgba(0,0,0,0.22));
     }
     .f25-vq-speaker {
       align-self: flex-start;
       background: #78350f; color: #fff; font-size: 12px; font-weight: 900;
-      padding: 3px 11px; border-radius: 999px;
+      padding: 3px 11px; border-radius: 999px; white-space: nowrap;
     }
     .f25-vq-text {
       width: 100%; box-sizing: border-box;
       background: #ffffff; border: 2px solid #e7d5b5; border-radius: 14px;
-      padding: 12px 14px; font-size: 14.5px; line-height: 1.62;
-      font-weight: 700; color: #3b2310; min-height: 82px;
+      padding: 12px 14px; font-size: 14.5px; line-height: 1.65;
+      font-weight: 700; color: #3b2310; min-height: 80px;
     }
     .f25-vq-actions {
-      display: flex; gap: 8px; width: 100%; margin-top: 4px;
+      display: flex; gap: 8px; width: 100%; margin-top: 2px;
     }
     .f25-vq-btn {
-      flex: 1; padding: 11px 12px; border-radius: 14px; border: 2px solid #b45309;
+      flex: 1; padding: 11px 10px; border-radius: 14px; border: 2px solid #b45309;
       background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
       border-bottom: 4px solid #b45309;
-      color: #451a03; font-weight: 900; font-size: 14px; cursor: pointer;
+      color: #451a03; font-weight: 900; font-size: 13.5px; cursor: pointer;
+      white-space: nowrap;
     }
     .f25-vq-btn:active { transform: translateY(2px); }
     .f25-vq-btn.secondary {
-      flex: 0 0 auto; padding: 11px 14px;
+      flex: 0 0 auto; padding: 11px 13px;
       background: #fffbeb; border: 2px solid #d6b888; border-bottom: 4px solid #bfa06e;
       color: #6b4423;
     }
@@ -833,11 +853,27 @@
       background: linear-gradient(180deg, #34d399 0%, #059669 100%);
       border-color: #065f46; border-bottom-color: #064e3b; color: #fff;
     }
+    .f25-vq-stamps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%;
+    }
+    .f25-vq-stamp {
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+      padding: 5px 4px; border-radius: 10px; font-size: 11px; font-weight: 900;
+      background: #f3e8d2; border: 1.5px solid #d6c198; color: #8c6d46;
+      white-space: nowrap; transition: all 0.2s;
+    }
+    .f25-vq-stamp.cur {
+      background: #e0f2fe; border-color: #0284c7; color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.22);
+    }
+    .f25-vq-stamp.done {
+      background: #d1fae5; border-color: #10b981; color: #065f46;
+    }
     .f25-vq-dots {
-      display: flex; gap: 5px; justify-content: center; width: 100%; margin: 2px 0;
+      display: flex; gap: 6px; justify-content: center; width: 100%; margin: 1px 0;
     }
     .f25-vq-dot {
-      width: 18px; height: 10px; border-radius: 999px;
+      width: 18px; height: 9px; border-radius: 999px;
       background: #e5d4b3; border: 1.5px solid #cbb282; transition: all 0.2s;
     }
     .f25-vq-dot.cur { background: #38bdf8; border-color: #0284c7; transform: scale(1.12); }
@@ -849,12 +885,15 @@
     .f25-vq-qprompt {
       width: 100%; box-sizing: border-box; text-align: center;
       background: #fff; border: 2px solid #bae6fd; border-radius: 14px;
-      padding: 10px 12px; font-size: 15px; font-weight: 900; color: #0c4a6e;
+      padding: 10px 12px; font-size: 14.5px; font-weight: 900; color: #0c4a6e;
     }
     .f25-vq-mini-btn {
-      padding: 6px 11px; border-radius: 999px; border: 1.5px solid #0284c7;
-      background: #e0f2fe; color: #0369a1; font-weight: 900; font-size: 12px; cursor: pointer;
+      padding: 7px 12px; border-radius: 999px; border: 2px solid #0284c7;
+      border-bottom: 3px solid #0369a1;
+      background: #e0f2fe; color: #0369a1; font-weight: 900; font-size: 12.5px;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
+    .f25-vq-mini-btn:active { transform: translateY(1px); }
     .f25-vq-choices { display: flex; flex-direction: column; gap: 8px; width: 100%; }
     .f25-vq-choice {
       width: 100%; padding: 11px 14px; border-radius: 14px; text-align: left;
@@ -4894,12 +4933,6 @@
                         <button type="button" class="f25-vol-sbtn" data-vol-diff="easy">よわい</button>
                         <button type="button" class="f25-vol-sbtn active" data-vol-diff="normal">ふつう</button>
                         <button type="button" class="f25-vol-sbtn" data-vol-diff="hard">つよい</button>
-                      </div>
-                      <div class="f25-vol-sec-lbl">🎧 えいご</div>
-                      <div class="f25-vol-seg">
-                        <button type="button" class="f25-vol-sbtn active" data-vol-cat="mix">ミックス</button>
-                        <button type="button" class="f25-vol-sbtn" data-vol-cat="reply">Do/Are/Can</button>
-                        <button type="button" class="f25-vol-sbtn" data-vol-cat="wh">What/Where</button>
                       </div>
                       <div class="f25-vol-actions">
                         <button id="f25-vol-btn-cancel" type="button" class="f25-vol-back">もどる</button>
@@ -38967,8 +39000,10 @@
       const VOLLEY_QUESTIONS = [
         { cat: 'reply', q: 'Do you walk to school every day?', a: 'Yes, I do.', d: ['Yes, I am.', 'Yes, I can.'] },
         { cat: 'reply', q: 'Do you have any brothers or sisters?', a: "No, I don't.", d: ["No, I'm not.", "No, I can't."] },
+        { cat: 'reply', q: 'Do you like spicy food?', a: "No, I don't.", d: ["No, it isn't.", "No, I'm not."] },
         { cat: 'reply', q: 'Does your brother play volleyball?', a: 'Yes, he does.', d: ['Yes, she does.', 'Yes, he is.'] },
         { cat: 'reply', q: 'Does Amy live near the park?', a: "No, she doesn't.", d: ["No, he doesn't.", "No, she isn't."] },
+        { cat: 'reply', q: 'Does this bus go to the zoo?', a: 'Yes, it does.', d: ['Yes, it is.', 'Yes, I do.'] },
         { cat: 'reply', q: 'Do those monkeys like bananas?', a: 'Yes, they do.', d: ['Yes, it does.', 'Yes, they are.'] },
         { cat: 'reply', q: 'Are you ready for the game?', a: 'Yes, I am.', d: ['Yes, I do.', 'Yes, it is.'] },
         { cat: 'reply', q: 'Are you tired after practice?', a: "No, I'm not.", d: ["No, I don't.", "No, I can't."] },
@@ -38986,15 +39021,7 @@
         { cat: 'reply', q: 'Did you watch the match last night?', a: 'Yes, I did.', d: ['Yes, I do.', 'Yes, I was.'] },
         { cat: 'reply', q: 'Did it snow here yesterday?', a: "No, it didn't.", d: ["No, it isn't.", "No, it doesn't."] },
         { cat: 'reply', q: 'Was the curry spicy?', a: "No, it wasn't.", d: ["No, it didn't.", "No, I wasn't."] },
-        { cat: 'reply', q: 'May I open the window?', a: 'Sure, go ahead.', d: ['Yes, I am.', "At nine o'clock."] },
-        { cat: 'reply', q: 'Would you like some orange juice?', a: 'Yes, please.', d: ['Yes, I do.', 'It is orange.'] },
-        { cat: 'reply', q: "Let's practice serving after lunch.", a: 'Sounds great.', d: ['Yes, I can.', 'In the morning.'] },
-        { cat: 'reply', q: 'Can you help me carry this box?', a: 'Of course.', d: ["No, it isn't.", 'Under the desk.'] },
-        { cat: 'reply', q: 'Shall we take a short break?', a: 'Good idea.', d: ['Yes, you are.', 'By train.'] },
-        { cat: 'reply', q: 'Excuse me, is this seat free?', a: 'Yes, go ahead.', d: ['Yes, I have.', 'On the floor.'] },
-        { cat: 'reply', q: 'Thank you for lending me your pen.', a: "You're welcome.", d: ['Nice to meet you.', 'See you tomorrow.'] },
-        { cat: 'reply', q: "I'm sorry I'm late for practice.", a: "That's all right.", d: ["You're welcome.", 'Yes, I am.'] },
-        { cat: 'reply', q: 'Have a nice weekend, Tom.', a: 'Thanks, you too.', d: ['Yes, I do.', 'On Sunday.'] },
+        { cat: 'reply', q: 'Were you at the beach on Sunday?', a: 'Yes, I was.', d: ['Yes, I did.', 'Yes, I am.'] },
         { cat: 'wh', q: 'What time does the game start?', a: 'At three thirty.', d: ['In the gym.', 'It is volleyball.'] },
         { cat: 'wh', q: 'What day of the week is it today?', a: "It's Friday.", d: ["It's sunny.", "At eight o'clock."] },
         { cat: 'wh', q: 'What is inside that big box?', a: 'A new soccer ball.', d: ['Under the table.', "At five o'clock."] },
@@ -39028,7 +39055,33 @@
         { cat: 'wh', q: "How do you get to your grandma's house?", a: 'By train.', d: ['In Kyoto.', 'On Sunday.'] },
         { cat: 'wh', q: 'How is the weather in Okinawa today?', a: "It's sunny and warm.", d: ['In summer.', 'At the beach.'] },
         { cat: 'wh', q: 'How many players are on a volleyball court?', a: 'Six per team.', d: ['At the gym.', 'Yes, they are.'] },
-        { cat: 'wh', q: 'How much is this yellow T-shirt?', a: "It's ten dollars.", d: ["It's yellow.", 'Three shirts.'] }
+        { cat: 'wh', q: 'How much is this yellow T-shirt?', a: "It's ten dollars.", d: ["It's yellow.", 'Three shirts.'] },
+        { cat: 'daily', q: 'Here you are.', a: 'Thank you.', d: ['See you later.', "I'm fine."] },
+        { cat: 'daily', q: 'Thank you for your help.', a: "You're welcome.", d: ['Nice to meet you.', 'See you tomorrow.'] },
+        { cat: 'daily', q: "I'm sorry I'm late.", a: "That's all right.", d: ["You're welcome.", 'Good morning.'] },
+        { cat: 'daily', q: 'Nice to meet you.', a: 'Nice to meet you, too.', d: ['See you soon.', "I'm eight."] },
+        { cat: 'daily', q: 'See you tomorrow!', a: 'See you then.', d: ['Thank you very much.', 'Yes, I am.'] },
+        { cat: 'daily', q: 'Have a nice weekend!', a: 'Thanks, you too.', d: ['Yes, I do.', 'On Sunday.'] },
+        { cat: 'daily', q: 'Happy birthday, Ken!', a: 'Thank you so much.', d: ['Good night.', 'Yes, it is.'] },
+        { cat: 'daily', q: 'Good luck at the game!', a: "Thanks, I'll do my best.", d: ["You're welcome.", "At three o'clock."] },
+        { cat: 'daily', q: "Let's play volleyball after school!", a: 'Sounds great.', d: ['Yes, I am.', 'In the morning.'] },
+        { cat: 'daily', q: 'Shall we take a short break?', a: 'Good idea.', d: ['Yes, you are.', 'By train.'] },
+        { cat: 'daily', q: 'May I open the window?', a: 'Sure, go ahead.', d: ['Yes, I am.', "At nine o'clock."] },
+        { cat: 'daily', q: 'Would you like some orange juice?', a: 'Yes, please.', d: ['Yes, I do.', 'It is orange.'] },
+        { cat: 'daily', q: 'Can you help me carry this box?', a: 'Of course.', d: ["No, it isn't.", 'Under the desk.'] },
+        { cat: 'daily', q: 'Excuse me, is this seat free?', a: 'Yes, go ahead.', d: ['Yes, I have.', 'On the floor.'] },
+        { cat: 'daily', q: 'Pass me the salt, please.', a: 'Sure, here it is.', d: ["No, I don't.", 'In the kitchen.'] },
+        { cat: 'daily', q: 'I won the race today!', a: 'Congratulations.', d: ['Excuse me.', 'Good night.'] },
+        { cat: 'daily', q: 'Wait a minute, please.', a: 'Okay, take your time.', d: ["You're welcome.", 'Yes, I can.'] },
+        { cat: 'daily', q: "Don't forget your umbrella.", a: 'Thanks for telling me.', d: ['Yes, it is.', 'In my room.'] },
+        { cat: 'daily', q: "It's time for dinner.", a: "I'm coming now.", d: ["At six o'clock.", "It's sunny."] },
+        { cat: 'daily', q: 'Good night, Mom.', a: 'Sweet dreams.', d: ['Good afternoon.', 'Nice to meet you.'] },
+        { cat: 'daily', q: "I'm home!", a: 'Welcome back.', d: ['See you later.', "You're welcome."] },
+        { cat: 'daily', q: 'May I try on this jacket?', a: 'Yes, of course.', d: ["It's ten dollars.", 'Yes, I do.'] },
+        { cat: 'daily', q: 'What a cute puppy!', a: 'Thanks, his name is Pochi.', d: ['At the park.', 'Yes, I can.'] },
+        { cat: 'daily', q: 'Bless you!', a: 'Thank you.', d: ['Good luck.', 'Here you are.'] },
+        { cat: 'daily', q: 'Let me carry that heavy bag.', a: "That's very kind of you.", d: ['Yes, I am.', 'Under the chair.'] },
+        { cat: 'daily', q: 'Are you ready to order?', a: 'Yes, curry and rice, please.', d: ['At the restaurant.', "No, I don't."] }
       ];
 
       const VOLLEY_BUDDIES = {
@@ -41274,12 +41327,87 @@
       const volQuestTitleEl = $('f25-vq-title');
       const volQuestScoreEl = $('f25-vq-score-pill');
       const volQuestBodyEl = $('f25-vq-body');
-      const VOLLEY_TRIAL_TOTAL = 10;
-      const VOLLEY_TRIAL_PASS  = 8;
+      const VOLLEY_TRIAL_STAGES = [
+        {
+          id: 'panda',
+          cat: 'reply',
+          total: 3,
+          passNeed: 2,
+          shortName: 'パンダ',
+          emoji: '🐼',
+          avatar: 'panda',
+          badge: '🐼 パンダ・応答テスト（3問）',
+          qLines: [
+            'まずは「Do / Are / Can」の返事だよ！ 最初の言葉をよーく聞いてね！',
+            'いい感じ！ 「he / she / they」など、だれのことかも聞き分けてみよう！',
+            'パンダのラスト問題！ しっかり聞いて、ぼくのトスにつないでね！'
+          ],
+          okLines: [
+            '🐼 パンダ「ナイス！ きれいな返事だね！」',
+            '🐼 パンダ「ばっちり！ いいトスが上がりそう！」'
+          ],
+          ngPrefix: '🐼 パンダ「どんまい！ 最初の言葉に注目だよ（せいかい: ',
+          passTitle: '🐼 パンダに みとめられた!!',
+          passMsg: '「すごい！ パンダのテスト合格だよ！ トスはぼくにまかせてね。つぎは ゾウのテストだ！」',
+          nextBtn: '🐘 ゾウにちょうせん！ ▶',
+          failMsg: '「おしい！ パンダのテストは 1問まちがいまで（2点以上）で合格だよ。もう1回ちょうせんしよう！」'
+        },
+        {
+          id: 'elephant',
+          cat: 'wh',
+          total: 3,
+          passNeed: 2,
+          shortName: 'ゾウ',
+          emoji: '🐘',
+          avatar: 'elephant',
+          badge: '🐘 ゾウ・疑問詞テスト（3問）',
+          qLines: [
+            'ぼくは「What / Where / When」の質問だよ！ 最初の一言がヒントだよ！',
+            'ナイス集中！ 場所・時間・だれ、どれを聞かれてるかイメージしてね！',
+            'ゾウのラスト問題！ さいごまで あきらめずに拾いきろう！'
+          ],
+          okLines: [
+            '🐘 ゾウ「ナイスレシーブ！ よく聞き取れたね！」',
+            '🐘 ゾウ「その調子！ しっかりつながったよ！」'
+          ],
+          ngPrefix: '🐘 ゾウ「おしい！ 最初の疑問詞をもう一回意識しよう（せいかい: ',
+          passTitle: '🐘 ゾウに みとめられた!!',
+          passMsg: '「ナイス！ ゾウのテストも合格だね！ レシーブは任せて！ さいごは エース・トラの最終テスト（4問）だ！」',
+          nextBtn: '🐯 トラにちょうせん！ ▶',
+          failMsg: '「おしい！ ゾウのテストは 3問中2問以上で合格だよ。1人目のパンダからやり直して リベンジしよう！」'
+        },
+        {
+          id: 'tiger',
+          cat: 'daily',
+          total: 4,
+          passNeed: 3,
+          shortName: 'トラ',
+          emoji: '🐯',
+          avatar: 'tiger',
+          badge: '🐯 トラ・ひとこと会話（4問）',
+          qLines: [
+            '最後は「日常のひとこと会話」だ！ お礼やお誘いに ピッタリ返してみろ！',
+            'いい目をしてるな！ どんな場面で言ってるか 思い浮かべて答えるんだぜ！',
+            'あと少しだ！ そのまま勢いに乗って 決めちまえ！',
+            '最終問題！ これを決めればコート開放だ、全力でいくぞ！！'
+          ],
+          okLines: [
+            '🐯 トラ「やるじゃねぇか！ キレのある返しだぜ！」',
+            '🐯 トラ「ナイスアタック！ 本物の実力だな！」'
+          ],
+          ngPrefix: '🐯 トラ「くっ、おしい！ 場面に合う返しを覚えろよ（せいかい: ',
+          passTitle: '🏆 3人全員に みとめられた!!',
+          passMsg: '「すげぇな…！ 3人全員のテストを突破するとは！ よし、みんなで砂浜にコートを張ったぞ！ これからは いつでも2on2の試合をやろうぜ！！」',
+          nextBtn: '🏐 そのまま試合へ！',
+          failMsg: '「くっ、あと一歩だったな！ 最後のトラは 4問中3問以上せいかいが必要だ。もう1回、1人目から本気を見せてみろ！」'
+        }
+      ];
+
       const volleyQuestState = {
         active: false,
         stage: 'story',
         step: 0,
+        stageIdx: 0,
         questions: [],
         qIdx: 0,
         score: 0,
@@ -41293,22 +41421,22 @@
         {
           speaker: '🏝️ 南の砂浜',
           avatars: 'ball',
-          text: '波打ちぎわの砂浜に、ピカピカのバレーボールが 1こだけポツンと落ちている！'
+          text: '波打ちぎわの砂浜に、ピカピカのバレーボールが ぽつんと落ちている！'
         },
         {
-          speaker: '🐯 トラ（OH エース）',
+          speaker: '🐯 トラ（エース）',
           avatars: 'tiger',
-          text: 'おっ、それオレたちのボールだ！ オレたち3人、バレーボールが だいすきなんだ！ これから砂浜にコートを作って 2on2の試合をするんだぜ！'
+          text: 'おっ、それ オレたちのボールだ！ オレたち3人、バレーボールが だいすきなんだ。いまから砂浜にコートを作って、2on2の試合をするんだぜ！'
         },
         {
           speaker: '🐼 パンダ ＆ 🐘 ゾウ',
           avatars: 'panda_elephant',
-          text: 'でもね、この島のビーチバレーは「えいごが得意な人ほど 得点が入る」特別なバレーなんだ！ パンダはトス、ゾウはレシーブ、トラはアタックが得意だよ！'
+          text: 'でもね、この島のバレーは ちょっと特別！「えいごが得意な人ほど つよくなる」ビーチバレーなんだ。パンダはトス、ゾウはレシーブ、トラはアタックが得意だよ！'
         },
         {
-          speaker: '🐯 トラ（OH エース）',
+          speaker: '🐯 トラ（エース）',
           avatars: 'all',
-          text: '正直、えいごが弱い子とは 同じコートでやりたくないんだ。……なぁ、きみもバレーやりたいんだろ？ まずはオレたち3人との「えいごパス練習・入部テスト（全10問）」で実力を見せてみろ！ 8点以上で合格、コートを作って仲間に入れてやるぜ！'
+          text: '本気の試合をしたいから、えいごが弱い子とは 組めないんだ。……きみも一緒にやりたいなら、オレたち3人それぞれが出す「入部テスト」を 1人ずつクリアしてみろ！ 全員に認められたら コートを作って仲間に入れてやるぜ！'
         }
       ];
 
@@ -41331,6 +41459,16 @@
         return pImg + eImg + tImg;
       }
 
+      function renderVolleyStageStamps(clearedCount, curIdx = -1) {
+        return `<div class="f25-vq-stamps">` + VOLLEY_TRIAL_STAGES.map((st, i) => {
+          const isDone = i < clearedCount;
+          const isCur  = !isDone && i === curIdx;
+          const cls = isDone ? 'done' : (isCur ? 'cur' : '');
+          const mark = isDone ? '✅' : st.emoji;
+          return `<div class="f25-vq-stamp ${cls}">${mark} ${st.shortName}</div>`;
+        }).join('') + `</div>`;
+      }
+
       function renderVolleyQuestStory() {
         const sc = VOLLEY_STORY_SCENES[volleyQuestState.step] || VOLLEY_STORY_SCENES[0];
         const isLast = volleyQuestState.step >= VOLLEY_STORY_SCENES.length - 1;
@@ -41345,7 +41483,7 @@
             <div class="f25-vq-actions">
               <button type="button" class="f25-vq-btn secondary" id="f25-vq-close">あとにする</button>
               <button type="button" class="f25-vq-btn ${isLast ? 'primary-go' : ''}" id="f25-vq-next">
-                ${isLast ? '🔥 入部テストにちょうせん！（10問）' : 'つぎへ ▶'}
+                ${isLast ? '🔥 テストにちょうせん！' : 'つぎへ ▶'}
               </button>
             </div>
           </div>
@@ -41360,19 +41498,21 @@
             volleyQuestState.step++;
             renderVolleyQuestStory();
           } else {
-            startVolleyEntranceTrial();
+            startVolleyTrialStage(0);
           }
         });
       }
 
-      function startVolleyEntranceTrial() {
-        const pool = VOLLEY_QUESTIONS.slice();
+      function startVolleyTrialStage(stageIdx) {
+        const st = VOLLEY_TRIAL_STAGES[stageIdx] || VOLLEY_TRIAL_STAGES[0];
+        const pool = VOLLEY_QUESTIONS.filter((q) => q.cat === st.cat);
         for (let i = pool.length - 1; i > 0; i--) {
           const j = Math.floor(Math.random() * (i + 1));
           [pool[i], pool[j]] = [pool[j], pool[i]];
         }
         volleyQuestState.stage = 'trial';
-        volleyQuestState.questions = pool.slice(0, VOLLEY_TRIAL_TOTAL);
+        volleyQuestState.stageIdx = stageIdx;
+        volleyQuestState.questions = pool.slice(0, st.total);
         volleyQuestState.qIdx = 0;
         volleyQuestState.score = 0;
         volleyQuestState.results = [];
@@ -41382,9 +41522,10 @@
       }
 
       function renderVolleyTrialQuestion() {
+        const st = VOLLEY_TRIAL_STAGES[volleyQuestState.stageIdx];
         const idx = volleyQuestState.qIdx;
         const q = volleyQuestState.questions[idx];
-        if (!q || !volQuestBodyEl) return;
+        if (!st || !q || !volQuestBodyEl) return;
         volleyQuestState.answered = false;
         volleyQuestState.textShown = false;
         const opts = [q.a, q.d[0], q.d[1]];
@@ -41394,22 +41535,15 @@
         }
         volleyQuestState.curChoices = opts;
 
-        // Relay through all 3 volleyball-loving animals: Panda (1-3) -> Elephant (4-6) -> Tiger (7-10)
-        let hostKind = 'panda', hostLabel = '🐼 パンダとトス練習', hostMsg = 'ぼくのトスを受けとって！', hostSfx = 'toss';
-        if (idx >= 3 && idx < 6) {
-          hostKind = 'elephant'; hostLabel = '🐘 ゾウとレシーブ練習'; hostMsg = 'ぼくのレシーブ、つないで！'; hostSfx = 'dig';
-        } else if (idx >= 6) {
-          hostKind = 'tiger'; hostLabel = '🐯 トラとアタックテスト'; hostMsg = 'ラストスパート！実力を見せてみろ！'; hostSfx = 'spike';
-        }
+        const hostSfx = (st.id === 'panda') ? 'toss' : ((st.id === 'elephant') ? 'dig' : 'spike');
+        if (volQuestTitleEl) volQuestTitleEl.textContent = `${st.emoji} ${st.shortName}のテスト（${st.passNeed}/${st.total}合格）`;
+        if (volQuestScoreEl) volQuestScoreEl.textContent = `${idx + 1}/${st.total}問 ・ ${volleyQuestState.score}点`;
 
-        if (volQuestTitleEl) volQuestTitleEl.textContent = `🏐 入部テスト（8点で合格）`;
-        if (volQuestScoreEl) volQuestScoreEl.textContent = `第 ${idx + 1}/${VOLLEY_TRIAL_TOTAL}問 ・ ${volleyQuestState.score}点`;
-
-        const dotsHtml = Array.from({ length: VOLLEY_TRIAL_TOTAL }, (_, di) => {
-          const st = di < volleyQuestState.results.length
+        const dotsHtml = Array.from({ length: st.total }, (_, di) => {
+          const ds = di < volleyQuestState.results.length
             ? (volleyQuestState.results[di] ? 'ok' : 'ng')
             : (di === idx ? 'cur' : '');
-          return `<span class="f25-vq-dot ${st}"></span>`;
+          return `<span class="f25-vq-dot ${ds}" style="width:26px;"></span>`;
         }).join('');
 
         const badgeColors = ['#0284c7', '#ea580c', '#059669'];
@@ -41420,24 +41554,30 @@
           </button>
         `).join('');
 
+        const needMore = Math.max(0, st.passNeed - volleyQuestState.score);
+        const statusText = needMore === 0
+          ? `🎉 ${st.shortName}の合格ラインとっぱ！`
+          : `${st.shortName}クリアまで あと ${needMore}問せいかい！`;
+
         volQuestBodyEl.innerHTML = `
           <div class="f25-vq-stage">
+            ${renderVolleyStageStamps(volleyQuestState.stageIdx, volleyQuestState.stageIdx)}
             <div class="f25-vq-dots">${dotsHtml}</div>
-            <div class="f25-vq-avatars" style="min-height:76px;padding:4px 10px;">
-              ${renderVolleyQuestAvatars(hostKind)}
-              <div style="text-align:left;flex:1;padding-left:6px;">
-                <div style="font-size:12px;font-weight:900;color:#78350f;">${hostLabel}</div>
-                <div style="font-size:12.5px;font-weight:700;color:#451a03;margin-top:2px;">${hostMsg}</div>
+            <div class="f25-vq-avatars" style="min-height:76px;padding:7px 12px;">
+              ${renderVolleyQuestAvatars(st.avatar)}
+              <div class="f25-vq-host-info">
+                <div class="f25-vq-host-badge">${st.badge}</div>
+                <div class="f25-vq-host-line">${(st.qLines && st.qLines[idx]) || ''}</div>
               </div>
             </div>
             <div class="f25-vq-qbar">
-              <button type="button" class="f25-vq-mini-btn" id="f25-vq-speak">🔊 もういちどきく</button>
-              <button type="button" class="f25-vq-mini-btn" id="f25-vq-showtxt" style="background:#fef3c7;border-color:#d97706;color:#92400e;">👀 文字を見る</button>
-              <button type="button" class="f25-vq-mini-btn" id="f25-vq-quit" style="background:#f1f5f9;border-color:#94a3b8;color:#475569;">やめる</button>
+              <button type="button" class="f25-vq-mini-btn" id="f25-vq-speak">🔊 もういちど</button>
+              <button type="button" class="f25-vq-mini-btn" id="f25-vq-showtxt" style="background:#fef3c7;border-color:#d97706;border-bottom-color:#b45309;color:#92400e;">👀 文字</button>
+              <button type="button" class="f25-vq-mini-btn" id="f25-vq-quit" style="background:#f1f5f9;border-color:#94a3b8;border-bottom-color:#64748b;color:#475569;">✕ やめる</button>
             </div>
             <div class="f25-vq-qprompt" id="f25-vq-qprompt">🔊 えいごを聞いてこたえよう！</div>
             <div class="f25-vq-choices">${choicesHtml}</div>
-            <div class="f25-vq-fb" id="f25-vq-fb">合格まで あと ${Math.max(0, VOLLEY_TRIAL_PASS - volleyQuestState.score)}問せいかい！</div>
+            <div class="f25-vq-fb" id="f25-vq-fb" style="color:${needMore === 0 ? '#059669' : '#0369a1'};">${statusText}</div>
           </div>
         `;
 
@@ -41471,35 +41611,39 @@
             if (isOk) {
               volleyQuestState.score++;
               playVolleySfx(hostSfx);
-              if (fbEl) { fbEl.style.color = '#059669'; fbEl.textContent = '⭕ ナイスパス！ せいかい！'; }
+              const okMsg = (st.okLines && st.okLines.length) ? st.okLines[idx % st.okLines.length] : '⭕ ナイスパス！ せいかい！';
+              if (fbEl) { fbEl.style.color = '#059669'; fbEl.textContent = okMsg; }
             } else {
               playVolleySfx('point_cpu');
-              if (fbEl) { fbEl.style.color = '#dc2626'; fbEl.textContent = `❌ おしい！ せいかい: ${q.a}`; }
+              const ngMsg = st.ngPrefix ? `${st.ngPrefix}${q.a}）」` : `❌ おしい！ せいかい: ${q.a}`;
+              if (fbEl) { fbEl.style.color = '#dc2626'; fbEl.textContent = ngMsg; }
             }
-            if (volQuestScoreEl) volQuestScoreEl.textContent = `第 ${idx + 1}/${VOLLEY_TRIAL_TOTAL}問 ・ ${volleyQuestState.score}点`;
+            if (volQuestScoreEl) volQuestScoreEl.textContent = `${idx + 1}/${st.total}問 ・ ${volleyQuestState.score}点`;
             if (volleyQuestState.nextTimer) clearTimeout(volleyQuestState.nextTimer);
             volleyQuestState.nextTimer = setTimeout(() => {
               volleyQuestState.nextTimer = null;
               if (!volleyQuestState.active) return;
               volleyQuestState.qIdx++;
-              if (volleyQuestState.qIdx < VOLLEY_TRIAL_TOTAL) {
+              if (volleyQuestState.qIdx < st.total) {
                 renderVolleyTrialQuestion();
               } else {
-                renderVolleyTrialResult();
+                renderVolleyStageResult();
               }
             }, 950);
           });
         });
       }
 
-      function renderVolleyTrialResult() {
+      function renderVolleyStageResult() {
+        const sIdx = volleyQuestState.stageIdx;
+        const st = VOLLEY_TRIAL_STAGES[sIdx];
         const sc = volleyQuestState.score;
-        const passed = sc >= VOLLEY_TRIAL_PASS;
-        if (volQuestTitleEl) volQuestTitleEl.textContent = passed ? '🎉 入部テスト ごうかく!!' : '🔥 ざんねん！もういちど！';
-        if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc} / ${VOLLEY_TRIAL_TOTAL}点`;
+        const passed = sc >= st.passNeed;
+        const isFinal = sIdx >= VOLLEY_TRIAL_STAGES.length - 1;
         if (!volQuestBodyEl) return;
 
-        if (passed) {
+        if (passed && isFinal) {
+          // ALL 3 TEAMMATES APPROVED -> UNLOCK SOUTH BEACH VOLLEYBALL!
           playVolleySfx('win');
           const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
           if (fs) {
@@ -41508,18 +41652,19 @@
           }
           volleyCourtGroup.visible = true;
           volleyLostBallGroup.visible = false;
-          spawnVolleyConfetti(0, 4.5, 0, 32);
+          spawnVolleyConfetti(0, 4.5, 0, 36);
+          if (volQuestTitleEl) volQuestTitleEl.textContent = '🏆 ビーチバレー開放!!';
+          if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc}/${st.total}点 クリア`;
           volQuestBodyEl.innerHTML = `
             <div class="f25-vq-stage">
+              ${renderVolleyStageStamps(3, -1)}
               <div class="f25-vq-avatars">${renderVolleyQuestAvatars('all')}</div>
-              <div style="font-size:24px;font-weight:900;color:#059669;">🏆 ${sc} / ${VOLLEY_TRIAL_TOTAL}点 ごうかく!!</div>
+              <div style="font-size:21px;font-weight:900;color:#059669;">${st.passTitle}</div>
               <div class="f25-vq-speaker">🐯 トラ・🐼 パンダ・🐘 ゾウ</div>
-              <div class="f25-vq-text">
-                「すげぇな…！ ほんとに実力あるじゃないか！ よし、みんなでこの砂浜にコートを作ったぞ！ これからは いつでも南の砂浜で 2on2ビーチバレーをやろうぜ！！」
-              </div>
+              <div class="f25-vq-text">${st.passMsg}</div>
               <div class="f25-vq-actions">
                 <button type="button" class="f25-vq-btn secondary" id="f25-vq-done-beach">🏝️ 砂浜へもどる</button>
-                <button type="button" class="f25-vq-btn primary-go" id="f25-vq-done-play">🏐 そのまま試合へ！</button>
+                <button type="button" class="f25-vq-btn primary-go" id="f25-vq-done-play">${st.nextBtn}</button>
               </div>
             </div>
           `;
@@ -41531,26 +41676,51 @@
             closeVolleyQuest();
             openVolleySetup();
           });
-        } else {
-          playVolleySfx('point_cpu');
+        } else if (passed) {
+          // Stage 1 (Panda) or Stage 2 (Elephant) PASSED -> Recognized & advance to next teammate!
+          playVolleySfx('point_you');
+          if (volQuestTitleEl) volQuestTitleEl.textContent = `${st.emoji} ${st.shortName}クリア！`;
+          if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc}/${st.total}点 合格`;
           volQuestBodyEl.innerHTML = `
             <div class="f25-vq-stage">
-              <div class="f25-vq-avatars">${renderVolleyQuestAvatars('tiger')}</div>
-              <div style="font-size:22px;font-weight:900;color:#dc2626;">💦 ${sc} / ${VOLLEY_TRIAL_TOTAL}点（合格は ${VOLLEY_TRIAL_PASS}点〜）</div>
-              <div class="f25-vq-speaker">🐯 トラ（OH エース）</div>
-              <div class="f25-vq-text">
-                「おしいな！ でも合格は 8点以上だぜ。まだまだ甘い！ もう1回、1問目からやり直して きみの本気を見せてみろ！」
+              ${renderVolleyStageStamps(sIdx + 1, sIdx + 1)}
+              <div class="f25-vq-avatars">${renderVolleyQuestAvatars(st.avatar)}</div>
+              <div style="font-size:20px;font-weight:900;color:#059669;">${st.passTitle}</div>
+              <div class="f25-vq-speaker">${st.emoji} ${st.shortName}</div>
+              <div class="f25-vq-text">${st.passMsg}</div>
+              <div class="f25-vq-actions">
+                <button type="button" class="f25-vq-btn secondary" id="f25-vq-mid-exit">やめる</button>
+                <button type="button" class="f25-vq-btn primary-go" id="f25-vq-mid-next">${st.nextBtn}</button>
               </div>
+            </div>
+          `;
+          if ($('f25-vq-mid-exit')) $('f25-vq-mid-exit').addEventListener('click', closeVolleyQuest);
+          if ($('f25-vq-mid-next')) $('f25-vq-mid-next').addEventListener('click', () => {
+            initAudio();
+            startVolleyTrialStage(sIdx + 1);
+          });
+        } else {
+          // Failed this stage -> Retry from Stage 0 (1st teammate)!
+          playVolleySfx('point_cpu');
+          if (volQuestTitleEl) volQuestTitleEl.textContent = `💦 ${st.shortName}でストップ！`;
+          if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc}/${st.total}点（${st.passNeed}点合格）`;
+          volQuestBodyEl.innerHTML = `
+            <div class="f25-vq-stage">
+              ${renderVolleyStageStamps(sIdx, sIdx)}
+              <div class="f25-vq-avatars">${renderVolleyQuestAvatars(st.avatar)}</div>
+              <div style="font-size:20px;font-weight:900;color:#dc2626;">💦 ${sc} / ${st.total}点（合格は${st.passNeed}点〜）</div>
+              <div class="f25-vq-speaker">${st.emoji} ${st.shortName}</div>
+              <div class="f25-vq-text">${st.failMsg}</div>
               <div class="f25-vq-actions">
                 <button type="button" class="f25-vq-btn secondary" id="f25-vq-fail-exit">🏝️ 砂浜へもどる</button>
-                <button type="button" class="f25-vq-btn" id="f25-vq-fail-retry">🔥 1問目からやり直す！</button>
+                <button type="button" class="f25-vq-btn" id="f25-vq-fail-retry">🔥 パンダからやり直す！</button>
               </div>
             </div>
           `;
           if ($('f25-vq-fail-exit')) $('f25-vq-fail-exit').addEventListener('click', closeVolleyQuest);
           if ($('f25-vq-fail-retry')) $('f25-vq-fail-retry').addEventListener('click', () => {
             initAudio();
-            startVolleyEntranceTrial();
+            startVolleyTrialStage(0);
           });
         }
       }
@@ -41563,6 +41733,7 @@
         volleyQuestState.active = true;
         volleyQuestState.stage = 'story';
         volleyQuestState.step = 0;
+        volleyQuestState.stageIdx = 0;
         if (volQuestEl) volQuestEl.classList.remove('hidden');
         renderVolleyQuestStory();
       }
@@ -41607,6 +41778,7 @@
       }
 
       function startVolleyMatch() {
+        volleyGame.catId = 'mix';
         volleyGame.youScore = 0;
         volleyGame.cpuScore = 0;
         volleyGame.correctCount = 0;
