@@ -38866,9 +38866,9 @@
         tiger:    { id: 'tiger',    name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15 }
       };
       const VOLLEY_DIFFS = {
-        easy:   { timeSec: 8.0, cpuMistake: 0.36, blockRate: 0.14, aceThreshold: 0.44 },
-        normal: { timeSec: 6.5, cpuMistake: 0.22, blockRate: 0.28, aceThreshold: 0.40 },
-        hard:   { timeSec: 5.2, cpuMistake: 0.11, blockRate: 0.42, aceThreshold: 0.36 }
+        easy:   { timeSec: 10.5, cpuMistake: 0.36, blockRate: 0.14, aceThreshold: 0.44 },
+        normal: { timeSec: 8.5,  cpuMistake: 0.22, blockRate: 0.28, aceThreshold: 0.40 },
+        hard:   { timeSec: 6.8,  cpuMistake: 0.11, blockRate: 0.42, aceThreshold: 0.36 }
       };
 
       // 3D Permanent South Beach Court Group (visible ONLY in Parent Test Mode)
@@ -39049,10 +39049,10 @@
       scene.add(volleyMatchGroup);
 
       const volleyBallMesh = new THREE.Mesh(
-        new THREE.SphereGeometry(0.40, 18, 14),
-        new THREE.MeshLambertMaterial({ map: volleyBallTex })
+        new THREE.SphereGeometry(0.54, 20, 16),
+        new THREE.MeshLambertMaterial({ map: volleyBallTex, emissive: 0x242424 })
       );
-      volleyBallMesh.renderOrder = 9;
+      volleyBallMesh.renderOrder = 14;
       volleyMatchGroup.add(volleyBallMesh);
 
       const volleyBallShadow = new THREE.Mesh(
@@ -39130,30 +39130,30 @@
         volleyImpactT = 1.0;
       }
 
-      // Glowing 3D Ball Aura Halo + Spinning Rainbow Halo Ring!
+      // Glowing 3D Ball Aura Halo + Spinning Rainbow Halo Ring (frames the ball cleanly without obscuring it!)
       const volleyBallAura = new THREE.Mesh(
-        new THREE.SphereGeometry(0.84, 14, 12),
+        new THREE.SphereGeometry(0.76, 14, 12),
         new THREE.MeshBasicMaterial({ color: 0xffd500, transparent: true, opacity: 0.0, depthWrite: false })
       );
-      volleyBallAura.renderOrder = 8;
+      volleyBallAura.renderOrder = 7;
       volleyMatchGroup.add(volleyBallAura);
       const volleyBallRing = new THREE.Mesh(
-        new THREE.RingGeometry(0.58, 0.86, 20),
+        new THREE.RingGeometry(0.68, 0.85, 24),
         new THREE.MeshBasicMaterial({ color: 0xff2a6d, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false })
       );
-      volleyBallRing.renderOrder = 9;
+      volleyBallRing.renderOrder = 8;
       volleyMatchGroup.add(volleyBallRing);
 
-      // Bold 18-orb Saturated Mario Rainbow Comet Tail!
+      // Vibrant 18-orb Mario Rainbow Comet Tail (trails behind the ball so the volleyball stays 100% clear!)
       const VOLLEY_RAINBOW = [0xff2a6d, 0xff7a00, 0xffd500, 0x00e676, 0x00b8ff, 0x9d4edd];
       const volleyTrailMeshes = [];
       for (let ti = 0; ti < 18; ti++) {
         const tm = new THREE.Mesh(
-          new THREE.SphereGeometry(0.56 * (1 - ti * 0.048), 10, 8),
-          new THREE.MeshBasicMaterial({ color: 0xff7a00, transparent: true, opacity: Math.max(0.14, 0.88 - ti * 0.042), depthWrite: false })
+          new THREE.SphereGeometry(0.38 * (1 - ti * 0.045), 10, 8),
+          new THREE.MeshBasicMaterial({ color: 0xff7a00, transparent: true, opacity: Math.max(0.10, 0.58 - ti * 0.028), depthWrite: false })
         );
         tm.visible = false;
-        tm.renderOrder = 8;
+        tm.renderOrder = 7;
         volleyMatchGroup.add(tm);
         volleyTrailMeshes.push(tm);
       }
@@ -39203,7 +39203,7 @@
 
       // Shared Particle Geometries (Zero WebGL memory leak across repeated matches on iPad Safari!)
       const sharedVolOrbGeo = new THREE.SphereGeometry(0.14, 6, 6);
-      const sharedVolStarGeo = new THREE.PlaneGeometry(0.86, 0.86);
+      const sharedVolStarGeo = new THREE.PlaneGeometry(0.58, 0.58);
       const sharedVolConfettiGeo = new THREE.PlaneGeometry(0.36, 0.22);
       const volleyParticles = [];
       function disposeVolleyParticle(p) {
@@ -40388,7 +40388,7 @@
           volleyGame.phase = 'aim';
           volleyGame.aimPending = {
             spiker, coverer, blocker, isBackAtk, isTigerAceAttack, effectiveFast, diff, isSpecial,
-            startMs: performance.now(), durMs: 1650
+            startMs: performance.now(), durMs: 3200
           };
           if (volHintEl) {
             volHintEl.textContent = isSpecial
@@ -40658,6 +40658,7 @@
         if (mmWrap) mmWrap.classList.add('hidden');
         if (btnFarmAct) btnFarmAct.classList.add('hidden');
         if (btnInspect) btnInspect.classList.add('hidden');
+        if ($('f25-hint-bar')) $('f25-hint-bar').classList.add('hidden');
         if ($('farm-dialogue-strip')) $('farm-dialogue-strip').classList.add('hidden');
         if ($('farm-seed-section')) $('farm-seed-section').classList.add('hidden');
         if (volDockEl) volDockEl.classList.add('hidden');
@@ -40730,6 +40731,7 @@
         if (hudTop) hudTop.classList.remove('hidden');
         const mmWrap = $('f25-minimap-wrap');
         if (mmWrap) mmWrap.classList.remove('hidden');
+        if ($('f25-hint-bar')) $('f25-hint-bar').classList.remove('hidden');
         requestAnimationFrame(() => resize25D());
       }
 
@@ -40875,18 +40877,18 @@
             ? VOLLEY_RAINBOW[Math.floor(nowSec * 16) % VOLLEY_RAINBOW.length]
             : 0xff7a00;
           volleyBallAura.material.color.setHex(auraCol);
-          volleyBallAura.material.opacity = 0.48;
+          volleyBallAura.material.opacity = 0.20;
           volleyBallRing.position.set(b.x, b.y, b.z);
-          volleyBallRing.rotation.z += simDt * 9.0;
-          volleyBallRing.scale.set(aSc * 1.15, aSc * 1.15, 1);
+          volleyBallRing.rotation.z += simDt * 8.5;
+          volleyBallRing.scale.set(aSc * 1.08, aSc * 1.08, 1);
           volleyBallRing.material.color.setHex(VOLLEY_RAINBOW[(Math.floor(nowSec * 16) + 2) % VOLLEY_RAINBOW.length]);
-          volleyBallRing.material.opacity = 0.78;
+          volleyBallRing.material.opacity = 0.62;
         } else {
           volleyBallAura.material.opacity = 0;
           volleyBallRing.material.opacity = 0;
         }
         volleyTrailMeshes.forEach((tm, idx) => {
-          const h = volleyTrailHist[idx];
+          const h = volleyTrailHist[idx + 1];
           if (h) {
             tm.visible = true;
             tm.position.set(h.x, h.y, h.z);
@@ -40942,8 +40944,30 @@
           }
         }
 
-        // Update 4 watercolor actors (v96: realistic block hang-time, spike arch-whip, overhand set, low dig stance & sand footwork!)
+        // Update 4 watercolor actors (v96+v102: target-level anti-overlap so actors NEVER tremble/oscillate!)
         if (volleyGame.actors) {
+          // Resolve teammate separation on target coordinates (tx, tz) BEFORE moveLerp so actors settle smoothly with zero jitter!
+          const separateTargets = (a, b, minX, maxX) => {
+            const dx = b.tx - a.tx, dz = b.tz - a.tz;
+            const d = Math.hypot(dx, dz);
+            if (d < 2.65) {
+              const push = (2.65 - d) * 0.52;
+              const nz = (d > 0.01) ? (dz / d) : 1.0;
+              const nx = (d > 0.01) ? (dx / d) : 0.65;
+              a.tz = Math.max(-4.1, Math.min(4.1, a.tz - nz * push));
+              b.tz = Math.max(-4.1, Math.min(4.1, b.tz + nz * push));
+              a.tx = Math.max(minX, Math.min(maxX, a.tx - nx * push * 0.75));
+              b.tx = Math.max(minX, Math.min(maxX, b.tx + nx * push * 0.75));
+            } else if (Math.abs(dx) < 1.55 && Math.abs(dz) < 2.6) {
+              const xPush = (1.55 - Math.abs(dx)) * 0.52;
+              const dir = (dx >= 0) ? 1 : -1;
+              a.tx = Math.max(minX, Math.min(maxX, a.tx - dir * xPush));
+              b.tx = Math.max(minX, Math.min(maxX, b.tx + dir * xPush));
+            }
+          };
+          separateTargets(volleyGame.actors.you, volleyGame.actors.partner, -7.8, -0.85);
+          separateTargets(volleyGame.actors.cpu1, volleyGame.actors.cpu2, 0.85, 7.8);
+
           const moveLerp = 1 - Math.exp(-8.6 * simDt);
           const isYouDefAlert = (volleyGame.phase === 'question' && (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow')) || (b.t < 1 && b.ex < 0);
           const isCpuDefAlert = (volleyGame.phase === 'aim') || (b.t < 1 && b.ex > 0);
@@ -41069,10 +41093,10 @@
               // Alert low defensive ready stance vs calm idle breathing
               const isAlert = (a.facing > 0) ? isYouDefAlert : isCpuDefAlert;
               if (isAlert && volleyGame.phase !== 'setup' && volleyGame.phase !== 'point' && volleyGame.phase !== 'result') {
-                const split = Math.abs(Math.sin(nowSec * 7.8 + idx * 1.5));
-                py = split * 0.06;
-                sy = 0.88 + split * 0.04;
-                sx = 1.08 - split * 0.02;
+                const split = Math.abs(Math.sin(nowSec * 3.8 + idx * 1.5));
+                py = split * 0.035;
+                sy = 0.90 + split * 0.03;
+                sx = 1.06 - split * 0.015;
                 rotZ = -a.facing * 0.11;
               } else {
                 py = Math.abs(Math.sin(nowSec * 4.5 + idx * 1.4)) * 0.07;
@@ -41112,28 +41136,7 @@
             a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
             a.shadow.material.opacity = Math.max(0.13, 0.38 - py * 0.09);
           });
-          // Anti-overlap separation guard so teammates (e.g. Elephant & Tiger) never stack visually!
-          const separatePair = (a, b, minX, maxX) => {
-            const dx = b.x - a.x, dz = b.z - a.z;
-            const d = Math.hypot(dx, dz);
-            if (d < 2.65) {
-              const push = (2.65 - d) * 0.24;
-              const nz = (d > 0.01) ? (dz / d) : 1.0;
-              const nx = (d > 0.01) ? (dx / d) : 0.65;
-              a.z = Math.max(-4.2, Math.min(4.2, a.z - nz * push));
-              b.z = Math.max(-4.2, Math.min(4.2, b.z + nz * push));
-              a.x = Math.max(minX, Math.min(maxX, a.x - nx * push * 0.85));
-              b.x = Math.max(minX, Math.min(maxX, b.x + nx * push * 0.85));
-            } else if (Math.abs(dx) < 1.55 && Math.abs(dz) < 2.6) {
-              // Prevent vertical Z-stacking from camera view by gently spreading X!
-              const xPush = (1.55 - Math.abs(dx)) * 0.14;
-              const dir = (dx >= 0) ? 1 : -1;
-              a.x = Math.max(minX, Math.min(maxX, a.x - dir * xPush));
-              b.x = Math.max(minX, Math.min(maxX, b.x + dir * xPush));
-            }
-          };
-          separatePair(volleyGame.actors.you, volleyGame.actors.partner, -7.8, -0.8);
-          separatePair(volleyGame.actors.cpu1, volleyGame.actors.cpu2, 0.8, 7.8);
+
         }
 
         // Update 3D particles (sand puffs, spinning ★ stars, fluttering 3D confetti!)
