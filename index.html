@@ -806,6 +806,12 @@
       width: 68px; height: 68px; object-fit: contain; flex-shrink: 0;
       filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
     }
+    .f25-vq-scene-img {
+      width: 100%; max-height: 205px; aspect-ratio: 16 / 9;
+      object-fit: cover; display: block; border-radius: 14px;
+      border: 2px solid #f59e0b; box-shadow: 0 5px 14px rgba(120,53,15,0.18);
+      background: #fef9c3;
+    }
     .f25-vq-host-info {
       display: flex; flex-direction: column; justify-content: center; gap: 4px;
       text-align: left; flex: 1; min-width: 0;
@@ -10212,6 +10218,8 @@
           farmTeaserShown: false,
           farmIntroShown: false,
           volleyUnlocked: false,
+          volleyQuestStep: 0,
+          volleyMaterials: [],
           unlockedZones: [],
           foundSecrets25d: { date: '', ids: [], clovers: 0 },
           discoveredSpots25d: [],
@@ -10363,6 +10371,12 @@
           bgmMuted: Boolean(raw.bgmMuted),
           farmIntroShown: Boolean(raw.farmIntroShown),
           volleyUnlocked: Boolean(raw.volleyUnlocked),
+          volleyQuestStep: (typeof raw.volleyQuestStep === 'number' && Number.isFinite(raw.volleyQuestStep))
+            ? Math.max(0, Math.min(2, Math.floor(raw.volleyQuestStep)))
+            : (raw.volleyUnlocked ? 2 : 0),
+          volleyMaterials: Array.isArray(raw.volleyMaterials)
+            ? [...new Set(raw.volleyMaterials.filter((m) => typeof m === 'string' && m))]
+            : [],
           unlockedZones: Array.isArray(raw.unlockedZones)
             ? [...new Set(raw.unlockedZones.filter((z) => typeof z === 'string' && z))]
             : [],
@@ -27442,6 +27456,8 @@
           if (!window.__farmParentTestMode) return;
           const fs = getFarmState();
           fs.volleyUnlocked = false;
+          fs.volleyQuestStep = 0;
+          fs.volleyMaterials = [];
           saveState();
           if (window.Farm25D && typeof window.Farm25D.syncState === 'function') window.Farm25D.syncState();
           if (typeof showToast === 'function') showToast('🏐 バレー未解放（砂浜のボールのみ）に戻しました');
@@ -35669,9 +35685,11 @@
       }
 
       function syncAllFromState() {
-        const _volUnlocked = Boolean(typeof getFarmState === 'function' && getFarmState().volleyUnlocked);
+        const _volFs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        const _volUnlocked = Boolean(_volFs && (_volFs.volleyUnlocked || _volFs.volleyQuestStep >= 2));
         if (typeof volleyCourtGroup !== 'undefined') volleyCourtGroup.visible = _volUnlocked;
         if (typeof volleyLostBallGroup !== 'undefined') volleyLostBallGroup.visible = !_volUnlocked;
+        if (typeof syncVolleyMaterialMeshes === 'function') syncVolleyMaterialMeshes();
         if (typeof volPillEl !== 'undefined' && volPillEl) volPillEl.classList.add('hidden');
         const fs = ensureTodaySecretsState();
         if (Array.isArray(fs.discoveredSpots25d)) {
@@ -37016,6 +37034,11 @@
         } else if (activeFarmTarget.kind === 'beach_volley') {
           if (player.mode === 'walk') {
             openVolleySetup();
+          }
+        } else if (activeFarmTarget.kind === 'beach_volley_mat') {
+          if (player.mode === 'walk' && activeFarmTarget.item) {
+            initAudio();
+            collectVolleyMaterial(activeFarmTarget.item.id);
           }
         } else if (activeFarmTarget.kind === 'beach_volley_ball') {
           if (player.mode === 'walk') {
@@ -39293,6 +39316,102 @@
       volleyLostBallGroup.add(volleyLostRing);
       scene.add(volleyLostBallGroup);
 
+      // v114: 3 Natural Handmade Court-Building Materials scattered across Cloud Island (visible during volleyQuestStep === 1)
+      const VOLLEY_MAT_DEFS = [
+        {
+          id: 'pole',
+          icon: '🪵',
+          name: '太くてまっすぐな木のえだ',
+          actionText: '🪵 太い木のえだをひろう！',
+          areaHint: '西のふかい森のひろば',
+          owner: '🐯 トラ',
+          x: -39.5, z: -13.5,
+          color: 0x92400e, glow: 0xf59e0b
+        },
+        {
+          id: 'net',
+          icon: '🌿',
+          name: 'じょうぶなツタ',
+          actionText: '🌿 じょうぶなツタをとる！',
+          areaHint: '東のそよ風ふうしゃの近く',
+          owner: '🐼 パンダ',
+          x: 45.5, z: 5.5,
+          color: 0x22c55e, glow: 0x4ade80
+        },
+        {
+          id: 'chalk',
+          icon: '🐚',
+          name: '白い貝がら',
+          actionText: '🐚 白い貝がらをひろう！',
+          areaHint: '南の釣りさんばしの手前',
+          owner: '🐘 ゾウ',
+          x: 28.0, z: 66.0,
+          color: 0xe0f2fe, glow: 0x38bdf8
+        }
+      ];
+      function getVolleyQuestStep() {
+        const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        if (!fs) return 0;
+        if (fs.volleyUnlocked) return 2;
+        return Number(fs.volleyQuestStep || 0);
+      }
+      function getVolleyMaterials() {
+        const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        return (fs && Array.isArray(fs.volleyMaterials)) ? fs.volleyMaterials : [];
+      }
+      const volleyMatNodes = VOLLEY_MAT_DEFS.map((def) => {
+        const grp = new THREE.Group();
+        const y0 = getTerrainY(def.x, def.z);
+        grp.position.set(def.x, y0, def.z);
+        let itemMesh;
+        if (def.id === 'pole') {
+          itemMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.16, 0.19, 2.3, 10),
+            new THREE.MeshLambertMaterial({ color: def.color })
+          );
+          itemMesh.rotation.z = Math.PI * 0.36;
+          itemMesh.position.y = 0.65;
+        } else if (def.id === 'net') {
+          itemMesh = new THREE.Mesh(
+            new THREE.TorusGeometry(0.46, 0.16, 10, 18),
+            new THREE.MeshLambertMaterial({ color: def.color, emissive: 0x15803d, emissiveIntensity: 0.30 })
+          );
+          itemMesh.rotation.x = Math.PI * 0.34;
+          itemMesh.position.y = 0.62;
+        } else {
+          itemMesh = new THREE.Mesh(
+            new THREE.DodecahedronGeometry(0.46, 0),
+            new THREE.MeshLambertMaterial({ color: def.color, emissive: 0x38bdf8, emissiveIntensity: 0.28 })
+          );
+          itemMesh.position.y = 0.56;
+        }
+        grp.add(itemMesh);
+        const ring = new THREE.Mesh(
+          new THREE.RingGeometry(0.68, 0.92, 24),
+          new THREE.MeshBasicMaterial({ color: def.glow, transparent: true, opacity: 0.80, side: THREE.DoubleSide, depthWrite: false })
+        );
+        ring.rotation.x = -Math.PI / 2;
+        ring.position.y = 0.09;
+        grp.add(ring);
+        const beacon = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.30, 0),
+          new THREE.MeshLambertMaterial({ color: def.glow, emissive: def.glow, emissiveIntensity: 0.65 })
+        );
+        beacon.position.y = 1.65;
+        grp.add(beacon);
+        grp.visible = false;
+        scene.add(grp);
+        return { def, group: grp, itemMesh, ring, beacon };
+      });
+      function syncVolleyMaterialMeshes() {
+        const step = getVolleyQuestStep();
+        const have = getVolleyMaterials();
+        volleyMatNodes.forEach((n) => {
+          n.group.visible = (step === 1) && !have.includes(n.def.id);
+        });
+      }
+      syncVolleyMaterialMeshes();
+
       // Live Match 3D Group (4 watercolor actors + ball + shadow + landing ring + trail + particles)
       const volleyMatchGroup = new THREE.Group();
       volleyMatchGroup.position.set(VOLLEY_COURT_X, VOLLEY_COURT_Y, VOLLEY_COURT_Z);
@@ -41327,6 +41446,7 @@
       const volQuestTitleEl = $('f25-vq-title');
       const volQuestScoreEl = $('f25-vq-score-pill');
       const volQuestBodyEl = $('f25-vq-body');
+      // v114: Distinct character voices (Tiger=オラオラ強め, Panda=かわいいおとぼけ系・男の子, Elephant=おっとり優しい)
       const VOLLEY_TRIAL_STAGES = [
         {
           id: 'panda',
@@ -41338,19 +41458,19 @@
           avatar: 'panda',
           badge: '🐼 パンダ・応答テスト（3問）',
           qLines: [
-            'まずは「Do / Are / Can」の返事だよ！ 最初の言葉をよーく聞いてね！',
-            'いい感じ！ 「he / she / they」など、だれのことかも聞き分けてみよう！',
-            'パンダのラスト問題！ しっかり聞いて、ぼくのトスにつないでね！'
+            'まずはぼくのテストだよ〜！ 「Do / Are / Can」の最初の言葉を よーく聞いてみてね！',
+            'おっ、いい感じ〜！ 「he / she / they」とか、だれのことかも聞いてみてね！ えへへ！',
+            'ぼくのラスト問題だよ〜！ ばっちり答えて、ぼくのふわっとトスにつないでね！'
           ],
           okLines: [
-            '🐼 パンダ「ナイス！ きれいな返事だね！」',
-            '🐼 パンダ「ばっちり！ いいトスが上がりそう！」'
+            '🐼 パンダ「わーい！ すごいすごい！ ぴったりな返事だよ〜！」',
+            '🐼 パンダ「やったね〜！ ぼくもいいトスが上げられそうだよ！ えへへ！」'
           ],
-          ngPrefix: '🐼 パンダ「どんまい！ 最初の言葉に注目だよ（せいかい: ',
+          ngPrefix: '🐼 パンダ「あれれ、おしかったね〜！ 最初の言葉をもう一回きいてみよっ（せいかい: ',
           passTitle: '🐼 パンダに みとめられた!!',
-          passMsg: '「すごい！ パンダのテスト合格だよ！ トスはぼくにまかせてね。つぎは ゾウのテストだ！」',
+          passMsg: '「わーい！ ぼくのテスト合格だよ〜！ トスはぼくにまかせてね！ あ、ちょっとおなかすいてきちゃった…えへへ。つぎは ゾウのテストだよ〜！」',
           nextBtn: '🐘 ゾウにちょうせん！ ▶',
-          failMsg: '「おしい！ パンダのテストは 1問まちがいまで（2点以上）で合格だよ。もう1回ちょうせんしよう！」'
+          failMsg: '「あれれ〜、おしかったね！ ぼくのテストは 3問中2問せいかいで合格なんだよ〜。もう1回いっしょにやってみよっ！」'
         },
         {
           id: 'elephant',
@@ -41362,19 +41482,19 @@
           avatar: 'elephant',
           badge: '🐘 ゾウ・疑問詞テスト（3問）',
           qLines: [
-            'ぼくは「What / Where / When」の質問だよ！ 最初の一言がヒントだよ！',
-            'ナイス集中！ 場所・時間・だれ、どれを聞かれてるかイメージしてね！',
-            'ゾウのラスト問題！ さいごまで あきらめずに拾いきろう！'
+            '2人目はぼくだよ〜。「What / Where / When」の質問を出すからね〜、ゆっくり聞いて大丈夫だよ〜。',
+            'すごいねぇ〜。場所・時間・だれ、どれを聞かれてるか 落ち着いて考えてみようね〜。',
+            'ゾウのラスト問題だよ〜。あわてないで、最後までやさしく拾いきろうね〜。'
           ],
           okLines: [
-            '🐘 ゾウ「ナイスレシーブ！ よく聞き取れたね！」',
-            '🐘 ゾウ「その調子！ しっかりつながったよ！」'
+            '🐘 ゾウ「わぁ〜、すごいねぇ〜！ きれいに拾えたよ〜！」',
+            '🐘 ゾウ「うんうん、その調子だよ〜。しっかりつながったねぇ〜。」'
           ],
-          ngPrefix: '🐘 ゾウ「おしい！ 最初の疑問詞をもう一回意識しよう（せいかい: ',
+          ngPrefix: '🐘 ゾウ「いいんだよ〜、あわてないでね〜（せいかい: ',
           passTitle: '🐘 ゾウに みとめられた!!',
-          passMsg: '「ナイス！ ゾウのテストも合格だね！ レシーブは任せて！ さいごは エース・トラの最終テスト（4問）だ！」',
+          passMsg: '「すごいねぇ〜、ゾウのテストも合格だよ〜。レシーブはぼくにまかせてね〜。さいごはトラの最終テストだよ〜、応援してるね〜。」',
           nextBtn: '🐯 トラにちょうせん！ ▶',
-          failMsg: '「おしい！ ゾウのテストは 3問中2問以上で合格だよ。1人目のパンダからやり直して リベンジしよう！」'
+          failMsg: '「おしかったねぇ〜。ゾウのテストは 3問中2問以上で合格なんだよ〜。1人目のパンダから ゆっくりやり直してみようね〜。」'
         },
         {
           id: 'tiger',
@@ -41386,26 +41506,28 @@
           avatar: 'tiger',
           badge: '🐯 トラ・ひとこと会話（4問）',
           qLines: [
-            '最後は「日常のひとこと会話」だ！ お礼やお誘いに ピッタリ返してみろ！',
-            'いい目をしてるな！ どんな場面で言ってるか 思い浮かべて答えるんだぜ！',
-            'あと少しだ！ そのまま勢いに乗って 決めちまえ！',
-            '最終問題！ これを決めればコート開放だ、全力でいくぞ！！'
+            'オラッ、最後は「日常のひとこと会話」だぜ！ お礼やお誘いに ビシッと返してみろよ！',
+            'へぇ、いい目をしてるじゃねぇか！ どんな場面か思い浮かべて ぶち抜けよ！',
+            'あとちょっとだぜ！ そのままの勢いで 決めちまえ！！',
+            '最終問題だ！！ これを決めて オレをうならせてみろオラァ！！'
           ],
           okLines: [
             '🐯 トラ「やるじゃねぇか！ キレのある返しだぜ！」',
-            '🐯 トラ「ナイスアタック！ 本物の実力だな！」'
+            '🐯 トラ「オラァ！ 完璧なアタックみてぇな返事だな！」'
           ],
-          ngPrefix: '🐯 トラ「くっ、おしい！ 場面に合う返しを覚えろよ（せいかい: ',
+          ngPrefix: '🐯 トラ「おいおい、甘ぇぞ！ 場面に合う返しを覚えろよ（せいかい: ',
           passTitle: '🏆 3人全員に みとめられた!!',
-          passMsg: '「すげぇな…！ 3人全員のテストを突破するとは！ よし、みんなで砂浜にコートを張ったぞ！ これからは いつでも2on2の試合をやろうぜ！！」',
-          nextBtn: '🏐 そのまま試合へ！',
-          failMsg: '「くっ、あと一歩だったな！ 最後のトラは 4問中3問以上せいかいが必要だ。もう1回、1人目から本気を見せてみろ！」'
+          passMsg: '「やるじゃねぇか！！ 3人全員のテストをぶち抜くとはな！ ……よし、きみを正式に仲間と認めてやるぜ！！」',
+          nextBtn: '🏝️ つぎへ ▶',
+          failMsg: '「チッ、あと一歩だったな！ 最後のトラは 4問中3問以上せいかいが必要だぜ。1人目からやり直して 本気を見せてみろ！」'
         }
       ];
 
       const volleyQuestState = {
         active: false,
         stage: 'story',
+        storyList: null,
+        onStoryDone: null,
         step: 0,
         stageIdx: 0,
         questions: [],
@@ -41417,7 +41539,8 @@
         curChoices: [],
         nextTimer: null
       };
-      const VOLLEY_STORY_SCENES = [
+
+      const VOLLEY_STORY_INTRO = [
         {
           speaker: '🏝️ 南の砂浜',
           avatars: 'ball',
@@ -41426,17 +41549,187 @@
         {
           speaker: '🐯 トラ（エース）',
           avatars: 'tiger',
-          text: 'おっ、それ オレたちのボールだ！ オレたち3人、バレーボールが だいすきなんだ。いまから砂浜にコートを作って、2on2の試合をするんだぜ！'
+          text: 'おっ、それ オレたちのボールだぜ！ オレたち3人、バレーボールが だいすきなんだよ！ これから砂浜で 熱い2on2の試合をするんだぜ！'
         },
         {
-          speaker: '🐼 パンダ ＆ 🐘 ゾウ',
-          avatars: 'panda_elephant',
-          text: 'でもね、この島のバレーは ちょっと特別！「えいごが得意な人ほど つよくなる」ビーチバレーなんだ。パンダはトス、ゾウはレシーブ、トラはアタックが得意だよ！'
+          speaker: '🐼 パンダ（セッター）',
+          avatars: 'panda',
+          text: 'えへへ、ぼくはトスが得意なんだよ〜！ この島のバレーはね、「えいごが得意な人ほど つよくなる」ふしぎなビーチバレーなんだ！ ……あれっ、ボールどこいったっけ？ あ、きみが持ってたんだね！'
+        },
+        {
+          speaker: '🐘 ゾウ（リベロ）',
+          avatars: 'elephant',
+          text: 'ふふ、ぼくはレシーブが だいすきなんだよ〜。地面スレスレのボールも、あわてず ゆっくり拾うのが得意なんだ〜。'
         },
         {
           speaker: '🐯 トラ（エース）',
           avatars: 'all',
-          text: '本気の試合をしたいから、えいごが弱い子とは 組めないんだ。……きみも一緒にやりたいなら、オレたち3人それぞれが出す「入部テスト」を 1人ずつクリアしてみろ！ 全員に認められたら コートを作って仲間に入れてやるぜ！'
+          text: 'ぬるい試合はごめんだぜ！ えいごが弱いヤツとは 組めねぇ！ ……やりてぇなら、オレたち3人それぞれが出す「入部テスト」を 1人ずつクリアしてみろよ！ 全員に認められたら 仲間に入れてやるぜ！'
+        }
+      ];
+
+      const VOLLEY_STORY_BUILD_START = [
+        {
+          speaker: '🐯 トラ（エース）',
+          avatars: 'tiger',
+          text: 'やるじゃねぇか！！ 3人全員のテストをぶち抜くとはな！ ……よし、きみを正式に仲間と認めてやるぜ！！'
+        },
+        {
+          speaker: '🐼 パンダ（セッター）',
+          avatars: 'panda',
+          text: 'わーい！ やったね〜！ じゃあさっそく試合しようよ！ ……あれれ？ ちょっと待って……砂浜にコートが どこにもないよぉ！？'
+        },
+        {
+          speaker: '🐘 ゾウ（リベロ）',
+          avatars: 'elephant',
+          text: 'ほっほ、ほんとだねぇ〜。あるのはボールだけだったよぉ。ネットも線もないと、インかアウトかも わからないねぇ。'
+        },
+        {
+          speaker: '🐯 トラ（エース）',
+          avatars: 'tiger',
+          text: 'チッ、しかたねぇな！ ないなら オレたち4人で一から手作りしちまえばいいだろ！ 自分たちで作ったコートのほうが 燃えるぜ！'
+        },
+        {
+          speaker: '🐘 ゾウ（リベロ）',
+          avatars: 'elephant',
+          text: 'いいアイデアだねぇ〜。ぼくたちは砂浜の石ころをどけたり、流木を集めたりしておくよぉ。きみには島をめぐって、大事な材料を 3つ集めてきてほしいんだ〜。'
+        },
+        {
+          speaker: '🐯 トラ・🐼 パンダ・🐘 ゾウ',
+          avatars: 'all',
+          text: '🪵 太い木のえだ（西の森のひろば）→ 柱にするぜ！<br>🌿 じょうぶなツタ（東のふうしゃ付近）→ ぼくがネットに編むよ！<br>🐚 白い貝がら（南のさんばし手前）→ 並べてラインにするよぉ。<br>ミニマップの ⭐マーク をたよりに、3つ集めて砂浜へ戻ってきてね！'
+        }
+      ];
+
+      function buildVolleyMatPickupStory(matId, collectedCount) {
+        const rem = VOLLEY_MAT_DEFS.length - collectedCount;
+        const tail = rem <= 0
+          ? 'ついに 3つ全部そろったぞ！！ 南の砂浜へ戻って みんなでコートを手作りしよう！！'
+          : `あと ${rem}つ！ ミニマップの ⭐マーク をたよりに 島のあちこちを探そう！`;
+        if (matId === 'pole') {
+          return [
+            {
+              speaker: '🌲 西のふかい森のひろば',
+              avatars: 'ball',
+              text: '森のひろばで、風で落ちた「太くてまっすぐな木のえだ」を見つけた！ ずっしり重くて すごくじょうぶそうだ！'
+            },
+            {
+              speaker: '🐯 トラ（エース）',
+              avatars: 'tiger',
+              text: 'おっ、すげぇ枝を見つけたな！ これくらい太けりゃ、オレの全力スパイクが当たっても ビクともしねぇぜ！'
+            },
+            {
+              speaker: '🐼 パンダ（セッター）',
+              avatars: 'panda',
+              text: 'わぁ〜、おおきくて立派な枝だね！ ……んーっと、なんか見てたら ぼく竹が食べたくなっちゃった。えへへ！'
+            },
+            {
+              speaker: '🐘 ゾウ（リベロ）',
+              avatars: 'all',
+              text: `ふふ、森の木さん、分けてくれてありがとうねぇ〜。<br>${tail}`
+            }
+          ];
+        }
+        if (matId === 'net') {
+          return [
+            {
+              speaker: '🌬️ 東のそよ風ふうしゃ',
+              avatars: 'ball',
+              text: '風の丘のそばで、ぎゅっと引っ張っても切れない「じょうぶなツタ」を たっぷり見つけた！'
+            },
+            {
+              speaker: '🐼 パンダ（セッター）',
+              avatars: 'panda',
+              text: 'わーい！ これこれ！ ぼく、ツタを編むの得意なんだよ〜！ ぐるぐる〜って編んで、すっごい手作りネットにするからね！'
+            },
+            {
+              speaker: '🐯 トラ（エース）',
+              avatars: 'tiger',
+              text: 'おいパンダ、編んでる途中で 自分の手までグルグルにしばるなよな！'
+            },
+            {
+              speaker: '🐼 パンダ（セッター）',
+              avatars: 'all',
+              text: `あはは、だいじょうぶだよ〜！ たぶんねっ！ えへへ！<br>${tail}`
+            }
+          ];
+        }
+        return [
+          {
+            speaker: '🏖️ 南の海辺',
+            avatars: 'ball',
+            text: '波打ちぎわの砂浜で、まっ白でピカピカな「白い貝がら」を たくさん拾い集めた！'
+          },
+          {
+            speaker: '🐘 ゾウ（リベロ）',
+            avatars: 'elephant',
+            text: 'わぁ〜、きれいな白い貝がらだねぇ〜。砂に線をひいて これを並べたら、インもアウトもバッチリ見えるよぉ。'
+          },
+          {
+            speaker: '🐼 パンダ（セッター）',
+            avatars: 'panda',
+            text: 'キラキラしてて、なんか白いアイスみたいでおいしそうだね〜！ ……あ、貝がらは食べちゃダメかぁ！'
+          },
+          {
+            speaker: '🐯 トラ（エース）',
+            avatars: 'all',
+            text: `食うなよパンダ！<br>${tail}`
+          }
+        ];
+      }
+
+      const VOLLEY_STORY_COURT_COMPLETE = [
+        {
+          speaker: '🐯 トラ（エース）',
+          avatars: 'tiger',
+          text: 'オラァ！！ 3つ全部 集めてきたな！ こっちも石ころどけと砂ならしは バッチリ終わったぜ！ さあ、みんなで一気に手作りするぞ！！'
+        },
+        {
+          speaker: '🐘 ゾウ（リベロ）',
+          avatars: 'elephant',
+          text: 'まずは4人で砂をペタペタならして……うん、すべりにくくて 気持ちいい砂浜になったねぇ〜。'
+        },
+        {
+          speaker: '🐯 トラ（エース）',
+          avatars: 'tiger',
+          sceneImg: './assets/images/volley_build_poles.jpg',
+          text: 'よし、柱はオレにまかせろ！ 拾ってきてくれた太い枝を……どりゃあぁぁ！！ 砂に深くぶっ刺して、足でドンッと固めるぜ！！'
+        },
+        {
+          speaker: '🐼 パンダ（セッター）',
+          avatars: 'panda',
+          sceneImg: './assets/images/volley_build_poles.jpg',
+          text: 'おぉ〜、トラくんすごい力〜！ ……あれれ？ でも右の枝だけ、ちょっとナナメに傾いてるよぉ？'
+        },
+        {
+          speaker: '🐯 トラ（エース）',
+          avatars: 'tiger',
+          sceneImg: './assets/images/volley_build_poles.jpg',
+          text: 'うっ……細けぇこと気にすんな！ おい、きみも一緒に押してくれ！ せーの、グイッ……よし！ これでド真ん中まっすぐだぜ！'
+        },
+        {
+          speaker: '🐼 パンダ（セッター）',
+          avatars: 'panda',
+          sceneImg: './assets/images/volley_build_net_lines.jpg',
+          text: 'つぎはぼくの出番だね！ ツタをキュッキュッと編んで、枝に結んで……あわっ、ぼくの足までからまっちゃった〜！ えへへ、ほどけたよ！ はい、手作りネットの完成〜！'
+        },
+        {
+          speaker: '🐯 トラ（エース）',
+          avatars: 'tiger',
+          sceneImg: './assets/images/volley_build_net_lines.jpg',
+          text: '（ポンッ！）おおっ、ボールをぶつけても ビクともしねぇ！ いつもおとぼけのくせに、やるじゃねぇかパンダ！'
+        },
+        {
+          speaker: '🐘 ゾウ（リベロ）',
+          avatars: 'elephant',
+          sceneImg: './assets/images/volley_build_net_lines.jpg',
+          text: 'さいごは ぼくにおまかせ〜。流木の棒で砂にまっすぐ線をひいて、白い貝がらをコツコツ並べていくよぉ……。うん、これでコートのラインもばっちりだねぇ〜！'
+        },
+        {
+          speaker: '🐯 トラ・🐼 パンダ・🐘 ゾウ',
+          avatars: 'all',
+          sceneImg: './assets/images/volley_build_complete.jpg',
+          text: '🎉 4人の手作りビーチバレーコートが完成した！！<br>🐯「いくぞオラァ！」 🐼「えいえいおーっ！」 🐘「おー、だよぉ〜！」<br>これからは いつでも南の砂浜で 2on2の試合ができるよ！'
         }
       ];
 
@@ -41469,21 +41762,39 @@
         }).join('') + `</div>`;
       }
 
+      function playVolleyStorySequence(titleText, scenes, finalBtnText, onDone, showCloseBtn = true) {
+        volleyQuestState.stage = 'story';
+        volleyQuestState.storyList = scenes;
+        volleyQuestState.storyTitle = titleText;
+        volleyQuestState.storyFinalBtn = finalBtnText;
+        volleyQuestState.storyShowClose = showCloseBtn;
+        volleyQuestState.onStoryDone = onDone;
+        volleyQuestState.step = 0;
+        renderVolleyQuestStory();
+      }
+
       function renderVolleyQuestStory() {
-        const sc = VOLLEY_STORY_SCENES[volleyQuestState.step] || VOLLEY_STORY_SCENES[0];
-        const isLast = volleyQuestState.step >= VOLLEY_STORY_SCENES.length - 1;
-        if (volQuestTitleEl) volQuestTitleEl.textContent = '🏐 南の砂浜のひみつ';
-        if (volQuestScoreEl) volQuestScoreEl.textContent = `${volleyQuestState.step + 1} / ${VOLLEY_STORY_SCENES.length}`;
+        const list = volleyQuestState.storyList || VOLLEY_STORY_INTRO;
+        const sc = list[volleyQuestState.step] || list[0];
+        const isLast = volleyQuestState.step >= list.length - 1;
+        if (volQuestTitleEl) volQuestTitleEl.textContent = volleyQuestState.storyTitle || '🏐 南の砂浜のひみつ';
+        if (volQuestScoreEl) volQuestScoreEl.textContent = `${volleyQuestState.step + 1} / ${list.length}`;
         if (!volQuestBodyEl) return;
+        const closeHtml = volleyQuestState.storyShowClose
+          ? `<button type="button" class="f25-vq-btn secondary" id="f25-vq-close">あとにする</button>`
+          : '';
+        const visualHtml = sc.sceneImg
+          ? `<img class="f25-vq-scene-img" src="${sc.sceneImg}" alt="${sc.speaker}">`
+          : `<div class="f25-vq-avatars">${renderVolleyQuestAvatars(sc.avatars)}</div>`;
         volQuestBodyEl.innerHTML = `
           <div class="f25-vq-stage">
-            <div class="f25-vq-avatars">${renderVolleyQuestAvatars(sc.avatars)}</div>
+            ${visualHtml}
             <div class="f25-vq-speaker">${sc.speaker}</div>
             <div class="f25-vq-text">${sc.text}</div>
             <div class="f25-vq-actions">
-              <button type="button" class="f25-vq-btn secondary" id="f25-vq-close">あとにする</button>
+              ${closeHtml}
               <button type="button" class="f25-vq-btn ${isLast ? 'primary-go' : ''}" id="f25-vq-next">
-                ${isLast ? '🔥 テストにちょうせん！' : 'つぎへ ▶'}
+                ${isLast ? (volleyQuestState.storyFinalBtn || '🔥 テストにちょうせん！') : 'つぎへ ▶'}
               </button>
             </div>
           </div>
@@ -41497,10 +41808,39 @@
           if (!isLast) {
             volleyQuestState.step++;
             renderVolleyQuestStory();
-          } else {
-            startVolleyTrialStage(0);
+          } else if (typeof volleyQuestState.onStoryDone === 'function') {
+            volleyQuestState.onStoryDone();
           }
         });
+      }
+
+      function renderVolleyMaterialsStatusModal() {
+        const have = getVolleyMaterials();
+        const rem = VOLLEY_MAT_DEFS.filter((d) => !have.includes(d.id));
+        if (volQuestTitleEl) volQuestTitleEl.textContent = `🪵 コート材料集め（${have.length}/3）`;
+        if (volQuestScoreEl) volQuestScoreEl.textContent = `あと ${rem.length}こ`;
+        if (!volQuestBodyEl) return;
+        const rowsHtml = VOLLEY_MAT_DEFS.map((d) => {
+          const got = have.includes(d.id);
+          return `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:${got ? '#d1fae5' : '#fff'};border:1.5px solid ${got ? '#10b981' : '#e7d5b5'};font-size:12.5px;font-weight:900;color:${got ? '#065f46' : '#3b2310'};">
+            <span>${got ? '✅' : d.icon} ${d.name}</span>
+            <span style="font-size:11px;color:${got ? '#047857' : '#b45309'};white-space:nowrap;">${got ? 'ゲット済み' : d.areaHint}</span>
+          </div>`;
+        }).join('');
+        volQuestBodyEl.innerHTML = `
+          <div class="f25-vq-stage">
+            <div class="f25-vq-avatars" style="min-height:74px;">${renderVolleyQuestAvatars('all')}</div>
+            <div class="f25-vq-speaker">🐘 ゾウ・🐼 パンダ・🐯 トラ</div>
+            <div class="f25-vq-text" style="min-height:auto;padding:10px 12px;">
+              「あと ${rem.length}つだよ〜！ こっちも砂浜をならしながら待ってるからね！ ミニマップの ⭐マーク を目印に、島のあちこちを探してきてね！」
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;width:100%;">${rowsHtml}</div>
+            <div class="f25-vq-actions">
+              <button type="button" class="f25-vq-btn primary-go" id="f25-vq-mat-go">🏝️ 探しにいく！</button>
+            </div>
+          </div>
+        `;
+        if ($('f25-vq-mat-go')) $('f25-vq-mat-go').addEventListener('click', closeVolleyQuest);
       }
 
       function startVolleyTrialStage(stageIdx) {
@@ -41643,41 +41983,26 @@
         if (!volQuestBodyEl) return;
 
         if (passed && isFinal) {
-          // ALL 3 TEAMMATES APPROVED -> UNLOCK SOUTH BEACH VOLLEYBALL!
+          // ALL 3 TEAMMATES APPROVED -> Advance to Step 1 (Gather 3 Court Materials across the island!)
           playVolleySfx('win');
           const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
           if (fs) {
-            fs.volleyUnlocked = true;
+            fs.volleyQuestStep = 1;
+            if (!Array.isArray(fs.volleyMaterials)) fs.volleyMaterials = [];
             if (typeof saveState === 'function') saveState();
           }
-          volleyCourtGroup.visible = true;
-          volleyLostBallGroup.visible = false;
-          spawnVolleyConfetti(0, 4.5, 0, 36);
-          if (volQuestTitleEl) volQuestTitleEl.textContent = '🏆 ビーチバレー開放!!';
-          if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc}/${st.total}点 クリア`;
-          volQuestBodyEl.innerHTML = `
-            <div class="f25-vq-stage">
-              ${renderVolleyStageStamps(3, -1)}
-              <div class="f25-vq-avatars">${renderVolleyQuestAvatars('all')}</div>
-              <div style="font-size:21px;font-weight:900;color:#059669;">${st.passTitle}</div>
-              <div class="f25-vq-speaker">🐯 トラ・🐼 パンダ・🐘 ゾウ</div>
-              <div class="f25-vq-text">${st.passMsg}</div>
-              <div class="f25-vq-actions">
-                <button type="button" class="f25-vq-btn secondary" id="f25-vq-done-beach">🏝️ 砂浜へもどる</button>
-                <button type="button" class="f25-vq-btn primary-go" id="f25-vq-done-play">${st.nextBtn}</button>
-              </div>
-            </div>
-          `;
-          if ($('f25-vq-done-beach')) $('f25-vq-done-beach').addEventListener('click', () => {
-            closeVolleyQuest();
-            show25DToast('🏐 南の砂浜にビーチバレーコートが完成した！');
-          });
-          if ($('f25-vq-done-play')) $('f25-vq-done-play').addEventListener('click', () => {
-            closeVolleyQuest();
-            openVolleySetup();
-          });
+          syncVolleyMaterialMeshes();
+          playVolleyStorySequence(
+            '🪵 みんなでコートを作ろう！',
+            VOLLEY_STORY_BUILD_START,
+            '🏝️ 材料を3つ探しにいく！',
+            () => {
+              closeVolleyQuest();
+              show25DToast('🪵 島の3か所でコート材料を集めよう！（ミニマップの⭐が目印）');
+            },
+            false
+          );
         } else if (passed) {
-          // Stage 1 (Panda) or Stage 2 (Elephant) PASSED -> Recognized & advance to next teammate!
           playVolleySfx('point_you');
           if (volQuestTitleEl) volQuestTitleEl.textContent = `${st.emoji} ${st.shortName}クリア！`;
           if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc}/${st.total}点 合格`;
@@ -41700,7 +42025,6 @@
             startVolleyTrialStage(sIdx + 1);
           });
         } else {
-          // Failed this stage -> Retry from Stage 0 (1st teammate)!
           playVolleySfx('point_cpu');
           if (volQuestTitleEl) volQuestTitleEl.textContent = `💦 ${st.shortName}でストップ！`;
           if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc}/${st.total}点（${st.passNeed}点合格）`;
@@ -41725,17 +42049,82 @@
         }
       }
 
+      function collectVolleyMaterial(matId) {
+        const def = VOLLEY_MAT_DEFS.find((d) => d.id === matId);
+        const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        if (!def || !fs) return;
+        if (!Array.isArray(fs.volleyMaterials)) fs.volleyMaterials = [];
+        if (!fs.volleyMaterials.includes(matId)) {
+          fs.volleyMaterials.push(matId);
+          if (typeof saveState === 'function') saveState();
+        }
+        syncVolleyMaterialMeshes();
+        playVolleySfx('point_you');
+        const cnt = fs.volleyMaterials.length;
+        const doneAll = cnt >= VOLLEY_MAT_DEFS.length;
+        if (volQuestEl) {
+          if (player.onBike) setCyclingMode(false, true);
+          volleyQuestState.active = true;
+          volQuestEl.classList.remove('hidden');
+          playVolleyStorySequence(
+            `${def.icon} ${def.name}をゲット！（${cnt}/3）`,
+            buildVolleyMatPickupStory(matId, cnt),
+            doneAll ? '🏖️ 南の砂浜へ戻る！' : '🏝️ つぎを探しにいく！',
+            () => closeVolleyQuest(),
+            false
+          );
+        } else {
+          show25DToast(doneAll
+            ? `${def.icon} ${def.name}をゲット！（3/3）南の砂浜へ戻ってコートを作ろう！`
+            : `${def.icon} ${def.name}をゲット！（${cnt}/3）`);
+        }
+      }
+
       function openVolleyUnlockQuest() {
         if (tagGame.active) stopTagGame(false);
         if (hideGame.active) stopHideGame(false, false);
         if (fish3D.active) exitFish3DMode();
         if (player.onBike) setCyclingMode(false, true);
         volleyQuestState.active = true;
-        volleyQuestState.stage = 'story';
-        volleyQuestState.step = 0;
-        volleyQuestState.stageIdx = 0;
         if (volQuestEl) volQuestEl.classList.remove('hidden');
-        renderVolleyQuestStory();
+        const qStep = getVolleyQuestStep();
+        if (qStep === 1) {
+          const have = getVolleyMaterials();
+          if (have.length >= VOLLEY_MAT_DEFS.length) {
+            playVolleySfx('win');
+            playVolleyStorySequence(
+              '🏐 みんなでコート完成!!',
+              VOLLEY_STORY_COURT_COMPLETE,
+              '🏐 そのまま試合をはじめる！',
+              () => {
+                const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+                if (fs) {
+                  fs.volleyQuestStep = 2;
+                  fs.volleyUnlocked = true;
+                  if (typeof saveState === 'function') saveState();
+                }
+                volleyCourtGroup.visible = true;
+                volleyLostBallGroup.visible = false;
+                syncVolleyMaterialMeshes();
+                spawnVolleyConfetti(0, 4.5, 0, 38);
+                closeVolleyQuest();
+                openVolleySetup();
+              },
+              true
+            );
+          } else {
+            renderVolleyMaterialsStatusModal();
+          }
+        } else {
+          volleyQuestState.stageIdx = 0;
+          playVolleyStorySequence(
+            '🏐 南の砂浜のひみつ',
+            VOLLEY_STORY_INTRO,
+            '🔥 テストにちょうせん！',
+            () => startVolleyTrialStage(0),
+            true
+          );
+        }
       }
 
       if (volQuestEl) {
@@ -41855,6 +42244,13 @@
             volleyLostRing.scale.set(lSc, lSc, 1);
             volleyLostRing.material.opacity = 0.45 + 0.32 * Math.abs(Math.sin(nowSec * 3.2));
           }
+          volleyMatNodes.forEach((n, ni) => {
+            if (!n.group.visible) return;
+            n.beacon.rotation.y += dtSec * 1.8;
+            n.beacon.position.y = 1.65 + Math.sin(nowSec * 3.0 + ni) * 0.22;
+            const rSc = 0.92 + Math.sin(nowSec * 3.4 + ni) * 0.16;
+            n.ring.scale.set(rSc, rSc, 1);
+          });
           return;
         }
         // Update optional Spike Course 1-Tap countdown (auto-fires cleanly when timer ends!)
@@ -42612,6 +43008,23 @@
           mmCtx.beginPath(); mmCtx.arc(vx, vy, 5.8, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
           mmCtx.font = 'bold 10px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
           mmCtx.fillText('🏐', vx, vy + 0.5);
+        } else if (getVolleyQuestStep() === 1 && !volleyGame.active) {
+          const haveM = getVolleyMaterials();
+          volleyMatNodes.forEach((n) => {
+            if (!n.group.visible) return;
+            const [mx, my] = toM(n.def.x, n.def.z);
+            mmCtx.fillStyle = '#f59e0b'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2;
+            mmCtx.beginPath(); mmCtx.arc(mx, my, 5.4, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
+            mmCtx.font = 'bold 9px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
+            mmCtx.fillText('⭐', mx, my + 0.5);
+          });
+          if (haveM.length >= VOLLEY_MAT_DEFS.length) {
+            const [vx, vy] = toM(VOLLEY_COURT_X, VOLLEY_COURT_Z);
+            mmCtx.fillStyle = '#10b981'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2.2;
+            mmCtx.beginPath(); mmCtx.arc(vx, vy, 6.2, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
+            mmCtx.font = 'bold 10px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
+            mmCtx.fillText('🏐', vx, vy + 0.5);
+          }
         }
         if (hideGame.active) {
           const [hcx, hcy] = toM(hideGame.cx, hideGame.cz);
@@ -44205,14 +44618,21 @@
             if (nearB) bestTarget = { kind: 'bench', item: nearB };
           }
         }
-        // Check South Beach Volleyball (Before unlock: single lost ball; After unlock: full court!)
+        // Check South Beach Volleyball & Court-Building Materials
         if (player.mode === 'walk' && !bestTarget && !tagGame.active && !hideGame.active && !volleyGame.active && !volleyQuestState.active) {
           const vUnlocked = isVolleyUnlocked();
-          const vDist = Math.hypot(player.x - VOLLEY_COURT_X, player.z - VOLLEY_COURT_Z);
-          if (vUnlocked && vDist < 9.2) {
-            bestTarget = { kind: 'beach_volley' };
-          } else if (!vUnlocked && vDist < 5.8) {
-            bestTarget = { kind: 'beach_volley_ball' };
+          const vStep = getVolleyQuestStep();
+          if (vStep === 1) {
+            const nearMat = volleyMatNodes.find((n) => n.group.visible && Math.hypot(player.x - n.def.x, player.z - n.def.z) < 4.5);
+            if (nearMat) bestTarget = { kind: 'beach_volley_mat', item: nearMat.def };
+          }
+          if (!bestTarget) {
+            const vDist = Math.hypot(player.x - VOLLEY_COURT_X, player.z - VOLLEY_COURT_Z);
+            if (vUnlocked && vDist < 9.2) {
+              bestTarget = { kind: 'beach_volley' };
+            } else if (!vUnlocked && vDist < 5.8) {
+              bestTarget = { kind: 'beach_volley_ball' };
+            }
           }
         }
         // Check unlocked ranch livestock (Chicken / Cow / Pig) in Pasture!
@@ -44390,8 +44810,14 @@
             btnFarmAct.textContent = getSlideWindButtonText();
           } else if (activeFarmTarget.kind === 'beach_volley') {
             btnFarmAct.textContent = '🏐 ビーチバレーであそぶ！';
+          } else if (activeFarmTarget.kind === 'beach_volley_mat') {
+            btnFarmAct.textContent = (activeFarmTarget.item && activeFarmTarget.item.actionText) || '🪵 材料をひろう！';
           } else if (activeFarmTarget.kind === 'beach_volley_ball') {
-            btnFarmAct.textContent = '🏐 ボールをひろう！';
+            const _vs = getVolleyQuestStep();
+            const _vm = getVolleyMaterials().length;
+            if (_vs === 1 && _vm >= VOLLEY_MAT_DEFS.length) btnFarmAct.textContent = '🏐 材料をとどけてコート完成！';
+            else if (_vs === 1) btnFarmAct.textContent = `🪵 材料のヒントを見る（${_vm}/3）`;
+            else btnFarmAct.textContent = '🏐 ボールをひろう！';
           } else {
             const st = activeFarmTarget.item.state;
             if (st === 'weeds') btnFarmAct.textContent = '🧹 Clear Weeds (くさかり)';
