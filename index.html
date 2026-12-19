@@ -762,6 +762,118 @@
       font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
     }
     #f25-volley-overlay.hidden { display: none !important; }
+    #f25-volley-quest {
+      position: fixed; inset: 0; z-index: 1250;
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px;
+      background: rgba(15, 23, 42, 0.70);
+      backdrop-filter: blur(4px);
+    }
+    #f25-volley-quest.hidden { display: none !important; }
+    .f25-vq-card {
+      width: min(430px, 96vw); max-height: 92vh; overflow-y: auto;
+      background: linear-gradient(180deg, #fffdf7 0%, #fef3d6 100%);
+      border: 3px solid #78350f; border-radius: 22px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.45);
+      overflow: hidden;
+      font-family: "M PLUS Rounded 1c", sans-serif;
+    }
+    .f25-vq-hdr {
+      padding: 11px 16px;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #f59e0b 100%);
+      color: #fff; font-weight: 900; font-size: 15px;
+      display: flex; align-items: center; justify-content: space-between;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.35);
+    }
+    .f25-vq-body { padding: 14px 16px 16px; }
+    .f25-vq-stage {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .f25-vq-avatars {
+      display: flex; align-items: flex-end; justify-content: center; gap: 8px;
+      min-height: 92px; padding: 6px 12px; border-radius: 16px;
+      background: linear-gradient(180deg, #e0f2fe 0%, #fef9c3 68%, #fde68a 100%);
+      border: 2px solid #f59e0b; width: 100%; box-sizing: border-box;
+    }
+    .f25-vq-avatars img {
+      width: 74px; height: 74px; object-fit: contain;
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.18));
+    }
+    .f25-vq-ball-icon {
+      font-size: 56px; line-height: 1;
+      filter: drop-shadow(0 5px 8px rgba(0,0,0,0.22));
+    }
+    .f25-vq-speaker {
+      align-self: flex-start;
+      background: #78350f; color: #fff; font-size: 12px; font-weight: 900;
+      padding: 3px 11px; border-radius: 999px;
+    }
+    .f25-vq-text {
+      width: 100%; box-sizing: border-box;
+      background: #ffffff; border: 2px solid #e7d5b5; border-radius: 14px;
+      padding: 12px 14px; font-size: 14.5px; line-height: 1.62;
+      font-weight: 700; color: #3b2310; min-height: 82px;
+    }
+    .f25-vq-actions {
+      display: flex; gap: 8px; width: 100%; margin-top: 4px;
+    }
+    .f25-vq-btn {
+      flex: 1; padding: 11px 12px; border-radius: 14px; border: 2px solid #b45309;
+      background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+      border-bottom: 4px solid #b45309;
+      color: #451a03; font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+    .f25-vq-btn:active { transform: translateY(2px); }
+    .f25-vq-btn.secondary {
+      flex: 0 0 auto; padding: 11px 14px;
+      background: #fffbeb; border: 2px solid #d6b888; border-bottom: 4px solid #bfa06e;
+      color: #6b4423;
+    }
+    .f25-vq-btn.primary-go {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      border-color: #065f46; border-bottom-color: #064e3b; color: #fff;
+    }
+    .f25-vq-dots {
+      display: flex; gap: 5px; justify-content: center; width: 100%; margin: 2px 0;
+    }
+    .f25-vq-dot {
+      width: 18px; height: 10px; border-radius: 999px;
+      background: #e5d4b3; border: 1.5px solid #cbb282; transition: all 0.2s;
+    }
+    .f25-vq-dot.cur { background: #38bdf8; border-color: #0284c7; transform: scale(1.12); }
+    .f25-vq-dot.ok  { background: #10b981; border-color: #047857; }
+    .f25-vq-dot.ng  { background: #ef4444; border-color: #b91c1c; }
+    .f25-vq-qbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
+    }
+    .f25-vq-qprompt {
+      width: 100%; box-sizing: border-box; text-align: center;
+      background: #fff; border: 2px solid #bae6fd; border-radius: 14px;
+      padding: 10px 12px; font-size: 15px; font-weight: 900; color: #0c4a6e;
+    }
+    .f25-vq-mini-btn {
+      padding: 6px 11px; border-radius: 999px; border: 1.5px solid #0284c7;
+      background: #e0f2fe; color: #0369a1; font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+    .f25-vq-choices { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+    .f25-vq-choice {
+      width: 100%; padding: 11px 14px; border-radius: 14px; text-align: left;
+      background: #ffffff; border: 2px solid #cbd5e1; border-bottom: 4px solid #94a3b8;
+      font-size: 15px; font-weight: 900; color: #1e293b; cursor: pointer;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .f25-vq-choice:active:not(:disabled) { transform: translateY(2px); }
+    .f25-vq-choice.ok { background: #d1fae5; border-color: #10b981; border-bottom-color: #047857; color: #065f46; }
+    .f25-vq-choice.ng { background: #fee2e2; border-color: #ef4444; border-bottom-color: #b91c1c; color: #991b1b; }
+    .f25-vq-cbadge {
+      width: 24px; height: 24px; border-radius: 999px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 900; color: #fff;
+    }
+    .f25-vq-fb {
+      width: 100%; text-align: center; font-size: 13.5px; font-weight: 900;
+      min-height: 22px; color: #0369a1;
+    }
     #f25-volley-setup, #f25-volley-result {
       position: absolute; inset: 0; z-index: 40; pointer-events: auto;
       display: flex; align-items: center; justify-content: center; padding: 10px;
@@ -4746,7 +4858,16 @@
                     </div>
                   </div>
                 </div>
-                <div id="f25-volley-overlay" class="hidden">
+                <div id="f25-volley-quest" class="hidden" role="dialog" aria-modal="true" aria-label="ビーチバレー入部テスト">
+                <div class="f25-vq-card">
+                  <div class="f25-vq-hdr">
+                    <span id="f25-vq-title">🏐 南の砂浜のひみつ</span>
+                    <span id="f25-vq-score-pill" style="font-size:12px;background:rgba(15,23,42,0.28);padding:2px 9px;border-radius:999px;"></span>
+                  </div>
+                  <div id="f25-vq-body" class="f25-vq-body"></div>
+                </div>
+              </div>
+              <div id="f25-volley-overlay" class="hidden">
                   <div id="f25-volley-setup" class="hidden">
                     <div class="f25-vol-card" role="dialog" aria-modal="true" aria-label="ビーチバレー じゅんび">
                       <div class="f25-vol-title">🏐 南のビーチ 2on2 えいごバレー</div>
@@ -5045,6 +5166,7 @@
               <div class="flex items-center justify-between gap-1.5">
                 <p id="farm-seed-guide" class="text-[11px] font-black text-[#6B4423] truncate flex-1 min-w-0">🌱 Seeds</p>
                 <button id="btn-farm-decor-mode" type="button" class="hidden relative px-2.5 py-0.5 rounded-full bg-rose-100 hover:bg-rose-200 border border-rose-300 text-[10px] font-black text-rose-900 active:scale-95 transition whitespace-nowrap shadow-sm">🎨 Decor</button>
+                <button id="btn-farm-debug-reset-volley" type="button" class="hidden px-2.5 py-0.5 rounded-full bg-sky-100 hover:bg-sky-200 border border-sky-300 text-[10px] font-black text-sky-900 active:scale-95 transition whitespace-nowrap shadow-sm">🏐 未解放テスト</button>
                 <button id="btn-farm-debug-next-day" type="button" class="px-2.5 py-0.5 rounded-full bg-gradient-to-b from-amber-300 to-amber-400 border border-amber-200 border-b-2 border-b-amber-600 text-[10px] font-black text-amber-950 active:scale-95 transition whitespace-nowrap shadow-sm">⏩ +1 Day (Test)</button>
               </div>
               <div id="farm-seed-tray" class="flex gap-1.5 overflow-x-auto pb-0.5"></div>
@@ -10056,6 +10178,7 @@
           dailyRequests: { date: '', byComp: {} },
           farmTeaserShown: false,
           farmIntroShown: false,
+          volleyUnlocked: false,
           unlockedZones: [],
           foundSecrets25d: { date: '', ids: [], clovers: 0 },
           discoveredSpots25d: [],
@@ -10206,6 +10329,7 @@
           farmTutorialDone: typeof raw.farmTutorialDone === 'boolean' ? raw.farmTutorialDone : Boolean(plots.some((p) => p.status === 'growing') || Object.keys(inventory).length > 0 || (raw.cookedCount || 0) > 0),
           bgmMuted: Boolean(raw.bgmMuted),
           farmIntroShown: Boolean(raw.farmIntroShown),
+          volleyUnlocked: Boolean(raw.volleyUnlocked),
           unlockedZones: Array.isArray(raw.unlockedZones)
             ? [...new Set(raw.unlockedZones.filter((z) => typeof z === 'string' && z))]
             : [],
@@ -27141,8 +27265,11 @@
         if ($('btn-farm-debug-next-day')) {
           $('btn-farm-debug-next-day').classList.toggle('hidden', !isParentTest);
         }
+        if ($('btn-farm-debug-reset-volley')) {
+          $('btn-farm-debug-reset-volley').classList.toggle('hidden', !isParentTest);
+        }
         if ($('f25-volley-pill')) {
-          $('f25-volley-pill').classList.toggle('hidden', !window.__farmParentTestMode);
+          $('f25-volley-pill').classList.add('hidden');
         }
         const bonusMsgs = applyDailyFarmWeatherAndDecorBonuses(fsCheck || getFarmState());
         $('modal-world-farm').classList.remove('hidden');
@@ -27275,6 +27402,16 @@
             setFarmBubble('🌱 ふつうの畑モードにもどったよ！');
           }
           renderFarmField();
+        });
+      }
+      if ($('btn-farm-debug-reset-volley')) {
+        $('btn-farm-debug-reset-volley').addEventListener('click', () => {
+          if (!window.__farmParentTestMode) return;
+          const fs = getFarmState();
+          fs.volleyUnlocked = false;
+          saveState();
+          if (window.Farm25D && typeof window.Farm25D.syncState === 'function') window.Farm25D.syncState();
+          if (typeof showToast === 'function') showToast('🏐 バレー未解放（砂浜のボールのみ）に戻しました');
         });
       }
       if ($('btn-farm-debug-next-day')) {
@@ -35499,8 +35636,10 @@
       }
 
       function syncAllFromState() {
-        if (typeof volleyCourtGroup !== 'undefined') volleyCourtGroup.visible = Boolean(window.__farmParentTestMode);
-        if (typeof volPillEl !== 'undefined' && volPillEl) volPillEl.classList.toggle('hidden', !window.__farmParentTestMode || (typeof volleyGame !== 'undefined' && volleyGame.active));
+        const _volUnlocked = Boolean(typeof getFarmState === 'function' && getFarmState().volleyUnlocked);
+        if (typeof volleyCourtGroup !== 'undefined') volleyCourtGroup.visible = _volUnlocked;
+        if (typeof volleyLostBallGroup !== 'undefined') volleyLostBallGroup.visible = !_volUnlocked;
+        if (typeof volPillEl !== 'undefined' && volPillEl) volPillEl.classList.add('hidden');
         const fs = ensureTodaySecretsState();
         if (Array.isArray(fs.discoveredSpots25d)) {
           fs.discoveredSpots25d.forEach((id) => discoveredSet.add(id));
@@ -36842,8 +36981,14 @@
             triggerMountainSlideWithQuiz();
           }
         } else if (activeFarmTarget.kind === 'beach_volley') {
-          if (player.mode === 'walk' && window.__farmParentTestMode) {
+          if (player.mode === 'walk') {
             openVolleySetup();
+          }
+        } else if (activeFarmTarget.kind === 'beach_volley_ball') {
+          if (player.mode === 'walk') {
+            initAudio();
+            playVolleySfx('toss');
+            openVolleyUnlockQuest();
           }
         } else if (activeFarmTarget.kind === 'ladder') {
           if (player.mode === 'walk') {
@@ -38898,9 +39043,10 @@
       };
 
       // 3D Permanent South Beach Court Group (visible ONLY in Parent Test Mode)
+      const isVolleyUnlocked = () => Boolean(typeof getFarmState === 'function' && getFarmState().volleyUnlocked);
       const volleyCourtGroup = new THREE.Group();
       volleyCourtGroup.position.set(VOLLEY_COURT_X, VOLLEY_COURT_Y, VOLLEY_COURT_Z);
-      volleyCourtGroup.visible = Boolean(window.__farmParentTestMode);
+      volleyCourtGroup.visible = isVolleyUnlocked();
       scene.add(volleyCourtGroup);
 
       // Court sand mat with crisp watercolor beach lines
@@ -39060,13 +39206,39 @@
       }
       const volleyBallTex = makeVolleyballTex();
 
-      // Resting decorative ball on South Beach when idle
+      // Resting decorative ball on South Beach when court is unlocked
       const volleyIdleBall = new THREE.Mesh(
         new THREE.SphereGeometry(0.36, 16, 12),
         new THREE.MeshLambertMaterial({ map: volleyBallTex })
       );
       volleyIdleBall.position.set(-1.3, 0.38, VOLLEY_HALF_D + 0.9);
       volleyCourtGroup.add(volleyIdleBall);
+
+      // v108: Before unlock, ONLY a single volleyball sits quietly on South Beach!
+      const volleyLostBallGroup = new THREE.Group();
+      volleyLostBallGroup.position.set(VOLLEY_COURT_X, VOLLEY_COURT_Y, VOLLEY_COURT_Z);
+      volleyLostBallGroup.visible = !isVolleyUnlocked();
+      const volleyLostBall = new THREE.Mesh(
+        new THREE.SphereGeometry(0.42, 18, 14),
+        new THREE.MeshLambertMaterial({ map: volleyBallTex, emissive: 0x1e1e1e })
+      );
+      volleyLostBall.position.set(0, 0.44, 0.4);
+      volleyLostBallGroup.add(volleyLostBall);
+      const volleyLostShadow = new THREE.Mesh(
+        new THREE.CircleGeometry(0.48, 18),
+        new THREE.MeshBasicMaterial({ color: 0x3b2310, transparent: true, opacity: 0.34, depthWrite: false })
+      );
+      volleyLostShadow.rotation.x = -Math.PI / 2;
+      volleyLostShadow.position.set(0, 0.05, 0.4);
+      volleyLostBallGroup.add(volleyLostShadow);
+      const volleyLostRing = new THREE.Mesh(
+        new THREE.RingGeometry(0.55, 0.72, 24),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.72, side: THREE.DoubleSide, depthWrite: false })
+      );
+      volleyLostRing.rotation.x = -Math.PI / 2;
+      volleyLostRing.position.set(0, 0.06, 0.4);
+      volleyLostBallGroup.add(volleyLostRing);
+      scene.add(volleyLostBallGroup);
 
       // Live Match 3D Group (4 watercolor actors + ball + shadow + landing ring + trail + particles)
       const volleyMatchGroup = new THREE.Group();
@@ -41097,8 +41269,311 @@
         }
       }
 
+      // v108: Story + 10-Question Listening Entrance Trial (8/10 to unlock South Beach Volleyball!)
+      const volQuestEl = $('f25-volley-quest');
+      const volQuestTitleEl = $('f25-vq-title');
+      const volQuestScoreEl = $('f25-vq-score-pill');
+      const volQuestBodyEl = $('f25-vq-body');
+      const VOLLEY_TRIAL_TOTAL = 10;
+      const VOLLEY_TRIAL_PASS  = 8;
+      const volleyQuestState = {
+        active: false,
+        stage: 'story',
+        step: 0,
+        questions: [],
+        qIdx: 0,
+        score: 0,
+        results: [],
+        answered: false,
+        textShown: false,
+        curChoices: [],
+        nextTimer: null
+      };
+      const VOLLEY_STORY_SCENES = [
+        {
+          speaker: '🏝️ 南の砂浜',
+          avatars: 'ball',
+          text: '波打ちぎわの砂浜に、ピカピカのバレーボールが 1こだけポツンと落ちている！'
+        },
+        {
+          speaker: '🐯 トラ（OH エース）',
+          avatars: 'tiger',
+          text: 'おっ、それオレたちのボールだ！ オレたち3人、バレーボールが だいすきなんだ！ これから砂浜にコートを作って 2on2の試合をするんだぜ！'
+        },
+        {
+          speaker: '🐼 パンダ ＆ 🐘 ゾウ',
+          avatars: 'panda_elephant',
+          text: 'でもね、この島のビーチバレーは「えいごが得意な人ほど 得点が入る」特別なバレーなんだ！ パンダはトス、ゾウはレシーブ、トラはアタックが得意だよ！'
+        },
+        {
+          speaker: '🐯 トラ（OH エース）',
+          avatars: 'all',
+          text: '正直、えいごが弱い子とは 同じコートでやりたくないんだ。……なぁ、きみもバレーやりたいんだろ？ まずはオレたち3人との「えいごパス練習・入部テスト（全10問）」で実力を見せてみろ！ 8点以上で合格、コートを作って仲間に入れてやるぜ！'
+        }
+      ];
+
+      function closeVolleyQuest() {
+        if (volleyQuestState.nextTimer) { clearTimeout(volleyQuestState.nextTimer); volleyQuestState.nextTimer = null; }
+        volleyQuestState.active = false;
+        if (volQuestEl) volQuestEl.classList.add('hidden');
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
+      }
+
+      function renderVolleyQuestAvatars(kind) {
+        const pImg = '<img src="./assets/images/093_wc_panda_4de2016dec.webp" alt="パンダ">';
+        const eImg = '<img src="./assets/images/097_wc_elephant_9c36990066.webp" alt="ゾウ">';
+        const tImg = '<img src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="トラ">';
+        if (kind === 'ball') return '<div class="f25-vq-ball-icon">🏐</div>';
+        if (kind === 'panda') return pImg;
+        if (kind === 'elephant') return eImg;
+        if (kind === 'tiger') return tImg;
+        if (kind === 'panda_elephant') return pImg + eImg;
+        return pImg + eImg + tImg;
+      }
+
+      function renderVolleyQuestStory() {
+        const sc = VOLLEY_STORY_SCENES[volleyQuestState.step] || VOLLEY_STORY_SCENES[0];
+        const isLast = volleyQuestState.step >= VOLLEY_STORY_SCENES.length - 1;
+        if (volQuestTitleEl) volQuestTitleEl.textContent = '🏐 南の砂浜のひみつ';
+        if (volQuestScoreEl) volQuestScoreEl.textContent = `${volleyQuestState.step + 1} / ${VOLLEY_STORY_SCENES.length}`;
+        if (!volQuestBodyEl) return;
+        volQuestBodyEl.innerHTML = `
+          <div class="f25-vq-stage">
+            <div class="f25-vq-avatars">${renderVolleyQuestAvatars(sc.avatars)}</div>
+            <div class="f25-vq-speaker">${sc.speaker}</div>
+            <div class="f25-vq-text">${sc.text}</div>
+            <div class="f25-vq-actions">
+              <button type="button" class="f25-vq-btn secondary" id="f25-vq-close">あとにする</button>
+              <button type="button" class="f25-vq-btn ${isLast ? 'primary-go' : ''}" id="f25-vq-next">
+                ${isLast ? '🔥 入部テストにちょうせん！（10問）' : 'つぎへ ▶'}
+              </button>
+            </div>
+          </div>
+        `;
+        const btnClose = $('f25-vq-close');
+        const btnNext  = $('f25-vq-next');
+        if (btnClose) btnClose.addEventListener('click', closeVolleyQuest);
+        if (btnNext) btnNext.addEventListener('click', () => {
+          initAudio();
+          playVolleySfx('toss');
+          if (!isLast) {
+            volleyQuestState.step++;
+            renderVolleyQuestStory();
+          } else {
+            startVolleyEntranceTrial();
+          }
+        });
+      }
+
+      function startVolleyEntranceTrial() {
+        const pool = VOLLEY_QUESTIONS.slice();
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        volleyQuestState.stage = 'trial';
+        volleyQuestState.questions = pool.slice(0, VOLLEY_TRIAL_TOTAL);
+        volleyQuestState.qIdx = 0;
+        volleyQuestState.score = 0;
+        volleyQuestState.results = [];
+        volleyQuestState.answered = false;
+        volleyQuestState.textShown = false;
+        renderVolleyTrialQuestion();
+      }
+
+      function renderVolleyTrialQuestion() {
+        const idx = volleyQuestState.qIdx;
+        const q = volleyQuestState.questions[idx];
+        if (!q || !volQuestBodyEl) return;
+        volleyQuestState.answered = false;
+        volleyQuestState.textShown = false;
+        const opts = [q.a, q.d[0], q.d[1]];
+        for (let i = opts.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [opts[i], opts[j]] = [opts[j], opts[i]];
+        }
+        volleyQuestState.curChoices = opts;
+
+        // Relay through all 3 volleyball-loving animals: Panda (1-3) -> Elephant (4-6) -> Tiger (7-10)
+        let hostKind = 'panda', hostLabel = '🐼 パンダとトス練習', hostMsg = 'ぼくのトスを受けとって！', hostSfx = 'toss';
+        if (idx >= 3 && idx < 6) {
+          hostKind = 'elephant'; hostLabel = '🐘 ゾウとレシーブ練習'; hostMsg = 'ぼくのレシーブ、つないで！'; hostSfx = 'dig';
+        } else if (idx >= 6) {
+          hostKind = 'tiger'; hostLabel = '🐯 トラとアタックテスト'; hostMsg = 'ラストスパート！実力を見せてみろ！'; hostSfx = 'spike';
+        }
+
+        if (volQuestTitleEl) volQuestTitleEl.textContent = `🏐 入部テスト（8点で合格）`;
+        if (volQuestScoreEl) volQuestScoreEl.textContent = `第 ${idx + 1}/${VOLLEY_TRIAL_TOTAL}問 ・ ${volleyQuestState.score}点`;
+
+        const dotsHtml = Array.from({ length: VOLLEY_TRIAL_TOTAL }, (_, di) => {
+          const st = di < volleyQuestState.results.length
+            ? (volleyQuestState.results[di] ? 'ok' : 'ng')
+            : (di === idx ? 'cur' : '');
+          return `<span class="f25-vq-dot ${st}"></span>`;
+        }).join('');
+
+        const badgeColors = ['#0284c7', '#ea580c', '#059669'];
+        const choicesHtml = opts.map((txt, ci) => `
+          <button type="button" class="f25-vq-choice" data-vq-opt="${ci}">
+            <span class="f25-vq-cbadge" style="background:${badgeColors[ci]}">${ci + 1}</span>
+            <span>${txt}</span>
+          </button>
+        `).join('');
+
+        volQuestBodyEl.innerHTML = `
+          <div class="f25-vq-stage">
+            <div class="f25-vq-dots">${dotsHtml}</div>
+            <div class="f25-vq-avatars" style="min-height:76px;padding:4px 10px;">
+              ${renderVolleyQuestAvatars(hostKind)}
+              <div style="text-align:left;flex:1;padding-left:6px;">
+                <div style="font-size:12px;font-weight:900;color:#78350f;">${hostLabel}</div>
+                <div style="font-size:12.5px;font-weight:700;color:#451a03;margin-top:2px;">${hostMsg}</div>
+              </div>
+            </div>
+            <div class="f25-vq-qbar">
+              <button type="button" class="f25-vq-mini-btn" id="f25-vq-speak">🔊 もういちどきく</button>
+              <button type="button" class="f25-vq-mini-btn" id="f25-vq-showtxt" style="background:#fef3c7;border-color:#d97706;color:#92400e;">👀 文字を見る</button>
+              <button type="button" class="f25-vq-mini-btn" id="f25-vq-quit" style="background:#f1f5f9;border-color:#94a3b8;color:#475569;">やめる</button>
+            </div>
+            <div class="f25-vq-qprompt" id="f25-vq-qprompt">🔊 えいごを聞いてこたえよう！</div>
+            <div class="f25-vq-choices">${choicesHtml}</div>
+            <div class="f25-vq-fb" id="f25-vq-fb">合格まで あと ${Math.max(0, VOLLEY_TRIAL_PASS - volleyQuestState.score)}問せいかい！</div>
+          </div>
+        `;
+
+        speakVolleyLine(q.q);
+        const btnSpk = $('f25-vq-speak');
+        const btnTxt = $('f25-vq-showtxt');
+        const btnQuit = $('f25-vq-quit');
+        const promptEl = $('f25-vq-qprompt');
+        const fbEl = $('f25-vq-fb');
+        if (btnSpk) btnSpk.addEventListener('click', () => speakVolleyLine(q.q));
+        if (btnTxt) btnTxt.addEventListener('click', () => {
+          volleyQuestState.textShown = !volleyQuestState.textShown;
+          if (promptEl) promptEl.textContent = volleyQuestState.textShown ? q.q : '🔊 えいごを聞いてこたえよう！';
+        });
+        if (btnQuit) btnQuit.addEventListener('click', closeVolleyQuest);
+
+        volQuestBodyEl.querySelectorAll('[data-vq-opt]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (volleyQuestState.answered) return;
+            volleyQuestState.answered = true;
+            const ci = Number(btn.getAttribute('data-vq-opt'));
+            const chosen = volleyQuestState.curChoices[ci];
+            const isOk = (chosen === q.a);
+            if (promptEl) promptEl.textContent = q.q;
+            volQuestBodyEl.querySelectorAll('[data-vq-opt]').forEach((b, bi) => {
+              b.disabled = true;
+              if (volleyQuestState.curChoices[bi] === q.a) b.classList.add('ok');
+              else if (bi === ci && !isOk) b.classList.add('ng');
+            });
+            volleyQuestState.results.push(isOk);
+            if (isOk) {
+              volleyQuestState.score++;
+              playVolleySfx(hostSfx);
+              if (fbEl) { fbEl.style.color = '#059669'; fbEl.textContent = '⭕ ナイスパス！ せいかい！'; }
+            } else {
+              playVolleySfx('point_cpu');
+              if (fbEl) { fbEl.style.color = '#dc2626'; fbEl.textContent = `❌ おしい！ せいかい: ${q.a}`; }
+            }
+            if (volQuestScoreEl) volQuestScoreEl.textContent = `第 ${idx + 1}/${VOLLEY_TRIAL_TOTAL}問 ・ ${volleyQuestState.score}点`;
+            if (volleyQuestState.nextTimer) clearTimeout(volleyQuestState.nextTimer);
+            volleyQuestState.nextTimer = setTimeout(() => {
+              volleyQuestState.nextTimer = null;
+              if (!volleyQuestState.active) return;
+              volleyQuestState.qIdx++;
+              if (volleyQuestState.qIdx < VOLLEY_TRIAL_TOTAL) {
+                renderVolleyTrialQuestion();
+              } else {
+                renderVolleyTrialResult();
+              }
+            }, 950);
+          });
+        });
+      }
+
+      function renderVolleyTrialResult() {
+        const sc = volleyQuestState.score;
+        const passed = sc >= VOLLEY_TRIAL_PASS;
+        if (volQuestTitleEl) volQuestTitleEl.textContent = passed ? '🎉 入部テスト ごうかく!!' : '🔥 ざんねん！もういちど！';
+        if (volQuestScoreEl) volQuestScoreEl.textContent = `${sc} / ${VOLLEY_TRIAL_TOTAL}点`;
+        if (!volQuestBodyEl) return;
+
+        if (passed) {
+          playVolleySfx('win');
+          const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+          if (fs) {
+            fs.volleyUnlocked = true;
+            if (typeof saveState === 'function') saveState();
+          }
+          volleyCourtGroup.visible = true;
+          volleyLostBallGroup.visible = false;
+          spawnVolleyConfetti(0, 4.5, 0, 32);
+          volQuestBodyEl.innerHTML = `
+            <div class="f25-vq-stage">
+              <div class="f25-vq-avatars">${renderVolleyQuestAvatars('all')}</div>
+              <div style="font-size:24px;font-weight:900;color:#059669;">🏆 ${sc} / ${VOLLEY_TRIAL_TOTAL}点 ごうかく!!</div>
+              <div class="f25-vq-speaker">🐯 トラ・🐼 パンダ・🐘 ゾウ</div>
+              <div class="f25-vq-text">
+                「すげぇな…！ ほんとに実力あるじゃないか！ よし、みんなでこの砂浜にコートを作ったぞ！ これからは いつでも南の砂浜で 2on2ビーチバレーをやろうぜ！！」
+              </div>
+              <div class="f25-vq-actions">
+                <button type="button" class="f25-vq-btn secondary" id="f25-vq-done-beach">🏝️ 砂浜へもどる</button>
+                <button type="button" class="f25-vq-btn primary-go" id="f25-vq-done-play">🏐 そのまま試合へ！</button>
+              </div>
+            </div>
+          `;
+          if ($('f25-vq-done-beach')) $('f25-vq-done-beach').addEventListener('click', () => {
+            closeVolleyQuest();
+            show25DToast('🏐 南の砂浜にビーチバレーコートが完成した！');
+          });
+          if ($('f25-vq-done-play')) $('f25-vq-done-play').addEventListener('click', () => {
+            closeVolleyQuest();
+            openVolleySetup();
+          });
+        } else {
+          playVolleySfx('point_cpu');
+          volQuestBodyEl.innerHTML = `
+            <div class="f25-vq-stage">
+              <div class="f25-vq-avatars">${renderVolleyQuestAvatars('tiger')}</div>
+              <div style="font-size:22px;font-weight:900;color:#dc2626;">💦 ${sc} / ${VOLLEY_TRIAL_TOTAL}点（合格は ${VOLLEY_TRIAL_PASS}点〜）</div>
+              <div class="f25-vq-speaker">🐯 トラ（OH エース）</div>
+              <div class="f25-vq-text">
+                「おしいな！ でも合格は 8点以上だぜ。まだまだ甘い！ もう1回、1問目からやり直して きみの本気を見せてみろ！」
+              </div>
+              <div class="f25-vq-actions">
+                <button type="button" class="f25-vq-btn secondary" id="f25-vq-fail-exit">🏝️ 砂浜へもどる</button>
+                <button type="button" class="f25-vq-btn" id="f25-vq-fail-retry">🔥 1問目からやり直す！</button>
+              </div>
+            </div>
+          `;
+          if ($('f25-vq-fail-exit')) $('f25-vq-fail-exit').addEventListener('click', closeVolleyQuest);
+          if ($('f25-vq-fail-retry')) $('f25-vq-fail-retry').addEventListener('click', () => {
+            initAudio();
+            startVolleyEntranceTrial();
+          });
+        }
+      }
+
+      function openVolleyUnlockQuest() {
+        if (tagGame.active) stopTagGame(false);
+        if (hideGame.active) stopHideGame(false, false);
+        if (fish3D.active) exitFish3DMode();
+        if (player.onBike) setCyclingMode(false, true);
+        volleyQuestState.active = true;
+        volleyQuestState.stage = 'story';
+        volleyQuestState.step = 0;
+        if (volQuestEl) volQuestEl.classList.remove('hidden');
+        renderVolleyQuestStory();
+      }
+
+      if (volQuestEl) {
+        volQuestEl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        volQuestEl.addEventListener('click', (ev) => ev.stopPropagation());
+      }
+
       function openVolleySetup() {
-        if (!window.__farmParentTestMode) return;
+        if (!isVolleyUnlocked()) { openVolleyUnlockQuest(); return; }
         if (tagGame.active) stopTagGame(false);
         if (hideGame.active) stopHideGame(false, false);
         if (fish3D.active) exitFish3DMode();
@@ -41200,6 +41675,13 @@
         if (!volleyGame.active) {
           if (volleyCourtGroup.visible) {
             volleyIdleBall.rotation.y += dtSec * 0.4;
+          }
+          if (volleyLostBallGroup.visible) {
+            volleyLostBall.rotation.y += dtSec * 0.75;
+            volleyLostBall.position.y = 0.44 + Math.abs(Math.sin(nowSec * 2.4)) * 0.14;
+            const lSc = 0.92 + Math.sin(nowSec * 3.2) * 0.14;
+            volleyLostRing.scale.set(lSc, lSc, 1);
+            volleyLostRing.material.opacity = 0.45 + 0.32 * Math.abs(Math.sin(nowSec * 3.2));
           }
           return;
         }
@@ -41952,7 +42434,7 @@
           mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2;
           mmCtx.beginPath(); mmCtx.arc(sx, sy, 4.6, 0, Math.PI*2); mmCtx.fill(); mmCtx.stroke();
         });
-        if (window.__farmParentTestMode && !volleyGame.active) {
+        if (isVolleyUnlocked() && !volleyGame.active) {
           const [vx, vy] = toM(VOLLEY_COURT_X, VOLLEY_COURT_Z);
           mmCtx.fillStyle = '#0284c7'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2.2;
           mmCtx.beginPath(); mmCtx.arc(vx, vy, 5.8, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
@@ -43551,10 +44033,14 @@
             if (nearB) bestTarget = { kind: 'bench', item: nearB };
           }
         }
-        // Check South Beach Volleyball Court (Test Mode Only)
-        if (window.__farmParentTestMode && player.mode === 'walk' && !bestTarget && !tagGame.active && !hideGame.active && !volleyGame.active) {
-          if (Math.hypot(player.x - VOLLEY_COURT_X, player.z - VOLLEY_COURT_Z) < 9.2) {
+        // Check South Beach Volleyball (Before unlock: single lost ball; After unlock: full court!)
+        if (player.mode === 'walk' && !bestTarget && !tagGame.active && !hideGame.active && !volleyGame.active && !volleyQuestState.active) {
+          const vUnlocked = isVolleyUnlocked();
+          const vDist = Math.hypot(player.x - VOLLEY_COURT_X, player.z - VOLLEY_COURT_Z);
+          if (vUnlocked && vDist < 9.2) {
             bestTarget = { kind: 'beach_volley' };
+          } else if (!vUnlocked && vDist < 5.8) {
+            bestTarget = { kind: 'beach_volley_ball' };
           }
         }
         // Check unlocked ranch livestock (Chicken / Cow / Pig) in Pasture!
@@ -43732,6 +44218,8 @@
             btnFarmAct.textContent = getSlideWindButtonText();
           } else if (activeFarmTarget.kind === 'beach_volley') {
             btnFarmAct.textContent = '🏐 ビーチバレーであそぶ！';
+          } else if (activeFarmTarget.kind === 'beach_volley_ball') {
+            btnFarmAct.textContent = '🏐 ボールをひろう！';
           } else {
             const st = activeFarmTarget.item.state;
             if (st === 'weeds') btnFarmAct.textContent = '🧹 Clear Weeds (くさかり)';
