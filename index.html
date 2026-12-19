@@ -39123,6 +39123,156 @@
         Object.values(volleyLineFlashes).forEach((lf) => { lf.t = 0; lf.mesh.visible = false; lf.mesh.material.opacity = 0; });
       }
 
+      // v103: Crisp 3D Action Visuals (Block Twin-Hand Shield, Pancake Floor Cushion, Spike Swing Arc)
+      // Makes nice plays immediately readable while keeping the cute watercolor character sprites untouched!
+      const volleyBlockWall = (() => {
+        const cv = document.createElement('canvas');
+        cv.width = 192; cv.height = 144;
+        const g = cv.getContext('2d');
+        // Glowing arched barrier behind twin raised palms
+        const grad = g.createRadialGradient(96, 86, 12, 96, 78, 86);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
+        grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.72)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+        g.fillStyle = grad;
+        g.beginPath(); g.arc(96, 86, 82, Math.PI, 0); g.lineTo(178, 134); g.lineTo(14, 134); g.closePath(); g.fill();
+        // Crisp arched top rim
+        g.strokeStyle = '#fef08a';
+        g.lineWidth = 6;
+        g.beginPath(); g.arc(96, 88, 72, Math.PI * 1.12, -Math.PI * 0.12); g.stroke();
+        // Twin raised stylized palms (left & right) so "BLOCK HANDS!" reads instantly
+        const drawPalm = (cx, tilt) => {
+          g.save();
+          g.translate(cx, 76);
+          g.rotate(tilt);
+          g.fillStyle = '#fffdf5';
+          g.strokeStyle = '#0369a1';
+          g.lineWidth = 4;
+          // Palm base
+          g.beginPath(); g.arc(0, 14, 18, 0, Math.PI * 2); g.fill(); g.stroke();
+          // 4 raised fingers
+          [-12, -4, 4, 12].forEach((fx, fi) => {
+            const fh = (fi === 1 || fi === 2) ? 28 : 22;
+            g.beginPath();
+            g.moveTo(fx - 3.5, 6); g.lineTo(fx - 3.5, 6 - fh);
+            g.arc(fx, 6 - fh, 3.5, Math.PI, 0);
+            g.lineTo(fx + 3.5, 6); g.closePath();
+            g.fill(); g.stroke();
+          });
+          g.restore();
+        };
+        drawPalm(64, -0.10);
+        drawPalm(128, 0.10);
+        const tex = new THREE.CanvasTexture(cv);
+        tex.encoding = THREE.sRGBEncoding;
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.95, 1.48),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+        );
+        mesh.visible = false;
+        mesh.renderOrder = 11;
+        volleyMatchGroup.add(mesh);
+        return { mesh, actor: null, t: 0, dur: 0.65, hitFlash: false };
+      })();
+
+      const volleyPancakePad = (() => {
+        const cv = document.createElement('canvas');
+        cv.width = 192; cv.height = 192;
+        const g = cv.getContext('2d');
+        const grad = g.createRadialGradient(96, 96, 12, 96, 96, 90);
+        grad.addColorStop(0, 'rgba(255, 250, 210, 0.96)');
+        grad.addColorStop(0.55, 'rgba(251, 191, 36, 0.72)');
+        grad.addColorStop(1, 'rgba(251, 191, 36, 0.0)');
+        g.fillStyle = grad;
+        g.beginPath(); g.arc(96, 96, 90, 0, Math.PI * 2); g.fill();
+        // Crisp double glowing ring + stylized flat palm silhouette on the sand!
+        g.strokeStyle = '#fffdf5';
+        g.lineWidth = 7;
+        g.beginPath(); g.arc(96, 96, 68, 0, Math.PI * 2); g.stroke();
+        g.fillStyle = '#fffdf5';
+        g.strokeStyle = '#b45309';
+        g.lineWidth = 4;
+        g.beginPath(); g.arc(96, 108, 22, 0, Math.PI * 2); g.fill(); g.stroke();
+        [-16, -6, 6, 16].forEach((fx, fi) => {
+          const fh = (fi === 1 || fi === 2) ? 34 : 26;
+          g.beginPath();
+          g.moveTo(96 + fx - 4.5, 96); g.lineTo(96 + fx - 4.5, 96 - fh);
+          g.arc(96 + fx, 96 - fh, 4.5, Math.PI, 0);
+          g.lineTo(96 + fx + 4.5, 96); g.closePath();
+          g.fill(); g.stroke();
+        });
+        const tex = new THREE.CanvasTexture(cv);
+        tex.encoding = THREE.sRGBEncoding;
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.05, 2.05),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+        );
+        mesh.rotation.x = -Math.PI / 2;
+        mesh.position.y = 0.095;
+        mesh.visible = false;
+        mesh.renderOrder = 11;
+        volleyMatchGroup.add(mesh);
+        return { mesh, t: 0, dur: 1.05 };
+      })();
+
+      const volleySwingArc = (() => {
+        const cv = document.createElement('canvas');
+        cv.width = 192; cv.height = 192;
+        const g = cv.getContext('2d');
+        // Bold crescent arm-swing motion slash!
+        g.beginPath();
+        g.arc(92, 96, 76, -Math.PI * 0.65, Math.PI * 0.38, false);
+        g.arc(76, 96, 56, Math.PI * 0.35, -Math.PI * 0.62, true);
+        g.closePath();
+        const grad = g.createLinearGradient(92, 20, 140, 170);
+        grad.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        grad.addColorStop(0.55, 'rgba(255, 213, 0, 0.90)');
+        grad.addColorStop(1, 'rgba(255, 42, 109, 0.05)');
+        g.fillStyle = grad;
+        g.fill();
+        g.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        g.lineWidth = 4;
+        g.stroke();
+        const tex = new THREE.CanvasTexture(cv);
+        tex.encoding = THREE.sRGBEncoding;
+        const mesh = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.35, 2.35),
+          new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })
+        );
+        mesh.visible = false;
+        mesh.renderOrder = 12;
+        volleyMatchGroup.add(mesh);
+        return { mesh, t: 0, dur: 0.32, facing: 1 };
+      })();
+
+      function triggerVolleyBlockWall(actor, hitFlash = false) {
+        if (!actor) return;
+        volleyBlockWall.actor = actor;
+        volleyBlockWall.t = hitFlash ? 0.90 : 0.72;
+        volleyBlockWall.dur = volleyBlockWall.t;
+        volleyBlockWall.hitFlash = Boolean(hitFlash);
+        volleyBlockWall.mesh.visible = true;
+      }
+      function triggerVolleyPancakePad(lx, lz, dur = 1.25) {
+        volleyPancakePad.mesh.position.set(lx, 0.095, lz);
+        volleyPancakePad.t = dur;
+        volleyPancakePad.dur = dur;
+        volleyPancakePad.mesh.visible = true;
+      }
+      function triggerVolleySwingArc(lx, ly, lz, facing = 1, isRainbow = false) {
+        volleySwingArc.mesh.position.set(lx + facing * 0.35, ly, lz + 0.15);
+        volleySwingArc.facing = facing;
+        volleySwingArc.t = 0.34;
+        volleySwingArc.dur = 0.34;
+        volleySwingArc.mesh.material.color.setHex(isRainbow ? 0xff7a00 : 0xffffff);
+        volleySwingArc.mesh.visible = true;
+      }
+      function clearVolleyActionFx() {
+        volleyBlockWall.t = 0; volleyBlockWall.actor = null; volleyBlockWall.mesh.visible = false;
+        volleyPancakePad.t = 0; volleyPancakePad.mesh.visible = false;
+        volleySwingArc.t = 0; volleySwingArc.mesh.visible = false;
+      }
+
       function triggerVolleyImpactRing(lx, lz, colorHex = 0xfef08a) {
         volleyImpactRing.position.set(lx, 0.07, lz);
         volleyImpactRing.material.color.setHex(colorHex);
@@ -39353,6 +39503,8 @@
         a.digT = 0;
         a.slumpT = 0;
         spawnVolleyBurst(a.x, 0.08, a.z, 0xf3d8a3, type === 'block' ? 6 : 8, 0.065);
+        if (type === 'block') triggerVolleyBlockWall(a, false);
+        else if (type === 'spike') triggerVolleySwingArc(a.x, 2.55, a.z, a.facing, h >= 2.2);
       }
       function triggerVolleySet(a) {
         if (!a) return;
@@ -39589,18 +39741,18 @@
         }
       }
 
-      const VOLLEY_CHALLENGE_MAX = 2;
+      const VOLLEY_CHALLENGE_MAX = 3;
       function triggerVolleySlowMo(durSec = 0.85, scale = 0.30, zoom = 0.65) {
         volleyGame.slowMoT = Math.max(volleyGame.slowMoT || 0, durSec);
         volleyGame.slowMoScale = Math.min(volleyGame.slowMoScale || 1.0, scale);
         if (zoom > 0) volleyGame.zoomPunchT = Math.max(volleyGame.zoomPunchT || 0, zoom);
       }
 
-      // v98: Dramatic TV Video Challenge Close-Up (1-2 times per match!)
-      function canTriggerVolleyChallenge(baseProb = 0.55) {
+      // v98+v103: Dramatic TV Video Challenge Close-Up (2-3 times per match!)
+      function canTriggerVolleyChallenge(baseProb = 0.72) {
         if ((volleyGame.challengeCount || 0) >= VOLLEY_CHALLENGE_MAX) return false;
-        const p = (volleyGame.challengeCount === 0) ? baseProb : (baseProb * 0.72);
-        return Math.random() < p;
+        const mult = (volleyGame.challengeCount === 0) ? 1.0 : (volleyGame.challengeCount === 1 ? 0.85 : 0.65);
+        return Math.random() < (baseProb * mult);
       }
       function hideVolleyJudge() {
         if (volJudgeTimer) { clearTimeout(volJudgeTimer); volJudgeTimer = null; }
@@ -39648,6 +39800,7 @@
         volleyGame.camFocus = null;
         hideVolleyJudge();
         clearVolleyLineFlashes();
+        clearVolleyActionFx();
         volleyGame.zoomPunchT = 0;
         volleyGame.shakeT = 0;
         if (volleyGame.calloutTimer) { clearTimeout(volleyGame.calloutTimer); volleyGame.calloutTimer = null; }
@@ -39930,6 +40083,7 @@
         volleyGame.slowMoScale = 1.0;
         hideVolleyJudge();
         clearVolleyLineFlashes();
+        clearVolleyActionFx();
         volleyGame.rally = 0;
         volleyGame.nextSpikeBackAttack = false;
         resetVolleyFormation();
@@ -40128,7 +40282,7 @@
             };
             const isCloseLineShot = (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
             if (isCloseLineShot) triggerVolleyLineFlash(lx, lz, false, 1.85);
-            if (isCloseLineShot && canTriggerVolleyChallenge(0.56)) {
+            if (isCloseLineShot && canTriggerVolleyChallenge(0.74)) {
               runVolleyChallenge({
                 kind: 'line',
                 lx, ly: 0.38, lz,
@@ -40301,16 +40455,22 @@
           volleyGame.activeSpikerKey = isYouRec ? 'you' : 'partner';
 
           const isOutOfCourt = Math.abs(receiver.z) > VOLLEY_HALF_D + 0.1 || receiver.x < -VOLLEY_HALF_W - 0.1;
+          let deferPancakeSet = false;
           if (isClutch) {
             volleyGame.stats.pancakes++;
             receiver.diveT = 1.25; receiver.diveDir = 1;
             receiver.slideVX = 0.055; receiver.slideVZ = (receiver.z > 0 ? -0.02 : 0.02);
             receiver.sandTrailT = 0.42;
+            triggerVolleyPancakePad(volleyGame.ball.x, volleyGame.ball.z, 1.85);
             playVolleySfx('pancake');
             triggerVolleyJuice({ hitStop: 0.08, shake: 0.72, zoom: 0.75, flash: true, speedlines: true, rainbow: true, speedDur: 560 });
-            spawnVolleyBurst(receiver.x, 0.12, receiver.z, 0xf3d8a3, 16, 0.13);
+            spawnVolleyBurst(receiver.x, 0.12, receiver.z, 0xf3d8a3, 18, 0.14);
             spawnVolleyStarBurst(receiver.x, 0.65, receiver.z, VOLLEY_RAINBOW, 22, 0.17);
-            showVolleyCallout('🥞 PANCAKE SAVE!!', '地面スレスレのスライディングレシーブ！', 1150);
+            if (canTriggerVolleyChallenge(0.68)) {
+              deferPancakeSet = true;
+            } else {
+              showVolleyCallout('🥞 PANCAKE SAVE!!', '地面スレスレのスライディングレシーブ！', 1150);
+            }
           } else if (isOutOfCourt) {
             volleyGame.stats.outCovers++;
             receiver.diveT = 0.9; receiver.diveDir = 1;
@@ -40341,7 +40501,7 @@
           // CPU immediately shifts to real 1-blocker + 1-back-defender formation!
           shiftCpuBlockFormation(atkZ);
 
-          launchVolleyBall(setX, 2.75, setZ, isClutch || isOutOfCourt ? 5.5 : 4.9, 0.60, false, () => {
+          const startPassToSetter = () => launchVolleyBall(setX, 2.75, setZ, isClutch || isOutOfCourt ? 5.5 : 4.9, 0.60, false, () => {
             // Panda (Setter S) signature skill: 22% chance to surprise CPU with a 2nd-touch Two-Attack!
             if (isPandaSetter && isYouRec && !isClutch && Math.random() < 0.22) {
               triggerVolleyJump(setter, 'feint', 1.60, 0.45, 0.54);
@@ -40370,6 +40530,23 @@
               presentVolleyQuestion('spike', spkHint, 0.92);
             }, false);
           }, false);
+          if (deferPancakeSet) {
+            volleyGame.ball.y = 0.48;
+            runVolleyChallenge({
+              kind: 'pancake',
+              lx: volleyGame.ball.x, ly: 0.35, lz: volleyGame.ball.z,
+              camOffX: 2.2, camOffY: 1.55, camOffZ: 5.2,
+              scanLabel: '📹 CHALLENGE・パンケーキ判定中...',
+              stampText: '🥞 SAFE!! 地面についてない！',
+              isTouchStyle: false,
+              onVerdict: () => {
+                showVolleyCallout('🥞 PANCAKE SAVE!!', '奇跡の地面スレスレレシーブ！', 1100);
+                startPassToSetter();
+              }
+            });
+          } else {
+            startPassToSetter();
+          }
           return;
         }
 
@@ -40460,7 +40637,7 @@
         if (blocker && Math.random() < diff.blockRate) {
           triggerVolleyJump(blocker, 'block', 2.12, 0, 0.76);
           launchVolleyBall(0.22, 2.85, spiker.tz, 3.3, 0.30, true, () => {
-            if (blocker) blocker.recoilT = 1.0;
+            if (blocker) { blocker.recoilT = 1.0; triggerVolleyBlockWall(blocker, true); }
             playVolleySfx('block');
             volleyGame.netRippleT = 1.25;
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: false, speedDur: 520 });
@@ -40471,7 +40648,7 @@
             if (effectiveFast && rBlk < blockOutProb) {
               // Slow-Mo BLOCK OUT (+ occasional dramatic Block-Touch Challenge Close-Up!)
               volleyGame.stats.blockOuts++;
-              const doBlkChallenge = canTriggerVolleyChallenge(0.65);
+              const doBlkChallenge = canTriggerVolleyChallenge(0.78);
               const outZ = spiker.tz + (spiker.tz >= 0 ? 3.8 : -3.8);
               const sendBlockOut = () => {
                 triggerVolleySlowMo(0.95, 0.30, 0.78);
@@ -40501,7 +40678,7 @@
               volleyGame.stats.suikomis++;
               volleyGame.netRippleT = 1.5;
               const dropZ = Math.max(-2.6, Math.min(2.6, spiker.tz));
-              const doSuikomiChallenge = canTriggerVolleyChallenge(0.65);
+              const doSuikomiChallenge = canTriggerVolleyChallenge(0.78);
               const sendSuikomi = () => {
                 triggerVolleySlowMo(1.05, 0.26, 0.88);
                 launchVolleyBall(0.76, 0.36, dropZ, 3.05, 0.62, false, () => {
@@ -40567,6 +40744,7 @@
           partner.tx = volleyGame.ball.x; partner.tz = volleyGame.ball.z;
           partner.diveT = 1.3; partner.diveDir = 1;
           partner.slideVX = 0.06; partner.sandTrailT = 0.48;
+          triggerVolleyPancakePad(volleyGame.ball.x, volleyGame.ball.z, 1.45);
           playVolleySfx('pancake');
           triggerVolleyJuice({ hitStop: 0.10, shake: 0.85, zoom: 0.85, flash: true, speedlines: true, goldLines: true, speedDur: 550 });
           spawnVolleyBurst(volleyGame.ball.x, 0.15, volleyGame.ball.z, 0xf3d8a3, 16, 0.13);
@@ -40932,6 +41110,36 @@
             if (lf.t <= 0) { lf.mesh.visible = false; lf.mesh.material.opacity = 0; }
           }
         });
+
+        // v103: Animate 3D Action Visuals (Block Hands Wall, Pancake Floor Pad, Spike Swing Arc)
+        if (volleyBlockWall.t > 0 && volleyBlockWall.actor) {
+          volleyBlockWall.t = Math.max(0, volleyBlockWall.t - simDt);
+          const ba = volleyBlockWall.actor;
+          const fade = Math.min(1, volleyBlockWall.t / 0.22);
+          volleyBlockWall.mesh.position.set(ba.x + ba.facing * 0.35, Math.max(2.25, ba.sprite.position.y + 0.92), ba.z);
+          const bSc = volleyBlockWall.hitFlash ? (1.12 + Math.sin(nowSec * 36) * 0.12) : 1.0;
+          volleyBlockWall.mesh.scale.set(bSc, bSc, 1);
+          volleyBlockWall.mesh.material.color.setHex(volleyBlockWall.hitFlash ? 0xfef08a : 0xffffff);
+          volleyBlockWall.mesh.material.opacity = fade * (volleyBlockWall.hitFlash ? 0.96 : 0.86);
+          if (volleyBlockWall.t <= 0) { volleyBlockWall.mesh.visible = false; volleyBlockWall.actor = null; }
+        }
+        if (volleyPancakePad.t > 0) {
+          volleyPancakePad.t = Math.max(0, volleyPancakePad.t - dtSec);
+          const pProg = 1 - volleyPancakePad.t / Math.max(0.01, volleyPancakePad.dur);
+          const pFade = Math.min(1, volleyPancakePad.t / 0.28);
+          const pSc = 0.88 + Math.sin(pProg * Math.PI) * 0.28;
+          volleyPancakePad.mesh.scale.set(pSc, pSc, 1);
+          volleyPancakePad.mesh.material.opacity = pFade * 0.94;
+          if (volleyPancakePad.t <= 0) volleyPancakePad.mesh.visible = false;
+        }
+        if (volleySwingArc.t > 0) {
+          volleySwingArc.t = Math.max(0, volleySwingArc.t - simDt);
+          const sU = 1 - volleySwingArc.t / Math.max(0.01, volleySwingArc.dur);
+          volleySwingArc.mesh.scale.set(volleySwingArc.facing * (0.85 + sU * 0.45), 0.85 + sU * 0.45, 1);
+          volleySwingArc.mesh.rotation.z = -volleySwingArc.facing * (-0.55 + sU * 1.45);
+          volleySwingArc.mesh.material.opacity = Math.sin(sU * Math.PI) * 0.95;
+          if (volleySwingArc.t <= 0) volleySwingArc.mesh.visible = false;
+        }
 
         // Net ripple
         const netMesh = volleyCourtGroup.userData.netMesh;
@@ -43728,15 +43936,15 @@
         } else if (volleyGame.active) {
           const vAspect = renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight);
           const isNarrow = vAspect < 0.92;
-          const bOffX = Math.max(-3.5, Math.min(3.5, volleyGame.ball.x)) * 0.12;
+          const bOffX = Math.max(-4.5, Math.min(4.5, volleyGame.ball.x)) * 0.24;
           targetCamX = VOLLEY_COURT_X + bOffX;
-          targetCamY = VOLLEY_COURT_Y + (isNarrow ? 10.6 : 8.4);
+          targetCamY = VOLLEY_COURT_Y + (isNarrow ? 8.5 : 6.9);
           if (volleyGame.zoomPunchT > 0) volleyGame.zoomPunchT = Math.max(0, volleyGame.zoomPunchT - 0.055 * dtScale);
-          const vZoomPunch = Math.sin(volleyGame.zoomPunchT * Math.PI) * 2.4;
-          targetCamZ = VOLLEY_COURT_Z + (isNarrow ? 24.4 : 18.2) - vZoomPunch;
-          targetLookX = VOLLEY_COURT_X + bOffX * 0.55;
-          targetLookY = VOLLEY_COURT_Y + (isNarrow ? 2.15 : 1.95);
-          targetLookZ = VOLLEY_COURT_Z - 0.3;
+          const vZoomPunch = Math.sin(volleyGame.zoomPunchT * Math.PI) * 2.2;
+          targetCamZ = VOLLEY_COURT_Z + (isNarrow ? 20.2 : 15.2) - vZoomPunch;
+          targetLookX = VOLLEY_COURT_X + bOffX * 0.72;
+          targetLookY = VOLLEY_COURT_Y + (isNarrow ? 1.85 : 1.75);
+          targetLookZ = VOLLEY_COURT_Z - 0.25;
           if (volleyGame.camFocus && volleyGame.camFocus.t > 0) {
             const cf = volleyGame.camFocus;
             const elapsedCf = cf.dur - cf.t;
