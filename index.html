@@ -27459,7 +27459,10 @@
           fs.volleyQuestStep = 0;
           fs.volleyMaterials = [];
           saveState();
-          if (window.Farm25D && typeof window.Farm25D.syncState === 'function') window.Farm25D.syncState();
+          if (window.Farm25D) {
+            if (typeof window.Farm25D.exitVolley === 'function') window.Farm25D.exitVolley();
+            if (typeof window.Farm25D.syncFromState === 'function') window.Farm25D.syncFromState();
+          }
           if (typeof showToast === 'function') showToast('🏐 バレー未解放（砂浜のボールのみ）に戻しました');
         });
       }
@@ -39080,8 +39083,8 @@
         { cat: 'wh', q: 'How many players are on a volleyball court?', a: 'Six per team.', d: ['At the gym.', 'Yes, they are.'] },
         { cat: 'wh', q: 'How much is this yellow T-shirt?', a: "It's ten dollars.", d: ["It's yellow.", 'Three shirts.'] },
         { cat: 'daily', q: 'Here you are.', a: 'Thank you.', d: ['See you later.', "I'm fine."] },
-        { cat: 'daily', q: 'Thank you for your help.', a: "You're welcome.", d: ['Nice to meet you.', 'See you tomorrow.'] },
-        { cat: 'daily', q: "I'm sorry I'm late.", a: "That's all right.", d: ["You're welcome.", 'Good morning.'] },
+        { cat: 'daily', q: 'Thank you for your help.', a: "You're welcome.", d: ['Nice to meet you.', 'On Monday.'] },
+        { cat: 'daily', q: "I'm sorry I'm late.", a: "That's all right.", d: ["You're welcome.", 'In the park.'] },
         { cat: 'daily', q: 'Nice to meet you.', a: 'Nice to meet you, too.', d: ['See you soon.', "I'm eight."] },
         { cat: 'daily', q: 'See you tomorrow!', a: 'See you then.', d: ['Thank you very much.', 'Yes, I am.'] },
         { cat: 'daily', q: 'Have a nice weekend!', a: 'Thanks, you too.', d: ['Yes, I do.', 'On Sunday.'] },
@@ -39095,14 +39098,14 @@
         { cat: 'daily', q: 'Excuse me, is this seat free?', a: 'Yes, go ahead.', d: ['Yes, I have.', 'On the floor.'] },
         { cat: 'daily', q: 'Pass me the salt, please.', a: 'Sure, here it is.', d: ["No, I don't.", 'In the kitchen.'] },
         { cat: 'daily', q: 'I won the race today!', a: 'Congratulations.', d: ['Excuse me.', 'Good night.'] },
-        { cat: 'daily', q: 'Wait a minute, please.', a: 'Okay, take your time.', d: ["You're welcome.", 'Yes, I can.'] },
+        { cat: 'daily', q: 'Wait a minute, please.', a: 'Okay, take your time.', d: ["You're welcome.", 'By bus.'] },
         { cat: 'daily', q: "Don't forget your umbrella.", a: 'Thanks for telling me.', d: ['Yes, it is.', 'In my room.'] },
         { cat: 'daily', q: "It's time for dinner.", a: "I'm coming now.", d: ["At six o'clock.", "It's sunny."] },
         { cat: 'daily', q: 'Good night, Mom.', a: 'Sweet dreams.', d: ['Good afternoon.', 'Nice to meet you.'] },
         { cat: 'daily', q: "I'm home!", a: 'Welcome back.', d: ['See you later.', "You're welcome."] },
         { cat: 'daily', q: 'May I try on this jacket?', a: 'Yes, of course.', d: ["It's ten dollars.", 'Yes, I do.'] },
         { cat: 'daily', q: 'What a cute puppy!', a: 'Thanks, his name is Pochi.', d: ['At the park.', 'Yes, I can.'] },
-        { cat: 'daily', q: 'Bless you!', a: 'Thank you.', d: ['Good luck.', 'Here you are.'] },
+        { cat: 'daily', q: 'Here is a gift for you.', a: 'Thank you very much.', d: ['Good luck.', "At five o'clock."] },
         { cat: 'daily', q: 'Let me carry that heavy bag.', a: "That's very kind of you.", d: ['Yes, I am.', 'Under the chair.'] },
         { cat: 'daily', q: 'Are you ready to order?', a: 'Yes, curry and rice, please.', d: ['At the restaurant.', "No, I don't."] }
       ];
@@ -39157,10 +39160,35 @@
         // Subtle darker sand inner playing court
         g.fillStyle = 'rgba(218, 166, 86, 0.26)';
         g.fillRect(68, 46, 888, 420);
-        // Crisp cream-white boundary lines
-        g.strokeStyle = '#fffdf5';
-        g.lineWidth = 10;
+        // Crisp cream-white sand-drawn boundary lines + Elephant's hand-placed white seashells!
+        g.strokeStyle = 'rgba(255, 253, 245, 0.92)';
+        g.lineWidth = 8;
         g.strokeRect(68, 46, 888, 420);
+        const drawShell = (sx, sy, rot) => {
+          g.save();
+          g.translate(sx, sy);
+          g.rotate(rot);
+          g.fillStyle = 'rgba(130, 92, 42, 0.25)';
+          g.beginPath(); g.ellipse(2, 3, 10, 7.5, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#fffdf9';
+          g.strokeStyle = '#cbd5e1';
+          g.lineWidth = 1.6;
+          g.beginPath(); g.ellipse(0, 0, 9.5, 7.2, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+          g.strokeStyle = 'rgba(148, 163, 184, 0.55)';
+          g.lineWidth = 1.1;
+          for (let r = -2; r <= 2; r++) {
+            g.beginPath(); g.moveTo(0, 5); g.lineTo(r * 3.2, -5.5); g.stroke();
+          }
+          g.restore();
+        };
+        for (let sx = 68; sx <= 956; sx += 37) {
+          drawShell(sx, 46, ((sx * 7) % 10 - 5) * 0.04);
+          drawShell(sx, 466, ((sx * 11) % 10 - 5) * 0.04);
+        }
+        for (let sy = 84; sy <= 428; sy += 38) {
+          drawShell(68, sy, Math.PI * 0.5 + (((sy * 5) % 10 - 5) * 0.04));
+          drawShell(956, sy, -Math.PI * 0.5 + (((sy * 9) % 10 - 5) * 0.04));
+        }
         // Center line under net
         g.lineWidth = 8;
         g.beginPath(); g.moveTo(512, 46); g.lineTo(512, 466); g.stroke();
@@ -39183,22 +39211,37 @@
         courtMesh.position.y = 0.03;
         volleyCourtGroup.add(courtMesh);
 
-        // Wooden net posts (North solid, South camera-side subtly translucent so center net action stays clear!)
-        const postMat = new THREE.MeshLambertMaterial({ color: 0x8b5a2b });
-        const postMatFront = new THREE.MeshLambertMaterial({ color: 0x8b5a2b, transparent: true, opacity: 0.32, depthWrite: false });
-        const capMat  = new THREE.MeshLambertMaterial({ color: 0xd97706 });
-        const capMatFront = new THREE.MeshLambertMaterial({ color: 0xd97706, transparent: true, opacity: 0.32, depthWrite: false });
+        // Handmade natural tree-branch net posts (North solid, South camera-side subtly translucent so center net action stays clear!)
+        const postMat = new THREE.MeshLambertMaterial({ color: 0x7c4d25 });
+        const postMatFront = new THREE.MeshLambertMaterial({ color: 0x7c4d25, transparent: true, opacity: 0.34, depthWrite: false });
+        const vineTieMat = new THREE.MeshLambertMaterial({ color: 0x2e8b44 });
+        const vineTieMatFront = new THREE.MeshLambertMaterial({ color: 0x2e8b44, transparent: true, opacity: 0.36, depthWrite: false });
         [-VOLLEY_HALF_D - 0.45, VOLLEY_HALF_D + 0.45].forEach((pz) => {
           const isFront = pz > 0;
+          const pMat = isFront ? postMatFront : postMat;
+          const vMat = isFront ? vineTieMatFront : vineTieMat;
           const post = new THREE.Mesh(
-            new THREE.CylinderGeometry(isFront ? 0.08 : 0.11, isFront ? 0.09 : 0.13, 3.0, 10),
-            isFront ? postMatFront : postMat
+            new THREE.CylinderGeometry(isFront ? 0.085 : 0.115, isFront ? 0.11 : 0.15, 2.95, 9),
+            pMat
           );
-          post.position.set(0, 1.5, pz);
+          post.position.set(0, 1.47, pz);
           volleyCourtGroup.add(post);
-          const cap = new THREE.Mesh(new THREE.SphereGeometry(isFront ? 0.11 : 0.15, 8, 8), isFront ? capMatFront : capMat);
-          cap.position.set(0, 3.02, pz);
-          volleyCourtGroup.add(cap);
+          // Natural Y-fork twigs at top of the forest branch pole
+          const forkL = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.075, 0.62, 7), pMat);
+          forkL.position.set(-0.14, 3.06, pz);
+          forkL.rotation.z = 0.46;
+          volleyCourtGroup.add(forkL);
+          const forkR = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.07, 0.56, 7), pMat);
+          forkR.position.set(0.13, 3.04, pz);
+          forkR.rotation.z = -0.44;
+          volleyCourtGroup.add(forkR);
+          // Green vine lashings tying the handmade net to the branch poles
+          [2.64, 1.38].forEach((ty) => {
+            const tie = new THREE.Mesh(new THREE.TorusGeometry(isFront ? 0.115 : 0.145, 0.036, 7, 14), vMat);
+            tie.rotation.x = Math.PI / 2;
+            tie.position.set(0, ty, pz);
+            volleyCourtGroup.add(tie);
+          });
           // Red-white striped antenna
           for (let s = 0; s < 5; s++) {
             const ant = new THREE.Mesh(
@@ -39210,21 +39253,48 @@
           }
         });
 
-        // Woven translucent white volleyball net
+        // Panda's hand-woven green vine volleyball net (with organic woven mesh & tiny leaf accents!)
         const ncv = document.createElement('canvas');
         ncv.width = 512; ncv.height = 128;
         const ng = ncv.getContext('2d');
         ng.clearRect(0, 0, 512, 128);
-        ng.fillStyle = 'rgba(255, 253, 245, 0.16)';
-        ng.fillRect(0, 12, 512, 106);
-        ng.strokeStyle = 'rgba(255, 255, 255, 0.78)';
-        ng.lineWidth = 2.5;
-        for (let x = 0; x <= 512; x += 16) { ng.beginPath(); ng.moveTo(x, 12); ng.lineTo(x, 118); ng.stroke(); }
-        for (let y = 12; y <= 118; y += 15) { ng.beginPath(); ng.moveTo(0, y); ng.lineTo(512, y); ng.stroke(); }
-        // Top & bottom crisp white tape
-        ng.fillStyle = '#ffffff';
-        ng.fillRect(0, 4, 512, 14);
-        ng.fillRect(0, 114, 512, 10);
+        ng.fillStyle = 'rgba(74, 175, 80, 0.12)';
+        ng.fillRect(0, 14, 512, 102);
+        // Hand-woven green vine vertical & horizontal strands
+        ng.strokeStyle = 'rgba(56, 142, 60, 0.85)';
+        ng.lineWidth = 3.0;
+        for (let x = 0; x <= 512; x += 18) {
+          ng.beginPath();
+          ng.moveTo(x, 12);
+          ng.quadraticCurveTo(x + ((x % 36 === 0) ? 2.5 : -2.5), 65, x, 118);
+          ng.stroke();
+        }
+        for (let y = 16; y <= 114; y += 16) {
+          ng.beginPath();
+          ng.moveTo(0, y);
+          for (let x = 32; x <= 512; x += 32) {
+            ng.lineTo(x, y + ((x / 32) % 2 === 0 ? 1.5 : -1.5));
+          }
+          ng.stroke();
+        }
+        // Thick braided vine top & bottom ropes
+        ng.fillStyle = '#3b7a3e';
+        ng.fillRect(0, 5, 512, 13);
+        ng.fillRect(0, 113, 512, 10);
+        ng.fillStyle = '#6ec06b';
+        ng.fillRect(0, 7, 512, 4);
+        ng.fillRect(0, 115, 512, 3);
+        // Cute little green leaves sprouting along the vine net
+        for (let lx = 26; lx < 500; lx += 54) {
+          ng.save();
+          ng.translate(lx, 12 + (lx % 3) * 4);
+          ng.rotate((lx % 2 === 0) ? 0.45 : -0.45);
+          ng.fillStyle = '#4ade80';
+          ng.strokeStyle = '#166534';
+          ng.lineWidth = 1.4;
+          ng.beginPath(); ng.ellipse(0, 0, 9, 4.5, 0, 0, Math.PI * 2); ng.fill(); ng.stroke();
+          ng.restore();
+        }
         const netTex = new THREE.CanvasTexture(ncv);
         netTex.encoding = THREE.sRGBEncoding;
         const netMesh = new THREE.Mesh(
@@ -39316,7 +39386,7 @@
       volleyLostBallGroup.add(volleyLostRing);
       scene.add(volleyLostBallGroup);
 
-      // v114: 3 Natural Handmade Court-Building Materials scattered across Cloud Island (visible during volleyQuestStep === 1)
+      // v119: 3 Natural Handmade Court-Building Materials (no minimap hints; open spots + tall light beam for visibility)
       const VOLLEY_MAT_DEFS = [
         {
           id: 'pole',
@@ -39325,7 +39395,7 @@
           actionText: '🪵 太い木のえだをひろう！',
           areaHint: '西のふかい森のひろば',
           owner: '🐯 トラ',
-          x: -39.5, z: -13.5,
+          x: -41.5, z: -15.0,
           color: 0x92400e, glow: 0xf59e0b
         },
         {
@@ -39333,9 +39403,9 @@
           icon: '🌿',
           name: 'じょうぶなツタ',
           actionText: '🌿 じょうぶなツタをとる！',
-          areaHint: '東のそよ風ふうしゃの近く',
+          areaHint: '北の山の頂上',
           owner: '🐼 パンダ',
-          x: 45.5, z: 5.5,
+          x: pkX + 4.2, z: pkZ + 1.8,
           color: 0x22c55e, glow: 0x4ade80
         },
         {
@@ -39394,11 +39464,17 @@
         ring.position.y = 0.09;
         grp.add(ring);
         const beacon = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.30, 0),
-          new THREE.MeshLambertMaterial({ color: def.glow, emissive: def.glow, emissiveIntensity: 0.65 })
+          new THREE.OctahedronGeometry(0.34, 0),
+          new THREE.MeshLambertMaterial({ color: def.glow, emissive: def.glow, emissiveIntensity: 0.75 })
         );
-        beacon.position.y = 1.65;
+        beacon.position.y = 1.85;
         grp.add(beacon);
+        const beam = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.22, 0.58, 6.8, 12, 1, true),
+          new THREE.MeshBasicMaterial({ color: def.glow, transparent: true, opacity: 0.24, side: THREE.DoubleSide, depthWrite: false })
+        );
+        beam.position.y = 3.45;
+        grp.add(beam);
         grp.visible = false;
         scene.add(grp);
         return { def, group: grp, itemMesh, ring, beacon };
@@ -41597,7 +41673,7 @@
         {
           speaker: '🐯 トラ・🐼 パンダ・🐘 ゾウ',
           avatars: 'all',
-          text: '🪵 太い木のえだ（西の森のひろば）→ 柱にするぜ！<br>🌿 じょうぶなツタ（東のふうしゃ付近）→ ぼくがネットに編むよ！<br>🐚 白い貝がら（南のさんばし手前）→ 並べてラインにするよぉ。<br>ミニマップの ⭐マーク をたよりに、3つ集めて砂浜へ戻ってきてね！'
+          text: '🪵 太い木のえだ（🌲 西のふかい森のひろば）→ 柱にするぜ！<br>🌿 じょうぶなツタ（🚩 北の山の頂上）→ ぼくがネットに編むよ！<br>🐚 白い貝がら（🏖️ 南の釣りさんばしの手前）→ 並べてラインにするよぉ。<br>3つぜんぶ見つけたら、南の砂浜へ戻ってきてね！'
         }
       ];
 
@@ -41605,7 +41681,7 @@
         const rem = VOLLEY_MAT_DEFS.length - collectedCount;
         const tail = rem <= 0
           ? 'ついに 3つ全部そろったぞ！！ 南の砂浜へ戻って みんなでコートを手作りしよう！！'
-          : `あと ${rem}つ！ ミニマップの ⭐マーク をたよりに 島のあちこちを探そう！`;
+          : `あと ${rem}つ！ 砂浜のみんなに聞いた場所をたよりに探そう！`;
         if (matId === 'pole') {
           return [
             {
@@ -41633,9 +41709,9 @@
         if (matId === 'net') {
           return [
             {
-              speaker: '🌬️ 東のそよ風ふうしゃ',
+              speaker: '🚩 北の山の頂上',
               avatars: 'ball',
-              text: '風の丘のそばで、ぎゅっと引っ張っても切れない「じょうぶなツタ」を たっぷり見つけた！'
+              text: '北の山のてっぺんで、ぎゅっと引っ張っても切れない「じょうぶなツタ」を たっぷり見つけた！'
             },
             {
               speaker: '🐼 パンダ（セッター）',
@@ -41692,43 +41768,43 @@
         {
           speaker: '🐯 トラ（エース）',
           avatars: 'tiger',
-          sceneImg: './assets/images/volley_build_poles.jpg',
+          sceneImg: './assets/volley_build_poles.jpg',
           text: 'よし、柱はオレにまかせろ！ 拾ってきてくれた太い枝を……どりゃあぁぁ！！ 砂に深くぶっ刺して、足でドンッと固めるぜ！！'
         },
         {
           speaker: '🐼 パンダ（セッター）',
           avatars: 'panda',
-          sceneImg: './assets/images/volley_build_poles.jpg',
+          sceneImg: './assets/volley_build_poles.jpg',
           text: 'おぉ〜、トラくんすごい力〜！ ……あれれ？ でも右の枝だけ、ちょっとナナメに傾いてるよぉ？'
         },
         {
           speaker: '🐯 トラ（エース）',
           avatars: 'tiger',
-          sceneImg: './assets/images/volley_build_poles.jpg',
+          sceneImg: './assets/volley_build_poles.jpg',
           text: 'うっ……細けぇこと気にすんな！ おい、きみも一緒に押してくれ！ せーの、グイッ……よし！ これでド真ん中まっすぐだぜ！'
         },
         {
           speaker: '🐼 パンダ（セッター）',
           avatars: 'panda',
-          sceneImg: './assets/images/volley_build_net_lines.jpg',
+          sceneImg: './assets/volley_build_net_lines.jpg',
           text: 'つぎはぼくの出番だね！ ツタをキュッキュッと編んで、枝に結んで……あわっ、ぼくの足までからまっちゃった〜！ えへへ、ほどけたよ！ はい、手作りネットの完成〜！'
         },
         {
           speaker: '🐯 トラ（エース）',
           avatars: 'tiger',
-          sceneImg: './assets/images/volley_build_net_lines.jpg',
+          sceneImg: './assets/volley_build_net_lines.jpg',
           text: '（ポンッ！）おおっ、ボールをぶつけても ビクともしねぇ！ いつもおとぼけのくせに、やるじゃねぇかパンダ！'
         },
         {
           speaker: '🐘 ゾウ（リベロ）',
           avatars: 'elephant',
-          sceneImg: './assets/images/volley_build_net_lines.jpg',
+          sceneImg: './assets/volley_build_net_lines.jpg',
           text: 'さいごは ぼくにおまかせ〜。流木の棒で砂にまっすぐ線をひいて、白い貝がらをコツコツ並べていくよぉ……。うん、これでコートのラインもばっちりだねぇ〜！'
         },
         {
           speaker: '🐯 トラ・🐼 パンダ・🐘 ゾウ',
           avatars: 'all',
-          sceneImg: './assets/images/volley_build_complete.jpg',
+          sceneImg: './assets/volley_build_complete.jpg',
           text: '🎉 4人の手作りビーチバレーコートが完成した！！<br>🐯「いくぞオラァ！」 🐼「えいえいおーっ！」 🐘「おー、だよぉ〜！」<br>これからは いつでも南の砂浜で 2on2の試合ができるよ！'
         }
       ];
@@ -41784,7 +41860,7 @@
           ? `<button type="button" class="f25-vq-btn secondary" id="f25-vq-close">あとにする</button>`
           : '';
         const visualHtml = sc.sceneImg
-          ? `<img class="f25-vq-scene-img" src="${sc.sceneImg}" alt="${sc.speaker}">`
+          ? `<img class="f25-vq-scene-img" src="${sc.sceneImg}" alt="${sc.speaker}" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src=this.src.replace('/assets/','/assets/images/');}">`
           : `<div class="f25-vq-avatars">${renderVolleyQuestAvatars(sc.avatars)}</div>`;
         volQuestBodyEl.innerHTML = `
           <div class="f25-vq-stage">
@@ -41832,7 +41908,7 @@
             <div class="f25-vq-avatars" style="min-height:74px;">${renderVolleyQuestAvatars('all')}</div>
             <div class="f25-vq-speaker">🐘 ゾウ・🐼 パンダ・🐯 トラ</div>
             <div class="f25-vq-text" style="min-height:auto;padding:10px 12px;">
-              「あと ${rem.length}つだよ〜！ こっちも砂浜をならしながら待ってるからね！ ミニマップの ⭐マーク を目印に、島のあちこちを探してきてね！」
+              「あと ${rem.length}つだよ〜！ こっちも砂浜をならしながら待ってるからね！ 下のスポット名をたよりに探してきてね！」
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;width:100%;">${rowsHtml}</div>
             <div class="f25-vq-actions">
@@ -41998,7 +42074,7 @@
             '🏝️ 材料を3つ探しにいく！',
             () => {
               closeVolleyQuest();
-              show25DToast('🪵 島の3か所でコート材料を集めよう！（ミニマップの⭐が目印）');
+              show25DToast('🪵 島の3か所（西の森・北の山頂・南のさんばし手前）で材料を集めよう！');
             },
             false
           );
@@ -42110,7 +42186,7 @@
                 closeVolleyQuest();
                 openVolleySetup();
               },
-              true
+              false
             );
           } else {
             renderVolleyMaterialsStatusModal();
@@ -43008,23 +43084,6 @@
           mmCtx.beginPath(); mmCtx.arc(vx, vy, 5.8, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
           mmCtx.font = 'bold 10px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
           mmCtx.fillText('🏐', vx, vy + 0.5);
-        } else if (getVolleyQuestStep() === 1 && !volleyGame.active) {
-          const haveM = getVolleyMaterials();
-          volleyMatNodes.forEach((n) => {
-            if (!n.group.visible) return;
-            const [mx, my] = toM(n.def.x, n.def.z);
-            mmCtx.fillStyle = '#f59e0b'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2;
-            mmCtx.beginPath(); mmCtx.arc(mx, my, 5.4, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
-            mmCtx.font = 'bold 9px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
-            mmCtx.fillText('⭐', mx, my + 0.5);
-          });
-          if (haveM.length >= VOLLEY_MAT_DEFS.length) {
-            const [vx, vy] = toM(VOLLEY_COURT_X, VOLLEY_COURT_Z);
-            mmCtx.fillStyle = '#10b981'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 2.2;
-            mmCtx.beginPath(); mmCtx.arc(vx, vy, 6.2, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
-            mmCtx.font = 'bold 10px sans-serif'; mmCtx.textAlign = 'center'; mmCtx.textBaseline = 'middle';
-            mmCtx.fillText('🏐', vx, vy + 0.5);
-          }
         }
         if (hideGame.active) {
           const [hcx, hcy] = toM(hideGame.cx, hideGame.cz);
@@ -45648,6 +45707,7 @@
           if (hideGame.active) stopHideGame(false, false);
           if (fish3D.active) exitFish3DMode();
           if (volleyGame.active) exitVolleyGame();
+          if (volleyQuestState.active) closeVolleyQuest();
           clearHidePopBubbles();
           if (tagResultEl) { tagResultEl.classList.add('hidden'); tagResultEl.classList.remove('flex'); }
           if (tagBannerEl) tagBannerEl.classList.add('hidden');
@@ -45677,6 +45737,7 @@
         },
         exitVolley() {
           if (volleyGame.active) exitVolleyGame();
+          if (volleyQuestState.active) closeVolleyQuest();
         },
         getWatercolorAsset(k) {
           return (ART && ART[k]) || '';
