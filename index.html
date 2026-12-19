@@ -10220,6 +10220,9 @@
           volleyUnlocked: false,
           volleyQuestStep: 0,
           volleyMaterials: [],
+          slideBestDist: 0,
+          slideTop5: [],
+          slideQuizMissed: [],
           unlockedZones: [],
           foundSecrets25d: { date: '', ids: [], clovers: 0 },
           discoveredSpots25d: [],
@@ -10488,7 +10491,24 @@
                 playedDate: typeof raw.monsterHideSeek25d.playedDate === 'string' ? raw.monsterHideSeek25d.playedDate : '',
                 storySeen: Boolean(raw.monsterHideSeek25d.storySeen)
               }
-            : { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '', storySeen: false }
+            : { clears: 0, bestScore: 0, easyClears: 0, normalClears: 0, hardClears: 0, playedDate: '', storySeen: false },
+          slideBestDist: (typeof raw.slideBestDist === 'number' && Number.isFinite(raw.slideBestDist) && raw.slideBestDist > 0)
+            ? Math.round(raw.slideBestDist * 10) / 10
+            : ((Array.isArray(raw.slideTop5) && typeof raw.slideTop5[0] === 'number' && Number.isFinite(raw.slideTop5[0]) && raw.slideTop5[0] > 0)
+                ? Math.round(raw.slideTop5[0] * 10) / 10
+                : 0),
+          slideTop5: Array.isArray(raw.slideTop5)
+            ? raw.slideTop5
+                .filter((n) => typeof n === 'number' && Number.isFinite(n) && n > 0)
+                .map((n) => Math.round(n * 10) / 10)
+                .sort((a, b) => b - a)
+                .slice(0, 5)
+            : ((typeof raw.slideBestDist === 'number' && Number.isFinite(raw.slideBestDist) && raw.slideBestDist > 0)
+                ? [Math.round(raw.slideBestDist * 10) / 10]
+                : []),
+          slideQuizMissed: Array.isArray(raw.slideQuizMissed)
+            ? [...new Set(raw.slideQuizMissed.filter((id) => typeof id === 'string' && id))].slice(-12)
+            : []
         };
       }
 
@@ -21336,18 +21356,25 @@
         } catch (_) {}
       };
 
+      window.__farmMiniGameBgmLock = new Set();
+      window.setFarmBgmMinigamePause = function setFarmBgmMinigamePause(key, active) {
+        if (!window.__farmMiniGameBgmLock) window.__farmMiniGameBgmLock = new Set();
+        if (active) {
+          window.__farmMiniGameBgmLock.add(String(key || 'mini'));
+          stopFarmBgm();
+        } else {
+          window.__farmMiniGameBgmLock.delete(String(key || 'mini'));
+          const modal = $('modal-world-farm');
+          const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+          if (window.__farmMiniGameBgmLock.size === 0 && modal && !modal.classList.contains('hidden') && !(fs && fs.bgmMuted)) {
+            startFarmBgm();
+          }
+        }
+      };
       window.setFarmBgmVolleyDuck = function setFarmBgmVolleyDuck(on) {
         try {
           farmBgmEngine.volleyDucked = Boolean(on);
-          if (farmBgmEngine.mp3Audio) {
-            farmBgmEngine.mp3Audio.volume = on
-              ? Math.min(0.05, (farmBgmEngine.mp3BaseVol || 0.22) * 0.22)
-              : (farmBgmEngine.mp3BaseVol || 0.22);
-          }
-          if (farmBgmEngine.masterGain && audioCtx) {
-            const now = audioCtx.currentTime;
-            farmBgmEngine.masterGain.gain.setTargetAtTime(on ? 0.03 : 0.14, now, 0.08);
-          }
+          window.setFarmBgmMinigamePause('volley', Boolean(on));
         } catch (_) {}
       };
 
@@ -21356,6 +21383,10 @@
         if (!modal || modal.classList.contains('hidden')) return;
         const fs = typeof getFarmState === 'function' ? getFarmState() : null;
         updateFarmBgmButtonUI();
+        if (window.__farmMiniGameBgmLock && window.__farmMiniGameBgmLock.size > 0) {
+          stopFarmBgm();
+          return;
+        }
         if (fs && fs.bgmMuted) {
           stopFarmBgm();
           return;
@@ -28811,6 +28842,7 @@
         if (strollGameTimer) { clearTimeout(strollGameTimer); strollGameTimer = null; }
         if (strollSlingRaf) { cancelAnimationFrame(strollSlingRaf); strollSlingRaf = null; }
         strollGameState = null;
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('stroll', false);
         if ($('modal-farm-stroll-game')) $('modal-farm-stroll-game').classList.add('hidden');
         if ($('stroll-guide-overlay')) $('stroll-guide-overlay').classList.add('hidden');
         if (window.Farm25D && activeFarmTab === 'field' && !$('modal-world-farm').classList.contains('hidden')) {
@@ -28995,6 +29027,7 @@
       }
 
       function openFarmStrollMiniGame(opts) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('stroll', true);
         const modal = $('modal-farm-stroll-game');
         const canvas = $('stroll-sling-canvas');
         const clearOv = $('stroll-game-clear-overlay');
@@ -32469,6 +32502,7 @@
       }
 
       function enterFish3DMode(warpToPier) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('fish', true);
         if (tagGame.active) stopTagGame(false);
         if (hideGame.active) stopHideGame(false, false);
         if (player.onBike && typeof setCyclingMode === 'function') setCyclingMode(false, true);
@@ -32502,6 +32536,7 @@
       }
 
       function exitFish3DMode() {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('fish', false);
         releaseTargetShadow(false);
         fish3D.active = false;
         fish3D.phase = 'ready';
@@ -33831,6 +33866,7 @@
       }
 
       function abortMountainSlide(resetToLanding = false) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('slide', false);
         stopSlideWindAudio();
         if (slideSpeedLinesEl) slideSpeedLinesEl.classList.remove('active', 'is-tailwind', 'is-headwind');
         const _jhReset = document.getElementById('f25-slide-jump-hud');
@@ -38237,6 +38273,7 @@
       }
 
       function stopTagGame(finishedNormally) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('tag', false);
         if (tagEndVoiceTimer) { clearTimeout(tagEndVoiceTimer); tagEndVoiceTimer = null; }
         if (!tagGame.active) return;
         const endedAsRunner = tagGame.phase === 'flee';
@@ -38409,6 +38446,7 @@
       }
 
       function startTagGame() {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('tag', true);
         const unlockedList = companions.filter((c) => c.unlocked);
         if (!unlockedList.length) {
           show25DToast('No buddies yet!');
@@ -38756,6 +38794,7 @@
       }
 
       function stopHideGame(allFound, gaveUp) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('hide', false);
         if (!hideGame.active) return;
         const remaining = hideGame.hiders.filter((h) => !h.found);
         hideGame.hiders.forEach((h) => {
@@ -38812,6 +38851,7 @@
       }
 
       function startHideGame() {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('hide', true);
         const unlockedList = companions.filter((c) => c.unlocked);
         if (!unlockedList.length) {
           show25DToast('仲間がまだいないよ！');
@@ -46211,6 +46251,7 @@
       }
 
       function closeDetectiveModal() {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('detective', false);
         clearDetSuspenseTimer();
         clearDetHintTimer();
         detRevealedHints = {};
@@ -46225,6 +46266,7 @@
       }
 
       function openDetectiveEventModal(mode) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('detective', true);
         if (typeof window.isDetectiveEventEnabled === 'function' && !window.isDetectiveEventEnabled()) return;
         const modal = $('modal-detective');
         if (!modal) return;
@@ -46254,6 +46296,7 @@
       window.openDetectiveEventModal = openDetectiveEventModal;
 
       function openDetectiveInterviewModal(slotIdx) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('detective', true);
         if (typeof window.isDetectiveEventEnabled === 'function' && !window.isDetectiveEventEnabled()) return;
         const modal = $('modal-detective');
         if (!modal) return;
@@ -46278,6 +46321,7 @@
       window.openDetectiveInterviewModal = openDetectiveInterviewModal;
 
       function openDetectiveClueModal(clueIdx) {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('detective', true);
         if (typeof window.isDetectiveEventEnabled === 'function' && !window.isDetectiveEventEnabled()) return;
         const modal = $('modal-detective');
         if (!modal) return;
@@ -47497,6 +47541,7 @@
         if (tpRaf) { cancelAnimationFrame(tpRaf); tpRaf = null; }
         tpLastFrameMs = 0;
         tpState = null;
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('pachinko', false);
         if ($('modal-traveler-pachinko')) $('modal-traveler-pachinko').classList.add('hidden');
         if ($('tp-dict-ov')) $('tp-dict-ov').classList.add('hidden');
         if ($('tp-guide-ov')) $('tp-guide-ov').classList.add('hidden');
@@ -47521,6 +47566,7 @@
       function openTravelerPachinkoGame(forceGuide) {
         const modal = $('modal-traveler-pachinko');
         if (!modal) return;
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('pachinko', true);
         if (window.Farm25D) window.Farm25D.pause();
         tpEnsureAssets();
         modal.classList.remove('hidden');
@@ -49128,14 +49174,27 @@
         return MH_CONFLICT_GROUPS.some((g) => g.includes(p1) && g.includes(p2));
       }
 
+      let mhCachedRect = null;
+      let mhCachedVp = null;
+      function mhRefreshRectCache() {
+        const cv = $('mh-stage-canvas');
+        if (!cv) return null;
+        mhCachedRect = cv.getBoundingClientRect();
+        mhCachedVp = mhGetViewportTransform(mhCachedRect.width, mhCachedRect.height);
+        return mhCachedRect;
+      }
+
       function mhResize() {
         const cv = $('mh-stage-canvas');
         const wrap = $('mh-arena-wrap');
         if (!cv || !wrap) return;
+        cv.style.touchAction = 'none';
         const rect = wrap.getBoundingClientRect();
-        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        const maxDpr = (window.innerWidth <= 900) ? 1.5 : 2;
+        const dpr = Math.min(maxDpr, window.devicePixelRatio || 1);
         cv.width = Math.max(300, Math.round(rect.width * dpr));
         cv.height = Math.max(260, Math.round(rect.height * dpr));
+        mhRefreshRectCache();
       }
 
       function mhGetViewportTransform(W, H) {
@@ -49143,10 +49202,13 @@
         return { scale, offX: (W - MH_W * scale) * 0.5, offY: (H - MH_H * scale) * 0.5 };
       }
 
-      function mhCanvasToLogical(ev) {
-        const cv = $('mh-stage-canvas');
-        const rect = cv.getBoundingClientRect();
-        const vp = mhGetViewportTransform(rect.width, rect.height);
+      function mhCanvasToLogical(ev, forceRefresh = false) {
+        if (forceRefresh || !mhCachedRect || !mhCachedVp || mhCachedRect.width < 10) {
+          mhRefreshRectCache();
+        }
+        const rect = mhCachedRect;
+        const vp = mhCachedVp;
+        if (!rect || !vp) return { x: 0, y: 0 };
         return {
           x: (ev.clientX - rect.left - vp.offX) / vp.scale,
           y: (ev.clientY - rect.top - vp.offY) / vp.scale
@@ -49969,8 +50031,13 @@
         const im = a.img ? mhGetImage(a.img) : null;
         if (im && im.complete && im.naturalWidth > 0) {
           ctx.save();
-          ctx.shadowColor = a.zappedT > 0 ? 'rgba(250, 204, 21, 0.95)' : 'rgba(40, 24, 8, 0.36)';
-          ctx.shadowBlur = a.zappedT > 0 ? 16 : 6;
+          if (a.zappedT > 0) {
+            ctx.beginPath(); ctx.arc(0, 0, sz * 0.56, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(250, 204, 21, 0.42)'; ctx.fill();
+          } else {
+            ctx.beginPath(); ctx.arc(0, 2.5, sz * 0.48, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(40, 24, 8, 0.22)'; ctx.fill();
+          }
           ctx.beginPath(); ctx.arc(0, 0, sz * 0.46, 0, Math.PI * 2);
           ctx.fillStyle = a.zappedT > 0 ? '#fef08a' : (a.dazedT > 0 ? '#475569' : '#fffdf7'); ctx.fill();
           ctx.restore();
@@ -50775,6 +50842,7 @@
       }
 
       function closeMonsterHideSeekGame() {
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('monster_hide_seek', false);
         mhStoryOpen = false;
         if ($('mh-story-ov')) $('mh-story-ov').classList.add('hidden');
         if (mhRaf) { cancelAnimationFrame(mhRaf); mhRaf = null; }
@@ -50789,6 +50857,7 @@
       function openMonsterHideSeekGame(initialDiff) {
         const modal = $('modal-monster-hide-seek');
         if (!modal) return;
+        if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('monster_hide_seek', true);
         if (window.Farm25D) window.Farm25D.pause();
         mhPreloadAssets();
         modal.classList.remove('hidden');
@@ -50873,7 +50942,7 @@
           cv.onpointerdown = (ev) => {
             if (!mhState || mhState.phase !== 'play') return;
             ev.preventDefault();
-            const pt = mhCanvasToLogical(ev);
+            const pt = mhCanvasToLogical(ev, true);
             let hitIdx = -1, bestD = 46;
             mhState.actors.forEach((a, idx) => {
               if (a.safeLocked || a.scamperT > 0 || a.fleeing) return;
