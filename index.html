@@ -1018,6 +1018,8 @@
       border-bottom: 2px solid #b58852;
     }
     #f25-volley-hud.hidden { display: none !important; }
+    #modal-world-farm.volley-match-active .f25-farm-tabs { display: none !important; }
+    #modal-world-farm.volley-match-active .f25-farm-header { padding-top: 5px; padding-bottom: 5px; }
     #farm-scene-stage.volley-compact { min-height: 210px !important; }
     .f25-vol-top {
       pointer-events: auto; display: flex; flex-direction: column; gap: 3px;
@@ -1079,8 +1081,9 @@
       min-height: 16px; text-align: center;
     }
     .f25-vol-timer-wrap {
-      margin-top: 5px; height: 6px; border-radius: 999px;
+      margin-top: 3px; height: 5px; border-radius: 999px;
       background: #ead9bc; overflow: hidden; position: relative;
+      box-shadow: inset 0 1px 2px rgba(74, 42, 18, 0.16);
     }
     .f25-vol-timer-bar {
       height: 100%; width: 100%; border-radius: 999px;
@@ -1363,14 +1366,19 @@
     #f25-volley-callout.show {
       opacity: 1; transform: translateX(-50%) translateY(0) scale(1);
     }
+    #f25-volley-callout.is-miss {
+      background: rgba(127, 29, 29, 0.90);
+      border-color: #fca5a5;
+      letter-spacing: 0.03em;
+    }
     #f25-volley-callout .sub {
       display: inline; font-size: 11px; font-weight: 800; color: #fde68a; margin-left: 6px;
     }
     #f25-volley-dock {
-      padding: 7px 9px 9px;
+      padding: 5px 9px 7px;
       background: linear-gradient(180deg, #f8ecd2 0%, #ecd6aa 100%);
       border-top: 2.5px solid #b58852;
-      display: flex; flex-direction: column; gap: 5px;
+      display: flex; flex-direction: column; gap: 4px;
       flex-shrink: 0;
     }
     #f25-volley-dock.hidden { display: none !important; }
@@ -1389,23 +1397,33 @@
       box-shadow: 0 -4px 16px rgba(38, 22, 10, 0.22);
     }
     .f25-vol-next-btn {
-      display: block; margin: 6px auto 2px; padding: 6px 18px;
+      display: block; margin: 2px auto 0; padding: 5px 18px;
       border-radius: 999px; border: 2px solid #d97706;
       background: linear-gradient(180deg, #fef08a, #facc15); color: #78350f;
-      font-size: 13px; font-weight: 900; cursor: pointer;
+      font-size: 12.5px; font-weight: 900; cursor: pointer;
       box-shadow: 0 2.5px 0 #b45309; transition: opacity 0.18s ease, transform 0.1s ease;
     }
     .f25-vol-next-btn:disabled { opacity: 0.52; cursor: default; box-shadow: none; transform: none; }
     .f25-vol-next-btn:active:not(:disabled) { transform: translateY(1.5px); box-shadow: 0 1px 0 #b45309; }
     .f25-vol-hint {
       font-size: 11.5px; font-weight: 900; color: #7c4d25; text-align: center;
-      line-height: 1.2; min-height: 15px;
+      line-height: 1.25; min-height: 15px;
     }
+    .f25-vol-hint.is-miss {
+      background: #fffdf7;
+      border: 2px solid #f59e0b;
+      border-radius: 13px;
+      padding: 6px 10px 7px;
+      box-shadow: 0 2px 8px rgba(120, 53, 15, 0.13);
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+      color: #7c2d12; font-size: 12px; line-height: 1.3;
+    }
+    .f25-vol-miss-txt { display: block; }
     .f25-vol-choices {
-      display: flex; flex-direction: column; gap: 5px;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .f25-vol-cbtn {
-      width: 100%; min-height: 41px; padding: 6px 11px; border-radius: 14px;
+      width: 100%; min-height: 39px; padding: 5px 10px; border-radius: 13px;
       display: flex; align-items: center; gap: 9px; text-align: left;
       font-size: 14.5px; font-weight: 900; color: #4a2e19;
       background: linear-gradient(180deg, #ffffff 0%, #fff6e2 100%);
@@ -4816,7 +4834,7 @@
     <div id="modal-world-farm" class="hidden fixed inset-0 z-[45] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-3">
       <div class="w-full max-w-md md:max-w-5xl h-[94dvh] max-h-[94dvh] flex flex-col rounded-[26px] overflow-hidden bg-[#FDF8EC] border-[3px] border-[#B68952] shadow-[0_20px_50px_rgba(45,28,12,0.45)] pop-in">
         <!-- Carved Wooden Storybook Header -->
-        <div class="px-3 py-2.5 bg-gradient-to-b from-[#8A5A35] via-[#754929] to-[#5E381E] text-[#FFF9EC] flex items-center justify-between gap-2 shrink-0 border-b-2 border-[#472812] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
+        <div class="f25-farm-header px-3 py-2.5 bg-gradient-to-b from-[#8A5A35] via-[#754929] to-[#5E381E] text-[#FFF9EC] flex items-center justify-between gap-2 shrink-0 border-b-2 border-[#472812] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-7 h-7 rounded-full bg-[#FFF6DF]/20 border border-[#FFE9B8]/40 flex items-center justify-center text-sm leading-none shrink-0 shadow-inner">🌾</span>
             <h2 id="farm-modal-title" class="text-[13.5px] font-black tracking-tight drop-shadow-sm truncate">☁️ 雲の島</h2>
@@ -4833,7 +4851,7 @@
         </div>
 
         <!-- Tactile 3D Storybook 5-Tab Switcher -->
-        <div class="grid grid-cols-5 gap-1 bg-gradient-to-b from-[#EFE0BE] to-[#E5D1A5] px-2 py-1.5 border-b-2 border-[#CFAF78] shrink-0">
+        <div class="f25-farm-tabs grid grid-cols-5 gap-1 bg-gradient-to-b from-[#EFE0BE] to-[#E5D1A5] px-2 py-1.5 border-b-2 border-[#CFAF78] shrink-0">
           <button id="btn-farm-tab-field" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#3A9D68] to-[#247348] text-white text-[10px] font-black border border-[#6CC492] border-b-[3px] border-b-[#195232] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🌱 Farm</button>
           <button id="btn-farm-tab-cook" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">🍲 Cook</button>
           <button id="btn-farm-tab-recipes" type="button" class="relative py-1.5 px-0.5 rounded-xl bg-gradient-to-b from-[#FFFDF9] to-[#F7EBD0] text-[#5C3A1E] text-[10px] font-extrabold border border-[#D8BC8B] border-b-[2px] border-b-[#BFA06C] shadow-sm active:translate-y-[1px] transition whitespace-nowrap">📖 Recipe</button>
@@ -7651,13 +7669,13 @@
               {
                 id: 'ev_kg_3', role: 'answer', tag: '✨ 4/5', specialBg: true,
                 eventGuest: 'ユキヒョウ', eventImg: slImg,
-                q: `It is watching ${curBuddy} and you! What do you say to it?`,
-                jp: `ユキヒョウがきみと「${curBuddy}」をじっと見つめているよ！仲間にさそう？すごいねと伝える？きみの気持ちで声をかけよう！`,
-                starter: '____!',
-                helpers: ['You are awesome', 'Come with us', 'See you again', 'Good luck'],
-                model: 'You are awesome!',
-                replyEn: 'It nodded quietly! Whether you team up or let it roam free, it is your choice!',
-                replyJp: 'ユキヒョウが静かにうなずいたよ！チームに迎えるか、このまま雪山を見守るかは、きみが自分で決めていいんだよ！'
+                q: 'Which do you like, its big jump or its long tail?',
+                jp: 'ユキヒョウの大ジャンプと長いしっぽ、きみはどっち（Which）が好き？',
+                starter: 'I like its ____!',
+                helpers: ['big jump', 'long tail'],
+                model: 'I like its big jump!',
+                replyEn: 'Nice choice! Both make the snow leopard a true king of the snowy mountains!',
+                replyJp: 'いいところに目をつけたね！どちらもユキヒョウが「雪山の王者」と呼ばれるヒミツなんだよ！'
               },
               {
                 id: 'ev_kg_4', role: 'ask', tag: '🙋 5/5', specialBg: true,
@@ -40795,8 +40813,9 @@
         return id;
       }
 
-      function showVolleyCallout(title, sub = '', durMs = 1280) {
+      function showVolleyCallout(title, sub = '', durMs = 1280, isMiss = false) {
         if (!volCalloutEl) return;
+        volCalloutEl.classList.toggle('is-miss', !!isMiss);
         volCalloutEl.innerHTML = sub ? `${title}<span class="sub">${sub}</span>` : title;
         volCalloutEl.classList.add('show');
         if (volleyGame.calloutTimer) clearTimeout(volleyGame.calloutTimer);
@@ -40993,7 +41012,7 @@
           volPhaseTagEl.className = 'f25-vol-tag ' + tm.cls;
         }
         if (volQTextEl) volQTextEl.textContent = q.q;
-        if (volHintEl) volHintEl.textContent = '🔊 まずはえいごをきこう…';
+        if (volHintEl) { volHintEl.classList.remove('is-miss'); volHintEl.textContent = '🔊 まずはえいごをきこう…'; }
         if (volTimerBarEl) volTimerBarEl.style.width = '100%';
 
         const opts = [q.a, q.d[0], q.d[1]];
@@ -41054,7 +41073,7 @@
           volleyGame.ball.z = you.z - 0.72;
           volleyGame.ball.t = 1;
           volleyGame.phase = 'ready';
-          if (volHintEl) volHintEl.textContent = '🏐 きみのサーブ！はや押しでジャンプサーブをねらえ！';
+          if (volHintEl) { volHintEl.classList.remove('is-miss'); volHintEl.textContent = '🏐 きみのサーブ！はや押しでジャンプサーブをねらえ！'; }
           // v141: Switch Sports-style End-Court camera behind YOU looking straight over the net!
           volleyGame.serveBackViewT = 0;
           triggerVolleyCamShot({
@@ -41078,7 +41097,7 @@
           volleyGame.ball.z = cpu1.z;
           volleyGame.ball.t = 1;
           volleyGame.phase = 'anim';
-          if (volHintEl) volHintEl.textContent = '👀 あいてのサーブがくるぞ！よく聞いてレシーブ！';
+          if (volHintEl) { volHintEl.classList.remove('is-miss'); volHintEl.textContent = '👀 あいてのサーブがくるぞ！よく聞いてレシーブ！'; }
           addVolleyTimer(() => {
             const isCpuFloater = Math.random() < 0.42;
             triggerVolleyJump(cpu1, isCpuFloater ? 'floater' : 'spike', isCpuFloater ? 0.95 : 1.85, isCpuFloater ? -0.42 : -1.15, isCpuFloater ? 0.46 : 0.62);
@@ -41132,13 +41151,18 @@
           volleyGame.server = 'cpu';
         }
         updateVolleyScoreUI();
-        showVolleyCallout(title, sub, isQuizMiss ? 600000 : 1550);
+        showVolleyCallout(title, isQuizMiss ? '' : sub, isQuizMiss ? 600000 : 1550, isQuizMiss);
 
         const isMatchEnd = (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS);
         const nextDelay = isMatchEnd ? 1850 : 1950;
         if (isQuizMiss && volHintEl) {
-          // v140: Hold on explanation until player explicitly taps "わかった！" (with 700ms anti-mash lock)
-          volHintEl.textContent = sub || '';
+          // v140/v145: Hold on clean explanation card until player explicitly taps "わかった！" (700ms anti-mash lock)
+          volHintEl.classList.add('is-miss');
+          volHintEl.textContent = '';
+          const missSpan = document.createElement('span');
+          missSpan.className = 'f25-vol-miss-txt';
+          missSpan.textContent = sub || '';
+          volHintEl.appendChild(missSpan);
           const nextBtn = document.createElement('button');
           nextBtn.type = 'button';
           nextBtn.className = 'f25-vol-next-btn';
@@ -41146,6 +41170,7 @@
           nextBtn.disabled = true;
           nextBtn.addEventListener('click', () => {
             if (volleyGame.phase !== 'point') return;
+            volHintEl.classList.remove('is-miss');
             if (isMatchEnd) showVolleyResult();
             else startVolleyPoint();
           });
@@ -42068,6 +42093,8 @@
         stopVolleyInFlight();
         if (typeof window.setFarmBgmVolleyDuck === 'function') window.setFarmBgmVolleyDuck(false);
         volleyGame.phase = 'result';
+        const _wfModalRes = $('modal-world-farm');
+        if (_wfModalRes) _wfModalRes.classList.remove('volley-match-active');
         const stageEl = $('farm-scene-stage');
         if (stageEl) stageEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
@@ -42819,6 +42846,8 @@
         if (volDockEl) volDockEl.classList.add('hidden');
         if (volOverlayEl) volOverlayEl.classList.remove('hidden');
         if (volSetupEl) volSetupEl.classList.remove('hidden');
+        const _wfModalSetup = $('modal-world-farm');
+        if (_wfModalSetup) _wfModalSetup.classList.remove('volley-match-active');
         const _stEl = $('farm-scene-stage');
         if (_stEl) _stEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
@@ -42848,6 +42877,8 @@
         buildVolleyActors();
         if (volSetupEl) volSetupEl.classList.add('hidden');
         if (volResultEl) volResultEl.classList.add('hidden');
+        const _wfModalStart = $('modal-world-farm');
+        if (_wfModalStart) _wfModalStart.classList.add('volley-match-active');
         const stageEl = $('farm-scene-stage');
         if (stageEl) stageEl.classList.add('volley-compact');
         if (volHudEl) volHudEl.classList.remove('hidden');
@@ -42878,6 +42909,9 @@
         player.z = VOLLEY_COURT_Z - VOLLEY_HALF_D - 2.6;
         if (volOverlayEl) volOverlayEl.classList.add('hidden');
         if (volSetupEl) volSetupEl.classList.add('hidden');
+        const _wfModalExit = $('modal-world-farm');
+        if (_wfModalExit) _wfModalExit.classList.remove('volley-match-active');
+        if (volHintEl) volHintEl.classList.remove('is-miss');
         const _stEl = $('farm-scene-stage');
         if (_stEl) _stEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
@@ -46319,12 +46353,17 @@
         } else if (volleyGame.active) {
           const vAspect = renderer.domElement.clientWidth / Math.max(1, renderer.domElement.clientHeight);
           const isNarrow = vAspect < 0.92;
+          const _vFovForDist = isNarrow ? 52 : 41;
+          const _vHalfTan = Math.tan((_vFovForDist * Math.PI / 180) * 0.5);
+          const _vFitZ = 8.85 / Math.max(0.55, vAspect * _vHalfTan);
+          const _vBaseZ = Math.max(isNarrow ? 20.2 : 15.2, Math.min(22.5, _vFitZ));
+          const _vExtraY = isNarrow ? 0 : Math.max(0, (_vBaseZ - 15.2) * 0.22);
           const bOffX = Math.max(-4.5, Math.min(4.5, volleyGame.ball.x)) * 0.24;
           targetCamX = VOLLEY_COURT_X + bOffX;
-          targetCamY = VOLLEY_COURT_Y + (isNarrow ? 8.5 : 6.9);
+          targetCamY = VOLLEY_COURT_Y + (isNarrow ? 8.5 : 6.9 + _vExtraY);
           if (volleyGame.zoomPunchT > 0) volleyGame.zoomPunchT = Math.max(0, volleyGame.zoomPunchT - 0.055 * dtScale);
           const vZoomPunch = Math.sin(volleyGame.zoomPunchT * Math.PI) * 2.2;
-          targetCamZ = VOLLEY_COURT_Z + (isNarrow ? 20.2 : 15.2) - vZoomPunch;
+          targetCamZ = VOLLEY_COURT_Z + _vBaseZ - vZoomPunch;
           targetLookX = VOLLEY_COURT_X + bOffX * 0.72;
           targetLookY = VOLLEY_COURT_Y + (isNarrow ? 1.85 : 1.75);
           targetLookZ = VOLLEY_COURT_Z - 0.25;
