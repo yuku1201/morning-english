@@ -1124,6 +1124,11 @@
       background: linear-gradient(135deg, #ea580c 0%, #f59e0b 55%, #e11d48 100%);
       box-shadow: 0 8px 24px rgba(234, 88, 12, 0.55);
     }
+    .f25-vol-judge-stamp.out {
+      background: linear-gradient(135deg, #b91c1c 0%, #ef4444 55%, #991b1b 100%);
+      border-color: #fecaca;
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.60);
+    }
     .f25-vol-judge-stamp.show { opacity: 1; transform: scale(1); }
     #f25-volley-aim.hidden { display: none !important; }
     @keyframes f25VolAimPop {
@@ -39633,6 +39638,7 @@
         group.add(plate);
         volleyMatchGroup.add(group);
         return {
+          artKey,
           group, sprite, shadow: sh, plate, handL, handR, handScale: hScale, baseH: h,
           facing: f0,
           x: 0, z: 0, tx: 0, tz: 0, y: 0,
@@ -39649,7 +39655,7 @@
         a.jumpType = type;
         a.jumpH = h;
         a.jumpFwdX = fwdX;
-        a.jumpDur = dur * 1.18;
+        a.jumpDur = dur * 1.38;
         a.jumpT = 1.0;
         a.setT = 0;
         a.digT = 0;
@@ -39942,22 +39948,24 @@
       function hideVolleyJudge() {
         if (volJudgeTimer) { clearTimeout(volJudgeTimer); volJudgeTimer = null; }
         if (volJudgeEl) volJudgeEl.classList.remove('show');
-        if (volJudgeStpEl) volJudgeStpEl.classList.remove('show', 'touch');
+        if (volJudgeStpEl) volJudgeStpEl.classList.remove('show', 'touch', 'out');
       }
-      function runVolleyChallenge({ kind, lx, ly, lz, camOffX, camOffY, camOffZ, scanLabel, stampText, isTouchStyle = false, onVerdict }) {
+      function runVolleyChallenge({ kind, lx, ly, lz, camOffX, camOffY, camOffZ, scanLabel, stampText, isTouchStyle = false, stampVariant = null, onVerdict }) {
         if (volJudgeTimer) { clearTimeout(volJudgeTimer); volJudgeTimer = null; }
         volleyGame.challengeCount = (volleyGame.challengeCount || 0) + 1;
         volleyGame.camFocus = {
-          t: 2.25, dur: 2.25,
+          t: 2.35, dur: 2.35,
           lx, ly, lz, camOffX, camOffY, camOffZ
         };
-        triggerVolleySlowMo(1.55, 0.18, 0);
+        triggerVolleySlowMo(1.65, 0.18, 0);
         playVolleySfx('challenge_scan');
         if (volJudgeLblEl) volJudgeLblEl.textContent = scanLabel;
         if (volJudgeStpEl) {
           volJudgeStpEl.textContent = stampText;
-          volJudgeStpEl.classList.remove('show');
-          volJudgeStpEl.classList.toggle('touch', Boolean(isTouchStyle));
+          volJudgeStpEl.classList.remove('show', 'touch', 'out');
+          const v = stampVariant || (isTouchStyle ? 'touch' : 'in');
+          if (v === 'touch') volJudgeStpEl.classList.add('touch');
+          else if (v === 'out') volJudgeStpEl.classList.add('out');
         }
         if (volJudgeEl) volJudgeEl.classList.add('show');
         addVolleyTimer(() => {
@@ -39965,8 +39973,8 @@
           if (volJudgeStpEl) volJudgeStpEl.classList.add('show');
           if (typeof onVerdict === 'function') onVerdict();
           if (volJudgeTimer) clearTimeout(volJudgeTimer);
-          volJudgeTimer = setTimeout(() => { volJudgeTimer = null; hideVolleyJudge(); }, 1150);
-        }, 1150);
+          volJudgeTimer = setTimeout(() => { volJudgeTimer = null; hideVolleyJudge(); }, 1200);
+        }, 1180);
       }
 
       function updateVolleyLiberoBadge() {
@@ -40162,7 +40170,7 @@
         return { receiver, coverer };
       }
 
-      const VOLLEY_PACE_MULT = 1.28;
+      const VOLLEY_PACE_MULT = 1.72;
       function launchVolleyBall(ex, ey, ez, peakY, dur, power, onArrive, showTarget = false, curveType = null, landSlowMo = false) {
         const b = volleyGame.ball;
         b.sx = b.x; b.sy = b.y; b.sz = b.z;
@@ -40433,19 +40441,34 @@
           : ((Math.hypot(cpu1.x - lx, cpu1.z - lz) <= Math.hypot(cpu2.x - lx, cpu2.z - lz)) ? cpu1 : cpu2);
         const setter = (defender === cpu1) ? cpu2 : cpu1;
 
-        if (Math.random() < missProb) {
-          // CPU dives desperately and misses -> Point YOU!
-          defender.tx = lx * 0.72 + (shotType === 'FEINT' ? 0.6 : 0);
-          defender.tz = lz * 0.78;
+        const isCloseLineShot = !isSpecialShot && (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
+        // v106: Aggressive line shots can genuinely sail just OUT (real volleyball drama — not guaranteed point!)
+        const isLineOut = isCloseLineShot && (Math.random() < 0.24);
+        if (isLineOut) {
+          if (Math.abs(lz) >= VOLLEY_HALF_D - 0.65) {
+            lz = (lz >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 0.34);
+          } else {
+            lx = VOLLEY_HALF_W + 0.36;
+          }
+        }
+
+        if (isLineOut || Math.random() < missProb) {
+          // CPU either lets an OUT ball drop or dives desperately and misses!
+          defender.tx = isLineOut ? Math.min(5.6, lx - 1.35) : (lx * 0.72 + (shotType === 'FEINT' ? 0.6 : 0));
+          defender.tz = isLineOut ? (lz * 0.72) : (lz * 0.78);
           launchVolleyBall(lx, 0.38, lz, peakY, dur, incomingPower, () => {
-            defender.diveT = 1.15; defender.diveDir = -1;
-            defender.slideVX = (lx - defender.x) * 0.04;
-            defender.sandTrailT = 0.35;
-            spawnVolleyBurst(lx, 0.15, lz, 0xfde68a, 16, 0.13);
-            triggerVolleyImpactRing(lx, lz, (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS') ? 0x38bdf8 : 0xfef08a);
-            volleyGame.shakeT = incomingPower ? 1.0 : 0.55;
+            if (!isLineOut) {
+              defender.diveT = 1.15; defender.diveDir = -1;
+              defender.slideVX = (lx - defender.x) * 0.04;
+              defender.sandTrailT = 0.35;
+            }
+            spawnVolleyBurst(lx, 0.15, lz, isLineOut ? 0xfca5a5 : 0xfde68a, 16, 0.13);
+            triggerVolleyImpactRing(lx, lz, isLineOut ? 0xef4444 : ((shotType === 'STRAIGHT' || shotType === 'INNER_CROSS') ? 0x38bdf8 : 0xfef08a));
+            volleyGame.shakeT = incomingPower ? 0.95 : 0.55;
             const finishPoint = () => {
-              if (isSpecialShot) {
+              if (isLineOut) {
+                awardVolleyPoint('cpu', '❌ LINE OUT!!', 'おしい！白線のわずかに外だった！');
+              } else if (isSpecialShot) {
                 volleyGame.stats.specials++;
                 volleyGame.shakeT = 1.3;
                 spawnVolleyStarBurst(lx, 0.75, lz, specialOpt.palette || VOLLEY_RAINBOW, 32, 0.22);
@@ -40473,16 +40496,15 @@
                 awardVolleyPoint('you', '💥 SPIKE POINT!!', 'きまったー！ナイスアタック！');
               }
             };
-            const isCloseLineShot = (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
-            if (isCloseLineShot) triggerVolleyLineFlash(lx, lz, false, 1.85);
-            if (isCloseLineShot && canTriggerVolleyChallenge(0.74)) {
+            if (isCloseLineShot) triggerVolleyLineFlash(lx, lz, isLineOut, 1.85);
+            if (isCloseLineShot && canTriggerVolleyChallenge(isLineOut ? 0.85 : 0.72)) {
               runVolleyChallenge({
                 kind: 'line',
                 lx, ly: 0.38, lz,
                 camOffX: 2.6, camOffY: 2.35, camOffZ: (lz >= 0 ? 5.8 : 6.4),
                 scanLabel: '📹 CHALLENGE・インアウト判定中...',
-                stampText: '✅ IN!! ラインぎりぎり！',
-                isTouchStyle: false,
+                stampText: isLineOut ? '❌ OUT!! わずかに外！' : '✅ IN!! ラインぎりぎり！',
+                stampVariant: isLineOut ? 'out' : 'in',
                 onVerdict: finishPoint
               });
             } else {
@@ -40524,14 +40546,21 @@
                 presentVolleyQuestion('receive', '⚡ ツーアタック！まえに落ちてくるぞ、レシーブだ！', 0.94);
               }, true, 'feint');
             } else {
-              // 2nd touch: setter tosses high to defender!
+              // 2nd touch: setter tosses high to defender! (CPU Panda gets golden high toss!)
+              const isCpuPandaSet = (setter.artKey === 'wc_panda');
               playVolleySfx('toss');
               triggerVolleySet(setter);
+              if (isCpuPandaSet) spawnVolleyStarBurst(setter.x, 2.8, setter.z, [0xfef08a, 0xfacc15, 0xffffff], 8, 0.11);
               defender.tx = atkStartX; defender.tz = atkStartZ;
-              launchVolleyBall(atkStartX - 0.25, 3.15, atkStartZ, 4.75, 0.64, false, () => {
-                // 3rd touch: defender jumps & spikes! (Strict alternating touches!)
-                triggerVolleyJump(defender, 'spike', 1.95, -0.70, 0.62);
+              launchVolleyBall(atkStartX - 0.25, 3.15, atkStartZ, isCpuPandaSet ? 5.35 : 4.75, 0.68, false, () => {
+                // 3rd touch: defender jumps & spikes! (v106: CPU Tiger also gets Tiger's signature sparkling spike!)
+                const isCpuTiger = (defender.artKey === 'wc_tiger');
+                triggerVolleyJump(defender, 'spike', isCpuTiger ? 2.15 : 1.95, -0.70, 0.62);
                 playVolleySfx('spike');
+                if (isCpuTiger) {
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, VOLLEY_RAINBOW, 22, 0.19);
+                  showVolleyCallout('🐯 トラのキラキラ強打!!', 'あいてのエースが強烈スパイク！', 950);
+                }
                 const ax = -2.2 - Math.random() * 4.4;
                 const az = (Math.random() - 0.5) * 6.0;
                 shiftYouReceiveFormation(ax, az);
@@ -40540,12 +40569,13 @@
                 youBlocker.tx = -1.25; youBlocker.tz = Math.max(-2.6, Math.min(2.6, atkStartZ));
                 triggerVolleyJump(youBlocker, 'block', 1.85, 0, 0.66);
                 triggerVolleyCamShot({ dur: 1.15, camX: 0.4, camY: 4.2, camZ: 11.4, lookX: -0.8, lookY: 2.2, lookZ: atkStartZ * 0.4, trackBall: 0.40 });
-                const cpuStrong = Math.random() < (volleyGame.diffId === 'hard' ? 0.65 : 0.42);
-                launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.70 : 0.86, cpuStrong, () => {
+                const cpuStrong = isCpuTiger || Math.random() < (volleyGame.diffId === 'hard' ? 0.65 : 0.42);
+                const cpuCurve = isCpuTiger ? 'rainbow' : (cpuStrong ? 'power' : 'normal');
+                launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
                   volleyGame.rally++;
                   if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
-                  presentVolleyQuestion('receive', '🏐 あいてのアタック！こたえてレシーブだ！', cpuStrong ? 0.92 : 1.0);
-                }, true, cpuStrong ? 'power' : 'normal');
+                  presentVolleyQuestion('receive', isCpuTiger ? '🐯 トラのキラキラ強打！こたえてレシーブだ！' : '🏐 あいてのアタック！こたえてレシーブだ！', cpuStrong ? 0.92 : 1.0);
+                }, true, cpuCurve);
               }, false);
             }
           }, false);
@@ -40629,10 +40659,10 @@
             triggerVolleyCamShot({ dur: 1.35, camX: -9.4, camY: 4.6, camZ: 9.2, lookX: 3.6, lookY: 1.6, lookZ: 0.0, trackBall: 0.55 });
             you.tx = -4.6; you.tz = 1.7;
             playVolleySfx('spike');
-            triggerVolleyJuice({ hitStop: 0.10, shake: 0.95, zoom: 0.95, flash: true, speedlines: true, rainbow: true, speedDur: 620 });
-            spawnVolleyStarBurst(you.x + 0.6, 2.6, you.z, VOLLEY_RAINBOW, 24, 0.19);
+            triggerVolleyJuice({ hitStop: 0.08, shake: 0.78, zoom: 0.80, flash: true, speedlines: true, goldLines: true, speedDur: 480 });
+            spawnVolleyStarBurst(you.x + 0.6, 2.6, you.z, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.15);
             showVolleyCallout('⚡ JUMP SERVE!!', '助走からの豪快ジャンプサーブ！', 900);
-            triggerCpuReturn(true, 'ACE', 'rainbow');
+            triggerCpuReturn(true, 'ACE', 'power');
           } else {
             // Knuckleball Floater Serve!
             triggerVolleyJump(you, 'floater', 0.90, 0.45, 0.46);
@@ -40654,22 +40684,26 @@
           volleyGame.activeSpikerKey = isYouRec ? 'you' : 'partner';
 
           const isOutOfCourt = Math.abs(receiver.z) > VOLLEY_HALF_D + 0.1 || receiver.x < -VOLLEY_HALF_W - 0.1;
+          const isElephantTeam = (volleyGame.partnerId === 'elephant');
+          const isElephantRec  = (receiver.artKey === 'wc_elephant');
+          // v106: Elephant (Libero L) triggers signature Pancake Saves MUCH more frequently!
+          const doPancake = isClutch || (isElephantRec && Math.random() < 0.72) || (isElephantTeam && ratio >= 0.44 && Math.random() < 0.45);
           let deferPancakeSet = false;
-          if (isClutch) {
+          if (doPancake) {
             volleyGame.stats.pancakes++;
-            receiver.diveT = 1.25; receiver.diveDir = 1;
+            receiver.diveT = 1.32; receiver.diveDir = 1;
             receiver.slideVX = 0.055; receiver.slideVZ = (receiver.z > 0 ? -0.02 : 0.02);
-            receiver.sandTrailT = 0.42;
-            triggerVolleyPancakePad(volleyGame.ball.x, volleyGame.ball.z, 1.85);
-            triggerVolleyContactRing(volleyGame.ball.x, 0.34, volleyGame.ball.z, 1.05);
+            receiver.sandTrailT = 0.46;
+            triggerVolleyPancakePad(volleyGame.ball.x, volleyGame.ball.z, 1.95);
+            triggerVolleyContactRing(volleyGame.ball.x, 0.34, volleyGame.ball.z, 1.12);
             playVolleySfx('pancake');
-            triggerVolleyJuice({ hitStop: 0.08, shake: 0.72, zoom: 0.75, flash: true, speedlines: true, rainbow: true, speedDur: 560 });
+            triggerVolleyJuice({ hitStop: 0.08, shake: 0.72, zoom: 0.75, flash: true, speedlines: true, goldLines: !isElephantRec, speedDur: 520 });
             spawnVolleyBurst(receiver.x, 0.12, receiver.z, 0xf3d8a3, 18, 0.14);
-            spawnVolleyStarBurst(receiver.x, 0.65, receiver.z, VOLLEY_RAINBOW, 22, 0.17);
+            spawnVolleyStarBurst(receiver.x, 0.65, receiver.z, isElephantTeam ? [0x34d399, 0x38bdf8, 0xffffff] : [0xfef08a, 0x38bdf8, 0xffffff], 18, 0.15);
             if (canTriggerVolleyChallenge(0.68)) {
               deferPancakeSet = true;
             } else {
-              showVolleyCallout('🥞 PANCAKE SAVE!!', '地面スレスレのスライディングレシーブ！', 1150);
+              showVolleyCallout(isElephantRec ? '🐘 ゾウ・パンケーキ!!' : '🥞 PANCAKE SAVE!!', isElephantRec ? '守護神ゾウの地面スレスレ神レシーブ！' : '地面スレスレのスライディングレシーブ！', 1150);
             }
           } else if (isOutOfCourt) {
             volleyGame.stats.outCovers++;
@@ -40703,48 +40737,57 @@
           // CPU immediately shifts to real 1-blocker + 1-back-defender formation!
           shiftCpuBlockFormation(atkZ);
 
-          const startPassToSetter = () => launchVolleyBall(setX, 2.75, setZ, isClutch || isOutOfCourt ? 5.5 : 4.9, 0.60, false, () => {
-            // Panda (Setter S) signature skill: 22% chance to surprise CPU with a 2nd-touch Two-Attack!
-            if (isPandaSetter && isYouRec && !isClutch && Math.random() < 0.22) {
-              triggerVolleyJump(setter, 'feint', 1.60, 0.45, 0.54);
+          const startPassToSetter = () => launchVolleyBall(setX, 2.75, setZ, doPancake || isOutOfCourt ? 5.5 : 4.9, 0.64, false, () => {
+            // Panda (Setter S) signature skill: 34% chance to surprise CPU with a 2nd-touch Two-Attack!
+            if (isPandaSetter && isYouRec && !doPancake && Math.random() < 0.34) {
+              triggerVolleyJump(setter, 'feint', 1.65, 0.45, 0.56);
               playVolleySfx('feint');
               volleyGame.stats.setterTwos++;
-              triggerVolleyJuice({ hitStop: 0.08, shake: 0.6, zoom: 0.65, flash: true, speedlines: true, goldLines: false, speedDur: 420 });
-              spawnVolleyStarBurst(setter.x + 0.4, 2.8, setter.z, [0x38bdf8, 0xfef08a, 0xffffff], 10, 0.13);
-              showVolleyCallout('🐼 ツーアタック!!', 'セッターが2タッチ目で意表をついた！', 1100);
+              triggerVolleyJuice({ hitStop: 0.08, shake: 0.6, zoom: 0.65, flash: true, speedlines: true, goldLines: true, speedDur: 420 });
+              spawnVolleyStarBurst(setter.x + 0.4, 2.8, setter.z, [0xfacc15, 0xfef08a, 0xffffff], 14, 0.14);
+              showVolleyCallout('🐼 パンダ・ツーアタック!!', 'セッターが2タッチ目で意表をついた！', 1100);
               triggerCpuReturn(false, 'FEINT', 'feint');
               return;
             }
+            const isPandaGoldenToss = (isPandaSetter && isYouRec);
             playVolleySfx('toss');
             triggerVolleySet(setter);
-            if (isPandaSetter && isYouRec && !isClutch) {
-              showVolleyCallout('🐼 絶妙トス！', 'セッターの完璧セットで打ちやすい！', 820);
+            if (isPandaGoldenToss) {
+              spawnVolleyStarBurst(setter.x + 0.25, 2.85, setter.z, [0xfacc15, 0xfef08a, 0xffffff], 12, 0.12);
+              showVolleyCallout('🐼 黄金ハイトス!!', 'セッター・パンダの極上セット！', 900);
             }
             // #3 Footwork: Spiker sprints forward from 2-step pull-back right into the takeoff spot!
             spiker.tx = setupBackAtk ? -3.95 : (atkX - 0.35);
             spiker.tz = atkZ;
-            launchVolleyBall(atkX, 3.25, atkZ, 4.85, 0.54, false, () => {
+            launchVolleyBall(atkX, 3.25, atkZ, isPandaGoldenToss ? 5.45 : 4.85, isPandaGoldenToss ? 0.62 : 0.56, false, () => {
               const pInfoNow = VOLLEY_BUDDIES[volleyGame.partnerId] || VOLLEY_BUDDIES.panda;
               const spkHint = setupBackAtk
                 ? '🚀 バックアタックのチャンス！はや押しで3mライン後ろから飛び込め！'
                 : (isYouRec
-                  ? (isPandaSetter ? '🐼 完璧なトス！強打チャンスが広いぞ、打ち込め！' : '🔥 トスがあがった！はや押しで強烈コース打ち分け！')
-                  : (volleyGame.partnerId === 'tiger' ? '🐯 エース・トラにトス！剛速球スパイクをぶち込め！' : `🔥 ${pInfoNow.name}にトス！はや押しで強烈スパイクを決めろ！`));
+                  ? (isPandaSetter ? '🐼 パンダの黄金トス！打ちやすいぞ、決めろ！' : '🔥 トスがあがった！はや押しで強烈コース打ち分け！')
+                  : (volleyGame.partnerId === 'tiger' ? '🐯 エース・トラにトス！キラキラ剛速スパイクだ！' : `🔥 ${pInfoNow.name}にトス！はや押しで強烈スパイクを決めろ！`));
               presentVolleyQuestion('spike', spkHint, 0.92);
-            }, false);
+            }, false, isPandaGoldenToss ? 'panda_toss' : 'normal');
           }, false);
           if (deferPancakeSet) {
-            volleyGame.ball.y = 0.48;
+            // v106: Pancake Challenge can be SAFE or DOWN! (Elephant Libero has much higher SAFE rate: 82% vs 58%)
+            const pancakeSafe = Math.random() < (isElephantTeam ? 0.82 : 0.58);
+            volleyGame.ball.y = pancakeSafe ? 0.46 : 0.32;
             runVolleyChallenge({
               kind: 'pancake',
-              lx: volleyGame.ball.x, ly: 0.35, lz: volleyGame.ball.z,
+              lx: volleyGame.ball.x, ly: 0.34, lz: volleyGame.ball.z,
               camOffX: 2.2, camOffY: 1.55, camOffZ: 5.2,
               scanLabel: '📹 CHALLENGE・パンケーキ判定中...',
-              stampText: '🥞 SAFE!! 地面についてない！',
-              isTouchStyle: false,
+              stampText: pancakeSafe ? '🥞 SAFE!! 地面についてない！' : '💥 DOWN!! わずかに地面に触れた！',
+              stampVariant: pancakeSafe ? 'in' : 'out',
               onVerdict: () => {
-                showVolleyCallout('🥞 PANCAKE SAVE!!', '奇跡の地面スレスレレシーブ！', 1100);
-                startPassToSetter();
+                if (pancakeSafe) {
+                  showVolleyCallout(isElephantRec ? '🐘 ゾウ・神パンケーキ!!' : '🥞 PANCAKE SAVE!!', '奇跡の地面スレスレレシーブ！', 1100);
+                  startPassToSetter();
+                } else {
+                  triggerVolleyImpactRing(volleyGame.ball.x, volleyGame.ball.z, 0xef4444);
+                  awardVolleyPoint('cpu', '💥 FLOOR TOUCH!!', 'おしい！あと数ミリで地面についていた！');
+                }
               }
             });
           } else {
@@ -40853,17 +40896,22 @@
             const suikomiProb = effectiveFast ? 0.28 : 0.20;
             const rBlk = Math.random();
             if (effectiveFast && rBlk < blockOutProb) {
-              // Slow-Mo BLOCK OUT (+ occasional dramatic Block-Touch Challenge Close-Up!)
-              volleyGame.stats.blockOuts++;
-              const doBlkChallenge = canTriggerVolleyChallenge(0.78);
+              // v106: Block-Touch Challenge can be TOUCH (YOU point) OR NO TOUCH (OUT -> CPU point)!
+              const doBlkChallenge = canTriggerVolleyChallenge(0.80);
+              const hasTouch = doBlkChallenge ? (Math.random() < 0.62) : true;
               const outZ = spiker.tz + (spiker.tz >= 0 ? 3.8 : -3.8);
               const sendBlockOut = () => {
                 triggerVolleySlowMo(0.95, 0.30, 0.78);
                 launchVolleyBall(4.8, 0.4, outZ, 4.8, 0.72, true, () => {
-                  spawnVolleyBurst(4.8, 0.2, outZ, 0xfef08a, 14, 0.11);
-                  triggerVolleyImpactRing(4.8, outZ, 0xf97316);
+                  spawnVolleyBurst(4.8, 0.2, outZ, hasTouch ? 0xfef08a : 0xfca5a5, 14, 0.11);
+                  triggerVolleyImpactRing(4.8, outZ, hasTouch ? 0xf97316 : 0xef4444);
                   triggerVolleyLineFlash(4.8, outZ, true, 1.6);
-                  awardVolleyPoint('you', '🖐️ BLOCK OUT!!', 'ブロックの手を弾いてアウト！');
+                  if (hasTouch) {
+                    volleyGame.stats.blockOuts++;
+                    awardVolleyPoint('you', '🖐️ BLOCK OUT!!', 'ブロックの手を弾いてアウト！');
+                  } else {
+                    awardVolleyPoint('cpu', '❌ NO TOUCH・OUT!!', 'ブロックに触れずそのままアウト！');
+                  }
                 }, true, 'power', true);
               };
               if (doBlkChallenge) {
@@ -40872,8 +40920,8 @@
                   lx: 0.22, ly: 2.75, lz: spiker.tz,
                   camOffX: -3.5, camOffY: 1.55, camOffZ: 6.2,
                   scanLabel: '📹 CHALLENGE・ブロックタッチ判定中...',
-                  stampText: '🖐️ TOUCH!! ブロックタッチあり！',
-                  isTouchStyle: true,
+                  stampText: hasTouch ? '🖐️ TOUCH!! ブロックタッチあり！' : '❌ NO TOUCH!! 触っていない！',
+                  stampVariant: hasTouch ? 'touch' : 'out',
                   onVerdict: sendBlockOut
                 });
               } else {
@@ -40881,27 +40929,33 @@
                 sendBlockOut();
               }
             } else if (rBlk < blockOutProb + suikomiProb) {
-              // Slow-Mo SUIKOMI (+ occasional dramatic Net-Gap Challenge Close-Up!)
-              volleyGame.stats.suikomis++;
+              // v106: Suikomi Challenge can drop on CPU side (YOU point) OR get pushed back to YOU side (CPU point)!
               volleyGame.netRippleT = 1.5;
               const dropZ = Math.max(-2.6, Math.min(2.6, spiker.tz));
-              const doSuikomiChallenge = canTriggerVolleyChallenge(0.78);
+              const doSuikomiChallenge = canTriggerVolleyChallenge(0.80);
+              const isSuikomiIn = doSuikomiChallenge ? (Math.random() < 0.65) : true;
               const sendSuikomi = () => {
                 triggerVolleySlowMo(1.05, 0.26, 0.88);
-                launchVolleyBall(0.76, 0.36, dropZ, 3.05, 0.62, false, () => {
-                  spawnVolleyBurst(0.76, 0.15, dropZ, 0xfde68a, 14, 0.10);
-                  triggerVolleyImpactRing(0.76, dropZ, 0x38bdf8);
-                  awardVolleyPoint('you', '🌀 吸い込み!!', 'ブロックとネットのあいだにポトリ！');
+                const dropX = isSuikomiIn ? 0.76 : -0.78;
+                launchVolleyBall(dropX, 0.36, dropZ, 3.05, 0.62, false, () => {
+                  spawnVolleyBurst(dropX, 0.15, dropZ, isSuikomiIn ? 0xfde68a : 0xfca5a5, 14, 0.10);
+                  triggerVolleyImpactRing(dropX, dropZ, isSuikomiIn ? 0x38bdf8 : 0xef4444);
+                  if (isSuikomiIn) {
+                    volleyGame.stats.suikomis++;
+                    awardVolleyPoint('you', '🌀 吸い込み!!', 'ブロックとネットのあいだにポトリ！');
+                  } else {
+                    awardVolleyPoint('cpu', '🧱 BLOCK POINT!!', 'ネット際で押し負けて自コートへ！');
+                  }
                 }, true, 'feint', true);
               };
               if (doSuikomiChallenge) {
                 runVolleyChallenge({
                   kind: 'suikomi',
-                  lx: 0.55, ly: 1.85, lz: dropZ,
+                  lx: isSuikomiIn ? 0.55 : -0.55, ly: 1.85, lz: dropZ,
                   camOffX: -3.2, camOffY: 1.85, camOffZ: 6.0,
-                  scanLabel: '📹 CHALLENGE・吸い込み判定中...',
-                  stampText: '🌀 吸い込み!! ネット際イン！',
-                  isTouchStyle: false,
+                  scanLabel: '📹 CHALLENGE・ネット際判定中...',
+                  stampText: isSuikomiIn ? '🌀 吸い込み!! ネット際イン！' : '🧱 BLOCK!! 自コートへ落ちた！',
+                  stampVariant: isSuikomiIn ? 'in' : 'out',
                   onVerdict: sendSuikomi
                 });
               } else {
@@ -40923,12 +40977,14 @@
           }, false);
         } else {
           if (blocker) triggerVolleyJump(blocker, 'block', 1.82, 0, 0.66);
-          const isRainbowSpike = effectiveFast || course === 'BACK_ATTACK' || volleyGame.rally >= 3;
+          // v106: Rainbow Sparkle Attack is TIGER's signature exclusive trait (outside Special Spikes)!
+          const isRainbowSpike = isTigerAceAttack;
           if (isRainbowSpike) {
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.95, zoom: 0.95, flash: true, speedlines: true, rainbow: true, speedDur: 640 });
-            spawnVolleyStarBurst(spiker.x + 0.5, 2.9, spiker.z, VOLLEY_RAINBOW, 26, 0.20);
-          } else {
-            spawnVolleyStarBurst(spiker.x + 0.5, 2.8, spiker.z, [0xffd500, 0x00b8ff, 0xffffff], 14, 0.15);
+            spawnVolleyStarBurst(spiker.x + 0.5, 2.9, spiker.z, VOLLEY_RAINBOW, 28, 0.21);
+          } else if (effectiveFast || course === 'BACK_ATTACK') {
+            triggerVolleyJuice({ hitStop: 0.06, shake: 0.55, zoom: 0.55, flash: false, speedlines: true, goldLines: true, speedDur: 380 });
+            spawnVolleyStarBurst(spiker.x + 0.5, 2.8, spiker.z, [0xfef08a, 0xffffff], 8, 0.12);
           }
           if (course === 'STRAIGHT') {
             triggerVolleyCamShot({ dur: 1.35, camX: 1.4, camY: 3.3, camZ: 10.4, lookX: 5.4, lookY: 1.1, lookZ: spiker.tz * 0.65, trackBall: 0.60 });
@@ -41229,23 +41285,23 @@
           b.z = curZ;
           b.y = Math.max(0.36, linY + Math.max(0, arcExtra));
 
-          const trailMode = (b.curveType === 'rainbow' || volleyGame.rally >= 3)
+          // v106: Keep regular rallies crisp & readable; Rainbow Sparkles belong ONLY to Tiger attacks & Special Spikes, Golden Shimmer to Panda Toss!
+          const trailMode = (b.curveType === 'rainbow')
             ? 'rainbow'
-            : ((b.curveType === 'floater') ? 'floater' : ((b.curveType === 'feint') ? 'feint' : (b.power ? 'power' : 'sparkle')));
+            : ((b.curveType === 'panda_toss') ? 'panda_toss'
+              : ((b.curveType === 'floater') ? 'floater'
+                : ((b.curveType === 'feint') ? 'feint'
+                  : (b.power ? 'power' : 'clean'))));
           volleyTrailHist.unshift({ x: b.x, y: b.y, z: b.z, mode: trailMode });
           if (volleyTrailHist.length > volleyTrailMeshes.length) volleyTrailHist.pop();
-          // Emit lively spinning ★ sparkles continuously along the ball's arc!
-          volleyGame.starEmitAcc += simDt;
-          const emitInt = (trailMode === 'rainbow' || trailMode === 'power') ? 0.028 : 0.055;
-          if (volleyGame.starEmitAcc >= emitInt) {
-            volleyGame.starEmitAcc = 0;
-            const pal = trailMode === 'rainbow'
-              ? VOLLEY_RAINBOW
-              : (trailMode === 'floater' ? [0x00b8ff, 0x7dd3fc, 0xffffff]
-                : (trailMode === 'feint' ? [0xffffff, 0xd8b4fe, 0xffd500]
-                  : [0xffd500, 0xff7a00, 0xff2a6d, 0xffffff]));
-            const cnt = (trailMode === 'rainbow') ? 2 : 1;
-            spawnVolleyStarBurst(b.x, b.y, b.z, pal, cnt, trailMode === 'rainbow' ? 0.10 : 0.065);
+          if (trailMode === 'rainbow' || trailMode === 'panda_toss') {
+            volleyGame.starEmitAcc += simDt;
+            const emitInt = (trailMode === 'rainbow') ? 0.032 : 0.065;
+            if (volleyGame.starEmitAcc >= emitInt) {
+              volleyGame.starEmitAcc = 0;
+              const pal = (trailMode === 'rainbow') ? VOLLEY_RAINBOW : [0xfacc15, 0xfef08a, 0xffffff];
+              spawnVolleyStarBurst(b.x, b.y, b.z, pal, trailMode === 'rainbow' ? 2 : 1, trailMode === 'rainbow' ? 0.10 : 0.055);
+            }
           }
           if (b.t >= 1 && b.onArrive) {
             const cb = b.onArrive;
@@ -41263,38 +41319,38 @@
         volleyBallShadow.position.set(b.x, 0.05, b.z);
         const shScale = Math.max(0.36, 1.0 - b.y * 0.11);
         volleyBallShadow.scale.set(shScale, shScale, 1);
-        // Bold Glowing 3D Ball Aura + Spinning Rainbow Halo Ring!
-        const showAura = (b.t < 1 && (b.power || b.curveType === 'rainbow' || volleyGame.rally >= 3));
+        // v106: Glowing Aura & Halo Ring ONLY on Tiger/Special Rainbow Spikes or Panda Golden Toss!
+        const showAura = (b.t < 1 && (b.curveType === 'rainbow' || b.curveType === 'panda_toss'));
         if (showAura) {
           volleyBallAura.position.set(b.x, b.y, b.z);
-          const aSc = 1.05 + Math.sin(nowSec * 22) * 0.22;
+          const aSc = 1.04 + Math.sin(nowSec * 18) * 0.16;
           volleyBallAura.scale.set(aSc, aSc, aSc);
-          const isRb = (b.curveType === 'rainbow' || volleyGame.rally >= 3);
+          const isRb = (b.curveType === 'rainbow');
           const auraCol = isRb
             ? VOLLEY_RAINBOW[Math.floor(nowSec * 16) % VOLLEY_RAINBOW.length]
-            : 0xff7a00;
+            : 0xfacc15;
           volleyBallAura.material.color.setHex(auraCol);
-          volleyBallAura.material.opacity = 0.20;
+          volleyBallAura.material.opacity = isRb ? 0.22 : 0.16;
           volleyBallRing.position.set(b.x, b.y, b.z);
-          volleyBallRing.rotation.z += simDt * 8.5;
+          volleyBallRing.rotation.z += simDt * (isRb ? 8.5 : 4.5);
           volleyBallRing.scale.set(aSc * 1.08, aSc * 1.08, 1);
-          volleyBallRing.material.color.setHex(VOLLEY_RAINBOW[(Math.floor(nowSec * 16) + 2) % VOLLEY_RAINBOW.length]);
-          volleyBallRing.material.opacity = 0.62;
+          volleyBallRing.material.color.setHex(isRb ? VOLLEY_RAINBOW[(Math.floor(nowSec * 16) + 2) % VOLLEY_RAINBOW.length] : 0xfef08a);
+          volleyBallRing.material.opacity = isRb ? 0.68 : 0.48;
         } else {
           volleyBallAura.material.opacity = 0;
           volleyBallRing.material.opacity = 0;
         }
         volleyTrailMeshes.forEach((tm, idx) => {
           const h = volleyTrailHist[idx + 1];
-          if (h) {
+          if (h && (h.mode === 'rainbow' || h.mode === 'panda_toss' || idx < 6)) {
             tm.visible = true;
             tm.position.set(h.x, h.y, h.z);
             const col = h.mode === 'rainbow'
               ? VOLLEY_RAINBOW[(idx + Math.floor(nowSec * 18)) % VOLLEY_RAINBOW.length]
-              : (h.mode === 'floater' ? (idx % 2 === 0 ? 0x00b8ff : 0xe0f2fe)
-                : (h.mode === 'feint' ? (idx % 2 === 0 ? 0xffffff : 0xd8b4fe)
-                  : (h.mode === 'sparkle' ? (idx % 2 === 0 ? 0xffd500 : 0x7dd3fc)
-                    : (idx % 3 === 0 ? 0xff2a6d : (idx % 3 === 1 ? 0xff7a00 : 0xffd500)))));
+              : (h.mode === 'panda_toss' ? (idx % 2 === 0 ? 0xfacc15 : 0xfef08a)
+                : (h.mode === 'floater' ? (idx % 2 === 0 ? 0x00b8ff : 0xe0f2fe)
+                  : (h.mode === 'feint' ? (idx % 2 === 0 ? 0xffffff : 0xd8b4fe)
+                    : (h.mode === 'power' ? (idx % 2 === 0 ? 0xfef08a : 0xffffff) : 0xffffff))));
             tm.material.color.setHex(col);
           } else {
             tm.visible = false;
@@ -41403,7 +41459,7 @@
           separateTargets(volleyGame.actors.you, volleyGame.actors.partner, -7.8, -0.85);
           separateTargets(volleyGame.actors.cpu1, volleyGame.actors.cpu2, 0.85, 7.8);
 
-          const moveLerp = 1 - Math.exp(-8.6 * simDt);
+          const moveLerp = 1 - Math.exp(-6.8 * simDt);
           const isYouDefAlert = (volleyGame.phase === 'question' && (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow')) || (b.t < 1 && b.ex < 0);
           const isCpuDefAlert = (volleyGame.phase === 'aim') || (b.t < 1 && b.ex > 0);
           Object.values(volleyGame.actors).forEach((a, idx) => {
@@ -41477,7 +41533,7 @@
               }
             } else if (a.setT > 0) {
               // Realistic Setter Overhand Toss: soft knee bend -> smooth upward extension looking up at the ball!
-              a.setT = Math.max(0, a.setT - simDt * 2.35);
+              a.setT = Math.max(0, a.setT - simDt * 1.85);
               const u = 1 - a.setT;
               if (u < 0.32) {
                 const dip = Math.sin((u / 0.32) * Math.PI);
@@ -41490,7 +41546,7 @@
               }
             } else if (a.digT > 0) {
               // Realistic Underhand Receive (Dig): drop low to cushion -> pop upward!
-              a.digT = Math.max(0, a.digT - simDt * 2.7);
+              a.digT = Math.max(0, a.digT - simDt * 2.10);
               const u = 1 - a.digT;
               if (u < 0.35) {
                 const dip = Math.sin((u / 0.35) * Math.PI * 0.5);
