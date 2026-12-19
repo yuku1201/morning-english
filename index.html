@@ -35688,12 +35688,14 @@
       }
 
       function syncAllFromState() {
-        const _volFs = (typeof getFarmState === 'function') ? getFarmState() : null;
-        const _volUnlocked = Boolean(_volFs && (_volFs.volleyUnlocked || _volFs.volleyQuestStep >= 2));
-        if (typeof volleyCourtGroup !== 'undefined') volleyCourtGroup.visible = _volUnlocked;
-        if (typeof volleyLostBallGroup !== 'undefined') volleyLostBallGroup.visible = !_volUnlocked;
-        if (typeof syncVolleyMaterialMeshes === 'function') syncVolleyMaterialMeshes();
-        if (typeof volPillEl !== 'undefined' && volPillEl) volPillEl.classList.add('hidden');
+        try {
+          const _volFs = (typeof getFarmState === 'function') ? getFarmState() : null;
+          const _volUnlocked = Boolean(_volFs && (_volFs.volleyUnlocked || _volFs.volleyQuestStep >= 2));
+          if (typeof volleyCourtGroup !== 'undefined') volleyCourtGroup.visible = _volUnlocked;
+          if (typeof volleyLostBallGroup !== 'undefined') volleyLostBallGroup.visible = !_volUnlocked;
+          if (typeof syncVolleyMaterialMeshes === 'function') syncVolleyMaterialMeshes();
+          if (typeof volPillEl !== 'undefined' && volPillEl) volPillEl.classList.add('hidden');
+        } catch (_) {}
         const fs = ensureTodaySecretsState();
         if (Array.isArray(fs.discoveredSpots25d)) {
           fs.discoveredSpots25d.forEach((id) => discoveredSet.add(id));
@@ -42310,6 +42312,9 @@
 
       function updateVolley3D(dtSec, nowSec) {
         if (!volleyGame.active) {
+          const _vUnl = isVolleyUnlocked();
+          if (volleyCourtGroup.visible !== _vUnl) volleyCourtGroup.visible = _vUnl;
+          if (volleyLostBallGroup.visible !== !_vUnl) volleyLostBallGroup.visible = !_vUnl;
           if (volleyCourtGroup.visible) {
             volleyIdleBall.rotation.y += dtSec * 0.4;
           }
