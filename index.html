@@ -769,70 +769,82 @@
     }
     #f25-volley-setup.hidden, #f25-volley-result.hidden { display: none !important; }
     .f25-vol-card {
-      width: min(100%, 348px); max-height: 100%; overflow-y: auto;
-      border-radius: 22px; padding: 12px 13px 13px;
-      background: linear-gradient(180deg, #fffdf6 0%, #f7ebd2 100%);
-      border: 3px solid #6b3e19;
-      box-shadow: 0 12px 30px rgba(38, 22, 10, 0.36), inset 0 1px 0 rgba(255,255,255,0.85);
+      width: min(100%, 346px); max-height: 100%; overflow-y: auto;
+      border-radius: 24px; padding: 12px 14px 14px;
+      background: linear-gradient(180deg, #fffef9 0%, #f9efe0 100%);
+      border: 2.5px solid #7c4a1d;
+      box-shadow: 0 16px 36px rgba(32, 18, 6, 0.34), inset 0 1px 0 rgba(255,255,255,0.92);
       color: #4a2e19;
     }
     .f25-vol-title {
-      font-size: 16px; font-weight: 900; text-align: center; color: #5c3415;
+      font-size: 15px; font-weight: 900; text-align: center; color: #fff;
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      margin-bottom: 8px;
+      padding: 8px 12px; border-radius: 15px; margin-bottom: 10px;
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #f59e0b 100%);
+      text-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+      letter-spacing: 0.02em;
     }
     .f25-vol-sec-lbl {
-      font-size: 11px; font-weight: 900; color: #7c4d25; margin: 7px 0 4px;
-      display: flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 900; color: #8c5a2b; margin: 9px 0 5px 2px;
+      display: flex; align-items: center; gap: 4px; letter-spacing: 0.03em;
     }
     .f25-vol-partners {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
     }
     .f25-vol-pbtn {
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 6px 4px; border-radius: 14px; cursor: pointer;
-      background: #fffdf8; border: 2.5px solid #d9be92; transition: all 0.14s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 10px 6px 9px; border-radius: 17px; cursor: pointer;
+      background: linear-gradient(180deg, #ffffff 0%, #fdf8ee 100%);
+      border: 2px solid #e2cfa9;
+      box-shadow: 0 2px 6px rgba(74, 42, 18, 0.08);
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
     }
     .f25-vol-pbtn.active {
-      background: linear-gradient(180deg, #fef9c3 0%, #fde68a 100%);
-      border-color: #d97706; box-shadow: 0 3px 0 #b45309; transform: translateY(-1px);
+      background: linear-gradient(180deg, #fffbeb 0%, #fef08a 100%);
+      border-color: #ea580c;
+      box-shadow: 0 4px 0 #c2410c, 0 8px 16px rgba(234, 88, 12, 0.22);
+      transform: translateY(-2px);
     }
     .f25-vol-pbtn img {
-      width: 44px; height: 44px; object-fit: contain; pointer-events: none;
+      width: 58px; height: 58px; object-fit: contain; pointer-events: none;
+      filter: drop-shadow(0 3px 4px rgba(74, 42, 18, 0.14));
     }
     .f25-vol-pbtn span {
-      font-size: 11.5px; font-weight: 900; color: #4a2e19; white-space: nowrap;
+      font-size: 13px; font-weight: 900; color: #4a2e19; white-space: nowrap;
     }
     .f25-vol-pos {
-      font-size: 9.5px; font-weight: 900; padding: 1.5px 6px; border-radius: 999px;
-      color: #fff; white-space: nowrap; margin-top: 1px;
+      font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      color: #fff; white-space: nowrap; letter-spacing: 0.02em;
+      box-shadow: 0 1.5px 4px rgba(0, 0, 0, 0.14);
     }
-    .f25-vol-pos.s  { background: #0284c7; }
-    .f25-vol-pos.l  { background: #059669; }
-    .f25-vol-pos.oh { background: #ea580c; }
-    .f25-vol-trait {
-      font-size: 9px; font-weight: 800; color: #7c4d25; line-height: 1.15;
-      text-align: center; margin-top: 1px;
-    }
+    .f25-vol-pos.s  { background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%); }
+    .f25-vol-pos.l  { background: linear-gradient(180deg, #10b981 0%, #059669 100%); }
+    .f25-vol-pos.oh { background: linear-gradient(180deg, #f97316 0%, #ea580c 100%); }
     .f25-vol-seg {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      padding: 3px; border-radius: 14px;
+      background: rgba(120, 74, 34, 0.09);
+      border: 1.5px solid rgba(181, 136, 82, 0.25);
     }
     .f25-vol-sbtn {
-      padding: 7px 4px; border-radius: 12px; font-size: 12px; font-weight: 900;
-      background: #fffdf8; border: 2px solid #d9be92; color: #5c3415;
+      padding: 7px 4px; border-radius: 11px; font-size: 12px; font-weight: 900;
+      background: transparent; border: 1.5px solid transparent; color: #6b4220;
       cursor: pointer; white-space: nowrap; transition: all 0.12s ease;
     }
     .f25-vol-sbtn.active {
-      background: #0f766e; border-color: #0d5c56; color: #fff;
-      box-shadow: 0 2px 0 #0b4a45;
+      background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+      border-color: #0d5c56; color: #fff;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.30);
     }
     .f25-vol-actions {
-      display: flex; gap: 8px; margin-top: 11px;
+      display: flex; gap: 8px; margin-top: 13px;
     }
     .f25-vol-start {
-      flex: 1; padding: 10px 12px; border-radius: 15px; font-size: 14px; font-weight: 900;
-      color: #fff; background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-      border: 2.5px solid #92400e; box-shadow: 0 3px 0 #92400e; cursor: pointer;
+      flex: 1; padding: 11px 14px; border-radius: 16px; font-size: 14.5px; font-weight: 900;
+      color: #fff; background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      border: 2px solid #9a3412; box-shadow: 0 3.5px 0 #9a3412, 0 6px 14px rgba(234, 88, 12, 0.28);
+      cursor: pointer; letter-spacing: 0.03em;
     }
     .f25-vol-start:active { transform: translateY(2px); box-shadow: 0 1px 0 #92400e; }
     .f25-vol-back {
@@ -4739,19 +4751,16 @@
                           <img src="./assets/images/093_wc_panda_4de2016dec.webp" alt="パンダ">
                           <span>パンダ</span>
                           <em class="f25-vol-pos s" style="font-style:normal;">S セッター</em>
-                          <small class="f25-vol-trait">トス完璧・強打UP</small>
                         </button>
                         <button type="button" class="f25-vol-pbtn" data-vol-partner="elephant">
                           <img src="./assets/images/097_wc_elephant_9c36990066.webp" alt="ゾウ">
                           <span>ゾウ</span>
                           <em class="f25-vol-pos l" style="font-style:normal;">L リベロ</em>
-                          <small class="f25-vol-trait">守備最強・1回救済</small>
                         </button>
                         <button type="button" class="f25-vol-pbtn" data-vol-partner="tiger">
                           <img src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="トラ">
                           <span>トラ</span>
                           <em class="f25-vol-pos oh" style="font-style:normal;">OH エース</em>
-                          <small class="f25-vol-trait">剛速球・ブロック粉砕</small>
                         </button>
                       </div>
                       <div class="f25-vol-sec-lbl">🔥 つよさ</div>
@@ -39673,6 +39682,7 @@
         slowMoScale: 1.0,
         challengeCount: 0,
         camFocus: null,
+        camShot: null,
         zoomPunchT: 0,
         starEmitAcc: 0,
         timers: [],
@@ -39742,6 +39752,10 @@
       }
 
       const VOLLEY_CHALLENGE_MAX = 3;
+      // v104: Dynamic Broadcast Multi-Angle Camera Director (makes digs, spike direction & sharpness unmistakable!)
+      function triggerVolleyCamShot({ dur = 1.15, camX = 0, camY = 6.2, camZ = 14.5, lookX = 0, lookY = 1.8, lookZ = 0, trackBall = 0.35 } = {}) {
+        volleyGame.camShot = { t: dur, dur, camX, camY, camZ, lookX, lookY, lookZ, trackBall };
+      }
       function triggerVolleySlowMo(durSec = 0.85, scale = 0.30, zoom = 0.65) {
         volleyGame.slowMoT = Math.max(volleyGame.slowMoT || 0, durSec);
         volleyGame.slowMoScale = Math.min(volleyGame.slowMoScale || 1.0, scale);
@@ -39798,6 +39812,7 @@
         volleyGame.slowMoT = 0;
         volleyGame.slowMoScale = 1.0;
         volleyGame.camFocus = null;
+        volleyGame.camShot = null;
         hideVolleyJudge();
         clearVolleyLineFlashes();
         clearVolleyActionFx();
@@ -40079,6 +40094,7 @@
       function startVolleyPoint() {
         clearVolleyTimers();
         volleyGame.camFocus = null;
+        volleyGame.camShot = null;
         volleyGame.slowMoT = 0;
         volleyGame.slowMoScale = 1.0;
         hideVolleyJudge();
@@ -40115,6 +40131,7 @@
           addVolleyTimer(() => {
             const isCpuFloater = Math.random() < 0.42;
             triggerVolleyJump(cpu1, isCpuFloater ? 'floater' : 'spike', isCpuFloater ? 0.95 : 1.85, isCpuFloater ? -0.42 : -1.15, isCpuFloater ? 0.46 : 0.62);
+            triggerVolleyCamShot({ dur: 1.25, camX: 8.6, camY: 4.8, camZ: 10.6, lookX: -2.8, lookY: 1.7, lookZ: 0.2, trackBall: 0.45 });
             cpu1.tx = 4.6; cpu1.tz = -1.6; // Sprint back onto court after serving!
             playVolleySfx(isCpuFloater ? 'hit' : 'spike');
             if (isCpuFloater) showVolleyCallout('🌊 FLOATER SERVE!', 'あいての変化球サーブ！', 850);
@@ -40144,6 +40161,9 @@
             volleyGame.actors.partner.celebT = 1.25;
             volleyGame.actors.cpu1.slumpT = 0.95;
             volleyGame.actors.cpu2.slumpT = 0.95;
+          }
+          if (!volleyGame.camFocus) {
+            triggerVolleyCamShot({ dur: 1.45, camX: -3.2, camY: 4.5, camZ: 11.4, lookX: -3.2, lookY: 1.6, lookZ: 0.0, trackBall: 0.0 });
           }
           volleyGame.server = 'you';
         } else {
@@ -40304,6 +40324,7 @@
         launchVolleyBall(lx, 1.3, lz, peakY, dur + 0.06, incomingPower, () => {
           playVolleySfx('hit');
           triggerVolleyDig(defender);
+          triggerVolleyCamShot({ dur: 0.95, camX: Math.min(7.5, lx + 2.4), camY: 3.1, camZ: 9.8, lookX: lx - 1.2, lookY: 2.3, lookZ: lz * 0.5, trackBall: 0.50 });
           spawnVolleyBurst(lx, 0.25, lz, 0xfef3c7, 8, 0.08);
           if (incomingPower) showVolleyCallout('☝️ ONE TOUCH!', 'あいてが必死にひろった！', 800);
           const setX = 2.0;
@@ -40343,6 +40364,7 @@
                 const youBlocker = (Math.hypot(you.tx - ax, you.tz - az) <= Math.hypot(partner.tx - ax, partner.tz - az)) ? partner : you;
                 youBlocker.tx = -1.25; youBlocker.tz = Math.max(-2.6, Math.min(2.6, atkStartZ));
                 triggerVolleyJump(youBlocker, 'block', 1.85, 0, 0.66);
+                triggerVolleyCamShot({ dur: 1.15, camX: 0.4, camY: 4.2, camZ: 11.4, lookX: -0.8, lookY: 2.2, lookZ: atkStartZ * 0.4, trackBall: 0.40 });
                 const cpuStrong = Math.random() < (volleyGame.diffId === 'hard' ? 0.65 : 0.42);
                 launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.70 : 0.86, cpuStrong, () => {
                   volleyGame.rally++;
@@ -40429,6 +40451,7 @@
           if (isFast) {
             // Approach run-up + forward Jump Serve!
             triggerVolleyJump(you, 'spike', 2.0, 1.35, 0.64);
+            triggerVolleyCamShot({ dur: 1.35, camX: -9.4, camY: 4.6, camZ: 9.2, lookX: 3.6, lookY: 1.6, lookZ: 0.0, trackBall: 0.55 });
             you.tx = -4.6; you.tz = 1.7;
             playVolleySfx('spike');
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.95, zoom: 0.95, flash: true, speedlines: true, rainbow: true, speedDur: 620 });
@@ -40438,6 +40461,7 @@
           } else {
             // Knuckleball Floater Serve!
             triggerVolleyJump(you, 'floater', 0.90, 0.45, 0.46);
+            triggerVolleyCamShot({ dur: 1.25, camX: -8.2, camY: 5.0, camZ: 10.6, lookX: 3.0, lookY: 2.0, lookZ: 0.0, trackBall: 0.50 });
             you.tx = -4.6; you.tz = 1.7;
             playVolleySfx('hit');
             showVolleyCallout('🌊 FLOATER SERVE!', 'ゆれて落ちる変化球サーブ！', 900);
@@ -40474,12 +40498,14 @@
           } else if (isOutOfCourt) {
             volleyGame.stats.outCovers++;
             receiver.diveT = 0.9; receiver.diveDir = 1;
+            triggerVolleyCamShot({ dur: 1.15, camX: receiver.x - 1.8, camY: 2.9, camZ: 10.4, lookX: -1.5, lookY: 2.4, lookZ: receiver.z * 0.5, trackBall: 0.50 });
             playVolleySfx('pancake');
             spawnVolleyBurst(receiver.x, 0.15, receiver.z, 0xf3d8a3, 12, 0.11);
             showVolleyCallout('🏃 OUT-OF-COURT COVER!!', 'コート外から必死につないだ！', 1100);
           } else {
             triggerVolleyDig(receiver);
             playVolleySfx('hit');
+            triggerVolleyCamShot({ dur: 1.05, camX: Math.max(-7.6, receiver.x - 2.4), camY: 2.8, camZ: 9.6, lookX: receiver.x + 1.8, lookY: 2.4, lookZ: receiver.z * 0.45, trackBall: 0.55 });
             spawnVolleyBurst(receiver.x, 0.25, receiver.z, 0xfef3c7, 8, 0.08);
           }
 
@@ -40580,6 +40606,7 @@
             volAimEl.classList.toggle('special', isSpecial);
             volAimEl.classList.remove('hidden');
           }
+          triggerVolleyCamShot({ dur: 3.3, camX: -7.6, camY: 5.2, camZ: 10.8, lookX: 2.6, lookY: 1.6, lookZ: 0.0, trackBall: 0.20 });
         }
       }
 
@@ -40615,6 +40642,7 @@
           triggerVolleyJuice({ hitStop: 0.13, shake: 1.20, zoom: 1.15, flash: true, speedlines: true, rainbow: true, speedDur: 850 });
           spawnVolleyStarBurst(spiker.x + 0.5, 3.0, spiker.z, spInfo.palette, 36, 0.24);
           showVolleyCallout(spInfo.title, spInfo.sub, 1300);
+          triggerVolleyCamShot({ dur: 1.45, camX: -4.6, camY: 4.1, camZ: 8.8, lookX: 3.2, lookY: 1.5, lookZ: 0.0, trackBall: 0.72 });
           triggerCpuReturn(true, 'SPECIAL', 'rainbow', blocker, { ...spInfo, course });
           return;
         }
@@ -40625,6 +40653,7 @@
           playVolleySfx('feint');
           spawnVolleyStarBurst(spiker.x + 0.4, 2.8, spiker.z, [0xffffff, 0xe9d5ff, 0xfef08a], 10, 0.11);
           showVolleyCallout('🪶 FEINT!!', 'ブロックの後ろへ ふわっと軟打！', 950);
+          triggerVolleyCamShot({ dur: 1.35, camX: 0.4, camY: 6.4, camZ: 10.0, lookX: 1.8, lookY: 1.5, lookZ: spiker.tz * 0.45, trackBall: 0.55 });
           triggerCpuReturn(false, 'FEINT', 'feint', blocker);
           return;
         }
@@ -40722,6 +40751,13 @@
             spawnVolleyStarBurst(spiker.x + 0.5, 2.9, spiker.z, VOLLEY_RAINBOW, 26, 0.20);
           } else {
             spawnVolleyStarBurst(spiker.x + 0.5, 2.8, spiker.z, [0xffd500, 0x00b8ff, 0xffffff], 14, 0.15);
+          }
+          if (course === 'STRAIGHT') {
+            triggerVolleyCamShot({ dur: 1.35, camX: 1.4, camY: 3.3, camZ: 10.4, lookX: 5.4, lookY: 1.1, lookZ: spiker.tz * 0.65, trackBall: 0.60 });
+          } else if (course === 'BACK_ATTACK') {
+            triggerVolleyCamShot({ dur: 1.40, camX: -8.4, camY: 5.6, camZ: 9.4, lookX: 3.4, lookY: 1.6, lookZ: 0.0, trackBall: 0.60 });
+          } else {
+            triggerVolleyCamShot({ dur: 1.35, camX: -2.8, camY: 5.8, camZ: 11.0, lookX: 3.4, lookY: 1.1, lookZ: -spiker.tz * 0.6, trackBall: 0.60 });
           }
           const curveChoice = isRainbowSpike ? 'rainbow' : 'power';
           triggerCpuReturn(effectiveFast || course === 'BACK_ATTACK', course, curveChoice, blocker);
@@ -40861,6 +40897,7 @@
         volleyGame.specialGauge = 0;
         volleyGame.challengeCount = 0;
         volleyGame.camFocus = null;
+        volleyGame.camShot = null;
         volleyGame.liberoSaveUsed = false;
         volleyGame.qPool = [];
         updateVolleyLiberoBadge();
@@ -40961,10 +40998,14 @@
           volleyGame.hitStopT = Math.max(0, volleyGame.hitStopT - dtSec);
           return;
         }
-        // v98: Advance Challenge Close-Up camera timer in real time
+        // v98+v104: Advance Challenge Close-Up & Broadcast Multi-Angle camera timers in real time
         if (volleyGame.camFocus && volleyGame.camFocus.t > 0) {
           volleyGame.camFocus.t = Math.max(0, volleyGame.camFocus.t - dtSec);
           if (volleyGame.camFocus.t <= 0) volleyGame.camFocus = null;
+        }
+        if (volleyGame.camShot && volleyGame.camShot.t > 0) {
+          volleyGame.camShot.t = Math.max(0, volleyGame.camShot.t - dtSec);
+          if (volleyGame.camShot.t <= 0) volleyGame.camShot = null;
         }
         // v97: Smooth cinematic Slow-Motion time dilation (for blocks, suikomi, and line-in/out landings!)
         let simDt = dtSec;
@@ -43945,6 +43986,27 @@
           targetLookX = VOLLEY_COURT_X + bOffX * 0.72;
           targetLookY = VOLLEY_COURT_Y + (isNarrow ? 1.85 : 1.75);
           targetLookZ = VOLLEY_COURT_Z - 0.25;
+          if (volleyGame.camShot && volleyGame.camShot.t > 0 && !(volleyGame.camFocus && volleyGame.camFocus.t > 0)) {
+            const cs = volleyGame.camShot;
+            const elCs = cs.dur - cs.t;
+            const inW = Math.min(1, elCs / 0.22);
+            const outW = Math.min(1, cs.t / 0.34);
+            const w = Math.min(inW, outW);
+            const sw = w * w * (3 - 2 * w);
+            const tb = cs.trackBall || 0;
+            const sCamX = VOLLEY_COURT_X + cs.camX + volleyGame.ball.x * tb * 0.25;
+            const sCamY = VOLLEY_COURT_Y + cs.camY;
+            const sCamZ = VOLLEY_COURT_Z + cs.camZ * (isNarrow ? 1.24 : 1.0);
+            const sLookX = VOLLEY_COURT_X + cs.lookX + (volleyGame.ball.x - cs.lookX) * tb;
+            const sLookY = VOLLEY_COURT_Y + cs.lookY + (volleyGame.ball.y - cs.lookY) * tb * 0.55;
+            const sLookZ = VOLLEY_COURT_Z + cs.lookZ + (volleyGame.ball.z - cs.lookZ) * tb * 0.55;
+            targetCamX  = targetCamX  + (sCamX - targetCamX) * sw;
+            targetCamY  = targetCamY  + (sCamY - targetCamY) * sw;
+            targetCamZ  = targetCamZ  + (sCamZ - targetCamZ) * sw;
+            targetLookX = targetLookX + (sLookX - targetLookX) * sw;
+            targetLookY = targetLookY + (sLookY - targetLookY) * sw;
+            targetLookZ = targetLookZ + (sLookZ - targetLookZ) * sw;
+          }
           if (volleyGame.camFocus && volleyGame.camFocus.t > 0) {
             const cf = volleyGame.camFocus;
             const elapsedCf = cf.dur - cf.t;
