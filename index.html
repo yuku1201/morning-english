@@ -1388,6 +1388,14 @@
       border-radius: 18px; padding: 7px 8px 8px;
       box-shadow: 0 -4px 16px rgba(38, 22, 10, 0.22);
     }
+    .f25-vol-next-btn {
+      display: inline-block; margin-left: 7px; padding: 2px 9px;
+      border-radius: 999px; border: 1.5px solid #f59e0b;
+      background: #fffbeb; color: #92400e;
+      font-size: 11px; font-weight: 900; cursor: pointer;
+      vertical-align: middle; box-shadow: 0 1.5px 0 #d97706;
+    }
+    .f25-vol-next-btn:active { transform: translateY(1px); box-shadow: none; }
     .f25-vol-hint {
       font-size: 11.5px; font-weight: 900; color: #7c4d25; text-align: center;
       line-height: 1.2; min-height: 15px;
@@ -30622,6 +30630,9 @@
         wc_pig: "./assets/images/096_wc_pig_967ce43f66.webp",
         wc_elephant: "./assets/images/097_wc_elephant_9c36990066.webp",
         wc_tiger: "./assets/images/098_wc_tiger_422af0e4fa.webp",
+      wc_panda_block: "./assets/images/wc_panda_block.webp",
+      wc_elephant_block: "./assets/images/wc_elephant_block.webp",
+      wc_tiger_block: "./assets/images/wc_tiger_block.webp",
         wc_komodo: "./assets/images/099_wc_komodo_db682658b0.webp",
         wc_snowleopard: "./assets/images/100_wc_snowleopard_25c2e90bed.webp",
         wc_chick: "./assets/images/101_wc_chick_9f5e03964e.webp",
@@ -39668,40 +39679,20 @@
         const cv = document.createElement('canvas');
         cv.width = 192; cv.height = 144;
         const g = cv.getContext('2d');
-        // Glowing arched barrier behind twin raised palms
-        const grad = g.createRadialGradient(96, 86, 12, 96, 78, 86);
-        grad.addColorStop(0, 'rgba(255, 255, 255, 0.92)');
-        grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.72)');
+        // v131: Clean translucent glowing block-shield arch (no detached human hands covering animal faces!)
+        const grad = g.createRadialGradient(96, 98, 14, 96, 92, 86);
+        grad.addColorStop(0, 'rgba(254, 240, 138, 0.42)');
+        grad.addColorStop(0.55, 'rgba(56, 189, 248, 0.52)');
         grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
         g.fillStyle = grad;
-        g.beginPath(); g.arc(96, 86, 82, Math.PI, 0); g.lineTo(178, 134); g.lineTo(14, 134); g.closePath(); g.fill();
-        // Crisp arched top rim
+        g.beginPath(); g.arc(96, 98, 82, Math.PI, 0); g.lineTo(178, 132); g.lineTo(14, 132); g.closePath(); g.fill();
+        // Double glowing shield arch rim
         g.strokeStyle = '#fef08a';
-        g.lineWidth = 6;
-        g.beginPath(); g.arc(96, 88, 72, Math.PI * 1.12, -Math.PI * 0.12); g.stroke();
-        // Twin raised stylized palms (left & right) so "BLOCK HANDS!" reads instantly
-        const drawPalm = (cx, tilt) => {
-          g.save();
-          g.translate(cx, 76);
-          g.rotate(tilt);
-          g.fillStyle = '#fffdf5';
-          g.strokeStyle = '#0369a1';
-          g.lineWidth = 4;
-          // Palm base
-          g.beginPath(); g.arc(0, 14, 18, 0, Math.PI * 2); g.fill(); g.stroke();
-          // 4 raised fingers
-          [-12, -4, 4, 12].forEach((fx, fi) => {
-            const fh = (fi === 1 || fi === 2) ? 28 : 22;
-            g.beginPath();
-            g.moveTo(fx - 3.5, 6); g.lineTo(fx - 3.5, 6 - fh);
-            g.arc(fx, 6 - fh, 3.5, Math.PI, 0);
-            g.lineTo(fx + 3.5, 6); g.closePath();
-            g.fill(); g.stroke();
-          });
-          g.restore();
-        };
-        drawPalm(64, -0.10);
-        drawPalm(128, 0.10);
+        g.lineWidth = 7;
+        g.beginPath(); g.arc(96, 98, 72, Math.PI * 1.08, -Math.PI * 0.08); g.stroke();
+        g.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        g.lineWidth = 3.5;
+        g.beginPath(); g.arc(96, 98, 58, Math.PI * 1.12, -Math.PI * 0.12); g.stroke();
         const tex = new THREE.CanvasTexture(cv);
         tex.encoding = THREE.sRGBEncoding;
         const mesh = new THREE.Mesh(
@@ -40146,6 +40137,8 @@
         handR.position.set(f0 * 0.46, h * 0.42, 0.14);
         handL.scale.set(f0 * hScale, hScale, 1);
         handR.scale.set(f0 * hScale, hScale, 1);
+        handL.visible = false;
+        handR.visible = false;
 
         const sh = new THREE.Mesh(
           new THREE.CircleGeometry(w * 0.39, 18),
@@ -40162,9 +40155,10 @@
         group.add(handR);
         group.add(plate);
         volleyMatchGroup.add(group);
-        return {
+        const actor = {
           artKey,
           group, sprite, shadow: sh, plate, handL, handR, handScale: hScale, baseH: h,
+          normalTex: tex, blockTex: null, usingBlockTex: false,
           facing: f0,
           x: 0, z: 0, tx: 0, tz: 0, y: 0,
           jumpT: 0, jumpH: 0, jumpFwdX: 0, jumpType: 'spike', jumpDur: 0.58,
@@ -40172,6 +40166,15 @@
           diveT: 0, diveDir: 0, slideVX: 0, slideVZ: 0, sandTrailT: 0,
           celebT: 0, squashT: 0
         };
+        const _blockKey = artKey + '_block';
+        if (ART[_blockKey]) {
+          texLoader.load(ART[_blockKey], (bt) => {
+            bt.encoding = THREE.sRGBEncoding;
+            bt.minFilter = THREE.LinearFilter;
+            actor.blockTex = bt;
+          });
+        }
+        return actor;
       }
 
       // v96+v105: Realistic volleyball motion triggers + 1-step dig lunge + pinpoint white contact ring
@@ -40962,7 +40965,8 @@
         }
       }
 
-      function awardVolleyPoint(winner, title, sub) {
+      function awardVolleyPoint(winner, title, sub, opts = null) {
+        const isQuizMiss = !!(opts && opts.isQuizMiss);
         clearVolleyTimers();
         volleyGame.phase = 'point';
         volleyGame.touchChain = 0;
@@ -40997,12 +41001,27 @@
           volleyGame.server = 'cpu';
         }
         updateVolleyScoreUI();
-        showVolleyCallout(title, sub, 1550);
+        showVolleyCallout(title, sub, isQuizMiss ? 5400 : 1550);
 
-        if (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS) {
-          addVolleyTimer(() => showVolleyResult(), 2350);
+        const isMatchEnd = (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS);
+        const nextDelay = isQuizMiss ? (isMatchEnd ? 4600 : 5600) : (isMatchEnd ? 2350 : 2950);
+        if (isQuizMiss && volHintEl) {
+          volHintEl.textContent = sub || '';
+          const nextBtn = document.createElement('button');
+          nextBtn.type = 'button';
+          nextBtn.className = 'f25-vol-next-btn';
+          nextBtn.textContent = isMatchEnd ? 'けっかへ ▶' : 'つぎへ ▶';
+          nextBtn.addEventListener('click', () => {
+            if (volleyGame.phase !== 'point') return;
+            if (isMatchEnd) showVolleyResult();
+            else startVolleyPoint();
+          });
+          volHintEl.appendChild(nextBtn);
+        }
+        if (isMatchEnd) {
+          addVolleyTimer(() => showVolleyResult(), nextDelay);
         } else {
-          addVolleyTimer(() => startVolleyPoint(), 2950);
+          addVolleyTimer(() => startVolleyPoint(), nextDelay);
         }
       }
 
@@ -41843,7 +41862,7 @@
         if (volleyGame.qMode === 'serve') volleyGame.netRippleT = 1.0;
         launchVolleyBall(dropX, 0.36, dropZ, 1.8, 0.42, false, () => {
           spawnVolleyBurst(dropX, 0.15, dropZ, 0xfca5a5, 10, 0.09);
-          awardVolleyPoint('cpu', volleyGame.qMode === 'serve' ? 'NET MISS!' : 'POINT CPU!', subMsg);
+          awardVolleyPoint('cpu', volleyGame.qMode === 'serve' ? 'NET MISS!' : 'POINT CPU!', subMsg, { isQuizMiss: true });
         }, false);
       }
 
@@ -42922,7 +42941,10 @@
           volleyBlockWall.t = Math.max(0, volleyBlockWall.t - simDt);
           const ba = volleyBlockWall.actor;
           const fade = Math.min(1, volleyBlockWall.t / 0.22);
-          volleyBlockWall.mesh.position.set(ba.x + ba.facing * 0.35, Math.max(2.25, ba.sprite.position.y + 0.92), ba.z);
+          const bwX = ba.x + ba.facing * 0.35;
+          const bwZ = ba.z;
+          volleyBlockWall.mesh.position.set(bwX, Math.max(2.55, ba.sprite.position.y + 1.18), bwZ);
+          volleyBlockWall.mesh.rotation.y = Math.atan2((camera.position.x - VOLLEY_COURT_X) - bwX, (camera.position.z - VOLLEY_COURT_Z) - bwZ);
           const bSc = volleyBlockWall.hitFlash ? (1.12 + Math.sin(nowSec * 36) * 0.12) : 1.0;
           volleyBlockWall.mesh.scale.set(bSc, bSc, 1);
           volleyBlockWall.mesh.material.color.setHex(volleyBlockWall.hitFlash ? 0xfef08a : 0xffffff);
@@ -43000,7 +43022,23 @@
             );
             if (a.sprite) a.sprite.visible = !_hideSelfFp;
             if (a.shadow) a.shadow.visible = !_hideSelfFp;
-            if (a.label) a.label.visible = !_hideSelfFp;
+            if (a.plate) a.plate.visible = !_hideSelfFp;
+            if (a.handL) a.handL.visible = false;
+            if (a.handR) a.handR.visible = false;
+            // v132: Swap to dedicated raised-arms blocking watercolor sprite during active block stances/jumps
+            const _isBlockingPose = (
+              (volleyGame.phase === 'aim' && volleyGame.aimPending && a === volleyGame.aimPending.blocker && volleyGame.aimPending.blockerStance !== 'no_block') ||
+              (volleyGame.spikeWindup && a === volleyGame.spikeWindup.blocker && volleyGame.spikeWindup.blockerStance !== 'no_block') ||
+              (a.jumpT > 0 && a.jumpType === 'block')
+            );
+            if (a.sprite && a.sprite.material && a.normalTex) {
+              const _wantBlock = Boolean(_isBlockingPose && a.blockTex);
+              if (a.usingBlockTex !== _wantBlock) {
+                a.sprite.material.map = _wantBlock ? a.blockTex : a.normalTex;
+                a.sprite.material.needsUpdate = true;
+                a.usingBlockTex = _wantBlock;
+              }
+            }
             const dx = (a.tx - a.x) * moveLerp;
             const dz = (a.tz - a.z) * moveLerp;
             a.x += dx;
@@ -43178,7 +43216,10 @@
               const s = Math.sin(a.squashT * Math.PI) * 0.18;
               sx += s; sy -= s;
             }
-            a.group.position.set(a.x + fwdOffX, 0, a.z);
+            const _ax = a.x + fwdOffX;
+            a.group.position.set(_ax, 0, a.z);
+            // v130: Y-axis billboard toward camera so 2.5D opponents ALWAYS face straight ahead (never paper-thin from 1st-person spike POV!)
+            a.group.rotation.y = Math.atan2((camera.position.x - VOLLEY_COURT_X) - _ax, (camera.position.z - VOLLEY_COURT_Z) - a.z);
             const bodyY = a.baseH * 0.48 * sy + py;
             a.sprite.position.y = bodyY;
             a.sprite.scale.set(a.facing * sx, sy, 1);
@@ -43195,7 +43236,15 @@
               let lx = f * 0.30, ly = bodyY - 0.12, lz = -0.06, lRot = -f * 0.25, lSc = 1.0;
               let rx = f * 0.44, ry = bodyY - 0.14, rz =  0.14, rRot = -f * 0.32, rSc = 1.0;
 
-              if (a.diveT > 0) {
+              if (((volleyGame.phase === 'aim' && volleyGame.aimPending && a === volleyGame.aimPending.blocker && volleyGame.aimPending.blockerStance !== 'no_block') ||
+                   (volleyGame.spikeWindup && a === volleyGame.spikeWindup.blocker && volleyGame.spikeWindup.blockerStance !== 'no_block'))) {
+                // v130: Blocker holds both hands raised high over the net during 1st-person read!
+                lx = -0.34; rx = 0.34;
+                ly = bodyY + hTop * 1.15; ry = bodyY + hTop * 1.15;
+                lz = 0.14; rz = 0.14;
+                lRot = 0.14; rRot = -0.14;
+                lSc = 1.18; rSc = 1.18;
+              } else if (a.diveT > 0) {
                 // Pancake floor slide: dominant hand stretches flat right along the sand!
                 const dArc = Math.sin(Math.min(1, a.diveT) * Math.PI);
                 rx = f * (0.44 + 0.54 * dArc);
