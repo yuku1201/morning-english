@@ -502,6 +502,122 @@
     .anim-clash-art-slam {
       animation: clash-art-slam 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+    /* v161: Full-Wide Cinema Fighting-Game Battle Mode (脱モーダル!) */
+    #modal-tournament.arena-cinema-mode {
+      padding: 0 !important;
+      background: #020617 !important;
+    }
+    #modal-tournament.arena-cinema-mode #tourn-modal-card {
+      width: 100% !important;
+      max-width: min(100vw, 960px) !important;
+      height: 100dvh !important;
+      max-height: 100dvh !important;
+      border-radius: 0 !important;
+      border: none !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      box-shadow: none !important;
+      background: #020617 !important;
+    }
+    #modal-tournament.arena-cinema-mode #tourn-modal-header {
+      display: none !important;
+    }
+    #modal-tournament.arena-cinema-mode #tourn-phase-arena {
+      position: relative !important;
+      flex: 1 1 100% !important;
+      height: 100% !important;
+      width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      gap: 0 !important;
+      overflow: hidden !important;
+    }
+    #modal-tournament.arena-cinema-mode #tourn-phase-arena > * {
+      margin-top: 0 !important;
+    }
+    #modal-tournament.arena-cinema-mode #arena-stage-bg {
+      position: absolute !important;
+      inset: 0 !important;
+      padding: 0 !important;
+      border-radius: 0 !important;
+      overflow: hidden !important;
+      z-index: 5 !important;
+    }
+    #modal-tournament.arena-cinema-mode #arena-clash-stage {
+      position: absolute !important;
+      inset: 0 !important;
+      margin: 0 !important;
+      border-radius: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      min-height: 100% !important;
+    }
+    #modal-tournament.arena-cinema-mode .arena-panel-img {
+      object-position: center 26%;
+    }
+    /* Hide VS badge once ACT 1 begins so it never blocks fighters */
+    .arena-clash-stage.cam-battle-live .arena-vs-badge {
+      opacity: 0 !important;
+      transform: translate(-50%, -50%) scale(1.4) skewX(-10deg) !important;
+    }
+    /* Sleek Fighting-Game Top HUD floating over full-bleed stage */
+    #modal-tournament.arena-cinema-mode #arena-top-hud {
+      position: absolute !important;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 26 !important;
+      background: linear-gradient(180deg, rgba(2,6,23,0.92) 0%, rgba(2,6,23,0.68) 68%, rgba(2,6,23,0) 100%) !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: max(12px, env(safe-area-inset-top)) 12px 20px 12px !important;
+    }
+    .fg-hp-track-l {
+      transform: skewX(-16deg);
+      border: 1.5px solid rgba(255,255,255,0.72);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.65), inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+    .fg-hp-track-r {
+      transform: skewX(16deg);
+      border: 1.5px solid rgba(255,255,255,0.72);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.65), inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+    .fg-hp-gloss {
+      background: linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.08) 45%, rgba(0,0,0,0.18) 100%);
+    }
+    /* Broadcast Cinema Bottom Subtitle Bar (no heavy yellow box!) */
+    #modal-tournament.arena-cinema-mode #arena-bottom-hud {
+      position: absolute !important;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 26 !important;
+      background: linear-gradient(0deg, rgba(2,6,23,0.96) 0%, rgba(2,6,23,0.82) 66%, rgba(2,6,23,0) 100%);
+      padding: 26px 14px max(16px, env(safe-area-inset-bottom)) 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    #modal-tournament.arena-cinema-mode #arena-log-box {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      padding: 2px 4px !important;
+      min-height: 58px !important;
+    }
+    #modal-tournament.arena-cinema-mode #arena-log-text {
+      font-size: 15px !important;
+      line-height: 1.45 !important;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.98), 0 0 2px rgba(0,0,0,0.95);
+    }
+    #modal-tournament.arena-cinema-mode #arena-log-badge {
+      font-size: 11px !important;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.95);
+    }
     @keyframes hitstop-vibrate {
       0% { transform: translate(-3.5px, 2px) scale(0.92, 1.06); }
       25% { transform: translate(3.5px, -2px) scale(0.93, 1.05); }
@@ -4793,7 +4909,7 @@
           </div>
         </div>
         <!-- Fiery Metallic Arena Header -->
-        <div class="relative z-10 shrink-0 space-y-1">
+        <div id="tourn-modal-header" class="relative z-10 shrink-0 space-y-1">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-1.5 min-w-0">
               <span class="text-xl leading-none drop-shadow-[0_2px_6px_rgba(251,191,36,0.9)] shrink-0">👑</span>
@@ -4947,71 +5063,29 @@
         </div>
 
         <!-- PHASE 2: LIVE AUTO-WATCH BATTLE ARENA -->
-        <div id="tourn-phase-arena" class="relative z-10 hidden flex-1 min-h-0 flex flex-col justify-between space-y-2">
-          <!-- Sleek Top Versus HP HUD (Red Left vs Center Emblem vs Blue Right) -->
-          <div class="relative z-10 grid grid-cols-[1fr_auto_1fr] items-center gap-2 bg-slate-950/80 backdrop-blur-md rounded-2xl px-2.5 py-2 border border-white/15 shadow-lg shrink-0">
-            <!-- Left Fighter HP HUD -->
-            <div class="min-w-0 space-y-1">
-              <div class="flex items-baseline justify-between gap-1">
-                <p id="arena-name-a" class="text-[11px] font-black text-rose-300 truncate">キャラA</p>
-                <span id="arena-hptext-a" class="text-[9px] font-black text-slate-400 font-mono tabular-nums shrink-0">100/100</span>
-              </div>
-              <div class="relative w-full h-3 bg-slate-800 rounded-full overflow-hidden ring-1 ring-rose-500/70">
-                <div id="arena-hptrail-a" class="absolute inset-y-0 left-0 bg-rose-500 rounded-full transition-all duration-700 ease-out" style="width: 100%"></div>
-                <div id="arena-hpbar-a" class="relative z-10 h-full bg-emerald-400 rounded-full transition-all duration-150" style="width: 100%"></div>
-              </div>
-              <span id="arena-status-a" class="block text-[9px] font-extrabold text-amber-300 leading-none empty:hidden"></span>
-            </div>
-
-            <!-- Center Round / Act Emblem -->
-            <div class="px-2.5 py-1 rounded-xl bg-gradient-to-b from-amber-400 to-orange-500 text-slate-950 text-center shadow-sm shrink-0 leading-tight">
-              <p id="arena-round-pill" class="text-[9px] font-black tracking-tight whitespace-nowrap">決勝</p>
-              <p id="arena-turn-num" class="text-[11px] font-black leading-none mt-0.5">ACT 1</p>
-            </div>
-
-            <!-- Right Fighter HP HUD -->
-            <div class="min-w-0 space-y-1">
-              <div class="flex items-baseline justify-between gap-1">
-                <span id="arena-hptext-b" class="text-[9px] font-black text-slate-400 font-mono tabular-nums shrink-0">100/100</span>
-                <p id="arena-name-b" class="text-[11px] font-black text-sky-300 truncate text-right">キャラB</p>
-              </div>
-              <div class="relative w-full h-3 bg-slate-800 rounded-full overflow-hidden ring-1 ring-sky-400/70">
-                <div id="arena-hptrail-b" class="absolute inset-y-0 right-0 bg-rose-500 rounded-full transition-all duration-700 ease-out" style="width: 100%"></div>
-                <div id="arena-hpbar-b" class="relative z-10 h-full bg-emerald-400 rounded-full transition-all duration-150 ml-auto" style="width: 100%"></div>
-              </div>
-              <span id="arena-status-b" class="block text-[9px] font-extrabold text-amber-300 text-right leading-none empty:hidden"></span>
-            </div>
-          </div>
-
-          <!-- Dynamic Full-Bleed Battlefield Stage (fighters float directly over full-card stage!) -->
-          <div id="arena-stage-bg" class="relative z-10 rounded-2xl overflow-visible px-1 py-1.5 flex-1 min-h-0 flex flex-col justify-between">
-            <!-- Legacy inner img kept hidden for compatibility (rendered full-bleed on #tourn-card-stage-bg & #tourn-outer-bg) -->
+        <div id="tourn-phase-arena" class="relative z-10 hidden flex-1 min-h-0 flex flex-col justify-between">
+          <!-- v161: Full-Bleed Battlefield Stage filling 100% of Cinema Viewport -->
+          <div id="arena-stage-bg" class="relative z-10 flex-1 min-h-0 flex flex-col justify-between">
             <img id="arena-stage-img" src="" alt="" class="hidden pointer-events-none absolute inset-0 w-full h-full object-cover object-center" aria-hidden="true" />
             <svg id="arena-stage-scenery" class="hidden pointer-events-none absolute inset-0 w-full h-full opacity-30" viewBox="0 0 360 220" preserveAspectRatio="none" aria-hidden="true"></svg>
-            <!-- Soft Bottom Cinema Gradient handled by full-card veil -->
             <svg id="arena-fx-svg" class="hidden pointer-events-none absolute inset-0 w-full h-full z-30" viewBox="0 0 320 200" fill="none" preserveAspectRatio="none"></svg>
 
-            <!-- Top Stage Tag -->
-            <div class="relative z-10 flex items-center justify-center">
-              <span id="arena-stage-pill" class="px-3 py-0.5 rounded-full bg-slate-950/80 border border-white/15 text-amber-200 text-[10px] font-black tracking-wide shadow-sm">ステージ：ジャングル</span>
-            </div>
-
-            <!-- v158: Full-Bleed Diagonal Anime Clash Stage -->
-            <div id="arena-clash-stage" class="arena-clash-stage relative z-10 my-1">
+            <!-- v158+v161: Full-Bleed Diagonal Anime Clash Stage -->
+            <div id="arena-clash-stage" class="arena-clash-stage relative z-10">
               <!-- Left Fighter Full-Bleed Diagonal Panel -->
               <div id="arena-card-a" class="arena-panel arena-panel-a bg-slate-950">
                 <img id="arena-img-a" src="" alt="" class="arena-panel-img" />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-rose-500/20"></div>
-                <span id="arena-cheer-a" class="hidden absolute top-2.5 left-2.5 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-md">応援中</span>
-                <div id="arena-dmg-a" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-rose-600/40 pr-4"><span id="arena-dmg-text-a" class="arena-dmg-comic">-30</span></div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-rose-500/20"></div>
+                <span id="arena-cheer-a" class="hidden absolute top-[88px] left-3 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-md">応援中</span>
+                <div id="arena-dmg-a" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-rose-600/40 pr-5"><span id="arena-dmg-text-a" class="arena-dmg-comic">-30</span></div>
               </div>
 
               <!-- Right Fighter Full-Bleed Diagonal Panel -->
               <div id="arena-card-b" class="arena-panel arena-panel-b bg-slate-950">
                 <img id="arena-img-b" src="" alt="" class="arena-panel-img" />
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-sky-500/20"></div>
-                <span id="arena-cheer-b" class="hidden absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-md">応援中</span>
-                <div id="arena-dmg-b" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-rose-600/40 pl-4"><span id="arena-dmg-text-b" class="arena-dmg-comic">-30</span></div>
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-sky-500/20"></div>
+                <span id="arena-cheer-b" class="hidden absolute top-[88px] right-3 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-md">応援中</span>
+                <div id="arena-dmg-b" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-rose-600/40 pl-5"><span id="arena-dmg-text-b" class="arena-dmg-comic">-30</span></div>
               </div>
 
               <!-- Diagonal Glowing Energy Seam & VS Core -->
@@ -5021,33 +5095,76 @@
               <!-- v159: Full-Stage Special Clash Illustration Overlay -->
               <div id="arena-clash-art-overlay" class="hidden pointer-events-none absolute inset-0 z-25 overflow-hidden bg-slate-950">
                 <img id="arena-clash-art-img" src="" alt="" class="w-full h-full object-cover object-center" />
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-slate-950/35"></div>
-                <div class="absolute inset-0 ring-4 ring-inset ring-amber-300/90 shadow-[inset_0_0_32px_rgba(250,204,21,0.75)]"></div>
-                <div class="absolute inset-x-0 bottom-2 px-3 flex justify-center">
-                  <span id="arena-clash-art-caption" class="px-3 py-0.5 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 border border-yellow-200 text-[11px] font-black text-white tracking-wide shadow-lg drop-shadow">⚡ 必殺激突！！</span>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/40"></div>
+                <div class="absolute inset-0 ring-4 ring-inset ring-amber-300/90 shadow-[inset_0_0_36px_rgba(250,204,21,0.75)]"></div>
+                <div class="absolute inset-x-0 bottom-[132px] px-3 flex justify-center">
+                  <span id="arena-clash-art-caption" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 border-2 border-yellow-200 text-xs font-black text-white tracking-wide shadow-xl drop-shadow">⚡ 必殺激突！！</span>
                 </div>
               </div>
 
               <!-- Dramatic K.O.!! Finisher Stamp -->
               <div id="arena-ko-banner" class="hidden pointer-events-none absolute inset-0 z-30 flex items-center justify-center bg-slate-950/30">
-                <span class="anim-ko-stamp px-5 py-1.5 rounded-xl bg-gradient-to-b from-amber-300 via-orange-500 to-rose-600 border-4 border-yellow-100 text-4xl font-black tracking-widest text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.95)]">K.O.!!</span>
+                <span class="anim-ko-stamp px-6 py-2 rounded-xl bg-gradient-to-b from-amber-300 via-orange-500 to-rose-600 border-4 border-yellow-100 text-5xl font-black tracking-widest text-white drop-shadow-[0_6px_20px_rgba(0,0,0,0.95)]">K.O.!!</span>
               </div>
             </div>
+          </div>
 
-            <!-- High-Contrast Epithet (Bottom-Left) + Sleek SVG Skip Button (Bottom-Right) -->
-            <div class="relative z-10 flex items-center justify-between gap-2">
-              <span id="arena-fiery-title" class="px-2.5 py-1 rounded-lg bg-slate-950/90 border border-amber-400/70 text-[11px] font-black text-amber-300 shadow truncate"></span>
-              <button id="btn-arena-skip" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-950/90 hover:bg-slate-900 border border-white/25 text-white text-[10px] font-extrabold active:scale-95 transition shrink-0 whitespace-nowrap">
+          <!-- v161: Floating Fighting-Game Skewed Metallic HP HUD -->
+          <div id="arena-top-hud" class="relative z-26 shrink-0 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span id="arena-stage-pill" class="px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/35 text-amber-200 text-[10px] font-black tracking-wide">ステージ：ジャングル</span>
+              <button id="btn-arena-cinema-close" type="button" class="px-2.5 py-0.5 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/25 text-slate-200 text-[10px] font-black active:scale-95 transition">✕ とじる</button>
+            </div>
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+              <!-- Left Fighter Skewed HP -->
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-baseline justify-between gap-1 px-0.5">
+                  <p id="arena-name-a" class="text-xs font-black text-rose-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] truncate">キャラA</p>
+                  <span id="arena-hptext-a" class="text-[10px] font-black text-amber-200 font-mono tabular-nums shrink-0 drop-shadow">100/100</span>
+                </div>
+                <div class="fg-hp-track-l relative w-full h-3.5 bg-slate-900/90 rounded-sm overflow-hidden">
+                  <div id="arena-hptrail-a" class="absolute inset-y-0 left-0 bg-rose-500 transition-all duration-700 ease-out" style="width: 100%"></div>
+                  <div id="arena-hpbar-a" class="relative z-10 h-full bg-emerald-400 transition-all duration-150" style="width: 100%"></div>
+                  <div class="fg-hp-gloss pointer-events-none absolute inset-0 z-20"></div>
+                </div>
+                <span id="arena-status-a" class="block text-[9.5px] font-extrabold text-amber-300 leading-none empty:hidden drop-shadow"></span>
+              </div>
+
+              <!-- Center Slanted Round / Act Emblem -->
+              <div class="px-2.5 py-1 rounded-lg bg-gradient-to-b from-amber-300 via-amber-500 to-orange-600 border border-yellow-100 text-slate-950 text-center shadow-[0_0_16px_rgba(250,204,21,0.75)] shrink-0 leading-tight -skew-x-6">
+                <p id="arena-round-pill" class="text-[9px] font-black tracking-tight whitespace-nowrap">決勝</p>
+                <p id="arena-turn-num" class="text-xs font-black leading-none mt-0.5">ACT 1</p>
+              </div>
+
+              <!-- Right Fighter Skewed HP -->
+              <div class="min-w-0 space-y-1">
+                <div class="flex items-baseline justify-between gap-1 px-0.5">
+                  <span id="arena-hptext-b" class="text-[10px] font-black text-sky-200 font-mono tabular-nums shrink-0 drop-shadow">100/100</span>
+                  <p id="arena-name-b" class="text-xs font-black text-sky-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] truncate text-right">キャラB</p>
+                </div>
+                <div class="fg-hp-track-r relative w-full h-3.5 bg-slate-900/90 rounded-sm overflow-hidden">
+                  <div id="arena-hptrail-b" class="absolute inset-y-0 right-0 bg-rose-500 transition-all duration-700 ease-out" style="width: 100%"></div>
+                  <div id="arena-hpbar-b" class="relative z-10 h-full bg-emerald-400 transition-all duration-150 ml-auto" style="width: 100%"></div>
+                  <div class="fg-hp-gloss pointer-events-none absolute inset-0 z-20"></div>
+                </div>
+                <span id="arena-status-b" class="block text-[9.5px] font-extrabold text-amber-300 text-right leading-none empty:hidden drop-shadow"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- v161: Floating Broadcast Cinema Subtitle Bar (no heavy border box!) -->
+          <div id="arena-bottom-hud" class="relative z-26 shrink-0">
+            <div class="flex items-center justify-between gap-2">
+              <span id="arena-fiery-title" class="px-2.5 py-0.5 rounded-md bg-slate-950/70 border-l-4 border-amber-400 text-[11px] font-black text-amber-200 shadow truncate"></span>
+              <button id="btn-arena-skip" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/30 text-white text-[10.5px] font-extrabold active:scale-95 transition shrink-0 whitespace-nowrap">
                 <svg class="w-3 h-3 fill-current text-amber-300" viewBox="0 0 24 24"><path d="M4 18l8.5-6L4 6v12zm9-12v12l8.5-6L13 6z"/></svg>
                 <span>スキップ</span>
               </button>
             </div>
-          </div>
-
-          <!-- Clean Broadcast Commentary Box -->
-          <div id="arena-log-box" class="relative z-10 rpg-glass-dark bg-slate-950/85 backdrop-blur-md border border-amber-400/60 rounded-2xl px-3.5 py-2.5 min-h-[76px] flex flex-col justify-center text-center shadow-lg transition-all shrink-0">
-            <p id="arena-log-badge" class="text-[10px] font-black text-amber-300 tracking-wide mb-0.5">バトル開始！</p>
-            <p id="arena-log-text" class="text-[13px] font-extrabold text-white leading-relaxed">にらみあっている…！</p>
+            <div id="arena-log-box" class="flex flex-col justify-center text-center transition-all">
+              <p id="arena-log-badge" class="text-[11px] font-black text-amber-300 tracking-wide mb-0.5">バトル開始！</p>
+              <p id="arena-log-text" class="text-[15px] font-extrabold text-white leading-snug">にらみあっている…！</p>
+            </div>
           </div>
         </div>
 
@@ -17870,6 +17987,7 @@
           if ($(id)) $(id).classList.toggle('hidden', id !== phaseId);
         });
         if ($('tourn-fighter-detail-overlay')) $('tourn-fighter-detail-overlay').classList.add('hidden');
+        if ($('modal-tournament')) $('modal-tournament').classList.toggle('arena-cinema-mode', phaseId === 'tourn-phase-arena');
         syncTournamentStageBackdrop(phaseId);
       }
 
@@ -19632,9 +19750,9 @@
         }
         $('arena-img-a').src = fa.img;
         $('arena-img-b').src = fb.img;
-        const pTag = (appState.childName || 'KEIGO').toUpperCase();
-        $('arena-name-a').textContent = fa.isPlayerBuddy ? `[${pTag}] ${fa.name}` : (fa.isRival ? `[LEO] ${fa.name}` : fa.name);
-        $('arena-name-b').textContent = fb.isPlayerBuddy ? `[${pTag}] ${fb.name}` : (fb.isRival ? `[LEO] ${fb.name}` : fb.name);
+        const cleanName = (n) => String(n || '').replace(/（.*）/, '');
+        $('arena-name-a').textContent = cleanName(fa.name);
+        $('arena-name-b').textContent = cleanName(fb.name);
         $('arena-card-a').classList.remove('anim-knockback-l', 'anim-ko-l');
         $('arena-card-b').classList.remove('anim-knockback-r', 'anim-ko-r');
         $('arena-dmg-a').classList.add('hidden');
@@ -19650,14 +19768,14 @@
         $('arena-hpbar-b').style.width = '100%';
         if ($('arena-hptrail-a')) $('arena-hptrail-a').style.width = '100%';
         if ($('arena-hptrail-b')) $('arena-hptrail-b').style.width = '100%';
-        $('arena-hpbar-a').className = 'relative z-10 h-full bg-emerald-400 rounded-full transition-all duration-150';
-        $('arena-hpbar-b').className = 'relative z-10 h-full bg-emerald-400 rounded-full transition-all duration-150 ml-auto';
+        $('arena-hpbar-a').className = 'relative z-10 h-full bg-emerald-400 transition-all duration-150';
+        $('arena-hpbar-b').className = 'relative z-10 h-full bg-emerald-400 transition-all duration-150 ml-auto';
         $('arena-hptext-a').textContent = `${initMaxA}/${initMaxA}`;
         $('arena-hptext-b').textContent = `${initMaxB}/${initMaxB}`;
         playBattleSfx('battle_gong');
         const clashStageInit = $('arena-clash-stage');
         if (clashStageInit) {
-          clashStageInit.classList.remove('cam-focus-a', 'cam-focus-b', 'cam-impact-flash', 'cam-intro-slam');
+          clashStageInit.classList.remove('cam-focus-a', 'cam-focus-b', 'cam-impact-flash', 'cam-intro-slam', 'cam-battle-live');
           void clashStageInit.offsetWidth;
           clashStageInit.classList.add('cam-intro-slam');
         }
@@ -19736,6 +19854,7 @@
           }
           const st = sim.acts[sIdx++];
           if ($('arena-turn-num')) $('arena-turn-num').textContent = `ACT ${sIdx}`;
+          if ($('arena-clash-stage')) $('arena-clash-stage').classList.add('cam-battle-live');
           const activeEpFighter = st.attacker === 'B' ? fb : fa;
           if ($('arena-fiery-title')) {
             const baseEp = FIGHTER_EPITHETS[activeEpFighter.id] || activeEpFighter.name;
@@ -19745,7 +19864,7 @@
           $('arena-log-text').textContent = st.text;
           const logBox = $('arena-log-box');
           if (logBox) {
-            logBox.className = 'bg-gradient-to-r from-amber-500/25 via-slate-900 to-rose-500/25 border-2 border-amber-400 rounded-2xl p-3 min-h-[86px] flex flex-col justify-center text-center shadow-lg transition-all pop-in';
+            logBox.className = 'flex flex-col justify-center text-center transition-all pop-in';
           }
 
           const cardA = $('arena-card-a');
@@ -19875,8 +19994,8 @@
             const pctB = Math.max(0, Math.round((st.hpB / st.maxHpB) * 100));
             $('arena-hpbar-a').style.width = `${pctA}%`;
             $('arena-hpbar-b').style.width = `${pctB}%`;
-            $('arena-hpbar-a').className = `relative z-10 h-full rounded-full transition-all duration-150 ${pctA <= 25 ? 'bg-rose-500' : (pctA <= 55 ? 'bg-amber-400' : 'bg-emerald-400')}`;
-            $('arena-hpbar-b').className = `relative z-10 h-full rounded-full transition-all duration-150 ml-auto ${pctB <= 25 ? 'bg-rose-500' : (pctB <= 55 ? 'bg-amber-400' : 'bg-emerald-400')}`;
+            $('arena-hpbar-a').className = `relative z-10 h-full transition-all duration-150 ${pctA <= 25 ? 'bg-rose-500' : (pctA <= 55 ? 'bg-amber-400' : 'bg-emerald-400')}`;
+            $('arena-hpbar-b').className = `relative z-10 h-full transition-all duration-150 ml-auto ${pctB <= 25 ? 'bg-rose-500' : (pctB <= 55 ? 'bg-amber-400' : 'bg-emerald-400')}`;
             scheduleTournTimer(() => {
               if (!tournState) return;
               if ($('arena-hptrail-a')) $('arena-hptrail-a').style.width = `${pctA}%`;
@@ -20993,6 +21112,11 @@
             playSfx('tap');
             $('tourn-fighter-detail-overlay').classList.add('hidden');
           }
+        });
+      }
+      if ($('btn-arena-cinema-close')) {
+        $('btn-arena-cinema-close').addEventListener('click', () => {
+          if ($('btn-close-tournament')) $('btn-close-tournament').click();
         });
       }
       if ($('btn-close-tournament')) {
