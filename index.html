@@ -3615,6 +3615,10 @@
                 <span>💡</span>
                 <span>ヒント</span>
               </button>
+              <button id="btn-reset-blanks" type="button" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-xs font-extrabold text-slate-600 shadow-sm active:scale-95 transition">
+                <span>↺</span>
+                <span>あなをリセット</span>
+              </button>
               
             </div>
           </div>
@@ -4014,6 +4018,15 @@
                   <select id="select-preview-day" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-sky-300 bg-sky-50/40 text-xs font-bold text-slate-800"></select>
                   <button id="btn-preview-any-day" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-black shadow-sm active:scale-95 transition whitespace-nowrap shrink-0">
                     ▶ 確認
+                  </button>
+                </div>
+              </div>
+              <div class="rounded-xl bg-white border border-amber-200 p-2.5 space-y-1.5">
+                <p class="text-[11px] font-extrabold text-amber-900">📞 任意の日の博士の電話を確認（記録は増えません）</p>
+                <div class="flex gap-1.5">
+                  <select id="select-preview-prof-day" class="flex-1 min-w-0 px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50/40 text-xs font-bold text-slate-800"></select>
+                  <button id="btn-preview-prof-call" type="button" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-black shadow-sm active:scale-95 transition whitespace-nowrap shrink-0">
+                    📞 確認
                   </button>
                 </div>
               </div>
@@ -4840,8 +4853,24 @@
               </div>
 
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[10px] font-black text-amber-300 tracking-wide">🎓 博士のワンポイント英語</span>
+                <span id="prof-onepoint-heading" class="text-[10px] font-black text-amber-300 tracking-wide">🎓 博士のワンポイント英語</span>
                 <span id="prof-onepoint-cycle" class="px-2 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-[9px] font-black">🌟 初とうじょう！</span>
+              </div>
+
+              <!-- First-day / Phase Intro Box for Past Tense (Day 30 explains what past tense is for 2nd graders!) -->
+              <div id="prof-past-intro-box" class="hidden rounded-xl bg-amber-500/20 border border-amber-300/60 px-3 py-2 text-left">
+                <p id="prof-past-intro-title" class="text-[11px] font-black text-amber-200 leading-snug"></p>
+                <p id="prof-past-intro-body" class="text-[10.5px] font-bold text-white/95 leading-relaxed mt-0.5"></p>
+              </div>
+
+              <!-- Past Tense Transformation Banner (shown when kind === 'past_tense') -->
+              <div id="prof-past-pair-box" class="hidden rounded-xl bg-indigo-950/90 border border-indigo-400/50 px-3 py-2 text-center">
+                <div class="flex items-center justify-center gap-2 text-base sm:text-lg font-black">
+                  <span id="prof-past-base" class="text-slate-200">play</span>
+                  <span class="text-amber-300">→</span>
+                  <span id="prof-past-form" class="text-emerald-300 tracking-wide">played</span>
+                </div>
+                <p id="prof-past-meaning" class="text-[11px] font-bold text-indigo-200 mt-0.5">あそぶ → あそんだ</p>
               </div>
 
               <div class="flex items-center justify-between gap-2 bg-slate-950/70 rounded-xl px-3 py-2 border border-white/10">
@@ -4854,7 +4883,7 @@
 
               <p id="prof-onepoint-tip" class="text-[10px] font-bold text-slate-300 leading-snug"></p>
 
-              <div class="rounded-xl bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
+              <div id="prof-onepoint-narikiri-row" class="rounded-xl bg-amber-500/15 border border-amber-400/40 px-2.5 py-1.5 flex items-center justify-between gap-1.5">
                 <div class="flex items-center gap-1.5 min-w-0">
                   <span id="prof-onepoint-narikiri-icon" class="text-base shrink-0">🎭</span>
                   <p id="prof-onepoint-mission" class="text-[10.5px] font-black text-amber-200 leading-snug">いまママに言ってみよう！</p>
@@ -8763,9 +8792,13 @@
                 ],
                 q: 'Welcome to London! Are you ready for Europe?',
                 jp: 'ロンドンへようこそ！ヨーロッパの旅、準備はいいか？',
-                starter: 'Yes, I am ____!',
-                helpers: ['ready', 'so excited', 'super ready'],
-                model: 'Yes, I am super ready!',
+                starter: 'Yes, I am ____! Let us ____!',
+                helpers: ['ready', 'excited', 'go', 'battle'],
+                helperGroups: [
+                  { label: '① 気持ち', items: ['ready', 'excited'] },
+                  { label: '② ひとこと', items: ['go', 'battle'] }
+                ],
+                model: 'Yes, I am ready! Let us go!',
                 replyEn: 'Haha, nice spirit! Let us check out London!',
                 replyJp: 'ハハッ、いい気合いだ！さっそくロンドンを見て回ろうぜ！'
               },
@@ -8795,9 +8828,13 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'Break time! What do you want for tea time?',
                 jp: 'イギリスの名物アフタヌーンティーで休憩だ！何が食べたい？',
-                starter: 'I want ____!',
-                helpers: ['cake', 'tea', 'scones', 'sandwiches'],
-                model: 'I want cake!',
+                starter: 'I want ____ and ____, please!',
+                helpers: ['tea', 'cake', 'scones', 'sandwiches'],
+                helperGroups: [
+                  { label: '① 飲み物・食べ物1', items: ['tea', 'cake'] },
+                  { label: '② 食べ物2', items: ['scones', 'sandwiches', 'cake'] }
+                ],
+                model: 'I want tea and scones, please!',
                 replyEn: 'Yum! British tea time is the best!',
                 replyJp: 'うまそう！イギリスのおやつタイム、最高だな！'
               },
@@ -8805,9 +8842,13 @@
                 id: 'ev_uk_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 missionJp: 'レオに「ヨーロッパはワクワクする？」と英語できいてみよう！',
-                starter: '____ you excited?',
-                helpers: ['Are', 'Are you'],
-                model: 'Are you excited?',
+                starter: '____ you ____ for Europe?',
+                helpers: ['Are', 'excited', 'ready'],
+                helperGroups: [
+                  { label: '① 疑問文の頭', items: ['Are'] },
+                  { label: '② 気持ち', items: ['excited', 'ready'] }
+                ],
+                model: 'Are you excited for Europe?',
                 replyEn: "Of course! Let's meet again in Europe!",
                 replyJp: 'もちろんさ！タマゴをしっかり育てて、またヨーロッパのどこかで勝負しようぜ！'
               }
@@ -8842,9 +8883,13 @@
                 ],
                 q: 'Welcome to Spain! How is your new partner?',
                 jp: 'スペインへようこそ！新しい相棒の調子はどうだ？',
-                starter: 'It is ____!',
-                helpers: ['very strong', 'fast', 'so cool', 'doing great'],
-                model: 'It is very strong!',
+                starter: 'It is ____ and ____!',
+                helpers: ['strong', 'fast', 'cool', 'amazing'],
+                helperGroups: [
+                  { label: '① 特徴1', items: ['strong', 'cool'] },
+                  { label: '② 特徴2', items: ['fast', 'amazing'] }
+                ],
+                model: 'It is strong and fast!',
                 replyEn: 'Whoa! My partner is super strong too!',
                 replyJp: 'おおっ、言うね！おれの相棒も負けてないぜ！'
               },
@@ -8853,9 +8898,13 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'Spain loves soccer! Do you like sports?',
                 jp: 'スペインはサッカーが大人気だ！きみはスポーツ好きか？',
-                starter: 'Yes, I like ____!',
-                helpers: ['volleyball', 'soccer', 'running', 'sports'],
-                model: 'Yes, I like volleyball!',
+                starter: 'Yes, I like ____! I play on ____.',
+                helpers: ['volleyball', 'soccer', 'Sundays', 'weekends'],
+                helperGroups: [
+                  { label: '① スポーツ', items: ['volleyball', 'soccer', 'dodgeball'] },
+                  { label: '② いつ？', items: ['Sundays', 'weekends'] }
+                ],
+                model: 'Yes, I like volleyball! I play on Sundays.',
                 replyEn: 'Nice! Teamwork is the key in sports and battles!',
                 replyJp: 'いいな！スポーツも3対3バトルもチームワークが大事だよな！'
               },
@@ -8864,9 +8913,13 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'Before we battle, what Spanish food do you want?',
                 jp: 'バトルの前に腹ごしらえだ！スペイン料理、何が食べたい？',
-                starter: 'I want ____!',
-                helpers: ['paella', 'churros', 'orange juice', 'seafood'],
-                model: 'I want paella!',
+                starter: 'I want to ____ ____!',
+                helpers: ['eat', 'try', 'paella', 'churros'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['eat', 'try'] },
+                  { label: '② スペイン料理', items: ['paella', 'churros', 'seafood'] }
+                ],
+                model: 'I want to eat paella!',
                 replyEn: 'Yummy! Paella gives us full power!',
                 replyJp: 'パエリア最高！これでパワー満タンだな！'
               },
@@ -8875,9 +8928,13 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'Who will win our 3-on-3 match today?',
                 jp: '今日の3対3前哨戦、どっちが勝つと思う？',
-                starter: '____ will win!',
-                helpers: ['We', 'I', 'My team'],
-                model: 'We will win!',
+                starter: '____ will ____ today!',
+                helpers: ['We', 'My team', 'win'],
+                helperGroups: [
+                  { label: '① だれが？', items: ['We', 'My team'] },
+                  { label: '② どうする？', items: ['win'] }
+                ],
+                model: 'We will win today!',
                 replyEn: 'Haha! Let us see right after this!',
                 replyJp: 'ハハッ、望むところだ！英語が終わったらすぐ3対3バトルだぜ！'
               },
@@ -8885,9 +8942,13 @@
                 id: 'ev_es_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 missionJp: 'レオに「3対3の準備はいい？」と英語できいてみよう！',
-                starter: '____ you ready?',
-                helpers: ['Are', 'Are you'],
-                model: 'Are you ready?',
+                starter: '____ you ____ to battle?',
+                helpers: ['Are', 'ready'],
+                helperGroups: [
+                  { label: '① 疑問文の頭', items: ['Are'] },
+                  { label: '② 準備は？', items: ['ready'] }
+                ],
+                model: 'Are you ready to battle?',
                 replyEn: 'Born ready! Let us start our Spain 3-on-3 battle!',
                 replyJp: 'いつでもOKだ！さあ、スペイン3対3前哨戦スタートだ！'
               }
@@ -8922,9 +8983,13 @@
                 ],
                 q: 'Do you remember my Snowy Owl from the desert?',
                 jp: '砂漠で助けてくれたシロフクロウのこと、覚えてる？',
-                starter: 'Yes, I ____!',
-                helpers: ['do', 'remember', 'remember her'],
-                model: 'Yes, I remember!',
+                starter: 'Yes, I ____ your ____!',
+                helpers: ['remember', 'Snowy Owl', 'owl'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['remember'] },
+                  { label: '② だれ？', items: ['Snowy Owl', 'owl'] }
+                ],
+                model: 'Yes, I remember your Snowy Owl!',
                 replyEn: 'Hoo! She is so happy you remember!',
                 replyJp: 'ホーッ！覚えててくれてシロフクロウも大よろこびだよ！'
               },
@@ -8933,9 +8998,13 @@
                 eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
                 q: 'Vienna is the city of music! Do you like music?',
                 jp: 'ウィーンは音楽の都だよ！きみは音楽が好き？',
-                starter: 'Yes, I ____!',
-                helpers: ['do', 'like music', 'love music'],
-                model: 'Yes, I like music!',
+                starter: "Yes, I ____ music! It's ____!",
+                helpers: ['like', 'love', 'fun', 'nice', 'cool'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['like', 'love'] },
+                  { label: '② 感想', items: ['fun', 'nice', 'cool'] }
+                ],
+                model: "Yes, I like music! It's fun!", 
                 replyEn: 'Wonderful! Music makes our hearts strong!',
                 replyJp: 'すてき！音楽は心を元気にしてくれるよね！'
               },
@@ -8944,9 +9013,13 @@
                 eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
                 q: 'My owl is very smart and fast! Are you ready to battle her?',
                 jp: 'シロフクロウはかしこさ90の超スピード派だよ！バトルの準備はいい？',
-                starter: 'Yes, I am ____!',
-                helpers: ['ready', 'so ready', 'excited'],
-                model: 'Yes, I am ready!',
+                starter: 'Yes, I am ____! She looks ____!',
+                helpers: ['ready', 'fast', 'strong', 'cool'],
+                helperGroups: [
+                  { label: '① 準備', items: ['ready'] },
+                  { label: '② ひとこと', items: ['fast', 'strong', 'cool'] }
+                ],
+                model: 'Yes, I am ready! She looks strong!',
                 replyEn: 'Great! Pick your best partner after this!',
                 replyJp: 'いいね！このあと手持ちから1体えらんで真剣勝負しよう！'
               },
@@ -8955,17 +9028,25 @@
                 eventGuest: 'エマ先生＆シロフクロウ', eventImg: owlImg,
                 q: 'After our battle, let us eat cake! What flavor do you like?',
                 jp: 'バトルのあとはウィーンのカフェでケーキを食べよう！何味が好き？',
-                starter: 'I like ____!',
-                helpers: ['chocolate', 'strawberry', 'vanilla', 'apple'],
-                model: 'I like chocolate!',
+                starter: "I like ____ because it's ____!",
+                helpers: ['chocolate', 'strawberry', 'vanilla', 'sweet', 'yummy'],
+                helperGroups: [
+                  { label: '① 味', items: ['chocolate', 'strawberry', 'vanilla'] },
+                  { label: '② 理由', items: ['sweet', 'yummy'] }
+                ],
+                model: "I like chocolate because it's yummy!", 
                 replyEn: 'Yum! Vienna chocolate cake is famous!',
                 replyJp: 'おいしいよね！ウィーンのチョコケーキ（ザッハトルテ）は世界一有名なんだよ！'
               },
               {
                 id: 'ev_at_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
                 missionJp: 'エマ先生に「本気で戦ってくれる？」と英語できいてみよう！',
-                starter: 'Will you ____ your best?',
-                helpers: ['do', 'do your best'],
+                starter: '____ you ____ your best?',
+                helpers: ['Will', 'do', 'try'],
+                helperGroups: [
+                  { label: '① 未来', items: ['Will'] },
+                  { label: '② 動詞', items: ['do', 'try'] }
+                ],
                 model: 'Will you do your best?',
                 replyEn: 'Of course! Hoo! Let us have a great 1-on-1 match!',
                 replyJp: 'もちろん全力でいくよ！ホーッ！最高の1対1バトルにしようね！'
@@ -9020,9 +9101,13 @@
                 ],
                 q: 'Nothing is impossible! Do you try hard every day?',
                 jp: '「できないことはない！」きみも毎日がんばってるかい？（全文で答えよう！）',
-                starter: 'Yes, I do!',
-                helpers: ['Yes, I do!'],
-                model: 'Yes, I do!',
+                starter: 'Yes, I ____ hard every ____!',
+                helpers: ['try', 'study', 'day'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['try', 'study'] },
+                  { label: '② いつ？', items: ['day'] }
+                ],
+                model: 'Yes, I try hard every day!',
                 replyEn: 'Wonderful! That is the spirit of a great leader!',
                 replyJp: 'すばらしい！それが立派なリーダーの心意気だ！'
               },
@@ -9031,9 +9116,13 @@
                 eventGuest: 'ナポレオン', eventImg: heroImg,
                 q: 'I went over snowy mountains! What do you think?',
                 jp: '高い雪山をこえていったんだ！どう思う？',
-                starter: 'I think you are ____!',
-                helpers: ['brave', 'smart', 'so cool', 'strong'],
-                model: 'I think you are brave!',
+                starter: 'I think you are ____ and ____!',
+                helpers: ['brave', 'strong', 'smart', 'cool'],
+                helperGroups: [
+                  { label: '① 言葉1', items: ['brave', 'smart'] },
+                  { label: '② 言葉2', items: ['strong', 'cool'] }
+                ],
+                model: 'I think you are brave and strong!',
                 replyEn: 'Haha! Thank you! Good ideas help us win!',
                 replyJp: 'ハハッ！ありがとう！いい作戦があれば勝てるんだ！'
               },
@@ -9042,9 +9131,13 @@
                 eventGuest: 'ナポレオン', eventImg: heroImg,
                 q: 'When something is hard, what do you say to yourself?',
                 jp: 'むずかしいことにぶつかった時、自分に何て言う？（全文で言ってみよう！）',
-                starter: 'Never give up!',
-                helpers: ['Never give up!'],
-                model: 'Never give up!',
+                starter: 'I will ____ give ____!',
+                helpers: ['never', 'up'],
+                helperGroups: [
+                  { label: '① けっして〜ない', items: ['never'] },
+                  { label: '② あきらめる', items: ['up'] }
+                ],
+                model: 'I will never give up!',
                 replyEn: 'Yes! Never give up! I like your courage!',
                 replyJp: 'その通り！あきらめない心、すごく気に入ったぞ！'
               },
@@ -9061,10 +9154,14 @@
               },
               {
                 id: 'ev_fr_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
-                missionJp: 'エマ先生に「ナポレオンはかしこい？」って英語できいてみよう！',
-                starter: '____ Napoleon smart?',
-                helpers: ['Is', 'Is Napoleon'],
-                model: 'Is Napoleon smart?',
+                missionJp: 'エマ先生に「ナポレオンはかしこかった？」と過去形で英語できいてみよう！',
+                starter: '____ Napoleon ____?',
+                helpers: ['Was', 'smart'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['Was'] },
+                  { label: '② かしこい', items: ['smart'] }
+                ],
+                model: 'Was Napoleon smart?',
                 replyEn: 'Yes! He is super smart and full of great ideas!',
                 replyJp: 'うん！作戦もルールづくりも超かしこいリーダーだよ！'
               }
@@ -9118,9 +9215,13 @@
                 ],
                 q: 'I love drawing! Do you like to draw?',
                 jp: 'ぼくは絵を描くのが大好きだよ！きみも絵を描くのは好き？',
-                starter: 'Yes, I ____!',
-                helpers: ['do', 'like drawing', 'love it'],
-                model: 'Yes, I do!',
+                starter: 'Yes, I ____ to ____!',
+                helpers: ['like', 'love', 'draw'],
+                helperGroups: [
+                  { label: '① 気持ち', items: ['like', 'love'] },
+                  { label: '② 動詞', items: ['draw'] }
+                ],
+                model: 'Yes, I like to draw!',
                 replyEn: 'Awesome! Drawing helps you imagine new inventions!',
                 replyJp: 'いいね！絵を描くと新しい発明のアイデアがどんどん浮かぶんだよ！'
               },
@@ -9129,8 +9230,12 @@
                 eventGuest: 'ダ・ヴィンチ', eventImg: heroImg,
                 q: 'What do you want to invent in the future?',
                 jp: 'きみは未来に何を発明してみたい？',
-                starter: 'I want to make a ____!',
-                helpers: ['robot', 'flying car', 'time machine', 'rocket'],
+                starter: 'I want to ____ a ____!',
+                helpers: ['make', 'invent', 'robot', 'flying car', 'time machine'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['make', 'invent'] },
+                  { label: '② つくりたいもの', items: ['robot', 'flying car', 'time machine'] }
+                ],
                 model: 'I want to make a robot!',
                 replyEn: 'Whoa! That sounds like a super cool invention!',
                 replyJp: 'おおっ！それはめちゃくちゃカッコいい発明になりそうだね！'
@@ -9140,9 +9245,13 @@
                 eventGuest: 'ダ・ヴィンチ', eventImg: heroImg,
                 q: 'I studied birds to make a flying machine! Cool, right?',
                 jp: '鳥をよく観察して空飛ぶ機械を考えたんだ！すごいアイデアでしょ？（全文で答えよう！）',
-                starter: 'That is a great idea!',
-                helpers: ['That is a great idea!'],
-                model: 'That is a great idea!',
+                starter: 'That ____ a ____ idea!',
+                helpers: ['was', 'great', 'cool', 'smart'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['was'] },
+                  { label: '② どんな？', items: ['great', 'cool', 'smart'] }
+                ],
+                model: 'That was a great idea!',
                 replyEn: 'Haha, thank you! Nature is the best teacher!',
                 replyJp: 'ありがとう！自然をよく見るのが一番の先生なんだよ！'
               },
@@ -9159,10 +9268,14 @@
               },
               {
                 id: 'ev_it_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
-                missionJp: 'エマ先生に「ダ・ヴィンチは天才？」って英語できいてみよう！',
-                starter: '____ da Vinci a genius?',
-                helpers: ['Is', 'Is da Vinci'],
-                model: 'Is da Vinci a genius?',
+                missionJp: 'エマ先生に「ダ・ヴィンチは天才だったの？」と過去形できいてみよう！',
+                starter: '____ da Vinci a ____?',
+                helpers: ['Was', 'genius'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['Was'] },
+                  { label: '② 天才', items: ['genius'] }
+                ],
+                model: 'Was da Vinci a genius?',
                 replyEn: 'Yes! He is one of the greatest geniuses in history!',
                 replyJp: 'うん！絵も科学もぜんぶできる歴史上トップクラスの天才だよ！'
               }
@@ -9216,8 +9329,12 @@
                 ],
                 q: 'I traveled from Europe all the way to Asia! Do you like adventure?',
                 jp: 'ヨーロッパからアジアまで大冒険したぞ！きみも冒険は好きか？',
-                starter: 'Yes, I ____!',
-                helpers: ['do', 'love adventure', 'like traveling'],
+                starter: 'Yes, I ____ ____!',
+                helpers: ['love', 'like', 'adventure'],
+                helperGroups: [
+                  { label: '① 気持ち', items: ['love', 'like'] },
+                  { label: '② ぼうけん', items: ['adventure'] }
+                ],
                 model: 'Yes, I love adventure!',
                 replyEn: 'Awesome! A brave explorer just like me!',
                 replyJp: 'すばらしい！ぼくにそっくりの勇敢な冒険家だな！'
@@ -9227,9 +9344,13 @@
                 eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
                 q: 'Meeting different cultures is amazing! What do you think?',
                 jp: 'いろんな国の文化と出会うのはすごいことだよな！どう思う？',
-                starter: 'It is ____!',
-                helpers: ['amazing', 'fun', 'interesting', 'wonderful'],
-                model: 'It is amazing!',
+                starter: 'It is ____ and ____!',
+                helpers: ['exciting', 'fun', 'wonderful', 'interesting'],
+                helperGroups: [
+                  { label: '① 感想1', items: ['exciting', 'fun'] },
+                  { label: '② 感想2', items: ['wonderful', 'interesting'] }
+                ],
+                model: 'It is exciting and wonderful!',
                 replyEn: 'Yes! Learning from other countries makes the world richer!',
                 replyJp: 'そうだ！他の国から学ぶと世界がもっと豊かになるんだ！'
               },
@@ -9238,9 +9359,13 @@
                 eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
                 q: 'I studied very hard with my teacher! Do you like learning new things?',
                 jp: 'ぼくは先生とたくさん勉強したんだ！きみも新しいことを知るのは好き？（全文で答えよう！）',
-                starter: 'Yes, I like learning!',
-                helpers: ['Yes, I like learning!'],
-                model: 'Yes, I like learning!',
+                starter: 'Yes, I ____ learning ____ things!',
+                helpers: ['like', 'love', 'new'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['like', 'love'] },
+                  { label: '② どんな？', items: ['new'] }
+                ],
+                model: 'Yes, I like learning new things!',
                 replyEn: 'Great! Knowledge is the strongest power!',
                 replyJp: 'いいね！知識こそが一番つよい力になるんだぞ！'
               },
@@ -9249,9 +9374,13 @@
                 eventGuest: 'アレクサンドロス大王', eventImg: heroImg,
                 q: 'Let us explore the whole world together!',
                 jp: 'いっしょに広い世界を探検しよう！（全文で応えよう！）',
-                starter: "Let's go on an adventure!",
-                helpers: ["Let's go on an adventure!"],
-                model: "Let's go on an adventure!",
+                starter: 'I ____ explore the ____!',
+                helpers: ['will', 'world', 'whole world'],
+                helperGroups: [
+                  { label: '① 未来', items: ['will'] },
+                  { label: '② どこを？', items: ['world', 'whole world'] }
+                ],
+                model: 'I will explore the whole world!',
                 replyEn: 'Haha! Forward to new horizons!',
                 replyJp: 'ハハッ！さあ、まだ見ぬ世界へ前進だ！'
               },
@@ -9315,9 +9444,13 @@
                 ],
                 q: 'Do you like looking at the stars and space?',
                 jp: 'きみは星や宇宙を見るのが好きかい？',
-                starter: 'Yes, I ____!',
-                helpers: ['do', 'like space', 'love stars'],
-                model: 'Yes, I like space!',
+                starter: 'Yes, I ____ looking at ____!',
+                helpers: ['like', 'love', 'stars', 'space'],
+                helperGroups: [
+                  { label: '① 気持ち', items: ['like', 'love'] },
+                  { label: '② なにを？', items: ['stars', 'space'] }
+                ],
+                model: 'Yes, I like looking at stars!',
                 replyEn: 'Wonderful! Space is full of exciting mysteries!',
                 replyJp: 'すてきだね！宇宙はワクワクするナゾだらけだよ！'
               },
@@ -9326,9 +9459,13 @@
                 eventGuest: 'コペルニクス', eventImg: heroImg,
                 q: 'The Earth moves around the sun! Is that surprising?',
                 jp: 'ぼくたちの地球は太陽のまわりを回っているんだ！びっくりするかい？',
-                starter: 'Yes, it is ____!',
-                helpers: ['amazing', 'surprising', 'so cool'],
-                model: 'Yes, it is amazing!',
+                starter: 'Yes! The sun is ____ than ____!',
+                helpers: ['bigger', 'brighter', 'Earth'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['bigger', 'brighter'] },
+                  { label: '② 地球', items: ['Earth'] }
+                ],
+                model: 'Yes! The sun is bigger than Earth!',
                 replyEn: 'Right! Checking with your own eyes is so important!',
                 replyJp: 'そうだよね！自分の目でたしかめることがすごく大事なんだ！'
               },
@@ -9348,17 +9485,25 @@
                 eventGuest: 'コペルニクス', eventImg: heroImg,
                 q: 'Never be afraid to think in a new way! Ready to explore?',
                 jp: '新しい考え方をおそれないでね！これからも発見を楽しもう！（全文で言おう！）',
-                starter: 'I love science!',
-                helpers: ['I love science!'],
-                model: 'I love science!',
+                starter: "I ____ science because it's ____!",
+                helpers: ['love', 'like', 'interesting', 'exciting', 'cool'],
+                helperGroups: [
+                  { label: '① 気持ち', items: ['love', 'like'] },
+                  { label: '② 理由', items: ['interesting', 'exciting', 'cool'] }
+                ],
+                model: "I love science because it's exciting!", 
                 replyEn: 'Haha, fantastic! The universe is waiting for you!',
                 replyJp: '最高だね！広い宇宙がきみを待っているよ！'
               },
               {
                 id: 'ev_pl_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
                 missionJp: 'エマ先生に「宇宙に行ってみたい？」って英語できいてみよう！',
-                starter: 'Do you ____ to go to space?',
-                helpers: ['want', 'want to'],
+                starter: '____ you ____ to go to space?',
+                helpers: ['Do', 'want'],
+                helperGroups: [
+                  { label: '① 疑問文', items: ['Do'] },
+                  { label: '② 〜したい', items: ['want'] }
+                ],
                 model: 'Do you want to go to space?',
                 replyEn: 'Yes! I want to see the blue Earth from space!',
                 replyJp: 'うん！宇宙から青い地球を見てみたいな！'
@@ -9413,9 +9558,13 @@
                 ],
                 q: 'I made over 350 inventions! How does that sound?',
                 jp: 'ぼくは350以上もの発明をしたんだ！どう思う？',
-                starter: 'That is ____!',
-                helpers: ['amazing', 'incredible', 'so cool', 'awesome'],
-                model: 'That is amazing!',
+                starter: 'That is ____! You ____ so hard!',
+                helpers: ['amazing', 'incredible', 'worked', 'tried'],
+                helperGroups: [
+                  { label: '① 感想', items: ['amazing', 'incredible'] },
+                  { label: '② 過去形', items: ['worked', 'tried'] }
+                ],
+                model: 'That is amazing! You worked so hard!',
                 replyEn: 'Thank you! Failing and trying again led to success!',
                 replyJp: 'ありがとう！失敗しても何度もチャレンジしたから成功できたんだよ！'
               },
@@ -9435,8 +9584,12 @@
                 eventGuest: 'ノーベル', eventImg: heroImg,
                 q: 'What do you want to do to help people?',
                 jp: 'きみはみんなの役に立つためにどんなことをしてみたい？（全文で言ってみよう！）',
-                starter: 'I want to help people!',
-                helpers: ['I want to help people!'],
+                starter: 'I ____ to ____ people!',
+                helpers: ['want', 'help'],
+                helperGroups: [
+                  { label: '① 〜したい', items: ['want'] },
+                  { label: '② 動詞', items: ['help'] }
+                ],
                 model: 'I want to help people!',
                 replyEn: 'What a kind heart! That is the best superpower!',
                 replyJp: 'なんてやさしい心だろう！それが一番のスーパーパワーだよ！'
@@ -9446,9 +9599,13 @@
                 eventGuest: 'ノーベル', eventImg: heroImg,
                 q: 'Maybe one day YOU will win a big prize! Ready to dream big?',
                 jp: 'いつかキミも大きな賞をとるかもね！大きな夢を持とう！（全文で言おう！）',
-                starter: 'I have a big dream!',
-                helpers: ['I have a big dream!'],
-                model: 'I have a big dream!',
+                starter: 'I ____ win a ____ prize!',
+                helpers: ['will', 'big', 'great'],
+                helperGroups: [
+                  { label: '① 未来', items: ['will'] },
+                  { label: '② どんな？', items: ['big', 'great'] }
+                ],
+                model: 'I will win a big prize!',
                 replyEn: 'Bravo! Keep learning and shining bright!',
                 replyJp: 'ブラボー！これからも学びつづけて輝いてね！'
               },
@@ -9578,9 +9735,13 @@
                 ],
                 q: 'Hello! Welcome to my waffle shop!',
                 jp: 'いらっしゃい！ワッフル屋さんへようこそ！（全文で注文してみよう！）',
-                starter: 'Hello! One waffle, please!',
-                helpers: ['Hello! One waffle, please!'],
-                model: 'Hello! One waffle, please!',
+                starter: 'Hello! I ____ one ____, please!',
+                helpers: ['want', 'would like', 'waffle'],
+                helperGroups: [
+                  { label: '① 注文する', items: ['want', 'would like'] },
+                  { label: '② ワッフル', items: ['waffle'] }
+                ],
+                model: 'Hello! I want one waffle, please!',
                 replyEn: 'Sure! One fresh hot waffle!',
                 replyJp: 'もちろん！焼きたてアツアツのワッフルを1つだね！'
               },
@@ -9589,9 +9750,13 @@
                 eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
                 q: 'What sauce do you want?',
                 jp: 'どのソースにする？（チョコ／イチゴ／ハチミツから選ぼう！）',
-                starter: 'I want ____, please.',
-                helpers: ['chocolate', 'strawberry', 'honey'],
-                model: 'I want chocolate, please.',
+                starter: 'I want ____ and ____, please.',
+                helpers: ['chocolate', 'strawberry', 'cream', 'honey'],
+                helperGroups: [
+                  { label: '① ソース1', items: ['chocolate', 'strawberry'] },
+                  { label: '② トッピング', items: ['cream', 'honey'] }
+                ],
+                model: 'I want chocolate and cream, please.',
                 replyEn: 'Yum! Belgian sauce is the best!',
                 replyJp: 'おいしそう！ベルギーのソースは最高だよ！'
               },
@@ -9622,9 +9787,13 @@
                 eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
                 q: 'How is it?',
                 jp: 'ひと口食べてみたよ！どう？（全文で感想を言おう！）',
-                starter: 'It is so yummy!',
-                helpers: ['It is so yummy!'],
-                model: 'It is so yummy!',
+                starter: 'It is ____! It is sweeter than ____!',
+                helpers: ['yummy', 'delicious', 'bread', 'toast'],
+                helperGroups: [
+                  { label: '① 感想', items: ['yummy', 'delicious'] },
+                  { label: '② 比較', items: ['bread', 'toast'] }
+                ],
+                model: 'It is yummy! It is sweeter than toast!',
                 replyEn: 'Yay! I am so happy! Have a great trip!',
                 replyJp: 'やったー！うれしいな！よい旅をね！'
               }
@@ -9667,9 +9836,13 @@
                 eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
                 q: 'Really? Show me your partner!',
                 jp: 'ほんとに？キミの相棒を見せてよ！（全文で呼び出そう！）',
-                starter: 'Look at my partner!',
-                helpers: ['Look at my partner!'],
-                model: 'Look at my partner!',
+                starter: 'Look! My partner is ____ than ____!',
+                helpers: ['cooler', 'stronger', 'that statue', 'a lion'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['cooler', 'stronger'] },
+                  { label: '② くらべる相手', items: ['that statue', 'a lion'] }
+                ],
+                model: 'Look! My partner is cooler than that statue!',
                 replyEn: 'Whoa!! Your partner is awesome!',
                 replyJp: 'うわぁっ！！キミの相棒、めちゃくちゃすごいね！'
               },
@@ -9678,9 +9851,13 @@
                 eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
                 q: 'Whoa! So cool! How is it?',
                 jp: 'かっこいいところをじまんしよう！（強い／速い／かわいいから選ぼう！）',
-                starter: 'It is very ____!',
-                helpers: ['strong', 'fast', 'cute'],
-                model: 'It is very strong!',
+                starter: 'It is ____ and ____!',
+                helpers: ['strong', 'fast', 'smart', 'brave'],
+                helperGroups: [
+                  { label: '① 特徴1', items: ['strong', 'smart'] },
+                  { label: '② 特徴2', items: ['fast', 'brave'] }
+                ],
+                model: 'It is strong and fast!',
                 replyEn: 'No way! That is so cool!',
                 replyJp: 'うそでしょ！すごくカッコいいな！'
               },
@@ -9689,9 +9866,13 @@
                 eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
                 q: 'What can it do?',
                 jp: 'とくいなことをじまんしよう！（飛べる／泳げる／走れるから選ぼう！）',
-                starter: 'It can ____!',
-                helpers: ['fly', 'swim', 'run'],
-                model: 'It can fly!',
+                starter: 'It can ____ very ____!',
+                helpers: ['fly', 'run', 'jump', 'high', 'fast'],
+                helperGroups: [
+                  { label: '① できること', items: ['fly', 'run', 'jump'] },
+                  { label: '② どれくらい？', items: ['high', 'fast'] }
+                ],
+                model: 'It can fly very high!',
                 replyEn: 'Amazing! Just like our bridge dragons!',
                 replyJp: 'すごい！この橋のドラゴンみたいだね！'
               },
@@ -9734,9 +9915,13 @@
                 ],
                 q: 'Welcome to Dracula Castle! Are you ready?',
                 jp: 'ドラキュラ城へようこそ！準備はいい？（全文でドアを開けよう！）',
-                starter: 'Yes! Open the door!',
-                helpers: ['Yes! Open the door!'],
-                model: 'Yes! Open the door!',
+                starter: "Yes! Let's ____ the ____!",
+                helpers: ['open', 'door', 'gate'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['open'] },
+                  { label: '② なにを？', items: ['door', 'gate'] }
+                ],
+                model: "Yes! Let's open the door!", 
                 replyEn: 'Creeeak… The big door is open! Let us go inside!',
                 replyJp: 'ギギギィ…大きな扉が開いたよ！中に入ってみよう！'
               },
@@ -9756,9 +9941,13 @@
                 eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.curious,
                 q: 'Listen! What is that sound?',
                 jp: 'バサバサッと音がしたよ！（全文で教えてあげよう！）',
-                starter: 'Look! A bat!',
-                helpers: ['Look! A bat!'],
-                model: 'Look! A bat!',
+                starter: 'Look! That bat is ____ than a ____!',
+                helpers: ['bigger', 'faster', 'bird', 'mouse'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['bigger', 'faster'] },
+                  { label: '② 動物', items: ['bird', 'mouse'] }
+                ],
+                model: 'Look! That bat is bigger than a bird!',
                 replyEn: 'Whoa! A friendly little bat flew by!',
                 replyJp: 'わっ！ちいさなコウモリが飛んでいったよ！'
               },
@@ -9778,9 +9967,13 @@
                 eventGuest: 'お城の案内人', eventImg: TEACHER_POSES.happy,
                 q: 'Great job! Let us go outside!',
                 jp: '探検クリア！外へ出よう！（全文で感想を言おう！）',
-                starter: 'That was fun!',
-                helpers: ['That was fun!'],
-                model: 'That was fun!',
+                starter: 'That ____ so ____!',
+                helpers: ['was', 'exciting', 'fun', 'scary'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['was'] },
+                  { label: '② 感想', items: ['exciting', 'fun', 'scary'] }
+                ],
+                model: 'That was so exciting!',
                 replyEn: 'Glad you enjoyed it! Good luck in Europe!',
                 replyJp: '楽しめてよかった！ヨーロッパの旅、がんばってね！'
               }
@@ -9823,9 +10016,13 @@
                 eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
                 q: 'What do you want to make today?',
                 jp: 'きょうは何をつくりたい？（ロボット／お城／ドラゴンから選ぼう！）',
-                starter: 'I want to make a ____!',
-                helpers: ['robot', 'castle', 'dragon'],
-                model: 'I want to make a dragon!',
+                starter: 'I want to ____ a ____!',
+                helpers: ['make', 'build', 'dragon', 'castle', 'robot'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['make', 'build'] },
+                  { label: '② つくるもの', items: ['dragon', 'castle', 'robot'] }
+                ],
+                model: 'I want to build a dragon!',
                 replyEn: 'Nice idea! That will look super cool!',
                 replyJp: 'いいアイデアだね！すごくカッコよくなりそう！'
               },
@@ -9834,9 +10031,13 @@
                 eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
                 q: 'What color blocks do you need?',
                 jp: '何色のブロックを使う？（赤／青／金色から選ぼう！）',
-                starter: '____ blocks, please!',
-                helpers: ['Red', 'Blue', 'Gold'],
-                model: 'Gold blocks, please!',
+                starter: 'I need ____ and ____ blocks!',
+                helpers: ['blue', 'white', 'gold', 'red'],
+                helperGroups: [
+                  { label: '① 色1', items: ['blue', 'red'] },
+                  { label: '② 色2', items: ['white', 'gold'] }
+                ],
+                model: 'I need blue and white blocks!',
                 replyEn: 'Here are your shiny blocks! Click, click, done!',
                 replyJp: 'ピカピカのブロックだよ！カチッ、カチッ、完成！'
               },
@@ -9845,9 +10046,13 @@
                 eventGuest: 'レゴ工房のスタッフ', eventImg: TEACHER_POSES.happy,
                 q: 'Wow, you finished it! It looks amazing!',
                 jp: '完成したよ！じまんしよう！（全文で言おう！）',
-                starter: 'It is very cool!',
-                helpers: ['It is very cool!'],
-                model: 'It is very cool!',
+                starter: 'It is ____ than my last ____!',
+                helpers: ['bigger', 'cooler', 'one', 'dragon'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['bigger', 'cooler'] },
+                  { label: '② 作品', items: ['one', 'dragon'] }
+                ],
+                model: 'It is bigger than my last one!',
                 replyEn: 'Yes! A true masterpiece!',
                 replyJp: 'そうだね！本物の傑作だ！'
               },
@@ -9890,9 +10095,13 @@
                 ],
                 q: 'Ho, ho, ho! Welcome to Santa Claus Village!',
                 jp: 'サンタさんとご対面！（全文であいさつしよう！）',
-                starter: 'Hello, Santa!',
-                helpers: ['Hello, Santa!'],
-                model: 'Hello, Santa!',
+                starter: 'Hello, Santa! It is ____ than ____!',
+                helpers: ['colder', 'snowier', 'Japan', 'Osaka'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['colder', 'snowier'] },
+                  { label: '② 場所', items: ['Japan', 'Osaka'] }
+                ],
+                model: 'Hello, Santa! It is colder than Japan!',
                 replyEn: 'Ho, ho, ho! Nice to meet you!',
                 replyJp: 'ホッホッホ！会えてうれしいよ！'
               },
@@ -9912,9 +10121,13 @@
                 eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
                 q: 'How is your Europe trip?',
                 jp: 'ヨーロッパの旅はどう？（全文で答えよう！）',
-                starter: 'It is very fun!',
-                helpers: ['It is very fun!'],
-                model: 'It is very fun!',
+                starter: 'It ____ amazing! I ____ many countries!',
+                helpers: ['was', 'visited', 'saw'],
+                helperGroups: [
+                  { label: '① 過去形1', items: ['was'] },
+                  { label: '② 過去形2', items: ['visited', 'saw'] }
+                ],
+                model: 'It was amazing! I visited many countries!',
                 replyEn: 'Wonderful! You learned so much English!',
                 replyJp: 'すばらしい！英語もたくさん話せるようになったね！'
               },
@@ -9922,10 +10135,14 @@
                 id: 'ev_fi_4', role: 'answer', tag: '🔥 4/5', specialBg: true,
                 eventGuest: 'サンタクロース', eventImg: TEACHER_POSES.happy,
                 q: 'Tomorrow is the big battle in Iceland! Are you ready?',
-                jp: '明日はいよいよアイスランドで最終決戦！準備はいい？（全文で答えよう！）',
-                starter: 'Yes! I am ready!',
-                helpers: ['Yes! I am ready!'],
-                model: 'Yes! I am ready!',
+                jp: '明日はいよいよアイスランドで最終決戦！準備はいい？',
+                starter: 'Yes! I ____ do my ____!',
+                helpers: ['will', 'best'],
+                helperGroups: [
+                  { label: '① 未来', items: ['will'] },
+                  { label: '② 全力', items: ['best'] }
+                ],
+                model: 'Yes! I will do my best!',
                 replyEn: 'That is the spirit! You and your team will shine!',
                 replyJp: 'その意気だよ！キミと仲間たちならきっと輝ける！'
               },
@@ -9984,10 +10201,14 @@
                   }
                 ],
                 q: 'Welcome to Iceland! Are you ready for the final battle?',
-                jp: 'アイスランドへようこそ！最終決戦の準備はいいか？（全文で気合いを見せよう！）',
-                starter: 'Yes! I am ready!',
-                helpers: ['Yes! I am ready!'],
-                model: 'Yes! I am ready!',
+                jp: 'アイスランドへようこそ！最終決戦の準備はいいか？',
+                starter: 'Yes! I am ____ than ____!',
+                helpers: ['stronger', 'faster', 'before'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['stronger', 'faster'] },
+                  { label: '② 前より', items: ['before'] }
+                ],
+                model: 'Yes! I am stronger than before!',
                 replyEn: 'Haha! I knew you would say that!',
                 replyJp: 'ハハッ！そう言うと思ってたぜ！'
               },
@@ -9996,9 +10217,13 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'Europe was amazing! Which country did you like best?',
                 jp: 'ヨーロッパの旅は最高だったな！一番好きだった国はどこだ？（選んで答えよう！）',
-                starter: 'I liked ____!',
-                helpers: ['France', 'Italy', 'Finland', 'Monaco', 'Belgium'],
-                model: 'I liked Italy!',
+                starter: 'I ____ ____ best!',
+                helpers: ['liked', 'France', 'Italy', 'Spain', 'Finland'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['liked'] },
+                  { label: '② 国', items: ['France', 'Italy', 'Spain', 'Finland'] }
+                ],
+                model: 'I liked Italy best!',
                 replyEn: 'Awesome! Europe is full of great places and heroes!',
                 replyJp: 'いいな！ヨーロッパはすごい場所と偉人だらけだったよな！'
               },
@@ -10007,9 +10232,13 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'My new partner is super strong! How is your team?',
                 jp: 'おれの新しい相棒はめちゃくちゃ強いぜ！キミのチームはどうだ？（全文で宣言しよう！）',
-                starter: 'My team is the best!',
-                helpers: ['My team is the best!'],
-                model: 'My team is the best!',
+                starter: 'My team is ____ and ____!',
+                helpers: ['stronger', 'faster', 'braver', 'the best'],
+                helperGroups: [
+                  { label: '① 強み1', items: ['stronger', 'braver'] },
+                  { label: '② 強み2', items: ['faster', 'the best'] }
+                ],
+                model: 'My team is stronger and faster!',
                 replyEn: 'Whoa, nice confidence! Let us prove it in battle!',
                 replyJp: 'おっ、すごい自信だな！バトルで証明してもらおうぜ！'
               },
@@ -10018,17 +10247,25 @@
                 eventGuest: 'ライバル・レオ', eventImg: leoImg,
                 q: 'No holding back! Give me your best shot!',
                 jp: '手加減なしだ！全力でいくぞ！（全文で応えよう！）',
-                starter: "Let's do our best!",
-                helpers: ["Let's do our best!"],
-                model: "Let's do our best!",
+                starter: 'We ____ win this ____!',
+                helpers: ['will', 'battle', 'match'],
+                helperGroups: [
+                  { label: '① 未来', items: ['will'] },
+                  { label: '② 試合', items: ['battle', 'match'] }
+                ],
+                model: 'We will win this battle!',
                 replyEn: 'Yeah! Right after this, it is 3-on-3 showdown time!',
                 replyJp: 'おう！このあとすぐ、3対3の頂上決戦だ！'
               },
               {
                 id: 'ev_is_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
                 missionJp: 'エマ先生に「きょうはどっちが勝つと思う？」って英語できいてみよう！',
-                starter: '____ will win today?',
-                helpers: ['Who', 'Who will'],
+                starter: '____ will ____ today?',
+                helpers: ['Who', 'win'],
+                helperGroups: [
+                  { label: '① だれ？', items: ['Who'] },
+                  { label: '② 勝つ', items: ['win'] }
+                ],
                 model: 'Who will win today?',
                 replyEn: `Both teams are amazing, ${childName}! Give it everything you have!`,
                 replyJp: `どっちのチームも最高だよ、${childName}くん！これまでの旅の力をぜんぶ出し切っておいで！`
@@ -11883,26 +12120,991 @@
         return copy;
       }
 
+
+      // =====================================================================
+      // 🇪🇺 EUROPE_WEEKLY_THEMES (v182): Eiken 5 -> 4 Bridge Curriculum
+      // Used automatically for normal Europe countries (step >= 49)
+      // Pillars: Past Tense, Future (will / going to), Comparatives (-er than),
+      //          Reasons (because), 2-Blank Assembly, and 2-Sentence +Alpha!
+      // =====================================================================
+      const EUROPE_WEEKLY_THEMES = [
+        {
+          id: 'mon_sleep',
+          dow: 1,
+          dayLabel: '月曜',
+          icon: '🌙',
+          name: '朝とねむり（ヨーロッパ編）',
+          opener: {
+            id: 'eu_m1', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+            q: 'Good morning! How are you, and what time did you wake up?',
+            starter: "I'm ____! I woke up at ____.",
+            helpers: ['great', 'fine', 'sleepy', 'six thirty', 'six', 'seven'],
+            helperGroups: [
+              { label: '① 気分', items: ['great', 'fine', 'sleepy', 'happy'] },
+              { label: '② 起きた時間', items: ['six thirty', 'six', 'seven'] }
+            ],
+            model: "I'm great! I woke up at six thirty.",
+            replyEn: 'Awesome! Six thirty is super early!',
+            replyJp: 'すごい！6時半に起きたんだね、早起きバッチリ！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_m2a', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+                q: 'What did you do before bed last night?',
+                starter: 'I ____ ____ last night.',
+                helpers: ['read', 'watched', 'played', 'a book', 'TV', 'a game'],
+                helperGroups: [
+                  { label: '① したこと（過去形）', items: ['read', 'watched', 'played'] },
+                  { label: '② なにを？', items: ['a book', 'TV', 'a game'] }
+                ],
+                model: 'I read a book last night.',
+                replyEn: 'Nice! Reading before bed is great!',
+                replyJp: 'いいね！寝る前の読書ってすてきだね！'
+              },
+              {
+                id: 'eu_m2b', role: 'answer', tag: '過去形＋感想', europeLevel: true,
+                q: 'How was it? Did you enjoy it?',
+                starter: 'Yes! It ____ very ____!',
+                helpers: ['was', 'fun', 'interesting', 'exciting'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['was'] },
+                  { label: '② 感想', items: ['fun', 'interesting', 'exciting'] }
+                ],
+                model: 'Yes! It was very fun!',
+                replyEn: 'I am glad you enjoyed it!',
+                replyJp: '楽しめてよかったね！'
+              }
+            ],
+            [
+              {
+                id: 'eu_m3a', role: 'answer', tag: '未来 will', europeLevel: true,
+                q: 'What will you do after school today?',
+                starter: 'I will ____ ____ today.',
+                helpers: ['do', 'play', 'read', 'my homework', 'outside', 'books'],
+                helperGroups: [
+                  { label: '① すること', items: ['do', 'play', 'read'] },
+                  { label: '② なにを・どこで', items: ['my homework', 'outside', 'books'] }
+                ],
+                model: 'I will do my homework today.',
+                replyEn: 'Great plan! You are so hardworking!',
+                replyJp: 'いい計画だね！がんばり屋さんだなあ！'
+              },
+              {
+                id: 'eu_m3b', role: 'answer', tag: '未来 2穴', europeLevel: true,
+                q: 'What time will you go to bed tonight?',
+                starter: 'I will ____ to bed at ____.',
+                helpers: ['go', 'nine', 'eight thirty', 'nine thirty'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['go'] },
+                  { label: '② 時間', items: ['nine', 'eight thirty', 'nine thirty'] }
+                ],
+                model: 'I will go to bed at nine.',
+                replyEn: 'Good! Early to bed makes you strong!',
+                replyJp: 'いいね！早寝すると元気に強くなれるよ！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_m4', role: 'answer', tag: '比較級', europeLevel: true,
+              q: 'Which is better for you, morning or night?',
+              starter: '____ is better because I feel ____.',
+              helpers: ['Morning', 'Night', 'fresh', 'relaxed', 'happy'],
+              helperGroups: [
+                { label: '① どっち？', items: ['Morning', 'Night'] },
+                { label: '② どうして？', items: ['fresh', 'relaxed', 'happy'] }
+              ],
+              model: 'Morning is better because I feel fresh.',
+              replyEn: 'That is a great reason! Morning power!',
+              replyJp: 'すてきな理由だね！朝のパワー全開だ！'
+            },
+            {
+              id: 'eu_m5', role: 'answer', tag: '過去形 2文', europeLevel: true,
+              q: 'Did you sleep well last night?',
+              starter: 'Yes, I ____ well! I had a ____ dream.',
+              helpers: ['slept', 'good', 'funny', 'cool'],
+              helperGroups: [
+                { label: '① 過去形', items: ['slept'] },
+                { label: '② どんな夢？', items: ['good', 'funny', 'cool'] }
+              ],
+              model: 'Yes, I slept well! I had a good dream.',
+              replyEn: 'Ooh, a good dream! Tell me about it sometime!',
+              replyJp: 'おお、いい夢だったんだ！今度教えてね！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_ma1', role: 'ask', tag: '過去形 質問', europeLevel: true,
+              missionJp: '先生に「きのう何時に寝たの？」と英語できいてみよう！',
+              starter: 'What time ____ you ____ to bed?',
+              helpers: ['did', 'go'],
+              helperGroups: [
+                { label: '① 過去形の合図', items: ['did'] },
+                { label: '② 動詞', items: ['go'] }
+              ],
+              model: 'What time did you go to bed?',
+              replyEn: 'I went to bed at ten thirty last night!',
+              replyJp: 'きのうは10時半に寝たよ！'
+            },
+            {
+              id: 'eu_ma2', role: 'ask', tag: '未来 質問', europeLevel: true,
+              missionJp: '先生に「きょう何をする予定？」と英語できいてみよう！',
+              starter: '____ will you ____ today?',
+              helpers: ['What', 'do'],
+              helperGroups: [
+                { label: '① 疑問詞', items: ['What'] },
+                { label: '② 動詞', items: ['do'] }
+              ],
+              model: 'What will you do today?',
+              replyEn: 'I will teach English and drink hot tea!',
+              replyJp: '英語を教えて、あたたかい紅茶を飲むよ！'
+            }
+          ]
+        },
+        {
+          id: 'tue_food',
+          dow: 2,
+          dayLabel: '火曜',
+          icon: '🍛',
+          name: '食べ物・朝ごはん（ヨーロッパ編）',
+          opener: {
+            id: 'eu_t1', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+            q: 'What did you eat for breakfast this morning?',
+            starter: 'I ____ ____ and ____.',
+            helpers: ['ate', 'rice balls', 'yogurt', 'fruit', 'bread'],
+            helperGroups: [
+              { label: '① 過去形', items: ['ate'] },
+              { label: '② 食べたもの1', items: ['rice balls', 'yogurt', 'bread'] },
+              { label: '③ 食べたもの2', items: ['fruit', 'yogurt', 'rice balls'] }
+            ],
+            model: 'I ate rice balls and fruit.',
+            replyEn: 'Yummy! Rice balls and fruit give you great energy!',
+            replyJp: 'おいしそう！おにぎりとフルーツで元気いっぱいだね！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_t2a', role: 'answer', tag: 'because 2穴', europeLevel: true,
+                q: 'What is your favorite food, and why do you like it?',
+                starter: "I like ____ because it's ____.",
+                helpers: ['curry', 'rice balls', 'yogurt', 'fruit', 'yummy', 'sweet', 'warm'],
+                helperGroups: [
+                  { label: '① 好きな食べ物', items: ['curry', 'rice balls', 'yogurt', 'fruit'] },
+                  { label: '② 理由', items: ['yummy', 'sweet', 'warm', 'healthy'] }
+                ],
+                model: "I like curry because it's yummy.",
+                replyEn: 'Curry is awesome! I love curry too!',
+                replyJp: 'カレー最高だよね！先生も大好きだよ！'
+              },
+              {
+                id: 'eu_t2b', role: 'answer', tag: '未来 will', europeLevel: true,
+                q: 'What do you want to eat for dinner tonight?',
+                starter: 'I want to ____ ____ tonight!',
+                helpers: ['eat', 'curry', 'sushi', 'ramen', 'pizza'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['eat'] },
+                  { label: '② 晩ごはん', items: ['curry', 'sushi', 'ramen', 'pizza'] }
+                ],
+                model: 'I want to eat curry tonight!',
+                replyEn: 'Ooh, that sounds super delicious!',
+                replyJp: 'わあ、すごくおいしそう！'
+              }
+            ],
+            [
+              {
+                id: 'eu_t3a', role: 'answer', tag: '比較級', europeLevel: true,
+                q: 'Which is sweeter, yogurt or ice cream?',
+                starter: '____ is sweeter than ____.',
+                helpers: ['Ice cream', 'Yogurt', 'fruit', 'yogurt'],
+                helperGroups: [
+                  { label: '① より甘いもの', items: ['Ice cream', 'Fruit'] },
+                  { label: '② くらべる相手', items: ['yogurt', 'bread'] }
+                ],
+                model: 'Ice cream is sweeter than yogurt.',
+                replyEn: 'Right! Ice cream is super sweet!',
+                replyJp: 'その通り！アイスはとっても甘いよね！'
+              },
+              {
+                id: 'eu_t3b', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+                q: 'What is your favorite drink?',
+                starter: 'I like ____! I drink it ____.',
+                helpers: ['water', 'milk', 'juice', 'every day', 'after sports'],
+                helperGroups: [
+                  { label: '① 飲み物', items: ['water', 'milk', 'juice'] },
+                  { label: '② いつ飲む？', items: ['every day', 'after sports', 'in the morning'] }
+                ],
+                model: 'I like water! I drink it every day.',
+                replyEn: 'Water is the healthiest drink! Good choice!',
+                replyJp: 'お水が一番健康的だね！ナイスチョイス！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_t4', role: 'answer', tag: '過去形 2文', europeLevel: true,
+              q: 'What did you eat for dinner yesterday?',
+              starter: 'I ____ ____. It was ____!',
+              helpers: ['ate', 'curry', 'fish', 'pasta', 'yummy', 'hot', 'great'],
+              helperGroups: [
+                { label: '① 過去形', items: ['ate'] },
+                { label: '② 食べ物', items: ['curry', 'fish', 'pasta', 'meat'] },
+                { label: '③ 感想', items: ['yummy', 'great', 'delicious'] }
+              ],
+              model: 'I ate curry. It was yummy!',
+              replyEn: 'Wow, now I am hungry too!',
+              replyJp: 'わあ、先生もおなかすいてきちゃった！'
+            },
+            {
+              id: 'eu_t5', role: 'answer', tag: '比較級', europeLevel: true,
+              q: 'Which is bigger, a watermelon or a strawberry?',
+              starter: 'A ____ is bigger than a ____.',
+              helpers: ['watermelon', 'strawberry', 'melon', 'grape'],
+              helperGroups: [
+                { label: '① 大きい方', items: ['watermelon', 'melon'] },
+                { label: '② 小さい方', items: ['strawberry', 'grape'] }
+              ],
+              model: 'A watermelon is bigger than a strawberry.',
+              replyEn: 'Bingo! A watermelon is much bigger!',
+              replyJp: '大正解！スイカのほうがずっと大きいね！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_ta1', role: 'ask', tag: '過去形 質問', europeLevel: true,
+              missionJp: '先生に「今朝なにを食べたの？」と英語できいてみよう！',
+              starter: '____ did you ____ for breakfast?',
+              helpers: ['What', 'eat'],
+              helperGroups: [
+                { label: '① 疑問詞', items: ['What'] },
+                { label: '② 動詞', items: ['eat'] }
+              ],
+              model: 'What did you eat for breakfast?',
+              replyEn: 'I ate toast and fruit this morning!',
+              replyJp: '今朝はトーストとフルーツを食べたよ！'
+            },
+            {
+              id: 'eu_ta2', role: 'ask', tag: '比較 質問', europeLevel: true,
+              missionJp: '先生に「カレーとおすし、どっちが好き？」と英語できいてみよう！',
+              starter: '____ do you like better, curry or ____?',
+              helpers: ['Which', 'sushi'],
+              helperGroups: [
+                { label: '① どっち？', items: ['Which'] },
+                { label: '② 食べ物', items: ['sushi'] }
+              ],
+              model: 'Which do you like better, curry or sushi?',
+              replyEn: 'Hmm, I like curry better! It is warm and yummy!',
+              replyJp: 'うーん、カレーのほうが好きかな！あたたかくておいしいからね！'
+            }
+          ]
+        },
+        {
+          id: 'wed_school',
+          dow: 3,
+          dayLabel: '水曜',
+          icon: '🏫',
+          name: '学校・友だち・そろばん（ヨーロッパ編）',
+          opener: {
+            id: 'eu_w1', role: 'answer', tag: '未来 will', europeLevel: true,
+            q: 'What will you study at school today?',
+            starter: 'I will ____ ____ and ____.',
+            helpers: ['study', 'math', 'Japanese', 'PE', 'music'],
+            helperGroups: [
+              { label: '① 動詞', items: ['study'] },
+              { label: '② 教科1', items: ['math', 'Japanese', 'PE'] },
+              { label: '③ 教科2', items: ['PE', 'music', 'math'] }
+            ],
+            model: 'I will study math and PE.',
+            replyEn: 'Nice! Math and PE are a fun combo!',
+            replyJp: 'いいね！算数と体育の組み合わせは楽しいね！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_w2a', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+                q: 'Who did you play with at school yesterday?',
+                starter: 'I ____ with ____ yesterday.',
+                helpers: ['played', 'Asei', 'Mayo', 'Soya', 'Akari', 'my friends'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['played'] },
+                  { label: '② だれと？', items: ['Asei', 'Mayo', 'Soya', 'Akari', 'my friends'] }
+                ],
+                model: 'I played with Asei yesterday.',
+                replyEn: 'Fun! Playing with good friends is the best!',
+                replyJp: '楽しそう！仲良しのお友だちと遊ぶのが一番だね！'
+              },
+              {
+                id: 'eu_w2b', role: 'answer', tag: '過去形＋感想', europeLevel: true,
+                q: 'What did you play together?',
+                starter: 'We played ____! It ____ super fun!',
+                helpers: ['dodgeball', 'tag', 'soccer', 'was'],
+                helperGroups: [
+                  { label: '① 遊び', items: ['dodgeball', 'tag', 'soccer'] },
+                  { label: '② 過去形', items: ['was'] }
+                ],
+                model: 'We played dodgeball! It was super fun!',
+                replyEn: 'Whoa, dodgeball is so exciting!',
+                replyJp: 'おお、ドッジボールはワクワクするよね！'
+              }
+            ],
+            [
+              {
+                id: 'eu_w3a', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+                q: 'When do you go to abacus class?',
+                starter: 'I go on ____ and ____!',
+                helpers: ['Wednesdays', 'Fridays', 'Saturdays'],
+                helperGroups: [
+                  { label: '① 曜日1', items: ['Wednesdays'] },
+                  { label: '② 曜日2', items: ['Fridays'] }
+                ],
+                model: 'I go on Wednesdays and Fridays!',
+                replyEn: 'Twice a week! Your calculation speed must be super fast!',
+                replyJp: '週に2回も！計算スピードがどんどん速くなるね！'
+              },
+              {
+                id: 'eu_w3b', role: 'answer', tag: 'because 2穴', europeLevel: true,
+                q: 'Why is abacus good for you?',
+                starter: "Because it makes me ____ at ____!",
+                helpers: ['good', 'fast', 'math', 'numbers'],
+                helperGroups: [
+                  { label: '① どうなる？', items: ['good', 'fast'] },
+                  { label: '② なにが？', items: ['math', 'numbers'] }
+                ],
+                model: 'Because it makes me good at math!',
+                replyEn: 'Yes! You are a math master!',
+                replyJp: 'その通り！算数マスターだね！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_w4', role: 'answer', tag: '比較級', europeLevel: true,
+              q: 'Which is harder, math or Japanese?',
+              starter: '____ is harder than ____.',
+              helpers: ['Math', 'Japanese', 'math', 'Japanese'],
+              helperGroups: [
+                { label: '① むずかしい方', items: ['Math', 'Japanese'] },
+                { label: '② くらべる方', items: ['Japanese', 'math'] }
+              ],
+              model: 'Japanese is harder than math.',
+              replyEn: 'Kanji takes practice, but you are doing great!',
+              replyJp: '漢字は練習がいるけど、すごくよくがんばってるよ！'
+            },
+            {
+              id: 'eu_w5', role: 'answer', tag: '未来 going to', europeLevel: true,
+              q: 'Where are you going to go after school?',
+              starter: 'I am going to ____ to the ____.',
+              helpers: ['go', 'library', 'park', 'supermarket', 'abacus class'],
+              helperGroups: [
+                { label: '① 動詞', items: ['go'] },
+                { label: '② 場所', items: ['library', 'park', 'abacus class'] }
+              ],
+              model: 'I am going to go to the library.',
+              replyEn: 'Ooh, have a great time there!',
+              replyJp: 'わあ、楽しんでおいでね！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_wa1', role: 'ask', tag: '過去形 質問', europeLevel: true,
+              missionJp: '先生に「子どものとき、何の教科が好きだった？」ときいてみよう！',
+              starter: 'What subject ____ you ____ at school?',
+              helpers: ['did', 'like'],
+              helperGroups: [
+                { label: '① 過去形の合図', items: ['did'] },
+                { label: '② 動詞', items: ['like'] }
+              ],
+              model: 'What subject did you like at school?',
+              replyEn: 'I liked music and English when I was a kid!',
+              replyJp: '子どものころは音楽と英語が好きだったよ！'
+            },
+            {
+              id: 'eu_wa2', role: 'ask', tag: '2穴 質問', europeLevel: true,
+              missionJp: '先生に「子どものとき、どこで遊んでいたの？」ときいてみよう！',
+              starter: '____ did you ____ with your friends?',
+              helpers: ['Where', 'play'],
+              helperGroups: [
+                { label: '① 疑問詞', items: ['Where'] },
+                { label: '② 動詞', items: ['play'] }
+              ],
+              model: 'Where did you play with your friends?',
+              replyEn: 'We played at the big park near my house!',
+              replyJp: '家の近くの大きな公園で遊んでいたよ！'
+            }
+          ]
+        },
+        {
+          id: 'thu_sports',
+          dow: 4,
+          dayLabel: '木曜',
+          icon: '🏐',
+          name: 'バレーボール＆スポーツ（ヨーロッパ編）',
+          opener: {
+            id: 'eu_th1', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+            q: 'When do you play volleyball?',
+            starter: 'I play volleyball on ____! I ____ it!',
+            helpers: ['Sundays', 'love', 'enjoy', 'like'],
+            helperGroups: [
+              { label: '① 曜日', items: ['Sundays'] },
+              { label: '② 気持ち', items: ['love', 'enjoy', 'like'] }
+            ],
+            model: 'I play volleyball on Sundays! I love it!',
+            replyEn: 'Sunday volleyball! Spike it hard!',
+            replyJp: '日曜バレーボールだね！思いっきりスパイク決めよう！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_th2a', role: 'answer', tag: '未来 will', europeLevel: true,
+                q: 'What will you practice at volleyball next Sunday?',
+                starter: 'I will practice my ____ and ____!',
+                helpers: ['serve', 'spike', 'receive', 'pass'],
+                helperGroups: [
+                  { label: '① 練習1', items: ['serve', 'spike', 'receive'] },
+                  { label: '② 練習2', items: ['receive', 'spike', 'pass'] }
+                ],
+                model: 'I will practice my serve and receive!',
+                replyEn: 'Nice! Serve and receive win matches!',
+                replyJp: 'いいね！サーブとレシーブが試合のカギだね！'
+              },
+              {
+                id: 'eu_th2b', role: 'answer', tag: 'because 2穴', europeLevel: true,
+                q: 'Why do you like volleyball so much?',
+                starter: "Because it's ____ and I play with ____!",
+                helpers: ['exciting', 'fun', 'cool', 'my friends', 'my team'],
+                helperGroups: [
+                  { label: '① どんな感じ？', items: ['exciting', 'fun', 'cool'] },
+                  { label: '② だれと？', items: ['my friends', 'my team'] }
+                ],
+                model: "Because it's exciting and I play with my team!",
+                replyEn: 'Teamwork makes volleyball amazing!',
+                replyJp: 'チームワークがあるからバレーは最高だよね！'
+              }
+            ],
+            [
+              {
+                id: 'eu_th3a', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+                q: 'Did you watch a volleyball game recently?',
+                starter: 'Yes, I ____ a game! It ____ awesome!',
+                helpers: ['watched', 'was'],
+                helperGroups: [
+                  { label: '① 見た（過去形）', items: ['watched'] },
+                  { label: '② だった（過去形）', items: ['was'] }
+                ],
+                model: 'Yes, I watched a game! It was awesome!',
+                replyEn: 'Watching pro players jump so high is amazing!',
+                replyJp: 'プロ選手の高いジャンプを見るのって迫力あるよね！'
+              },
+              {
+                id: 'eu_th3b', role: 'answer', tag: '比較級', europeLevel: true,
+                q: 'Who jumps higher, a volleyball player or a soccer player?',
+                starter: 'A ____ player jumps higher than a ____ player.',
+                helpers: ['volleyball', 'soccer', 'basketball', 'baseball'],
+                helperGroups: [
+                  { label: '① 高く跳ぶ選手', items: ['volleyball', 'basketball'] },
+                  { label: '② くらべる選手', items: ['soccer', 'baseball'] }
+                ],
+                model: 'A volleyball player jumps higher than a soccer player.',
+                replyEn: 'So true! They fly right up to the net!',
+                replyJp: 'ほんとだね！ネットの上まで飛ぶみたいだよね！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_th4', role: 'answer', tag: '未来 2文', europeLevel: true,
+              q: 'Can you ride a bicycle yet?',
+              starter: "Not yet, I can't ____ a ____. I will practice!",
+              helpers: ['ride', 'bicycle', 'bike'],
+              helperGroups: [
+                { label: '① 動詞', items: ['ride'] },
+                { label: '② 乗り物', items: ['bicycle', 'bike'] }
+              ],
+              model: "Not yet, I can't ride a bicycle. I will practice!",
+              replyEn: 'That is the spirit! You will ride it soon!',
+              replyJp: 'その意気だよ！きっとすぐ乗れるようになるよ！'
+            },
+            {
+              id: 'eu_th5', role: 'answer', tag: '比較級', europeLevel: true,
+              q: 'Which is faster, running or riding a train?',
+              starter: 'A ____ is faster than ____.',
+              helpers: ['train', 'car', 'running', 'walking'],
+              helperGroups: [
+                { label: '① 速い方', items: ['train', 'car'] },
+                { label: '② くらべる方', items: ['running', 'walking'] }
+              ],
+              model: 'A train is faster than running.',
+              replyEn: 'Haha, way faster! Zoom!',
+              replyJp: 'あはは、ぜんぜん速いよね！ビューン！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_tha1', role: 'ask', tag: '未来 質問', europeLevel: true,
+              missionJp: '先生に「今度いっしょにバレーをしてくれる？」と英語できいてみよう！',
+              starter: '____ you play ____ with me sometime?',
+              helpers: ['Will', 'volleyball'],
+              helperGroups: [
+                { label: '① 〜してくれる？', items: ['Will'] },
+                { label: '② スポーツ', items: ['volleyball'] }
+              ],
+              model: 'Will you play volleyball with me sometime?',
+              replyEn: 'Yes, I will! Let us have a great rally!',
+              replyJp: 'もちろん！すごいラリーをしようね！'
+            },
+            {
+              id: 'eu_tha2', role: 'ask', tag: '過去形 質問', europeLevel: true,
+              missionJp: '先生に「子どものころ何のスポーツをしていたの？」ときいてみよう！',
+              starter: 'What sport ____ you ____?',
+              helpers: ['did', 'play'],
+              helperGroups: [
+                { label: '① 過去形の合図', items: ['did'] },
+                { label: '② 動詞', items: ['play'] }
+              ],
+              model: 'What sport did you play?',
+              replyEn: 'I played tennis and ran track at school!',
+              replyJp: '学校でテニスと陸上をやっていたよ！'
+            }
+          ]
+        },
+        {
+          id: 'fri_media',
+          dow: 5,
+          dayLabel: '金曜',
+          icon: '📚',
+          name: '動物・本・ドラえもん（ヨーロッパ編）',
+          opener: {
+            id: 'eu_f1', role: 'answer', tag: 'because 2穴', europeLevel: true,
+            q: 'Which animal do you like, a panda or a lion?',
+            starter: "I like ____ because they are ____!",
+            helpers: ['pandas', 'lions', 'cute', 'strong', 'cool'],
+            helperGroups: [
+              { label: '① 動物', items: ['pandas', 'lions'] },
+              { label: '② 理由', items: ['cute', 'strong', 'cool', 'fast'] }
+            ],
+            model: 'I like lions because they are strong!',
+            replyEn: 'Pandas are super cute and lions are super strong!',
+            replyJp: 'パンダはすごく可愛いし、ライオンはすごく強いよね！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_f2a', role: 'answer', tag: '比較級', europeLevel: true,
+                q: 'In an animal battle, which is stronger, a lion or a panda?',
+                starter: 'A ____ is stronger than a ____!',
+                helpers: ['lion', 'panda', 'tiger', 'bear'],
+                helperGroups: [
+                  { label: '① 強い方', items: ['lion', 'tiger', 'bear'] },
+                  { label: '② くらべる方', items: ['panda', 'lion'] }
+                ],
+                model: 'A lion is stronger than a panda!',
+                replyEn: 'Whoa! Just like Saikyo-O Zukan!',
+                replyJp: 'おおっ！まるで最強王図鑑みたいだね！'
+              },
+              {
+                id: 'eu_f2b', role: 'answer', tag: '比較級 2穴', europeLevel: true,
+                q: 'Which animal is faster, a cheetah or a lion?',
+                starter: 'A ____ is ____ than a lion!',
+                helpers: ['cheetah', 'faster', 'quicker'],
+                helperGroups: [
+                  { label: '① 動物', items: ['cheetah'] },
+                  { label: '② 比較級', items: ['faster', 'quicker'] }
+                ],
+                model: 'A cheetah is faster than a lion!',
+                replyEn: 'Yes! Cheetahs are the fastest runners on land!',
+                replyJp: '大正解！チーターは陸上で一番速い動物だよ！'
+              }
+            ],
+            [
+              {
+                id: 'eu_f3a', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+                q: 'What book did you read at the library recently?',
+                starter: 'I ____ a book about ____.',
+                helpers: ['read', 'animals', 'volleyball', 'space', 'heroes'],
+                helperGroups: [
+                  { label: '① 読んだ（過去形）', items: ['read'] },
+                  { label: '② テーマ', items: ['animals', 'volleyball', 'space', 'heroes'] }
+                ],
+                model: 'I read a book about animals.',
+                replyEn: 'Ooh, animal books are always exciting!',
+                replyJp: 'わあ、動物の本っていつもワクワクするよね！'
+              },
+              {
+                id: 'eu_f3b', role: 'answer', tag: '未来 will', europeLevel: true,
+                q: 'What will you read next time you go to the library?',
+                starter: 'I will ____ a book about ____.',
+                helpers: ['read', 'animals', 'Europe', 'sports', 'science'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['read'] },
+                  { label: '② テーマ', items: ['animals', 'Europe', 'sports', 'science'] }
+                ],
+                model: 'I will read a book about Europe.',
+                replyEn: 'Great! You will learn lots of cool facts!',
+                replyJp: 'いいね！かっこいい知識がいっぱい増えるね！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_f4', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+              q: 'If you had a Doraemon gadget, which one would you want?',
+              starter: 'I want the ____! I will ____ with it!',
+              helpers: ['Anywhere Door', 'Take-copter', 'travel', 'fly'],
+              helperGroups: [
+                { label: '① ひみつ道具', items: ['Anywhere Door', 'Take-copter'] },
+                { label: '② 何をする？', items: ['travel', 'fly', 'visit Europe'] }
+              ],
+              model: 'I want the Anywhere Door! I will travel with it!',
+              replyEn: 'Me too! We could visit every country in one second!',
+              replyJp: '先生も！1秒で世界中の国に行けちゃうね！'
+            },
+            {
+              id: 'eu_f5', role: 'answer', tag: '過去形＋感想', europeLevel: true,
+              q: 'What show or anime did you watch this week?',
+              starter: 'I ____ ____! It was ____!',
+              helpers: ['watched', 'Doraemon', 'volleyball', 'funny', 'cool', 'exciting'],
+              helperGroups: [
+                { label: '① 見た', items: ['watched'] },
+                { label: '② 番組', items: ['Doraemon', 'volleyball', 'a movie'] },
+                { label: '③ 感想', items: ['funny', 'cool', 'exciting'] }
+              ],
+              model: 'I watched Doraemon! It was funny!',
+              replyEn: 'Doraemon always makes everyone smile!',
+              replyJp: 'ドラえもんはいつ見ても笑顔になるよね！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_fa1', role: 'ask', tag: '比較 質問', europeLevel: true,
+              missionJp: '先生に「パンダとライオン、どっちが強いと思う？」ときいてみよう！',
+              starter: 'Which is ____, a panda or a ____?',
+              helpers: ['stronger', 'lion'],
+              helperGroups: [
+                { label: '① 比較級', items: ['stronger'] },
+                { label: '② 動物', items: ['lion'] }
+              ],
+              model: 'Which is stronger, a panda or a lion?',
+              replyEn: 'I think a lion is stronger, because it is the king!',
+              replyJp: 'ライオンのほうが強いと思うよ、百獣の王だからね！'
+            },
+            {
+              id: 'eu_fa2', role: 'ask', tag: '過去形 質問', europeLevel: true,
+              missionJp: '先生に「きのう何の本を読んだの？」と英語できいてみよう！',
+              starter: 'What book ____ you ____ yesterday?',
+              helpers: ['did', 'read'],
+              helperGroups: [
+                { label: '① 過去形の合図', items: ['did'] },
+                { label: '② 動詞', items: ['read'] }
+              ],
+              model: 'What book did you read yesterday?',
+              replyEn: 'I read a travel book about European castles!',
+              replyJp: 'ヨーロッパのお城の旅行ガイドを読んだよ！'
+            }
+          ]
+        },
+        {
+          id: 'sat_things',
+          dow: 6,
+          dayLabel: '土曜',
+          icon: '🧢',
+          name: '色・持ち物・季節（ヨーロッパ編）',
+          opener: {
+            id: 'eu_sa1', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+            q: 'What is your favorite color, and what do you have in that color?',
+            starter: 'I like ____! My ____ is ____.',
+            helpers: ['blue', 'water bottle', 'hat', 'backpack'],
+            helperGroups: [
+              { label: '① 色', items: ['blue'] },
+              { label: '② 持ち物', items: ['water bottle', 'hat', 'backpack'] },
+              { label: '③ 色', items: ['blue'] }
+            ],
+            model: 'I like blue! My water bottle is blue.',
+            replyEn: 'Cool! Blue looks awesome on you!',
+            replyJp: 'かっこいい！青がとっても似合ってるよ！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_sa2a', role: 'answer', tag: 'because 2穴', europeLevel: true,
+                q: 'What is your favorite season, and why?',
+                starter: "I like ____ because I like ____!",
+                helpers: ['winter', 'snow', 'cold weather', 'Christmas'],
+                helperGroups: [
+                  { label: '① 季節', items: ['winter', 'spring', 'autumn'] },
+                  { label: '② 理由', items: ['snow', 'cold weather', 'Christmas'] }
+                ],
+                model: 'I like winter because I like snow!',
+                replyEn: 'Winter is magical! Snow is so much fun!',
+                replyJp: '冬はキラキラしてすてきだよね！雪あそびも楽しいし！'
+              },
+              {
+                id: 'eu_sa2b', role: 'answer', tag: '比較級', europeLevel: true,
+                q: 'How is winter different from summer?',
+                starter: 'Winter is ____ than ____!',
+                helpers: ['colder', 'cooler', 'summer', 'spring'],
+                helperGroups: [
+                  { label: '① 比較級', items: ['colder', 'cooler'] },
+                  { label: '② くらべる季節', items: ['summer', 'spring'] }
+                ],
+                model: 'Winter is colder than summer!',
+                replyEn: 'Brrr, yes! So we wear warm coats in Europe!',
+                replyJp: 'ぶるっ、そうだね！ヨーロッパの冬も暖かいコートがいるよ！'
+              }
+            ],
+            [
+              {
+                id: 'eu_sa3a', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+                q: 'What do you have on Saturdays?',
+                starter: 'I have ____ class on ____!',
+                helpers: ['English', 'Saturdays'],
+                helperGroups: [
+                  { label: '① 習い事', items: ['English'] },
+                  { label: '② 曜日', items: ['Saturdays'] }
+                ],
+                model: 'I have English class on Saturdays!',
+                replyEn: 'That is why your English is getting so good!',
+                replyJp: 'だから英語がどんどん上手になってるんだね！'
+              },
+              {
+                id: 'eu_sa3b', role: 'answer', tag: '未来 will', europeLevel: true,
+                q: 'What will you bring in your blue backpack today?',
+                starter: 'I will bring my ____ and ____.',
+                helpers: ['water bottle', 'notebook', 'hat', 'pencil'],
+                helperGroups: [
+                  { label: '① 持ち物1', items: ['water bottle', 'notebook'] },
+                  { label: '② 持ち物2', items: ['hat', 'pencil', 'notebook'] }
+                ],
+                model: 'I will bring my water bottle and notebook.',
+                replyEn: 'All packed and ready to go!',
+                replyJp: '持ち物バッチリ、出発準備OKだね！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_sa4', role: 'answer', tag: '比較級', europeLevel: true,
+              q: 'Which is bigger, your backpack or your hat?',
+              starter: 'My ____ is bigger than my ____.',
+              helpers: ['backpack', 'hat', 'water bottle'],
+              helperGroups: [
+                { label: '① 大きい方', items: ['backpack'] },
+                { label: '② 小さい方', items: ['hat', 'water bottle'] }
+              ],
+              model: 'My backpack is bigger than my hat.',
+              replyEn: 'Right! Your backpack holds lots of cool gear!',
+              replyJp: 'その通り！リュックにはいろんな道具が入るもんね！'
+            },
+            {
+              id: 'eu_sa5', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+              q: 'What color shirt did you wear yesterday?',
+              starter: 'I ____ a ____ shirt yesterday.',
+              helpers: ['wore', 'blue', 'white', 'black', 'gray'],
+              helperGroups: [
+                { label: '① 着た（過去形）', items: ['wore'] },
+                { label: '② 色', items: ['blue', 'white', 'black', 'gray'] }
+              ],
+              model: 'I wore a blue shirt yesterday.',
+              replyEn: 'Blue again! Team Blue all the way!',
+              replyJp: 'やっぱり青！ブルーチーム最高だね！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_saa1', role: 'ask', tag: '比較 質問', europeLevel: true,
+              missionJp: '先生に「夏と冬、どっちが好き？」と英語できいてみよう！',
+              starter: '____ do you like better, summer or ____?',
+              helpers: ['Which', 'winter'],
+              helperGroups: [
+                { label: '① どっち？', items: ['Which'] },
+                { label: '② 季節', items: ['winter'] }
+              ],
+              model: 'Which do you like better, summer or winter?',
+              replyEn: 'I like winter better! Hot chocolate tastes amazing!',
+              replyJp: '冬のほうが好きだよ！ホットココアが最高においしいからね！'
+            },
+            {
+              id: 'eu_saa2', role: 'ask', tag: '未来 質問', europeLevel: true,
+              missionJp: '先生に「きょうは何を着る予定？」と英語できいてみよう！',
+              starter: 'What ____ you ____ today?',
+              helpers: ['will', 'wear'],
+              helperGroups: [
+                { label: '① 未来', items: ['will'] },
+                { label: '② 着る', items: ['wear'] }
+              ],
+              model: 'What will you wear today?',
+              replyEn: 'I will wear my warm blue jacket today!',
+              replyJp: 'きょうは暖かい青いジャケットを着るよ！'
+            }
+          ]
+        },
+        {
+          id: 'sun_family',
+          dow: 0,
+          dayLabel: '日曜',
+          icon: '🗺️',
+          name: '家族・お出かけ・週末（ヨーロッパ編）',
+          opener: {
+            id: 'eu_su1', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+            q: 'Where did you go this weekend?',
+            starter: 'I ____ to the ____ with ____.',
+            helpers: ['went', 'park', 'library', 'supermarket', 'my family', 'Mom', 'Dad'],
+            helperGroups: [
+              { label: '① 行った', items: ['went'] },
+              { label: '② 場所', items: ['park', 'library', 'supermarket'] },
+              { label: '③ だれと', items: ['my family', 'Mom', 'Dad'] }
+            ],
+            model: 'I went to the park with my family.',
+            replyEn: 'Sounds like a wonderful weekend!',
+            replyJp: 'すてきな週末を過ごしたんだね！'
+          },
+          chains: [
+            [
+              {
+                id: 'eu_su2a', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+                q: 'What did you do at the park or library?',
+                starter: 'I ____ ____! It was ____!',
+                helpers: ['played', 'read', 'volleyball', 'books', 'fun', 'great'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['played', 'read'] },
+                  { label: '② なにを', items: ['volleyball', 'books', 'games'] },
+                  { label: '③ 感想', items: ['fun', 'great', 'exciting'] }
+                ],
+                model: 'I played volleyball! It was fun!',
+                replyEn: 'Awesome! Active weekends are the best!',
+                replyJp: '最高！アクティブな週末っていいよね！'
+              },
+              {
+                id: 'eu_su2b', role: 'answer', tag: '未来 will', europeLevel: true,
+                q: 'Where will you go next weekend?',
+                starter: 'I will ____ to the ____ next weekend.',
+                helpers: ['go', 'park', 'library', 'supermarket', 'gym'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['go'] },
+                  { label: '② 場所', items: ['park', 'library', 'supermarket', 'gym'] }
+                ],
+                model: 'I will go to the library next weekend.',
+                replyEn: 'Have fun! Find a great new book!',
+                replyJp: '楽しんでね！おもしろい本が見つかるといいね！'
+              }
+            ],
+            [
+              {
+                id: 'eu_su3a', role: 'answer', tag: '過去形 2穴', europeLevel: true,
+                q: 'Did you help your family at the supermarket?',
+                starter: 'Yes! I ____ ____ at the supermarket.',
+                helpers: ['bought', 'carried', 'fruit', 'yogurt', 'bags'],
+                helperGroups: [
+                  { label: '① 過去形', items: ['bought', 'carried'] },
+                  { label: '② なにを', items: ['fruit', 'yogurt', 'bags'] }
+                ],
+                model: 'Yes! I carried bags at the supermarket.',
+                replyEn: 'Wow, you are such a big helper!',
+                replyJp: 'わあ、すごく頼りになるお手伝いだね！'
+              },
+              {
+                id: 'eu_su3b', role: 'answer', tag: '2文チャレンジ', europeLevel: true,
+                q: 'What do you want to buy next time?',
+                starter: 'I want to ____ ____! It is ____!',
+                helpers: ['buy', 'fruit', 'yogurt', 'snacks', 'yummy', 'sweet'],
+                helperGroups: [
+                  { label: '① 動詞', items: ['buy'] },
+                  { label: '② ほしいもの', items: ['fruit', 'yogurt', 'snacks'] },
+                  { label: '③ ひとこと', items: ['yummy', 'sweet', 'my favorite'] }
+                ],
+                model: 'I want to buy fruit! It is yummy!',
+                replyEn: 'Great pick! Fresh fruit is delicious!',
+                replyJp: 'いいチョイス！新鮮なフルーツはおいしいよね！'
+              }
+            ]
+          ],
+          singles: [
+            {
+              id: 'eu_su4', role: 'answer', tag: '比較級', europeLevel: true,
+              q: 'Which is taller, Dad or you?',
+              starter: '____ is taller than ____!',
+              helpers: ['Dad', 'Mom', 'me'],
+              helperGroups: [
+                { label: '① 背が高い方', items: ['Dad', 'Mom'] },
+                { label: '② くらべる方', items: ['me'] }
+              ],
+              model: 'Dad is taller than me!',
+              replyEn: 'Haha, but you are growing taller every day!',
+              replyJp: 'あはは、でも毎日ぐんぐん背が伸びてるよね！'
+            },
+            {
+              id: 'eu_su5', role: 'answer', tag: '未来 2穴', europeLevel: true,
+              q: 'Which European country do you want to visit in real life?',
+              starter: 'I want to ____ ____ because it looks ____!',
+              helpers: ['visit', 'France', 'Italy', 'Finland', 'amazing', 'cool', 'fun'],
+              helperGroups: [
+                { label: '① 動詞', items: ['visit'] },
+                { label: '② 国', items: ['France', 'Italy', 'Finland', 'England'] },
+                { label: '③ 理由', items: ['amazing', 'cool', 'fun'] }
+              ],
+              model: 'I want to visit France because it looks amazing!',
+              replyEn: 'One day you can go there with your family!',
+              replyJp: 'いつか家族みんなで本当に行けたらいいね！'
+            }
+          ],
+          askPool: [
+            {
+              id: 'eu_sua1', role: 'ask', tag: '過去形 質問', europeLevel: true,
+              missionJp: '先生に「週末はどこへ行ったの？」と英語できいてみよう！',
+              starter: '____ did you ____ this weekend?',
+              helpers: ['Where', 'go'],
+              helperGroups: [
+                { label: '① 疑問詞', items: ['Where'] },
+                { label: '② 動詞', items: ['go'] }
+              ],
+              model: 'Where did you go this weekend?',
+              replyEn: 'I went to a quiet library and a sunny park!',
+              replyJp: '静かな図書館と、晴れた公園に行ったよ！'
+            },
+            {
+              id: 'eu_sua2', role: 'ask', tag: '未来 質問', europeLevel: true,
+              missionJp: '先生に「次の週末は何をする予定？」と英語できいてみよう！',
+              starter: 'What ____ you ____ next weekend?',
+              helpers: ['will', 'do'],
+              helperGroups: [
+                { label: '① 未来', items: ['will'] },
+                { label: '② 動詞', items: ['do'] }
+              ],
+              model: 'What will you do next weekend?',
+              replyEn: 'I will visit my friends and eat pizza!',
+              replyJp: '友だちに会ってピザを食べる予定だよ！'
+            }
+          ]
+        }
+      ];
+
+      function getEuropeThemeFor(theme) {
+        if (!theme) return EUROPE_WEEKLY_THEMES[0];
+        return EUROPE_WEEKLY_THEMES.find((t) => t.id === theme.id || t.dow === theme.dow) || EUROPE_WEEKLY_THEMES[0];
+      }
+
       // Build 5-turn session: Opener + 1 connected follow-up chain (2 turns) + 1 single + 1 ask turn
-      // On Special Event Countries (15: Indonesia, 20: India, 34: Turkey), Turns 3 & 4 become the Special Event Guest turns!
+      // On Europe (step >= 49), non-event countries automatically use EUROPE_WEEKLY_THEMES (Eiken 5->4 bridge)!
       function buildSessionTurns(theme, destCountry) {
-        const recentIds = appState.recentIdsByTheme[theme.id] || [];
+        const isEuropeStep = Boolean(destCountry && destCountry.step >= 49);
+        const activeTheme = isEuropeStep ? getEuropeThemeFor(theme) : theme;
+        const recentKey = isEuropeStep ? `eu_${activeTheme.id}` : activeTheme.id;
+        const recentIds = appState.recentIdsByTheme[recentKey] || [];
 
         // Pick a connected 2-turn chain (alternating weekly)
-        const freshChains = shuffle(theme.chains.filter((pair) => !recentIds.includes(pair[0].id)));
-        const pickedChain = freshChains.length ? freshChains[0] : shuffle(theme.chains)[0];
+        const freshChains = shuffle(activeTheme.chains.filter((pair) => !recentIds.includes(pair[0].id)));
+        const pickedChain = freshChains.length ? freshChains[0] : shuffle(activeTheme.chains)[0];
 
         // Pick 1 single turn (including custom ones)
-        const customExtras = appState.customPoolByTheme[theme.id] || [];
-        const singlePool = [...customExtras, ...theme.singles];
+        const customExtras = isEuropeStep ? [] : (appState.customPoolByTheme[theme.id] || []);
+        const singlePool = [...customExtras, ...activeTheme.singles];
         const freshSingles = shuffle(singlePool.filter((q) => !recentIds.includes(q.id)));
         const pickedSingle = freshSingles.length ? freshSingles[0] : shuffle(singlePool)[0];
 
         // Pick 1 ask-teacher turn
-        const freshAsk = shuffle(theme.askPool.filter((q) => !recentIds.includes(q.id)));
-        const pickedAsk = freshAsk.length ? freshAsk[0] : shuffle(theme.askPool)[0];
+        const freshAsk = shuffle(activeTheme.askPool.filter((q) => !recentIds.includes(q.id)));
+        const pickedAsk = freshAsk.length ? freshAsk[0] : shuffle(activeTheme.askPool)[0];
 
-        appState.recentIdsByTheme[theme.id] = [pickedChain[0].id, pickedSingle.id, pickedAsk.id];
+        appState.recentIdsByTheme[recentKey] = [pickedChain[0].id, pickedSingle.id, pickedAsk.id];
         saveState();
 
         const specialEv = destCountry ? getSpecialCountryEvent(destCountry.step) : null;
@@ -11912,11 +13114,11 @@
             return evTurns.slice(0, 5);
           }
           if (evTurns.length >= 3) {
-            return [theme.opener, evTurns[0], evTurns[1], evTurns[2], pickedAsk];
+            return [activeTheme.opener, evTurns[0], evTurns[1], evTurns[2], pickedAsk];
           }
-          return [theme.opener, pickedChain[0], evTurns[0], evTurns[1], pickedAsk];
+          return [activeTheme.opener, pickedChain[0], evTurns[0], evTurns[1], pickedAsk];
         }
-        return [theme.opener, pickedChain[0], pickedChain[1], pickedSingle, pickedAsk];
+        return [activeTheme.opener, pickedChain[0], pickedChain[1], pickedSingle, pickedAsk];
       }
 
       // Speech Synthesis
@@ -12534,6 +13736,30 @@
             });
           }
           daySel.value = prevVal || String(nextStepDef);
+        }
+        const profDaySel = $('select-preview-prof-day');
+        if (profDaySel) {
+          const prevProfVal = profDaySel.value;
+          if (profDaySel.options.length !== ALL_COUNTRIES.length) {
+            profDaySel.innerHTML = '';
+            ALL_COUNTRIES.forEach((c) => {
+              const opt = document.createElement('option');
+              opt.value = String(c.step);
+              const pt = typeof getProfessorPastTenseLessonForDay === 'function'
+                ? getProfessorPastTenseLessonForDay(c.step)
+                : null;
+              let ptTag = '';
+              if (pt) {
+                if (!pt.isReviewLoop && pt.lessonNo === 1) ptTag = ` [⏰初日説明: ${pt.base}→${pt.past}]`;
+                else if (!pt.isReviewLoop && pt.lessonNo === 8) ptTag = ` [✨変化形初日: ${pt.base}→${pt.past}]`;
+                else if (!pt.isReviewLoop && pt.lessonNo === 15) ptTag = ` [⚡不規則初日: ${pt.base}→${pt.past}]`;
+                else ptTag = ` [${pt.base}→${pt.past}]`;
+              }
+              opt.textContent = `${c.step}日目 ${c.flag} ${c.jp}${ptTag}`;
+              profDaySel.appendChild(opt);
+            });
+          }
+          profDaySel.value = prevProfVal || '30';
         }
         const todayTheme = getTodayTheme();
         const activeTheme = activeThemeId === BONUS_DRAGON_THEME.id
@@ -13178,12 +14404,19 @@
           $('btn-manual-done').textContent = '言えた！ ⭕';
           if ($('btn-listen-ask-model')) $('btn-listen-ask-model').classList.add('hidden');
         } else {
-          badge.textContent = session.index === 2 ? '💬 さっきの話からつづく質問！' : '👂 先生に英語で答えよう';
-          badge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-1';
+          if (turn.europeLevel) {
+            badge.textContent = `🇪🇺 ステップアップ・${turn.tag || 'ヨーロッパ編'}`;
+            badge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold mb-1';
+          } else {
+            badge.textContent = session.index === 2 ? '💬 さっきの話からつづく質問！' : '👂 先生に英語で答えよう';
+            badge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-1';
+          }
           $('teacher-prompt-area').classList.remove('hidden');
           $('ask-teacher-area').classList.add('hidden');
-          $('starter-label').textContent = '英語で言ってみよう！';
-          starterBox.className = 'bg-amber-50 rounded-3xl p-5 border-2 border-amber-300 text-center my-auto';
+          $('starter-label').textContent = turn.europeLevel ? '🇪🇺 ヨーロッパ・ステップアップ！英語で言ってみよう' : '英語で言ってみよう！';
+          starterBox.className = turn.europeLevel
+            ? 'bg-gradient-to-b from-indigo-50/90 to-sky-50/90 rounded-3xl p-4 sm:p-5 border-2 border-indigo-300 text-center my-auto'
+            : 'bg-amber-50 rounded-3xl p-5 border-2 border-amber-300 text-center my-auto';
           $('btn-manual-done').textContent = '言えた！ ⭕';
           if ($('btn-listen-ask-model')) $('btn-listen-ask-model').classList.add('hidden');
         }
@@ -13201,7 +14434,54 @@
           }
         }
 
-        $('starter-display').textContent = turn.starter;
+        // Multi-blank interactive starter rendering (supports 1, 2, or 3 blanks!)
+        const starterRaw = turn.starter || '';
+        const blankParts = starterRaw.split('____');
+        const blankCount = Math.max(0, blankParts.length - 1);
+        const filledBlanks = new Array(blankCount).fill('');
+        const starterEl = $('starter-display');
+        const resetBlanksBtn = $('btn-reset-blanks');
+        const isLongStarter = starterRaw.length >= 34;
+        starterEl.className = isLongStarter
+          ? 'text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight leading-snug py-1 md:py-2'
+          : 'text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug py-1 md:py-2';
+
+        const renderStarterBlanks = () => {
+          if (blankCount === 0) {
+            starterEl.textContent = starterRaw;
+            if (resetBlanksBtn) resetBlanksBtn.classList.add('hidden');
+            return;
+          }
+          starterEl.innerHTML = '';
+          blankParts.forEach((part, idx) => {
+            if (part) starterEl.appendChild(document.createTextNode(part));
+            if (idx < blankCount) {
+              const span = document.createElement('span');
+              if (filledBlanks[idx]) {
+                span.textContent = filledBlanks[idx];
+                span.className = 'inline-block px-1.5 mx-0.5 rounded-lg bg-indigo-100 text-indigo-800 border-b-2 border-indigo-400';
+              } else {
+                span.textContent = blankCount >= 2 ? `(${['①','②','③'][idx] || (idx+1)} ____)` : '____';
+                span.className = blankCount >= 2 ? 'inline-block text-indigo-500 font-black mx-0.5' : '';
+              }
+              starterEl.appendChild(span);
+            }
+          });
+          if (resetBlanksBtn) {
+            const hasFilled = filledBlanks.some(Boolean);
+            resetBlanksBtn.classList.toggle('hidden', !(blankCount >= 2 && hasFilled));
+          }
+        };
+        renderStarterBlanks();
+
+        if (resetBlanksBtn) {
+          resetBlanksBtn.onclick = () => {
+            playSfx('tap');
+            filledBlanks.fill('');
+            renderStarterBlanks();
+          };
+        }
+
         const buddyInfoNow = getBuddyInfo(appState.stamps.length).current;
         const dragonHintBtn = $('btn-dragon-model-hint');
         if (dragonHintBtn) {
@@ -13215,10 +14495,11 @@
         helpersEl.innerHTML = '';
         const clueCfg = turn && turn.id ? TURN_SCENE_CLUES[turn.id] : null;
         const clueItems = (clueCfg && Array.isArray(clueCfg.items)) ? clueCfg.items : [];
-        (turn.helpers || []).forEach((word) => {
+
+        const makeHelperBtn = (word, targetSlotIdx) => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'px-4 py-3 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-extrabold text-lg shadow-sm active:scale-95 transition inline-flex items-center gap-1.5';
+          btn.className = 'px-4 py-2.5 rounded-2xl bg-amber-50 border-2 border-amber-300 text-amber-950 font-extrabold text-base sm:text-lg shadow-sm active:scale-95 transition inline-flex items-center gap-1.5';
           const matchedClue = clueItems.find((it) => it.word.toLowerCase() === String(word).toLowerCase());
           if (matchedClue) {
             btn.innerHTML = `<span>${matchedClue.icon}</span><span>${matchedClue.word}</span><span class="text-xs font-bold text-amber-700">(${matchedClue.ja})</span>`;
@@ -13229,10 +14510,50 @@
             unlockSpeech();
             const spokenWord = word.replace(/^\d+\s*\((.+)\)$/, '$1').replace(/（[^）]+）$/, '').trim();
             speakEnglish(spokenWord, null, Math.min(0.74, appState.speechRate));
-            $('starter-display').textContent = turn.starter.replace('____', spokenWord);
+            if (blankCount > 0) {
+              if (typeof targetSlotIdx === 'number' && targetSlotIdx >= 0 && targetSlotIdx < blankCount) {
+                filledBlanks[targetSlotIdx] = spokenWord;
+              } else if (blankCount === 1) {
+                filledBlanks[0] = spokenWord;
+              } else {
+                const nextEmpty = filledBlanks.findIndex((v) => !v);
+                if (nextEmpty !== -1) {
+                  filledBlanks[nextEmpty] = spokenWord;
+                } else {
+                  filledBlanks.fill('');
+                  filledBlanks[0] = spokenWord;
+                }
+              }
+              renderStarterBlanks();
+            }
           });
-          helpersEl.appendChild(btn);
-        });
+          return btn;
+        };
+
+        if (Array.isArray(turn.helperGroups) && turn.helperGroups.length > 0 && blankCount >= 2) {
+          const wrap = document.createElement('div');
+          wrap.className = 'w-full space-y-2.5';
+          turn.helperGroups.forEach((grp, gIdx) => {
+            const row = document.createElement('div');
+            row.className = 'bg-slate-50 rounded-2xl p-2.5 border border-slate-200';
+            const lbl = document.createElement('div');
+            lbl.className = 'text-xs font-black text-indigo-700 mb-1.5 text-left';
+            lbl.textContent = grp.label || `あな ${gIdx + 1}`;
+            const cardsRow = document.createElement('div');
+            cardsRow.className = 'flex flex-wrap gap-2 justify-center';
+            (grp.items || []).forEach((w) => {
+              cardsRow.appendChild(makeHelperBtn(w, gIdx));
+            });
+            row.appendChild(lbl);
+            row.appendChild(cardsRow);
+            wrap.appendChild(row);
+          });
+          helpersEl.appendChild(wrap);
+        } else {
+          (turn.helpers || []).forEach((word) => {
+            helpersEl.appendChild(makeHelperBtn(word, null));
+          });
+        }
 
         $('mic-status-box').classList.toggle('hidden', !appState.micEnabled);
         $('mic-status-label').textContent = 'マイク準備中…';
@@ -16136,6 +17457,28 @@
           startSession(chosenStep, { fullDayPreview: true });
         });
       }
+      if ($('btn-preview-prof-call')) {
+        $('btn-preview-prof-call').addEventListener('click', () => {
+          playSfx('call_connect');
+          unlockSpeech();
+          const sel = $('select-preview-prof-day');
+          const stepNum = Math.max(1, Math.min(ALL_COUNTRIES.length, Number(sel ? sel.value : 30) || 30));
+          const allCalls = getProfessorCalls(stepNum);
+          const matchCall = allCalls.find((c) => c.id === `call_day_${stepNum}`)
+            || allCalls.find((c) => c.dayLabel === `${stepNum}日目`)
+            || allCalls.find((c) => c.minDay === stepNum)
+            || allCalls[allCalls.length - 1];
+          if (!matchCall) {
+            showToast('この日の博士の電話が見つかりませんでした');
+            return;
+          }
+          stopProfessorCallTimers();
+          if ($('modal-prof-call')) $('modal-prof-call').classList.remove('hidden');
+          startProfCallDurationTimer();
+          renderProfessorCallModal(matchCall.id, true, 'recording', matchCall);
+          showToast(`📞 ${stepNum}日目の博士の電話をプレビュー中（記録は増えません）`);
+        });
+      }
 
       function copyTextSafe(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -16599,7 +17942,112 @@
       }
 
       // === Professor Earth Video Call System (Battle Tips + First Champion Foreshadowing) ===
-      function getProfessorCalls() {
+
+      // =====================================================================
+      // 🎓 PROF_PAST_TENSE_LESSONS (v184): Daily 1-Past-Tense Mini-Lesson
+      // Starts at Day 30 (right after Kyrgyzstan / Snow Leopard step 29!)
+      // Order:
+      //   Day 30-36 (7 days): Basic +ed
+      //   Day 37-43 (7 days): Spelling changes (+d / y->ied / double+ed)
+      //   Day 44-88 (45 days): Essential Irregular verbs (Eiken 4 full core)
+      // =====================================================================
+      const PROF_PAST_TENSE_LESSONS = [
+        // --- Part 1: Basic +ed (7 days: Day 30 - Day 36) ---
+        { base: 'play', past: 'played', rule: 'ed', baseJa: 'する・あそぶ', pastJa: 'した・あそんだ', en: 'I played volleyball.', jp: 'わたしはバレーボールをしたよ。', tip: 'うしろに「ed」をつけるだけで「〜した」になるぞ！' },
+        { base: 'watch', past: 'watched', rule: 'ed', baseJa: 'みる', pastJa: 'みた', en: 'I watched TV.', jp: 'わたしはテレビをみたよ。', tip: 'watch ＋ ed ＝ watched！「テレビをみた」の定番じゃ！' },
+        { base: 'walk', past: 'walked', rule: 'ed', baseJa: 'あるく', pastJa: 'あるいた', en: 'I walked to school.', jp: 'わたしは学校まであるいたよ。', tip: 'walk に「ed」で「あるいた」になるぞ！' },
+        { base: 'talk', past: 'talked', rule: 'ed', baseJa: 'はなす', pastJa: 'はなした', en: 'I talked with Asei.', jp: 'わたしはあせいとはなしたよ。', tip: 'talk ＋ ed ＝ talked！お友だちと話したときに使えるぞ！' },
+        { base: 'help', past: 'helped', rule: 'ed', baseJa: 'てつだう', pastJa: 'てつだった', en: 'I helped my mom.', jp: 'わたしはママを手つだったよ。', tip: 'help ＋ ed ＝ helped！お手伝いしたら言ってみよう！' },
+        { base: 'clean', past: 'cleaned', rule: 'ed', baseJa: 'そうじする', pastJa: 'そうじした', en: 'I cleaned my room.', jp: 'わたしは部屋をそうじしたよ。', tip: 'clean に「ed」をつけるだけ！「そうじした」じゃ！' },
+        { base: 'cook', past: 'cooked', rule: 'ed', baseJa: 'りょうりする', pastJa: 'りょうりした', en: 'Dad cooked curry.', jp: 'パパがカレーをつくったよ。', tip: 'cook ＋ ed ＝ cooked！「りょうりした」という意味じゃ！' },
+
+        // --- Part 2: Spelling-change regular verbs (7 days: Day 37 - Day 43) ---
+        { base: 'study', past: 'studied', rule: 'ied', baseJa: 'べんきょうする', pastJa: 'べんきょうした', en: 'I studied English.', jp: 'わたしは英語をべんきょうしたよ。', tip: 'ここからちょっと変身！「y」を「i」にかえて「ed」→ studied じゃ！' },
+        { base: 'try', past: 'tried', rule: 'ied', baseJa: 'やってみる', pastJa: 'やってみた', en: 'I tried my best.', jp: 'わたしは全力でやってみたよ。', tip: 'try も「y」を「i」にかえて「ed」→ tried！かっこいい表現じゃ！' },
+        { base: 'carry', past: 'carried', rule: 'ied', baseJa: 'はこぶ', pastJa: 'はこんだ', en: 'I carried a bag.', jp: 'わたしはふくろをはこんだよ。', tip: 'carry も「y → ied」で carried！スーパーでお手伝いしたときに使えるぞ！' },
+        { base: 'like', past: 'liked', rule: 'd', baseJa: 'すきだ', pastJa: 'すきだった', en: 'I liked the movie.', jp: 'わたしはその映画がすきだったよ。', tip: 'さいごが「e」で終わる言葉は「d」だけつければOKじゃ！' },
+        { base: 'use', past: 'used', rule: 'd', baseJa: 'つかう', pastJa: 'つかった', en: 'I used my blue pen.', jp: 'わたしは青いペンをつかったよ。', tip: 'use も「e」で終わるから「d」だけつけて used じゃ！' },
+        { base: 'stop', past: 'stopped', rule: 'double', baseJa: 'とまる', pastJa: 'とまった', en: 'The bus stopped here.', jp: 'バスがここでとまったよ。', tip: '短い言葉はさいごの「p」を2回かさねて「pped」になるぞ！' },
+        { base: 'drop', past: 'dropped', rule: 'double', baseJa: 'おとす', pastJa: 'おとした', en: 'I dropped my pen.', jp: 'わたしはペンをおとしたよ。', tip: 'drop も「p」を2回かさねて dropped！これで規則ルールは制覇じゃ！' },
+
+        // --- Part 3: Irregular verbs (30 days: Day 44 - Day 73) ---
+        { base: 'go', past: 'went', rule: 'irr', baseJa: 'いく', pastJa: 'いった', en: 'I went to the library.', jp: 'わたしは図書館へいったよ。', tip: 'きょうから不規則（大変身）パターン！go は「went」になるぞ！' },
+        { base: 'eat', past: 'ate', rule: 'irr', baseJa: 'たべる', pastJa: 'たべた', en: 'I ate rice balls.', jp: 'わたしはおにぎりをたべたよ。', tip: 'eat → ate（エイト）！数字の8と同じ発音じゃぞ！' },
+        { base: 'see', past: 'saw', rule: 'irr', baseJa: 'みる', pastJa: 'みた', en: 'I saw a panda.', jp: 'わたしはパンダをみたよ。', tip: 'see → saw（ソー）！パッと目に入ったときに使うぞ！' },
+        { base: 'have', past: 'had', rule: 'irr', baseJa: 'もつ・たべる', pastJa: 'もった・たべた', en: 'I had yogurt.', jp: 'わたしはヨーグルトをたべたよ。', tip: 'have → had！ごはんを食べたときにもよく使うぞ！' },
+        { base: 'do', past: 'did', rule: 'irr', baseJa: 'する', pastJa: 'した', en: 'I did my homework.', jp: 'わたしは宿題をしたよ。', tip: 'do → did！超よく出るから一発でおぼえよう！' },
+        { base: 'make', past: 'made', rule: 'irr', baseJa: 'つくる', pastJa: 'つくった', en: 'I made a robot.', jp: 'わたしはロボットをつくったよ。', tip: 'make → made（メイド）！工作や料理のときに使えるぞ！' },
+        { base: 'come', past: 'came', rule: 'irr', baseJa: 'くる', pastJa: 'きた', en: 'My friend came home.', jp: '友だちが家にきたよ。', tip: 'come の「o」が「a」にかわって came になるぞ！' },
+        { base: 'get', past: 'got', rule: 'irr', baseJa: 'もらう・える', pastJa: 'もらった・とった', en: 'I got a blue hat.', jp: 'わたしは青いぼうしをもらったよ。', tip: 'get → got！「手に入れた！」の定番じゃ！' },
+        { base: 'take', past: 'took', rule: 'irr', baseJa: 'とる・のる', pastJa: 'とった・のった', en: 'I took a train.', jp: 'わたしは電車にのったよ。', tip: 'take → took（トゥック）！写真を撮ったときにも使えるぞ！' },
+        { base: 'give', past: 'gave', rule: 'irr', baseJa: 'あげる', pastJa: 'あげた', en: 'I gave him a card.', jp: 'かれにカードをあげたよ。', tip: 'give の「i」が「a」にかわって gave になるぞ！' },
+        { base: 'run', past: 'ran', rule: 'irr', baseJa: 'はしる', pastJa: 'はしった', en: 'I ran very fast.', jp: 'わたしはとても速くはしったよ。', tip: 'run の「u」が「a」にかわって ran じゃ！' },
+        { base: 'swim', past: 'swam', rule: 'irr', baseJa: 'およぐ', pastJa: 'およいだ', en: 'I swam in the pool.', jp: 'わたしはプールでおよいだよ。', tip: 'swim の「i」が「a」にかわって swam！スッキリじゃ！' },
+        { base: 'drink', past: 'drank', rule: 'irr', baseJa: 'のむ', pastJa: 'のんだ', en: 'I drank cold water.', jp: 'わたしは冷たい水をのんだよ。', tip: 'drink の「i」が「a」にかわって drank になるぞ！' },
+        { base: 'sing', past: 'sang', rule: 'irr', baseJa: 'うたう', pastJa: 'うたった', en: 'We sang a song.', jp: 'わたしたちは歌をうたったよ。', tip: 'sing → sang！これも「i」が「a」に変身じゃ！' },
+        { base: 'read', past: 'read', rule: 'irr', baseJa: 'よむ', pastJa: 'よんだ', en: 'I read a book.', jp: 'わたしは本をよんだよ。', tip: 'つづりは同じじゃが、過去形は赤の「レッド（read）」と読むぞ！' },
+        { base: 'write', past: 'wrote', rule: 'irr', baseJa: 'かく', pastJa: 'かいた', en: 'I wrote my name.', jp: 'わたしは自分の名前をかいたよ。', tip: 'write → wrote（ロウト）！文字をかいたときに使うぞ！' },
+        { base: 'buy', past: 'bought', rule: 'irr', baseJa: 'かう', pastJa: 'かった', en: 'We bought fruit.', jp: 'わたしたちはフルーツをかったよ。', tip: 'buy → bought（ボート）！スーパーで買ったときに使えるぞ！' },
+        { base: 'sleep', past: 'slept', rule: 'irr', baseJa: 'ねる', pastJa: 'ねた', en: 'I slept well.', jp: 'わたしはぐっすりねたよ。', tip: 'sleep → slept！朝よく眠れたときに言ってみよう！' },
+        { base: 'wake', past: 'woke', rule: 'irr', baseJa: 'おきる', pastJa: 'おきた', en: 'I woke up early.', jp: 'わたしは早くおきたよ。', tip: 'wake → woke！「I woke up at 6:30.」でバッチリじゃ！' },
+        { base: 'wear', past: 'wore', rule: 'irr', baseJa: 'きる', pastJa: 'きた', en: 'I wore a blue shirt.', jp: 'わたしは青いシャツをきたよ。', tip: 'wear → wore（ウォー）！着ていた服を言えるぞ！' },
+        { base: 'win', past: 'won', rule: 'irr', baseJa: 'かつ', pastJa: 'かった', en: 'My team won!', jp: 'わたしのチームがかったよ！', tip: 'win → won（ワン）！数字の1と同じ発音じゃ！' },
+        { base: 'find', past: 'found', rule: 'irr', baseJa: 'みつける', pastJa: 'みつけた', en: 'I found a coin.', jp: 'わたしはコインをみつけたよ。', tip: 'find → found（ファウンド）！発見したときに使えるぞ！' },
+        { base: 'say', past: 'said', rule: 'irr', baseJa: 'いう', pastJa: 'いった', en: 'She said hello.', jp: 'かのじょは「こんにちは」といったよ。', tip: 'say → said（セッド）！会話で超よく出るぞ！' },
+        { base: 'tell', past: 'told', rule: 'irr', baseJa: 'つたえる・はなす', pastJa: 'つたえた・はなした', en: 'Dad told a funny story.', jp: 'パパがおもしろい話をしたよ。', tip: 'tell → told（トールド）！お話を聞かせるときに使うぞ！' },
+        { base: 'meet', past: 'met', rule: 'irr', baseJa: 'あう', pastJa: 'あった', en: 'I met my friend.', jp: 'わたしは友だちにあったよ。', tip: 'meet の「e」が1つ減って met（メット）になるぞ！' },
+        { base: 'sit', past: 'sat', rule: 'irr', baseJa: 'すわる', pastJa: 'すわった', en: 'I sat on the chair.', jp: 'わたしはイスにすわったよ。', tip: 'sit の「i」が「a」にかわって sat じゃ！' },
+        { base: 'stand', past: 'stood', rule: 'irr', baseJa: 'たつ', pastJa: 'たった', en: 'I stood up.', jp: 'わたしは立ちあがったよ。', tip: 'stand → stood（ストゥッド）！立ち上がったときに使うぞ！' },
+        { base: 'know', past: 'knew', rule: 'irr', baseJa: 'しっている', pastJa: 'しっていた', en: 'I knew the answer!', jp: 'わたしは答えをしっていたよ！', tip: 'know → knew（ニュー）！クイズがわかったときに使えるぞ！' },
+        { base: 'fly', past: 'flew', rule: 'irr', baseJa: 'とぶ', pastJa: 'とんだ', en: 'A bird flew high.', jp: '鳥が高くへとんだよ。', tip: 'fly → flew（フルー）！飛行機や鳥が飛んだときに使うぞ！' },
+        { base: 'is / am', past: 'was', rule: 'irr', baseJa: '〜です', pastJa: '〜だった', en: 'It was fun!', jp: 'それはたのしかったよ！', tip: 'is と am の過去形はどちらも「was（ワズ）」になるぞ！' },
+        { base: 'are', past: 'were', rule: 'irr', baseJa: '〜です（ふたり以上）', pastJa: '〜だった（ふたり以上）', en: 'We were happy.', jp: 'わたしたちはうれしかったよ。', tip: 'are の過去形は「were（ワー）」！We や You とセットじゃ！' },
+        { base: 'speak', past: 'spoke', rule: 'irr', baseJa: 'はなす', pastJa: 'はなした', en: 'I spoke English.', jp: 'わたしは英語をはなしたよ。', tip: 'speak → spoke（スポーク）！英語を話したときに使えるぞ！' },
+        { base: 'think', past: 'thought', rule: 'irr', baseJa: 'おもう・かんがえる', pastJa: 'おもった・かんがえた', en: 'I thought so!', jp: 'わたしもそうおもったよ！', tip: 'think → thought（ソート）！つづりは長いが発音はスッキリじゃ！' },
+        { base: 'hear', past: 'heard', rule: 'irr', baseJa: 'きこえる・きく', pastJa: 'きこえた・きいた', en: 'I heard a sound.', jp: 'わたしは音がきこえたよ。', tip: 'hear に d をつけて「ハード（heard）」と読むぞ！' },
+        { base: 'feel', past: 'felt', rule: 'irr', baseJa: 'かんじる', pastJa: 'かんじた', en: 'I felt great!', jp: 'とてもいい気分だったよ！', tip: 'feel → felt（フェルト）！そのときの気持ちを伝えられるぞ！' },
+        { base: 'catch', past: 'caught', rule: 'irr', baseJa: 'つかまえる・うけとめる', pastJa: 'キャッチした', en: 'I caught the ball!', jp: 'わたしはボールをキャッチしたよ！', tip: 'catch → caught（コート）！バレーや遊びで大かつやくじゃ！' },
+        { base: 'throw', past: 'threw', rule: 'irr', baseJa: 'なげる', pastJa: 'なげた', en: 'I threw the ball.', jp: 'わたしはボールをなげたよ。', tip: 'throw の「o」が「e」にかわって threw（スルー）になるぞ！' },
+        { base: 'lose', past: 'lost', rule: 'irr', baseJa: 'まける・なくす', pastJa: 'まけた・なくした', en: 'We lost the game.', jp: 'わたしたちは試合にまけたよ。', tip: 'lose → lost（ロスト）！次は勝つぞ、というときに使うぞ！' },
+        { base: 'draw', past: 'drew', rule: 'irr', baseJa: 'えをかく', pastJa: 'えをかいた', en: 'I drew a panda.', jp: 'わたしはパンダの絵をかいたよ。', tip: 'draw の「a」が「e」にかわって drew（ドルー）じゃ！' },
+        { base: 'ride', past: 'rode', rule: 'irr', baseJa: 'のる', pastJa: 'のった', en: 'I rode a train.', jp: 'わたしは電車にのったよ。', tip: 'ride の「i」が「o」にかわって rode（ロード）になるぞ！' },
+        { base: 'bring', past: 'brought', rule: 'irr', baseJa: 'もってくる', pastJa: 'もってきた', en: 'I brought my blue bottle.', jp: 'わたしは青い水筒をもってきたよ。', tip: 'bring → brought（ブロート）！buy → bought とそっくりじゃ！' },
+        { base: 'teach', past: 'taught', rule: 'irr', baseJa: 'おしえる', pastJa: 'おしえた', en: 'Emma taught us English.', jp: 'エマ先生が英語をおしえてくれたよ。', tip: 'teach → taught（トート）！catch → caught と同じリズムじゃ！' },
+        { base: 'leave', past: 'left', rule: 'irr', baseJa: 'しゅっぱつする・でる', pastJa: 'しゅっぱつした・でた', en: 'We left home at eight.', jp: 'わたしたちは8時に家を出たよ。', tip: 'leave → left（レフト）！左の left と同じつづりじゃぞ！' },
+        { base: 'send', past: 'sent', rule: 'irr', baseJa: 'おくる', pastJa: 'おくった', en: 'I sent a card.', jp: 'わたしはカードをおくったよ。', tip: 'send のさいごの「d」が「t」にかわって sent になるぞ！' },
+        { base: 'put', past: 'put', rule: 'irr', baseJa: 'おく', pastJa: 'おいた', en: 'I put my hat here.', jp: 'わたしはここにぼうしをおいたよ。', tip: 'put は過去形でもそのまま「put」！かわらないラッキー単語じゃ！' }
+      ];
+
+      function getProfessorPastTenseLessonForDay(dayNum) {
+        if (!dayNum || dayNum < 30) return null;
+        const offset = dayNum - 30;
+        const item = PROF_PAST_TENSE_LESSONS[offset % PROF_PAST_TENSE_LESSONS.length];
+        const lessonNo = (offset % PROF_PAST_TENSE_LESSONS.length) + 1;
+        const isReviewLoop = offset >= PROF_PAST_TENSE_LESSONS.length;
+        const ruleBadgeMap = {
+          ed: `🔤 基本 +ed #${lessonNo}`,
+          d: `🔤 変化 +d #${lessonNo}`,
+          ied: `🔤 変化 y→ied #${lessonNo}`,
+          double: `🔤 変化 重ねてed #${lessonNo}`,
+          irr: `⚡ 不規則パターン #${lessonNo}`
+        };
+        return {
+          kind: 'past_tense',
+          lessonNo,
+          isReviewLoop,
+          base: item.base,
+          past: item.past,
+          rule: item.rule,
+          baseJa: item.baseJa,
+          pastJa: item.pastJa,
+          en: item.en,
+          jp: item.jp,
+          tip: item.tip,
+          badgeText: isReviewLoop ? `🔁 ふくしゅう #${lessonNo}` : (ruleBadgeMap[item.rule] || `🎓 過去形 #${lessonNo}`)
+        };
+      }
+
+      function getProfessorCalls(previewMaxDay = null) {
         const childName = appState.childName || 'Keigo';
         const buddyInfo = getBuddyInfo(appState.stamps.length);
         const curBuddy = getBuddyDisplayName(buddyInfo.current, true);
@@ -16654,7 +18102,8 @@
         const milestoneDays = new Set(milestones.map((m) => m.minDay));
         const morningMilestoneDays = new Set(milestones.filter((m) => m.morningUnlock).map((m) => m.minDay));
         const doneToday = Array.isArray(appState.stamps) && typeof getTodayKey === 'function' && appState.stamps.includes(getTodayKey());
-        const maxMorningDay = appState.starterId ? Math.min(ALL_COUNTRIES.length, doneToday ? days : days + 1) : 0;
+        const baseMorningDay = appState.starterId ? Math.min(ALL_COUNTRIES.length, doneToday ? days : days + 1) : 0;
+        const maxMorningDay = previewMaxDay ? Math.min(ALL_COUNTRIES.length, Math.max(baseMorningDay, previewMaxDay)) : baseMorningDay;
         for (let d = 1; d <= maxMorningDay; d++) {
           if (milestoneDays.has(d) && (d <= days || morningMilestoneDays.has(d))) continue;
           const curC = ALL_COUNTRIES.find((c) => c.step === Math.min(ALL_COUNTRIES.length, d)) || ALL_COUNTRIES[0];
@@ -16991,9 +18440,17 @@
             dayLabel: `${d}日目`,
             important: false,
             title: tpl.title,
-            body: tpl.body
+            body: tpl.body,
+            onePoint: getProfessorPastTenseLessonForDay(d)
           });
         }
+        // Also attach daily past-tense lesson to milestone calls on Day 30+ so the daily streak never skips a day
+        milestones.forEach((m) => {
+          if (!m.onePoint && typeof m.minDay === 'number' && m.minDay >= 30) {
+            const matchDay = parseInt(String(m.dayLabel || '').replace(/[^0-9]/g, ''), 10) || m.minDay;
+            if (matchDay >= 30) m.onePoint = getProfessorPastTenseLessonForDay(matchDay);
+          }
+        });
         return milestones.sort((a, b) => a.minDay - b.minDay);
       }
 
@@ -17169,10 +18626,26 @@
         if (!activeProfOnePoint) { if (onDone) onDone(); return; }
         setProfVoiceWave(true);
         if (typeof speakEnglish === 'function') {
-          speakEnglish(activeProfOnePoint.en, () => {
-            setProfVoiceWave(false);
-            if (onDone) onDone();
-          }, 0.72, 'professor');
+          if (activeProfOnePoint.kind === 'past_tense') {
+            const baseSpeak = String(activeProfOnePoint.base || '').replace('is / am', 'is');
+            const pairPhrase = `${baseSpeak}. ${activeProfOnePoint.past}.`;
+            const curCallId = activeProfCallId;
+            speakEnglish(pairPhrase, () => {
+              if (activeProfCallId !== curCallId) { setProfVoiceWave(false); return; }
+              setTimeout(() => {
+                if (activeProfCallId !== curCallId) { setProfVoiceWave(false); return; }
+                speakEnglish(activeProfOnePoint.en, () => {
+                  setProfVoiceWave(false);
+                  if (onDone) onDone();
+                }, 0.72, 'professor');
+              }, 380);
+            }, 0.70, 'professor');
+          } else {
+            speakEnglish(activeProfOnePoint.en, () => {
+              setProfVoiceWave(false);
+              if (onDone) onDone();
+            }, 0.72, 'professor');
+          }
         } else {
           setProfVoiceWave(false);
           if (onDone) onDone();
@@ -17208,11 +18681,18 @@
         if ($('prof-onepoint-actions')) $('prof-onepoint-actions').classList.add('hidden');
         const st = PROF_NARIKIRI_STYLES[activeProfNarikiriIdx] || PROF_NARIKIRI_STYLES[0];
         const resEl = $('prof-onepoint-result');
+        const isPastTense = Boolean(activeProfOnePoint && activeProfOnePoint.kind === 'past_tense');
         if (resEl) {
           resEl.classList.remove('hidden');
-          resEl.textContent = skipped
-            ? `${st.icon} またあとで「${activeProfOnePoint ? activeProfOnePoint.en : ''}」言ってみてね！`
-            : `✨ だいせいこう！${st.icon}「${activeProfOnePoint ? activeProfOnePoint.en : ''}」バッチリきまったぞ！`;
+          if (isPastTense) {
+            resEl.textContent = skipped
+              ? `👍 しっかり聞けたな！きょうの過去形「${activeProfOnePoint.past}」バッチリじゃ！`
+              : `✨ だいせいこう！声に出して「${activeProfOnePoint.past}」バッチリ言えたぞ！`;
+          } else {
+            resEl.textContent = skipped
+              ? `${st.icon} またあとで「${activeProfOnePoint ? activeProfOnePoint.en : ''}」言ってみてね！`
+              : `✨ だいせいこう！${st.icon}「${activeProfOnePoint ? activeProfOnePoint.en : ''}」バッチリきまったぞ！`;
+          }
         }
         const imgEl = $('prof-call-img');
         if (imgEl && !skipped) {
@@ -17228,7 +18708,16 @@
             try { confetti({ particleCount: 45, spread: 60, origin: { y: 0.65 } }); } catch (e) {}
           }
           setProfVoiceWave(true);
-          speakProfessorJa('すごいぞ、バッチリきまったのう！ママもびっくりしたじゃろう！ガハハ！', () => {
+          const praiseJa = isPastTense
+            ? 'おおっ、バッチリ言えたのう！これで過去形がまた1つ増えたぞ！ガハハ！'
+            : 'すごいぞ、バッチリきまったのう！ママもびっくりしたじゃろう！ガハハ！';
+          speakProfessorJa(praiseJa, () => {
+            setProfVoiceWave(false);
+          });
+        } else if (isPastTense) {
+          playSfx('quiz_correct');
+          setProfVoiceWave(true);
+          speakProfessorJa('よし、耳でしっかり聞いたな！それだけでもバッチリじゃぞ！', () => {
             setProfVoiceWave(false);
           });
         }
@@ -17243,19 +18732,60 @@
         if ($('prof-onepoint-card')) $('prof-onepoint-card').classList.remove('hidden');
         if ($('prof-onepoint-actions')) $('prof-onepoint-actions').classList.remove('hidden');
         if ($('prof-onepoint-result')) $('prof-onepoint-result').classList.add('hidden');
-        if ($('prof-repeat-mic-label')) $('prof-repeat-mic-label').textContent = 'いまママに言ってみよう！';
-        if ($('prof-call-line-counter')) $('prof-call-line-counter').textContent = '🎓 なりきりミッション';
+        const isPastTense = activeProfOnePoint.kind === 'past_tense';
+        if ($('prof-repeat-mic-label')) {
+          $('prof-repeat-mic-label').textContent = isPastTense ? 'まねして言ってみる' : 'いまママに言ってみよう！';
+        }
+        if ($('btn-prof-repeat-skip')) {
+          $('btn-prof-repeat-skip').textContent = isPastTense ? '👍 きいたよ！' : 'スキップ';
+        }
+        if ($('prof-call-line-counter')) {
+          $('prof-call-line-counter').textContent = isPastTense ? '⏰ きょうの過去形' : '🎓 なりきりミッション';
+        }
+        if ($('prof-onepoint-heading')) {
+          $('prof-onepoint-heading').textContent = isPastTense ? '⏰ 博士の10秒・過去形（かこけい）' : '🎓 博士のワンポイント英語';
+        }
         if ($('btn-prof-next-line')) {
           $('btn-prof-next-line').classList.add('opacity-30');
           $('btn-prof-next-line').disabled = true;
         }
 
-        const cycleLabels = { 1: '🌟 初とうじょう！', 2: '🔁 きのうのふくしゅう！', 3: '🏆 おぼえてるかな？仕上げ！' };
-        if ($('prof-onepoint-cycle')) $('prof-onepoint-cycle').textContent = cycleLabels[activeProfOnePoint.cycleDay] || '🌟 ワンポイント';
+        const pairBox = $('prof-past-pair-box');
+        const narikiriRow = $('prof-onepoint-narikiri-row');
+        if (isPastTense) {
+          if (pairBox) pairBox.classList.remove('hidden');
+          if (narikiriRow) narikiriRow.classList.add('hidden');
+          if ($('prof-past-base')) $('prof-past-base').textContent = activeProfOnePoint.base;
+          if ($('prof-past-form')) {
+            const p = activeProfOnePoint.past;
+            const r = activeProfOnePoint.rule;
+            if (r === 'ed' && p.endsWith('ed')) {
+              $('prof-past-form').innerHTML = `${p.slice(0, -2)}<span class="text-amber-300 underline decoration-2">ed</span>`;
+            } else if (r === 'd' && p.endsWith('d')) {
+              $('prof-past-form').innerHTML = `${p.slice(0, -1)}<span class="text-amber-300 underline decoration-2">d</span>`;
+            } else if (r === 'ied' && p.endsWith('ied')) {
+              $('prof-past-form').innerHTML = `${p.slice(0, -3)}<span class="text-amber-300 underline decoration-2">ied</span>`;
+            } else if (r === 'double' && p.length >= 4) {
+              $('prof-past-form').innerHTML = `${p.slice(0, -3)}<span class="text-amber-300 underline decoration-2">${p.slice(-3)}</span>`;
+            } else {
+              $('prof-past-form').textContent = p;
+            }
+          }
+          if ($('prof-past-meaning')) {
+            $('prof-past-meaning').textContent = `${activeProfOnePoint.baseJa} → ${activeProfOnePoint.pastJa}`;
+          }
+          if ($('prof-onepoint-cycle')) $('prof-onepoint-cycle').textContent = activeProfOnePoint.badgeText;
+        } else {
+          if (pairBox) pairBox.classList.add('hidden');
+          if (narikiriRow) narikiriRow.classList.remove('hidden');
+          const cycleLabels = { 1: '🌟 初とうじょう！', 2: '🔁 きのうのふくしゅう！', 3: '🏆 おぼえてるかな？仕上げ！' };
+          if ($('prof-onepoint-cycle')) $('prof-onepoint-cycle').textContent = cycleLabels[activeProfOnePoint.cycleDay] || '🌟 ワンポイント';
+        }
+
         if ($('prof-onepoint-en')) $('prof-onepoint-en').textContent = activeProfOnePoint.en;
         if ($('prof-onepoint-jp')) $('prof-onepoint-jp').textContent = activeProfOnePoint.jp;
-        if ($('prof-onepoint-tip')) $('prof-onepoint-tip').textContent = activeProfOnePoint.tip;
-        const narikiri = pickProfNarikiriStyle(false);
+        if ($('prof-onepoint-tip')) $('prof-onepoint-tip').textContent = `💡 ${activeProfOnePoint.tip}`;
+        const narikiri = isPastTense ? null : pickProfNarikiriStyle(false);
         const prevBox = $('prof-prev-mission-box');
         if (prevBox) prevBox.classList.add('hidden');
 
@@ -17267,8 +18797,46 @@
           imgEl.classList.add('prof-face-pop');
         }
 
+        const introBox = $('prof-past-intro-box');
+        const introTitle = $('prof-past-intro-title');
+        const introBody = $('prof-past-intro-body');
+        if (introBox) introBox.classList.add('hidden');
+
         const curCallId = activeProfCallId;
-        const intro = `さいごに博士からの指令じゃ！${narikiri.tts}`;
+        let intro = `さいごに博士からの指令じゃ！${narikiri ? narikiri.tts : ''}`;
+        if (isPastTense) {
+          const lNo = activeProfOnePoint.lessonNo;
+          const isLoop = activeProfOnePoint.isReviewLoop;
+          if (!isLoop && lNo === 1) {
+            if (introBox && introTitle && introBody) {
+              introTitle.textContent = '⏰ 「過去形（かこけい）」ってなに？';
+              introBody.textContent = '「きのう〇〇したよ！」みたいに、もう終わったことを言うときの英語だよ！まずはうしろに「ed」をつけるだけ。聞くだけでもOK！';
+              introBox.classList.remove('hidden');
+            }
+            intro = `おっと、切るまえにヒミツじゃ！きょうからキミにだけ、過去形を1日1こずつおしえるぞ！過去形っていうのはな、きのうバレーをしたよ、みたいに、もう終わったことを言うときの英語なんじゃ！たとえば、あそぶ、が、あそんだ、にかわるぞ！まずは聞くだけでオッケーじゃ！`;
+          } else if (!isLoop && lNo === 8) {
+            if (introBox && introTitle && introBody) {
+              introTitle.textContent = '✨ レベルアップ！ちょっと変身する過去形';
+              introBody.textContent = '基本の「ed」を7こクリア！ここからの7日間は、さいごの文字が少しだけかわるワザ（y→ied、+d、重ねてed）を見てみよう！';
+              introBox.classList.remove('hidden');
+            }
+            intro = `おお、基本の、イーディー、を7こクリアしたな！きょうからは、さいごの文字がちょっとだけ変身する過去形じゃぞ！きいてみよう！`;
+          } else if (!isLoop && lNo === 15) {
+            if (introBox && introTitle && introBody) {
+              introTitle.textContent = '⚡ 上級ワザ！カタチが大変身する「不規則（ふきそく）」';
+              introBody.textContent = '14こクリアおめでとう！きょうからは「ed」をつけないでカタチがガラッと変わるレア過去形じゃ！ゲーム感覚でおぼえよう！';
+              introBox.classList.remove('hidden');
+            }
+            intro = `すごいぞ、14こクリアじゃ！きょうからは、カタチがガラッと大変身するレアな過去形、不規則動詞にチャレンジじゃ！まずは1つめ、きいてみよう！`;
+          } else {
+            const casualOpeners = [
+              `切るまえに10秒だけ！きょうの過去形じゃ！${activeProfOnePoint.baseJa}、が、${activeProfOnePoint.pastJa}、になる英語じゃよ。`,
+              `おっと、きょうの過去形を1つだけ！${activeProfOnePoint.baseJa}、を、${activeProfOnePoint.pastJa}、にする英語じゃぞ！`,
+              `さいごに1つだけ、きのうのことを言う過去形じゃ！${activeProfOnePoint.baseJa}、が、${activeProfOnePoint.pastJa}、になるぞ！`
+            ];
+            intro = casualOpeners[lNo % casualOpeners.length];
+          }
+        }
         setProfVoiceWave(true);
         speakProfessorJa(intro, () => {
           if (activeProfCallId !== curCallId || !profOnePointShown || profOnePointCompleted) return;
@@ -17326,7 +18894,11 @@
                 }
               }, 750);
             } else if (activeProfOnePoint && !profOnePointShown) {
-              if ($('prof-call-status-hint')) $('prof-call-status-hint').textContent = '🎓 ワンポイント英語へ…';
+              if ($('prof-call-status-hint')) {
+                $('prof-call-status-hint').textContent = activeProfOnePoint.kind === 'past_tense'
+                  ? '🎓 きょうの過去形へ…'
+                  : '🎓 ワンポイント英語へ…';
+              }
               profCallNextLineTimer = setTimeout(() => {
                 if (activeProfCallId === curCallId && !profOnePointShown) {
                   showProfessorOnePointLesson();
@@ -17435,21 +19007,26 @@
         });
       }
 
-      function renderProfessorCallModal(selectedId = null, autoSpeak = true, mode = 'live') {
-        const unlocked = getUnlockedProfessorCalls();
-        if (!unlocked.length) return;
-        const unread = getUnreadProfessorCalls();
-        const target = unlocked.find((c) => c.id === selectedId)
-          || (unread.length ? unread[unread.length - 1] : unlocked[unlocked.length - 1]);
+      function renderProfessorCallModal(selectedId = null, autoSpeak = true, mode = 'live', previewCallObj = null) {
+        let target = previewCallObj || null;
+        if (!target) {
+          const unlocked = getUnlockedProfessorCalls();
+          if (!unlocked.length) return;
+          const unread = getUnreadProfessorCalls();
+          target = unlocked.find((c) => c.id === selectedId)
+            || (unread.length ? unread[unread.length - 1] : unlocked[unlocked.length - 1]);
+        }
         activeProfCallId = target.id;
         pendingIncomingProfCall = null;
         profCallMode = mode;
 
-        if (!Array.isArray(appState.seenProfCallIds)) appState.seenProfCallIds = [];
-        if (!appState.seenProfCallIds.includes(target.id)) {
-          appState.seenProfCallIds.push(target.id);
-          saveState();
-          updateProfessorCallBadge();
+        if (!previewCallObj) {
+          if (!Array.isArray(appState.seenProfCallIds)) appState.seenProfCallIds = [];
+          if (!appState.seenProfCallIds.includes(target.id)) {
+            appState.seenProfCallIds.push(target.id);
+            saveState();
+            updateProfessorCallBadge();
+          }
         }
 
         if ($('prof-call-incoming')) $('prof-call-incoming').classList.add('hidden');
@@ -42708,9 +44285,11 @@
         const isSpecialShot = (shotType === 'SPECIAL' && !!specialOpt);
         const extraMiss = isSpecialShot
           ? 0.44
-          : ((shotType === 'ACE' || shotType === 'BACK_ATTACK' || shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'DIRECT')
+          : ((shotType === 'BACK_ATTACK' || shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'DIRECT')
             ? 0.25
-            : (shotType === 'FEINT' || shotType === 'FLOATER' ? 0.16 : 0.0));
+            : (shotType === 'FEINT'
+              ? 0.16
+              : (shotType === 'ACE' ? 0.10 : (shotType === 'FLOATER' ? 0.05 : 0.0))));
         const tigerPowerBonus = (volleyGame.partnerId === 'tiger' && incomingPower) ? 0.12 : 0.0;
         const chainLv = volleyGame.touchChain || 0;
         const chainBonus = (chainLv >= 3) ? 0.14 : (chainLv === 2 ? 0.07 : 0.0);
@@ -43191,7 +44770,7 @@
         // === 1. SERVE (Jump Serve / Floater Serve / Lucky Net-In!) ===
         if (volleyGame.qMode === 'serve') {
           volleyGame.serveBackViewT = 1.90;
-          const doNetIn = Math.random() < 0.10;
+          const doNetIn = Math.random() < 0.05;
           if (doNetIn) {
             // v156: Match exact toss-up + jump-apex contact timing before clipping the net!
             const _niX = you.x + 0.36;
