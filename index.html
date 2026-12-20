@@ -13786,8 +13786,8 @@
               let ptTag = '';
               if (pt) {
                 if (!pt.isReviewLoop && pt.lessonNo === 1) ptTag = ` [⏰初日説明: ${pt.base}→${pt.past}]`;
-                else if (!pt.isReviewLoop && pt.lessonNo === 8) ptTag = ` [✨変化形初日: ${pt.base}→${pt.past}]`;
-                else if (!pt.isReviewLoop && pt.lessonNo === 15) ptTag = ` [⚡不規則初日: ${pt.base}→${pt.past}]`;
+                else if (!pt.isReviewLoop && pt.lessonNo === 4) ptTag = ` [✨変化形初日: ${pt.base}→${pt.past}]`;
+                else if (!pt.isReviewLoop && pt.lessonNo === 11) ptTag = ` [⚡不規則初日: ${pt.base}→${pt.past}]`;
                 else ptTag = ` [${pt.base}→${pt.past}]`;
               }
               opt.textContent = `${c.step}日目 ${c.flag} ${c.jp}${ptTag}`;
@@ -18028,14 +18028,10 @@
       //   Day 44-88 (45 days): Essential Irregular verbs (Eiken 4 full core)
       // =====================================================================
       const PROF_PAST_TENSE_LESSONS = [
-        // --- Part 1: Basic +ed (7 days: Day 30 - Day 36) ---
+        // --- Part 1: Basic +ed (3 days: Day 30 - Day 32) ---
         { base: 'play', past: 'played', rule: 'ed', baseJa: 'する・あそぶ', pastJa: 'した・あそんだ', en: 'I played volleyball.', jp: 'わたしはバレーボールをしたよ。', tip: 'うしろに「ed」をつけるだけで「〜した」になるぞ！' },
         { base: 'watch', past: 'watched', rule: 'ed', baseJa: 'みる', pastJa: 'みた', en: 'I watched TV.', jp: 'わたしはテレビをみたよ。', tip: 'watch ＋ ed ＝ watched！「テレビをみた」の定番じゃ！' },
         { base: 'walk', past: 'walked', rule: 'ed', baseJa: 'あるく', pastJa: 'あるいた', en: 'I walked to school.', jp: 'わたしは学校まであるいたよ。', tip: 'walk に「ed」で「あるいた」になるぞ！' },
-        { base: 'talk', past: 'talked', rule: 'ed', baseJa: 'はなす', pastJa: 'はなした', en: 'I talked with Asei.', jp: 'わたしはあせいとはなしたよ。', tip: 'talk ＋ ed ＝ talked！お友だちと話したときに使えるぞ！' },
-        { base: 'help', past: 'helped', rule: 'ed', baseJa: 'てつだう', pastJa: 'てつだった', en: 'I helped my mom.', jp: 'わたしはママを手つだったよ。', tip: 'help ＋ ed ＝ helped！お手伝いしたら言ってみよう！' },
-        { base: 'clean', past: 'cleaned', rule: 'ed', baseJa: 'そうじする', pastJa: 'そうじした', en: 'I cleaned my room.', jp: 'わたしは部屋をそうじしたよ。', tip: 'clean に「ed」をつけるだけ！「そうじした」じゃ！' },
-        { base: 'cook', past: 'cooked', rule: 'ed', baseJa: 'りょうりする', pastJa: 'りょうりした', en: 'Dad cooked curry.', jp: 'パパがカレーをつくったよ。', tip: 'cook ＋ ed ＝ cooked！「りょうりした」という意味じゃ！' },
 
         // --- Part 2: Spelling-change regular verbs (7 days: Day 37 - Day 43) ---
         { base: 'study', past: 'studied', rule: 'ied', baseJa: 'べんきょうする', pastJa: 'べんきょうした', en: 'I studied English.', jp: 'わたしは英語をべんきょうしたよ。', tip: 'ここからちょっと変身！「y」を「i」にかえて「ed」→ studied じゃ！' },
@@ -18098,6 +18094,7 @@
         if (!dayNum || dayNum < 30) return null;
         const offset = dayNum - 30;
         const item = PROF_PAST_TENSE_LESSONS[offset % PROF_PAST_TENSE_LESSONS.length];
+        const prevItem = offset > 0 ? PROF_PAST_TENSE_LESSONS[(offset - 1) % PROF_PAST_TENSE_LESSONS.length] : null;
         const lessonNo = (offset % PROF_PAST_TENSE_LESSONS.length) + 1;
         const isReviewLoop = offset >= PROF_PAST_TENSE_LESSONS.length;
         const ruleBadgeMap = {
@@ -18111,6 +18108,7 @@
           kind: 'past_tense',
           lessonNo,
           isReviewLoop,
+          prev: prevItem,
           base: item.base,
           past: item.past,
           rule: item.rule,
@@ -18947,7 +18945,8 @@
         const lNo = pt.lessonNo;
         const isLoop = pt.isReviewLoop;
 
-        // Step 1: Professor Earth's in-character intro (plain dialogue, ZERO textbook clutter!)
+        // Step 1: Professor Earth's in-character intro + light recap of yesterday (Day 31+)!
+        const prev = pt.prev || null;
         if (!isLoop && lNo === 1) {
           steps.push({
             text: 'おっと、切るまえにヒミツじゃ！きょうからキミにだけ、英語の「過去形（かこけい）」を1日1こずつ伝授するぞ！',
@@ -18957,24 +18956,40 @@
             text: '過去形っていうのはな、「きのうバレーをしたよ！」みたいに、もう終わったことを言うときの英語なんじゃよ！',
             emotion: 'serious'
           });
-        } else if (!isLoop && lNo === 8) {
+        } else if (!isLoop && lNo === 2) {
           steps.push({
-            text: 'おお、基本の「ed」を7こクリアじゃな！きょうからは、さいごの文字がちょっと変身する過去形をおしえるぞ！',
+            text: 'おっと、切るまえにきのうの復習じゃ！過去形はうしろに「ed」をつけるんじゃったな！おぼえておったか？きょうも「ed」仲間じゃぞ！',
+            emotion: 'laugh'
+          });
+        } else if (!isLoop && lNo === 3) {
+          steps.push({
+            text: 'あ、そうじゃ！きのうの「watch → watched」おぼえておったか？うしろに「ed」をつけるだけで「〜した」になるんじゃったな！きょうで基本の「ed」は仕上げじゃ！',
+            emotion: 'laugh'
+          });
+        } else if (!isLoop && lNo === 4) {
+          steps.push({
+            text: 'おお、基本の「ed」を3日クリアじゃな！もう「ed」のイメージはバッチリじゃろ？きょうからは、さいごの文字がちょっと変身するワザをおしえるぞ！',
             emotion: 'surprised'
           });
-        } else if (!isLoop && lNo === 15) {
+        } else if (!isLoop && lNo === 11) {
           steps.push({
-            text: 'すごいぞ、14こクリアじゃ！きょうからは、カタチがガラッと大変身するレア過去形じゃぞ！',
+            text: 'すごいぞ、ここまで10こクリアじゃ！「ed」も変身ワザもバッチリじゃな！きょうからは「ed」をつけないでガラッと大変身するレア過去形じゃぞ！',
             emotion: 'surprised'
           });
-        } else {
-          const casualIntros = [
-            'おっと、切るまえに10秒だけ！きょうの過去形を1つだけおしえるぞ！',
-            'あ、そうじゃ！きょうの「きのう英語（過去形）」も1つだけ聞いていくかのう！',
-            '切るまえに博士の10秒メモじゃ！きょうの過去形はこれじゃぞ！'
+        } else if (prev) {
+          const recapLines = [
+            `おっと、切るまえにきのうの復習じゃ！「${prev.baseJa}（${prev.base}）」が「${prev.past}」になったの、おぼえておったか？博士はさっきまでド忘れしておったわい！ガハハ！きょうはこれじゃ！`,
+            `あ、そうじゃ！きのうの「${prev.base} → ${prev.past}」、頭に残っとるかのう？博士はきのう寝ごとで言っておったらしいぞ！きょうの過去形もいくぞ！`,
+            `切るまえに10秒だけ！きのうやった「${prev.past}（${prev.pastJa}）」、おぼえてたか？毎日1こずつ増やすと、気づいたら過去形マスターじゃ！きょうはこれじゃぞ！`,
+            `おっ、きのうの「${prev.base} → ${prev.past}」、もうバッチリかのう？その調子で、きょうも1つだけ新しい過去形を伝授するぞ！`
           ];
           steps.push({
-            text: casualIntros[lNo % casualIntros.length],
+            text: recapLines[lNo % recapLines.length],
+            emotion: 'laugh'
+          });
+        } else {
+          steps.push({
+            text: 'おっと、切るまえに10秒だけ！きょうの過去形を1つだけおしえるぞ！',
             emotion: 'laugh'
           });
         }
