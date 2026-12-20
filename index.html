@@ -30840,6 +30840,10 @@
       wc_panda_toss: "./assets/images/wc_panda_toss.webp",
       wc_elephant_toss: "./assets/images/wc_elephant_toss.webp",
       wc_tiger_toss: "./assets/images/wc_tiger_toss.webp",
+      wc_boy_side_idle: "./assets/images/wc_boy_side_idle.webp",
+      wc_panda_idle: "./assets/images/wc_panda_idle.webp",
+      wc_elephant_idle: "./assets/images/wc_elephant_idle.webp",
+      wc_tiger_idle: "./assets/images/wc_tiger_idle.webp",
         wc_komodo: "./assets/images/099_wc_komodo_db682658b0.webp",
         wc_snowleopard: "./assets/images/100_wc_snowleopard_25c2e90bed.webp",
         wc_chick: "./assets/images/101_wc_chick_9f5e03964e.webp",
@@ -40459,18 +40463,19 @@
         const actor = {
           artKey,
           group, sprite, shadow: sh, plate, handL, handR, handScale: hScale, baseH: h,
-          normalTex: tex, blockTex: null, digTex: null, spikeTex: null, tossTex: null, serveBackTex: null, serveHitBackTex: null, usingBlockTex: false,
+          normalTex: tex, idleTex: null, blockTex: null, digTex: null, spikeTex: null, tossTex: null, serveBackTex: null, serveHitBackTex: null, usingBlockTex: false,
           facing: f0,
           x: 0, z: 0, tx: 0, tz: 0, y: 0,
           jumpT: 0, jumpH: 0, jumpFwdX: 0, jumpType: 'spike', jumpDur: 0.58,
           setT: 0, digT: 0, recoilT: 0, slumpT: 0, stepSandAcc: 0,
           diveT: 0, diveDir: 0, slideVX: 0, slideVZ: 0, sandTrailT: 0,
-          celebT: 0, squashT: 0
+          celebT: 0, squashT: 0, posePopT: 0
         };
         getVolleyActorTex(artKey + '_block', (bt) => { actor.blockTex = bt; });
         getVolleyActorTex(artKey + '_dig',   (dt) => { actor.digTex = dt; });
         getVolleyActorTex(artKey + '_spike', (st) => { actor.spikeTex = st; });
         getVolleyActorTex(artKey + '_toss',  (tt) => { actor.tossTex = tt; });
+        getVolleyActorTex(artKey + '_idle',  (it) => { actor.idleTex = it; if (actor.sprite && actor.sprite.material && actor.sprite.material.map === actor.normalTex) { actor.sprite.material.map = it; actor.sprite.material.needsUpdate = true; } });
         getVolleyActorTex(artKey + '_serve_back', (sb) => { actor.serveBackTex = sb; });
         getVolleyActorTex(artKey + '_serve_hit_back', (sh) => { actor.serveHitBackTex = sh; });
         return actor;
@@ -41051,7 +41056,7 @@
           a.jumpT = 0; a.jumpFwdX = 0; a.jumpType = 'spike'; a.jumpDur = 0.58;
           a.setT = 0; a.digT = 0; a.recoilT = 0; a.slumpT = 0; a.stepSandAcc = 0;
           a.diveT = 0; a.slideVX = 0; a.slideVZ = 0; a.sandTrailT = 0;
-          a.celebT = 0; a.squashT = 0;
+          a.celebT = 0; a.squashT = 0; a.posePopT = 0;
         };
         if (volleyGame.server === 'you') {
           setPos(you, -7.4, 1.8);       // Behind left endline ready for serve run-up
@@ -41774,57 +41779,77 @@
 
         // === 1. SERVE (Jump Serve / Floater Serve / Lucky Net-In!) ===
         if (volleyGame.qMode === 'serve') {
-          volleyGame.serveBackViewT = 1.65;
+          volleyGame.serveBackViewT = 1.90;
           const doNetIn = Math.random() < 0.10;
           if (doNetIn) {
-            triggerVolleyJump(you, 'floater', 1.2, 0.8, 0.52);
-            triggerVolleyCamShot({ dur: 1.75, camX: -10.4, camY: 4.65, camZ: you.z * 0.75, lookX: 2.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.22, fovZoom: -4, pov: true, noFadeIn: true });
-            you.tx = -4.6; you.tz = 1.6; // Sprint onto court after serve
-            playVolleySfx('hit');
-            const netZ = (Math.random() - 0.5) * 4.4;
-            launchVolleyBall(0.0, 2.75, netZ, 3.2, 0.44, false, () => {
-              // Clips top of net -> ripples & dribbles straight down onto CPU front court!
-              volleyGame.netRippleT = 1.3;
-              playVolleySfx('block');
-              spawnVolleyBurst(0.0, 2.75, netZ, 0xffffff, 10, 0.08);
-              showVolleyCallout('🍀 NET IN!!', 'ネットにかすってポトリ！', 1100);
-              const dropX = 1.25;
-              const dropZ = netZ;
-              cpu1.tx = 2.4; cpu1.tz = dropZ;
-              launchVolleyBall(dropX, 0.38, dropZ, 3.0, 0.52, false, () => {
-                cpu1.diveT = 1.1; cpu1.diveDir = -1;
-                spawnVolleyBurst(dropX, 0.15, dropZ, 0xfde68a, 14, 0.11);
-                triggerVolleyImpactRing(dropX, dropZ, 0x34d399);
-                volleyGame.stats.netIns++;
-                awardVolleyPoint('you', '🍀 LUCKY NET IN!!', 'ラッキー！ネットイン・エース！');
-              }, true);
+            // v156: Match exact toss-up + jump-apex contact timing before clipping the net!
+            const _niX = you.x + 0.36;
+            const _niY = you.baseH + 0.82;
+            const _niZ = you.z + 0.22;
+            triggerVolleyCamShot({ dur: 1.85, camX: -10.4, camY: 4.65, camZ: you.z * 0.72, lookX: 2.4, lookY: 1.45, lookZ: 0.0, trackBall: 0.22, fovZoom: -4, pov: true, noFadeIn: true });
+            triggerVolleyJump(you, 'floater', 0.85, 0.32, 0.40);
+            playVolleySfx('toss');
+            launchVolleyBall(_niX, _niY, _niZ, _niY + 0.26, 0.32, false, () => {
+              triggerVolleyContactRing(_niX, _niY, _niZ, 1.12);
+              playVolleySfx('hit');
+              spawnVolleyStarBurst(_niX, _niY, _niZ, [0xe0f2fe, 0x38bdf8, 0xffffff], 8, 0.10);
+              const netZ = (Math.random() - 0.5) * 4.4;
+              launchVolleyBall(0.0, 2.75, netZ, 3.2, 0.44, false, () => {
+                // Clips top of net -> ripples & dribbles straight down onto CPU front court!
+                volleyGame.netRippleT = 1.3;
+                playVolleySfx('block');
+                spawnVolleyBurst(0.0, 2.75, netZ, 0xffffff, 10, 0.08);
+                showVolleyCallout('🍀 NET IN!!', 'ネットにかすってポトリ！', 1100);
+                const dropX = 1.25;
+                const dropZ = netZ;
+                cpu1.tx = 2.4; cpu1.tz = dropZ;
+                launchVolleyBall(dropX, 0.38, dropZ, 3.0, 0.52, false, () => {
+                  cpu1.diveT = 1.1; cpu1.diveDir = -1;
+                  spawnVolleyBurst(dropX, 0.15, dropZ, 0xfde68a, 14, 0.11);
+                  triggerVolleyImpactRing(dropX, dropZ, 0x34d399);
+                  volleyGame.stats.netIns++;
+                  awardVolleyPoint('you', '🍀 LUCKY NET IN!!', 'ラッキー！ネットイン・エース！');
+                }, true);
+              }, false);
+              addVolleyTimer(() => {
+                you.tx = -4.6; you.tz = 1.7;
+              }, 520);
             }, false);
             return;
           }
 
-          // v152: Crisp Toss-Up -> Contact -> Follow-Through in End-Court Back-View (no sideways snap, no giant arc dots!)
-          const _tossX = you.x + 0.55, _tossZ = you.z - 0.55;
-          triggerVolleyCamShot({ dur: isFast ? 1.55 : 1.48, camX: -10.4, camY: 4.65, camZ: you.z * 0.72, lookX: 3.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.20, fovZoom: -4, pov: true, noFadeIn: true });
-          launchVolleyBall(_tossX, isFast ? 3.25 : 2.65, _tossZ, isFast ? 3.45 : 2.85, 0.18, false, () => {
+          // v154: True Volleyball Serve Timing — Toss & Jump TOGETHER -> Contact right on raised right hand at jump apex -> Ball launches off hand!
+          const _contactX = you.x + (isFast ? 0.58 : 0.36);
+          const _contactY = isFast ? (you.baseH + 1.55) : (you.baseH + 0.82);
+          const _contactZ = you.z + 0.22; // Screen-right (+Z) aligned directly with boy's raised right hitting hand!
+          const _tossDur  = isFast ? 0.46 : 0.32;
+          triggerVolleyCamShot({ dur: isFast ? 1.85 : 1.72, camX: -10.4, camY: 4.65, camZ: you.z * 0.72, lookX: 3.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.20, fovZoom: -4, pov: true, noFadeIn: true });
+          // Start the jump immediately so boy rises WITH the tossed ball and meets it at jump apex!
+          if (isFast) {
+            triggerVolleyJump(you, 'serve', 1.85, 0.65, 0.52);
+          } else {
+            triggerVolleyJump(you, 'floater', 0.85, 0.32, 0.40);
+          }
+          playVolleySfx('toss');
+          launchVolleyBall(_contactX, _contactY, _contactZ, _contactY + (isFast ? 0.38 : 0.26), _tossDur, false, () => {
+            // Exact apex contact — ball leaves his right hand right here!
             if (isFast) {
-              triggerVolleyJump(you, 'serve', 1.85, 0.75, 0.58);
-              triggerVolleyContactRing(_tossX, 3.10, _tossZ, 1.35);
+              triggerVolleyContactRing(_contactX, _contactY, _contactZ, 1.45);
               playVolleySfx('spike');
               triggerVolleyJuice({ hitStop: 0.06, shake: 0.45, zoom: 0.45, flash: false, speedlines: true, goldLines: true, speedDur: 380 });
-              spawnVolleyStarBurst(_tossX, 3.05, _tossZ, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.14);
+              spawnVolleyStarBurst(_contactX, _contactY, _contactZ, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.14);
               showVolleyCallout('⚡ JUMP SERVE!!', '助走からの豪快ジャンプサーブ！', 900);
               triggerCpuReturn(true, 'ACE', 'power');
             } else {
-              triggerVolleyJump(you, 'floater', 0.85, 0.35, 0.44);
-              triggerVolleyContactRing(_tossX, 2.55, _tossZ, 1.05);
+              triggerVolleyContactRing(_contactX, _contactY, _contactZ, 1.12);
               playVolleySfx('hit');
-              spawnVolleyStarBurst(_tossX, 2.50, _tossZ, [0xe0f2fe, 0x38bdf8, 0xffffff], 10, 0.11);
+              spawnVolleyStarBurst(_contactX, _contactY, _contactZ, [0xe0f2fe, 0x38bdf8, 0xffffff], 10, 0.11);
               showVolleyCallout('🌊 FLOATER SERVE!', 'ゆれて落ちる変化球サーブ！', 900);
               triggerCpuReturn(false, 'FLOATER', 'floater');
             }
             addVolleyTimer(() => {
               you.tx = -4.6; you.tz = 1.7;
-            }, 620);
+            }, 520);
           }, false);
           return;
         }
@@ -43694,11 +43719,12 @@
             const _isDigPose = (a.digT > 0 || a.diveT > 0 || _isPrimaryRecReady);
             const _isTossPose = (a.setT > 0);
             const _isYouActor = Boolean(volleyGame.actors && a === volleyGame.actors.you);
-            const _isServeBackHit = _isYouActor && (volleyGame.serveBackViewT || 0) > 0;
-            const _isServeBackReady = _isYouActor && volleyGame.server === 'you' && (
+            const _isServeTakeoff = _isYouActor && (volleyGame.serveBackViewT || 0) > 0 && a.jumpT > 0 && _jumpU < 0.24;
+            const _isServeBackHit = _isYouActor && (volleyGame.serveBackViewT || 0) > 0 && !_isServeTakeoff;
+            const _isServeBackReady = _isServeTakeoff || (_isYouActor && volleyGame.server === 'you' && (
               volleyGame.phase === 'ready' ||
               (volleyGame.phase === 'question' && volleyGame.qMode === 'serve')
-            );
+            ));
             if (a.sprite && a.sprite.material && a.normalTex) {
               const _wantTex = (_isServeBackHit && a.serveHitBackTex)
                 ? a.serveHitBackTex
@@ -43710,11 +43736,15 @@
                       ? a.spikeTex
                       : ((_isTossPose && a.tossTex)
                         ? a.tossTex
-                        : ((_isDigPose && a.digTex) ? a.digTex : a.normalTex)))));
+                        : ((_isDigPose && a.digTex) ? a.digTex : (a.idleTex || a.normalTex))))));
               if (a.sprite.material.map !== _wantTex) {
+                const _prevMap = a.sprite.material.map;
                 a.sprite.material.map = _wantTex;
                 a.sprite.material.needsUpdate = true;
                 a.usingBlockTex = (_wantTex === a.blockTex);
+                if (_prevMap && !(_prevMap === a.normalTex && _wantTex === a.idleTex)) {
+                  a.posePopT = 0.10;
+                }
               }
             }
             const dx = (a.tx - a.x) * moveLerp;
@@ -43896,13 +43926,22 @@
               const s = Math.sin(a.squashT * Math.PI) * 0.18;
               sx += s; sy -= s;
             }
+            if (a.posePopT > 0) {
+              // v157: Gentle 0.10s squash-and-stretch cushion on pose texture swaps
+              a.posePopT = Math.max(0, a.posePopT - simDt);
+              const _p = Math.sin((a.posePopT / 0.10) * Math.PI);
+              sx *= (1 + 0.08 * _p);
+              sy *= (1 - 0.07 * _p);
+            }
             const _ax = a.x + fwdOffX;
             a.group.position.set(_ax, 0, a.z);
             // v130: Y-axis billboard toward camera so 2.5D opponents ALWAYS face straight ahead (never paper-thin from 1st-person spike POV!)
             a.group.rotation.y = Math.atan2((camera.position.x - VOLLEY_COURT_X) - _ax, (camera.position.z - VOLLEY_COURT_Z) - a.z);
-            const bodyY = a.baseH * 0.48 * sy + py;
+            // v156: Keep head-to-foot body size consistent when switching from serve_back (461px) to serve_hit_back (402px)
+            const _svHitScale = (a.serveHitBackTex && a.sprite && a.sprite.material && a.sprite.material.map === a.serveHitBackTex) ? 1.15 : 1.0;
+            const bodyY = a.baseH * 0.48 * sy * _svHitScale + py;
             a.sprite.position.y = bodyY;
-            a.sprite.scale.set(a.facing * sx, sy, 1);
+            a.sprite.scale.set(a.facing * sx * _svHitScale, sy * _svHitScale, 1);
             a.sprite.rotation.z = _isServeBackHit ? (rotZ * 0.25) : rotZ;
             const ash = Math.max(0.34, 1 - py * 0.22);
             a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
