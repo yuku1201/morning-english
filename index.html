@@ -724,6 +724,24 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.85);
       margin-bottom: 3px;
     }
+    /* v164: Monst-Style Pull-and-Release Special Slingshot Overlay */
+    #arena-slingshot-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 38;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: grab;
+    }
+    #arena-slingshot-overlay:active { cursor: grabbing; }
+    @keyframes sling-hint-bob {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.04); }
+    }
+    .anim-sling-hint {
+      animation: sling-hint-bob 0.9s ease-in-out infinite;
+    }
     @keyframes hitstop-vibrate {
       0% { transform: translate(-3.5px, 2px) scale(0.92, 1.06); }
       25% { transform: translate(3.5px, -2px) scale(0.93, 1.05); }
@@ -5012,6 +5030,14 @@
               <p class="inline-block px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black tracking-[0.18em] shadow mb-1">⚡ SPECIAL FINISHER !!</p>
               <p id="arena-cutin-title" class="text-lg font-black text-white leading-tight drop-shadow-[0_3px_8px_rgba(0,0,0,0.98)]">必殺技さく裂！！</p>
             </div>
+          </div>
+        </div>
+        <!-- v164: Interactive Monst-Style Pull-and-Release Special Slingshot Overlay -->
+        <div id="arena-slingshot-overlay" class="hidden">
+          <canvas id="arena-slingshot-canvas" class="w-full h-full block"></canvas>
+          <div id="arena-slingshot-hint" class="pointer-events-none absolute inset-x-3 bottom-[112px] flex flex-col items-center gap-1 text-center">
+            <span id="arena-slingshot-label" class="anim-sling-hint px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 border-2 border-yellow-100 text-xs font-black text-white shadow-[0_6px_22px_rgba(250,204,21,0.8)]">👇 ひっぱって はなせ！！ 必殺技チャージ！</span>
+            <span id="arena-slingshot-power" class="text-[11px] font-black text-yellow-200 drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)] tracking-wider"></span>
           </div>
         </div>
         <!-- Fiery Metallic Arena Header -->
@@ -18043,6 +18069,7 @@
       }
 
       function stopTournamentTimers() {
+        if (typeof stopActiveSlingshot === 'function') stopActiveSlingshot();
         tournActToken++;
         battleAnnouncerToken++;
         if (tournBattleTimerId) {
@@ -18914,6 +18941,388 @@
           }
         };
         fxRafId = requestAnimationFrame(tick);
+      }
+
+      // v164: Monst-Style Slingshot Pull-and-Release Special Finisher Engine (Character-Specific Color & Shape!)
+      let activeSlingshotCleanup = null;
+      function stopActiveSlingshot() {
+        if (typeof activeSlingshotCleanup === 'function') {
+          const fn = activeSlingshotCleanup;
+          activeSlingshotCleanup = null;
+          fn();
+        }
+      }
+      function getSlingshotTheme(style) {
+        const themes = {
+          wind:      { shape: 'cyclone',   core: '#FFFFFF', mid: '#34D399', outer: '#059669', glow: '#A7F3D0', arrow: '#6EE7B7' },
+          fire:      { shape: 'flame',     core: '#FFFBEB', mid: '#FB923C', outer: '#DC2626', glow: '#FDE047', arrow: '#F97316' },
+          earth:     { shape: 'crystal',   core: '#FEF9C3', mid: '#F59E0B', outer: '#B45309', glow: '#FDE68A', arrow: '#FBBF24' },
+          claw:      { shape: 'claw',      core: '#FFFFFF', mid: '#FB7185', outer: '#EA580C', glow: '#FDE047', arrow: '#F43F5E' },
+          water:     { shape: 'vortex',    core: '#FFFFFF', mid: '#38BDF8', outer: '#0369A1', glow: '#BAE6FD', arrow: '#0EA5E9' },
+          ice:       { shape: 'snowflake', core: '#FFFFFF', mid: '#7DD3FC', outer: '#4F46E5', glow: '#E0F2FE', arrow: '#38BDF8' },
+          poison:    { shape: 'plasma',    core: '#ECFCCB', mid: '#A855F7', outer: '#65A30D', glow: '#D9F99D', arrow: '#C084FC' },
+          lightning: { shape: 'spark',     core: '#FFFFFF', mid: '#FACC15', outer: '#2563EB', glow: '#FEF08A', arrow: '#FDE047' }
+        };
+        return themes[style] || themes.fire;
+      }
+
+      function runSpecialSlingshotPrompt(attSide, elemStyle, skillName, onLaunch) {
+        stopActiveSlingshot();
+        const ov = $('arena-slingshot-overlay');
+        const cv = $('arena-slingshot-canvas');
+        const lbl = $('arena-slingshot-label');
+        const pwrEl = $('arena-slingshot-power');
+        const card = $('tourn-modal-card');
+        if (!ov || !cv || !card) { onLaunch(1.0); return; }
+
+        const theme = getSlingshotTheme(elemStyle);
+        const rect = card.getBoundingClientRect();
+        const w = Math.max(280, Math.round(rect.width));
+        const h = Math.max(380, Math.round(rect.height));
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
+        cv.width = Math.round(w * dpr);
+        cv.height = Math.round(h * dpr);
+        const ctx = cv.getContext('2d');
+
+        // Anchor on attacker's side inside the cinema band
+        const ptA = getCardCenterInModal(attSide);
+        const ptDef = getCardCenterInModal(attSide === 'A' ? 'B' : 'A');
+        const anchorX = ptA.x;
+        const anchorY = ptA.y;
+
+        if (lbl) lbl.textContent = `👇 ひっぱって はなせ！！ ${skillName || '必殺技'}`;
+        if (pwrEl) pwrEl.textContent = 'うしろへ ひっぱると パワーが たまるぞ！';
+        ov.classList.remove('hidden');
+
+        let dragging = false;
+        let activePointerId = null;
+        let dragX = anchorX;
+        let dragY = anchorY;
+        let power = 0;
+        let rafId = 0;
+        let finished = false;
+        let startMs = performance.now();
+        const AUTO_FIRE_MS = 5800;
+        let lastTickSfxMs = 0;
+
+        // Ambient converging light particles pulled into the core
+        const motes = [];
+        const spawnMote = (intense) => {
+          const ang = Math.random() * Math.PI * 2;
+          const dist = Math.max(w, h) * (0.38 + Math.random() * 0.32);
+          motes.push({
+            x: (dragging ? dragX : anchorX) + Math.cos(ang) * dist,
+            y: (dragging ? dragY : anchorY) + Math.sin(ang) * dist,
+            spd: (intense ? 9.5 : 4.2) + Math.random() * (intense ? 7.5 : 3.2),
+            size: (intense ? 3.2 : 2.2) + Math.random() * 3.2,
+            col: Math.random() < 0.45 ? theme.core : (Math.random() < 0.7 ? theme.glow : theme.mid)
+          });
+        };
+        for (let i = 0; i < 24; i++) spawnMote(false);
+
+        const cleanup = () => {
+          if (rafId) cancelAnimationFrame(rafId);
+          rafId = 0;
+          ov.removeEventListener('pointerdown', onDown);
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          window.removeEventListener('pointercancel', onUp);
+          ov.classList.add('hidden');
+          ctx.setTransform(1, 0, 0, 1, 0, 0);
+          ctx.clearRect(0, 0, cv.width, cv.height);
+        };
+        activeSlingshotCleanup = () => {
+          finished = true;
+          cleanup();
+        };
+
+        const fireNow = (finalPower) => {
+          if (finished) return;
+          finished = true;
+          activeSlingshotCleanup = null;
+          cleanup();
+          onLaunch(Math.max(0.45, Math.min(1.0, finalPower)));
+        };
+
+        const getLocalPos = (ev) => {
+          const r = ov.getBoundingClientRect();
+          return { x: ev.clientX - r.left, y: ev.clientY - r.top };
+        };
+
+        const onDown = (ev) => {
+          if (finished) return;
+          ev.preventDefault();
+          const p = getLocalPos(ev);
+          dragging = true;
+          activePointerId = ev.pointerId;
+          dragX = p.x;
+          dragY = p.y;
+          try { ov.setPointerCapture(ev.pointerId); } catch (e) {}
+          playBattleSfx('windup');
+        };
+
+        const onMove = (ev) => {
+          if (!dragging || finished || (activePointerId !== null && ev.pointerId !== activePointerId)) return;
+          ev.preventDefault();
+          const p = getLocalPos(ev);
+          // Clamp pull radius cleanly to 135px around anchor
+          const dx = p.x - anchorX;
+          const dy = p.y - anchorY;
+          const dist = Math.hypot(dx, dy);
+          const maxPull = 135;
+          if (dist > maxPull) {
+            dragX = anchorX + (dx / dist) * maxPull;
+            dragY = anchorY + (dy / dist) * maxPull;
+          } else {
+            dragX = p.x;
+            dragY = p.y;
+          }
+          power = Math.min(1, dist / 105);
+          if (pwrEl) {
+            const pct = Math.round(power * 100);
+            pwrEl.textContent = pct >= 95 ? '⚡ MAX POWER!! いま はなせ！！' : `🔥 チャージ ${pct}%（はなすと 発射！）`;
+          }
+          const now = performance.now();
+          if (power > 0.72 && now - lastTickSfxMs > 420) {
+            lastTickSfxMs = now;
+            playBattleSfx('windup_special');
+          }
+        };
+
+        const onUp = (ev) => {
+          if (!dragging || finished) return;
+          dragging = false;
+          fireNow(power < 0.2 ? 0.65 : power);
+        };
+
+        ov.addEventListener('pointerdown', onDown, { passive: false });
+        window.addEventListener('pointermove', onMove, { passive: false });
+        window.addEventListener('pointerup', onUp);
+        window.addEventListener('pointercancel', onUp);
+
+        const drawEnergyCore = (cx, cy, rad, t, pwr) => {
+          ctx.save();
+          ctx.translate(cx, cy);
+
+          // Outer radial aura
+          const g = ctx.createRadialGradient(0, 0, rad * 0.12, 0, 0, rad * 1.9);
+          g.addColorStop(0, theme.core);
+          g.addColorStop(0.38, theme.mid);
+          g.addColorStop(0.75, theme.outer + '99');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, rad * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Character-specific energy geometry!
+          const rot = t * (3.2 + pwr * 5.0);
+          ctx.rotate(rot);
+          if (theme.shape === 'cyclone' || theme.shape === 'vortex') {
+            for (let b = 0; b < 4; b++) {
+              ctx.save();
+              ctx.rotate((b * Math.PI) / 2);
+              ctx.strokeStyle = b % 2 === 0 ? theme.core : theme.glow;
+              ctx.lineWidth = 3.5 + pwr * 3.5;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.arc(rad * 0.35, 0, rad * 0.85, -0.4, 1.35);
+              ctx.stroke();
+              ctx.restore();
+            }
+          } else if (theme.shape === 'flame') {
+            const spikes = 10;
+            ctx.fillStyle = theme.glow;
+            ctx.beginPath();
+            for (let i = 0; i < spikes * 2; i++) {
+              const a = (i * Math.PI) / spikes;
+              const r = i % 2 === 0 ? rad * (1.28 + Math.sin(t * 16 + i) * 0.16) : rad * 0.68;
+              const px = Math.cos(a) * r, py = Math.sin(a) * r;
+              if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            ctx.fill();
+          } else if (theme.shape === 'crystal') {
+            ctx.strokeStyle = theme.glow;
+            ctx.lineWidth = 3.5 + pwr * 2.5;
+            for (let ring = 0; ring < 2; ring++) {
+              const rr = rad * (ring === 0 ? 1.18 : 0.78);
+              ctx.beginPath();
+              for (let i = 0; i < 6; i++) {
+                const a = (i * Math.PI) / 3 + ring * 0.5;
+                const px = Math.cos(a) * rr, py = Math.sin(a) * rr;
+                if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+              }
+              ctx.closePath();
+              ctx.stroke();
+            }
+          } else if (theme.shape === 'claw') {
+            for (let k = -1; k <= 1; k++) {
+              ctx.strokeStyle = k === 0 ? theme.core : theme.glow;
+              ctx.lineWidth = 4.2 + pwr * 2.5;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.arc(0, k * rad * 0.32, rad * 1.05, -0.75, 0.75);
+              ctx.stroke();
+            }
+          } else if (theme.shape === 'snowflake') {
+            ctx.strokeStyle = theme.core;
+            ctx.lineWidth = 3 + pwr * 2;
+            for (let i = 0; i < 6; i++) {
+              const a = (i * Math.PI) / 3;
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.lineTo(Math.cos(a) * rad * 1.25, Math.sin(a) * rad * 1.25);
+              ctx.stroke();
+            }
+          } else {
+            // spark / plasma jagged arcs
+            ctx.strokeStyle = theme.glow;
+            ctx.lineWidth = 3 + pwr * 2;
+            for (let i = 0; i < 5; i++) {
+              const a = (i * Math.PI * 2) / 5;
+              ctx.beginPath();
+              ctx.moveTo(0, 0);
+              ctx.lineTo(Math.cos(a + 0.25) * rad * 0.65, Math.sin(a + 0.25) * rad * 0.65);
+              ctx.lineTo(Math.cos(a) * rad * 1.32, Math.sin(a) * rad * 1.32);
+              ctx.stroke();
+            }
+          }
+
+          // Bright incandescent white core
+          ctx.fillStyle = theme.core;
+          ctx.beginPath();
+          ctx.arc(0, 0, rad * 0.52, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        };
+
+        const tick = (now) => {
+          if (finished) return;
+          const elapsed = now - startMs;
+          const t = elapsed / 1000;
+          if (!dragging && elapsed >= AUTO_FIRE_MS) {
+            fireNow(0.85);
+            return;
+          }
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+
+          // Subtle focus vignette while charging
+          ctx.fillStyle = dragging ? `rgba(2, 6, 23, ${0.28 + power * 0.26})` : 'rgba(2, 6, 23, 0.22)';
+          ctx.fillRect(0, 0, w, h);
+
+          const coreX = dragging ? dragX : anchorX;
+          const coreY = dragging ? dragY : anchorY;
+
+          // Spawn & pull converging light particles from all over screen into fingertip/core!
+          const targetCount = dragging ? (34 + Math.round(power * 38)) : 22;
+          while (motes.length < targetCount) spawnMote(dragging);
+          for (let i = motes.length - 1; i >= 0; i--) {
+            const m = motes[i];
+            const dx = coreX - m.x;
+            const dy = coreY - m.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 16) {
+              motes.splice(i, 1);
+              continue;
+            }
+            const step = m.spd * (dragging ? (1.15 + power * 1.45) : 0.72);
+            const nx = m.x + (dx / dist) * step;
+            const ny = m.y + (dy / dist) * step;
+            ctx.strokeStyle = m.col;
+            ctx.lineWidth = m.size * (dragging ? (0.8 + power * 0.65) : 0.7);
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(m.x, m.y);
+            ctx.lineTo(nx, ny);
+            ctx.stroke();
+            m.x = nx; m.y = ny;
+          }
+
+          if (dragging) {
+            // Monst-style slingshot pull tether + glowing forward aim arrow toward opponent!
+            const pullDX = anchorX - dragX;
+            const pullDY = anchorY - dragY;
+            const pullDist = Math.hypot(pullDX, pullDY);
+            if (pullDist > 8) {
+              // Stretched elastic tether from core to anchor
+              ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+              ctx.lineWidth = 3;
+              ctx.setLineDash([6, 6]);
+              ctx.beginPath();
+              ctx.moveTo(dragX, dragY);
+              ctx.lineTo(anchorX, anchorY);
+              ctx.stroke();
+              ctx.setLineDash([]);
+
+              // Bold glowing forward aim arrow (opposite pull direction!)
+              const aimLen = Math.min(220, pullDist * 1.65 + 42);
+              const ux = pullDX / pullDist;
+              const uy = pullDY / pullDist;
+              const tipX = anchorX + ux * aimLen;
+              const tipY = anchorY + uy * aimLen;
+
+              const ag = ctx.createLinearGradient(anchorX, anchorY, tipX, tipY);
+              ag.addColorStop(0, theme.core);
+              ag.addColorStop(0.55, theme.arrow);
+              ag.addColorStop(1, theme.outer);
+              ctx.strokeStyle = ag;
+              ctx.lineWidth = 10 + power * 12;
+              ctx.lineCap = 'round';
+              ctx.beginPath();
+              ctx.moveTo(anchorX, anchorY);
+              ctx.lineTo(tipX, tipY);
+              ctx.stroke();
+
+              // Arrowhead triangle
+              const ang = Math.atan2(uy, ux);
+              const headSize = 18 + power * 12;
+              ctx.fillStyle = theme.core;
+              ctx.beginPath();
+              ctx.moveTo(tipX + Math.cos(ang) * 10, tipY + Math.sin(ang) * 10);
+              ctx.lineTo(tipX + Math.cos(ang + 2.45) * headSize, tipY + Math.sin(ang + 2.45) * headSize);
+              ctx.lineTo(tipX + Math.cos(ang - 2.45) * headSize, tipY + Math.sin(ang - 2.45) * headSize);
+              ctx.closePath();
+              ctx.fill();
+            }
+          } else {
+            // Idle pulsing grab ring + countdown arc + animated pull-back cue!
+            const remain = Math.max(0, 1 - elapsed / AUTO_FIRE_MS);
+            const pulseR = 34 + Math.sin(t * 7) * 5;
+            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.arc(anchorX, anchorY, pulseR + 10, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = theme.glow;
+            ctx.lineWidth = 4.5;
+            ctx.beginPath();
+            ctx.arc(anchorX, anchorY, pulseR + 10, -Math.PI / 2, -Math.PI / 2 + remain * Math.PI * 2);
+            ctx.stroke();
+
+            // Subtle animated pull-back chevron pointing away from opponent
+            const pullDirX = attSide === 'A' ? -1 : 1;
+            const slide = (t * 36) % 28;
+            ctx.strokeStyle = theme.core;
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(anchorX + pullDirX * (28 + slide), anchorY + 12 + slide * 0.35);
+            ctx.lineTo(anchorX + pullDirX * (46 + slide), anchorY + 18 + slide * 0.35);
+            ctx.stroke();
+          }
+
+          // Draw giant growing character-specific energy core!
+          const jitter = dragging && power > 0.78 ? (Math.random() * 4 - 2) : 0;
+          const coreRad = dragging ? (24 + power * 48) : (22 + Math.sin(t * 6) * 3);
+          drawEnergyCore(coreX + jitter, coreY + jitter, coreRad, t, dragging ? power : 0.25);
+
+          rafId = requestAnimationFrame(tick);
+        };
+        rafId = requestAnimationFrame(tick);
       }
 
       // v159: Dedicated Saikyo-O Climax Clash Illustrations (Day 30 Kazakhstan & matching matchups)
@@ -20173,7 +20582,16 @@
           };
 
           const myActToken = tournActToken;
-          if (st.attacker === 'A' || st.attacker === 'B') {
+          const playerControlSide = (fa && fa.isPlayerBuddy) ? 'A' : ((fb && fb.isPlayerBuddy) ? 'B' : (predictedSide || 'A'));
+          const shouldSlingshot = Boolean(
+            (st.attacker === 'A' || st.attacker === 'B') &&
+            st.attacker === playerControlSide &&
+            (isSpec || isKoStep) &&
+            st.sfx !== 'comical_out'
+          );
+
+          const executeAttackSequence = () => {
+            if (!tournState || myActToken !== tournActToken) return;
             const attCard = st.attacker === 'A' ? cardA : cardB;
             const defCard = st.attacker === 'A' ? cardB : cardA;
             const windupCls = st.attacker === 'A'
@@ -20260,10 +20678,7 @@
                 scheduleTournTimer(releaseImpact, hitstopMs);
               });
             }, windupMs);
-          } else {
-            if (st.sfx) playBattleSfx(st.sfx);
-            releaseImpact();
-          }
+          };
 
           // Snappy sports-announcer sync + instant Skip support!
           let advanced = false;
@@ -20278,17 +20693,37 @@
           };
           tournState.skipCurrentAct = () => {
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+            if (typeof stopActiveSlingshot === 'function') stopActiveSlingshot();
             if (typeof clearArenaFxCanvas === 'function') clearArenaFxCanvas();
             goNext();
           };
 
-          scheduleTournTimer(() => {
-            if (advanced || !tournState) return;
-            speakBattleAnnouncer(st.speech, goNext);
-          }, 140);
-          // Dynamic safety fallback scaled by speech length so voice never gets cut off!
-          const fallbackMs = Math.max(9000, (st.speech ? st.speech.length : 20) * 260 + 2500);
-          tournBattleTimerId = setTimeout(goNext, fallbackMs);
+          const startAnnouncerAndFallback = () => {
+            scheduleTournTimer(() => {
+              if (advanced || !tournState) return;
+              speakBattleAnnouncer(st.speech, goNext);
+            }, 140);
+            const fallbackMs = Math.max(9000, (st.speech ? st.speech.length : 20) * 260 + 2500);
+            tournBattleTimerId = setTimeout(goNext, fallbackMs);
+          };
+
+          if (shouldSlingshot) {
+            // Surge attacker SP bar to 100% MAX right as slingshot prompt appears!
+            if (st.attacker === 'A') spGaugeA = 100; else spGaugeB = 100;
+            syncSpBars();
+            runSpecialSlingshotPrompt(st.attacker, elemStyle, attFighter ? attFighter.skill : '必殺技', () => {
+              if (advanced || !tournState || myActToken !== tournActToken) return;
+              executeAttackSequence();
+              startAnnouncerAndFallback();
+            });
+          } else if (st.attacker === 'A' || st.attacker === 'B') {
+            executeAttackSequence();
+            startAnnouncerAndFallback();
+          } else {
+            if (st.sfx) playBattleSfx(st.sfx);
+            releaseImpact();
+            startAnnouncerAndFallback();
+          }
         };
 
         tournBattleTimerId = setTimeout(runAct, 680);
