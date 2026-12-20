@@ -800,12 +800,22 @@
     }
     .anim-dmg-pop { animation: dmg-pop 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
     @keyframes speedline-pulse {
-      0%, 100% { opacity: 0.22; transform: scale(1) rotate(0deg); }
-      50% { opacity: 0.52; transform: scale(1.08) rotate(6deg); }
+      0% { opacity: 0.72; transform: scale(1.04) rotate(0deg); }
+      50% { opacity: 0.92; transform: scale(1.12) rotate(2.5deg); }
+      100% { opacity: 0.72; transform: scale(1.04) rotate(0deg); }
     }
     .arena-speedlines {
-      background: repeating-conic-gradient(from 0deg, rgba(251,191,36,0.22) 0deg 6deg, transparent 6deg 18deg);
-      animation: speedline-pulse 1.2s ease-in-out infinite;
+      background:
+        repeating-conic-gradient(
+          from 0deg,
+          rgba(255,255,255,0.55) 0deg 0.9deg,
+          transparent 0.9deg 5.5deg,
+          rgba(253,224,71,0.42) 5.5deg 6.3deg,
+          transparent 6.3deg 11deg
+        );
+      -webkit-mask-image: radial-gradient(circle at center, transparent 34%, rgba(0,0,0,0.45) 58%, black 85%);
+      mask-image: radial-gradient(circle at center, transparent 34%, rgba(0,0,0,0.45) 58%, black 85%);
+      animation: speedline-pulse 0.28s linear infinite;
     }
 
     /* === Pseudo-3D Tilt & Rainbow Hologram Foil Card === */
@@ -13350,7 +13360,7 @@
       }
 
       // Fast, deep-voiced male Japanese sports announcer for Saikyo-O Tournament!
-      // v193: Same Android Chrome / iPad Safari cancel->speak race fix + reading-time floor as Professor Call
+      // v194: Match proven speakProfessorJa voice selection (default OS ja-JP unless verified male voice) + cooldown & floor
       let lastBattleSynthCancelAt = 0;
       function speakBattleAnnouncer(text, onEnd) {
         unlockSpeech();
@@ -13407,23 +13417,28 @@
             try { synth.cancel(); } catch (_) {}
             lastBattleSynthCancelAt = Date.now();
           }
-          const voices = synth.getVoices() || [];
-          const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
-          const maleJa =
-            jaVoices.find((v) => v.localService && /otoya|ichiro|keita|takumi|hattori|daichi|naoki|male|男/i.test(v.name)) ||
-            jaVoices.find((v) => v.localService) ||
-            jaVoices.find((v) => /otoya|ichiro|keita|takumi|hattori|daichi|naoki|male|男/i.test(v.name)) ||
-            jaVoices[0] ||
-            null;
 
-          const startUtter = (useExplicitVoice) => {
+          const startUtter = (useDefaultVoiceOnly = false) => {
             if (finished || myToken !== battleAnnouncerToken) return;
             const utter = new SpeechSynthesisUtterance(cleanText);
             activeUtterance = utter;
             utter.lang = 'ja-JP';
-            if (useExplicitVoice && maleJa) utter.voice = maleJa;
-            utter.rate = 1.38;
-            utter.pitch = 0.76;
+            utter.rate = 1.24;
+            if (!useDefaultVoiceOnly) {
+              const voices = synth.getVoices ? synth.getVoices() : [];
+              const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+              const localJa = jaVoices.filter((v) => v.localService);
+              const pool = localJa.length ? localJa : jaVoices;
+              const maleVoice = pool.find((v) => /ichiro|keita|otoya|hattori|takumi|kenji|daichi|naoki|male|男性|男|ja-jp-x-jad|ja-jp-x-jac/i.test(`${v.name} ${v.voiceURI || ''}`));
+              if (maleVoice) {
+                utter.voice = maleVoice;
+                utter.pitch = 0.88;
+              } else {
+                utter.pitch = 0.80;
+              }
+            } else {
+              utter.pitch = 0.85;
+            }
             const speakAt = Date.now();
 
             utter.onstart = () => {
@@ -13431,7 +13446,6 @@
             };
             utter.onend = () => {
               if (finished || myToken !== battleAnnouncerToken) return;
-              // Guard against Chrome instant-onend without actually speaking
               if (!speechStarted && (Date.now() - speakAt) < 350) {
                 finishAfterReadDelay();
                 return;
@@ -13440,9 +13454,9 @@
             };
             utter.onerror = () => {
               if (finished || myToken !== battleAnnouncerToken) return;
-              if (!speechStarted && useExplicitVoice && !retriedFallback) {
+              if (!speechStarted && !useDefaultVoiceOnly && !retriedFallback) {
                 retriedFallback = true;
-                scheduleTournTimer(() => startUtter(false), 180);
+                scheduleTournTimer(() => startUtter(true), 180);
                 return;
               }
               finishAfterReadDelay();
@@ -13459,7 +13473,7 @@
           const sinceCancel = Date.now() - lastBattleSynthCancelAt;
           const startDelay = sinceCancel < 180 ? (180 - sinceCancel) : 60;
           scheduleSafety(Math.max(4500, readFallbackMs + 2800));
-          scheduleTournTimer(() => startUtter(true), startDelay);
+          scheduleTournTimer(() => startUtter(false), startDelay);
         } catch (e) {
           finishAfterReadDelay();
         }
@@ -21825,7 +21839,22 @@
             g.gain.exponentialRampToValueAtTime(0.001, now + 0.44);
             o.connect(g); g.connect(audioCtx.destination);
             o.start(now); o.stop(now + 0.45);
-          } else if (type === 'ko') {
+          } else if (type === 'boom_special') {
+            // Heavy anime "DOKAN!" sub-bass impact drop + crisp shockwave burst
+            const sub = ctx.createOscillator();
+            const subG = ctx.createGain();
+            sub.type = 'sine';
+            sub.frequency.setValueAtTime(145, now);
+            sub.frequency.exponentialRampToValueAtTime(28, now + 0.42);
+            subG.gain.setValueAtTime(0.55, now);
+            subG.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+            sub.connect(subG); subG.connect(ctx.destination);
+            sub.start(now); sub.stop(now + 0.50);
+            makeNoise(0.38, 'lowpass', 1800, 180, 0.42, now);
+            makeNoise(0.16, 'bandpass', 3200, 900, 0.24, now + 0.02);
+            return;
+          }
+          if (type === 'ko') {
             // Deep resonant finish gong
             [196, 294, 440].forEach((freq, i) => {
               const o = audioCtx.createOscillator();
@@ -22484,6 +22513,16 @@
         if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
         if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
         const _matchClashArt = getClashArtForMatch(fa, fb);
+        let _matchClashArtReady = false;
+        if (_matchClashArt) {
+          const _preClash = new Image();
+          _preClash.onload = () => { if (_preClash.naturalWidth > 0) _matchClashArtReady = true; };
+          _preClash.onerror = () => { _matchClashArtReady = false; };
+          _preClash.src = _matchClashArt;
+        }
+        [sim.winner && (sim.winner.winImg || sim.winner.img), sim.loser && (sim.loser.loseImg || sim.loser.img)].forEach((u) => {
+          if (u) { const _pi = new Image(); _pi.src = u; }
+        });
         if (_matchClashArt) {
           const _pre = new Image();
           _pre.src = _matchClashArt;
@@ -22497,6 +22536,13 @@
         let sIdx = 0;
         const finishMatch = () => {
           if (!tournState) return;
+          if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
+          if ($('arena-flash')) $('arena-flash').classList.add('hidden');
+          if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
+          if ($('arena-speedlines')) $('arena-speedlines').classList.add('hidden');
+          if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
+          if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
+          if ($('tourn-card-stage-bg')) $('tourn-card-stage-bg').classList.remove('finisher-zoom');
           match.winner = sim.winner;
           match.loser = sim.loser;
           if (!tournState.isPreview) {
@@ -22651,9 +22697,12 @@
               void modalCard.offsetWidth;
               modalCard.classList.add(isSpec ? 'anim-super-quake' : 'anim-quake');
             }
-            if (flashEl && (isSpec || st.sfx === 'hit')) {
-              flashEl.className = isSpec
-                ? 'pointer-events-none absolute inset-0 bg-amber-100 z-40'
+            if (isSpec || isKoStep) {
+              playBattleSfx('boom_special');
+            }
+            if (flashEl && (isSpec || isKoStep || st.sfx === 'hit')) {
+              flashEl.className = (isSpec || isKoStep)
+                ? 'pointer-events-none absolute inset-0 bg-white z-40'
                 : 'pointer-events-none absolute inset-0 bg-white/55 z-40';
               flashEl.classList.remove('hidden', 'anim-flash');
               void flashEl.offsetWidth;
@@ -22662,7 +22711,7 @@
             }
 
             // v159: Slam dedicated full-stage Saikyo-O Clash Illustration on Special / KO climax!
-            if (_matchClashArt && (isSpec || isKoStep) && st.sfx !== 'comical_out') {
+            if (_matchClashArt && _matchClashArtReady && (isSpec || isKoStep) && st.sfx !== 'comical_out') {
               const cOv = $('arena-clash-art-overlay');
               const cImg = $('arena-clash-art-img');
               const cCap = $('arena-clash-art-caption');
@@ -22685,11 +22734,14 @@
               }
             }
 
-            spawnArenaVfx(st.dmgSide || 'center', elemStyle, isSpec);
-            if (isSpec) {
+            spawnArenaVfx(st.dmgSide || 'center', elemStyle, isSpec || isKoStep);
+            if (isSpec || isKoStep) {
               scheduleTournTimer(() => {
                 if (tournState) spawnArenaVfx(st.dmgSide || 'center', elemStyle, true);
-              }, 260);
+              }, 130);
+              scheduleTournTimer(() => {
+                if (tournState) spawnArenaVfx(st.dmgSide || 'center', elemStyle, true);
+              }, 290);
             }
             if (isKoStep && st.sfx !== 'comical_out') {
               const koBanner = $('arena-ko-banner');
@@ -22753,7 +22805,7 @@
               : (isSpec ? 'state-windup-special-l' : 'state-windup-l');
             const impactCls = st.attacker === 'A' ? 'state-impact-r' : 'state-impact-l';
             const windupMs = instantFromSlingshot ? 0 : (isSpec ? 380 : 250);
-            const hitstopMs = (isSpec || isKoStep) ? 160 : 95;
+            const hitstopMs = (isSpec || isKoStep) ? 195 : 95;
 
             // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + TV Skill Telop + Pre-Impact Special Cut-In!
             if (clashStage) clashStage.classList.add(st.attacker === 'A' ? 'cam-focus-a' : 'cam-focus-b');
@@ -22770,7 +22822,7 @@
             const telopWrap = $('arena-skill-telop');
             const telopInner = $('arena-skill-telop-inner');
             const telopTxt = $('arena-skill-telop-text');
-            if (!instantFromSlingshot && telopWrap && telopInner && telopTxt && attFighter) {
+            if (telopWrap && telopInner && telopTxt && attFighter) {
               const elemVerbMap = {
                 fire: '🔥 炎の猛攻！', water: '🌊 激流アタック！', wind: '🌪️ 暴風ラッシュ！',
                 ice: '❄️ 氷結ストライク！', earth: '🪨 大地の一撃！', poison: '☠️ 猛毒ファング！',
@@ -23614,6 +23666,7 @@
 
       if ($('btn-day30-start')) {
         $('btn-day30-start').addEventListener('click', () => {
+          unlockSpeech();
           if (!day30PickState || day30PickState.selectedIdx === null) return;
           const picked = day30PickState.roster[day30PickState.selectedIdx];
           const isEmmaOwl = Boolean(day30PickState.isEmmaOwl);
