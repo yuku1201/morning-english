@@ -4838,6 +4838,41 @@
               </div>
             </button>
 
+            <!-- Minimal 1-Step Past-Tense Inline Chip (shown ONLY on the word step or example step; 1 item per screen!) -->
+            <div id="prof-past-inline-card" class="hidden rounded-2xl bg-indigo-950/90 border-2 border-indigo-400/60 px-3.5 py-2.5 shadow-lg space-y-2 subtitle-fade-in">
+              <!-- Word Step View: ONLY `play -> played` + Play Button -->
+              <div id="prof-past-inline-word" class="hidden flex items-center justify-between gap-2">
+                <div class="flex-1 text-center">
+                  <div class="flex items-center justify-center gap-2 text-xl sm:text-2xl font-black tracking-tight">
+                    <span id="prof-past-inline-base" class="text-slate-200">play</span>
+                    <span class="text-amber-300">→</span>
+                    <span id="prof-past-inline-past" class="text-emerald-300">played</span>
+                  </div>
+                  <p id="prof-past-inline-ja" class="text-[11px] font-bold text-indigo-200 mt-0.5">する・あそぶ → した・あそんだ</p>
+                </div>
+                <button id="btn-prof-past-inline-play-word" type="button" class="w-10 h-10 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/50 flex items-center justify-center text-lg shrink-0 active:scale-90 transition" title="発音をきく">🔊</button>
+              </div>
+
+              <!-- Example Step View: ONLY 1 Simple Sentence + Play Button + Optional Mic / OK -->
+              <div id="prof-past-inline-example" class="hidden space-y-2">
+                <div class="flex items-center justify-between gap-2 bg-slate-950/60 rounded-xl px-3 py-2 border border-white/10">
+                  <div class="min-w-0">
+                    <p id="prof-past-inline-en" class="text-lg sm:text-xl font-black text-white tracking-tight leading-tight">I played volleyball.</p>
+                    <p id="prof-past-inline-exjp" class="text-[11px] font-bold text-sky-200 mt-0.5">わたしはバレーボールをしたよ。</p>
+                  </div>
+                  <button id="btn-prof-past-inline-play-ex" type="button" class="w-10 h-10 rounded-full bg-sky-500/25 hover:bg-sky-500/40 border border-sky-300/50 flex items-center justify-center text-lg shrink-0 active:scale-90 transition" title="例文をきく">🔊</button>
+                </div>
+                <div id="prof-past-inline-actions" class="flex items-center gap-2">
+                  <button id="btn-prof-past-inline-mic" type="button" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-xs font-black shadow-md active:scale-95 transition flex items-center justify-center gap-1.5">
+                    <span>🎤</span>
+                    <span id="prof-past-inline-mic-label">まねして言ってみる</span>
+                  </button>
+                  <button id="btn-prof-past-inline-ok" type="button" class="py-2 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-black active:scale-95 transition shrink-0">👍 きいたよ！</button>
+                </div>
+                <p id="prof-past-inline-result" class="hidden text-center text-xs font-black text-emerald-300 py-0.5"></p>
+              </div>
+            </div>
+
             <!-- 🎓 Professor Earth's 1-Point English Mini-Lesson Card (Option B: 1 Repeat + Mom/Dad Mission) -->
             <div id="prof-onepoint-card" class="hidden rounded-2xl bg-gradient-to-b from-sky-950/95 to-slate-900 border-2 border-amber-400/70 p-3 shadow-xl space-y-2 subtitle-fade-in">
               <!-- Yesterday's Morning Mission Check-in (auto-shown from Day 6 onward) -->
@@ -17460,7 +17495,6 @@
       if ($('btn-preview-prof-call')) {
         $('btn-preview-prof-call').addEventListener('click', () => {
           playSfx('call_connect');
-          unlockSpeech();
           const sel = $('select-preview-prof-day');
           const stepNum = Math.max(1, Math.min(ALL_COUNTRIES.length, Number(sel ? sel.value : 30) || 30));
           const allCalls = getProfessorCalls(stepNum);
@@ -17820,6 +17854,8 @@
       let profSpeechDelayTimer = null;
       let profActiveUtterance = null;
 
+      let lastProfSynthCancelAt = 0;
+
       function speakProfessorJa(text, onEnd) {
         const seq = ++profSpeechSeq;
         if (profSpeechSafetyTimer) {
@@ -17833,6 +17869,7 @@
         const cleanText = String(text || '').replace(/\n/g, ' ').trim();
         let finished = false;
         let speechStarted = false;
+        let retriedFallback = false;
         const callStartedAt = Date.now();
         const done = () => {
           if (finished || seq !== profSpeechSeq) return;
@@ -17857,6 +17894,7 @@
         const kanjiCnt = (cleanText.match(/[\u4E00-\u9FFF]/g) || []).length;
         const rate = 0.90;
         const estMs = Math.max(5500, Math.round((cleanText.length * 240 + kanjiCnt * 130 + punctCnt * 380 + 2800) / rate));
+        const readFallbackMs = Math.max(2800, Math.min(7500, cleanText.length * 105 + 1400));
         const hardCapMs = Math.max(24000, Math.min(52000, estMs + 18000));
 
         const scheduleSafety = (waitMs) => {
@@ -17878,32 +17916,51 @@
           }, waitMs);
         };
 
+        const finishAfterReadDelay = () => {
+          if (finished || seq !== profSpeechSeq) return;
+          const elapsed = Date.now() - callStartedAt;
+          const remain = Math.max(350, readFallbackMs - elapsed);
+          if (profSpeechSafetyTimer) clearTimeout(profSpeechSafetyTimer);
+          profSpeechSafetyTimer = setTimeout(done, remain);
+        };
+
         if (!('speechSynthesis' in window)) {
-          profSpeechSafetyTimer = setTimeout(done, Math.min(estMs, 12000));
+          profSpeechSafetyTimer = setTimeout(done, readFallbackMs);
           return;
         }
         scheduleSafety(estMs + 3500);
         try {
           const synth = window.speechSynthesis;
           const hadActive = Boolean(synth.speaking || synth.pending);
-          if (hadActive) synth.cancel();
+          if (hadActive) {
+            synth.cancel();
+            lastProfSynthCancelAt = Date.now();
+          }
 
-          const runSpeak = () => {
+          const runSpeak = (useDefaultVoiceOnly = false) => {
             if (finished || seq !== profSpeechSeq) return;
+            const attemptAt = Date.now();
             try {
               const u = new SpeechSynthesisUtterance(cleanText);
               // Hold strong refs to prevent Safari/Chrome GC mid-utterance!
               profActiveUtterance = u;
               if (typeof activeUtterance !== 'undefined') activeUtterance = u;
               u.lang = 'ja-JP';
-              const voices = synth.getVoices ? synth.getVoices() : [];
-              const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
-              const maleVoice = jaVoices.find((v) => /ichiro|keita|otoya|hattori|takumi|kenji|daichi|naoki|male|男性|男|ja-jp-x-jad|ja-jp-x-jac/i.test(`${v.name} ${v.voiceURI || ''}`));
-              if (maleVoice) {
-                u.voice = maleVoice;
-                u.pitch = 0.82;
+              if (!useDefaultVoiceOnly) {
+                const voices = synth.getVoices ? synth.getVoices() : [];
+                const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+                // Prefer localService voices first so Android Chrome doesn't fail on offline network voices
+                const localJa = jaVoices.filter((v) => v.localService);
+                const pool = localJa.length ? localJa : jaVoices;
+                const maleVoice = pool.find((v) => /ichiro|keita|otoya|hattori|takumi|kenji|daichi|naoki|male|男性|男|ja-jp-x-jad|ja-jp-x-jac/i.test(`${v.name} ${v.voiceURI || ''}`));
+                if (maleVoice) {
+                  u.voice = maleVoice;
+                  u.pitch = 0.82;
+                } else {
+                  u.pitch = 0.68;
+                }
               } else {
-                u.pitch = 0.68;
+                u.pitch = 0.78;
               }
               u.rate = rate;
               u.onstart = () => {
@@ -17913,6 +17970,17 @@
               };
               u.onend = () => {
                 if (finished || seq !== profSpeechSeq) return;
+                const spokeMs = Date.now() - attemptAt;
+                // Guard against Android/iOS silent instant-onend right after cancel()
+                if (!speechStarted && spokeMs < 450 && cleanText.length >= 6) {
+                  if (!retriedFallback) {
+                    retriedFallback = true;
+                    profSpeechDelayTimer = setTimeout(() => runSpeak(true), 180);
+                    return;
+                  }
+                  finishAfterReadDelay();
+                  return;
+                }
                 done();
               };
               u.onerror = (ev) => {
@@ -17922,22 +17990,30 @@
                 if ((errType === 'canceled' || errType === 'interrupted') && !speechStarted && (Date.now() - callStartedAt) < 400) {
                   return;
                 }
-                done();
+                if (!retriedFallback) {
+                  retriedFallback = true;
+                  profSpeechDelayTimer = setTimeout(() => runSpeak(true), 180);
+                  return;
+                }
+                // Never rapid-skip lines on TTS error; give comfortable reading time instead
+                finishAfterReadDelay();
               };
               synth.speak(u);
               try { if (synth.paused) synth.resume(); } catch (_) {}
             } catch (_) {
-              done();
+              finishAfterReadDelay();
             }
           };
 
-          if (hadActive) {
-            profSpeechDelayTimer = setTimeout(runSpeak, 85);
+          const sinceCancel = Date.now() - lastProfSynthCancelAt;
+          if (hadActive || sinceCancel < 200) {
+            const wait = Math.max(150, 200 - sinceCancel);
+            profSpeechDelayTimer = setTimeout(() => runSpeak(false), wait);
           } else {
-            runSpeak();
+            runSpeak(false);
           }
         } catch (e) {
-          done();
+          finishAfterReadDelay();
         }
       }
 
@@ -18581,7 +18657,10 @@
           try { navigator.vibrate(0); } catch (_) {}
         }
         if ('speechSynthesis' in window) {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
+          try {
+            window.speechSynthesis.cancel();
+            lastProfSynthCancelAt = Date.now();
+          } catch (e) {}
         }
       }
 
@@ -18844,12 +18923,125 @@
         });
       }
 
+      function formatProfPastFormHtml(pt) {
+        const p = String(pt.past || '');
+        const r = pt.rule;
+        if (r === 'ed' && p.endsWith('ed')) {
+          return `${p.slice(0, -2)}<span class="text-amber-300 underline decoration-2">ed</span>`;
+        }
+        if (r === 'd' && p.endsWith('d')) {
+          return `${p.slice(0, -1)}<span class="text-amber-300 underline decoration-2">d</span>`;
+        }
+        if (r === 'ied' && p.endsWith('ied')) {
+          return `${p.slice(0, -3)}<span class="text-amber-300 underline decoration-2">ied</span>`;
+        }
+        if (r === 'double' && p.length >= 4) {
+          return `${p.slice(0, -3)}<span class="text-amber-300 underline decoration-2">${p.slice(-3)}</span>`;
+        }
+        return p;
+      }
+
+      function buildProfessorPastTenseSteps(pt) {
+        if (!pt || pt.kind !== 'past_tense') return [];
+        const steps = [];
+        const lNo = pt.lessonNo;
+        const isLoop = pt.isReviewLoop;
+
+        // Step 1: Professor Earth's in-character intro (plain dialogue, ZERO textbook clutter!)
+        if (!isLoop && lNo === 1) {
+          steps.push({
+            text: 'おっと、切るまえにヒミツじゃ！きょうからキミにだけ、英語の「過去形（かこけい）」を1日1こずつ伝授するぞ！',
+            emotion: 'surprised'
+          });
+          steps.push({
+            text: '過去形っていうのはな、「きのうバレーをしたよ！」みたいに、もう終わったことを言うときの英語なんじゃよ！',
+            emotion: 'serious'
+          });
+        } else if (!isLoop && lNo === 8) {
+          steps.push({
+            text: 'おお、基本の「ed」を7こクリアじゃな！きょうからは、さいごの文字がちょっと変身する過去形をおしえるぞ！',
+            emotion: 'surprised'
+          });
+        } else if (!isLoop && lNo === 15) {
+          steps.push({
+            text: 'すごいぞ、14こクリアじゃ！きょうからは、カタチがガラッと大変身するレア過去形じゃぞ！',
+            emotion: 'surprised'
+          });
+        } else {
+          const casualIntros = [
+            'おっと、切るまえに10秒だけ！きょうの過去形を1つだけおしえるぞ！',
+            'あ、そうじゃ！きょうの「きのう英語（過去形）」も1つだけ聞いていくかのう！',
+            '切るまえに博士の10秒メモじゃ！きょうの過去形はこれじゃぞ！'
+          ];
+          steps.push({
+            text: casualIntros[lNo % casualIntros.length],
+            emotion: 'laugh'
+          });
+        }
+
+        // Step 2: Word transformation ONLY (`play -> played`) + Professor's 1-line tip
+        steps.push({
+          text: `「${pt.baseJa}」を「${pt.pastJa}」にするときはな……${pt.tip}`,
+          emotion: 'serious',
+          pastStep: 'word',
+          pastData: pt
+        });
+
+        // Step 3: 1 Simple Example Sentence ONLY + Optional repeat/OK
+        steps.push({
+          text: 'たとえばこんな感じじゃ！まねして言ってみてもいいし、聞くだけでもバッチリじゃぞ！',
+          emotion: 'laugh',
+          pastStep: 'example',
+          pastData: pt
+        });
+
+        return steps;
+      }
+
+      function completeProfPastInlineStep(skipped = false) {
+        stopProfRepeatMic();
+        profOnePointCompleted = true;
+        if ($('prof-past-inline-actions')) $('prof-past-inline-actions').classList.add('hidden');
+        const pt = activeProfOnePoint;
+        const resEl = $('prof-past-inline-result');
+        if (resEl && pt) {
+          resEl.classList.remove('hidden');
+          resEl.textContent = skipped
+            ? `👍 しっかり聞けたな！「${pt.past}」バッチリじゃ！`
+            : `✨ だいせいこう！「${pt.en}」バッチリ言えたぞ！`;
+        }
+        const imgEl = $('prof-call-img');
+        if (imgEl) {
+          imgEl.src = getProfessorFace('laugh');
+          imgEl.classList.remove('prof-face-pop');
+          void imgEl.offsetWidth;
+          imgEl.classList.add('prof-face-pop');
+        }
+        setProfCallFinishedUI(true);
+        playSfx('quiz_correct');
+        if (!skipped && typeof confetti === 'function') {
+          try { confetti({ particleCount: 45, spread: 60, origin: { y: 0.65 } }); } catch (e) {}
+        }
+        setProfVoiceWave(true);
+        const praise = skipped
+          ? 'よし、しっかり聞いたな！きょうもいってらっしゃい！ガハハ！'
+          : 'おおっ、バッチリ言えたのう！これでまた1つパワーアップじゃ！ガハハ！';
+        speakProfessorJa(praise, () => {
+          setProfVoiceWave(false);
+        });
+      }
+
       function showProfessorCallLine(idx, shouldSpeak = true) {
         if (!profCallLines.length) return;
         if (profCallNextLineTimer) { clearTimeout(profCallNextLineTimer); profCallNextLineTimer = null; }
+        stopProfRepeatMic();
         profCallLineIdx = Math.max(0, Math.min(idx, profCallLines.length - 1));
-        const line = profCallLines[profCallLineIdx];
-        const emotion = detectProfessorLineEmotion(line);
+        const rawEntry = profCallLines[profCallLineIdx];
+        const isObj = rawEntry && typeof rawEntry === 'object';
+        const line = isObj ? String(rawEntry.text || '') : String(rawEntry || '');
+        const pastStep = isObj ? (rawEntry.pastStep || null) : null;
+        const pastData = isObj ? (rawEntry.pastData || null) : null;
+        const emotion = (isObj && rawEntry.emotion) ? rawEntry.emotion : detectProfessorLineEmotion(line);
         const faceSrc = getProfessorFace(emotion);
         const isLast = profCallLineIdx >= profCallLines.length - 1;
 
@@ -18871,34 +19063,69 @@
           bodyEl.classList.add('subtitle-fade-in');
         }
         if ($('prof-call-line-counter')) {
-          $('prof-call-line-counter').textContent = `${profCallLineIdx + 1} / ${profCallLines.length}`;
+          $('prof-call-line-counter').textContent = pastStep === 'word'
+            ? '⏰ きょうの単語'
+            : (pastStep === 'example' ? '⏰ シンプル例文' : `${profCallLineIdx + 1} / ${profCallLines.length}`);
+        }
+
+        // Toggle minimal 1-item inline card for word / example steps
+        const inlineCard = $('prof-past-inline-card');
+        const inlineWord = $('prof-past-inline-word');
+        const inlineEx = $('prof-past-inline-example');
+        if (inlineCard && inlineWord && inlineEx) {
+          if (pastStep === 'word' && pastData) {
+            inlineCard.classList.remove('hidden');
+            inlineWord.classList.remove('hidden');
+            inlineEx.classList.add('hidden');
+            if ($('prof-past-inline-base')) $('prof-past-inline-base').textContent = pastData.base;
+            if ($('prof-past-inline-past')) $('prof-past-inline-past').innerHTML = formatProfPastFormHtml(pastData);
+            if ($('prof-past-inline-ja')) $('prof-past-inline-ja').textContent = `${pastData.baseJa} → ${pastData.pastJa}`;
+          } else if (pastStep === 'example' && pastData) {
+            inlineCard.classList.remove('hidden');
+            inlineWord.classList.add('hidden');
+            inlineEx.classList.remove('hidden');
+            if ($('prof-past-inline-en')) $('prof-past-inline-en').textContent = pastData.en;
+            if ($('prof-past-inline-exjp')) $('prof-past-inline-exjp').textContent = pastData.jp;
+            if ($('prof-past-inline-actions')) $('prof-past-inline-actions').classList.remove('hidden');
+            if ($('prof-past-inline-result')) $('prof-past-inline-result').classList.add('hidden');
+            if ($('prof-past-inline-mic-label')) $('prof-past-inline-mic-label').textContent = 'まねして言ってみる';
+            profOnePointCompleted = false;
+          } else {
+            inlineCard.classList.add('hidden');
+            inlineWord.classList.add('hidden');
+            inlineEx.classList.add('hidden');
+          }
         }
 
         setProfCallFinishedUI(false);
         if ($('prof-call-status-hint')) {
           $('prof-call-status-hint').textContent = shouldSpeak ? '🎙️ おはなし中…' : '💬 つづきをみる';
         }
+        if ($('prof-call-tap-hint')) {
+          $('prof-call-tap-hint').textContent = pastStep === 'example' ? '下のボタンでおわるよ' : 'タップでつぎへ ▶';
+        }
 
         if (shouldSpeak) {
           setProfVoiceWave(true);
           const curIdx = profCallLineIdx;
           const curCallId = activeProfCallId;
-          speakProfessorJa(line, () => {
+          const afterLineSpoken = () => {
             if (activeProfCallId !== curCallId || profCallLineIdx !== curIdx) return;
             setProfVoiceWave(false);
+            if (pastStep === 'example') {
+              // Stay on final example step so Keigo can repeat OR tap "👍 きいたよ！"
+              if ($('prof-call-status-hint')) $('prof-call-status-hint').textContent = '🔊 声に出しても、聞くだけでもOK！';
+              return;
+            }
             if (curIdx < profCallLines.length - 1) {
               if ($('prof-call-status-hint')) $('prof-call-status-hint').textContent = '💬 つぎへ…';
               profCallNextLineTimer = setTimeout(() => {
                 if (activeProfCallId === curCallId && profCallLineIdx === curIdx) {
                   showProfessorCallLine(curIdx + 1, true);
                 }
-              }, 750);
-            } else if (activeProfOnePoint && !profOnePointShown) {
-              if ($('prof-call-status-hint')) {
-                $('prof-call-status-hint').textContent = activeProfOnePoint.kind === 'past_tense'
-                  ? '🎓 きょうの過去形へ…'
-                  : '🎓 ワンポイント英語へ…';
-              }
+              }, pastStep === 'word' ? 1100 : 750);
+            } else if (activeProfOnePoint && activeProfOnePoint.kind !== 'past_tense' && !profOnePointShown) {
+              if ($('prof-call-status-hint')) $('prof-call-status-hint').textContent = '🎓 ワンポイント英語へ…';
               profCallNextLineTimer = setTimeout(() => {
                 if (activeProfCallId === curCallId && !profOnePointShown) {
                   showProfessorOnePointLesson();
@@ -18912,10 +19139,22 @@
                   : '✨ ろくおん再生がおわったよ！';
               }
             }
+          };
+
+          speakProfessorJa(line, () => {
+            if (activeProfCallId !== curCallId || profCallLineIdx !== curIdx) return;
+            if (pastStep === 'word' && pastData && typeof speakEnglish === 'function') {
+              const baseSpeak = String(pastData.base || '').replace('is / am', 'is');
+              speakEnglish(`${baseSpeak}. ${pastData.past}.`, afterLineSpoken, 0.70, 'professor');
+            } else if (pastStep === 'example' && pastData && typeof speakEnglish === 'function') {
+              speakEnglish(pastData.en, afterLineSpoken, 0.72, 'professor');
+            } else {
+              afterLineSpoken();
+            }
           });
         } else {
           setProfVoiceWave(false);
-          if (isLast) setProfCallFinishedUI(true);
+          if (isLast && pastStep !== 'example') setProfCallFinishedUI(true);
         }
       }
 
@@ -19070,7 +19309,13 @@
         if ($('btn-prof-start-lesson')) $('btn-prof-start-lesson').classList.add('hidden');
         if ($('prof-call-subtitle-box')) $('prof-call-subtitle-box').classList.remove('hidden');
 
-        profCallLines = splitProfessorLines(target.body);
+        const baseLines = splitProfessorLines(target.body);
+        if (target.onePoint && target.onePoint.kind === 'past_tense') {
+          profCallLines = [...baseLines, ...buildProfessorPastTenseSteps(target.onePoint)];
+        } else {
+          profCallLines = baseLines;
+        }
+        if ($('prof-past-inline-card')) $('prof-past-inline-card').classList.add('hidden');
         profCallLineIdx = 0;
         if (!profCallDurationTimer) startProfCallDurationTimer();
         showProfessorCallLine(0, autoSpeak);
@@ -19271,7 +19516,7 @@
         if (!profCallLines.length) return;
         if (profOnePointShown) return;
         if (profCallLineIdx >= profCallLines.length - 1) {
-          if (activeProfOnePoint) {
+          if (activeProfOnePoint && activeProfOnePoint.kind !== 'past_tense') {
             playSfx('tap');
             unlockSpeech();
             stopProfessorCallTimers();
@@ -19303,6 +19548,107 @@
         $('btn-prof-repeat-skip').addEventListener('click', () => {
           playSfx('tap');
           completeProfessorOnePoint(true);
+        });
+      }
+      if ($('btn-prof-past-inline-play-word')) {
+        $('btn-prof-past-inline-play-word').addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSfx('tap');
+          unlockSpeech();
+          const pt = activeProfOnePoint;
+          if (pt && typeof speakEnglish === 'function') {
+            const baseSpeak = String(pt.base || '').replace('is / am', 'is');
+            speakEnglish(`${baseSpeak}. ${pt.past}.`, null, 0.70, 'professor');
+          }
+        });
+      }
+      if ($('btn-prof-past-inline-play-ex')) {
+        $('btn-prof-past-inline-play-ex').addEventListener('click', (e) => {
+          e.stopPropagation();
+          playSfx('tap');
+          unlockSpeech();
+          const pt = activeProfOnePoint;
+          if (pt && typeof speakEnglish === 'function') {
+            speakEnglish(pt.en, null, 0.72, 'professor');
+          }
+        });
+      }
+      if ($('btn-prof-past-inline-ok')) {
+        $('btn-prof-past-inline-ok').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (profOnePointCompleted) return;
+          playSfx('tap');
+          unlockSpeech();
+          completeProfPastInlineStep(true);
+        });
+      }
+      if ($('btn-prof-past-inline-mic')) {
+        $('btn-prof-past-inline-mic').addEventListener('click', (e) => {
+          e.stopPropagation();
+          if (profOnePointCompleted || !activeProfOnePoint) return;
+          unlockSpeech();
+          if (profRepeatRec) {
+            completeProfPastInlineStep(false);
+            return;
+          }
+          const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SpeechRec || appState.micEnabled === false) {
+            completeProfPastInlineStep(false);
+            return;
+          }
+          if ('speechSynthesis' in window) {
+            try { window.speechSynthesis.cancel(); lastProfSynthCancelAt = Date.now(); } catch (_) {}
+          }
+          setProfVoiceWave(false);
+          playSfx('mic_on');
+          const btn = $('btn-prof-past-inline-mic');
+          const lbl = $('prof-past-inline-mic-label');
+          if (btn) btn.classList.add('mic-pulse');
+          if (lbl) lbl.textContent = 'ききとり中… 声に出してね！';
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'en-US';
+            rec.interimResults = true;
+            rec.maxAlternatives = 2;
+            profRepeatRec = rec;
+            let gotSpeech = false;
+            const safetyEnd = setTimeout(() => {
+              if (profRepeatRec === rec && !profOnePointCompleted) {
+                completeProfPastInlineStep(false);
+              }
+            }, 6500);
+            rec.onresult = (ev) => {
+              let transcript = '';
+              for (let i = 0; i < ev.results.length; i++) {
+                transcript += ev.results[i][0].transcript + ' ';
+              }
+              if (transcript.trim().length > 0) {
+                gotSpeech = true;
+                if (ev.results[ev.results.length - 1].isFinal) {
+                  clearTimeout(safetyEnd);
+                  completeProfPastInlineStep(false);
+                }
+              }
+            };
+            rec.onerror = () => {
+              clearTimeout(safetyEnd);
+              if (!profOnePointCompleted) completeProfPastInlineStep(false);
+            };
+            rec.onend = () => {
+              clearTimeout(safetyEnd);
+              if (btn) btn.classList.remove('mic-pulse');
+              if (gotSpeech && !profOnePointCompleted) {
+                completeProfPastInlineStep(false);
+              } else if (!profOnePointCompleted && lbl) {
+                lbl.textContent = 'まねして言ってみる';
+              }
+              if (profRepeatRec === rec) profRepeatRec = null;
+            };
+            rec.start();
+          } catch (_) {
+            if (btn) btn.classList.remove('mic-pulse');
+            completeProfPastInlineStep(false);
+          }
         });
       }
       if ($('btn-prof-mission-yes')) {
