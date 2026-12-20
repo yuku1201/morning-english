@@ -1896,64 +1896,83 @@
       font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
       background: #fef3c7; border: 1.5px solid #d97706; color: #78350f;
     }
-    /* v148: Big Center Miss Explanation Modal over 3D Court */
+    /* v166: Full-Screen Big Center Miss Explanation Modal (iPad + Phone, shared by Match & Trial Quest) */
     #f25-volley-miss-modal {
-      position: absolute; inset: 0; z-index: 44; padding: 8px;
-      background: rgba(38, 22, 10, 0.50);
-      backdrop-filter: blur(2.5px); -webkit-backdrop-filter: blur(2.5px);
+      position: fixed; inset: 0; z-index: 1300; padding: 16px;
+      background: rgba(15, 23, 42, 0.64);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center;
       pointer-events: auto;
+      font-family: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', sans-serif;
     }
     #f25-volley-miss-modal.hidden { display: none !important; }
     .f25-vol-miss-card {
-      width: 100%; max-width: 345px; max-height: 96%; overflow-y: auto;
+      width: 100%; max-width: 460px; max-height: 90dvh; overflow-y: auto;
       background: linear-gradient(180deg, #fffdf7 0%, #fef3c7 100%);
-      border: 3px solid #d97706; border-radius: 20px;
-      padding: 10px 12px 10px;
-      box-shadow: 0 12px 30px rgba(38, 22, 10, 0.42);
-      text-align: center; display: flex; flex-direction: column; gap: 6px;
+      border: 3.5px solid #d97706; border-radius: 24px;
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 44px rgba(15, 23, 42, 0.48);
+      text-align: center; display: flex; flex-direction: column; gap: 10px;
       animation: f25VolAimPop 0.18s ease-out;
     }
     .f25-vol-miss-badge {
-      display: inline-block; margin: 0 auto; padding: 2.5px 12px; border-radius: 999px;
-      background: #dc2626; color: #fff; font-size: 11.5px; font-weight: 900;
-      letter-spacing: 0.03em; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.30);
+      display: inline-block; margin: 0 auto; padding: 4px 14px; border-radius: 999px;
+      background: #dc2626; color: #fff; font-size: 13px; font-weight: 900;
+      letter-spacing: 0.03em; box-shadow: 0 2px 8px rgba(185, 28, 28, 0.34);
     }
     .f25-vol-miss-q {
-      font-size: 14.5px; font-weight: 900; color: #4a2e19; line-height: 1.3;
+      font-size: 17.5px; font-weight: 900; color: #4a2e19; line-height: 1.35;
       padding: 2px 4px;
     }
     .f25-vol-kw {
-      background: #fde047; color: #7c2d12; padding: 0 5px; border-radius: 6px;
-      border-bottom: 2px solid #d97706;
+      background: #fde047; color: #7c2d12; padding: 1px 6px; border-radius: 7px;
+      border-bottom: 2.5px solid #d97706;
     }
     .f25-vol-miss-tip {
-      font-size: 14px; font-weight: 900; color: #9a3412;
-      background: #ffffff; border: 2px solid #fbbf24; border-radius: 12px;
-      padding: 6px 9px; line-height: 1.3;
+      font-size: 16.5px; font-weight: 900; color: #9a3412;
+      background: #ffffff; border: 2.5px solid #fbbf24; border-radius: 14px;
+      padding: 10px 12px; line-height: 1.38;
     }
     .f25-vol-miss-ans-row {
-      display: flex; align-items: center; gap: 6px;
-      background: #ecfdf5; border: 2px solid #10b981; border-radius: 13px;
-      padding: 6px 8px;
+      display: flex; align-items: center; gap: 10px;
+      background: #ecfdf5; border: 2.5px solid #10b981; border-radius: 15px;
+      padding: 10px 12px;
     }
     .f25-vol-miss-ans-box {
       flex: 1; text-align: left; min-width: 0;
     }
     .f25-vol-miss-ans-lbl {
-      display: block; font-size: 10px; font-weight: 900; color: #047857; line-height: 1.1;
+      display: block; font-size: 11.5px; font-weight: 900; color: #047857; line-height: 1.15;
     }
     .f25-vol-miss-ans {
-      display: block; font-size: 14.5px; font-weight: 900; color: #065f46; line-height: 1.25;
+      display: block; font-size: 18px; font-weight: 900; color: #065f46; line-height: 1.3;
       word-break: break-word;
     }
     .f25-vol-miss-speak {
-      flex-shrink: 0; padding: 6px 10px; border-radius: 999px;
+      flex-shrink: 0; padding: 8px 13px; border-radius: 999px;
       background: #e0f2fe; border: 2px solid #38bdf8; color: #0369a1;
-      font-size: 12px; font-weight: 900; cursor: pointer;
+      font-size: 13.5px; font-weight: 900; cursor: pointer;
       box-shadow: 0 2px 0 #0284c7;
     }
     .f25-vol-miss-speak:active { transform: translateY(1.5px); box-shadow: none; }
+    #f25-vol-miss-next {
+      margin-top: 2px; padding: 11px 24px !important; font-size: 16px !important;
+      border-radius: 999px;
+    }
+    @media (min-width: 640px) {
+      .f25-vol-miss-card {
+        max-width: 560px; padding: 24px 26px 22px; gap: 14px;
+        border-width: 4px; border-radius: 28px;
+      }
+      .f25-vol-miss-badge { font-size: 15px; padding: 5px 18px; }
+      .f25-vol-miss-q { font-size: 22px; }
+      .f25-vol-miss-tip { font-size: 20px; padding: 13px 16px; border-radius: 16px; }
+      .f25-vol-miss-ans-row { padding: 13px 16px; border-radius: 16px; gap: 12px; }
+      .f25-vol-miss-ans-lbl { font-size: 12.5px; }
+      .f25-vol-miss-ans { font-size: 22px; }
+      .f25-vol-miss-speak { font-size: 15.5px; padding: 10px 16px; }
+      #f25-vol-miss-next { padding: 13px 32px !important; font-size: 18px !important; }
+    }
     .f25-vol-tag.revenge { background: linear-gradient(90deg, #dc2626, #ea580c); }
     .f25-vol-sbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1.15; }
     .f25-vol-diff-sub { font-size: 9.5px; font-weight: 800; opacity: 0.88; }
@@ -5227,14 +5246,14 @@
               <div id="arena-vs-badge" class="arena-vs-badge">VS</div>
 
               <!-- v163: TV-Anime Slanted Skill Name Telop -->
-              <div id="arena-skill-telop" class="hidden pointer-events-none absolute top-3 inset-x-3 z-24 flex justify-center">
+              <div id="arena-skill-telop" class="hidden pointer-events-none absolute top-3 inset-x-3 z-[24] flex justify-center" style="z-index:24;">
                 <div id="arena-skill-telop-inner" class="px-4 py-1 rounded-md bg-gradient-to-r from-slate-950/90 via-amber-600/90 to-rose-600/90 border-y-2 border-yellow-200 shadow-[0_6px_22px_rgba(0,0,0,0.85)]">
                   <span id="arena-skill-telop-text" class="text-sm font-black text-white tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">⚔️ 猛攻アタック！</span>
                 </div>
               </div>
 
               <!-- v159: Full-Stage Special Clash Illustration Overlay -->
-              <div id="arena-clash-art-overlay" class="hidden pointer-events-none absolute inset-0 z-25 overflow-hidden bg-slate-950">
+              <div id="arena-clash-art-overlay" class="hidden pointer-events-none absolute inset-0 z-[25] overflow-hidden bg-slate-950" style="z-index:25;">
                 <img id="arena-clash-art-img" src="" alt="" class="w-full h-full object-cover object-center" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/40"></div>
                 <div class="absolute inset-0 ring-4 ring-inset ring-amber-300/90 shadow-[inset_0_0_36px_rgba(250,204,21,0.75)]"></div>
@@ -5254,7 +5273,7 @@
           <div id="arena-pinch-vignette" class="hidden arena-pinch-vignette"></div>
 
           <!-- v161: Floating Fighting-Game Skewed Metallic HP HUD -->
-          <div id="arena-top-hud" class="relative z-26 shrink-0 space-y-1.5">
+          <div id="arena-top-hud" class="relative z-[26] shrink-0 space-y-1.5" style="z-index:26;">
             <div class="flex items-center justify-between gap-2">
               <span id="arena-stage-pill" class="px-2.5 py-0.5 rounded-full bg-slate-950/75 border border-amber-300/35 text-amber-200 text-[10px] font-black tracking-wide">ステージ：ジャングル</span>
               <button id="btn-arena-cinema-close" type="button" class="px-2.5 py-0.5 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/25 text-slate-200 text-[10px] font-black active:scale-95 transition">✕ とじる</button>
@@ -5305,7 +5324,7 @@
           </div>
 
           <!-- v161: Floating Broadcast Cinema Subtitle Bar (no heavy border box!) -->
-          <div id="arena-bottom-hud" class="relative z-26 shrink-0">
+          <div id="arena-bottom-hud" class="relative z-[26] shrink-0" style="z-index:26;">
             <div class="flex items-center justify-between gap-2">
               <span id="arena-fiery-title" class="px-2.5 py-0.5 rounded-md bg-slate-950/70 border-l-4 border-amber-400 text-[11px] font-black text-amber-200 shadow truncate"></span>
               <button id="btn-arena-skip" type="button" class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-950/75 hover:bg-slate-900 border border-white/30 text-white text-[10.5px] font-extrabold active:scale-95 transition shrink-0 whitespace-nowrap">
@@ -5424,7 +5443,22 @@
     </div>
 
     <!-- 🌾 World Farm Modal (Storybook Watercolor Isometric Farm: Clear -> Grow -> Cook -> Share) -->
-    <div id="modal-world-farm" class="hidden fixed inset-0 z-[45] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-3">
+    <div id="f25-volley-miss-modal" class="hidden">
+  <div class="f25-vol-miss-card" role="dialog" aria-modal="true" aria-label="もんだいのかいせつ">
+    <div id="f25-vol-miss-badge" class="f25-vol-miss-badge">💡 まちがえちゃった！</div>
+    <div id="f25-vol-miss-q" class="f25-vol-miss-q"></div>
+    <div id="f25-vol-miss-tip" class="f25-vol-miss-tip"></div>
+    <div class="f25-vol-miss-ans-row">
+      <div class="f25-vol-miss-ans-box">
+        <span class="f25-vol-miss-ans-lbl">✅ せいかい</span>
+        <span id="f25-vol-miss-ans" class="f25-vol-miss-ans"></span>
+      </div>
+      <button id="f25-vol-miss-speak" type="button" class="f25-vol-miss-speak">🔊 きく</button>
+    </div>
+    <button id="f25-vol-miss-next" type="button" class="f25-vol-next-btn">✅ わかった！つぎへ ▶</button>
+  </div>
+</div>
+<div id="modal-world-farm" class="hidden fixed inset-0 z-[45] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-3">
       <div class="w-full max-w-md md:max-w-5xl h-[94dvh] max-h-[94dvh] flex flex-col rounded-[26px] overflow-hidden bg-[#FDF8EC] border-[3px] border-[#B68952] shadow-[0_20px_50px_rgba(45,28,12,0.45)] pop-in">
         <!-- Carved Wooden Storybook Header -->
         <div class="f25-farm-header px-3 py-2.5 bg-gradient-to-b from-[#8A5A35] via-[#754929] to-[#5E381E] text-[#FFF9EC] flex items-center justify-between gap-2 shrink-0 border-b-2 border-[#472812] shadow-[inset_0_1px_0_rgba(255,244,218,0.28)]">
@@ -5633,21 +5667,6 @@
                     <div id="f25-vol-cutin-txt" class="f25-vol-cutin-txt">⚡ ひっさつスパイク!!</div>
                   </div>
                   <div id="f25-volley-callout"></div>
-                  <div id="f25-volley-miss-modal" class="hidden">
-                    <div class="f25-vol-miss-card" role="dialog" aria-modal="true" aria-label="もんだいのかいせつ">
-                      <div id="f25-vol-miss-badge" class="f25-vol-miss-badge">💡 まちがえちゃった！</div>
-                      <div id="f25-vol-miss-q" class="f25-vol-miss-q"></div>
-                      <div id="f25-vol-miss-tip" class="f25-vol-miss-tip"></div>
-                      <div class="f25-vol-miss-ans-row">
-                        <div class="f25-vol-miss-ans-box">
-                          <span class="f25-vol-miss-ans-lbl">✅ せいかい</span>
-                          <span id="f25-vol-miss-ans" class="f25-vol-miss-ans"></span>
-                        </div>
-                        <button id="f25-vol-miss-speak" type="button" class="f25-vol-miss-speak">🔊 きく</button>
-                      </div>
-                      <button id="f25-vol-miss-next" type="button" class="f25-vol-next-btn" style="padding:7px 22px;font-size:13.5px;">✅ わかった！つぎへ ▶</button>
-                    </div>
-                  </div>
                   <div id="f25-volley-result" class="hidden">
                     <div class="f25-vol-card" role="dialog" aria-modal="true" aria-label="試合けっか">
                       <div id="f25-vol-res-title" class="f25-vol-title">🏆 YOU WIN!!</div>
@@ -6928,6 +6947,20 @@
   </div>
 
   <script>
+    // v167: Safe iPad Safari polyfill for CanvasRenderingContext2D.prototype.roundRect
+    if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, radii) {
+        const r0 = Array.isArray(radii) ? (radii[0] || 0) : (radii || 0);
+        const r = Math.max(0, Math.min(r0, Math.abs(w) / 2, Math.abs(h) / 2));
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y, x + w, y + h, r);
+        this.arcTo(x + w, y + h, x, y + h, r);
+        this.arcTo(x, y + h, x, y, r);
+        this.arcTo(x, y, x + w, y, r);
+        this.closePath();
+        return this;
+      };
+    }
     (function () {
       if (typeof CanvasRenderingContext2D !== 'undefined' && !CanvasRenderingContext2D.prototype.roundRect) {
         CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
@@ -18096,14 +18129,24 @@
 
       function closeTournamentModal() {
         stopTournamentTimers();
+        if (typeof stopActiveSlingshot === 'function') stopActiveSlingshot();
         if (typeof clearArenaFxCanvas === 'function') clearArenaFxCanvas();
         if ($('arena-speedlines')) $('arena-speedlines').classList.add('hidden');
         if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
         if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
         if ($('tourn-card-stage-bg')) $('tourn-card-stage-bg').classList.remove('finisher-zoom');
+        if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
+        if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
+        if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
+        if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
+        if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
+        if ($('arena-flash')) $('arena-flash').classList.add('hidden');
         syncTournamentStageBackdrop('none');
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-        if ($('modal-tournament')) $('modal-tournament').classList.add('hidden');
+        if ($('modal-tournament')) {
+          $('modal-tournament').classList.remove('arena-cinema-mode');
+          $('modal-tournament').classList.add('hidden');
+        }
         tournState = null;
       }
 
@@ -18136,6 +18179,7 @@
       }
 
       function showTournamentPhase(phaseId) {
+        if (phaseId !== 'tourn-phase-arena' && typeof stopActiveSlingshot === 'function') stopActiveSlingshot();
         ['tourn-phase-setup', 'tourn-phase-bracket', 'tourn-phase-predict', 'tourn-phase-arena', 'tourn-phase-result', 'tourn-phase-champion'].forEach((id) => {
           if ($(id)) $(id).classList.toggle('hidden', id !== phaseId);
         });
@@ -19002,7 +19046,6 @@
         let rafId = 0;
         let finished = false;
         let startMs = performance.now();
-        const AUTO_FIRE_MS = 5800;
         let lastTickSfxMs = 0;
 
         // Ambient converging light particles pulled into the core
@@ -19049,8 +19092,24 @@
           return { x: ev.clientX - r.left, y: ev.clientY - r.top };
         };
 
+        const isInsideBtn = (id, cx, cy) => {
+          const el = $(id);
+          if (!el || el.classList.contains('hidden')) return false;
+          const r = el.getBoundingClientRect();
+          return r.width > 0 && cx >= r.left - 6 && cx <= r.right + 6 && cy >= r.top - 6 && cy <= r.bottom + 6;
+        };
         const onDown = (ev) => {
           if (finished) return;
+          if (isInsideBtn('btn-arena-cinema-close', ev.clientX, ev.clientY)) {
+            ev.preventDefault();
+            closeTournamentModal();
+            return;
+          }
+          if (isInsideBtn('btn-arena-skip', ev.clientX, ev.clientY)) {
+            ev.preventDefault();
+            if (tournState && typeof tournState.skipCurrentAct === 'function') tournState.skipCurrentAct();
+            return;
+          }
           ev.preventDefault();
           const p = getLocalPos(ev);
           dragging = true;
@@ -19090,8 +19149,9 @@
         };
 
         const onUp = (ev) => {
-          if (!dragging || finished) return;
+          if (!dragging || finished || (activePointerId !== null && ev.pointerId !== activePointerId)) return;
           dragging = false;
+          activePointerId = null;
           fireNow(power < 0.2 ? 0.65 : power);
         };
 
@@ -19201,10 +19261,7 @@
           if (finished) return;
           const elapsed = now - startMs;
           const t = elapsed / 1000;
-          if (!dragging && elapsed >= AUTO_FIRE_MS) {
-            fireNow(0.85);
-            return;
-          }
+          // v165: Wait patiently until player pulls & releases (never auto-fire prematurely!)
 
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, w, h);
@@ -19288,19 +19345,12 @@
               ctx.fill();
             }
           } else {
-            // Idle pulsing grab ring + countdown arc + animated pull-back cue!
-            const remain = Math.max(0, 1 - elapsed / AUTO_FIRE_MS);
+            // v165: Crisp pulsing grab ring (no stressful countdown timer!)
             const pulseR = 34 + Math.sin(t * 7) * 5;
-            ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+            ctx.strokeStyle = theme.glow;
             ctx.lineWidth = 4;
             ctx.beginPath();
             ctx.arc(anchorX, anchorY, pulseR + 10, 0, Math.PI * 2);
-            ctx.stroke();
-
-            ctx.strokeStyle = theme.glow;
-            ctx.lineWidth = 4.5;
-            ctx.beginPath();
-            ctx.arc(anchorX, anchorY, pulseR + 10, -Math.PI / 2, -Math.PI / 2 + remain * Math.PI * 2);
             ctx.stroke();
 
             // Subtle animated pull-back chevron pointing away from opponent
@@ -20566,16 +20616,16 @@
             $('arena-hptext-b').textContent = `${st.hpB}/${st.maxHpB}`;
             $('arena-status-a').textContent = st.poisonA ? '☠️ どく' : '';
             $('arena-status-b').textContent = st.poisonB ? '☠️ どく' : '';
-            // v163: Update Special Gauges & Low-HP Pinch Vignette
-            if (isSpec) {
+            // v169: Cap normal-act SP charge at 88% so ⚡MAX! only lights up when a special/KO actually fires
+            if (isSpec || isKoStep) {
               if (st.attacker === 'A') spGaugeA = 0;
               else if (st.attacker === 'B') spGaugeB = 0;
             } else {
-              if (st.attacker === 'A') spGaugeA = Math.min(100, spGaugeA + 42);
-              else if (st.attacker === 'B') spGaugeB = Math.min(100, spGaugeB + 42);
+              if (st.attacker === 'A') spGaugeA = Math.min(88, spGaugeA + 32);
+              else if (st.attacker === 'B') spGaugeB = Math.min(88, spGaugeB + 32);
             }
-            if (st.dmgSide === 'A') spGaugeA = Math.min(100, spGaugeA + 34);
-            else if (st.dmgSide === 'B') spGaugeB = Math.min(100, spGaugeB + 34);
+            if (st.dmgSide === 'A') spGaugeA = Math.min(88, spGaugeA + 26);
+            else if (st.dmgSide === 'B') spGaugeB = Math.min(88, spGaugeB + 26);
             syncSpBars();
             const isPinch = !isKoStep && ((pctA > 0 && pctA <= 30) || (pctB > 0 && pctB <= 30));
             if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.toggle('hidden', !isPinch);
@@ -20590,7 +20640,7 @@
             st.sfx !== 'comical_out'
           );
 
-          const executeAttackSequence = () => {
+          const executeAttackSequence = (instantFromSlingshot = false) => {
             if (!tournState || myActToken !== tournActToken) return;
             const attCard = st.attacker === 'A' ? cardA : cardB;
             const defCard = st.attacker === 'A' ? cardB : cardA;
@@ -20598,7 +20648,7 @@
               ? (isSpec ? 'state-windup-special-r' : 'state-windup-r')
               : (isSpec ? 'state-windup-special-l' : 'state-windup-l');
             const impactCls = st.attacker === 'A' ? 'state-impact-r' : 'state-impact-l';
-            const windupMs = isSpec ? 380 : 250;
+            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 380 : 250);
             const hitstopMs = (isSpec || isKoStep) ? 160 : 95;
 
             // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + TV Skill Telop + Pre-Impact Special Cut-In!
@@ -20616,7 +20666,7 @@
             const telopWrap = $('arena-skill-telop');
             const telopInner = $('arena-skill-telop-inner');
             const telopTxt = $('arena-skill-telop-text');
-            if (telopWrap && telopInner && telopTxt && attFighter) {
+            if (!instantFromSlingshot && telopWrap && telopInner && telopTxt && attFighter) {
               const elemVerbMap = {
                 fire: '🔥 炎の猛攻！', water: '🌊 激流アタック！', wind: '🌪️ 暴風ラッシュ！',
                 ice: '❄️ 氷結ストライク！', earth: '🪨 大地の一撃！', poison: '☠️ 猛毒ファング！',
@@ -20645,10 +20695,12 @@
                 scheduleTournTimer(() => shEl.classList.add('hidden'), 560);
               }
             }
-            attCard.classList.add(windupCls);
-            spawnWindupCharge(st.attacker, elemStyle, isSpec);
-            playBattleSfx(isSpec ? 'windup_special' : 'windup');
-            if (cutinEl && cutinInner && isSpec && attFighter) {
+            if (!instantFromSlingshot) {
+              attCard.classList.add(windupCls);
+              spawnWindupCharge(st.attacker, elemStyle, isSpec);
+              playBattleSfx(isSpec ? 'windup_special' : 'windup');
+            }
+            if (!instantFromSlingshot && cutinEl && cutinInner && isSpec && attFighter) {
               $('arena-cutin-img').src = attFighter.winImg || attFighter.img;
               $('arena-cutin-title').textContent = `${attFighter.name.replace(/（.*）/, '')}・${attFighter.skill || '必殺技'}！`;
               cutinEl.classList.remove('hidden');
@@ -20713,7 +20765,7 @@
             syncSpBars();
             runSpecialSlingshotPrompt(st.attacker, elemStyle, attFighter ? attFighter.skill : '必殺技', () => {
               if (advanced || !tournState || myActToken !== tournActToken) return;
-              executeAttackSequence();
+              executeAttackSequence(true);
               startAnnouncerAndFallback();
             });
           } else if (st.attacker === 'A' || st.attacker === 'B') {
@@ -37101,6 +37153,7 @@
         try { if (typeof syncDetectiveQuest25D === 'function') syncDetectiveQuest25D(); } catch (e) { console.warn('[Farm25D] syncDetective:', e); }
         try { if (typeof syncLivestock25D === 'function') syncLivestock25D(); } catch (e) { console.warn('[Farm25D] syncLivestock:', e); }
         try { syncAudioMuteFromState(); } catch (e) { console.warn('[Farm25D] syncAudio:', e); }
+        try { if (typeof window.__syncSlideBestFlag === 'function') window.__syncSlideBestFlag(fs.slideBestDist || 0); } catch (_) {}
         try { updateBagUI(); } catch (e) { console.warn('[Farm25D] updateBag:', e); }
       }
 
@@ -40522,7 +40575,7 @@
       function formatVolleyMissQuestionHTML(qStr) {
         const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const safe = esc(qStr);
-        const reKw = /^(What time|What color|What day|What sport|What season|What subject|What a|What|Where|When|Whose|Who|Which|Why|How many|How much|How old|How long|How often|How|Did|Does|Do|Was|Were|Can|Will|Are|Is|May I|Shall we|Would you like|Here you are|Here is|Nice to meet|See you|Have a nice)/i;
+        const reKw = /^(What time|What color|What day|What sport|What season|What subject|What a|What|Where|When|Whose|Who|Which|Why|How many|How much|How old|How long|How often|How|Did|Does|Do|Was|Were|Can|Will|Are|Is|May I|Shall we|Would you like|Here you are|Here is|Nice to meet|See you|Have a nice)\b/i;
         return safe.replace(reKw, '<mark class="f25-vol-kw">$1</mark>');
       }
 
@@ -41803,7 +41856,7 @@
         rally: 0,
         maxRally: 0,
         touchChain: 0,
-        stats: { aces: 0, floaters: 0, netIns: 0, backAttacks: 0, lineIns: 0, feints: 0, pancakes: 0, blockOuts: 0, suikomis: 0, outCovers: 0, liberoSaves: 0, setterTwos: 0, specials: 0 },
+        stats: { aces: 0, floaters: 0, netIns: 0, backAttacks: 0, lineIns: 0, feints: 0, pancakes: 0, blocks: 0, oneTouches: 0, directSpikes: 0, joustWins: 0, blockOuts: 0, suikomis: 0, outCovers: 0, liberoSaves: 0, setterTwos: 0, specials: 0 },
         specialGauge: 0,
         liberoSaveUsed: false,
         replayBonusUsed: false,
@@ -41966,6 +42019,7 @@
 
       function stopVolleyInFlight() {
         clearVolleyTimers();
+        hideVolleySpecialCutin();
         volleyGame.ball.onArrive = null;
         volleyGame.ball.t = 1;
         volleyGame.hitStopT = 0;
@@ -42259,7 +42313,7 @@
         volleyGame.replayBonusUsed = false;
         const diff = VOLLEY_DIFFS[volleyGame.diffId] || VOLLEY_DIFFS.normal;
         let posBonusMs = 0;
-        if (volleyGame.partnerId === 'panda' && mode === 'spike') posBonusMs = 600;
+        if (volleyGame.partnerId === 'panda' && (mode === 'spike' || mode === 'direct')) posBonusMs = 600;
         if (volleyGame.partnerId === 'elephant' && (mode === 'receive' || mode === 'follow')) posBonusMs = 800;
         volleyGame.qDurMs = Math.round(diff.timeSec * 1000 * timeScale) + posBonusMs;
         volleyGame.qStartMs = performance.now() + 800; // v129: 0.8s listening lock & grace against blind tapping!
@@ -42268,9 +42322,12 @@
         if (mode === 'receive' || mode === 'follow') {
           volleyGame.ball.y = 2.65;
           volleyGame.qDropStartY = 2.65;
-        } else if (mode === 'spike') {
+        } else if (mode === 'spike' || mode === 'direct') {
           volleyGame.ball.y = 3.25;
           volleyGame.qDropStartY = 3.25;
+        } else if (mode === 'joust') {
+          volleyGame.ball.y = 2.95;
+          volleyGame.qDropStartY = 2.95;
         } else {
           volleyGame.qDropStartY = volleyGame.ball.y;
         }
@@ -42279,6 +42336,8 @@
           serve:   { txt: 'YOUR SERVE', cls: '' },
           receive: { txt: 'RECEIVE!',   cls: 'receive' },
           spike:   { txt: volleyGame.nextSpikeBackAttack ? '🚀 BACK ATTACK!' : 'SPIKE CHANCE!', cls: 'spike' },
+          direct:  { txt: '⚡ DIRECT SPIKE!', cls: 'spike' },
+          joust:   { txt: '💥 空中戦・押し合い!', cls: 'follow' },
           follow:  { txt: '🧱 FOLLOW!', cls: 'follow' }
         };
         const tm = tagMap[mode] || tagMap.serve;
@@ -42318,9 +42377,54 @@
         speakVolleyLine(q.q);
       }
 
+      let _volleyMissUnlockTimer = null;
+      let _volleyMissSpeakTimer = null;
       function hideVolleyMissModal() {
+        if (_volleyMissUnlockTimer) { clearTimeout(_volleyMissUnlockTimer); _volleyMissUnlockTimer = null; }
+        if (_volleyMissSpeakTimer) { clearTimeout(_volleyMissSpeakTimer); _volleyMissSpeakTimer = null; }
         const mm = $('f25-volley-miss-modal');
         if (mm) mm.classList.add('hidden');
+      }
+      function showVolleyMissModal({ qObj, badgeText, fallbackTip, nextText, onNext, guardFn }) {
+        hideVolleyMissModal();
+        const mm = $('f25-volley-miss-modal');
+        const mBadge = $('f25-vol-miss-badge');
+        const mQ = $('f25-vol-miss-q');
+        const mTip = $('f25-vol-miss-tip');
+        const mAns = $('f25-vol-miss-ans');
+        const mSpeak = $('f25-vol-miss-speak');
+        const mNext = $('f25-vol-miss-next');
+        if (mBadge) mBadge.textContent = badgeText || '💡 まちがえちゃった！';
+        if (mQ) mQ.innerHTML = qObj ? formatVolleyMissQuestionHTML(qObj.q) : '';
+        if (mTip) mTip.textContent = qObj ? `📌 ${getVolleyMissTip(qObj)}` : (fallbackTip || '');
+        if (mAns) mAns.textContent = qObj ? qObj.a : '';
+        if (mSpeak) {
+          mSpeak.onclick = () => {
+            if (qObj) speakVolleyLine(`${qObj.q} ... ${qObj.a}`);
+          };
+        }
+        if (mNext) {
+          mNext.textContent = nextText || '✅ わかった！つぎへ ▶';
+          mNext.disabled = true;
+          mNext.onclick = () => {
+            if (typeof guardFn === 'function' && !guardFn()) return;
+            hideVolleyMissModal();
+            if (typeof onNext === 'function') onNext();
+          };
+        }
+        if (mm) mm.classList.remove('hidden');
+        if (qObj) {
+          _volleyMissSpeakTimer = setTimeout(() => {
+            _volleyMissSpeakTimer = null;
+            if (typeof guardFn === 'function' && !guardFn()) return;
+            speakVolleyLine(qObj.a);
+          }, 340);
+        }
+        _volleyMissUnlockTimer = setTimeout(() => {
+          _volleyMissUnlockTimer = null;
+          if (typeof guardFn === 'function' && !guardFn()) return;
+          if (mNext) mNext.disabled = false;
+        }, 700);
       }
       function hideVolleySpecialCutin() {
         if (volleyGame.cutinTimer) { clearTimeout(volleyGame.cutinTimer); volleyGame.cutinTimer = null; }
@@ -42333,19 +42437,37 @@
         elephant: './assets/images/volley_cutin_elephant.webp',
         tiger:    './assets/images/volley_cutin_tiger.webp'
       };
-      function showVolleySpecialCutin(titleTxt, actorKey = 'boy') {
+      const _volleyCutinPreloaded = {};
+      function preloadVolleyCutinImages() {
+        const allMap = {
+          ...VOLLEY_CUTIN_MAP,
+          res_win: './assets/images/volley_win.webp',
+          res_lose: './assets/images/volley_lose.webp'
+        };
+        Object.keys(allMap).forEach((k) => {
+          if (_volleyCutinPreloaded[k]) return;
+          const im = new Image();
+          im.decoding = 'async';
+          im.src = allMap[k];
+          _volleyCutinPreloaded[k] = im;
+        });
+      }
+      function showVolleySpecialCutin(titleTxt, actorKey = 'boy', force = false) {
         const ci = $('f25-volley-cutin');
         const cimg = $('f25-vol-cutin-img');
         const ct = $('f25-vol-cutin-txt');
         if (!ci) return;
+        preloadVolleyCutinImages();
         const nowMs = performance.now();
-        if (volleyGame.cutinTimer || (nowMs - (volleyGame.lastCutinMs || 0)) < 2600) return;
+        if (!force && (volleyGame.cutinTimer || (nowMs - (volleyGame.lastCutinMs || 0)) < 2600)) return;
         volleyGame.lastCutinMs = nowMs;
         const key = VOLLEY_CUTIN_MAP[actorKey] ? actorKey : 'boy';
-        if (cimg) cimg.src = VOLLEY_CUTIN_MAP[key];
+        if (cimg && cimg.getAttribute('src') !== VOLLEY_CUTIN_MAP[key]) {
+          cimg.src = VOLLEY_CUTIN_MAP[key];
+        }
         if (ct) ct.textContent = titleTxt || '⚡ ひっさつスパイク!!';
-        if (volleyGame.cutinTimer) clearTimeout(volleyGame.cutinTimer);
-        ci.classList.remove('exit', 'theme-boy', 'theme-panda', 'theme-elephant', 'theme-tiger');
+        if (volleyGame.cutinTimer) { clearTimeout(volleyGame.cutinTimer); volleyGame.cutinTimer = null; }
+        ci.classList.remove('show', 'exit', 'theme-boy', 'theme-panda', 'theme-elephant', 'theme-tiger');
         ci.classList.add('theme-' + key);
         void ci.offsetWidth;
         ci.classList.add('show');
@@ -42355,10 +42477,11 @@
           volleyGame.cutinTimer = setTimeout(() => {
             ci.classList.remove('exit');
             volleyGame.cutinTimer = null;
-          }, 220);
-        }, 720);
+          }, 240);
+        }, 1050);
       }
       function startVolleyPoint() {
+        preloadVolleyCutinImages();
         hideVolleyMissModal();
         hideVolleySpecialCutin();
         volleyGame.lastCutinMs = 0;
@@ -42423,6 +42546,18 @@
             cpu1.tx = 4.6; cpu1.tz = -1.6; // Sprint back onto court after serving!
             playVolleySfx(isCpuFloater ? 'hit' : 'spike');
             if (isCpuFloater) showVolleyCallout('🌊 FLOATER SERVE!', 'あいての変化球サーブ！', 850);
+            const cpuServeOut = Math.random() < 0.06;
+            if (cpuServeOut) {
+              const outX = -VOLLEY_HALF_W - 0.48;
+              const outZ = (Math.random() - 0.5) * 4.8;
+              launchVolleyBall(outX, 0.36, outZ, isCpuFloater ? 4.5 : 4.0, isCpuFloater ? 0.96 : 0.82, !isCpuFloater, () => {
+                spawnVolleyBurst(outX, 0.15, outZ, 0xfef08a, 14, 0.11);
+                triggerVolleyImpactRing(outX, outZ, 0x34d399);
+                triggerVolleyLineFlash(outX, outZ, true, 1.5);
+                awardVolleyPoint('you', '🍀 相手サーブアウト!!', 'ラッキー！相手のサーブミスで得点！');
+              }, true, isCpuFloater ? 'floater' : 'power', true);
+              return;
+            }
             const tx = -2.2 - Math.random() * 4.2;
             const tz = (Math.random() - 0.5) * 5.8;
             shiftYouReceiveFormation(tx, tz);
@@ -42474,48 +42609,24 @@
         const isMatchEnd = (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS);
         const nextDelay = isMatchEnd ? 1850 : 1950;
         if (isQuizMiss) {
-          // v148: Big Center Miss Explanation Modal over 3D court with highlighted keyword, audio replay, and 700ms anti-mash lock
-          const mm = $('f25-volley-miss-modal');
-          const mBadge = $('f25-vol-miss-badge');
-          const mQ = $('f25-vol-miss-q');
-          const mTip = $('f25-vol-miss-tip');
-          const mAns = $('f25-vol-miss-ans');
-          const mSpeak = $('f25-vol-miss-speak');
-          const mNext = $('f25-vol-miss-next');
+          // v166: Full-screen big center miss explanation modal (iPad + Phone)
           const curQ = volleyGame.curQ;
           const isTimeout = String(sub || '').includes('じかんぎれ');
-          if (mBadge) mBadge.textContent = isTimeout ? '⏰ じかんぎれ！' : '💡 まちがえちゃった！';
-          if (mQ) mQ.innerHTML = curQ ? formatVolleyMissQuestionHTML(curQ.q) : '';
-          if (mTip) mTip.textContent = curQ ? `📌 ${getVolleyMissTip(curQ)}` : (sub || '');
-          if (mAns) mAns.textContent = curQ ? curQ.a : '';
-          if (mSpeak) {
-            mSpeak.onclick = () => {
-              if (curQ) speakVolleyLine(`${curQ.q} ... ${curQ.a}`);
-            };
-          }
-          if (mNext) {
-            mNext.textContent = isMatchEnd ? '✅ わかった！けっかへ ▶' : '✅ わかった！つぎへ ▶';
-            mNext.disabled = true;
-            mNext.onclick = () => {
-              if (volleyGame.phase !== 'point') return;
-              hideVolleyMissModal();
+          showVolleyMissModal({
+            qObj: curQ,
+            badgeText: isTimeout ? '⏰ じかんぎれ！' : '💡 まちがえちゃった！',
+            fallbackTip: sub || '',
+            nextText: isMatchEnd ? '✅ わかった！けっかへ ▶' : '✅ わかった！つぎへ ▶',
+            guardFn: () => volleyGame.phase === 'point',
+            onNext: () => {
               if (isMatchEnd) showVolleyResult();
               else startVolleyPoint();
-            };
-          }
-          if (mm) mm.classList.remove('hidden');
+            }
+          });
           if (volHintEl) {
             volHintEl.classList.remove('is-miss');
             volHintEl.textContent = '📖 かいせつを読んで「わかった！」をおそう';
           }
-          if (curQ) {
-            addVolleyTimer(() => {
-              if (volleyGame.phase === 'point') speakVolleyLine(curQ.a);
-            }, 340);
-          }
-          addVolleyTimer(() => {
-            if (volleyGame.phase === 'point' && mNext) mNext.disabled = false;
-          }, 700);
         } else if (isMatchEnd) {
           addVolleyTimer(() => showVolleyResult(), nextDelay);
         } else {
@@ -42528,8 +42639,8 @@
         const { you, partner, cpu1, cpu2 } = volleyGame.actors;
         const isSpecialShot = (shotType === 'SPECIAL' && !!specialOpt);
         const extraMiss = isSpecialShot
-          ? 0.56
-          : ((shotType === 'ACE' || shotType === 'BACK_ATTACK' || shotType === 'STRAIGHT' || shotType === 'INNER_CROSS')
+          ? 0.44
+          : ((shotType === 'ACE' || shotType === 'BACK_ATTACK' || shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'DIRECT')
             ? 0.25
             : (shotType === 'FEINT' || shotType === 'FLOATER' ? 0.16 : 0.0));
         const tigerPowerBonus = (volleyGame.partnerId === 'tiger' && incomingPower) ? 0.12 : 0.0;
@@ -42572,28 +42683,54 @@
           lx = 4.0 + Math.random() * 2.4;
           lz = (Math.random() - 0.5) * 5.4;
           peakY = 4.25; dur = 0.90; curve = 'floater';
+        } else if (shotType === 'DIRECT') {
+          lx = 2.6 + Math.random() * 2.1;
+          lz = (Math.random() - 0.5) * 4.8;
+          peakY = 2.85; dur = 0.40; curve = 'power';
         } else if (shotType === 'ACE') {
           lx = 5.8 + Math.random() * 1.1;
           lz = (Math.random() < 0.5 ? -1 : 1) * (2.6 + Math.random() * 0.9);
           peakY = 3.25; dur = 0.58; curve = 'power';
         } else if (isSpecialShot) {
           const sc = specialOpt.course || 'INNER_CROSS';
+          const isOneTouched = Boolean(tacticalOpt && tacticalOpt.oneTouched);
+          const isOneTouchWide = Boolean(tacticalOpt && tacticalOpt.oneTouchWide);
           if (sc === 'FEINT') {
             lx = 1.7 + Math.random() * 1.1;
             lz = forcedBlocker ? (forcedBlocker.tz * 0.65) : ((Math.random() - 0.5) * 3.8);
+            peakY = 4.35;
+            dur = 0.76;
+            curve = 'feint';
           } else if (sc === 'STRAIGHT') {
             lx = 6.0 + Math.random() * 0.9;
-            lz = (Math.random() < 0.5 ? -1 : 1) * (VOLLEY_HALF_D - 0.22);
+            lz = (tacticalOpt && typeof tacticalOpt.fixedZ === 'number')
+              ? (tacticalOpt.fixedZ >= 0 ? (VOLLEY_HALF_D - 0.24) : -(VOLLEY_HALF_D - 0.24))
+              : ((Math.random() < 0.5 ? -1 : 1) * (VOLLEY_HALF_D - 0.22));
+            peakY = isOneTouched ? 4.45 : (specialOpt.peakY || 2.85);
+            dur = isOneTouched ? 0.78 : (specialOpt.dur || 0.42);
+            curve = isOneTouched ? 'normal' : 'rainbow';
           } else if (sc === 'BACK_ATTACK') {
             lx = 5.5 + Math.random() * 1.2;
             lz = (Math.random() - 0.5) * 5.2;
+            peakY = isOneTouched ? 4.45 : (specialOpt.peakY || 2.85);
+            dur = isOneTouched ? 0.78 : (specialOpt.dur || 0.42);
+            curve = isOneTouched ? 'normal' : 'rainbow';
           } else {
             lx = 3.2 + Math.random() * 1.8;
-            lz = (forcedBlocker && forcedBlocker.tz > 0 ? -1 : 1) * (VOLLEY_HALF_D - 0.28);
+            lz = (tacticalOpt && typeof tacticalOpt.fixedZ === 'number')
+              ? (tacticalOpt.fixedZ >= 0 ? (VOLLEY_HALF_D - 0.28) : -(VOLLEY_HALF_D - 0.28))
+              : ((forcedBlocker && forcedBlocker.tz > 0 ? -1 : 1) * (VOLLEY_HALF_D - 0.28));
+            peakY = isOneTouched ? 4.45 : (specialOpt.peakY || 2.85);
+            dur = isOneTouched ? 0.78 : (specialOpt.dur || 0.42);
+            curve = isOneTouched ? 'normal' : 'rainbow';
           }
-          peakY = specialOpt.peakY || 2.85;
-          dur = specialOpt.dur || 0.42;
-          curve = 'rainbow';
+          if (isOneTouchWide) {
+            const wSign = (lz >= 0) ? 1 : -1;
+            lx = 4.6 + Math.random() * 1.4;
+            lz = wSign * (VOLLEY_HALF_D + 1.05);
+            peakY = 5.15;
+            dur = 0.94;
+          }
         }
         if (customCurve === 'rainbow') curve = 'rainbow';
         if (tacticalOpt && tacticalOpt.speedMult && tacticalOpt.speedMult > 1.0) {
@@ -42608,7 +42745,7 @@
 
         const isCloseLineShot = !isSpecialShot && (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
         // v106: Aggressive line shots can genuinely sail just OUT (real volleyball drama — not guaranteed point!)
-        const isLineOut = isCloseLineShot && (Math.random() < 0.24);
+        const isLineOut = isCloseLineShot && (Math.random() < 0.09);
         if (isLineOut) {
           if (Math.abs(lz) >= VOLLEY_HALF_D - 0.65) {
             lz = (lz >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 0.34);
@@ -42654,6 +42791,13 @@
             const finishPoint = () => {
               if (isLineOut) {
                 awardVolleyPoint('cpu', '❌ LINE OUT!!', 'おしい！白線のわずかに外だった！');
+              } else if (isSpecialShot && tacticalOpt && tacticalOpt.oneTouchWide) {
+                volleyGame.stats.specials++;
+                volleyGame.stats.blockOuts++;
+                volleyGame.shakeT = 1.1;
+                spawnVolleyStarBurst(lx, 0.75, lz, [0xfef08a, 0x38bdf8, 0xffffff], 24, 0.18);
+                triggerVolleyImpactRing(lx, lz, 0xf97316);
+                awardVolleyPoint('you', '🖐️ BLOCK OUT!!', '必殺の威力でブロックを弾いて場外へ！');
               } else if (isSpecialShot) {
                 volleyGame.stats.specials++;
                 volleyGame.shakeT = 1.3;
@@ -42666,6 +42810,8 @@
               } else if (shotType === 'FLOATER') {
                 volleyGame.stats.floaters++;
                 awardVolleyPoint('you', '🌊 FLOATER ACE!!', '変化球にタイミングが合わない！');
+              } else if (shotType === 'DIRECT') {
+                awardVolleyPoint('you', '⚡ DIRECT SPIKE!!', 'チャンスボールを空中で一撃フィニッシュ！');
               } else if (shotType === 'BACK_ATTACK') {
                 volleyGame.stats.backAttacks++;
                 awardVolleyPoint('you', '🚀 BACK ATTACK!!', '3mライン後ろから豪快に決めた！');
@@ -42706,8 +42852,13 @@
                       ? '🪶 決まった！フェイント成功！'
                       : (shotType === 'BACK_ATTACK'
                         ? '🚀 決まった！バックアタック！'
-                        : (isSpecialShot ? '🌈 決まった！必殺スパイク！' : '💥 決まった！ナイススパイク！')))));
-              showVolleyCallout(_landCourseTitle, isLineOut ? 'ラインの外に着弾…！' : 'あいてコートに着弾！', 900);
+                        : (shotType === 'DIRECT'
+                          ? '⚡ 決まった！ダイレクト一撃！'
+                          : (isSpecialShot && tacticalOpt && tacticalOpt.oneTouchWide
+                            ? '🖐️ BLOCK OUT!!'
+                            : (isSpecialShot ? '🌈 決まった！必殺スパイク！' : '💥 決まった！ナイススパイク！')))))));
+              const _isSpBlkOut = Boolean(isSpecialShot && tacticalOpt && tacticalOpt.oneTouchWide);
+              showVolleyCallout(_landCourseTitle, isLineOut ? 'ラインの外に着弾…！' : (_isSpBlkOut ? 'ワンタッチで場外に着弾！' : 'あいてコートに着弾！'), 900);
               triggerVolleyCamShot({
                 dur: 1.05,
                 camX: -2.4,
@@ -42735,7 +42886,52 @@
           triggerVolleyDig(defender);
           triggerVolleyCamShot({ dur: 0.95, camX: -2.4, camY: 5.15, camZ: lz * 0.15, lookX: lx, lookY: 1.45, lookZ: lz * 0.55, trackBall: 0.22, fovZoom: -3, pov: true, noFadeIn: true });
           spawnVolleyBurst(lx, 0.25, lz, 0xfef3c7, 12, 0.10);
-          showVolleyCallout('☝️ ひろわれた！', 'あいてがレシーブ！ラリーつづくぞ！', 950);
+          const cpuWasOut = Math.abs(lz) > VOLLEY_HALF_D + 0.1 || lx > VOLLEY_HALF_W + 0.1;
+          if (cpuWasOut) {
+            defender.diveT = 0.95; defender.diveDir = -1;
+            defender.sandTrailT = 0.55;
+            showVolleyCallout('🏃 場外スーパーレシーブ!!', 'あいてがコート外まで走って拾った！', 1100);
+          } else {
+            showVolleyCallout('☝️ ひろわれた！', 'あいてがレシーブ！ラリーつづくぞ！', 950);
+          }
+          // v174: Volley Mini-Drama — Over-dig Direct Spike OR Net-Top Joust!
+          const _digDramaRoll = Math.random();
+          const _directChance = incomingPower ? 0.10 : 0.08;
+          const _joustChance = 0.08;
+          if (_digDramaRoll < _directChance) {
+            const overZ = Math.max(-2.4, Math.min(2.4, -lz * 0.45));
+            you.tx = -1.45; you.tz = overZ;
+            volleyGame.activeSpikerKey = 'you';
+            showVolleyCallout('⚡ オーバー返球!!', 'ネットを越えてきた！ダイレクトのチャンス！', 1100);
+            triggerVolleyCamShot({ dur: 1.35, camX: -3.2, camY: 4.5, camZ: overZ * 0.25 + 6.4, lookX: -0.6, lookY: 2.6, lookZ: overZ, trackBall: 0.35 });
+            launchVolleyBall(-1.15, 3.25, overZ, 4.95, 0.72, false, () => {
+              volleyGame.rally++;
+              if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+              presentVolleyQuestion('direct', '⚡ ダイレクトチャンス！こたえて空中で即たたき込め！', 0.94);
+            }, true, 'feint');
+            return;
+          }
+          if (_digDramaRoll < _directChance + _joustChance) {
+            const joustZ = Math.max(-2.3, Math.min(2.3, -lz * 0.35));
+            you.tx = -0.82; you.tz = joustZ;
+            setter.tx = 0.82; setter.tz = joustZ;
+            volleyGame.joustZ = joustZ;
+            showVolleyCallout('💥 ネット真上へ!!', '両チームがネット際に飛び込んだ！', 1050);
+            launchVolleyBall(0.0, 2.95, joustZ, 4.45, 0.62, false, () => {
+              triggerVolleyJump(you, 'block', 2.05, 0.15, 0.88);
+              triggerVolleyJump(setter, 'block', 2.05, -0.15, 0.88);
+              triggerVolleyContactRing(0.0, 2.95, joustZ, 1.30);
+              playVolleySfx('block');
+              volleyGame.netRippleT = 1.4;
+              spawnVolleyStarBurst(0.0, 2.95, joustZ, [0xfef08a, 0x38bdf8, 0xf97316], 18, 0.15);
+              triggerVolleyCamShot({ dur: 1.85, camX: 0.0, camY: 3.9, camZ: joustZ + 6.8, lookX: 0.0, lookY: 2.55, lookZ: joustZ, trackBall: 0.15, fovZoom: -4 });
+              showVolleyCallout('💥 ネット際の押し合い!!', '空中で力くらべ！はやく答えて押し勝て！', 1200);
+              volleyGame.rally++;
+              if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+              presentVolleyQuestion('joust', '💥 ネット上で押し合い！はやく答えて押し勝て！', 0.90);
+            }, false, 'feint');
+            return;
+          }
           const setX = 2.0;
           const setZ = Math.max(-2.1, Math.min(2.1, -lz * 0.45));
           setter.tx = setX; setter.tz = setZ;
@@ -42778,18 +42974,88 @@
                 const ax = -2.2 - Math.random() * 4.4;
                 const az = (Math.random() - 0.5) * 6.0;
                 shiftYouReceiveFormation(ax, az);
-                // YOU-side front player leaps at the net to contest the block!
+                // YOU-side front player leaps at the net to contest the block! (v171: auto-probability Shutout / One-Touch)
                 const youBlocker = (Math.hypot(you.tx - ax, you.tz - az) <= Math.hypot(partner.tx - ax, partner.tz - az)) ? partner : you;
-                youBlocker.tx = -1.25; youBlocker.tz = Math.max(-2.6, Math.min(2.6, atkStartZ));
-                triggerVolleyJump(youBlocker, 'block', 1.85, 0, 0.66);
-                triggerVolleyCamShot({ dur: 1.15, camX: 0.4, camY: 4.2, camZ: 11.4, lookX: -0.8, lookY: 2.2, lookZ: atkStartZ * 0.4, trackBall: 0.40 });
+                const blockZ = Math.max(-2.6, Math.min(2.6, atkStartZ));
+                youBlocker.tx = -1.10; youBlocker.tz = blockZ;
                 const cpuStrong = isCpuTiger || Math.random() < (volleyGame.diffId === 'hard' ? 0.65 : 0.42);
                 const cpuCurve = isCpuTiger ? 'rainbow' : (cpuStrong ? 'power' : 'normal');
-                launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
-                  volleyGame.rally++;
-                  if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
-                  presentVolleyQuestion('receive', isCpuTiger ? '🐯 トラのキラキラ強打！こたえてレシーブだ！' : '🏐 あいてのアタック！こたえてレシーブだ！', cpuStrong ? 0.92 : 1.0);
-                }, true, cpuCurve);
+                const youBlockProb = (volleyGame.diffId === 'easy') ? 0.26 : (volleyGame.diffId === 'hard' ? 0.18 : 0.22);
+                const youBlockTriggered = Math.random() < youBlockProb;
+                if (youBlockTriggered) {
+                  triggerVolleyJump(youBlocker, 'block', 2.12, 0, 0.76);
+                  triggerVolleyCamShot({ dur: 1.45, camX: 2.8, camY: 4.55, camZ: blockZ * 0.20 + 6.8, lookX: -0.4, lookY: 2.25, lookZ: blockZ * 0.35, trackBall: 0.28, fovZoom: -2 });
+                  launchVolleyBall(-0.22, 2.85, blockZ, 3.25, 0.34, true, () => {
+                    youBlocker.recoilT = 1.0;
+                    triggerVolleyBlockWall(youBlocker, true);
+                    triggerVolleyContactRing(-0.22, 2.82, blockZ, 1.32);
+                    playVolleySfx('block');
+                    volleyGame.netRippleT = 1.25;
+                    const isShutout = Math.random() < 0.60;
+                    if (isShutout) {
+                      triggerVolleyJuice({ hitStop: 0.11, shake: 0.92, zoom: 0.88, flash: true, speedlines: true, goldLines: true, speedDur: 540 });
+                      spawnVolleyStarBurst(-0.22, 2.75, blockZ, [0xfef08a, 0x38bdf8, 0xffffff], 22, 0.17);
+                      showVolleyCallout('🧱 ドシャット!!', 'あいてのスパイクを完全ブロック！', 1100);
+                      triggerVolleySlowMo(0.75, 0.32, 0.78);
+                      const dropX = 1.65 + Math.random() * 1.45;
+                      const dropZ = Math.max(-2.7, Math.min(2.7, blockZ + (Math.random() - 0.5) * 1.2));
+                      launchVolleyBall(dropX, 0.35, dropZ, 2.95, 0.44, true, () => {
+                        spawnVolleyBurst(dropX, 0.15, dropZ, 0xfef08a, 18, 0.13);
+                        triggerVolleyImpactRing(dropX, dropZ, 0x38bdf8);
+                        playVolleySfx('spike');
+                        volleyGame.stats.blocks++;
+                        awardVolleyPoint('you', '🧱 BLOCK POINT!!', 'ドシャット！相手スパイクをシャットアウト！');
+                      }, true, 'power', true);
+                    } else {
+                      spawnVolleyStarBurst(-0.22, 2.75, blockZ, [0x38bdf8, 0xffffff, 0xfef08a], 14, 0.13);
+                      volleyGame.stats.oneTouches++;
+                      const otGoOut = Math.random() < 0.50;
+                      if (otGoOut) {
+                        const youCoverer = (youBlocker === you) ? partner : you;
+                        const sideSign = (blockZ >= 0) ? 1 : -1;
+                        const outX = -4.9 - Math.random() * 1.4;
+                        const outZ = sideSign * (VOLLEY_HALF_D + 1.15);
+                        youCoverer.tx = outX; youCoverer.tz = outZ;
+                        youCoverer.sandTrailT = 0.80;
+                        triggerVolleyCamShot({ dur: 1.55, camX: outX - 1.4, camY: 3.65, camZ: outZ + (sideSign * 3.8), lookX: outX + 1.0, lookY: 1.85, lookZ: outZ * 0.72, trackBall: 0.45 });
+                        showVolleyCallout('🖐️ ワンタッチで場外へ!!', 'コート外まで全力ダッシュで追いかけろ！', 1200);
+                        launchVolleyBall(outX, 2.65, outZ, 5.65, 1.02, false, () => {
+                          volleyGame.rally++;
+                          if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+                          presentVolleyQuestion('follow', '🏃 ワンタッチでコート外へ！こたえて奇跡の場外レシーブだ！', 1.15);
+                        }, true, 'feint');
+                      } else {
+                        showVolleyCallout('🖐️ ONE TOUCH!!', 'ブロックに当ててチャンスボール！', 1100);
+                        launchVolleyBall(ax, 2.65, az, 5.35, 0.92, false, () => {
+                          volleyGame.rally++;
+                          if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+                          presentVolleyQuestion('receive', '🖐️ ワンタッチ！チャンスボールを余裕でレシーブだ！', 1.25);
+                        }, true, 'feint');
+                      }
+                    }
+                  }, false, cpuCurve);
+                } else {
+                  triggerVolleyJump(youBlocker, 'block', 1.85, 0, 0.66);
+                  triggerVolleyCamShot({ dur: 1.15, camX: 0.4, camY: 4.2, camZ: 11.4, lookX: -0.8, lookY: 2.2, lookZ: atkStartZ * 0.4, trackBall: 0.40 });
+                  const cpuSpikeOut = Math.random() < 0.06;
+                  if (cpuSpikeOut) {
+                    const outSide = Math.random() < 0.5;
+                    const outX = outSide ? (-3.2 - Math.random() * 2.8) : (-VOLLEY_HALF_W - 0.48);
+                    const outZ = outSide ? ((az >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 0.42)) : ((Math.random() - 0.5) * 5.0);
+                    launchVolleyBall(outX, 0.36, outZ, cpuStrong ? 3.7 : 4.4, cpuStrong ? 0.72 : 0.86, cpuStrong, () => {
+                      spawnVolleyBurst(outX, 0.15, outZ, 0xfef08a, 14, 0.11);
+                      triggerVolleyImpactRing(outX, outZ, 0x34d399);
+                      triggerVolleyLineFlash(outX, outZ, true, 1.5);
+                      awardVolleyPoint('you', '🍀 相手スパイクアウト!!', 'ラッキー！相手のアタックがライン外へ！');
+                    }, true, cpuCurve, true);
+                  } else {
+                    launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
+                      volleyGame.rally++;
+                      if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+                      presentVolleyQuestion('receive', isCpuTiger ? '🐯 トラのキラキラ強打！こたえてレシーブだ！' : '🏐 あいてのアタック！こたえてレシーブだ！', cpuStrong ? 0.92 : 1.0);
+                    }, true, cpuCurve);
+                  }
+                }
               }, false);
             }
           }, false);
@@ -42849,7 +43115,7 @@
         updateVolleyScoreUI();
         volleyGame.phase = 'anim';
 
-        const effAceTh = diff.aceThreshold + ((volleyGame.partnerId === 'panda' && volleyGame.qMode === 'spike') ? 0.12 : 0);
+        const effAceTh = diff.aceThreshold + ((volleyGame.partnerId === 'panda' && (volleyGame.qMode === 'spike' || volleyGame.qMode === 'direct')) ? 0.12 : 0);
         const isFast = ratio <= effAceTh;
         const isClutch = ratio >= (volleyGame.partnerId === 'elephant' ? 0.62 : 0.72);
         const { you, partner, cpu1, cpu2 } = volleyGame.actors;
@@ -42943,9 +43209,20 @@
           const isElephantTeam = (volleyGame.partnerId === 'elephant');
           const isElephantRec  = (receiver.artKey === 'wc_elephant');
           // v106: Elephant (Libero L) triggers signature Pancake Saves MUCH more frequently!
-          const doPancake = isClutch || (isElephantRec && Math.random() < 0.72) || (isElephantTeam && ratio >= 0.44 && Math.random() < 0.45);
+          const doPancake = isClutch || (isElephantRec && Math.random() < 0.45) || (isElephantTeam && ratio >= 0.44 && Math.random() < 0.30);
           let deferPancakeSet = false;
-          if (doPancake) {
+          if (isOutOfCourt) {
+            volleyGame.stats.outCovers++;
+            receiver.diveT = 1.05; receiver.diveDir = 1;
+            receiver.slideVX = 0.045; receiver.slideVZ = (receiver.z > 0 ? -0.025 : 0.025);
+            receiver.sandTrailT = 0.50;
+            triggerVolleyCamShot({ dur: 1.55, camX: receiver.x - 1.2, camY: 2.15, camZ: 6.4, lookX: receiver.x + 0.6, lookY: 1.4, lookZ: receiver.z * 0.55, trackBall: 0.45, fovZoom: 11 });
+            playVolleySfx('pancake');
+            triggerVolleyJuice({ hitStop: 0.06, shake: 0.55, zoom: 0.65, flash: false, speedlines: true, goldLines: true, speedDur: 420 });
+            spawnVolleyBurst(receiver.x, 0.15, receiver.z, 0xf3d8a3, 16, 0.13);
+            spawnVolleyStarBurst(receiver.x, 0.65, receiver.z, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.14);
+            showVolleyCallout('🏃 OUT-OF-COURT COVER!!', 'コート外まで走って奇跡のつなぎ！', 1150);
+          } else if (doPancake) {
             volleyGame.stats.pancakes++;
             receiver.diveT = 1.32; receiver.diveDir = 1;
             receiver.slideVX = 0.055; receiver.slideVZ = (receiver.z > 0 ? -0.02 : 0.02);
@@ -42961,13 +43238,6 @@
             } else {
               if (isElephantRec) showVolleySpecialCutin('🐘 ゾウ・パンケーキ!!', 'elephant'); showVolleyCallout(isElephantRec ? '🐘 ゾウ・パンケーキ!!' : '🥞 PANCAKE SAVE!!', isElephantRec ? '守護神ゾウの地面スレスレ神レシーブ！' : '地面スレスレのスライディングレシーブ！', 1150);
             }
-          } else if (isOutOfCourt) {
-            volleyGame.stats.outCovers++;
-            receiver.diveT = 0.9; receiver.diveDir = 1;
-            triggerVolleyCamShot({ dur: 1.55, camX: receiver.x - 1.2, camY: 2.15, camZ: 6.4, lookX: receiver.x + 0.6, lookY: 1.4, lookZ: receiver.z * 0.55, trackBall: 0.45, fovZoom: 11 });
-            playVolleySfx('pancake');
-            spawnVolleyBurst(receiver.x, 0.15, receiver.z, 0xf3d8a3, 12, 0.11);
-            showVolleyCallout('🏃 OUT-OF-COURT COVER!!', 'コート外から必死につないだ！', 1100);
           } else {
             triggerVolleyDig(receiver);
             playVolleySfx('dig');
@@ -43031,7 +43301,7 @@
           }, false);
           if (deferPancakeSet) {
             // v106: Pancake Challenge can be SAFE or DOWN! (Elephant Libero has much higher SAFE rate: 82% vs 58%)
-            const pancakeSafe = Math.random() < (isElephantTeam ? 0.82 : 0.58);
+            const pancakeSafe = Math.random() < (isElephantTeam ? 0.90 : 0.75);
             volleyGame.ball.y = pancakeSafe ? 0.46 : 0.32;
             runVolleyChallenge({
               kind: 'pancake',
@@ -43052,6 +43322,62 @@
             });
           } else {
             startPassToSetter();
+          }
+          return;
+        }
+
+        // === 2.5 DIRECT SPIKE (1-Touch Over-Dig Smash!) ===
+        if (volleyGame.qMode === 'direct') {
+          triggerVolleyJump(you, 'spike', 2.28, 0.95, 0.62);
+          triggerVolleySwingArc(you.x, 3.10, you.z, 1, true);
+          triggerVolleyContactRing(you.x + 0.55, 3.10, you.z, 1.65);
+          playVolleySfx('spike');
+          volleyGame.stats.directSpikes++;
+          triggerVolleyJuice({ hitStop: 0.10, shake: 0.85, zoom: 0.82, flash: true, speedlines: true, goldLines: true, speedDur: 520 });
+          spawnVolleyStarBurst(you.x + 0.5, 3.0, you.z, [0xfef08a, 0x38bdf8, 0xffffff], 26, 0.20);
+          showVolleyCallout('⚡ DIRECT SPIKE!!', '返球を空中でそのまま叩き込んだ！', 1150);
+          startVolleySpikeArc(0xfacc15);
+          triggerVolleyCamShot({ dur: 1.95, camX: -3.5, camY: 5.1, camZ: you.z * 0.18, lookX: 3.2, lookY: 1.15, lookZ: 0.0, trackBall: 0.24, fovZoom: -5, pov: true, noFadeIn: true });
+          triggerCpuReturn(true, 'DIRECT', 'power', null, null, { fastSpike: true, missBonus: isFast ? 0.38 : 0.26 });
+          return;
+        }
+
+        // === 2.6 NET-TOP JOUST (空中戦・押し合い!) ===
+        if (volleyGame.qMode === 'joust') {
+          const jZ = (typeof volleyGame.joustZ === 'number') ? volleyGame.joustZ : 0;
+          const cpuJoust = (Math.abs(cpu1.x) <= Math.abs(cpu2.x)) ? cpu1 : cpu2;
+          triggerVolleyJump(you, 'block', 2.15, 0.20, 0.72);
+          triggerVolleyJump(cpuJoust, 'block', 1.95, -0.20, 0.72);
+          triggerVolleyBlockWall(you, true);
+          triggerVolleyContactRing(0.0, 2.95, jZ, 1.45);
+          playVolleySfx('block');
+          volleyGame.netRippleT = 1.5;
+          const winJoust = isFast || Math.random() < 0.75;
+          if (winJoust) {
+            cpuJoust.recoilT = 1.0;
+            triggerVolleyJuice({ hitStop: 0.11, shake: 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: true, speedDur: 540 });
+            spawnVolleyStarBurst(0.0, 2.90, jZ, [0xfef08a, 0x38bdf8, 0xffffff], 24, 0.18);
+            showVolleyCallout('💥 押し勝った!!', 'ネット際の力くらべを制した！', 1100);
+            triggerVolleySlowMo(0.70, 0.32, 0.78);
+            const dropX = 1.15 + Math.random() * 0.95;
+            const dropZ = Math.max(-2.5, Math.min(2.5, jZ + (Math.random() - 0.5) * 0.8));
+            launchVolleyBall(dropX, 0.35, dropZ, 2.95, 0.46, true, () => {
+              spawnVolleyBurst(dropX, 0.15, dropZ, 0xfef08a, 16, 0.13);
+              triggerVolleyImpactRing(dropX, dropZ, 0x38bdf8);
+              playVolleySfx('spike');
+              volleyGame.stats.joustWins++;
+              awardVolleyPoint('you', '💥 JOUST WIN!!', 'ネット際の空中戦で押し勝った！');
+            }, true, 'power', true);
+          } else {
+            you.recoilT = 0.8;
+            spawnVolleyStarBurst(0.0, 2.90, jZ, [0xf97316, 0xffffff, 0xfef08a], 16, 0.14);
+            showVolleyCallout('💥 激しい押し合い!!', '弾かれて自コートへ！フォローだ！', 1100);
+            const fx = -3.6;
+            const fz = -jZ * 0.45;
+            partner.tx = fx; partner.tz = fz;
+            launchVolleyBall(fx, 2.65, fz, 4.3, 0.82, false, () => {
+              presentVolleyQuestion('follow', '💥 押し合いから跳ね返った！こたえてフォローだ！', 1.0);
+            }, true);
           }
           return;
         }
@@ -43191,7 +43517,7 @@
         }
 
         if (isSpecial) {
-          // v127: Brief 165ms airborne windup -> heavy hitstop -> explosive laser special!
+          // v127+v172: Brief 165ms airborne windup -> tactical course-sensitive special spike!
           volleyGame.specialGauge = 0;
           updateVolleySpecialGaugeUI();
           volleyGame.spikeWindup = { spiker, blocker, blockerStance, isSpecial: true };
@@ -43201,22 +43527,83 @@
           addVolleyTimer(() => {
             volleyGame.spikeWindup = null;
             const spInfo = VOLLEY_PARTNER_SPECIALS[volleyGame.partnerId] || VOLLEY_PARTNER_SPECIALS.panda;
-            triggerVolleyJump(spiker, 'spike', 2.45, (course === 'BACK_ATTACK') ? 2.0 : 1.05, 0.72);
+            const spIsNoBlock = (blockerStance === 'no_block');
+            const spIsStraight = (course === 'STRAIGHT');
+            const spIsCross = (course === 'INNER_CROSS' || course === 'BACK_ATTACK');
+            const spIsFeint = (course === 'FEINT');
+            const spHitIntoBlock = !spIsNoBlock && ((blockerStance === 'block_straight' && spIsStraight) || (blockerStance === 'block_cross' && spIsCross));
+            const spFixedZ = spIsStraight ? straightZ : (spIsCross ? crossZ : undefined);
+
+            triggerVolleyJump(spiker, spIsFeint ? 'feint' : 'spike', spIsFeint ? 1.95 : 2.45, (course === 'BACK_ATTACK') ? 2.0 : (spIsFeint ? 0.50 : 1.05), 0.72);
             triggerVolleySwingArc(spiker.x, 3.05, spiker.z, 1, true);
-            triggerVolleyContactRing(spiker.x + 0.58, 3.05, spiker.z, 1.75);
-            if (blocker && blockerStance !== 'no_block') {
-              triggerVolleyJump(blocker, 'block', 1.75, 0, 0.68);
-              blocker.recoilT = 1.0;
+            triggerVolleyContactRing(spiker.x + 0.58, 3.05, spiker.z, spIsFeint ? 1.35 : 1.75);
+            if (blocker && !spIsNoBlock) {
+              triggerVolleyJump(blocker, 'block', (spHitIntoBlock || spIsFeint) ? 2.10 : 1.75, 0, 0.74);
             }
             volleyGame.netRippleT = 1.25;
-            playVolleySfx('special_spike');
-            if (spiker === volleyGame.actors.you) { showVolleySpecialCutin(spInfo.title, 'boy'); } else if (volleyGame.partnerId === 'tiger') { showVolleySpecialCutin(spInfo.title, 'tiger'); }
-            triggerVolleyJuice({ hitStop: 0.11, shake: 0.85, zoom: 0.80, flash: false, speedlines: true, rainbow: true, speedDur: 650 });
-            spawnVolleyStarBurst(spiker.x + 0.5, 3.0, spiker.z, spInfo.palette, 36, 0.24);
-            showVolleyCallout(spInfo.title, spInfo.sub, 1300);
-            startVolleySpikeArc(0xff4d8d);
+            playVolleySfx(spIsFeint ? 'feint' : 'special_spike');
+            showVolleySpecialCutin(spInfo.title, spiker === volleyGame.actors.you ? 'boy' : (volleyGame.partnerId || 'boy'), true);
+            triggerVolleyJuice({ hitStop: 0.11, shake: spIsFeint ? 0.45 : 0.85, zoom: 0.80, flash: false, speedlines: true, rainbow: true, speedDur: 650 });
+            spawnVolleyStarBurst(spiker.x + 0.5, 3.0, spiker.z, spInfo.palette, spIsFeint ? 24 : 36, 0.24);
+            startVolleySpikeArc(spIsFeint ? 0xc084fc : 0xff4d8d);
+
+            // Case 1: Special Feint vs jumping block can occasionally be read & stuffed by the blocker!
+            if (spIsFeint && blocker && !spIsNoBlock && Math.random() < Math.min(0.32, diff.blockRate * 0.75)) {
+              triggerVolleyCamShot({ dur: 1.55, camX: -3.2, camY: 4.85, camZ: spiker.z * 0.20, lookX: 1.2, lookY: 2.1, lookZ: spiker.tz * 0.35, trackBall: 0.22, fovZoom: -3, pov: true, noFadeIn: true });
+              launchVolleyBall(0.22, 2.85, spiker.tz, 3.3, 0.36, true, () => {
+                finishVolleySpikeArc(1.10, 0xf97316);
+                blocker.recoilT = 1.0;
+                triggerVolleyBlockWall(blocker, true);
+                triggerVolleyContactRing(0.22, 2.82, spiker.tz, 1.25);
+                playVolleySfx('block');
+                volleyGame.netRippleT = 1.35;
+                triggerVolleySlowMo(0.85, 0.30, 0.76);
+                const fx = -3.8;
+                const fz = -spiker.tz * 0.45;
+                showVolleyCallout('🧱 フェイントを読まれた!!', '必殺フェイントがブロックに当たった！カバーだ！', 1200);
+                coverer.tx = fx; coverer.tz = fz;
+                launchVolleyBall(fx, 2.65, fz, 4.1, 0.80, false, () => {
+                  presentVolleyQuestion('follow', '🧱 フェイントがブロックされた！こたえてフォローだ！', 0.96);
+                }, true);
+              }, false);
+              return;
+            }
+
+            // Case 2: Special Straight/Cross slammed into the enemy block wall can get One-Touched & slowed down for a CPU dig!
+            if (spHitIntoBlock && blocker && Math.random() < Math.min(0.45, diff.blockRate + 0.14)) {
+              triggerVolleyCamShot({ dur: 1.75, camX: -3.4, camY: 5.05, camZ: spiker.z * 0.18, lookX: 2.2, lookY: 1.75, lookZ: spiker.tz * 0.30, trackBall: 0.24, fovZoom: -4, pov: true, noFadeIn: true });
+              launchVolleyBall(0.22, 2.85, spiker.tz, 3.25, 0.34, true, () => {
+                blocker.recoilT = 1.0;
+                triggerVolleyBlockWall(blocker, true);
+                triggerVolleyContactRing(0.22, 2.82, spiker.tz, 1.30);
+                playVolleySfx('block');
+                volleyGame.netRippleT = 1.35;
+                spawnVolleyStarBurst(0.22, 2.75, spiker.tz, [0xfef08a, 0xffffff, 0xf97316], 18, 0.16);
+                const cpuOtWide = Math.random() < 0.45;
+                showVolleyCallout(
+                  cpuOtWide ? '🖐️ ワンタッチで場外へ!!' : '🖐️ 必殺をワンタッチ!!',
+                  cpuOtWide ? 'あいてがコート外まで全力ダッシュで追いかける！' : 'ブロックに触れて勢いが落ちた！拾われるか！？',
+                  1150
+                );
+                triggerCpuReturn(false, 'SPECIAL', 'normal', blocker, { ...spInfo, course }, { fastSpike: false, oneTouched: true, oneTouchWide: cpuOtWide, missBonus: cpuOtWide ? -0.18 : -0.28, fixedZ: spFixedZ });
+              }, false);
+              return;
+            }
+
+            // Case 3: Clean shot (open lane beats block for max score chance; feint vs no-block or into-block has lower bonus)
+            if (blocker && !spIsNoBlock) blocker.recoilT = 1.0;
+            const spMissBonus = spIsFeint
+              ? (spIsNoBlock ? -0.18 : 0.08)
+              : (spHitIntoBlock ? -0.08 : 0.16);
+            showVolleyCallout(
+              spInfo.title,
+              spIsFeint
+                ? (spIsNoBlock ? 'ノーブロックへ必殺フェイント！強打なら大チャンスだったかも！' : 'ブロックの裏へ必殺フェイント！')
+                : (spHitIntoBlock ? 'ブロックの上から強引にぶち抜いた！' : spInfo.sub),
+              1300
+            );
             triggerVolleyCamShot({ dur: 2.10, camX: -3.9, camY: 5.35, camZ: spiker.z * 0.15, lookX: 3.6, lookY: 1.15, lookZ: 0.0, trackBall: 0.24, fovZoom: -6, pov: true, noFadeIn: true });
-            triggerCpuReturn(true, 'SPECIAL', 'rainbow', blockerStance === 'no_block' ? null : blocker, { ...spInfo, course }, { fastSpike: true });
+            triggerCpuReturn(!spIsFeint, 'SPECIAL', spIsFeint ? 'feint' : 'rainbow', spIsNoBlock ? null : blocker, { ...spInfo, course }, { fastSpike: !spIsFeint, missBonus: spMissBonus, fixedZ: spFixedZ });
           }, 165);
           return;
         }
@@ -43455,12 +43842,13 @@
         playVolleySfx('block');
         const { you } = volleyGame.actors || {};
         if (you) { you.diveT = 1.1; you.diveDir = 1; you.slideVX = 0.04; you.sandTrailT = 0.30; }
-        const dropX = (volleyGame.qMode === 'serve') ? -0.25 : volleyGame.ball.x;
+        const isJoustMiss = (volleyGame.qMode === 'joust');
+        const dropX = (volleyGame.qMode === 'serve') ? -0.25 : (isJoustMiss ? -1.25 : volleyGame.ball.x);
         const dropZ = volleyGame.ball.z;
-        if (volleyGame.qMode === 'serve') volleyGame.netRippleT = 1.0;
-        launchVolleyBall(dropX, 0.36, dropZ, 1.8, 0.42, false, () => {
+        if (volleyGame.qMode === 'serve' || isJoustMiss) volleyGame.netRippleT = 1.2;
+        launchVolleyBall(dropX, 0.36, dropZ, isJoustMiss ? 2.8 : 1.8, 0.42, false, () => {
           spawnVolleyBurst(dropX, 0.15, dropZ, 0xfca5a5, 10, 0.09);
-          awardVolleyPoint('cpu', volleyGame.qMode === 'serve' ? 'NET MISS!' : 'POINT CPU!', subMsg, { isQuizMiss: true });
+          awardVolleyPoint('cpu', volleyGame.qMode === 'serve' ? 'NET MISS!' : (isJoustMiss ? '💥 押し負けた…！' : 'POINT CPU!'), subMsg, { isQuizMiss: true });
         }, false);
       }
 
@@ -43511,7 +43899,7 @@
               fs.coins = (fs.coins || 0) + totalGain;
               if ($('farm-coin-pill')) $('farm-coin-pill').textContent = `🪙 ${fs.coins}`;
             }
-            if (typeof saveAppState === 'function') saveAppState();
+            if (typeof saveState === 'function') saveState();
           }
         } catch (_) {}
         const totalCoins = qCoins + revCoins + winCoins + firstCoins;
@@ -43566,6 +43954,10 @@
           if (volleyGame.stats.lineIns > 0) chips.push(`🎯 ラインぎわ ×${volleyGame.stats.lineIns}`);
           if (volleyGame.stats.feints > 0) chips.push(`🪶 フェイント ×${volleyGame.stats.feints}`);
           if (volleyGame.stats.pancakes > 0) chips.push(`🥞 パンケーキ ×${volleyGame.stats.pancakes}`);
+          if (volleyGame.stats.blocks > 0) chips.push(`🧱 ドシャット ×${volleyGame.stats.blocks}`);
+          if (volleyGame.stats.oneTouches > 0) chips.push(`🖐️ ワンタッチ ×${volleyGame.stats.oneTouches}`);
+          if (volleyGame.stats.directSpikes > 0) chips.push(`⚡ ダイレクト ×${volleyGame.stats.directSpikes}`);
+          if (volleyGame.stats.joustWins > 0) chips.push(`💥 空中戦勝利 ×${volleyGame.stats.joustWins}`);
           if (volleyGame.stats.blockOuts > 0) chips.push(`🖐️ ブロックアウト ×${volleyGame.stats.blockOuts}`);
           if (volleyGame.stats.suikomis > 0) chips.push(`🌀 吸い込み ×${volleyGame.stats.suikomis}`);
           if (volleyGame.stats.outCovers > 0) chips.push(`🏃 場外カバー ×${volleyGame.stats.outCovers}`);
@@ -43870,6 +44262,7 @@
       function closeVolleyQuest() {
         if (volleyQuestState.nextTimer) { clearTimeout(volleyQuestState.nextTimer); volleyQuestState.nextTimer = null; }
         volleyQuestState.active = false;
+        hideVolleyMissModal();
         if (volQuestEl) volQuestEl.classList.add('hidden');
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
       }
@@ -44081,20 +44474,8 @@
               else if (bi === ci && !isOk) b.classList.add('ng');
             });
             volleyQuestState.results.push(isOk);
-            if (isOk) {
-              volleyQuestState.score++;
-              playVolleySfx(hostSfx);
-              const okMsg = (st.okLines && st.okLines.length) ? st.okLines[idx % st.okLines.length] : '⭕ ナイスパス！ せいかい！';
-              if (fbEl) { fbEl.style.color = '#059669'; fbEl.textContent = okMsg; }
-            } else {
-              playVolleySfx('point_cpu');
-              const ngMsg = st.ngPrefix ? `${st.ngPrefix}${q.a}）」` : `❌ おしい！ せいかい: ${q.a}`;
-              if (fbEl) { fbEl.style.color = '#dc2626'; fbEl.textContent = ngMsg; }
-            }
-            if (volQuestScoreEl) volQuestScoreEl.textContent = `${idx + 1}/${st.total}問 ・ ${volleyQuestState.score}点`;
-            if (volleyQuestState.nextTimer) clearTimeout(volleyQuestState.nextTimer);
-            volleyQuestState.nextTimer = setTimeout(() => {
-              volleyQuestState.nextTimer = null;
+            if (volQuestScoreEl) volQuestScoreEl.textContent = `${idx + 1}/${st.total}問 ・ ${volleyQuestState.score + (isOk ? 1 : 0)}点`;
+            const advanceTrial = () => {
               if (!volleyQuestState.active) return;
               volleyQuestState.qIdx++;
               if (volleyQuestState.qIdx < st.total) {
@@ -44102,7 +44483,32 @@
               } else {
                 renderVolleyStageResult();
               }
-            }, 950);
+            };
+            if (isOk) {
+              volleyQuestState.score++;
+              playVolleySfx(hostSfx);
+              const okMsg = (st.okLines && st.okLines.length) ? st.okLines[idx % st.okLines.length] : '⭕ ナイスパス！ せいかい！';
+              if (fbEl) { fbEl.style.color = '#059669'; fbEl.textContent = okMsg; }
+              if (volleyQuestState.nextTimer) clearTimeout(volleyQuestState.nextTimer);
+              volleyQuestState.nextTimer = setTimeout(() => {
+                volleyQuestState.nextTimer = null;
+                advanceTrial();
+              }, 950);
+            } else {
+              playVolleySfx('point_cpu');
+              const ngMsg = st.ngPrefix ? `${st.ngPrefix}${q.a}）」` : `❌ おしい！ せいかい: ${q.a}`;
+              if (fbEl) { fbEl.style.color = '#dc2626'; fbEl.textContent = ngMsg; }
+              if (volleyQuestState.nextTimer) { clearTimeout(volleyQuestState.nextTimer); volleyQuestState.nextTimer = null; }
+              const isLastQ = (idx + 1 >= st.total);
+              showVolleyMissModal({
+                qObj: q,
+                badgeText: '💡 まちがえちゃった！',
+                fallbackTip: ngMsg,
+                nextText: isLastQ ? '✅ わかった！けっかへ ▶' : '✅ わかった！つぎへ ▶',
+                guardFn: () => volleyQuestState.active,
+                onNext: advanceTrial
+              });
+            }
           });
         });
       }
@@ -44330,10 +44736,11 @@
         volleyGame.rally = 0;
         volleyGame.maxRally = 0;
         volleyGame.server = 'you';
-        volleyGame.stats = { aces: 0, floaters: 0, netIns: 0, backAttacks: 0, lineIns: 0, feints: 0, pancakes: 0, blockOuts: 0, suikomis: 0, outCovers: 0, liberoSaves: 0, setterTwos: 0, specials: 0 };
+        volleyGame.stats = { aces: 0, floaters: 0, netIns: 0, backAttacks: 0, lineIns: 0, feints: 0, pancakes: 0, blocks: 0, oneTouches: 0, directSpikes: 0, joustWins: 0, blockOuts: 0, suikomis: 0, outCovers: 0, liberoSaves: 0, setterTwos: 0, specials: 0 };
         stopVolleyInFlight();
         volleyGame.specialGauge = 0;
         volleyGame.challengeCount = 0;
+        volleyGame.joustZ = 0;
         volleyGame.camFocus = null;
         volleyGame.camShot = null;
         hideVolleyMissModal();
@@ -44454,9 +44861,12 @@
             if (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow') {
               volleyGame.ball.y = 0.44 + (volleyGame.qDropStartY - 0.44) * Math.pow(rem, 0.85);
               volleyBallMesh.rotation.z -= dtSec * 3.2;
-            } else if (volleyGame.qMode === 'spike') {
+            } else if (volleyGame.qMode === 'spike' || volleyGame.qMode === 'direct') {
               volleyGame.ball.y = 1.75 + (volleyGame.qDropStartY - 1.75) * rem;
               volleyBallMesh.rotation.x += dtSec * 2.4;
+            } else if (volleyGame.qMode === 'joust') {
+              volleyGame.ball.y = 2.95 + Math.sin(nowSec * 18.0) * 0.06;
+              volleyBallMesh.rotation.y += dtSec * 5.0;
             } else if (volleyGame.qMode === 'serve') {
               volleyGame.ball.y = 1.75 + Math.abs(Math.sin(nowSec * 4.2)) * 0.55;
               volleyBallMesh.rotation.y += dtSec * 2.2;
