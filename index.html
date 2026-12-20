@@ -542,19 +542,63 @@
       border-radius: 0 !important;
       overflow: hidden !important;
       z-index: 5 !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
     }
+    /* v162: Crisp Widescreen Cinema Band (keeps monster art razor-sharp at native resolution & fits 16:9 clash art cleanly!) */
     #modal-tournament.arena-cinema-mode #arena-clash-stage {
-      position: absolute !important;
-      inset: 0 !important;
+      position: relative !important;
+      flex: 0 0 auto !important;
+      width: 100% !important;
+      height: clamp(235px, 44dvh, 390px) !important;
+      min-height: 235px !important;
       margin: 0 !important;
       border-radius: 0 !important;
-      border: none !important;
-      box-shadow: none !important;
-      min-height: 100% !important;
+      border-left: none !important;
+      border-right: none !important;
+      border-top: 2px solid rgba(251, 191, 36, 0.72) !important;
+      border-bottom: 2px solid rgba(251, 191, 36, 0.72) !important;
+      box-shadow: 0 0 42px rgba(0, 0, 0, 0.85) !important;
+    }
+    #modal-tournament.arena-cinema-mode .arena-panel {
+      top: 0 !important;
+      bottom: 0 !important;
     }
     #modal-tournament.arena-cinema-mode .arena-panel-img {
-      object-position: center 26%;
+      object-position: center 22%;
+      transform: scale(1.0);
+      animation: arena-breathe-crisp 3.8s ease-in-out infinite alternate;
     }
+    @keyframes arena-breathe-crisp {
+      0% { transform: scale(1.0); }
+      100% { transform: scale(1.035); }
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-a .arena-panel-a {
+      width: 63% !important;
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-a .arena-panel-b {
+      width: 50% !important;
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-b .arena-panel-b {
+      width: 63% !important;
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-b .arena-panel-a {
+      width: 50% !important;
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-a .arena-panel-a .arena-panel-img {
+      transform: scale(1.07) translateX(4px);
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-b .arena-panel-b .arena-panel-img {
+      transform: scale(1.07) translateX(-4px);
+    }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-a .arena-vs-seam { left: 57% !important; }
+    #modal-tournament.arena-cinema-mode .arena-clash-stage.cam-focus-b .arena-vs-seam { left: 43% !important; }
+    #modal-tournament.arena-cinema-mode #arena-cheer-a,
+    #modal-tournament.arena-cinema-mode #arena-cheer-b {
+      top: 10px !important;
+    }
+
     /* Hide VS badge once ACT 1 begins so it never blocks fighters */
     .arena-clash-stage.cam-battle-live .arena-vs-badge {
       opacity: 0 !important;
@@ -617,6 +661,68 @@
     #modal-tournament.arena-cinema-mode #arena-log-badge {
       font-size: 11px !important;
       text-shadow: 0 1px 6px rgba(0,0,0,0.95);
+    }
+    /* v163: Special Gauge, Pinch Vignette, TV Skill Telop, Shield & Critical Effects */
+    @keyframes pinch-pulse {
+      0%, 100% { opacity: 0.28; }
+      50% { opacity: 0.72; }
+    }
+    .arena-pinch-vignette {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 22;
+      background: radial-gradient(circle at 50% 50%, rgba(220,38,38,0) 52%, rgba(220,38,38,0.58) 100%);
+      animation: pinch-pulse 1.15s ease-in-out infinite;
+    }
+    @keyframes sp-max-glow {
+      0%, 100% { filter: brightness(1.0); box-shadow: 0 0 8px rgba(250,204,21,0.75); }
+      50% { filter: brightness(1.38); box-shadow: 0 0 16px rgba(250,204,21,1); }
+    }
+    .sp-bar-max {
+      animation: sp-max-glow 0.75s ease-in-out infinite;
+    }
+    @keyframes telop-slide-in {
+      0% { transform: translateX(-34%) skewX(-12deg) scale(0.92); opacity: 0; }
+      22% { transform: translateX(0%) skewX(-12deg) scale(1.04); opacity: 1; }
+      82% { transform: translateX(0%) skewX(-12deg) scale(1.0); opacity: 1; }
+      100% { transform: translateX(18%) skewX(-12deg) scale(0.98); opacity: 0; }
+    }
+    .anim-telop-in {
+      animation: telop-slide-in 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shield-flash {
+      0% { transform: scale(0.72); opacity: 0; }
+      25% { transform: scale(1.05); opacity: 0.95; }
+      75% { transform: scale(1.0); opacity: 0.8; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+    .anim-shield-flash {
+      animation: shield-flash 0.55s ease-out forwards;
+    }
+    .arena-shield-dome {
+      position: absolute;
+      inset: 14% 12%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 38% 35%, rgba(224,242,254,0.55), rgba(56,189,248,0.32) 55%, rgba(2,132,199,0.75) 100%);
+      border: 3px solid rgba(186,230,253,0.95);
+      box-shadow: 0 0 26px rgba(56,189,248,0.95), inset 0 0 20px rgba(255,255,255,0.65);
+      pointer-events: none;
+      z-index: 18;
+    }
+    .arena-crit-tag {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, #facc15, #ef4444);
+      border: 1.5px solid #fef9c3;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      transform: skewX(-10deg);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.85);
+      margin-bottom: 3px;
     }
     @keyframes hitstop-vibrate {
       0% { transform: translate(-3.5px, 2px) scale(0.92, 1.06); }
@@ -5077,7 +5183,8 @@
                 <img id="arena-img-a" src="" alt="" class="arena-panel-img" />
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-rose-500/20"></div>
                 <span id="arena-cheer-a" class="hidden absolute top-[88px] left-3 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-md">応援中</span>
-                <div id="arena-dmg-a" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-rose-600/40 pr-5"><span id="arena-dmg-text-a" class="arena-dmg-comic">-30</span></div>
+                <div id="arena-shield-a" class="hidden arena-shield-dome"></div>
+                <div id="arena-dmg-a" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-rose-600/40 pr-5"><span id="arena-crit-a" class="hidden arena-crit-tag">CRITICAL!!</span><span id="arena-dmg-text-a" class="arena-dmg-comic">-30</span></div>
               </div>
 
               <!-- Right Fighter Full-Bleed Diagonal Panel -->
@@ -5085,19 +5192,27 @@
                 <img id="arena-img-b" src="" alt="" class="arena-panel-img" />
                 <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-sky-500/20"></div>
                 <span id="arena-cheer-b" class="hidden absolute top-[88px] right-3 z-10 px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-black shadow-md">応援中</span>
-                <div id="arena-dmg-b" class="hidden absolute inset-0 z-20 flex items-center justify-center bg-rose-600/40 pl-5"><span id="arena-dmg-text-b" class="arena-dmg-comic">-30</span></div>
+                <div id="arena-shield-b" class="hidden arena-shield-dome"></div>
+                <div id="arena-dmg-b" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center bg-rose-600/40 pl-5"><span id="arena-crit-b" class="hidden arena-crit-tag">CRITICAL!!</span><span id="arena-dmg-text-b" class="arena-dmg-comic">-30</span></div>
               </div>
 
               <!-- Diagonal Glowing Energy Seam & VS Core -->
               <div id="arena-vs-seam" class="arena-vs-seam"></div>
               <div id="arena-vs-badge" class="arena-vs-badge">VS</div>
 
+              <!-- v163: TV-Anime Slanted Skill Name Telop -->
+              <div id="arena-skill-telop" class="hidden pointer-events-none absolute top-3 inset-x-3 z-24 flex justify-center">
+                <div id="arena-skill-telop-inner" class="px-4 py-1 rounded-md bg-gradient-to-r from-slate-950/90 via-amber-600/90 to-rose-600/90 border-y-2 border-yellow-200 shadow-[0_6px_22px_rgba(0,0,0,0.85)]">
+                  <span id="arena-skill-telop-text" class="text-sm font-black text-white tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">⚔️ 猛攻アタック！</span>
+                </div>
+              </div>
+
               <!-- v159: Full-Stage Special Clash Illustration Overlay -->
               <div id="arena-clash-art-overlay" class="hidden pointer-events-none absolute inset-0 z-25 overflow-hidden bg-slate-950">
                 <img id="arena-clash-art-img" src="" alt="" class="w-full h-full object-cover object-center" />
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/40"></div>
                 <div class="absolute inset-0 ring-4 ring-inset ring-amber-300/90 shadow-[inset_0_0_36px_rgba(250,204,21,0.75)]"></div>
-                <div class="absolute inset-x-0 bottom-[132px] px-3 flex justify-center">
+                <div class="absolute inset-x-0 bottom-2.5 px-3 flex justify-center">
                   <span id="arena-clash-art-caption" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 border-2 border-yellow-200 text-xs font-black text-white tracking-wide shadow-xl drop-shadow">⚡ 必殺激突！！</span>
                 </div>
               </div>
@@ -5109,6 +5224,9 @@
             </div>
           </div>
 
+          <!-- v163: Low-HP Pinch Pulsing Crimson Vignette -->
+          <div id="arena-pinch-vignette" class="hidden arena-pinch-vignette"></div>
+
           <!-- v161: Floating Fighting-Game Skewed Metallic HP HUD -->
           <div id="arena-top-hud" class="relative z-26 shrink-0 space-y-1.5">
             <div class="flex items-center justify-between gap-2">
@@ -5117,17 +5235,21 @@
             </div>
             <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
               <!-- Left Fighter Skewed HP -->
-              <div class="min-w-0 space-y-1">
-                <div class="flex items-baseline justify-between gap-1 px-0.5">
-                  <p id="arena-name-a" class="text-xs font-black text-rose-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] truncate">キャラA</p>
-                  <span id="arena-hptext-a" class="text-[10px] font-black text-amber-200 font-mono tabular-nums shrink-0 drop-shadow">100/100</span>
-                </div>
+              <div class="min-w-0 space-y-0.5">
+                <p id="arena-name-a" class="text-[11px] font-black text-rose-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] truncate px-0.5">キャラA</p>
                 <div class="fg-hp-track-l relative w-full h-3.5 bg-slate-900/90 rounded-sm overflow-hidden">
                   <div id="arena-hptrail-a" class="absolute inset-y-0 left-0 bg-rose-500 transition-all duration-700 ease-out" style="width: 100%"></div>
                   <div id="arena-hpbar-a" class="relative z-10 h-full bg-emerald-400 transition-all duration-150" style="width: 100%"></div>
                   <div class="fg-hp-gloss pointer-events-none absolute inset-0 z-20"></div>
                 </div>
-                <span id="arena-status-a" class="block text-[9.5px] font-extrabold text-amber-300 leading-none empty:hidden drop-shadow"></span>
+                <div class="fg-hp-track-l relative w-full h-1.5 bg-slate-950/90 rounded-sm overflow-hidden">
+                  <div id="arena-spbar-a" class="h-full bg-gradient-to-r from-amber-400 via-orange-400 to-yellow-200 transition-all duration-300" style="width: 15%"></div>
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                  <span id="arena-hptext-a" class="text-[10px] font-black text-amber-200 font-mono tabular-nums drop-shadow">100/100</span>
+                  <span id="arena-spmax-a" class="hidden text-[9px] font-black text-yellow-300 animate-pulse drop-shadow">⚡MAX</span>
+                  <span id="arena-status-a" class="text-[9.5px] font-extrabold text-amber-300 leading-none empty:hidden drop-shadow"></span>
+                </div>
               </div>
 
               <!-- Center Slanted Round / Act Emblem -->
@@ -5137,17 +5259,21 @@
               </div>
 
               <!-- Right Fighter Skewed HP -->
-              <div class="min-w-0 space-y-1">
-                <div class="flex items-baseline justify-between gap-1 px-0.5">
-                  <span id="arena-hptext-b" class="text-[10px] font-black text-sky-200 font-mono tabular-nums shrink-0 drop-shadow">100/100</span>
-                  <p id="arena-name-b" class="text-xs font-black text-sky-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] truncate text-right">キャラB</p>
-                </div>
+              <div class="min-w-0 space-y-0.5">
+                <p id="arena-name-b" class="text-[11px] font-black text-sky-200 drop-shadow-[0_1px_4px_rgba(0,0,0,0.95)] truncate text-right px-0.5">キャラB</p>
                 <div class="fg-hp-track-r relative w-full h-3.5 bg-slate-900/90 rounded-sm overflow-hidden">
                   <div id="arena-hptrail-b" class="absolute inset-y-0 right-0 bg-rose-500 transition-all duration-700 ease-out" style="width: 100%"></div>
                   <div id="arena-hpbar-b" class="relative z-10 h-full bg-emerald-400 transition-all duration-150 ml-auto" style="width: 100%"></div>
                   <div class="fg-hp-gloss pointer-events-none absolute inset-0 z-20"></div>
                 </div>
-                <span id="arena-status-b" class="block text-[9.5px] font-extrabold text-amber-300 text-right leading-none empty:hidden drop-shadow"></span>
+                <div class="fg-hp-track-r relative w-full h-1.5 bg-slate-950/90 rounded-sm overflow-hidden">
+                  <div id="arena-spbar-b" class="h-full bg-gradient-to-l from-sky-400 via-cyan-300 to-yellow-200 transition-all duration-300 ml-auto" style="width: 15%"></div>
+                </div>
+                <div class="flex items-center justify-between px-0.5">
+                  <span id="arena-status-b" class="text-[9.5px] font-extrabold text-amber-300 leading-none empty:hidden drop-shadow"></span>
+                  <span id="arena-spmax-b" class="hidden text-[9px] font-black text-yellow-300 animate-pulse drop-shadow">⚡MAX</span>
+                  <span id="arena-hptext-b" class="text-[10px] font-black text-sky-200 font-mono tabular-nums ml-auto drop-shadow">100/100</span>
+                </div>
               </div>
             </div>
           </div>
@@ -19772,6 +19898,19 @@
         $('arena-hpbar-b').className = 'relative z-10 h-full bg-emerald-400 transition-all duration-150 ml-auto';
         $('arena-hptext-a').textContent = `${initMaxA}/${initMaxA}`;
         $('arena-hptext-b').textContent = `${initMaxB}/${initMaxB}`;
+        let spGaugeA = 18;
+        let spGaugeB = 18;
+        const syncSpBars = () => {
+          const bA = $('arena-spbar-a'), bB = $('arena-spbar-b');
+          const mA = $('arena-spmax-a'), mB = $('arena-spmax-b');
+          if (bA) { bA.style.width = `${Math.min(100, spGaugeA)}%`; bA.classList.toggle('sp-bar-max', spGaugeA >= 100); }
+          if (bB) { bB.style.width = `${Math.min(100, spGaugeB)}%`; bB.classList.toggle('sp-bar-max', spGaugeB >= 100); }
+          if (mA) mA.classList.toggle('hidden', spGaugeA < 100);
+          if (mB) mB.classList.toggle('hidden', spGaugeB < 100);
+        };
+        syncSpBars();
+        if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
+        if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
         playBattleSfx('battle_gong');
         const clashStageInit = $('arena-clash-stage');
         if (clashStageInit) {
@@ -19908,9 +20047,18 @@
             resetCards();
             void cardA.offsetWidth;
 
+            const _relTxt = `${st.badge || ''} ${st.text || ''}`;
+            const _relCrit = /きゅうしょ|会心|クリティカル|ばつぐん/.test(_relTxt);
+            const _relCounter = /カウンター|反撃/.test(_relTxt);
+            if ($('arena-crit-a')) $('arena-crit-a').classList.add('hidden');
+            if ($('arena-crit-b')) $('arena-crit-b').classList.add('hidden');
             if (st.dmgSide === 'A') {
               cardA.classList.add(st.hpA <= 0 ? 'anim-ko-l' : 'anim-knockback-l');
               $('arena-dmg-a').classList.remove('hidden');
+              if ($('arena-crit-a') && (_relCrit || _relCounter)) {
+                $('arena-crit-a').textContent = _relCrit ? 'CRITICAL!!' : 'COUNTER!!';
+                $('arena-crit-a').classList.remove('hidden');
+              }
               const tA = $('arena-dmg-text-a');
               if (tA) {
                 tA.textContent = String(st.dmgVal);
@@ -19921,6 +20069,10 @@
             } else if (st.dmgSide === 'B') {
               cardB.classList.add(st.hpB <= 0 ? 'anim-ko-r' : 'anim-knockback-r');
               $('arena-dmg-b').classList.remove('hidden');
+              if ($('arena-crit-b') && (_relCrit || _relCounter)) {
+                $('arena-crit-b').textContent = _relCrit ? 'CRITICAL!!' : 'COUNTER!!';
+                $('arena-crit-b').classList.remove('hidden');
+              }
               const tB = $('arena-dmg-text-b');
               if (tB) {
                 tB.textContent = String(st.dmgVal);
@@ -20005,6 +20157,19 @@
             $('arena-hptext-b').textContent = `${st.hpB}/${st.maxHpB}`;
             $('arena-status-a').textContent = st.poisonA ? '☠️ どく' : '';
             $('arena-status-b').textContent = st.poisonB ? '☠️ どく' : '';
+            // v163: Update Special Gauges & Low-HP Pinch Vignette
+            if (isSpec) {
+              if (st.attacker === 'A') spGaugeA = 0;
+              else if (st.attacker === 'B') spGaugeB = 0;
+            } else {
+              if (st.attacker === 'A') spGaugeA = Math.min(100, spGaugeA + 42);
+              else if (st.attacker === 'B') spGaugeB = Math.min(100, spGaugeB + 42);
+            }
+            if (st.dmgSide === 'A') spGaugeA = Math.min(100, spGaugeA + 34);
+            else if (st.dmgSide === 'B') spGaugeB = Math.min(100, spGaugeB + 34);
+            syncSpBars();
+            const isPinch = !isKoStep && ((pctA > 0 && pctA <= 30) || (pctB > 0 && pctB <= 30));
+            if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.toggle('hidden', !isPinch);
           };
 
           const myActToken = tournActToken;
@@ -20018,8 +20183,50 @@
             const windupMs = isSpec ? 380 : 250;
             const hitstopMs = (isSpec || isKoStep) ? 160 : 95;
 
-            // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + Pre-Impact Special Cut-In!
+            // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + TV Skill Telop + Pre-Impact Special Cut-In!
             if (clashStage) clashStage.classList.add(st.attacker === 'A' ? 'cam-focus-a' : 'cam-focus-b');
+            const _actTxt = `${st.badge || ''} ${st.text || ''}`;
+            const _isCounterAct = /カウンター|反撃|受け止め/.test(_actTxt);
+            const _isGuardAct = /受け止め|ガード|はじき返|防いだ|鎧/.test(_actTxt);
+            const _isCritAct = /きゅうしょ|会心|クリティカル|ばつぐん/.test(_actTxt);
+            if (isSpec || isKoStep) {
+              if (st.attacker === 'A') spGaugeA = 100;
+              else spGaugeB = 100;
+              syncSpBars();
+            }
+            // Show TV-Anime Slanted Skill Name Telop
+            const telopWrap = $('arena-skill-telop');
+            const telopInner = $('arena-skill-telop-inner');
+            const telopTxt = $('arena-skill-telop-text');
+            if (telopWrap && telopInner && telopTxt && attFighter) {
+              const elemVerbMap = {
+                fire: '🔥 炎の猛攻！', water: '🌊 激流アタック！', wind: '🌪️ 暴風ラッシュ！',
+                ice: '❄️ 氷結ストライク！', earth: '🪨 大地の一撃！', poison: '☠️ 猛毒ファング！',
+                claw: '⚔️ 烈爪スラッシュ！', lightning: '⚡ 雷撃スマッシュ！'
+              };
+              const skillLabel = (isSpec || isKoStep)
+                ? `${attFighter.skill || '必殺技'}！！`
+                : (_isCounterAct ? '⚡ カウンター一閃！！' : (_isCritAct ? '💥 急所ストライク！！' : (elemVerbMap[elemStyle] || '⚔️ 猛攻アタック！')));
+              telopTxt.textContent = skillLabel;
+              telopInner.className = (isSpec || isKoStep)
+                ? 'px-4 py-1 rounded-md bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 border-y-2 border-yellow-100 shadow-[0_6px_26px_rgba(250,204,21,0.85)]'
+                : 'px-4 py-1 rounded-md bg-gradient-to-r from-slate-950/90 via-slate-800/90 to-slate-950/90 border-y-2 border-amber-300/90 shadow-[0_6px_20px_rgba(0,0,0,0.85)]';
+              telopWrap.classList.remove('hidden');
+              telopInner.classList.remove('anim-telop-in');
+              void telopInner.offsetWidth;
+              telopInner.classList.add('anim-telop-in');
+              scheduleTournTimer(() => telopWrap.classList.add('hidden'), 1120);
+            }
+            // Show Blue Guard Shield Dome on attacker if countering/blocking an attack
+            if (_isGuardAct) {
+              const shEl = st.attacker === 'A' ? $('arena-shield-a') : $('arena-shield-b');
+              if (shEl) {
+                shEl.classList.remove('hidden', 'anim-shield-flash');
+                void shEl.offsetWidth;
+                shEl.classList.add('anim-shield-flash');
+                scheduleTournTimer(() => shEl.classList.add('hidden'), 560);
+              }
+            }
             attCard.classList.add(windupCls);
             spawnWindupCharge(st.attacker, elemStyle, isSpec);
             playBattleSfx(isSpec ? 'windup_special' : 'windup');
