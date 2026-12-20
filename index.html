@@ -1921,8 +1921,16 @@
       letter-spacing: 0.03em; box-shadow: 0 2px 8px rgba(185, 28, 28, 0.34);
     }
     .f25-vol-miss-q {
-      font-size: 17.5px; font-weight: 900; color: #4a2e19; line-height: 1.35;
-      padding: 2px 4px;
+      font-size: 17.5px; font-weight: 900; color: #4a2e19; line-height: 1.32;
+      padding: 2px 4px 0;
+    }
+    .f25-vol-miss-qja {
+      font-size: 13.5px; font-weight: 800; color: #78350f; line-height: 1.3;
+      margin-top: -6px; padding: 0 6px;
+    }
+    .f25-vol-miss-aja {
+      display: block; font-size: 13px; font-weight: 800; color: #047857; line-height: 1.25;
+      margin-top: 2px;
     }
     .f25-vol-kw {
       background: #fde047; color: #7c2d12; padding: 1px 6px; border-radius: 7px;
@@ -1966,7 +1974,9 @@
       }
       .f25-vol-miss-badge { font-size: 15px; padding: 5px 18px; }
       .f25-vol-miss-q { font-size: 22px; }
-      .f25-vol-miss-tip { font-size: 20px; padding: 13px 16px; border-radius: 16px; }
+      .f25-vol-miss-qja { font-size: 16.5px; margin-top: -8px; }
+      .f25-vol-miss-aja { font-size: 16px; }
+      .f25-vol-miss-tip { font-size: 18.5px; padding: 13px 16px; border-radius: 16px; line-height: 1.45; }
       .f25-vol-miss-ans-row { padding: 13px 16px; border-radius: 16px; gap: 12px; }
       .f25-vol-miss-ans-lbl { font-size: 12.5px; }
       .f25-vol-miss-ans { font-size: 22px; }
@@ -5447,11 +5457,13 @@
   <div class="f25-vol-miss-card" role="dialog" aria-modal="true" aria-label="もんだいのかいせつ">
     <div id="f25-vol-miss-badge" class="f25-vol-miss-badge">💡 まちがえちゃった！</div>
     <div id="f25-vol-miss-q" class="f25-vol-miss-q"></div>
+    <div id="f25-vol-miss-qja" class="f25-vol-miss-qja"></div>
     <div id="f25-vol-miss-tip" class="f25-vol-miss-tip"></div>
     <div class="f25-vol-miss-ans-row">
       <div class="f25-vol-miss-ans-box">
         <span class="f25-vol-miss-ans-lbl">✅ せいかい</span>
         <span id="f25-vol-miss-ans" class="f25-vol-miss-ans"></span>
+        <span id="f25-vol-miss-aja" class="f25-vol-miss-aja"></span>
       </div>
       <button id="f25-vol-miss-speak" type="button" class="f25-vol-miss-speak">🔊 きく</button>
     </div>
@@ -40469,90 +40481,90 @@
       const VOLLEY_WIN_PTS = 5;
 
       const VOLLEY_QUESTIONS = [
-        { cat: 'reply', q: 'Do you walk to school every day?', a: 'Yes, I do.', d: ['Yes, I am.', 'Yes, I can.'] },
-        { cat: 'reply', q: 'Do you have any brothers or sisters?', a: "No, I don't.", d: ["No, I'm not.", "No, I can't."] },
-        { cat: 'reply', q: 'Do you like spicy food?', a: "No, I don't.", d: ["No, it isn't.", "No, I'm not."] },
-        { cat: 'reply', q: 'Does your brother play volleyball?', a: 'Yes, he does.', d: ['Yes, she does.', 'Yes, he is.'] },
-        { cat: 'reply', q: 'Does Amy live near the park?', a: "No, she doesn't.", d: ["No, he doesn't.", "No, she isn't."] },
-        { cat: 'reply', q: 'Does this bus go to the zoo?', a: 'Yes, it does.', d: ['Yes, it is.', 'Yes, I do.'] },
-        { cat: 'reply', q: 'Do those monkeys like bananas?', a: 'Yes, they do.', d: ['Yes, it does.', 'Yes, they are.'] },
-        { cat: 'reply', q: 'Are you ready for the game?', a: 'Yes, I am.', d: ['Yes, I do.', 'Yes, it is.'] },
-        { cat: 'reply', q: 'Are you tired after practice?', a: "No, I'm not.", d: ["No, I don't.", "No, I can't."] },
-        { cat: 'reply', q: 'Is Mr. Tanaka your math teacher?', a: 'Yes, he is.', d: ['Yes, he does.', 'Yes, she is.'] },
-        { cat: 'reply', q: 'Is your sister in the kitchen?', a: "No, she isn't.", d: ["No, she doesn't.", "No, it isn't."] },
-        { cat: 'reply', q: 'Is this your new water bottle?', a: 'Yes, it is.', d: ['Yes, I am.', 'Yes, it does.'] },
-        { cat: 'reply', q: 'Is it raining outside right now?', a: "No, it isn't.", d: ["No, it doesn't.", "No, I'm not."] },
-        { cat: 'reply', q: 'Are these your running shoes?', a: 'Yes, they are.', d: ['Yes, it is.', 'Yes, they do.'] },
-        { cat: 'reply', q: 'Are the kids still at the gym?', a: "No, they aren't.", d: ["No, they don't.", "No, we aren't."] },
-        { cat: 'reply', q: 'Can you ride a bicycle?', a: 'Yes, I can.', d: ['Yes, I do.', 'Yes, I am.'] },
-        { cat: 'reply', q: 'Can you speak French?', a: "No, I can't.", d: ["No, I don't.", "No, I'm not."] },
-        { cat: 'reply', q: 'Can Ken jump over that rope?', a: 'Yes, he can.', d: ['Yes, he does.', 'Yes, he is.'] },
-        { cat: 'reply', q: 'Can penguins fly in the sky?', a: "No, they can't.", d: ["No, they don't.", "No, they aren't."] },
-        { cat: 'reply', q: 'Can your dog catch a ball?', a: 'Yes, it can.', d: ['Yes, it is.', 'Yes, I can.'] },
-        { cat: 'reply', q: 'Did you watch the match last night?', a: 'Yes, I did.', d: ['Yes, I do.', 'Yes, I was.'] },
-        { cat: 'reply', q: 'Did it snow here yesterday?', a: "No, it didn't.", d: ["No, it isn't.", "No, it doesn't."] },
-        { cat: 'reply', q: 'Was the curry spicy?', a: "No, it wasn't.", d: ["No, it didn't.", "No, I wasn't."] },
-        { cat: 'reply', q: 'Were you at the beach on Sunday?', a: 'Yes, I was.', d: ['Yes, I did.', 'Yes, I am.'] },
-        { cat: 'wh', q: 'What time does the game start?', a: 'At three thirty.', d: ['In the gym.', 'It is volleyball.'] },
-        { cat: 'wh', q: 'What day of the week is it today?', a: "It's Friday.", d: ["It's sunny.", "At eight o'clock."] },
-        { cat: 'wh', q: 'What is inside that big box?', a: 'A new soccer ball.', d: ['Under the table.', "At five o'clock."] },
-        { cat: 'wh', q: 'What are you doing right now?', a: "I'm drawing a map.", d: ['In my room.', 'Every Sunday.'] },
-        { cat: 'wh', q: 'What subject do you study on Monday?', a: 'Science and math.', d: ['At school.', 'With my friend.'] },
-        { cat: 'wh', q: 'What did you eat for breakfast?', a: 'Toast and eggs.', d: ["At seven o'clock.", 'In the kitchen.'] },
-        { cat: 'wh', q: 'What season do you like best?', a: 'I like autumn.', d: ['In October.', 'It is warm.'] },
-        { cat: 'wh', q: 'What do you want to drink?', a: 'Cold tea, please.', d: ['In the cup.', 'At noon.'] },
-        { cat: 'wh', q: 'Where did I put my blue cap?', a: 'On the sofa.', d: ["It's blue.", "At six o'clock."] },
-        { cat: 'wh', q: 'Where is your new classmate from?', a: "She's from Canada.", d: ['At school.', 'By airplane.'] },
-        { cat: 'wh', q: 'Where are you going with that bag?', a: 'To the library.', d: ['By bus.', 'Some books.'] },
-        { cat: 'wh', q: 'Where is the nearest train station?', a: 'Next to the park.', d: ['By train.', "At ten o'clock."] },
-        { cat: 'wh', q: 'Where do polar bears live?', a: 'In cold places.', d: ['They are white.', 'Fish and meat.'] },
-        { cat: 'wh', q: 'When is your school sports day?', a: 'In October.', d: ['At the playground.', 'With my parents.'] },
-        { cat: 'wh', q: 'When do you usually go to bed?', a: 'At nine thirty.', d: ['In my bedroom.', 'Every night.'] },
-        { cat: 'wh', q: 'When do you have piano lessons?', a: 'On Wednesdays.', d: ['My music teacher.', 'At the studio.'] },
-        { cat: 'wh', q: 'When will the movie finish?', a: 'In ten minutes.', d: ['At the theater.', 'It was fun.'] },
-        { cat: 'wh', q: 'Who is that woman talking to Dad?', a: "She's our coach.", d: ['In the park.', "At four o'clock."] },
-        { cat: 'wh', q: 'Who baked this chocolate cake?', a: 'My grandmother did.', d: ['In the oven.', "It's delicious."] },
-        { cat: 'wh', q: 'Who sits next to you in class?', a: 'My friend Sota.', d: ['At the front desk.', 'Every morning.'] },
-        { cat: 'wh', q: 'Who won the volleyball tournament?', a: 'The blue team did.', d: ['At the stadium.', 'Last Sunday.'] },
-        { cat: 'wh', q: 'Whose umbrella is by the door?', a: "It's Mina's.", d: ["It's raining.", 'By the window.'] },
-        { cat: 'wh', q: 'Whose notebook is on my desk?', a: "That's mine.", d: ["It's green.", 'In my backpack.'] },
-        { cat: 'wh', q: 'Which do you like better, cats or dogs?', a: 'I like dogs better.', d: ['Yes, I do.', 'Three dogs.'] },
-        { cat: 'wh', q: 'Which bus goes to the aquarium?', a: 'Number five.', d: ['By bus.', "At ten o'clock."] },
-        { cat: 'wh', q: 'Which season is colder, spring or winter?', a: 'Winter is colder.', d: ['In December.', "It's snowy."] },
-        { cat: 'wh', q: 'Why are you carrying a big towel?', a: 'Because I have swim class.', d: ['In my bag.', "At three o'clock."] },
-        { cat: 'wh', q: 'Why is everyone cheering so loudly?', a: 'Because we scored a point.', d: ['At the gym.', 'With the team.'] },
-        { cat: 'wh', q: 'How old is your little brother?', a: 'He is five.', d: ['He is fine.', 'In Osaka.'] },
-        { cat: 'wh', q: 'How are you feeling today?', a: 'Much better, thanks.', d: ['I am eight.', 'At home.'] },
-        { cat: 'wh', q: "How do you get to your grandma's house?", a: 'By train.', d: ['In Kyoto.', 'On Sunday.'] },
-        { cat: 'wh', q: 'How is the weather in Okinawa today?', a: "It's sunny and warm.", d: ['In summer.', 'At the beach.'] },
-        { cat: 'wh', q: 'How many players are on a volleyball court?', a: 'Six per team.', d: ['At the gym.', 'Yes, they are.'] },
-        { cat: 'wh', q: 'How much is this yellow T-shirt?', a: "It's ten dollars.", d: ["It's yellow.", 'Three shirts.'] },
-        { cat: 'daily', q: 'Here you are.', a: 'Thank you.', d: ['See you later.', "I'm fine."] },
-        { cat: 'daily', q: 'Thank you for your help.', a: "You're welcome.", d: ['Nice to meet you.', 'On Monday.'] },
-        { cat: 'daily', q: "I'm sorry I'm late.", a: "That's all right.", d: ["You're welcome.", 'In the park.'] },
-        { cat: 'daily', q: 'Nice to meet you.', a: 'Nice to meet you, too.', d: ['See you soon.', "I'm eight."] },
-        { cat: 'daily', q: 'See you tomorrow!', a: 'See you then.', d: ['Thank you very much.', 'Yes, I am.'] },
-        { cat: 'daily', q: 'Have a nice weekend!', a: 'Thanks, you too.', d: ['Yes, I do.', 'On Sunday.'] },
-        { cat: 'daily', q: 'Happy birthday, Ken!', a: 'Thank you so much.', d: ['Good night.', 'Yes, it is.'] },
-        { cat: 'daily', q: 'Good luck at the game!', a: "Thanks, I'll do my best.", d: ["You're welcome.", "At three o'clock."] },
-        { cat: 'daily', q: "Let's play volleyball after school!", a: 'Sounds great.', d: ['Yes, I am.', 'In the morning.'] },
-        { cat: 'daily', q: 'Shall we take a short break?', a: 'Good idea.', d: ['Yes, you are.', 'By train.'] },
-        { cat: 'daily', q: 'May I open the window?', a: 'Sure, go ahead.', d: ['Yes, I am.', "At nine o'clock."] },
-        { cat: 'daily', q: 'Would you like some orange juice?', a: 'Yes, please.', d: ['Yes, I do.', 'It is orange.'] },
-        { cat: 'daily', q: 'Can you help me carry this box?', a: 'Of course.', d: ["No, it isn't.", 'Under the desk.'] },
-        { cat: 'daily', q: 'Excuse me, is this seat free?', a: 'Yes, go ahead.', d: ['Yes, I have.', 'On the floor.'] },
-        { cat: 'daily', q: 'Pass me the salt, please.', a: 'Sure, here it is.', d: ["No, I don't.", 'In the kitchen.'] },
-        { cat: 'daily', q: 'I won the race today!', a: 'Congratulations.', d: ['Excuse me.', 'Good night.'] },
-        { cat: 'daily', q: 'Wait a minute, please.', a: 'Okay, take your time.', d: ["You're welcome.", 'By bus.'] },
-        { cat: 'daily', q: "Don't forget your umbrella.", a: 'Thanks for telling me.', d: ['Yes, it is.', 'In my room.'] },
-        { cat: 'daily', q: "It's time for dinner.", a: "I'm coming now.", d: ["At six o'clock.", "It's sunny."] },
-        { cat: 'daily', q: 'Good night, Mom.', a: 'Sweet dreams.', d: ['Good afternoon.', 'Nice to meet you.'] },
-        { cat: 'daily', q: "I'm home!", a: 'Welcome back.', d: ['See you later.', "You're welcome."] },
-        { cat: 'daily', q: 'May I try on this jacket?', a: 'Yes, of course.', d: ["It's ten dollars.", 'Yes, I do.'] },
-        { cat: 'daily', q: 'What a cute puppy!', a: 'Thanks, his name is Pochi.', d: ['At the park.', 'Yes, I can.'] },
-        { cat: 'daily', q: 'Here is a gift for you.', a: 'Thank you very much.', d: ['Good luck.', "At five o'clock."] },
-        { cat: 'daily', q: 'Let me carry that heavy bag.', a: "That's very kind of you.", d: ['Yes, I am.', 'Under the chair.'] },
-        { cat: 'daily', q: 'Are you ready to order?', a: 'Yes, curry and rice, please.', d: ['At the restaurant.', "No, I don't."] }
+        { cat: 'reply', q: 'Do you walk to school every day?', a: 'Yes, I do.', d: ['Yes, I am.', 'Yes, I can.'], qJa: "まいにち あるいて がっこうへ いく？", aJa: "はい、いくよ。", tip: "「Do you 〜?」できかれたら、I と do で返そう！（am や can はちがうよ）" },
+        { cat: 'reply', q: 'Do you have any brothers or sisters?', a: "No, I don't.", d: ["No, I'm not.", "No, I can't."], qJa: "おにいちゃんや いもうとなど、きょうだいは いる？", aJa: "いいえ、いないよ。", tip: "「Do you 〜?」の No は「No, I don't.」！（I'm not や can't はちがうよ）" },
+        { cat: 'reply', q: 'Do you like spicy food?', a: "No, I don't.", d: ["No, it isn't.", "No, I'm not."], qJa: "からい たべものは すき？", aJa: "いいえ、すきじゃないよ。", tip: "「Do you 〜?」できかれたら、I と don't で返そう！" },
+        { cat: 'reply', q: 'Does your brother play volleyball?', a: 'Yes, he does.', d: ['Yes, she does.', 'Yes, he is.'], qJa: "おにいちゃん（おとうと）は バレーボールを する？", aJa: "はい、するよ。", tip: "「Does」できかれたら does！brother（男の子1人）だから he になるよ！" },
+        { cat: "reply", q: "Does Akari live near the park?", a: "No, she doesn't.", d: ["No, he doesn't.", "No, she isn't."], qJa: "あかりは こうえんの ちかくに すんでいる？", aJa: "いいえ、すんでいないよ。", tip: "「Does」の No は doesn't！Akari（女の子1人）だから she になるよ！" },
+        { cat: 'reply', q: 'Does this bus go to the zoo?', a: 'Yes, it does.', d: ['Yes, it is.', 'Yes, I do.'], qJa: "このバスは どうぶつえんへ いく？", aJa: "はい、いくよ。", tip: "「Does」できかれたら does！this bus（もの1つ）だから it になるよ！" },
+        { cat: 'reply', q: 'Do those monkeys like bananas?', a: 'Yes, they do.', d: ['Yes, it does.', 'Yes, they are.'], qJa: "あのサルたちは バナナが すき？", aJa: "はい、すきだよ。", tip: "「Do」できかれたら do！monkeys（2ひきいじょう）だから they になるよ！" },
+        { cat: 'reply', q: 'Are you ready for the game?', a: 'Yes, I am.', d: ['Yes, I do.', 'Yes, it is.'], qJa: "しあいの じゅんびは できた？", aJa: "はい、できたよ。", tip: "「Are you 〜?」できかれたら、「Yes, I am.」で返そう！（do はちがうよ）" },
+        { cat: 'reply', q: 'Are you tired after practice?', a: "No, I'm not.", d: ["No, I don't.", "No, I can't."], qJa: "れんしゅうの あと、つかれた？", aJa: "いいえ、つかれていないよ。", tip: "「Are you 〜?」の No は「No, I'm not.」！（don't や can't はちがうよ）" },
+        { cat: 'reply', q: 'Is Mr. Tanaka your math teacher?', a: 'Yes, he is.', d: ['Yes, he does.', 'Yes, she is.'], qJa: "たなか先生は さんすうの 先生？", aJa: "はい、そうだよ。", tip: "「Is」できかれたら is！Mr. Tanaka（男の人1人）だから he になるよ！" },
+        { cat: 'reply', q: 'Is your sister in the kitchen?', a: "No, she isn't.", d: ["No, she doesn't.", "No, it isn't."], qJa: "おねえちゃん（いもうと）は 台所に いる？", aJa: "いいえ、いないよ。", tip: "「Is」の No は isn't！sister（女の子1人）だから she になるよ！" },
+        { cat: "reply", q: "Is this your blue water bottle?", a: "Yes, it is.", d: ["Yes, I am.", "Yes, it does."], qJa: "これは きみの あおい すいとう？", aJa: "はい、そうだよ。", tip: "「Is this 〜?」できかれたら、もの1つだから「Yes, it is.」で返そう！" },
+        { cat: 'reply', q: 'Is it raining outside right now?', a: "No, it isn't.", d: ["No, it doesn't.", "No, I'm not."], qJa: "いま、そとは あめが ふっている？", aJa: "いいえ、ふっていないよ。", tip: "「Is it 〜?」の No はそのまま「No, it isn't.」！（doesn't はちがうよ）" },
+        { cat: 'reply', q: 'Are these your running shoes?', a: 'Yes, they are.', d: ['Yes, it is.', 'Yes, they do.'], qJa: "これらは きみの うんどうぐつ？", aJa: "はい、そうだよ。", tip: "「Are these 〜?」は 2つ いじょう！だから「Yes, they are.」で返そう！" },
+        { cat: 'reply', q: 'Are the kids still at the gym?', a: "No, they aren't.", d: ["No, they don't.", "No, we aren't."], qJa: "子どもたちは まだ たいいくかんに いる？", aJa: "いいえ、いないよ。", tip: "「Are」の No は aren't！the kids（2人いじょう）だから they になるよ！" },
+        { cat: "reply", q: "Can you ride a bicycle?", a: "No, I can't.", d: ["No, I don't.", "No, I'm not."], qJa: "じてんしゃに のれる？", aJa: "いいえ、のれないよ。", tip: "「Can you 〜?（できる？）」の No は「No, I can't.」！（don't や I'm not はちがうよ）" },
+        { cat: 'reply', q: 'Can you speak French?', a: "No, I can't.", d: ["No, I don't.", "No, I'm not."], qJa: "フランスごを はなせる？", aJa: "いいえ、はなせないよ。", tip: "「Can you 〜?」の No は「No, I can't.」！（don't はちがうよ）" },
+        { cat: "reply", q: "Can Asei jump over that rope?", a: "Yes, he can.", d: ["Yes, he does.", "Yes, he is."], qJa: "あせいは あのなわを とびこえられる？", aJa: "はい、できるよ。", tip: "「Can」できかれたら can！Asei（男の子1人）だから he になるよ！" },
+        { cat: 'reply', q: 'Can penguins fly in the sky?', a: "No, they can't.", d: ["No, they don't.", "No, they aren't."], qJa: "ペンギンは そらを とべる？", aJa: "いいえ、とべないよ。", tip: "「Can」の No は can't！penguins（2わいじょう）だから they になるよ！" },
+        { cat: 'reply', q: 'Can your dog catch a ball?', a: 'Yes, it can.', d: ['Yes, it is.', 'Yes, I can.'], qJa: "きみの いぬは ボールを キャッチできる？", aJa: "はい、できるよ。", tip: "「Can」できかれたら can！your dog（いぬ1ぴき）だから it になるよ！" },
+        { cat: 'reply', q: 'Did you watch the match last night?', a: 'Yes, I did.', d: ['Yes, I do.', 'Yes, I was.'], qJa: "きのうの よる、しあいを みた？", aJa: "はい、みたよ。", tip: "「Did（〜した？）」できかれたら、did で返そう！（do や was はちがうよ）" },
+        { cat: 'reply', q: 'Did it snow here yesterday?', a: "No, it didn't.", d: ["No, it isn't.", "No, it doesn't."], qJa: "きのう、ここで ゆきが ふった？", aJa: "いいえ、ふらなかったよ。", tip: "「Did it 〜?」の No は「No, it didn't.」！（isn't や doesn't はちがうよ）" },
+        { cat: 'reply', q: 'Was the curry spicy?', a: "No, it wasn't.", d: ["No, it didn't.", "No, I wasn't."], qJa: "そのカレーは からかった？", aJa: "いいえ、からくなかったよ。", tip: "「Was（〜だった？）」の No は wasn't！curry（もの1つ）だから it だよ！" },
+        { cat: 'reply', q: 'Were you at the beach on Sunday?', a: 'Yes, I was.', d: ['Yes, I did.', 'Yes, I am.'], qJa: "にちようびに うみに いた？", aJa: "はい、いたよ。", tip: "「Were you 〜?（いた？）」の返事は「Yes, I was.」！（did や am はちがうよ）" },
+        { cat: 'wh', q: 'What time does the game start?', a: 'At three thirty.', d: ['In the gym.', 'It is volleyball.'], qJa: "しあいは なんじに はじまる？", aJa: "3じ 30ぷんに はじまるよ。", tip: "「What time」＝なんじ？ → 時間（At three thirty.）を えらぼう！" },
+        { cat: 'wh', q: 'What day of the week is it today?', a: "It's Friday.", d: ["It's sunny.", "At eight o'clock."], qJa: "きょうは なんようび？", aJa: "きんようびだよ。", tip: "「What day」＝なんようび？ → よう日（Friday）を えらぼう！" },
+        { cat: "wh", q: "What is inside that blue box?", a: "A new volleyball.", d: ["Under the table.", "At five o'clock."], qJa: "あの あおい はこの なかに なにが ある？", aJa: "あたらしい バレーボールだよ。", tip: "「What」＝なに？ → 中に入っている「もの（volleyball）」を えらぼう！" },
+        { cat: "wh", q: "What are you doing right now?", a: "I'm reading on the sofa.", d: ["In my room.", "Every Sunday."], qJa: "いま、なにを しているの？", aJa: "ソファで 本を よんでいるよ。", tip: "「What 〜 doing?」＝なにを している？ → 〜ing（reading）で答えよう！" },
+        { cat: "wh", q: "What class do you have on Saturday?", a: "English class.", d: ["At school.", "With my friend."], qJa: "どようびに なにの ならいごとが ある？", aJa: "えいごきょうしつだよ。", tip: "「What class」＝なにの きょうしつ？ → English class（えいごきょうしつ）を えらぼう！" },
+        { cat: "wh", q: "What did you eat for breakfast?", a: "Rice balls and yogurt.", d: ["At seven o'clock.", "In the kitchen."], qJa: "あさごはんに なにを たべた？", aJa: "おにぎりと ヨーグルトだよ。", tip: "「What 〜 eat?」＝なにを たべた？ → たべもの（Rice balls and yogurt.）を えらぼう！" },
+        { cat: "wh", q: "What season do you like best?", a: "I like winter.", d: ["In October.", "It is warm."], qJa: "どの きせつが いちばん すき？", aJa: "ふゆが すきだよ。", tip: "「What season」＝どの きせつ？ → winter（ふゆ）を えらぼう！" },
+        { cat: "wh", q: "What do you want to drink?", a: "Cold water, please.", d: ["In the cup.", "At noon."], qJa: "なにを のみたい？", aJa: "つめたい おみずを ください。", tip: "「What 〜 drink?」＝なにを のみたい？ → のみもの（Cold water）を えらぼう！" },
+        { cat: 'wh', q: 'Where did I put my blue cap?', a: 'On the sofa.', d: ["It's blue.", "At six o'clock."], qJa: "あおい ぼうしを どこに おいたっけ？", aJa: "ソファの うえだよ。", tip: "「Where」＝どこ？ → ばしょ（On the sofa.＝ソファの上）を えらぼう！" },
+        { cat: 'wh', q: 'Where is your new classmate from?', a: "She's from Canada.", d: ['At school.', 'By airplane.'], qJa: "あたらしい クラスメートは どこの しゅっしん？", aJa: "カナダ しゅっしんだよ。", tip: "「Where 〜 from?」＝どこから 来た？ → 国（from Canada）を えらぼう！" },
+        { cat: "wh", q: "Where are you going with that blue bag?", a: "To the library.", d: ["By bus.", "Some books."], qJa: "その あおい カバンを もって どこへ いくの？", aJa: "としょかんへ いくよ。", tip: "「Where 〜 going?」＝どこへ いく？ → ばしょ（To the library.＝としょかんへ）！" },
+        { cat: "wh", q: "Where is the nearest supermarket?", a: "Next to the park.", d: ["By train.", "At ten o'clock."], qJa: "いちばん ちかい スーパーは どこ？", aJa: "こうえんの となりだよ。", tip: "「Where」＝どこ？ → ばしょ（Next to the park.＝こうえんのとなり）を えらぼう！" },
+        { cat: "wh", q: "Where do pandas live?", a: "In the mountains.", d: ["They are white.", "Fish and meat."], qJa: "パンダは どこに すんでいる？", aJa: "やまの なかに すんでいるよ。", tip: "「Where 〜 live?」＝どこに すんでる？ → ばしょ（In the mountains.＝やまの中）を えらぼう！" },
+        { cat: 'wh', q: 'When is your school sports day?', a: 'In October.', d: ['At the playground.', 'With my parents.'], qJa: "うんどうかいは いつ？", aJa: "10がつだよ。", tip: "「When」＝いつ？ → 月や日にち（In October.＝10がつ）を えらぼう！" },
+        { cat: "wh", q: "When do you usually go to bed?", a: "At nine o'clock.", d: ["In my bedroom.", "Every night."], qJa: "ふだん、いつ ねる？", aJa: "9じに ねるよ。", tip: "「When」＝いつ？ → 時間（At nine o'clock.＝9じ）を えらぼう！" },
+        { cat: "wh", q: "When do you have abacus class?", a: "On Wednesdays and Fridays.", d: ["My teacher.", "At school."], qJa: "そろばんきょうしつは いつ？", aJa: "すいようびと きんようびだよ。", tip: "「When」＝いつ？ → よう日（On Wednesdays and Fridays.＝水・金ようび）を えらぼう！" },
+        { cat: "wh", q: "When do you play volleyball?", a: "On Sundays.", d: ["At the gym.", "It was fun."], qJa: "バレーボールは いつ するの？", aJa: "にちようびだよ。", tip: "「When」＝いつ？ → よう日（On Sundays.＝にちようび）を えらぼう！" },
+        { cat: 'wh', q: 'Who is that woman talking to Dad?', a: "She's our coach.", d: ['In the park.', "At four o'clock."], qJa: "パパと はなしている あの女の人は だれ？", aJa: "わたしたちの コーチだよ。", tip: "「Who」＝だれ？ → 人のこと（She's our coach.＝コーチ）を えらぼう！" },
+        { cat: 'wh', q: 'Who baked this chocolate cake?', a: 'My grandmother did.', d: ['In the oven.', "It's delicious."], qJa: "この チョコレートケーキは だれが やいたの？", aJa: "おばあちゃんが やいたよ。", tip: "「Who」＝だれ？ → 人（My grandmother did.＝おばあちゃん）を えらぼう！" },
+        { cat: "wh", q: "Who sits next to you in class?", a: "My friend Soya.", d: ["At the front desk.", "Every morning."], qJa: "クラスで となりに すわっているのは だれ？", aJa: "ともだちの そうやだよ。", tip: "「Who」＝だれ？ → 人の名前（My friend Soya.＝そうや）を えらぼう！" },
+        { cat: 'wh', q: 'Who won the volleyball tournament?', a: 'The blue team did.', d: ['At the stadium.', 'Last Sunday.'], qJa: "バレーの たいかいで だれ（どのチーム）が ゆうしょうした？", aJa: "あおいチームが かったよ。", tip: "「Who won?」＝だれが かった？ → 勝ったチーム（The blue team did.）！" },
+        { cat: "wh", q: "Whose umbrella is by the door?", a: "It's Mayo's.", d: ["It's raining.", "By the window."], qJa: "ドアの そばの かさは だれの？", aJa: "まよの かさだよ。", tip: "「Whose」＝だれの？ → 「〜のもの（Mayo's＝まよの）」を えらぼう！" },
+        { cat: 'wh', q: 'Whose notebook is on my desk?', a: "That's mine.", d: ["It's green.", 'In my backpack.'], qJa: "つくえの うえの ノートは だれの？", aJa: "わたしの だよ。", tip: "「Whose」＝だれの？ → 「わたしのもの（mine）」を えらぼう！" },
+        { cat: "wh", q: "Which do you like better, pandas or lions?", a: "I like pandas better.", d: ["Yes, I do.", "Three lions."], qJa: "パンダと ライオン、どっちの ほうが すき？", aJa: "パンダの ほうが すきだよ。", tip: "「Which 〜 better?」＝どっちが すき？ → Yes/No じゃなく「pandas better」で答えよう！" },
+        { cat: 'wh', q: 'Which bus goes to the aquarium?', a: 'Number five.', d: ['By bus.', "At ten o'clock."], qJa: "どの バスが すいぞくかんへ いく？", aJa: "5ばんの バスだよ。", tip: "「Which bus」＝どのバス？ → 番号（Number five.＝5ばん）を えらぼう！" },
+        { cat: 'wh', q: 'Which season is colder, spring or winter?', a: 'Winter is colder.', d: ['In December.', "It's snowy."], qJa: "はると ふゆ、どっちの きせつが さむい？", aJa: "ふゆの ほうが さむいよ。", tip: "「Which 〜 colder?」＝どっちが さむい？ → くらべて「Winter is colder.」！" },
+        { cat: "wh", q: "Why are you carrying a blue water bottle?", a: "Because I have volleyball.", d: ["In my bag.", "At three o'clock."], qJa: "なぜ あおい すいとうを もっているの？", aJa: "バレーボールが あるからだよ。", tip: "「Why」＝なぜ？ → かならず「Because（〜だから）」で答えよう！" },
+        { cat: 'wh', q: 'Why is everyone cheering so loudly?', a: 'Because we scored a point.', d: ['At the gym.', 'With the team.'], qJa: "なぜ みんな おおきな こえで おうえんしてるの？", aJa: "1てん とったからだよ。", tip: "「Why」＝なぜ？ → かならず「Because（〜だから）」で答えよう！" },
+        { cat: 'wh', q: 'How old is your little brother?', a: 'He is five.', d: ['He is fine.', 'In Osaka.'], qJa: "おとうとは なんさい？", aJa: "5さいだよ。", tip: "「How old」＝なんさい？ → ねんれいの数（He is five.）！（fine＝げんき とまちがえないで！）" },
+        { cat: 'wh', q: 'How are you feeling today?', a: 'Much better, thanks.', d: ['I am eight.', 'At home.'], qJa: "きょうの ちょうしは どう？", aJa: "ずっと よくなったよ、ありがとう。", tip: "「How are you feeling?」＝げんき？ぐあいはどう？ → 「Much better（よくなった）」！" },
+        { cat: 'wh', q: "How do you get to your grandma's house?", a: 'By train.', d: ['In Kyoto.', 'On Sunday.'], qJa: "おばあちゃんの いえまで どうやって いく？", aJa: "でんしゃで いくよ。", tip: "「How do you get to 〜?」＝どうやって いく？ → のりもの（By train.＝でんしゃで）！" },
+        { cat: 'wh', q: 'How is the weather in Okinawa today?', a: "It's sunny and warm.", d: ['In summer.', 'At the beach.'], qJa: "きょうの おきなわの てんきは どう？", aJa: "はれて あたたかいよ。", tip: "「How is the weather?」＝てんきは どう？ → sunny and warm（はれであたたかい）！" },
+        { cat: 'wh', q: 'How many players are on a volleyball court?', a: 'Six per team.', d: ['At the gym.', 'Yes, they are.'], qJa: "バレーの コートには なん人の せんしゅが いる？", aJa: "1チーム 6人だよ。", tip: "「How many」＝いくつ・なん人？ → 数（Six per team.＝6人）を えらぼう！" },
+        { cat: "wh", q: "How much is this blue T-shirt?", a: "It's ten dollars.", d: ["It's blue.", "Three shirts."], qJa: "この あおい Tシャツは いくら？", aJa: "10ドルだよ。", tip: "「How much」＝いくら？ → ねだん（ten dollars＝10ドル）を えらぼう！" },
+        { cat: 'daily', q: 'Here you are.', a: 'Thank you.', d: ['See you later.', "I'm fine."], qJa: "はい、どうぞ。", aJa: "ありがとう。", tip: "「Here you are.（はい、どうぞ）」と わたされたら → 「Thank you.（ありがとう）」！" },
+        { cat: 'daily', q: 'Thank you for your help.', a: "You're welcome.", d: ['Nice to meet you.', 'On Monday.'], qJa: "てつだってくれて ありがとう。", aJa: "どういたしまして。", tip: "「Thank you.（ありがとう）」と 言われたら → 「You're welcome.（どういたしまして）」！" },
+        { cat: 'daily', q: "I'm sorry I'm late.", a: "That's all right.", d: ["You're welcome.", 'In the park.'], qJa: "おくれて ごめんなさい。", aJa: "だいじょうぶだよ（気にしないで）。", tip: "「I'm sorry.（ごめんね）」と あやまられたら → 「That's all right.（いいよ）」！" },
+        { cat: 'daily', q: 'Nice to meet you.', a: 'Nice to meet you, too.', d: ['See you soon.', "I'm eight."], qJa: "はじめまして。", aJa: "こちらこそ、はじめまして。", tip: "「Nice to meet you.」と言われたら、さいごに「too（こちらこそ）」をつけて返そう！" },
+        { cat: 'daily', q: 'See you tomorrow!', a: 'See you then.', d: ['Thank you very much.', 'Yes, I am.'], qJa: "また あしたね！", aJa: "また そのときにね！", tip: "「See you tomorrow!（またあした）」→ 「See you then.（またそのときね）」で返そう！" },
+        { cat: 'daily', q: 'Have a nice weekend!', a: 'Thanks, you too.', d: ['Yes, I do.', 'On Sunday.'], qJa: "たのしい しゅうまつを！", aJa: "ありがとう、きみもね。", tip: "「Have a nice 〜!（たのしんでね）」→ 「Thanks, you too.（ありがとう、あなたもね）」！" },
+        { cat: "daily", q: "Happy birthday, Keigo!", a: "Thank you so much.", d: ["Good night.", "Yes, it is."], qJa: "たんじょうび おめでとう、けいご！", aJa: "ほんとうに ありがとう。", tip: "「Happy birthday!（おめでとう）」と おいわいされたら → 「Thank you so much.」！" },
+        { cat: 'daily', q: 'Good luck at the game!', a: "Thanks, I'll do my best.", d: ["You're welcome.", "At three o'clock."], qJa: "しあい、がんばってね！", aJa: "ありがとう、ぜんりょくで がんばるよ。", tip: "「Good luck!（がんばって）」と おうえんされたら → 「Thanks, I'll do my best.（がんばるよ）」！" },
+        { cat: 'daily', q: "Let's play volleyball after school!", a: 'Sounds great.', d: ['Yes, I am.', 'In the morning.'], qJa: "ほうかごに バレーボールを しよう！", aJa: "いいね！（さんせい！）", tip: "「Let's 〜!（〜しよう！）」と さそわれたら → 「Sounds great.（いいね！）」で返そう！" },
+        { cat: 'daily', q: 'Shall we take a short break?', a: 'Good idea.', d: ['Yes, you are.', 'By train.'], qJa: "すこし きゅうけい しようか？", aJa: "いい かんがえだね！", tip: "「Shall we 〜?（〜しようか？）」と さそわれたら → 「Good idea.（いいね！）」！" },
+        { cat: 'daily', q: 'May I open the window?', a: 'Sure, go ahead.', d: ['Yes, I am.', "At nine o'clock."], qJa: "まどを あけても いい？", aJa: "いいよ、どうぞ。", tip: "「May I 〜?（〜してもいい？）」→ 「Sure, go ahead.（いいよ、どうぞ）」でOKを出そう！" },
+        { cat: "daily", q: "Would you like some fruit and yogurt?", a: "Yes, please.", d: ["Yes, I do.", "In the kitchen."], qJa: "フルーツと ヨーグルトは いかがですか？", aJa: "はい、おねがいします。", tip: "「Would you like 〜?（いかが？）」の Yes は かならず「Yes, please.」！" },
+        { cat: 'daily', q: 'Can you help me carry this box?', a: 'Of course.', d: ["No, it isn't.", 'Under the desk.'], qJa: "このはこを はこぶのを てつだってくれる？", aJa: "もちろん！", tip: "「Can you help me?（てつだって？）」と たのまれたら → 「Of course.（もちろん！）」！" },
+        { cat: 'daily', q: 'Excuse me, is this seat free?', a: 'Yes, go ahead.', d: ['Yes, I have.', 'On the floor.'], qJa: "すみません、このせきは あいていますか？", aJa: "はい、どうぞ すわってください。", tip: "「is this seat free?（ここあいてる？）」→ 「Yes, go ahead.（はい、どうぞ）」！" },
+        { cat: 'daily', q: 'Pass me the salt, please.', a: 'Sure, here it is.', d: ["No, I don't.", 'In the kitchen.'], qJa: "しおを とって ください。", aJa: "いいよ、はいどうぞ。", tip: "「Pass me 〜（〜をとって）」と たのまれたら → 「Sure, here it is.（はいどうぞ）」！" },
+        { cat: 'daily', q: 'I won the race today!', a: 'Congratulations.', d: ['Excuse me.', 'Good night.'], qJa: "きょう、きょうそうで 1ばんに なったよ！", aJa: "おめでとう！", tip: "「I won!（かったよ！）」とうれしい ほうこくを聞いたら → 「Congratulations.（おめでとう）」！" },
+        { cat: 'daily', q: 'Wait a minute, please.', a: 'Okay, take your time.', d: ["You're welcome.", 'By bus.'], qJa: "ちょっと まって ください。", aJa: "いいよ、ゆっくりで だいじょうぶだよ。", tip: "「Wait a minute.（ちょっとまって）」と言われたら → 「Okay, take your time.（ゆっくりどうぞ）」！" },
+        { cat: 'daily', q: "Don't forget your umbrella.", a: 'Thanks for telling me.', d: ['Yes, it is.', 'In my room.'], qJa: "かさを わすれないでね。", aJa: "おしえてくれて ありがとう。", tip: "「Don't forget 〜（わすれないで）」と 教えてくれたら → 「Thanks for telling me.」！" },
+        { cat: 'daily', q: "It's time for dinner.", a: "I'm coming now.", d: ["At six o'clock.", "It's sunny."], qJa: "ばんごはんの 時間だよ。", aJa: "いま いくよー！", tip: "「It's time for dinner.（ごはんだよ）」と よばれたら → 「I'm coming now.（いまいくよ）」！" },
+        { cat: 'daily', q: 'Good night, Mom.', a: 'Sweet dreams.', d: ['Good afternoon.', 'Nice to meet you.'], qJa: "おやすみ、ママ。", aJa: "いい ゆめを みてね。", tip: "「Good night.（おやすみ）」と 言われたら → 「Sweet dreams.（いいゆめを）」で返そう！" },
+        { cat: 'daily', q: "I'm home!", a: 'Welcome back.', d: ['See you later.', "You're welcome."], qJa: "ただいま！", aJa: "おかえりなさい！", tip: "「I'm home!（ただいま！）」と言われたら → 「Welcome back.（おかえり！）」！" },
+        { cat: 'daily', q: 'May I try on this jacket?', a: 'Yes, of course.', d: ["It's ten dollars.", 'Yes, I do.'], qJa: "このジャケットを しちゃく（きてみても）いいですか？", aJa: "はい、もちろんです。", tip: "「May I 〜?（〜してもいい？）」と聞かれたら → 「Yes, of course.（はい、もちろん）」！" },
+        { cat: 'daily', q: 'What a cute puppy!', a: 'Thanks, his name is Pochi.', d: ['At the park.', 'Yes, I can.'], qJa: "なんて かわいい こいぬ なの！", aJa: "ありがとう、なまえは ポチだよ。", tip: "「What a cute 〜!（なんてかわいいの！）」と ほめられたら → 「Thanks（ありがとう）」で返そう！" },
+        { cat: 'daily', q: 'Here is a gift for you.', a: 'Thank you very much.', d: ['Good luck.', "At five o'clock."], qJa: "きみへの プレゼントだよ。", aJa: "ほんとうに ありがとう。", tip: "「Here is a gift（プレゼントだよ）」と もらったら → 「Thank you very much.」！" },
+        { cat: 'daily', q: 'Let me carry that heavy bag.', a: "That's very kind of you.", d: ['Yes, I am.', 'Under the chair.'], qJa: "その おもい カバン、わたしが もつよ。", aJa: "とても やさしいね（ありがとう）。", tip: "「Let me 〜（わたしがやるよ）」と しんせつにしてくれたら → 「That's very kind of you.」！" },
+        { cat: 'daily', q: 'Are you ready to order?', a: 'Yes, curry and rice, please.', d: ['At the restaurant.', "No, I don't."], qJa: "ちゅうもんは おきまりですか？", aJa: "はい、カレーライスを ください。", tip: "レストランで「ready to order?（ちゅうもんは？）」→ たべたいもの＋「please」で答えよう！" }
       ];
 
       const VOLLEY_BUDDIES = {
@@ -40575,7 +40587,7 @@
       function formatVolleyMissQuestionHTML(qStr) {
         const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         const safe = esc(qStr);
-        const reKw = /^(What time|What color|What day|What sport|What season|What subject|What a|What|Where|When|Whose|Who|Which|Why|How many|How much|How old|How long|How often|How|Did|Does|Do|Was|Were|Can|Will|Are|Is|May I|Shall we|Would you like|Here you are|Here is|Nice to meet|See you|Have a nice)\b/i;
+        const reKw = /^(Are you ready to order|What day of the week|What time|What color|What day|What sport|What season|What subject|What class|What a cute|What a|What|Where|When|Whose|Who|Which|Why|How many|How much|How old|How long|How often|How|Did|Does|Do|Was|Were|Can|Will|Are|Is|May I|Shall we|Would you like|Here you are|Here is|Nice to meet|See you|Have a nice|Happy birthday|Good luck|Good night|Thank you|I'm sorry|I'm home|Let's|Let me|Don't forget|It's time for|Pass me|Wait a minute|Excuse me|I won)\b/i;
         return safe.replace(reKw, '<mark class="f25-vol-kw">$1</mark>');
       }
 
@@ -41581,14 +41593,13 @@
         );
         sh.rotation.x = -Math.PI / 2;
         sh.position.y = 0.062;
-        const plate = makeVolleyNameplate(label, isYouTeam);
-        plate.position.set(0, 0.25, 0.45);
+        // v176: Nameplates removed so the 3D court stays clean and characters are recognized directly by look
+        const plate = null;
         const group = new THREE.Group();
         group.add(sh);
         group.add(handL);
         group.add(sprite);
         group.add(handR);
-        group.add(plate);
         volleyMatchGroup.add(group);
         const actor = {
           artKey,
@@ -41799,6 +41810,7 @@
       // v129: Crisp 1-line Japanese point explanation shown when missing a volleyball question
       function getVolleyMissTip(qObj) {
         if (!qObj || !qObj.q) return '文の意味をよく見よう';
+        if (qObj.tip) return qObj.tip;
         const ql = qObj.q.trim().toLowerCase();
         if (ql.startsWith('what time')) return 'What time＝「何時？」';
         if (ql.startsWith('what color')) return 'What color＝「何色？」';
@@ -42390,14 +42402,24 @@
         const mm = $('f25-volley-miss-modal');
         const mBadge = $('f25-vol-miss-badge');
         const mQ = $('f25-vol-miss-q');
+        const mQJa = $('f25-vol-miss-qja');
         const mTip = $('f25-vol-miss-tip');
         const mAns = $('f25-vol-miss-ans');
+        const mAJa = $('f25-vol-miss-aja');
         const mSpeak = $('f25-vol-miss-speak');
         const mNext = $('f25-vol-miss-next');
         if (mBadge) mBadge.textContent = badgeText || '💡 まちがえちゃった！';
         if (mQ) mQ.innerHTML = qObj ? formatVolleyMissQuestionHTML(qObj.q) : '';
+        if (mQJa) {
+          mQJa.textContent = (qObj && qObj.qJa) ? `「${qObj.qJa}」` : '';
+          mQJa.style.display = (qObj && qObj.qJa) ? '' : 'none';
+        }
         if (mTip) mTip.textContent = qObj ? `📌 ${getVolleyMissTip(qObj)}` : (fallbackTip || '');
         if (mAns) mAns.textContent = qObj ? qObj.a : '';
+        if (mAJa) {
+          mAJa.textContent = (qObj && qObj.aJa) ? `（${qObj.aJa}）` : '';
+          mAJa.style.display = (qObj && qObj.aJa) ? '' : 'none';
+        }
         if (mSpeak) {
           mSpeak.onclick = () => {
             if (qObj) speakVolleyLine(`${qObj.q} ... ${qObj.a}`);
