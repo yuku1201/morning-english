@@ -30836,6 +30836,10 @@
       wc_boy_side_spike: "./assets/images/wc_boy_side_spike.webp",
       wc_boy_side_serve_back: "./assets/images/wc_boy_side_serve_back.webp",
       wc_boy_side_serve_hit_back: "./assets/images/wc_boy_side_serve_hit_back.webp",
+      wc_boy_side_toss: "./assets/images/wc_boy_side_toss.webp",
+      wc_panda_toss: "./assets/images/wc_panda_toss.webp",
+      wc_elephant_toss: "./assets/images/wc_elephant_toss.webp",
+      wc_tiger_toss: "./assets/images/wc_tiger_toss.webp",
         wc_komodo: "./assets/images/099_wc_komodo_db682658b0.webp",
         wc_snowleopard: "./assets/images/100_wc_snowleopard_25c2e90bed.webp",
         wc_chick: "./assets/images/101_wc_chick_9f5e03964e.webp",
@@ -40455,7 +40459,7 @@
         const actor = {
           artKey,
           group, sprite, shadow: sh, plate, handL, handR, handScale: hScale, baseH: h,
-          normalTex: tex, blockTex: null, digTex: null, spikeTex: null, serveBackTex: null, serveHitBackTex: null, usingBlockTex: false,
+          normalTex: tex, blockTex: null, digTex: null, spikeTex: null, tossTex: null, serveBackTex: null, serveHitBackTex: null, usingBlockTex: false,
           facing: f0,
           x: 0, z: 0, tx: 0, tz: 0, y: 0,
           jumpT: 0, jumpH: 0, jumpFwdX: 0, jumpType: 'spike', jumpDur: 0.58,
@@ -40466,6 +40470,7 @@
         getVolleyActorTex(artKey + '_block', (bt) => { actor.blockTex = bt; });
         getVolleyActorTex(artKey + '_dig',   (dt) => { actor.digTex = dt; });
         getVolleyActorTex(artKey + '_spike', (st) => { actor.spikeTex = st; });
+        getVolleyActorTex(artKey + '_toss',  (tt) => { actor.tossTex = tt; });
         getVolleyActorTex(artKey + '_serve_back', (sb) => { actor.serveBackTex = sb; });
         getVolleyActorTex(artKey + '_serve_hit_back', (sh) => { actor.serveHitBackTex = sh; });
         return actor;
@@ -41251,6 +41256,9 @@
         const cimg = $('f25-vol-cutin-img');
         const ct = $('f25-vol-cutin-txt');
         if (!ci) return;
+        const nowMs = performance.now();
+        if (volleyGame.cutinTimer || (nowMs - (volleyGame.lastCutinMs || 0)) < 2600) return;
+        volleyGame.lastCutinMs = nowMs;
         const key = VOLLEY_CUTIN_MAP[actorKey] ? actorKey : 'boy';
         if (cimg) cimg.src = VOLLEY_CUTIN_MAP[key];
         if (ct) ct.textContent = titleTxt || '⚡ ひっさつスパイク!!';
@@ -41271,6 +41279,7 @@
       function startVolleyPoint() {
         hideVolleyMissModal();
         hideVolleySpecialCutin();
+        volleyGame.lastCutinMs = 0;
         clearVolleyTimers();
         if (volleyGame.calloutTimer) { clearTimeout(volleyGame.calloutTimer); volleyGame.calloutTimer = null; }
         if (volCalloutEl) volCalloutEl.classList.remove('show');
@@ -41741,8 +41750,10 @@
         }
         volleyGame.correctCount++;
         volleyGame.rally++;
-        volleyGame.touchChain = Math.min(3, (volleyGame.touchChain || 0) + 1);
-        updateVolleyChainBadge();
+        if (volleyGame.qMode !== 'serve') {
+          volleyGame.touchChain = Math.min(3, (volleyGame.touchChain || 0) + 1);
+          updateVolleyChainBadge();
+        }
         const prevGauge = volleyGame.specialGauge || 0;
         volleyGame.specialGauge = Math.min(VOLLEY_SPECIAL_MAX, prevGauge + 1);
         updateVolleySpecialGaugeUI();
@@ -41763,7 +41774,7 @@
 
         // === 1. SERVE (Jump Serve / Floater Serve / Lucky Net-In!) ===
         if (volleyGame.qMode === 'serve') {
-          volleyGame.serveBackViewT = 0.78;
+          volleyGame.serveBackViewT = 1.65;
           const doNetIn = Math.random() < 0.10;
           if (doNetIn) {
             triggerVolleyJump(you, 'floater', 1.2, 0.8, 0.52);
@@ -41791,27 +41802,30 @@
             return;
           }
 
-          if (isFast) {
-            // Approach run-up + forward Jump Serve!
-            triggerVolleyJump(you, 'serve', 2.0, 1.35, 0.64);
-            startVolleySpikeArc(0x38bdf8);
-            triggerVolleyCamShot({ dur: 1.95, camX: -10.4, camY: 4.80, camZ: you.z * 0.70, lookX: 3.4, lookY: 1.35, lookZ: 0.0, trackBall: 0.24, fovZoom: -5, pov: true, noFadeIn: true });
-            you.tx = -4.6; you.tz = 1.7;
-            playVolleySfx('spike');
-            triggerVolleyJuice({ hitStop: 0.07, shake: 0.55, zoom: 0.55, flash: false, speedlines: true, goldLines: true, speedDur: 420 });
-            spawnVolleyStarBurst(you.x + 0.6, 2.6, you.z, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.15);
-            showVolleyCallout('⚡ JUMP SERVE!!', '助走からの豪快ジャンプサーブ！', 900);
-            triggerCpuReturn(true, 'ACE', 'power');
-          } else {
-            // Knuckleball Floater Serve!
-            triggerVolleyJump(you, 'floater', 0.90, 0.45, 0.46);
-            startVolleySpikeArc(0x7dd3fc);
-            triggerVolleyCamShot({ dur: 1.85, camX: -10.4, camY: 4.85, camZ: you.z * 0.70, lookX: 3.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.24, fovZoom: -5, pov: true, noFadeIn: true });
-            you.tx = -4.6; you.tz = 1.7;
-            playVolleySfx('hit');
-            showVolleyCallout('🌊 FLOATER SERVE!', 'ゆれて落ちる変化球サーブ！', 900);
-            triggerCpuReturn(false, 'FLOATER', 'floater');
-          }
+          // v152: Crisp Toss-Up -> Contact -> Follow-Through in End-Court Back-View (no sideways snap, no giant arc dots!)
+          const _tossX = you.x + 0.55, _tossZ = you.z - 0.55;
+          triggerVolleyCamShot({ dur: isFast ? 1.55 : 1.48, camX: -10.4, camY: 4.65, camZ: you.z * 0.72, lookX: 3.2, lookY: 1.45, lookZ: 0.0, trackBall: 0.20, fovZoom: -4, pov: true, noFadeIn: true });
+          launchVolleyBall(_tossX, isFast ? 3.25 : 2.65, _tossZ, isFast ? 3.45 : 2.85, 0.18, false, () => {
+            if (isFast) {
+              triggerVolleyJump(you, 'serve', 1.85, 0.75, 0.58);
+              triggerVolleyContactRing(_tossX, 3.10, _tossZ, 1.35);
+              playVolleySfx('spike');
+              triggerVolleyJuice({ hitStop: 0.06, shake: 0.45, zoom: 0.45, flash: false, speedlines: true, goldLines: true, speedDur: 380 });
+              spawnVolleyStarBurst(_tossX, 3.05, _tossZ, [0xfef08a, 0x38bdf8, 0xffffff], 14, 0.14);
+              showVolleyCallout('⚡ JUMP SERVE!!', '助走からの豪快ジャンプサーブ！', 900);
+              triggerCpuReturn(true, 'ACE', 'power');
+            } else {
+              triggerVolleyJump(you, 'floater', 0.85, 0.35, 0.44);
+              triggerVolleyContactRing(_tossX, 2.55, _tossZ, 1.05);
+              playVolleySfx('hit');
+              spawnVolleyStarBurst(_tossX, 2.50, _tossZ, [0xe0f2fe, 0x38bdf8, 0xffffff], 10, 0.11);
+              showVolleyCallout('🌊 FLOATER SERVE!', 'ゆれて落ちる変化球サーブ！', 900);
+              triggerCpuReturn(false, 'FLOATER', 'floater');
+            }
+            addVolleyTimer(() => {
+              you.tx = -4.6; you.tz = 1.7;
+            }, 620);
+          }, false);
           return;
         }
 
@@ -41885,7 +41899,7 @@
               volleyGame.stats.setterTwos++;
               triggerVolleyJuice({ hitStop: 0.08, shake: 0.6, zoom: 0.65, flash: true, speedlines: true, goldLines: true, speedDur: 420 });
               spawnVolleyStarBurst(setter.x + 0.4, 2.8, setter.z, [0xfacc15, 0xfef08a, 0xffffff], 14, 0.14);
-              showVolleySpecialCutin('🐼 パンダ・ツーアタック!!', 'panda'); showVolleyCallout('🐼 パンダ・ツーアタック!!', 'セッターが2タッチ目で意表をついた！', 1100);
+              showVolleyCallout('🐼 パンダ・ツーアタック!!', 'セッターが2タッチ目で意表をついた！', 1100);
               triggerCpuReturn(false, 'FEINT', 'feint');
               return;
             }
@@ -41894,7 +41908,11 @@
             triggerVolleySet(setter);
             if (isPandaGoldenToss) {
               spawnVolleyStarBurst(setter.x + 0.25, 2.85, setter.z, [0xfacc15, 0xfef08a, 0xffffff], 12, 0.12);
-              showVolleySpecialCutin('🐼 黄金ハイトス!!', 'panda'); showVolleyCallout('🐼 黄金ハイトス!!', 'セッター・パンダの極上セット！', 900);
+              const isToughSet = (doPancake || isOutOfCourt || isClutch || setupBackAtk);
+              if (isToughSet && (volleyGame.specialGauge || 0) < VOLLEY_SPECIAL_MAX) {
+                showVolleySpecialCutin('🐼 神トス!! 黄金ハイトス！', 'panda');
+              }
+              showVolleyCallout('🐼 黄金ハイトス!!', 'セッター・パンダの極上セット！', 900);
             }
             // #3 Footwork: Spiker sprints forward from 2-step pull-back right into the takeoff spot!
             spiker.tx = setupBackAtk ? -3.95 : (atkX - 0.35);
@@ -42090,7 +42108,7 @@
             }
             volleyGame.netRippleT = 1.25;
             playVolleySfx('special_spike');
-            showVolleySpecialCutin(spInfo.title, (spiker === volleyGame.actors.you) ? 'boy' : (volleyGame.partnerId || 'boy'));
+            if (spiker === volleyGame.actors.you) { showVolleySpecialCutin(spInfo.title, 'boy'); } else if (volleyGame.partnerId === 'tiger') { showVolleySpecialCutin(spInfo.title, 'tiger'); }
             triggerVolleyJuice({ hitStop: 0.11, shake: 0.85, zoom: 0.80, flash: false, speedlines: true, rainbow: true, speedDur: 650 });
             spawnVolleyStarBurst(spiker.x + 0.5, 3.0, spiker.z, spInfo.palette, 36, 0.24);
             showVolleyCallout(spInfo.title, spInfo.sub, 1300);
@@ -43522,6 +43540,8 @@
                   : (h.mode === 'feint' ? (idx % 2 === 0 ? 0xffffff : 0xd8b4fe)
                     : (h.mode === 'power' ? (idx % 2 === 0 ? 0xfef08a : 0xffffff) : 0xffffff))));
             tm.material.color.setHex(col);
+            const _tSc = (volleyGame.serveBackViewT || 0) > 0 ? 0.46 : 1.0;
+            tm.scale.set(_tSc, _tSc, _tSc);
           } else {
             tm.visible = false;
           }
@@ -43672,8 +43692,9 @@
               }
             }
             const _isDigPose = (a.digT > 0 || a.diveT > 0 || _isPrimaryRecReady);
+            const _isTossPose = (a.setT > 0);
             const _isYouActor = Boolean(volleyGame.actors && a === volleyGame.actors.you);
-            const _isServeBackHit = _isYouActor && (volleyGame.serveBackViewT || 0) > 0 && a.jumpT > 0 && _jumpU < 0.86;
+            const _isServeBackHit = _isYouActor && (volleyGame.serveBackViewT || 0) > 0;
             const _isServeBackReady = _isYouActor && volleyGame.server === 'you' && (
               volleyGame.phase === 'ready' ||
               (volleyGame.phase === 'question' && volleyGame.qMode === 'serve')
@@ -43687,7 +43708,9 @@
                     ? a.blockTex
                     : ((_isSpikePose && a.spikeTex)
                       ? a.spikeTex
-                      : ((_isDigPose && a.digTex) ? a.digTex : a.normalTex))));
+                      : ((_isTossPose && a.tossTex)
+                        ? a.tossTex
+                        : ((_isDigPose && a.digTex) ? a.digTex : a.normalTex)))));
               if (a.sprite.material.map !== _wantTex) {
                 a.sprite.material.map = _wantTex;
                 a.sprite.material.needsUpdate = true;
