@@ -1462,7 +1462,14 @@
     #modal-world-farm.volley-match-active .f25-farm-tabs,
     #modal-world-farm.volley-match-active .f25-farm-header,
     #modal-world-farm.volley-match-active #farm-dialogue-strip { display: none !important; }
-    #farm-scene-stage.volley-compact { min-height: 62dvh !important; flex: 1 1 auto !important; }
+    #farm-scene-stage.volley-compact { min-height: 0 !important; flex: 1 1 0% !important; }
+    #modal-world-farm.volley-match-active #f25-volley-dock {
+      padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
+    }
+    @keyframes vol-banner-bob {
+      0%, 100% { transform: translateX(-50%) translateY(0px) scale(1); }
+      50% { transform: translateX(-50%) translateY(-4px) scale(1.03); }
+    }
     #f25-volley-swipe-pad {
       position: absolute;
       inset: 0;
@@ -1471,9 +1478,8 @@
       touch-action: none;
       user-select: none;
       -webkit-user-select: none;
-      cursor: grab;
+      cursor: pointer;
     }
-    #f25-volley-swipe-pad:active { cursor: grabbing; }
     #f25-volley-swipe-pad.hidden { display: none !important; }
     #f25-vol-swipe-canvas {
       position: absolute;
@@ -1485,19 +1491,23 @@
     #f25-vol-swipe-banner {
       position: absolute;
       left: 50%;
-      bottom: 18px;
+      bottom: max(14px, env(safe-area-inset-bottom));
       transform: translateX(-50%);
-      padding: 8px 18px;
+      max-width: calc(100% - 24px);
+      padding: 7px 16px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(15,23,42,0.90), rgba(2,132,199,0.94), rgba(15,23,42,0.90));
+      background: linear-gradient(90deg, rgba(15,23,42,0.92), rgba(2,132,199,0.95), rgba(15,23,42,0.92));
       border: 2px solid #fde047;
       color: #fffbeb;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
+      text-align: center;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       box-shadow: 0 8px 24px rgba(0,0,0,0.48);
       pointer-events: none;
-      animation: sling-hint-bob 0.85s ease-in-out infinite;
+      animation: vol-banner-bob 0.85s ease-in-out infinite;
     }
     .f25-vol-top {
       pointer-events: auto; display: flex; flex-direction: column; gap: 3px;
@@ -44226,7 +44236,7 @@
         volLiberoPillEl.classList.toggle('hidden', !show);
       }
 
-      // v196: Interactive Up-Swipe Receive Controller (Timing Ring on 3D Landing Spot + A-Pass / B-Pass!)
+      // v197: Direct-Tap Receive Controller (案B1: Tap the glowing ball ring when YOU receive; Teammate auto-receives!)
       let activeVolleySwipeCleanup = null;
       function stopVolleySwipePrompt() {
         if (typeof activeVolleySwipeCleanup === 'function') {
@@ -44242,10 +44252,35 @@
         stopVolleySwipePrompt();
         volleyGame.qMode = mode;
         volleyGame.qAnswered = false;
-        volleyGame.phase = 'receive_swipe';
         volleyGame.lastPassGrade = null;
 
-        // Hide bottom English dock during Receive Swipe so 3D court expands to 85%+ of screen!
+        // Check who is closest to the incoming ball: ONLY ask player to tap when YOU receive!
+        if (volleyGame.actors && volleyGame.ball) {
+          const { you, partner } = volleyGame.actors;
+          const dYou = Math.hypot(volleyGame.ball.x - you.x, volleyGame.ball.z - you.z);
+          const dPart = Math.hypot(volleyGame.ball.x - partner.x, volleyGame.ball.z - partner.z);
+          if (dPart < dYou - 0.15) {
+            // Teammate automatically receives cleanly -> tosses to you!
+            const autoGrade = (Math.random() < 0.45) ? 'A' : 'B';
+            completeVolleyReceiveSwipe(mode, autoGrade, 0.5, true);
+            return;
+          }
+        }
+
+        volleyGame.phase = 'receive_swipe';
+
+        // Update top HUD so stale previous English question never lingers during Receive!
+        if (typeof volPhaseTagEl !== 'undefined' && volPhaseTagEl) {
+          volPhaseTagEl.textContent = (mode === 'follow') ? '🏃 FOLLOW!' : '🏐 RECEIVE!';
+        }
+        if (typeof volQTextEl !== 'undefined' && volQTextEl) {
+          volQTextEl.textContent = 'リングが黄色になったらタップしてレシーブ！';
+        }
+        if (typeof volTimerBarEl !== 'undefined' && volTimerBarEl) {
+          volTimerBarEl.style.width = '100%';
+        }
+
+        // Hide bottom English dock during Receive Tap so 3D court expands cleanly
         if (volDockEl) volDockEl.classList.add('hidden');
         requestAnimationFrame(() => resize25D());
 
@@ -44253,54 +44288,49 @@
         const cv = $('f25-vol-swipe-canvas');
         const banner = $('f25-vol-swipe-banner');
         if (!pad || !cv) {
-          completeVolleyReceiveSwipe(mode, 'A', 0.5);
+          completeVolleyReceiveSwipe(mode, 'A', 0.5, false);
           return;
         }
         if (banner) {
           banner.textContent = (mode === 'follow')
-            ? '🏃 カバー！タイミングよく 上へスワイプ！'
-            : '👆 ボールに合わせて 上へスワイプでレシーブ！';
+            ? '🏃 輪が重なったら ボールをタップ！'
+            : '🏐 輪が黄色く重なったら ボールをパンッとタップ！';
         }
         pad.classList.remove('hidden');
 
-        // Difficulty-scaled receive timing window (generous & fun for 2nd grader)
+        // Generous timing window for 2nd grader
         const baseWindowMs = (volleyGame.diffId === 'easy') ? 1650 : (volleyGame.diffId === 'hard' ? 1150 : 1380);
-        const windowMs = Math.round(baseWindowMs * Math.max(0.82, Math.min(1.30, timeScale || 1.0)));
+        const windowMs = Math.round(baseWindowMs * Math.max(0.84, Math.min(1.30, timeScale || 1.0)));
         const startMs = performance.now();
         let finished = false;
         let rafId = 0;
-        let dragging = false;
-        let activePid = null;
-        let sx = 0, sy = 0, cx = 0, cy = 0;
-        const trail = [];
+        let lastRingPt = { x: 160, y: 240, r: 48 };
+        let missTapFlash = 0;
 
         const getRingScreenPos = (w, h) => {
           try {
             if (typeof THREE !== 'undefined' && typeof camera !== 'undefined' && camera && volleyGame.ball) {
               const v = new THREE.Vector3(
                 VOLLEY_COURT_X + volleyGame.ball.x,
-                VOLLEY_COURT_Y + Math.max(0.6, volleyGame.ball.y * 0.45),
+                VOLLEY_COURT_Y + Math.max(0.75, volleyGame.ball.y * 0.48),
                 VOLLEY_COURT_Z + volleyGame.ball.z
               );
               v.project(camera);
               const px = (v.x * 0.5 + 0.5) * w;
               const py = (-v.y * 0.5 + 0.5) * h;
-              if (Number.isFinite(px) && Number.isFinite(py) && px > 40 && px < w - 40 && py > 50 && py < h - 65) {
+              if (Number.isFinite(px) && Number.isFinite(py) && px > 46 && px < w - 46 && py > 54 && py < h - 72) {
                 return { x: px, y: py };
               }
             }
           } catch (_) {}
-          return { x: w * 0.36, y: h * 0.62 };
+          return { x: w * 0.34, y: h * 0.62 };
         };
 
         const cleanup = () => {
           if (finished) return;
           finished = true;
           if (rafId) cancelAnimationFrame(rafId);
-          pad.removeEventListener('pointerdown', onDown);
-          pad.removeEventListener('pointermove', onMove);
-          pad.removeEventListener('pointerup', onUp);
-          pad.removeEventListener('pointercancel', onUp);
+          pad.removeEventListener('pointerdown', onTap);
           const ctx2 = cv.getContext('2d');
           if (ctx2) ctx2.clearRect(0, 0, cv.width, cv.height);
           pad.classList.add('hidden');
@@ -44316,9 +44346,9 @@
           cleanup();
           activeVolleySwipeCleanup = null;
           if (grade === 'MISS') {
-            handleVolleyMiss('💦 レシーブが間に合わなかった！リングに合わせて上へスワイプしよう！', true);
+            handleVolleyMiss('💦 タイミングが間に合わなかった！輪が重なる瞬間にボールをタップしよう！', true);
           } else {
-            completeVolleyReceiveSwipe(mode, grade, prog);
+            completeVolleyReceiveSwipe(mode, grade, prog, false);
           }
         };
 
@@ -44335,138 +44365,85 @@
           const ctx = cv.getContext('2d');
           const elapsed = performance.now() - startMs;
           const prog = Math.min(1, elapsed / windowMs);
+          if (typeof volTimerBarEl !== 'undefined' && volTimerBarEl) {
+            volTimerBarEl.style.width = `${Math.max(0, Math.round((1 - prog) * 100))}%`;
+          }
           if (prog >= 1) {
             finishReceive('MISS', 1.0);
             return;
           }
 
           const pt = getRingScreenPos(w, h);
-          const inSweet = (prog >= 0.36 && prog <= 0.78);
-          const baseR = Math.max(38, Math.min(54, Math.min(w, h) * 0.105));
+          const inSweet = (prog >= 0.36 && prog <= 0.80);
+          const baseR = Math.max(42, Math.min(58, Math.min(w, h) * 0.115));
           const shrinkR = baseR * (2.25 - prog * 1.45);
+          lastRingPt = { x: pt.x, y: pt.y, r: baseR };
 
           ctx.save();
           ctx.scale(dpr, dpr);
           ctx.clearRect(0, 0, w, h);
 
-          // Golden sweet-spot inner target ring
+          // Inner tap target circle
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, baseR, 0, Math.PI * 2);
-          ctx.fillStyle = inSweet ? 'rgba(250, 204, 21, 0.24)' : 'rgba(56, 189, 248, 0.14)';
+          ctx.fillStyle = inSweet ? 'rgba(250, 204, 21, 0.30)' : 'rgba(56, 189, 248, 0.16)';
           ctx.fill();
-          ctx.lineWidth = inSweet ? 5 : 3.5;
-          ctx.strokeStyle = inSweet ? '#fde047' : 'rgba(255, 255, 255, 0.85)';
+          ctx.lineWidth = inSweet ? 5.5 : 3.5;
+          ctx.strokeStyle = inSweet ? '#fde047' : 'rgba(255, 255, 255, 0.90)';
           ctx.stroke();
 
           // Outer shrinking timing ring
           ctx.beginPath();
-          ctx.arc(pt.x, pt.y, Math.max(baseR * 0.65, shrinkR), 0, Math.PI * 2);
-          ctx.lineWidth = inSweet ? 6 : 4;
+          ctx.arc(pt.x, pt.y, Math.max(baseR * 0.72, shrinkR), 0, Math.PI * 2);
+          ctx.lineWidth = inSweet ? 6.5 : 4.5;
           ctx.strokeStyle = inSweet ? '#4ade80' : '#38bdf8';
           ctx.stroke();
 
-          // Animated upward scoop chevrons right above ring
-          ctx.strokeStyle = inSweet ? '#fef08a' : 'rgba(255,255,255,0.88)';
-          ctx.lineWidth = 4;
-          ctx.lineCap = 'round';
-          ctx.lineJoin = 'round';
-          for (let i = 0; i < 3; i++) {
-            const off = ((performance.now() * 0.08 + i * 20) % 60);
-            const alpha = Math.max(0, 1 - off / 60);
-            ctx.globalAlpha = alpha * 0.92;
-            const cyArr = pt.y - baseR * 0.4 - off;
-            ctx.beginPath();
-            ctx.moveTo(pt.x - 16, cyArr + 9);
-            ctx.lineTo(pt.x, cyArr - 6);
-            ctx.lineTo(pt.x + 16, cyArr + 9);
-            ctx.stroke();
-          }
-          ctx.globalAlpha = 1;
-
-          // Center status label inside ring
-          ctx.font = '900 14px sans-serif';
+          // Center crisp tap callout
+          ctx.font = '900 15px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.fillStyle = inSweet ? '#fef08a' : '#ffffff';
-          ctx.shadowColor = 'rgba(0,0,0,0.85)';
-          ctx.shadowBlur = 6;
-          ctx.fillText(inSweet ? '✨ いま！上へ！' : '👆 上スワイプ！', pt.x, pt.y);
+          ctx.shadowColor = 'rgba(0,0,0,0.88)';
+          ctx.shadowBlur = 7;
+          ctx.fillText(inSweet ? '✨ いま！タップ！' : '🏐 ここをタップ', pt.x, pt.y);
           ctx.shadowBlur = 0;
 
-          // Finger scoop trail
-          if (trail.length >= 2) {
-            ctx.beginPath();
-            ctx.moveTo(trail[0].x, trail[0].y);
-            for (let i = 1; i < trail.length; i++) ctx.lineTo(trail[i].x, trail[i].y);
-            ctx.strokeStyle = inSweet ? '#fde047' : '#7dd3fc';
-            ctx.lineWidth = 8;
-            ctx.lineCap = 'round';
-            ctx.lineJoin = 'round';
-            ctx.stroke();
+          if (missTapFlash > 0) {
+            missTapFlash--;
+            ctx.font = '900 13px sans-serif';
+            ctx.fillStyle = '#fde047';
+            ctx.fillText('👇 輪のなかをタップ！', pt.x, pt.y - baseR - 14);
           }
 
           ctx.restore();
           rafId = requestAnimationFrame(draw);
         };
 
-        const getPt = (e) => {
-          const r = pad.getBoundingClientRect();
-          return { x: e.clientX - r.left, y: e.clientY - r.top };
-        };
-
-        const checkSwipeTrigger = () => {
-          const dy = cy - sy;
-          if (dy <= -24) {
-            const prog = Math.min(1, (performance.now() - startMs) / windowMs);
-            const grade = (prog >= 0.34 && prog <= 0.80) ? 'A' : 'B';
-            finishReceive(grade, prog);
-            return true;
-          }
-          return false;
-        };
-
-        const onDown = (e) => {
+        const onTap = (e) => {
           if (finished) return;
           e.preventDefault();
           unlockSpeech();
-          const p = getPt(e);
-          dragging = true;
-          activePid = e.pointerId;
-          sx = p.x; sy = p.y; cx = p.x; cy = p.y;
-          trail.length = 0;
-          trail.push(p);
-          try { pad.setPointerCapture(e.pointerId); } catch (_) {}
+          const r = pad.getBoundingClientRect();
+          const tx = e.clientX - r.left;
+          const ty = e.clientY - r.top;
+          const dist = Math.hypot(tx - lastRingPt.x, ty - lastRingPt.y);
+          // Generous direct-tap zone around the ball ring (2.1x radius so 2nd grader never feels cheated!)
+          if (dist <= lastRingPt.r * 2.15) {
+            const prog = Math.min(1, (performance.now() - startMs) / windowMs);
+            const grade = (prog >= 0.34 && prog <= 0.82) ? 'A' : 'B';
+            finishReceive(grade, prog);
+          } else {
+            missTapFlash = 22;
+            playSfx('tap');
+          }
         };
 
-        const onMove = (e) => {
-          if (finished || !dragging || (activePid !== null && e.pointerId !== activePid)) return;
-          e.preventDefault();
-          const p = getPt(e);
-          cx = p.x; cy = p.y;
-          trail.push(p);
-          if (trail.length > 10) trail.shift();
-          // Fire immediately as soon as upward scoop crosses threshold!
-          checkSwipeTrigger();
-        };
-
-        const onUp = (e) => {
-          if (finished || !dragging || (activePid !== null && e.pointerId !== activePid)) return;
-          e.preventDefault();
-          const p = getPt(e);
-          cx = p.x; cy = p.y;
-          dragging = false;
-          activePid = null;
-          checkSwipeTrigger();
-        };
-
-        pad.addEventListener('pointerdown', onDown);
-        pad.addEventListener('pointermove', onMove);
-        pad.addEventListener('pointerup', onUp);
-        pad.addEventListener('pointercancel', onUp);
+        pad.addEventListener('pointerdown', onTap);
         rafId = requestAnimationFrame(draw);
       }
 
-      function completeVolleyReceiveSwipe(mode, grade, prog) {
+      function completeVolleyReceiveSwipe(mode, grade, prog, isTeammateAuto = false) {
         if (!volleyGame.active || !volleyGame.actors) return;
         const isAPass = (grade === 'A');
         volleyGame.lastPassGrade = grade;
@@ -44505,12 +44482,12 @@
           playVolleySfx('hit');
           triggerVolleyJuice({ hitStop: 0.05, shake: 0.35, zoom: 0.42, flash: false, speedlines: true, goldLines: true, speedDur: 340 });
           spawnVolleyStarBurst(receiver.x, 1.0, receiver.z, [0xfef08a, 0x4ade80, 0xffffff], 18, 0.16);
-          showVolleyCallout('✨ Aパス!! ナイスレシーブ！', 'セッターへピタリ！ノーブロックの大チャンス！', 1150);
+          showVolleyCallout(isTeammateAuto ? '🐾 味方がナイスレシーブ！' : '✨ Aパス!! ナイスレシーブ！', isTeammateAuto ? 'きれいなAパス！ノーブロックの大チャンス！' : 'セッターへピタリ！ノーブロックの大チャンス！', 1150);
         } else {
           triggerVolleyDig(receiver, volleyGame.ball.x, volleyGame.ball.z, false);
           playVolleySfx('hit');
           spawnVolleyBurst(receiver.x, 0.9, receiver.z, 0x7dd3fc, 10, 0.10);
-          showVolleyCallout('👍 Bパス！つながった！', 'トスから相手2人の位置を見て決めろ！', 1050);
+          showVolleyCallout(isTeammateAuto ? '🐾 味方がレシーブ！' : '👍 Bパス！つながった！', 'トスから相手2人の位置を見て決めろ！', 1050);
         }
 
         // Send ball to setter -> setter tosses -> English 1 question -> 3-choice spike!
@@ -44742,11 +44719,15 @@
         const { you, partner } = volleyGame.actors;
         const receiver = (targetZ >= 0) ? you : partner;
         const coverer  = (receiver === you) ? partner : you;
-        receiver.tx = targetX;
-        receiver.tz = targetZ;
-        // Coverer shifts to opposite lane & mid-front so they never overlap receiver
-        coverer.tx = Math.max(-5.2, Math.min(-2.0, (targetX < -4.0) ? -2.4 : -4.4));
-        coverer.tz = (targetZ >= 0) ? -2.1 : 2.1;
+        // v197: Brief 220ms human reaction delay + sand dust trail so you visibly watch the sprint to the landing spot!
+        addVolleyTimer(() => {
+          if (!volleyGame.active || !volleyGame.actors) return;
+          receiver.tx = targetX;
+          receiver.tz = targetZ;
+          receiver.sandTrailT = 0.62;
+          coverer.tx = Math.max(-5.2, Math.min(-2.0, (targetX < -4.0) ? -2.4 : -4.4));
+          coverer.tz = (targetZ >= 0) ? -2.1 : 2.1;
+        }, 220);
         return { receiver, coverer };
       }
 
@@ -44760,8 +44741,8 @@
           : Math.max(peakY, Math.max(b.sy, ey) + 0.85);
         b.t = 0;
         b.dur = fastSpike
-          ? Math.max(0.66, dur * 1.48)
-          : Math.max(0.28, dur * VOLLEY_PACE_MULT);
+          ? Math.max(0.86, dur * 1.72)
+          : Math.max(0.32, dur * VOLLEY_PACE_MULT);
         b.power = Boolean(power);
         b.curveType = curveType || (power ? 'power' : 'normal');
         b.wobblePhase = Math.random() * Math.PI * 2;
@@ -45098,8 +45079,11 @@
               }, true, isCpuFloater ? 'floater' : 'power', true);
               return;
             }
-            const tx = -2.2 - Math.random() * 4.2;
-            const tz = (Math.random() - 0.5) * 5.8;
+            let tx = -2.0 - Math.random() * 4.6;
+            let tz = (Math.random() < 0.65) ? (0.4 + Math.random() * 2.5) : (-0.5 - Math.random() * 2.4);
+            if (tz >= 0 && Math.hypot(tx - you.x, tz - you.z) < 1.9) {
+              tx = (you.x < -4.2) ? (-2.2 - Math.random() * 0.9) : (-5.8 - Math.random() * 0.8);
+            }
             shiftYouReceiveFormation(tx, tz);
             launchVolleyBall(tx, 2.65, tz, isCpuFloater ? 4.3 : 3.9, isCpuFloater ? 0.96 : 0.84, !isCpuFloater, () => {
               presentVolleyQuestion('receive', isCpuFloater ? '🌊 ゆれるフローター！こたえてレシーブしよう！' : '🏐 ナイスコース！こたえてレシーブしよう！', 1.0);
@@ -46170,7 +46154,7 @@
                 : (spHitIntoBlock ? 'ブロックの上から強引にぶち抜いた！' : spInfo.sub),
               1300
             );
-            triggerVolleyCamShot({ dur: 2.10, camX: -3.9, camY: 5.35, camZ: spiker.z * 0.15, lookX: 3.6, lookY: 1.15, lookZ: 0.0, trackBall: 0.24, fovZoom: -6, pov: true, noFadeIn: true });
+            triggerVolleyCamShot({ dur: 2.10, camX: -3.9, camY: 5.35, camZ: spiker.z * 0.15, lookX: 3.6, lookY: 1.15, lookZ: 0.0, trackBall: 0.36, fovZoom: -4, pov: true });
             triggerCpuReturn(!spIsFeint, 'SPECIAL', spIsFeint ? 'feint' : 'rainbow', spIsNoBlock ? null : blocker, { ...spInfo, course }, { fastSpike: !spIsFeint, missBonus: spMissBonus, fixedZ: spFixedZ });
           }, 165);
           return;
@@ -46192,7 +46176,7 @@
             showVolleyCallout('🪶 軟打フェイント！', 'ノーブロックだった！強打なら大チャンスだったかも！', 1050);
           }
           startVolleySpikeArc(0xc084fc);
-          triggerVolleyCamShot({ dur: 2.05, camX: -3.4, camY: 5.45, camZ: spiker.z * 0.18, lookX: 2.6, lookY: 1.25, lookZ: spiker.tz * 0.30, trackBall: 0.24, fovZoom: -5, pov: true, noFadeIn: true });
+          triggerVolleyCamShot({ dur: 2.05, camX: -3.4, camY: 5.45, camZ: spiker.z * 0.18, lookX: 2.6, lookY: 1.25, lookZ: spiker.tz * 0.30, trackBall: 0.36, fovZoom: -4, pov: true });
           const feintBonus = feintGuarded ? -0.26 : (vsJumpingBlock ? 0.30 : -0.10);
           triggerCpuReturn(false, 'FEINT', 'feint', vsJumpingBlock ? blocker : null, null, { missBonus: feintBonus });
           return;
@@ -46351,10 +46335,10 @@
             lookX: 3.7,
             lookY: 1.10,
             lookZ: (laneZ != null ? laneZ * 0.22 : 0.0),
-            trackBall: 0.24,
+            trackBall: 0.38,
             fovZoom: -6,
             pov: true,
-            noFadeIn: true
+            noFadeIn: false
           });
           const curveChoice = isRainbowSpike ? 'rainbow' : 'power';
           const tactSpeed = (touchChain >= 3 ? 1.24 : (touchChain === 2 ? 1.12 : 1.0)) * (beatBlock ? 1.10 : 1.0);
@@ -47737,7 +47721,7 @@
           separateTargets(volleyGame.actors.you, volleyGame.actors.partner, -7.8, -0.85);
           separateTargets(volleyGame.actors.cpu1, volleyGame.actors.cpu2, 0.85, 7.8);
 
-          const moveLerp = 1 - Math.exp(-5.4 * simDt);
+          const moveLerp = 1 - Math.exp(-3.6 * simDt);
           const isYouDefAlert = (volleyGame.phase === 'question' && (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow')) || (b.t < 1 && b.ex < 0);
           const isCpuDefAlert = (volleyGame.phase === 'aim') || (b.t < 1 && b.ex > 0);
           Object.values(volleyGame.actors).forEach((a, idx) => {
