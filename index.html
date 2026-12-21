@@ -1466,6 +1466,59 @@
     #modal-world-farm.volley-match-active #f25-volley-dock {
       padding-bottom: max(10px, env(safe-area-inset-bottom)) !important;
     }
+    /* v205: Slim HUD during rallies/action so 3D court fills almost the entire screen! */
+    #modal-world-farm.volley-match-active:not(.volley-quiz-focus) .f25-vol-qrow1,
+    #modal-world-farm.volley-match-active:not(.volley-quiz-focus) #f25-vol-qtext,
+    #modal-world-farm.volley-match-active:not(.volley-quiz-focus) .f25-vol-timer-wrap {
+      display: none !important;
+    }
+    #modal-world-farm.volley-match-active:not(.volley-quiz-focus) .f25-vol-qbox {
+      padding: 4px 10px !important;
+      margin-top: 3px !important;
+    }
+    #modal-world-farm.volley-match-active:not(.volley-quiz-focus) .f25-vol-sp-row {
+      margin-top: 0 !important;
+    }
+    /* v205: Big, easy-to-read English Quiz overlay when answering a question (disappears instantly on tap!) */
+    #modal-world-farm.volley-match-active.volley-quiz-focus .f25-vol-qbox {
+      padding: 12px 14px !important;
+      border-width: 2.5px !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28) !important;
+    }
+    #modal-world-farm.volley-match-active.volley-quiz-focus #f25-vol-qtext {
+      font-size: clamp(20px, 5.2vw, 28px) !important;
+      line-height: 1.32 !important;
+      padding: 8px 4px 10px !important;
+      min-height: 52px !important;
+    }
+    #modal-world-farm.volley-match-active.volley-quiz-focus .f25-vol-timer-wrap {
+      height: 8px !important;
+    }
+    #modal-world-farm.volley-match-active.volley-quiz-focus #f25-volley-dock {
+      position: fixed !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      z-index: 50 !important;
+      padding: 14px 14px max(20px, env(safe-area-inset-bottom)) !important;
+      background: linear-gradient(180deg, rgba(255, 253, 245, 0.97), rgba(254, 243, 199, 0.99)) !important;
+      border-top: 3px solid #f59e0b !important;
+      border-radius: 22px 22px 0 0 !important;
+      box-shadow: 0 -10px 34px rgba(15, 23, 42, 0.34) !important;
+    }
+    #modal-world-farm.volley-match-active.volley-quiz-focus .f25-vol-hint {
+      font-size: 13.5px !important;
+      margin-bottom: 10px !important;
+    }
+    #modal-world-farm.volley-match-active.volley-quiz-focus .f25-vol-choices {
+      gap: 10px !important;
+    }
+    #modal-world-farm.volley-match-active.volley-quiz-focus .f25-vol-cbtn {
+      min-height: 62px !important;
+      padding: 12px 14px !important;
+      font-size: clamp(16px, 4.4vw, 21px) !important;
+      border-radius: 16px !important;
+    }
     @keyframes vol-banner-bob {
       0%, 100% { transform: translateX(-50%) translateY(0px) scale(1); }
       50% { transform: translateX(-50%) translateY(-4px) scale(1.03); }
@@ -44230,6 +44283,15 @@
       const volSetupEl     = $('f25-volley-setup');
       const volHudEl       = $('f25-volley-hud');
       const volDockEl      = $('f25-volley-dock');
+      function setVolleyQuizFocus(on, keepDockVisible = false) {
+        const wf = $('modal-world-farm');
+        if (wf) wf.classList.toggle('volley-quiz-focus', Boolean(on));
+        if (volDockEl) {
+          if (on || keepDockVisible) volDockEl.classList.remove('hidden');
+          else volDockEl.classList.add('hidden');
+        }
+        requestAnimationFrame(() => { if (typeof resize25D === 'function') resize25D(); });
+      }
       const volResultEl    = $('f25-volley-result');
       const volCalloutEl   = $('f25-volley-callout');
       const volSpeedEl     = $('f25-volley-speedlines');
@@ -44493,9 +44555,9 @@
           const { you, partner } = volleyGame.actors;
           const dYouT = Math.hypot(volleyGame.ball.x - you.tx, volleyGame.ball.z - you.tz);
           const dPartT = Math.hypot(volleyGame.ball.x - partner.tx, volleyGame.ball.z - partner.tz);
-          const isPartnerRec = volleyGame.expectedReceiverKey
-            ? (volleyGame.expectedReceiverKey === 'partner')
-            : (dPartT < dYouT);
+          const dYouCur = Math.hypot(volleyGame.ball.x - you.x, volleyGame.ball.z - you.z);
+          const dPartCur = Math.hypot(volleyGame.ball.x - partner.x, volleyGame.ball.z - partner.z);
+          const isPartnerRec = (volleyGame.expectedReceiverKey === 'partner') || (dPartCur < dYouCur - 0.12) || (dPartT < dYouT - 0.12);
           if (isPartnerRec) {
             // Teammate automatically receives cleanly -> YOU lift toss with 1 English question!
             const autoGrade = (Math.random() < 0.45) ? 'A' : 'B';
@@ -44571,9 +44633,10 @@
           const ctx2 = cv.getContext('2d');
           if (ctx2) ctx2.clearRect(0, 0, cv.width, cv.height);
           pad.classList.add('hidden');
-          if (volDockEl && volleyGame.active && volleyGame.phase !== 'result') {
-            volDockEl.classList.remove('hidden');
-            requestAnimationFrame(() => resize25D());
+          if (volleyGame.active && volleyGame.phase === 'aim') {
+            setVolleyQuizFocus(false, true);
+          } else {
+            setVolleyQuizFocus(false, false);
           }
         };
         activeVolleySwipeCleanup = cleanup;
@@ -44941,7 +45004,7 @@
           a.x = a.tx = x; a.z = a.tz = z; a.y = 0;
           a.jumpT = 0; a.jumpFwdX = 0; a.jumpType = 'spike'; a.jumpDur = 0.58;
           a.setT = 0; a.digT = 0; a.recoilT = 0; a.slumpT = 0; a.stepSandAcc = 0;
-          a.diveT = 0; a.slideVX = 0; a.slideVZ = 0; a.sandTrailT = 0;
+          a.diveT = 0; a.slideVX = 0; a.slideVZ = 0; a.sandTrailT = 0; a.sprintSpeed = 0;
           a.celebT = 0; a.squashT = 0; a.posePopT = 0;
         };
         if (volleyGame.server === 'you') {
@@ -44999,20 +45062,81 @@
         };
       }
 
-      function shiftYouReceiveFormation(targetX, targetZ) {
+      // v206: Realistic ball-chase suspense! Reaction delay -> steady sprint with sand dust -> pre-landing flying dive (with occasional drama slow-mo!)
+      function scheduleVolleyChase(actor, targetX, targetZ, flightDurSec, willReach, allowDramaSlowMo = false) {
+        if (!actor || !volleyGame.active) return;
+        const durSec = Math.max(0.55, Number(flightDurSec) || 0.95);
+        const startX = actor.x, startZ = actor.z;
+        const rawDx = targetX - startX;
+        const rawDz = targetZ - startZ;
+        const rawDist = Math.hypot(rawDx, rawDz);
+        // When missing, stop just ~0.58 units short so the diving fingertips come agonizingly close!
+        const goalDist = willReach ? rawDist : Math.max(0.25, rawDist - 0.58);
+        const ux = rawDist > 0.05 ? (rawDx / rawDist) : 0;
+        const uz = rawDist > 0.05 ? (rawDz / rawDist) : 0;
+        const goalX = startX + ux * goalDist;
+        const goalZ = startZ + uz * goalDist;
+
+        addVolleyTimer(() => {
+          if (!volleyGame.active || !actor || volleyGame.phase === 'point' || volleyGame.phase === 'result') return;
+          actor.tx = goalX;
+          actor.tz = goalZ;
+          const runTime = Math.max(0.38, durSec - 0.24);
+          actor.sprintSpeed = Math.max(2.4, Math.min(8.2, goalDist / runTime));
+          actor.sandTrailT = Math.max(actor.sandTrailT || 0, Math.min(1.4, runTime + 0.25));
+        }, 170);
+
+        // Pre-landing flying dive 0.28s before ball lands (only when genuinely chasing!)
+        if (rawDist >= 1.30 && durSec >= 0.68) {
+          const diveDelayMs = Math.max(260, Math.round((durSec - 0.28) * 1000));
+          addVolleyTimer(() => {
+            if (!volleyGame.active || !actor || volleyGame.phase === 'point' || volleyGame.phase === 'result') return;
+            actor.diveT = 1.05;
+            actor.diveDir = (actor.facing || -1);
+            actor.slideVX = ux * 0.055;
+            actor.slideVZ = uz * 0.055;
+            actor.sandTrailT = 0.50;
+            spawnVolleyBurst(actor.x, 0.12, actor.z, 0xf3d8a3, 8, 0.08);
+            if (allowDramaSlowMo) {
+              const isMP = (volleyGame.youScore >= VOLLEY_WIN_PTS - 1 || volleyGame.cpuScore >= VOLLEY_WIN_PTS - 1);
+              const dramaRoll = isMP || (volleyGame.rally >= 3 && Math.random() < 0.55) || (Math.random() < 0.20);
+              if (dramaRoll && (volleyGame.slowMoT || 0) <= 0.05) {
+                triggerVolleySlowMo(0.34, 0.42, 0.85);
+                triggerVolleyCamShot({
+                  dur: 0.95,
+                  camX: targetX - 3.6,
+                  camY: 3.35,
+                  camZ: targetZ * 0.35 + 5.6,
+                  lookX: targetX,
+                  lookY: 0.85,
+                  lookZ: targetZ,
+                  trackBall: 0.35,
+                  fovZoom: -5
+                });
+              }
+            }
+          }, diveDelayMs);
+        }
+      }
+
+      function shiftYouReceiveFormation(targetX, targetZ, keepCovererPos = false) {
         if (!volleyGame.actors) return { receiver: null, coverer: null };
         const { you, partner } = volleyGame.actors;
         const receiver = (targetZ >= 0) ? you : partner;
         const coverer  = (receiver === you) ? partner : you;
         volleyGame.expectedReceiverKey = (receiver === you) ? 'you' : 'partner';
-        // v197: Brief 220ms human reaction delay + sand dust trail so you visibly watch the sprint to the landing spot!
+        // v197+v205: Brief 220ms human reaction delay + sand dust trail (preserve net blocker when keepCovererPos=true!)
         addVolleyTimer(() => {
           if (!volleyGame.active || !volleyGame.actors) return;
+          const rDist = Math.hypot(targetX - receiver.x, targetZ - receiver.z);
           receiver.tx = targetX;
           receiver.tz = targetZ;
-          receiver.sandTrailT = 0.62;
-          coverer.tx = Math.max(-5.2, Math.min(-2.0, (targetX < -4.0) ? -2.4 : -4.4));
-          coverer.tz = (targetZ >= 0) ? -2.1 : 2.1;
+          receiver.sprintSpeed = Math.max(2.8, Math.min(7.8, rDist / Math.max(0.45, (volleyGame.ball && volleyGame.ball.dur ? volleyGame.ball.dur : 1.1) - 0.25)));
+          receiver.sandTrailT = 0.72;
+          if (!keepCovererPos) {
+            coverer.tx = Math.max(-5.2, Math.min(-2.0, (targetX < -4.0) ? -2.4 : -4.4));
+            coverer.tz = (targetZ >= 0) ? -2.1 : 2.1;
+          }
         }, 220);
         return { receiver, coverer };
       }
@@ -45119,6 +45243,7 @@
         volleyGame.qStartMs = performance.now() + 800; // v129: 0.8s listening lock & grace against blind tapping!
         volleyGame.qUnlockMs = volleyGame.qStartMs;
         volleyGame.phase = 'question';
+        setVolleyQuizFocus(true);
         if (mode === 'receive' || mode === 'follow') {
           volleyGame.ball.y = 2.65;
           volleyGame.qDropStartY = 2.65;
@@ -45314,6 +45439,8 @@
         clearVolleyLineFlashes();
         clearVolleyActionFx();
         volleyGame.ballBounce = null;
+        volleyGame.expectedReceiverKey = null;
+        setVolleyQuizFocus(false, false);
         volleyGame.rally = 0;
         volleyGame.touchChain = 0;
         volleyGame.nextSpikeBackAttack = false;
@@ -45615,12 +45742,14 @@
         const isFastSmash = Boolean(isSpecialSmash || (tacticalOpt && tacticalOpt.fastSpike));
         const spikeFlightMode = isSpecialSmash ? 'special' : (isFastSmash ? 'normal' : false);
         if (isLineOut || Math.random() < missProb) {
-          // CPU either lets an OUT ball drop or dives desperately and misses!
-          defender.tx = isLineOut ? Math.min(5.6, lx - 1.35) : (lx * 0.72 + (shotType === 'FEINT' ? 0.6 : 0));
-          defender.tz = isLineOut ? (lz * 0.72) : (lz * 0.78);
+          // v206: CPU either watches OUT drop or sprints hard & dives desperately right before landing!
+          if (isLineOut) {
+            defender.tx = Math.min(5.6, lx - 1.35);
+            defender.tz = lz * 0.72;
+          }
           launchVolleyBall(lx, 0.38, lz, peakY, dur, incomingPower, () => {
-            if (!isLineOut) {
-              defender.diveT = 1.15; defender.diveDir = -1;
+            if (!isLineOut && (defender.diveT || 0) < 0.25) {
+              defender.diveT = 0.85; defender.diveDir = -1;
               defender.slideVX = (lx - defender.x) * 0.04;
               defender.sandTrailT = 0.35;
             }
@@ -45735,11 +45864,13 @@
               addVolleyTimer(finishPoint, 850);
             }
           }, true, curve, isLineOut ? true : !isFastSmash, spikeFlightMode);
+          if (!isLineOut) {
+            scheduleVolleyChase(defender, lx, lz, volleyGame.ball.dur, false, true);
+          }
           return;
         }
 
-        // CPU 3-Touch Rally: 1st defender digs -> 2nd setter sets (or rare legal Two-Attack!) -> 3rd defender spikes!
-        defender.tx = lx; defender.tz = lz;
+        // CPU 3-Touch Rally: 1st defender chases & dives/digs -> 2nd setter sets -> 3rd defender spikes!
         launchVolleyBall(lx, 1.3, lz, peakY, dur + 0.06, incomingPower, () => {
           finishVolleySpikeArc(1.10, 0xfbbf24);
           playVolleySfx('dig');
@@ -45834,11 +45965,10 @@
                 }
                 const ax = -2.2 - Math.random() * 4.4;
                 const az = (Math.random() - 0.5) * 6.0;
-                shiftYouReceiveFormation(ax, az);
-                // YOU-side front player leaps at the net to contest the block! (v171: auto-probability Shutout / One-Touch)
-                const youBlocker = (Math.hypot(you.tx - ax, you.tz - az) <= Math.hypot(partner.tx - ax, partner.tz - az)) ? partner : you;
+                const { coverer: youBlocker } = shiftYouReceiveFormation(ax, az, true);
+                // YOU-side non-receiver leaps at the net to contest the block (never conflicts with receiver!)
                 const blockZ = Math.max(-2.6, Math.min(2.6, atkStartZ));
-                youBlocker.tx = -1.10; youBlocker.tz = blockZ;
+                if (youBlocker) { youBlocker.tx = -1.10; youBlocker.tz = blockZ; }
                 const cpuStrong = isCpuTiger || Math.random() < (volleyGame.diffId === 'hard' ? 0.65 : 0.42);
                 const cpuCurve = isCpuTiger ? 'rainbow' : (cpuStrong ? 'power' : 'normal');
                 const youBlockProb = (volleyGame.diffId === 'easy') ? 0.26 : (volleyGame.diffId === 'hard' ? 0.18 : 0.22);
@@ -45921,6 +46051,7 @@
             }
           }, false);
         }, false, curve, false, spikeFlightMode);
+        scheduleVolleyChase(defender, lx, lz, volleyGame.ball.dur, true, true);
       }
 
       function handleVolleyAnswer(choiceIdx) {
@@ -45930,6 +46061,7 @@
         if (sinceShow < 250) return; // Prevent accidental double-tap carry-over from previous question!
         const elapsed = Math.max(0, performance.now() - volleyGame.qStartMs);
         volleyGame.qAnswered = true;
+        setVolleyQuizFocus(false, false);
         const ratio = Math.min(1, elapsed / Math.max(1, volleyGame.qDurMs));
         const chosen = volleyGame.curChoices[choiceIdx];
         const isCorrect = (chosen === volleyGame.curQ.a);
@@ -46428,6 +46560,7 @@
             if (straightBtn) straightBtn.style.order = crossIsLeft ? '3' : '1';
             volAimEl.classList.toggle('special', isSpecial);
             volAimEl.classList.remove('hidden');
+            setVolleyQuizFocus(false, true);
           }
           // v199: Pull 1st-person airborne camera slightly back & wider on portrait screens so BOTH opponents fit cleanly!
           const _aimAspect = (typeof renderer !== 'undefined' && renderer && renderer.domElement)
@@ -46458,6 +46591,7 @@
         volleyGame.spikeWindup = null;
         if (volAimEl) volAimEl.classList.add('hidden');
         if (volChoicesWrap) volChoicesWrap.classList.remove('hidden');
+        setVolleyQuizFocus(false, false);
         volleyGame.phase = 'anim';
 
         if (volAimEl) volAimEl.classList.remove('special');
@@ -46762,6 +46896,7 @@
       }
 
       function handleVolleyMiss(subMsg, isSwipeMiss = false) {
+        setVolleyQuizFocus(false, false);
         if (volleyGame.qMode === 'serve') {
           volleyGame.camShot = null;
           volleyGame.serveBackViewT = 0;
@@ -46821,7 +46956,7 @@
         hideVolleyMissModal();
         volleyGame.phase = 'result';
         const _wfModalRes = $('modal-world-farm');
-        if (_wfModalRes) _wfModalRes.classList.remove('volley-match-active');
+        if (_wfModalRes) { _wfModalRes.classList.remove('volley-match-active', 'volley-quiz-focus'); }
         const stageEl = $('farm-scene-stage');
         if (stageEl) stageEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
@@ -47683,7 +47818,7 @@
           } catch (_) {}
         }
         const _wfModalSetup = $('modal-world-farm');
-        if (_wfModalSetup) _wfModalSetup.classList.remove('volley-match-active');
+        if (_wfModalSetup) _wfModalSetup.classList.remove('volley-match-active', 'volley-quiz-focus');
         const _stEl = $('farm-scene-stage');
         if (_stEl) _stEl.classList.remove('volley-compact');
         if (volHudEl) volHudEl.classList.add('hidden');
@@ -47723,7 +47858,7 @@
         const stageEl = $('farm-scene-stage');
         if (stageEl) stageEl.classList.add('volley-compact');
         if (volHudEl) volHudEl.classList.remove('hidden');
-        if (volDockEl) volDockEl.classList.remove('hidden');
+        setVolleyQuizFocus(false, false);
         requestAnimationFrame(() => resize25D());
         startVolleyPoint();
       }
@@ -47753,7 +47888,7 @@
         if (volOverlayEl) volOverlayEl.classList.add('hidden');
         if (volSetupEl) volSetupEl.classList.add('hidden');
         const _wfModalExit = $('modal-world-farm');
-        if (_wfModalExit) _wfModalExit.classList.remove('volley-match-active');
+        if (_wfModalExit) { _wfModalExit.classList.remove('volley-match-active', 'volley-quiz-focus'); }
         requestAnimationFrame(() => resize25D());
         if (volHintEl) volHintEl.classList.remove('is-miss');
         const _stEl = $('farm-scene-stage');
@@ -48227,12 +48362,25 @@
                 }
               }
             }
-            const dx = (a.tx - a.x) * moveLerp;
-            const dz = (a.tz - a.z) * moveLerp;
+            let dx, dz;
+            const _remX = a.tx - a.x;
+            const _remZ = a.tz - a.z;
+            const _remD = Math.hypot(_remX, _remZ);
+            if ((a.sprintSpeed || 0) > 0 && _remD > 0.10) {
+              const _step = Math.min(_remD, a.sprintSpeed * simDt);
+              dx = (_remX / _remD) * _step;
+              dz = (_remZ / _remD) * _step;
+              if (_remD - _step <= 0.10) a.sprintSpeed = 0;
+            } else {
+              a.sprintSpeed = 0;
+              dx = _remX * moveLerp;
+              dz = _remZ * moveLerp;
+            }
             a.x += dx;
             a.z += dz;
             const moveSpd = Math.hypot(dx, dz) / Math.max(0.008, simDt);
-            let py = 0, fwdOffX = 0;
+            let py = ((a.sprintSpeed || 0) > 0 && moveSpd > 1.2 && a.jumpT <= 0 && a.diveT <= 0) ? (Math.abs(Math.sin(nowSec * 16)) * 0.13) : 0;
+            let fwdOffX = 0;
             let sx = 1, sy = 1, rotZ = 0;
 
             if (volleyGame.spikeWindup && a === volleyGame.spikeWindup.spiker) {
