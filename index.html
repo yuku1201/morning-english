@@ -334,10 +334,25 @@
       height: 100% !important;
       display: block;
     }
+    #modal-tournament.arena-cinema-mode #arena-clash-stage.arena-3d-active,
+    .arena-clash-stage.arena-3d-active {
+      position: absolute !important;
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      min-height: 100% !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      background: transparent !important;
+    }
     .arena-clash-stage.arena-3d-active .arena-panel {
       background: transparent !important;
       box-shadow: none !important;
       border: none !important;
+      clip-path: none !important;
+      -webkit-clip-path: none !important;
+      filter: none !important;
     }
     .arena-clash-stage.arena-3d-active .arena-panel-img {
       opacity: 0 !important;
@@ -22733,12 +22748,12 @@
         let currentStageId = 'snow';
 
         const STAGE_THEMES = {
-          snow:      { sky: 0x1e3a5f, fog: 0x2c4c70, ring: 0xdbeafe, rim: 0x38bdf8, outer: 0x93c5fd, prop: 0x1e40af, amb: 0xffffff, light: 0xe0f2fe },
-          jungle:    { sky: 0x0f2e22, fog: 0x164232, ring: 0x65a30d, rim: 0x4ade80, outer: 0x14532d, prop: 0x15803d, amb: 0x86efac, light: 0xfef9c3 },
-          island:    { sky: 0x0369a1, fog: 0x0284c7, ring: 0xfde68a, rim: 0x38bdf8, outer: 0x0c4a6e, prop: 0x78716c, amb: 0xbae6fd, light: 0xfffbeb },
-          sky:       { sky: 0x1e1b4b, fog: 0x312e81, ring: 0xc7d2fe, rim: 0xfacc15, outer: 0x3730a3, prop: 0x6366f1, amb: 0xfef08a, light: 0xe0e7ff },
-          wasteland: { sky: 0x451a03, fog: 0x78350f, ring: 0xd97706, rim: 0xfb923c, outer: 0x7c2d12, prop: 0x92400e, amb: 0xfdba74, light: 0xffedd5 },
-          ruins:     { sky: 0x1c1917, fog: 0x292524, ring: 0xa8a29e, rim: 0xf59e0b, outer: 0x44403c, prop: 0x78716c, amb: 0xfde047, light: 0xfef3c7 }
+          snow:   { rim: 0x7dd3fc, amb: 0xffffff, dirY: -1.15, driftX: 0.55 },
+          jungle: { rim: 0x4ade80, amb: 0x86efac, dirY: -0.45, driftX: 0.70 },
+          island: { rim: 0x38bdf8, amb: 0xe0f2fe, dirY:  0.40, driftX: 0.90 },
+          sky:    { rim: 0xfacc15, amb: 0xfef08a, dirY:  0.65, driftX: 1.20 },
+          plain:  { rim: 0xfb923c, amb: 0xfed7aa, dirY:  0.18, driftX: 1.55 },
+          ruins:  { rim: 0xf59e0b, amb: 0xfde047, dirY:  0.50, driftX: 0.45 }
         };
         const ELEM_COLORS = {
           fire: 0xf97316, water: 0x38bdf8, wind: 0x34d399, ice: 0x7dd3fc,
@@ -22752,8 +22767,9 @@
           if (!canvas || !wrap) return false;
           if (!renderer) {
             try {
-              renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+              renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
               renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+              renderer.setClearColor(0x000000, 0);
             } catch (e) {
               renderer = null;
               return false;
@@ -22808,80 +22824,41 @@
         function buildStage(stageId) {
           clearGroup(stageGroup);
           ambientParts = [];
-          currentStageId = STAGE_THEMES[stageId] ? stageId : 'snow';
+          currentStageId = STAGE_THEMES[stageId] ? stageId : 'plain';
           const th = STAGE_THEMES[currentStageId];
-          scene.background = new THREE.Color(th.sky);
-          scene.fog = new THREE.FogExp2(th.fog, 0.036);
+          // v216: Transparent hybrid 3D layer directly over the painted full-screen stage illustration!
+          scene.background = null;
+          scene.fog = null;
 
-          const outerGeo = new THREE.PlaneGeometry(56, 56);
-          const outerMat = new THREE.MeshLambertMaterial({ color: th.outer });
-          const outerMesh = new THREE.Mesh(outerGeo, outerMat);
-          outerMesh.rotation.x = -Math.PI / 2;
-          outerMesh.position.y = -0.32;
-          stageGroup.add(outerMesh);
+          // Subtle translucent ground battle ring to anchor fighters naturally onto the painted terrain
+          const softDisc = new THREE.Mesh(
+            new THREE.CircleGeometry(4.9, 40),
+            new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.24, depthWrite: false })
+          );
+          softDisc.rotation.x = -Math.PI / 2;
+          softDisc.position.y = 0.005;
+          stageGroup.add(softDisc);
 
-          const ringGeo = new THREE.CylinderGeometry(5.6, 6.2, 0.42, 36);
-          const ringMat = new THREE.MeshLambertMaterial({ color: th.ring });
-          const ringMesh = new THREE.Mesh(ringGeo, ringMat);
-          ringMesh.position.y = -0.21;
-          stageGroup.add(ringMesh);
-
-          const rimGeo = new THREE.TorusGeometry(5.65, 0.11, 10, 48);
-          const rimMat = new THREE.MeshBasicMaterial({ color: th.rim });
+          const rimGeo = new THREE.RingGeometry(4.55, 4.78, 48);
+          const rimMat = new THREE.MeshBasicMaterial({ color: th.rim, side: THREE.DoubleSide, transparent: true, opacity: 0.36, depthWrite: false });
           const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-          rimMesh.rotation.x = Math.PI / 2;
-          rimMesh.position.y = 0.02;
+          rimMesh.rotation.x = -Math.PI / 2;
+          rimMesh.position.y = 0.015;
           stageGroup.add(rimMesh);
 
-          const inGeo = new THREE.RingGeometry(2.55, 2.70, 36);
-          const inMat = new THREE.MeshBasicMaterial({ color: th.rim, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
-          const inMesh = new THREE.Mesh(inGeo, inMat);
-          inMesh.rotation.x = -Math.PI / 2;
-          inMesh.position.y = 0.015;
-          stageGroup.add(inMesh);
-
-          for (let i = 0; i < 12; i++) {
-            const ang = Math.PI * 0.12 + (i / 11) * Math.PI * 0.76 + Math.PI;
-            const rad = 7.8 + (i % 3) * 1.9;
-            const px = Math.cos(ang) * rad;
-            const pz = Math.sin(ang) * rad;
-            if (currentStageId === 'snow') {
-              const cone = new THREE.Mesh(new THREE.ConeGeometry(0.85 + (i % 2) * 0.4, 2.6 + (i % 3) * 1.1, 6), new THREE.MeshLambertMaterial({ color: (i % 2 === 0) ? 0xe0f2fe : 0x3b82f6 }));
-              cone.position.set(px, 1.0, pz);
-              stageGroup.add(cone);
-            } else if (currentStageId === 'jungle') {
-              const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 2.6, 7), new THREE.MeshLambertMaterial({ color: 0x78350f }));
-              trunk.position.set(px, 1.1, pz);
-              stageGroup.add(trunk);
-              const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 0), new THREE.MeshLambertMaterial({ color: 0x15803d }));
-              crown.position.set(px, 2.6, pz);
-              stageGroup.add(crown);
-            } else if (currentStageId === 'island') {
-              const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.0 + (i % 2) * 0.5, 0), new THREE.MeshLambertMaterial({ color: 0x64748b }));
-              rock.position.set(px, 0.5, pz);
-              stageGroup.add(rock);
-            } else if (currentStageId === 'sky') {
-              const pil = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.8 + (i % 3) * 0.9, 0.9), new THREE.MeshLambertMaterial({ color: 0x818cf8 }));
-              pil.position.set(px, 1.4 + (i % 2) * 0.7, pz);
-              stageGroup.add(pil);
-            } else if (currentStageId === 'wasteland') {
-              const mesa = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.35, 2.2 + (i % 3) * 0.9, 6), new THREE.MeshLambertMaterial({ color: 0x9a3412 }));
-              mesa.position.set(px, 0.9, pz);
-              stageGroup.add(mesa);
-            } else {
-              const col = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 3.2 - (i % 2) * 0.8, 8), new THREE.MeshLambertMaterial({ color: 0x78716c }));
-              col.position.set(px, 1.3, pz);
-              stageGroup.add(col);
-            }
-          }
-
-          const pGeo = new THREE.SphereGeometry(0.08, 6, 6);
-          const pMat = new THREE.MeshBasicMaterial({ color: th.amb, transparent: true, opacity: 0.72 });
-          for (let i = 0; i < 36; i++) {
+          // Stage-matched ambient drifting particles (snow, leaves, desert dust, lightning sparks, ruin motes)
+          const pGeo = new THREE.SphereGeometry(0.065, 6, 6);
+          const pMat = new THREE.MeshBasicMaterial({ color: th.amb, transparent: true, opacity: 0.65 });
+          for (let i = 0; i < 32; i++) {
             const m = new THREE.Mesh(pGeo, pMat);
-            m.position.set((Math.random() - 0.5) * 14, 0.4 + Math.random() * 5.2, (Math.random() - 0.5) * 10);
+            m.position.set((Math.random() - 0.5) * 13, 0.3 + Math.random() * 5.2, (Math.random() - 0.5) * 6);
             stageGroup.add(m);
-            ambientParts.push({ mesh: m, spdY: (currentStageId === 'snow' ? -0.9 : 0.45) * (0.6 + Math.random() * 0.7), ph: Math.random() * 6.28 });
+            ambientParts.push({
+              mesh: m,
+              spdY: th.dirY * (0.6 + Math.random() * 0.7),
+              spdX: th.driftX * (0.4 + Math.random() * 0.6),
+              ph: Math.random() * 6.28
+            });
           }
         }
 
@@ -22969,6 +22946,8 @@
           const clash = $('arena-clash-stage');
           if (wrap) wrap.classList.remove('hidden');
           if (clash) clash.classList.add('arena-3d-active');
+          const stImg = $('arena-stage-img');
+          if (stImg) stImg.classList.remove('hidden');
           resize();
           buildStage((activeStage && activeStage.id) || 'snow');
           fighterA = createFighter(fa, 'A');
@@ -23024,27 +23003,53 @@
           const def = (side === 'A') ? fighterB : fighterA;
           if (!att || !def || att.ko) return;
           const hex = ELEM_COLORS[style] || 0xfacc15;
+          const dir = (side === 'A') ? 1 : -1;
           const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning'].includes(style);
           if (isRanged) {
+            // v216: Multi-orb elemental breath/beam stream from attacker's head across the stage!
             att.state = 'cast';
             att.stateT = 0;
-            att.stateDur = 0.42;
-            const orb = new THREE.Mesh(
-              new THREE.SphereGeometry(isSpec ? 0.52 : 0.32, 12, 12),
-              new THREE.MeshBasicMaterial({ color: hex })
-            );
-            orb.position.set(att.x + (side === 'A' ? 0.9 : -0.9), 1.65, 0.2);
-            fxGroup.add(orb);
-            projectiles.push({ mesh: orb, sx: orb.position.x, ex: def.x, t: 0, dur: isSpec ? 0.34 : 0.28, hex });
+            att.stateDur = 0.48;
+            const streamCount = isSpec ? 12 : 7;
+            for (let i = 0; i < streamCount; i++) {
+              const rad = (isSpec ? 0.38 : 0.24) * (1.15 - (i / streamCount) * 0.55);
+              const orb = new THREE.Mesh(
+                new THREE.SphereGeometry(rad, 10, 10),
+                new THREE.MeshBasicMaterial({ color: (i % 2 === 0) ? hex : 0xfef08a, transparent: true, opacity: 0.92 })
+              );
+              const sx = att.x + dir * 0.95;
+              const sy = 1.65 + (Math.random() - 0.5) * 0.35;
+              orb.position.set(sx, sy, 0.25 + (Math.random() - 0.5) * 0.25);
+              fxGroup.add(orb);
+              projectiles.push({
+                mesh: orb, sx, sy, ex: def.x, ey: 1.45 + (Math.random() - 0.5) * 0.45,
+                t: -i * 0.025, dur: isSpec ? 0.32 : 0.26, hex
+              });
+            }
           } else {
+            // v216: Fierce melee dash + 3 glowing claw-slash streaks across target!
             att.state = 'dash';
             att.stateT = 0;
             att.stateDur = isSpec ? 0.54 : 0.44;
+            for (let k = -1; k <= 1; k++) {
+              const slash = new THREE.Mesh(
+                new THREE.PlaneGeometry(0.18, isSpec ? 2.6 : 1.9),
+                new THREE.MeshBasicMaterial({ color: k === 0 ? 0xffffff : hex, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+              );
+              slash.position.set(def.x + k * 0.32, 1.55 + k * 0.14, 0.45);
+              slash.rotation.z = dir * -0.58;
+              fxGroup.add(slash);
+              projectiles.push({
+                mesh: slash, sx: def.x + k * 0.32, sy: 1.55 + k * 0.14,
+                ex: def.x + k * 0.32 + dir * 0.25, ey: 1.25,
+                t: -0.14 - Math.abs(k) * 0.03, dur: 0.24, hex, isSlash: true
+              });
+            }
           }
-          spawnBurst(att.x, 0.2, 0, 0xfde68a, 10, 2.6);
+          spawnBurst(att.x, 0.2, 0, 0xfde68a, 12, 2.8);
           camTargetX = 0;
-          camTargetY = 3.10;
-          camTargetZ = isSpec ? 7.2 : 8.1;
+          camTargetY = 2.65;
+          camTargetZ = isSpec ? 7.2 : 8.2;
           camLookX = def.baseX * 0.25;
         }
 
@@ -23162,10 +23167,18 @@
           for (let i = projectiles.length - 1; i >= 0; i--) {
             const pr = projectiles[i];
             pr.t += dt;
+            if (pr.t < 0) { pr.mesh.visible = false; continue; }
+            pr.mesh.visible = true;
             const p = Math.min(1, pr.t / pr.dur);
             pr.mesh.position.x = pr.sx + (pr.ex - pr.sx) * p;
-            pr.mesh.position.y = 1.65 + Math.sin(p * Math.PI) * 0.55;
-            pr.mesh.scale.setScalar(1.0 + Math.sin(p * Math.PI) * 0.45);
+            if (pr.isSlash) {
+              pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p;
+              pr.mesh.scale.set(1.0 + p * 0.5, 0.3 + Math.sin(p * Math.PI) * 1.15, 1);
+              pr.mesh.material.opacity = Math.max(0, 1.0 - p);
+            } else {
+              pr.mesh.position.y = (pr.sy || 1.65) + ((pr.ey || 1.45) - (pr.sy || 1.65)) * p + Math.sin(p * Math.PI) * 0.35;
+              pr.mesh.scale.setScalar(1.0 + Math.sin(p * Math.PI) * 0.55);
+            }
             if (p >= 1) {
               fxGroup.remove(pr.mesh);
               pr.mesh.geometry.dispose();
@@ -23191,9 +23204,10 @@
 
           ambientParts.forEach((ap) => {
             ap.mesh.position.y += ap.spdY * dt;
-            ap.mesh.position.x += Math.sin(clockT * 1.4 + ap.ph) * 0.35 * dt;
-            if (ap.mesh.position.y < 0.2) ap.mesh.position.y = 5.4;
-            if (ap.mesh.position.y > 5.6) ap.mesh.position.y = 0.3;
+            ap.mesh.position.x += ((ap.spdX || 0.4) + Math.sin(clockT * 1.4 + ap.ph) * 0.35) * dt;
+            if (ap.mesh.position.y < 0.15) ap.mesh.position.y = 5.4;
+            if (ap.mesh.position.y > 5.6) ap.mesh.position.y = 0.25;
+            if (ap.mesh.position.x > 7.0) ap.mesh.position.x = -7.0;
           });
 
           const driftX = Math.sin(clockT * 0.7) * 0.22;
