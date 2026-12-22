@@ -42975,7 +42975,7 @@
           return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/10</em></span></div>`;
         }).join('');
         const spHtml = b.specialName ? `<div class="f25-vol-stat-sp"><span>⚡ ひっさつわざ</span><span class="f25-vol-stat-sp-val">${b.specialName}</span></div>` : '';
-        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><span class="f25-vol-stat-trait">${b.trait || ''}</span></div><div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span></div><div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
       }
       const VOLLEY_DIFFS = {
         easy:   { timeSec: 15.0, cpuMistake: 0.48, blockRate: 0.12, aceThreshold: 0.48, coinMult: 1, winCoins: 30,  firstCoins: 50,  cup: '🥉', cupName: 'ブロンズ', label: 'よわい' },
@@ -45209,6 +45209,9 @@
         const partner = makeVolleyActor(pInfo.artKey, pInfo.w, pInfo.h, `${pInfo.name}(${pInfo.pos})`, true);
         const cpu1    = makeVolleyActor(c1.artKey, c1.w, c1.h, c1.name, false);
         const cpu2    = makeVolleyActor(c2.artKey, c2.w, c2.h, c2.name, false);
+        partner.buddyId = pInfo.id;
+        cpu1.buddyId = c1.id;
+        cpu2.buddyId = c2.id;
         volleyGame.actors = { you, partner, cpu1, cpu2 };
         resetVolleyFormation();
       }
@@ -45294,10 +45297,10 @@
         const goalX = startX + ux * goalDist;
         const goalZ = startZ + uz * goalDist;
 
-        const _isPartnerChase = Boolean(volleyGame.actors && actor === volleyGame.actors.partner);
-        const _spdStat = _isPartnerChase ? getVolleyBuddyStats().spd : 5;
-        const _reactMs = _isPartnerChase ? Math.max(85, Math.round(170 - (_spdStat - 5) * 18)) : 170;
-        const _spdMult = _isPartnerChase ? (1.0 + (_spdStat - 5) * 0.08) : 1.0;
+        const _hasBuddySpd = Boolean(actor && actor.buddyId);
+        const _spdStat = _hasBuddySpd ? getVolleyBuddyStats(actor.buddyId).spd : 5;
+        const _reactMs = _hasBuddySpd ? Math.max(75, Math.round(170 - (_spdStat - 5) * 24)) : 170;
+        const _spdMult = _hasBuddySpd ? (1.0 + (_spdStat - 5) * 0.12) : 1.0;
         addVolleyTimer(() => {
           if (!volleyGame.active || !actor || volleyGame.phase === 'point' || volleyGame.phase === 'result') return;
           actor.tx = goalX;
@@ -45959,10 +45962,20 @@
           }
         }
 
+        const _cpuDefStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId).def : 5;
+        const _isServeShot = (shotType === 'ACE' || shotType === 'FLOATER');
+        const _cpuDefAdj = isSpecialShot
+          ? ((_cpuDefStat - 5) * -0.04)
+          : (_isServeShot ? ((_cpuDefStat - 5) * -0.15) : ((_cpuDefStat - 5) * -0.095));
+        let effMissProb = Math.max(0.04, Math.min(isSpecialShot ? 0.96 : 0.92, missProb + _cpuDefAdj));
+        // High-DEF Libero (def >= 7, e.g. Elephant) almost never gets aced by normal serves!
+        if (_isServeShot && _cpuDefStat >= 7) {
+          effMissProb = Math.min(effMissProb, (volleyGame.diffId === 'easy') ? 0.14 : 0.06);
+        }
         const isSpecialSmash = Boolean(isSpecialShot && !(specialOpt && specialOpt.course === 'FEINT') && !(tacticalOpt && tacticalOpt.oneTouched));
         const isFastSmash = Boolean(isSpecialSmash || (tacticalOpt && tacticalOpt.fastSpike));
         const spikeFlightMode = isSpecialSmash ? 'special' : (isFastSmash ? 'normal' : false);
-        if (isLineOut || Math.random() < missProb) {
+        if (isLineOut || Math.random() < effMissProb) {
           // v206: CPU either watches OUT drop or sprints hard & dives desperately right before landing!
           if (isLineOut) {
             defender.tx = Math.min(5.6, lx - 1.35);
@@ -46145,6 +46158,10 @@
             }, false, 'feint');
             return;
           }
+          if (defender && defender.buddyId === 'elephant' && (_isServeShot || incomingPower)) {
+            spawnVolleyStarBurst(lx, 1.35, lz, [0x34d399, 0xfef08a, 0xffffff], 14, 0.14);
+            showVolleyCallout('🐘 ゾウの鉄壁レシーブ!!', _isServeShot ? 'リベロ・ゾウにはサーブが効かない！' : 'さすがの守備力！強打を拾い上げた！', 950);
+          }
           const setX = 2.0;
           const setZ = Math.max(-2.1, Math.min(2.1, -lz * 0.45));
           setter.tx = setX; setter.tz = setZ;
@@ -46154,7 +46171,9 @@
           defender.tx = Math.min(6.4, atkStartX + 1.65);
           defender.tz = atkStartZ;
           launchVolleyBall(setX, 2.75, setZ, 4.75, 0.46, false, () => {
-            const doTwoAttack = (volleyGame.diffId !== 'easy') && Math.random() < 0.20;
+            const _cpuSetTec = (setter && setter.buddyId) ? getVolleyBuddyStats(setter.buddyId).tec : 5;
+            const _twoProb = Math.max(0.05, Math.min(0.42, 0.18 + (_cpuSetTec - 5) * 0.09));
+            const doTwoAttack = (volleyGame.diffId !== 'easy') && Math.random() < _twoProb;
             if (doTwoAttack) {
               // Legal 2nd-touch Two-Attack by setter!
               triggerVolleyJump(setter, 'feint', 1.55, -0.45, 0.54);
@@ -46178,11 +46197,15 @@
               launchVolleyBall(atkStartX - 0.25, 3.15, atkStartZ, isCpuPandaSet ? 5.35 : 4.75, 0.46, false, () => {
                 // 3rd touch: defender jumps & spikes! (v106: CPU Tiger also gets Tiger's signature sparkling spike!)
                 const isCpuTiger = (defender.artKey === 'wc_tiger');
-                triggerVolleyJump(defender, 'spike', isCpuTiger ? 2.15 : 1.95, -0.70, 0.62);
-                playVolleySfx('spike');
+                const _cpuAtkStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId).atk : 5;
+                const isCpuLowAtk = (_cpuAtkStat <= 3);
+                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike', isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88), isCpuLowAtk ? -0.25 : -0.70, isCpuLowAtk ? 0.52 : 0.62);
+                playVolleySfx(isCpuLowAtk ? 'feint' : 'spike');
                 if (isCpuTiger) {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, VOLLEY_RAINBOW, 22, 0.19);
                   showVolleyCallout('🐯 トラのキラキラ強打!!', 'あいてのエースが強烈スパイク！', 950);
+                } else if (isCpuLowAtk) {
+                  showVolleyCallout('🐘 ゾウのふんわり返し！', '攻撃は控えめ！チャンスボールだ！', 850);
                 }
                 const ax = -2.2 - Math.random() * 4.4;
                 const az = (Math.random() - 0.5) * 6.0;
@@ -46190,8 +46213,8 @@
                 // YOU-side non-receiver leaps at the net to contest the block (never conflicts with receiver!)
                 const blockZ = Math.max(-2.6, Math.min(2.6, atkStartZ));
                 if (youBlocker) { youBlocker.tx = -1.10; youBlocker.tz = blockZ; }
-                const cpuStrong = isCpuTiger || Math.random() < (volleyGame.diffId === 'hard' ? 0.65 : 0.42);
-                const cpuCurve = isCpuTiger ? 'rainbow' : (cpuStrong ? 'power' : 'normal');
+                const cpuStrong = isCpuLowAtk ? false : (isCpuTiger || Math.random() < (volleyGame.diffId === 'hard' ? 0.60 : 0.36));
+                const cpuCurve = isCpuTiger ? 'rainbow' : (isCpuLowAtk ? 'feint' : (cpuStrong ? 'power' : 'normal'));
                 const isPandaBlocker = (volleyGame.partnerId === 'panda' && youBlocker === partner);
                 const _blkDef = (youBlocker === partner) ? getVolleyBuddyStats().def : 5;
                 const _baseYouBlk = (volleyGame.diffId === 'easy') ? 0.26 : (volleyGame.diffId === 'hard' ? 0.18 : 0.22);
@@ -47200,7 +47223,7 @@
           });
           const curveChoice = isRainbowSpike ? 'rainbow' : 'power';
           const _atkS = isPartnerSpiker ? getVolleyBuddyStats().atk : 5;
-          const _atkSpeedMult = 0.86 + _atkS * 0.04;
+          const _atkSpeedMult = 0.80 + _atkS * 0.055;
           const _atkMissBonus = (_atkS - 5) * 0.04;
           const tactSpeed = (touchChain >= 3 ? 1.24 : (touchChain === 2 ? 1.12 : 1.0)) * (beatBlock ? 1.10 : 1.0) * _atkSpeedMult * (isTigerAceAttack ? 1.08 : 1.0);
           triggerCpuReturn(
