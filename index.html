@@ -1597,6 +1597,26 @@
       font-weight: 700;
       color: #9a7452;
     }
+    .f25-vol-stat-sp {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(140, 90, 43, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #7c4a1d;
+    }
+    .f25-vol-stat-sp-val {
+      color: #b45309;
+      background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #f59e0b66;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
     .f25-vol-aim-btn.panda-rec {
       box-shadow: 0 0 0 3px #facc15, 0 0 18px rgba(250, 204, 21, 0.85) !important;
       animation: pandaRecPulse 0.75s ease-in-out infinite !important;
@@ -42925,9 +42945,9 @@
       ];
 
       const VOLLEY_BUDDIES = {
-        panda:    { id: 'panda',    emoji: '🐼', name: 'パンダ', pos: 'S',  posJa: 'セッター', artKey: 'wc_panda',    w: 1.95, h: 2.15, stats: { atk: 4, def: 3, tec: 7, spd: 5 }, trait: '◎必殺2問＆空きナビ ／ △強打に弱い' },
-        elephant: { id: 'elephant', emoji: '🐘', name: 'ゾウ',   pos: 'L',  posJa: 'リベロ',   artKey: 'wc_elephant', w: 2.05, h: 2.10, stats: { atk: 3, def: 7, tec: 5, spd: 4 }, trait: '◎Aパス広＆救済2回 ／ △弱アタック' },
-        tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 7, def: 3, tec: 3, spd: 6 }, trait: '◎稲妻球＆ブロック粉砕 ／ △トス乱れ' }
+        panda:    { id: 'panda',    emoji: '🐼', name: 'パンダ', pos: 'S',  posJa: 'セッター', artKey: 'wc_panda',    w: 1.95, h: 2.15, stats: { atk: 4, def: 3, tec: 7, spd: 5 }, trait: '◎必殺2問＆空きナビ ／ △強打に弱い', specialName: '🌈 パンダ・レインボー速攻!!' },
+        elephant: { id: 'elephant', emoji: '🐘', name: 'ゾウ',   pos: 'L',  posJa: 'リベロ',   artKey: 'wc_elephant', w: 2.05, h: 2.10, stats: { atk: 3, def: 7, tec: 5, spd: 4 }, trait: '◎Aパス広＆救済2回 ／ △弱アタック', specialName: '🛡️ ゾウ・アイアンガード!!' },
+        tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 7, def: 3, tec: 3, spd: 6 }, trait: '◎稲妻球＆ブロック粉砕 ／ △トス乱れ', specialName: '⚡ トラ・サンダースマッシュ!!' }
       };
       function getVolleyBuddyStats(id) {
         const bid = id || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda');
@@ -42954,7 +42974,8 @@
           }
           return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/10</em></span></div>`;
         }).join('');
-        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><span class="f25-vol-stat-trait">${b.trait || ''}</span></div><div class="f25-vol-stat-rows">${rowsHtml}</div>`;
+        const spHtml = b.specialName ? `<div class="f25-vol-stat-sp"><span>⚡ ひっさつわざ</span><span class="f25-vol-stat-sp-val">${b.specialName}</span></div>` : '';
+        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><span class="f25-vol-stat-trait">${b.trait || ''}</span></div><div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
       }
       const VOLLEY_DIFFS = {
         easy:   { timeSec: 15.0, cpuMistake: 0.48, blockRate: 0.12, aceThreshold: 0.48, coinMult: 1, winCoins: 30,  firstCoins: 50,  cup: '🥉', cupName: 'ブロンズ', label: 'よわい' },
@@ -44453,7 +44474,7 @@
       }
       const VOLLEY_PARTNER_SPECIALS = {
         panda:    { title: '🌈 パンダ・レインボー速攻!!',   sub: '超高速レインボースパイクが炸裂！', palette: [0xff2a6d, 0xffd500, 0x00e676, 0x00b8ff, 0x9d4edd, 0xffffff], peakY: 2.65, dur: 0.40 },
-        elephant: { title: '🌊 ゾウ・ビッグウェーブ!!',     sub: 'コートを揺らす大波スパイク！',     palette: [0x00b8ff, 0x38bdf8, 0x00e676, 0xffd500, 0xffffff],            peakY: 4.65, dur: 0.52 },
+        elephant: { title: '🛡️ ゾウ・アイアンガード!!',     sub: '鉄壁の守りで救済ストック回復＆次チャンス強化！', palette: [0x10b981, 0x34d399, 0xfef08a, 0x38bdf8, 0xffffff], peakY: 4.65, dur: 0.62, isSupport: true },
         tiger:    { title: '⚡ トラ・サンダースマッシュ!!', sub: '稲妻の豪速エーススパイク！',       palette: [0xffd500, 0xff7a00, 0xff2a6d, 0xffffff, 0x00b8ff],            peakY: 2.80, dur: 0.38 }
       };
 
@@ -45827,7 +45848,7 @@
             : (shotType === 'FEINT'
               ? 0.16
               : (shotType === 'ACE' ? 0.10 : (shotType === 'FLOATER' ? 0.05 : 0.0))));
-        const tigerPowerBonus = (volleyGame.partnerId === 'tiger' && incomingPower) ? 0.12 : 0.0;
+        const tigerPowerBonus = (volleyGame.partnerId === 'tiger' && volleyGame.activeSpikerKey === 'partner' && incomingPower) ? 0.12 : 0.0;
         const chainLv = volleyGame.touchChain || 0;
         const chainBonus = (chainLv >= 3) ? 0.14 : (chainLv === 2 ? 0.07 : 0.0);
         const tactMiss = (tacticalOpt && typeof tacticalOpt.missBonus === 'number') ? tacticalOpt.missBonus : 0.0;
@@ -46603,24 +46624,28 @@
             const isBackAtk = volleyGame.nextSpikeBackAttack;
             volleyGame.nextSpikeBackAttack = false;
             const isTigerAceAttack = (volleyGame.partnerId === 'tiger');
-            const effectiveFast = isGoldenToss || isTigerAceAttack;
+            const isLowAtkPartner = (getVolleyBuddyStats().atk <= 3);
+            const effectiveFast = isLowAtkPartner ? false : (isGoldenToss || isTigerAceAttack);
             const straightZ = (partner.tz >= 0) ? 2.25 : -2.25;
             const crossZ = -straightZ;
             const noBlkChance = isGoldenToss ? 0.62 : 0.25;
             const rS = Math.random();
             const blockerStance = (rS < noBlkChance) ? 'no_block' : (Math.random() < 0.5 ? 'block_straight' : 'block_cross');
             const backDefStance = (blockerStance === 'no_block') ? 'deep_both' : 'front_feint';
-            const isSpecial = (volleyGame.specialGauge >= getVolleySpecialMax());
+            // v211: Panda (Setter, atk 4) saves the Special Gauge for the Setter->Player Rainbow Quick combo instead of blasting a solo Panda laser!
+            const isSpecial = (volleyGame.specialGauge >= getVolleySpecialMax()) && (volleyGame.partnerId !== 'panda');
             volleyGame.aimPending = {
               spiker: partner, coverer: you, blocker, backDef, isBackAtk, isTigerAceAttack, effectiveFast, diff, isSpecial,
               blockerStance, backDefStance, straightZ, crossZ, touchChain: volleyGame.touchChain || 2,
               startMs: performance.now(), durMs: 3000
             };
-            const autoCourse = isBackAtk
-              ? 'BACK_ATTACK'
-              : (blockerStance === 'block_straight'
-                ? 'INNER_CROSS'
-                : (blockerStance === 'block_cross' ? 'STRAIGHT' : (Math.random() < 0.5 ? 'STRAIGHT' : 'INNER_CROSS')));
+            const autoCourse = isLowAtkPartner
+              ? 'FEINT'
+              : (isBackAtk
+                ? 'BACK_ATTACK'
+                : (blockerStance === 'block_straight'
+                  ? 'INNER_CROSS'
+                  : (blockerStance === 'block_cross' ? 'STRAIGHT' : (Math.random() < 0.5 ? 'STRAIGHT' : 'INNER_CROSS'))));
             executeVolleySpike(autoCourse);
           }, false, isGoldenToss ? 'panda_toss' : 'normal');
           return;
@@ -46643,8 +46668,10 @@
           volleyGame.lastPassGrade = null;
           const baseNoBlk = (volleyGame.diffId === 'easy') ? 0.38 : (volleyGame.diffId === 'hard' ? 0.16 : 0.24);
           const _tecS = getVolleyBuddyStats().tec;
+          const _ironGuardBoost = Boolean(volleyGame.ironGuardNextOpen && spiker === you);
+          if (_ironGuardBoost) volleyGame.ironGuardNextOpen = false;
           const tecNoBlkBonus = volleyGame.wildTossMode ? -0.15 : ((_tecS - 5) * 0.09 + (volleyGame.partnerId === 'panda' ? 0.08 : 0));
-          const noBlkChance = Math.max(0.08, Math.min(0.88, (wasAPass ? Math.min(0.68, baseNoBlk + 0.38) : baseNoBlk) + tecNoBlkBonus));
+          const noBlkChance = _ironGuardBoost ? 1.0 : Math.max(0.08, Math.min(0.88, (wasAPass ? Math.min(0.68, baseNoBlk + 0.38) : baseNoBlk) + tecNoBlkBonus));
           const rStance = Math.random();
           let blockerStance = 'no_block';
           let backDefStance = 'deep_both'; // 'deep_both' | 'deep_cross' | 'front_feint'
@@ -46840,7 +46867,32 @@
           // v200: Play snappy 720ms cut-in FIRST during airborne charge, then launch AFTER cut-in clears so full laser trajectory is 100% visible!
           volleyGame.specialGauge = 0;
           updateVolleySpecialGaugeUI();
-          const spInfo = VOLLEY_PARTNER_SPECIALS[volleyGame.partnerId] || VOLLEY_PARTNER_SPECIALS.panda;
+          const rawSpInfo = VOLLEY_PARTNER_SPECIALS[volleyGame.partnerId] || VOLLEY_PARTNER_SPECIALS.panda;
+          // v210: Elephant Libero Support Special (Iron Guard!) — safe high return + Libero Save +1 + Next Attack Guaranteed Open!
+          if (rawSpInfo.isSupport && spiker !== volleyGame.actors.you) {
+            volleyGame.stats.specials++;
+            volleyGame.liberoSavesLeft = Math.min(2, (volleyGame.liberoSavesLeft || 0) + 1);
+            volleyGame.liberoSaveUsed = (volleyGame.liberoSavesLeft <= 0);
+            updateVolleyLiberoPillUI();
+            volleyGame.ironGuardNextOpen = true;
+            playVolleySfx('special_spike');
+            showVolleySpecialCutin(rawSpInfo.title, volleyGame.partnerId || 'elephant', true, 720);
+            triggerVolleyCamShot({ dur: 1.05, camX: Math.min(-2.8, spiker.x - 0.65), camY: 4.55, camZ: spiker.z * 0.22, lookX: 3.0, lookY: 1.45, lookZ: 0.0, trackBall: 0.0, fovZoom: -3, pov: true, noFadeIn: false });
+            addVolleyTimer(() => {
+              triggerVolleyJump(spiker, 'feint', 1.25, 0.30, 0.54);
+              playVolleySfx('feint');
+              spawnVolleyStarBurst(spiker.x + 0.4, 2.7, spiker.z, rawSpInfo.palette, 28, 0.20);
+              triggerVolleyJuice({ hitStop: 0.07, shake: 0.35, zoom: 0.40, flash: false, speedlines: true, goldLines: true, speedDur: 420 });
+              showVolleyCallout('🛡️ アイアンガード発動!!', '救済ストック回復＆つぎの攻撃はノーブロック大チャンス！', 1450);
+              startVolleySpikeArc(0x34d399, false);
+              triggerVolleyCamShot({ dur: 2.15, camX: -3.6, camY: 5.45, camZ: spiker.z * 0.16, lookX: 3.0, lookY: 1.30, lookZ: 0.0, trackBall: 0.36, fovZoom: -4, pov: true });
+              triggerCpuReturn(false, 'FLOATER', 'feint', null, null, { missBonus: -0.22 });
+            }, 780);
+            return;
+          }
+          const spInfo = (rawSpInfo.isSupport && spiker === volleyGame.actors.you)
+            ? { title: '⚡ スーパー・スカイスマッシュ!!', sub: '鉄壁レシーブから主人公の必殺スパイク！', palette: [0x00b8ff, 0x38bdf8, 0xfef08a, 0xffffff], peakY: 2.75, dur: 0.40 }
+            : rawSpInfo;
           volleyGame.spikeWindup = { spiker, blocker, blockerStance, isSpecial: true };
           playVolleySfx('spike_charge');
           triggerVolleyContactRing(spiker.x + 0.52, 3.15, spiker.z, 1.35);
@@ -46947,7 +46999,7 @@
         }
         // v208: Elephant teammate quirk — 35% low-hop fluffy attack when not given a Golden Toss!
         const _atkStat = getVolleyBuddyStats().atk;
-        const isEleFluffy = (!isSpecial && spiker !== volleyGame.actors.you && _atkStat <= 3 && !effectiveFast && Math.random() < Math.min(0.45, (4 - _atkStat) * 0.35));
+        const isEleFluffy = (!isSpecial && spiker !== volleyGame.actors.you && _atkStat <= 3 && Math.random() < 0.65);
         if (isEleFluffy) {
           triggerVolleyJump(spiker, 'feint', 1.02, 0.25, 0.50);
           playVolleySfx('feint');
@@ -47018,8 +47070,9 @@
             volleyGame.netRippleT = 1.25;
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: false, speedDur: 520 });
             spawnVolleyStarBurst(0.22, 2.75, spiker.tz, [0xfef08a, 0xffffff, 0xf97316], 16, 0.15);
-            const blockOutProb = Math.min(0.92, Math.max(0.18, 0.22 + getVolleyBuddyStats().atk * 0.08));
-            if (volleyGame.partnerId === 'tiger' && blocker) {
+            const _blkSpikerAtk = (spiker === volleyGame.actors.you) ? 5 : getVolleyBuddyStats().atk;
+            const blockOutProb = Math.min(0.92, Math.max(0.18, 0.22 + _blkSpikerAtk * 0.08));
+            if (isTigerAceAttack && blocker) {
               blocker.recoilT = 1.55;
               blocker.tx = Math.min(5.2, blocker.x + 1.35);
               blocker.sandTrailT = 0.50;
@@ -47109,9 +47162,9 @@
         } else {
           if (blocker && !isNoBlock) triggerVolleyJump(blocker, 'block', 1.82, 0, 0.66);
           const isMaxChain = (touchChain >= 3);
-          // v208: Flashy spike FX (speedlines, lightning stars, rainbow trail) are EXCLUSIVE to Tiger (Ace) — other normal spikes stay crisp & plain!
-          const isTigerTeamSpike = (volleyGame.partnerId === 'tiger');
-          const isRainbowSpike = isTigerAceAttack || isTigerTeamSpike;
+          // v211: Flashy normal-spike FX & partner ATK stat apply ONLY when the partner is the spiker (you stay crisp neutral 5)!
+          const isPartnerSpiker = (spiker !== volleyGame.actors.you);
+          const isRainbowSpike = isTigerAceAttack;
           if (!isTigerAceAttack && course !== 'BACK_ATTACK') {
             if (isNoBlock) {
               showVolleyCallout('💥 ノーブロック強打!!', 'ネット前ガラ空きにスマッシュ！', 1100);
@@ -47146,10 +47199,10 @@
             noFadeIn: false
           });
           const curveChoice = isRainbowSpike ? 'rainbow' : 'power';
-          const _atkS = getVolleyBuddyStats().atk;
+          const _atkS = isPartnerSpiker ? getVolleyBuddyStats().atk : 5;
           const _atkSpeedMult = 0.86 + _atkS * 0.04;
           const _atkMissBonus = (_atkS - 5) * 0.04;
-          const tactSpeed = (touchChain >= 3 ? 1.24 : (touchChain === 2 ? 1.12 : 1.0)) * (beatBlock ? 1.10 : 1.0) * _atkSpeedMult * (isTigerTeamSpike ? 1.08 : 1.0);
+          const tactSpeed = (touchChain >= 3 ? 1.24 : (touchChain === 2 ? 1.12 : 1.0)) * (beatBlock ? 1.10 : 1.0) * _atkSpeedMult * (isTigerAceAttack ? 1.08 : 1.0);
           triggerCpuReturn(
             effectiveFast || beatBlock || course === 'BACK_ATTACK',
             course,
@@ -48114,6 +48167,7 @@
         hideVolleyMissModal();
         volleyGame.liberoSaveUsed = false;
         volleyGame.liberoSavesLeft = 2;
+        volleyGame.ironGuardNextOpen = false;
         volleyGame.qPool = [];
         volleyGame.revengeQueue = [];
         volleyGame.curIsRevenge = false;
