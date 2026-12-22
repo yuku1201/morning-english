@@ -322,6 +322,34 @@
       opacity: 0.78 !important;
       transition: opacity 0.25s ease;
     }
+    .arena-3d-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .arena-3d-wrap canvas {
+      width: 100% !important;
+      height: 100% !important;
+      display: block;
+    }
+    .arena-clash-stage.arena-3d-active .arena-panel {
+      background: transparent !important;
+      box-shadow: none !important;
+      border: none !important;
+    }
+    .arena-clash-stage.arena-3d-active .arena-panel-img {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    .arena-clash-stage.arena-3d-active .arena-vs-seam {
+      display: none !important;
+    }
+    .arena-clash-stage.arena-3d-active #arena-dmg-a,
+    .arena-clash-stage.arena-3d-active #arena-dmg-b {
+      background: transparent !important;
+    }
     /* v158: Full-Bleed Diagonal Anime Clash Stage & Camera Director */
     .arena-clash-stage {
       position: relative;
@@ -5569,6 +5597,7 @@
 
             <!-- v158+v161: Full-Bleed Diagonal Anime Clash Stage -->
             <div id="arena-clash-stage" class="arena-clash-stage relative z-10">
+              <div id="arena-3d-wrap" class="arena-3d-wrap hidden"><canvas id="arena-3d-canvas"></canvas></div>
               <!-- Left Fighter Full-Bleed Diagonal Panel -->
               <div id="arena-card-a" class="arena-panel arena-panel-a bg-slate-950">
                 <img id="arena-img-a" src="" alt="" class="arena-panel-img" />
@@ -20491,6 +20520,7 @@
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
         if ($('modal-tournament')) {
           $('modal-tournament').classList.remove('arena-cinema-mode');
+          if (typeof Arena3D !== 'undefined') Arena3D.stop(true);
           $('modal-tournament').classList.add('hidden');
         }
         tournState = null;
@@ -22666,6 +22696,529 @@
         return { acts, winner, loser, winSide, reason };
       }
 
+
+      // =========================================================================
+      // v215: Saikyo-O & 3v3 Finale 6-Stage Three.js 3D Battle Arena (Arena3D)
+      // =========================================================================
+      const BATTLE_3D_SPRITES = {
+        enc_tiger:    { url: './assets/images/b3d_tiger.webp',    w: 3.15, h: 3.15 },
+        enc_elephant: { url: './assets/images/b3d_elephant.webp', w: 3.55, h: 3.55 },
+        wind_4:       { url: './assets/images/b3d_wind4.webp',    w: 3.55, h: 3.55 },
+        fire_4:       { url: './assets/images/b3d_fire4.webp',    w: 3.65, h: 3.65 }
+      };
+      function getBattle3DSpriteInfo(fighter) {
+        if (!fighter) return { url: '', w: 3.1, h: 3.1, isCutout: false };
+        const id = String(fighter.id || '');
+        const nm = String(fighter.name || '');
+        const img = String(fighter.img || '');
+        if (BATTLE_3D_SPRITES[id]) return { ...BATTLE_3D_SPRITES[id], isCutout: true };
+        if (nm.includes('ベンガルトラ') || img.includes('039_img_')) return { ...BATTLE_3D_SPRITES.enc_tiger, isCutout: true };
+        if (nm.includes('アジアゾウ') || img.includes('034_img_')) return { ...BATTLE_3D_SPRITES.enc_elephant, isCutout: true };
+        if (nm.includes('ストーム・ナーガ') || img.includes('030_img_')) return { ...BATTLE_3D_SPRITES.wind_4, isCutout: true };
+        if (nm.includes('ブレイズ・ワイバーン') || img.includes('016_img_')) return { ...BATTLE_3D_SPRITES.fire_4, isCutout: true };
+        return { url: img, w: 2.55, h: 2.55, isCutout: false };
+      }
+
+      const Arena3D = (() => {
+        let renderer = null, scene = null, camera = null;
+        let rafId = null, running = false, lastTs = 0;
+        let stageGroup = null, fxGroup = null;
+        let fighterA = null, fighterB = null;
+        let particles = [], ambientParts = [], projectiles = [];
+        let texList = [];
+        let camShakeT = 0, camShakeAmt = 0;
+        let camTargetX = 0, camTargetY = 3.25, camTargetZ = 8.4;
+        let camLookX = 0, camLookY = 1.45, camLookZ = 0;
+        let introT = 0, clockT = 0;
+        let currentStageId = 'snow';
+
+        const STAGE_THEMES = {
+          snow:      { sky: 0x1e3a5f, fog: 0x2c4c70, ring: 0xdbeafe, rim: 0x38bdf8, outer: 0x93c5fd, prop: 0x1e40af, amb: 0xffffff, light: 0xe0f2fe },
+          jungle:    { sky: 0x0f2e22, fog: 0x164232, ring: 0x65a30d, rim: 0x4ade80, outer: 0x14532d, prop: 0x15803d, amb: 0x86efac, light: 0xfef9c3 },
+          island:    { sky: 0x0369a1, fog: 0x0284c7, ring: 0xfde68a, rim: 0x38bdf8, outer: 0x0c4a6e, prop: 0x78716c, amb: 0xbae6fd, light: 0xfffbeb },
+          sky:       { sky: 0x1e1b4b, fog: 0x312e81, ring: 0xc7d2fe, rim: 0xfacc15, outer: 0x3730a3, prop: 0x6366f1, amb: 0xfef08a, light: 0xe0e7ff },
+          wasteland: { sky: 0x451a03, fog: 0x78350f, ring: 0xd97706, rim: 0xfb923c, outer: 0x7c2d12, prop: 0x92400e, amb: 0xfdba74, light: 0xffedd5 },
+          ruins:     { sky: 0x1c1917, fog: 0x292524, ring: 0xa8a29e, rim: 0xf59e0b, outer: 0x44403c, prop: 0x78716c, amb: 0xfde047, light: 0xfef3c7 }
+        };
+        const ELEM_COLORS = {
+          fire: 0xf97316, water: 0x38bdf8, wind: 0x34d399, ice: 0x7dd3fc,
+          earth: 0xd97706, poison: 0xa855f7, claw: 0xfef08a, lightning: 0xfacc15
+        };
+
+        function ensureInit() {
+          if (typeof THREE === 'undefined') return false;
+          const canvas = $('arena-3d-canvas');
+          const wrap = $('arena-3d-wrap');
+          if (!canvas || !wrap) return false;
+          if (!renderer) {
+            try {
+              renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            } catch (e) {
+              renderer = null;
+              return false;
+            }
+          }
+          if (!scene) {
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(44, 1, 0.1, 90);
+            const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 0.95);
+            scene.add(hemi);
+            const dir = new THREE.DirectionalLight(0xfffbeb, 1.05);
+            dir.position.set(5, 11, 8);
+            scene.add(dir);
+            stageGroup = new THREE.Group();
+            fxGroup = new THREE.Group();
+            scene.add(stageGroup);
+            scene.add(fxGroup);
+          }
+          resize();
+          return true;
+        }
+
+        function resize() {
+          if (!renderer || !camera) return;
+          const wrap = $('arena-3d-wrap');
+          if (!wrap) return;
+          const w = Math.max(240, wrap.clientWidth || 340);
+          const h = Math.max(200, wrap.clientHeight || 300);
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+
+        function clearGroup(g) {
+          if (!g) return;
+          while (g.children.length > 0) {
+            const c = g.children[0];
+            g.remove(c);
+            if (c.geometry && c.geometry.dispose) c.geometry.dispose();
+            if (c.material) {
+              if (Array.isArray(c.material)) c.material.forEach((m) => m && m.dispose && m.dispose());
+              else if (c.material.dispose) c.material.dispose();
+            }
+          }
+        }
+
+        function disposeTextures() {
+          texList.forEach((t) => { try { if (t && t.dispose) t.dispose(); } catch (e) {} });
+          texList = [];
+        }
+
+        function buildStage(stageId) {
+          clearGroup(stageGroup);
+          ambientParts = [];
+          currentStageId = STAGE_THEMES[stageId] ? stageId : 'snow';
+          const th = STAGE_THEMES[currentStageId];
+          scene.background = new THREE.Color(th.sky);
+          scene.fog = new THREE.FogExp2(th.fog, 0.036);
+
+          const outerGeo = new THREE.PlaneGeometry(56, 56);
+          const outerMat = new THREE.MeshLambertMaterial({ color: th.outer });
+          const outerMesh = new THREE.Mesh(outerGeo, outerMat);
+          outerMesh.rotation.x = -Math.PI / 2;
+          outerMesh.position.y = -0.32;
+          stageGroup.add(outerMesh);
+
+          const ringGeo = new THREE.CylinderGeometry(5.6, 6.2, 0.42, 36);
+          const ringMat = new THREE.MeshLambertMaterial({ color: th.ring });
+          const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+          ringMesh.position.y = -0.21;
+          stageGroup.add(ringMesh);
+
+          const rimGeo = new THREE.TorusGeometry(5.65, 0.11, 10, 48);
+          const rimMat = new THREE.MeshBasicMaterial({ color: th.rim });
+          const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+          rimMesh.rotation.x = Math.PI / 2;
+          rimMesh.position.y = 0.02;
+          stageGroup.add(rimMesh);
+
+          const inGeo = new THREE.RingGeometry(2.55, 2.70, 36);
+          const inMat = new THREE.MeshBasicMaterial({ color: th.rim, side: THREE.DoubleSide, transparent: true, opacity: 0.45 });
+          const inMesh = new THREE.Mesh(inGeo, inMat);
+          inMesh.rotation.x = -Math.PI / 2;
+          inMesh.position.y = 0.015;
+          stageGroup.add(inMesh);
+
+          for (let i = 0; i < 12; i++) {
+            const ang = Math.PI * 0.12 + (i / 11) * Math.PI * 0.76 + Math.PI;
+            const rad = 7.8 + (i % 3) * 1.9;
+            const px = Math.cos(ang) * rad;
+            const pz = Math.sin(ang) * rad;
+            if (currentStageId === 'snow') {
+              const cone = new THREE.Mesh(new THREE.ConeGeometry(0.85 + (i % 2) * 0.4, 2.6 + (i % 3) * 1.1, 6), new THREE.MeshLambertMaterial({ color: (i % 2 === 0) ? 0xe0f2fe : 0x3b82f6 }));
+              cone.position.set(px, 1.0, pz);
+              stageGroup.add(cone);
+            } else if (currentStageId === 'jungle') {
+              const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 2.6, 7), new THREE.MeshLambertMaterial({ color: 0x78350f }));
+              trunk.position.set(px, 1.1, pz);
+              stageGroup.add(trunk);
+              const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.15, 0), new THREE.MeshLambertMaterial({ color: 0x15803d }));
+              crown.position.set(px, 2.6, pz);
+              stageGroup.add(crown);
+            } else if (currentStageId === 'island') {
+              const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(1.0 + (i % 2) * 0.5, 0), new THREE.MeshLambertMaterial({ color: 0x64748b }));
+              rock.position.set(px, 0.5, pz);
+              stageGroup.add(rock);
+            } else if (currentStageId === 'sky') {
+              const pil = new THREE.Mesh(new THREE.BoxGeometry(0.9, 2.8 + (i % 3) * 0.9, 0.9), new THREE.MeshLambertMaterial({ color: 0x818cf8 }));
+              pil.position.set(px, 1.4 + (i % 2) * 0.7, pz);
+              stageGroup.add(pil);
+            } else if (currentStageId === 'wasteland') {
+              const mesa = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 1.35, 2.2 + (i % 3) * 0.9, 6), new THREE.MeshLambertMaterial({ color: 0x9a3412 }));
+              mesa.position.set(px, 0.9, pz);
+              stageGroup.add(mesa);
+            } else {
+              const col = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.42, 3.2 - (i % 2) * 0.8, 8), new THREE.MeshLambertMaterial({ color: 0x78716c }));
+              col.position.set(px, 1.3, pz);
+              stageGroup.add(col);
+            }
+          }
+
+          const pGeo = new THREE.SphereGeometry(0.08, 6, 6);
+          const pMat = new THREE.MeshBasicMaterial({ color: th.amb, transparent: true, opacity: 0.72 });
+          for (let i = 0; i < 36; i++) {
+            const m = new THREE.Mesh(pGeo, pMat);
+            m.position.set((Math.random() - 0.5) * 14, 0.4 + Math.random() * 5.2, (Math.random() - 0.5) * 10);
+            stageGroup.add(m);
+            ambientParts.push({ mesh: m, spdY: (currentStageId === 'snow' ? -0.9 : 0.45) * (0.6 + Math.random() * 0.7), ph: Math.random() * 6.28 });
+          }
+        }
+
+        function createFighter(fighter, side) {
+          const info = getBattle3DSpriteInfo(fighter);
+          const group = new THREE.Group();
+          const baseX = (side === 'A') ? -2.45 : 2.45;
+          group.position.set(baseX, 0, 0);
+
+          const shGeo = new THREE.CircleGeometry(1.15, 20);
+          const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.36, depthWrite: false });
+          const shadow = new THREE.Mesh(shGeo, shMat);
+          shadow.rotation.x = -Math.PI / 2;
+          shadow.position.y = 0.03;
+          group.add(shadow);
+
+          const auraGeo = new THREE.RingGeometry(1.05, 1.42, 28);
+          const auraMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.0, depthWrite: false });
+          const aura = new THREE.Mesh(auraGeo, auraMat);
+          aura.rotation.x = -Math.PI / 2;
+          aura.position.y = 0.05;
+          group.add(aura);
+
+          const spGeo = new THREE.PlaneGeometry(info.w, info.h);
+          const spMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, opacity: 1 });
+          if (info.url) {
+            const loader = new THREE.TextureLoader();
+            loader.load(info.url, (tex) => {
+              tex.minFilter = THREE.LinearFilter;
+              tex.magFilter = THREE.LinearFilter;
+              texList.push(tex);
+              spMat.map = tex;
+              spMat.needsUpdate = true;
+            });
+          }
+          const sprite = new THREE.Mesh(spGeo, spMat);
+          sprite.position.y = info.h * 0.5 + 0.02;
+          if (side === 'B') sprite.scale.x = -1;
+          group.add(sprite);
+
+          if (!info.isCutout) {
+            const frame = new THREE.Mesh(
+              new THREE.PlaneGeometry(info.w + 0.22, info.h + 0.22),
+              new THREE.MeshBasicMaterial({ color: side === 'A' ? 0xf43f5e : 0x38bdf8, side: THREE.DoubleSide })
+            );
+            frame.position.set(0, info.h * 0.5 + 0.02, -0.04);
+            group.add(frame);
+          }
+
+          stageGroup.add(group);
+          return {
+            side, baseX, group, sprite, shadow, aura, auraMat, info,
+            x: baseX, y: 0, z: 0,
+            vx: 0, vy: 0, rotZ: 0,
+            state: 'idle', stateT: 0, stateDur: 0.4,
+            ko: false, winBounce: false
+          };
+        }
+
+        function spawnBurst(x, y, z, hex, count = 22, speed = 4.2) {
+          if (!fxGroup) return;
+          const geo = new THREE.SphereGeometry(0.11, 6, 6);
+          for (let i = 0; i < count; i++) {
+            const mat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.95 });
+            const m = new THREE.Mesh(geo, mat);
+            m.position.set(x, y, z);
+            fxGroup.add(m);
+            const ang = Math.random() * Math.PI * 2;
+            const spd = speed * (0.4 + Math.random() * 0.9);
+            particles.push({
+              mesh: m,
+              vx: Math.cos(ang) * spd,
+              vy: (Math.random() * 0.8 + 0.35) * spd,
+              vz: Math.sin(ang) * spd * 0.7,
+              life: 0.45 + Math.random() * 0.35,
+              maxLife: 0.80
+            });
+          }
+        }
+
+        function start(fa, fb, activeStage) {
+          if (!ensureInit()) return false;
+          stop(false);
+          const wrap = $('arena-3d-wrap');
+          const clash = $('arena-clash-stage');
+          if (wrap) wrap.classList.remove('hidden');
+          if (clash) clash.classList.add('arena-3d-active');
+          resize();
+          buildStage((activeStage && activeStage.id) || 'snow');
+          fighterA = createFighter(fa, 'A');
+          fighterB = createFighter(fb, 'B');
+          fighterA.y = 3.2; fighterB.y = 3.2;
+          introT = 0.65;
+          clockT = 0;
+          camTargetX = 0; camTargetY = 3.25; camTargetZ = 8.8;
+          camLookX = 0; camLookY = 1.45; camLookZ = 0;
+          running = true;
+          lastTs = performance.now();
+          rafId = requestAnimationFrame(loop);
+          return true;
+        }
+
+        function stop(hideEl = true) {
+          running = false;
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          clearGroup(stageGroup);
+          clearGroup(fxGroup);
+          disposeTextures();
+          particles = []; ambientParts = []; projectiles = [];
+          fighterA = null; fighterB = null;
+          if (hideEl) {
+            const wrap = $('arena-3d-wrap');
+            const clash = $('arena-clash-stage');
+            if (wrap) wrap.classList.add('hidden');
+            if (clash) clash.classList.remove('arena-3d-active');
+          }
+        }
+
+        function windup(side, style, isSpec) {
+          if (!running) return;
+          const att = (side === 'A') ? fighterA : fighterB;
+          if (!att || att.ko) return;
+          const hex = ELEM_COLORS[style] || 0xfacc15;
+          att.state = 'windup';
+          att.stateT = 0;
+          att.stateDur = isSpec ? 0.85 : 0.48;
+          att.auraMat.color.setHex(hex);
+          att.auraMat.opacity = isSpec ? 0.92 : 0.60;
+          camTargetX = att.baseX * 0.42;
+          camTargetY = isSpec ? 2.55 : 2.95;
+          camTargetZ = isSpec ? 6.6 : 7.6;
+          camLookX = att.baseX * 0.48;
+          camLookY = 1.55;
+          spawnBurst(att.x, 0.35, 0, hex, isSpec ? 22 : 10, 2.8);
+        }
+
+        function attack(side, style, isSpec) {
+          if (!running) return;
+          const att = (side === 'A') ? fighterA : fighterB;
+          const def = (side === 'A') ? fighterB : fighterA;
+          if (!att || !def || att.ko) return;
+          const hex = ELEM_COLORS[style] || 0xfacc15;
+          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning'].includes(style);
+          if (isRanged) {
+            att.state = 'cast';
+            att.stateT = 0;
+            att.stateDur = 0.42;
+            const orb = new THREE.Mesh(
+              new THREE.SphereGeometry(isSpec ? 0.52 : 0.32, 12, 12),
+              new THREE.MeshBasicMaterial({ color: hex })
+            );
+            orb.position.set(att.x + (side === 'A' ? 0.9 : -0.9), 1.65, 0.2);
+            fxGroup.add(orb);
+            projectiles.push({ mesh: orb, sx: orb.position.x, ex: def.x, t: 0, dur: isSpec ? 0.34 : 0.28, hex });
+          } else {
+            att.state = 'dash';
+            att.stateT = 0;
+            att.stateDur = isSpec ? 0.54 : 0.44;
+          }
+          spawnBurst(att.x, 0.2, 0, 0xfde68a, 10, 2.6);
+          camTargetX = 0;
+          camTargetY = 3.10;
+          camTargetZ = isSpec ? 7.2 : 8.1;
+          camLookX = def.baseX * 0.25;
+        }
+
+        function hit(dmgSide, style, isSpec, isKo) {
+          if (!running) return;
+          const def = (dmgSide === 'A') ? fighterA : fighterB;
+          const att = (dmgSide === 'A') ? fighterB : fighterA;
+          if (!def) return;
+          const hex = ELEM_COLORS[style] || 0xf97316;
+          camShakeT = isKo ? 0.55 : (isSpec ? 0.42 : 0.26);
+          camShakeAmt = isKo ? 0.42 : (isSpec ? 0.30 : 0.16);
+          spawnBurst(def.x, 1.45, 0.2, hex, isKo ? 38 : (isSpec ? 28 : 18), isKo ? 5.6 : 4.2);
+          spawnBurst(def.x, 0.2, 0, 0xf3d8a3, 14, 3.0);
+          if (isKo) {
+            def.ko = true;
+            def.state = 'ko';
+            def.stateT = 0;
+            if (att) att.winBounce = true;
+            camTargetX = def.baseX * 0.30;
+            camTargetY = 3.6;
+            camTargetZ = 9.0;
+            camLookX = def.baseX * 0.35;
+          } else {
+            def.state = 'hit';
+            def.stateT = 0;
+            def.stateDur = 0.48;
+            camTargetX = 0;
+            camTargetY = 3.25;
+            camTargetZ = 8.6;
+            camLookX = 0;
+          }
+          if (att) att.auraMat.opacity = 0;
+        }
+
+        function loop(ts) {
+          if (!running) return;
+          rafId = requestAnimationFrame(loop);
+          const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+          lastTs = ts;
+          clockT += dt;
+
+          if (introT > 0) {
+            introT = Math.max(0, introT - dt);
+            const p = 1 - (introT / 0.65);
+            const dropY = Math.max(0, (1 - p * p) * 3.2);
+            if (fighterA) fighterA.y = dropY;
+            if (fighterB) fighterB.y = dropY;
+            if (introT === 0) {
+              camShakeT = 0.22; camShakeAmt = 0.14;
+              if (fighterA) spawnBurst(fighterA.baseX, 0.1, 0, 0xfde68a, 10, 2.4);
+              if (fighterB) spawnBurst(fighterB.baseX, 0.1, 0, 0xfde68a, 10, 2.4);
+            }
+          }
+
+          [fighterA, fighterB].forEach((f) => {
+            if (!f) return;
+            const dir = (f.side === 'A') ? 1 : -1;
+            const baseScaleX = (f.side === 'B') ? -1 : 1;
+            let ox = f.baseX, oy = f.y, rot = 0, scY = 1.0;
+
+            if (f.state === 'windup') {
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              ox = f.baseX - dir * Math.sin(p * Math.PI) * 0.42;
+              scY = 1.0 - Math.sin(p * Math.PI) * 0.12;
+              rot = dir * 0.12 * Math.sin(p * Math.PI);
+              f.aura.rotation.z += dt * 3.5;
+              if (p >= 1) f.state = 'idle';
+            } else if (f.state === 'dash') {
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              const lunge = Math.sin(p * Math.PI);
+              ox = f.baseX + dir * lunge * 3.35;
+              oy = Math.sin(p * Math.PI) * 0.95;
+              rot = -dir * lunge * 0.24;
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'cast') {
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              oy = Math.sin(p * Math.PI) * 0.55;
+              rot = dir * Math.sin(p * Math.PI) * 0.18;
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'hit') {
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              const kb = Math.sin(p * Math.PI);
+              ox = f.baseX - dir * kb * 1.45;
+              oy = Math.sin(p * Math.PI) * 0.45;
+              rot = dir * kb * 0.34;
+              if (p >= 1) f.state = 'idle';
+            } else if (f.state === 'ko') {
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / 0.55);
+              ox = f.baseX - dir * p * 1.85;
+              oy = Math.sin(p * Math.PI) * 0.75;
+              rot = dir * p * 1.42;
+              scY = 1.0 - p * 0.15;
+            } else {
+              if (f.winBounce) {
+                oy = Math.abs(Math.sin(clockT * 7.5)) * 0.65;
+              } else if (introT <= 0) {
+                scY = 1.0 + Math.sin(clockT * 3.4 + (f.side === 'A' ? 0 : 1.7)) * 0.032;
+              }
+            }
+
+            f.x = ox;
+            f.group.position.set(ox, 0, 0);
+            f.sprite.position.y = f.info.h * 0.5 * scY + 0.02 + oy;
+            f.sprite.scale.set(baseScaleX, scY, 1);
+            f.sprite.rotation.z = rot;
+            const shSc = Math.max(0.45, 1.0 - oy * 0.14);
+            f.shadow.scale.set(shSc, shSc, 1);
+          });
+
+          for (let i = projectiles.length - 1; i >= 0; i--) {
+            const pr = projectiles[i];
+            pr.t += dt;
+            const p = Math.min(1, pr.t / pr.dur);
+            pr.mesh.position.x = pr.sx + (pr.ex - pr.sx) * p;
+            pr.mesh.position.y = 1.65 + Math.sin(p * Math.PI) * 0.55;
+            pr.mesh.scale.setScalar(1.0 + Math.sin(p * Math.PI) * 0.45);
+            if (p >= 1) {
+              fxGroup.remove(pr.mesh);
+              pr.mesh.geometry.dispose();
+              pr.mesh.material.dispose();
+              projectiles.splice(i, 1);
+            }
+          }
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const pt = particles[i];
+            pt.life -= dt;
+            pt.vy -= 9.5 * dt;
+            pt.mesh.position.x += pt.vx * dt;
+            pt.mesh.position.y = Math.max(0.05, pt.mesh.position.y + pt.vy * dt);
+            pt.mesh.position.z += pt.vz * dt;
+            pt.mesh.material.opacity = Math.max(0, pt.life / pt.maxLife);
+            if (pt.life <= 0) {
+              fxGroup.remove(pt.mesh);
+              pt.mesh.material.dispose();
+              particles.splice(i, 1);
+            }
+          }
+
+          ambientParts.forEach((ap) => {
+            ap.mesh.position.y += ap.spdY * dt;
+            ap.mesh.position.x += Math.sin(clockT * 1.4 + ap.ph) * 0.35 * dt;
+            if (ap.mesh.position.y < 0.2) ap.mesh.position.y = 5.4;
+            if (ap.mesh.position.y > 5.6) ap.mesh.position.y = 0.3;
+          });
+
+          const driftX = Math.sin(clockT * 0.7) * 0.22;
+          let shX = 0, shY = 0;
+          if (camShakeT > 0) {
+            camShakeT = Math.max(0, camShakeT - dt);
+            const k = camShakeAmt * (camShakeT / 0.35);
+            shX = (Math.random() - 0.5) * k;
+            shY = (Math.random() - 0.5) * k;
+          }
+          const lerpK = Math.min(1, dt * 6.5);
+          camera.position.x += (camTargetX + driftX - camera.position.x) * lerpK;
+          camera.position.y += (camTargetY - camera.position.y) * lerpK;
+          camera.position.z += (camTargetZ - camera.position.z) * lerpK;
+          camera.position.x += shX;
+          camera.position.y += shY;
+          camera.lookAt(camLookX, camLookY, camLookZ);
+
+          renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => { if (running) resize(); });
+        return { start, stop, windup, attack, hit, resize };
+      })();
+
       function playCurrentMatchWithPrediction(predictedSide) {
         if (!tournState || !tournState.activeMatch) return;
         const { match, matchIdx } = tournState.activeMatch;
@@ -22732,6 +23285,7 @@
         if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
         if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
         playBattleSfx('battle_gong');
+        if (typeof Arena3D !== 'undefined') Arena3D.start(fa, fb, activeStage);
         const clashStageInit = $('arena-clash-stage');
         if (clashStageInit) {
           clashStageInit.classList.remove('cam-focus-a', 'cam-focus-b', 'cam-impact-flash', 'cam-intro-slam', 'cam-battle-live');
@@ -22963,6 +23517,9 @@
             }
 
             spawnArenaVfx(st.dmgSide || 'center', elemStyle, isSpec || isKoStep);
+            if (typeof Arena3D !== 'undefined' && (st.dmgSide === 'A' || st.dmgSide === 'B')) {
+              Arena3D.hit(st.dmgSide, elemStyle, isSpec, isKoStep);
+            }
             if (isSpec || isKoStep) {
               scheduleTournTimer(() => {
                 if (tournState) spawnArenaVfx(st.dmgSide || 'center', elemStyle, true);
@@ -23083,6 +23640,7 @@
               attCard.classList.add(windupCls);
               spawnWindupCharge(st.attacker, elemStyle, isSpec);
               playBattleSfx(isSpec ? 'windup_special' : 'windup');
+              if (typeof Arena3D !== 'undefined') Arena3D.windup(st.attacker, elemStyle, isSpec);
             }
             if (!instantFromSlingshot && cutinEl && cutinInner && isSpec && attFighter) {
               $('arena-cutin-img').src = attFighter.winImg || attFighter.img;
@@ -23101,6 +23659,7 @@
               attCard.classList.add(impactCls);
               const defSide = st.attacker === 'A' ? 'B' : 'A';
               spawnLungeBurst(st.attacker, defSide, elemStyle, isSpec);
+              if (typeof Arena3D !== 'undefined') Arena3D.attack(st.attacker, elemStyle, isSpec);
               launchArenaProjectile(st.attacker, defSide, elemStyle, isSpec, () => {
                 if (!tournState || myActToken !== tournActToken) return;
                 // 3) Commercial Hit-Stop Freeze + Brief B&W Anime Impact Frame on Specials/KO!
@@ -44997,10 +45556,23 @@
         if (isWildShankRally) {
           const goWideSide = Math.random() < 0.62;
           const wildSign = (receiver.tz >= 0) ? -1 : 1;
-          setX = goWideSide ? (-3.6 - Math.random() * 1.9) : (-VOLLEY_HALF_W - 0.75 - Math.random() * 0.75);
-          setZ = goWideSide ? (wildSign * (VOLLEY_HALF_D + 0.75 + Math.random() * 0.70)) : (wildSign * (1.8 + Math.random() * 1.5));
+          setX = goWideSide ? (-3.4 - Math.random() * 1.7) : (-VOLLEY_HALF_W - 0.55 - Math.random() * 0.65);
+          setZ = goWideSide ? (wildSign * (VOLLEY_HALF_D + 0.60 + Math.random() * 0.65)) : (wildSign * (1.6 + Math.random() * 1.4));
           setter.sprintSpeed = 7.8;
           setter.sandTrailT = 0.95;
+          // v214: Pull camera wide & track the shanked ball so player clearly sees it fly off-court & setter sprint to rescue!
+          startVolleySpikeArc(0xfacc15, false);
+          triggerVolleyCamShot({
+            dur: 1.45,
+            camX: setX * 0.35,
+            camY: 7.0,
+            camZ: 15.2,
+            lookX: setX * 0.65,
+            lookY: 1.6,
+            lookZ: setZ * 0.55,
+            trackBall: 0.68,
+            fovZoom: -6
+          });
         } else {
           setX = isAPass ? -1.85 : -2.65;
           setZ = isAPass ? (receiver.tz >= 0 ? -0.55 : 0.55) : (receiver.tz >= 0 ? -1.4 : 1.4);
@@ -45011,7 +45583,7 @@
         receiver.tx = atkX - 0.45; receiver.tz = atkZ;
         volleyGame.nextSpikeBackAttack = (!isAPass && Math.random() < 0.25);
 
-        launchVolleyBall(setX, 2.55, setZ, isWildShankRally ? 6.15 : (isAPass ? 4.9 : 4.2), isWildShankRally ? 0.92 : 0.56, false, () => {
+        launchVolleyBall(setX, 2.55, setZ, isWildShankRally ? 4.85 : (isAPass ? 4.9 : 4.2), isWildShankRally ? 0.96 : 0.56, false, () => {
           if (!isYouRec) {
             // v198: Teammate received -> YOU are the setter! Solve 1 English question to lift a nice toss!
             volleyGame.pendingSetInfo = { setX, setZ, atkX, atkZ, isAPass, isShanked: (isTigerShank || isPandaRoll) };
@@ -46004,24 +46576,41 @@
               showVolleyCallout('💥 はじき飛ばした!!', 'あいてのレシーブが変な方向へぶっ飛んだ！', 1100);
               const shankWide = Math.random() < 0.55;
               const shankX = shankWide
-                ? Math.min(VOLLEY_HALF_W + 2.0, Math.max(0.8, lx + (Math.random() - 0.25) * 3.0))
-                : (VOLLEY_HALF_W + 2.3 + Math.random() * 1.4);
+                ? Math.min(VOLLEY_HALF_W + 1.4, Math.max(1.2, lx + (Math.random() - 0.2) * 2.4))
+                : (VOLLEY_HALF_W + 1.45 + Math.random() * 0.95);
               const shankZ = shankWide
-                ? ((lz >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 2.1 + Math.random() * 1.4))
-                : (lz + (Math.random() - 0.5) * 3.6);
-              launchVolleyBall(shankX, 0.34, shankZ, 3.8 + Math.random() * 1.5, 0.68, false, () => {
-                spawnVolleyBurst(shankX, 0.15, shankZ, 0xf3d8a3, 16, 0.12);
+                ? ((lz >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 1.45 + Math.random() * 0.95))
+                : (lz + (Math.random() - 0.5) * 2.6);
+              // v214: Wide tracking camera + visible orange arc so player clearly watches the ball sail out & bounce on sand!
+              startVolleySpikeArc(0xf97316, false);
+              triggerVolleyCamShot({
+                dur: 1.55,
+                camX: shankX * 0.42,
+                camY: 7.2,
+                camZ: 15.8,
+                lookX: shankX * 0.80,
+                lookY: 1.25,
+                lookZ: shankZ * 0.68,
+                trackBall: 0.74,
+                fovZoom: -7
+              });
+              launchVolleyBall(shankX, 0.34, shankZ, 3.2 + Math.random() * 0.9, 0.82, false, () => {
+                finishVolleySpikeArc(0.85, 0xf97316);
+                spawnVolleyBurst(shankX, 0.15, shankZ, 0xf3d8a3, 18, 0.13);
                 triggerVolleyImpactRing(shankX, shankZ, 0xf97316);
-                if (typeof triggerVolleyBallBounce === 'function') triggerVolleyBallBounce(shankX, shankZ, 0.7);
-                if (isSpecialShot) {
-                  volleyGame.stats.specials++;
-                  awardVolleyPoint('you', specialOpt.title, 'あいてが必殺球を場外へ弾き飛ばした！');
-                } else if (shotType === 'ACE') {
-                  volleyGame.stats.aces++;
-                  awardVolleyPoint('you', '⚡ SERVICE ACE!!', 'サーブを弾き飛ばして場外へ！');
-                } else {
-                  awardVolleyPoint('you', '💥 RECEIVE SHANK!!', 'あいてのレシーブが大きく場外へぶっ飛んだ！');
-                }
+                if (typeof triggerVolleyBallBounce === 'function') triggerVolleyBallBounce(shankX, shankZ, 0.75);
+                addVolleyTimer(() => {
+                  if (!volleyGame.active || volleyGame.phase === 'result') return;
+                  if (isSpecialShot) {
+                    volleyGame.stats.specials++;
+                    awardVolleyPoint('you', specialOpt.title, 'あいてが必殺球を場外へ弾き飛ばした！');
+                  } else if (shotType === 'ACE') {
+                    volleyGame.stats.aces++;
+                    awardVolleyPoint('you', '⚡ SERVICE ACE!!', 'サーブを弾き飛ばして場外へ！');
+                  } else {
+                    awardVolleyPoint('you', '💥 RECEIVE SHANK!!', 'あいてのレシーブが大きく場外へぶっ飛んだ！');
+                  }
+                }, 320);
               }, false, 'floater', true);
             }, true, curve, spikeFlightMode);
             scheduleVolleyChase(defender, lx, lz, volleyGame.ball.dur, true, false);
@@ -47346,15 +47935,33 @@
           const shankWide = Math.random() < 0.55;
           const bx = volleyGame.ball.x, bz = volleyGame.ball.z;
           const shankX = shankWide
-            ? Math.max(-VOLLEY_HALF_W - 2.0, Math.min(-0.8, bx - (Math.random() - 0.25) * 3.0))
-            : (-VOLLEY_HALF_W - 2.2 - Math.random() * 1.4);
+            ? Math.max(-VOLLEY_HALF_W - 1.4, Math.min(-1.2, bx - (Math.random() - 0.2) * 2.4))
+            : (-VOLLEY_HALF_W - 1.45 - Math.random() * 0.95);
           const shankZ = shankWide
-            ? ((bz >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 2.1 + Math.random() * 1.3))
-            : (bz + (Math.random() - 0.5) * 3.4);
-          launchVolleyBall(shankX, 0.34, shankZ, 3.7 + Math.random() * 1.4, 0.66, false, () => {
-            spawnVolleyBurst(shankX, 0.15, shankZ, 0xfca5a5, 14, 0.11);
+            ? ((bz >= 0 ? 1 : -1) * (VOLLEY_HALF_D + 1.45 + Math.random() * 0.95))
+            : (bz + (Math.random() - 0.5) * 2.6);
+          // v214: Wide tracking camera + visible red arc so player clearly watches the shanked ball bounce out on sand!
+          startVolleySpikeArc(0xef4444, false);
+          triggerVolleyCamShot({
+            dur: 1.55,
+            camX: shankX * 0.42,
+            camY: 7.2,
+            camZ: 15.8,
+            lookX: shankX * 0.80,
+            lookY: 1.25,
+            lookZ: shankZ * 0.68,
+            trackBall: 0.74,
+            fovZoom: -7
+          });
+          launchVolleyBall(shankX, 0.34, shankZ, 3.2 + Math.random() * 0.9, 0.82, false, () => {
+            finishVolleySpikeArc(0.85, 0xef4444);
+            spawnVolleyBurst(shankX, 0.15, shankZ, 0xfca5a5, 16, 0.12);
             triggerVolleyImpactRing(shankX, shankZ, 0xef4444);
-            awardVolleyPoint('cpu', '💦 レシーブが大きく場外へ！', subMsg, { isQuizMiss: !isSwipeMiss });
+            if (typeof triggerVolleyBallBounce === 'function') triggerVolleyBallBounce(shankX, shankZ, 0.75);
+            addVolleyTimer(() => {
+              if (!volleyGame.active || volleyGame.phase === 'result') return;
+              awardVolleyPoint('cpu', '💦 レシーブが大きく場外へ！', subMsg, { isQuizMiss: !isSwipeMiss });
+            }, 320);
           }, false, 'floater', true);
           return;
         }
