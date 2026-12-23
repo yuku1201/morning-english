@@ -22832,6 +22832,8 @@
         let happeningUsed = false;
         let clashUsed = false;
         let gutsUsed = false;
+        let specialUsedA = false;
+        let specialUsedB = false;
         let awakenedA = false;
         let awakenedB = false;
         let consecutiveSide = null;
@@ -22984,11 +22986,19 @@
             }
           }
 
-          // v228: Stat-Driven ATK vs DEF + Type + Favored Stage + Awakening + Climax Escalation!
+          // v228+v232: Stat-Driven ATK vs DEF + Mid/Late-Game Special Cut-In (Act 3+, survivable!)
           const isAttAwakened = (attSide === 'A' ? (awakenedA || hpA <= maxHpA * 0.30) : (awakenedB || hpB <= maxHpB * 0.30));
+          const hasUsedSpec = (attSide === 'A') ? specialUsedA : specialUsedB;
+          const isMidSpecial = !isFollowUp && !hasUsedSpec && actNum >= 3 && actNum <= 6 && (
+            (isAttAwakened && Math.random() < 0.45) || Math.random() < 0.34
+          );
+          if (isMidSpecial) {
+            if (attSide === 'A') specialUsedA = true;
+            else specialUsedB = true;
+          }
           const critRate = isAttAwakened ? 0.28 : 0.15;
           const isCrit = actNum >= 2 && Math.random() < critRate;
-          let dmg = calcStatDrivenDmg(attS, defS, tMult, sMult, actNum, isCrit, isAttAwakened, isFollowUp, 1.0);
+          let dmg = calcStatDrivenDmg(attS, defS, tMult, sMult, actNum, isCrit, isAttAwakened, isFollowUp, isMidSpecial ? 1.15 : 1.0);
 
           const isDefPoisoned = defSide === 'A' ? poisonA : poisonB;
           if (isDefPoisoned) dmg += Math.round(defMaxHp * 0.06);
@@ -23030,15 +23040,18 @@
           }
 
           if (triggeredGuts) {
-            const gutsTxt = `うおおっ！！ ${cleanName(attF)}の もうこうを うけながらも、${cleanName(defF)}は なんと HP 1 で ふみとどまった！！ ぜんしんから ぎゃくてんの オーラが あふれだす！！`;
+            const gutsSpec = (isMidSpecial || actNum >= 3);
+            const gutsTxt = gutsSpec
+              ? `うおおっ！！ ${cleanName(attF)}の 必殺技「${attF.skill || '大技'}」を 受けながらも、${cleanName(defF)}は なんと HP 1 で ふみとどまった！！ ぎゃくてんの オーラが あふれだす！！`
+              : `うおおっ！！ ${cleanName(attF)}の もうこうを うけながらも、${cleanName(defF)}は なんと HP 1 で ふみとどまった！！ ぜんしんから ぎゃくてんの オーラが あふれだす！！`;
             acts.push({
               badge: `🔥 第${actNum}幕：きせきの HP 1 こんじょう耐え！！`,
               text: gutsTxt,
               speech: gutsTxt,
               hpA, hpB, maxHpA, maxHpB,
               poisonA, poisonB,
-              attacker: attSide, dmgSide: defSide, dmgVal: `-${dmg}`,
-              sfx: 'crit', highlight: true, isGuts: true
+              attacker: attSide, dmgSide: defSide, dmgVal: gutsSpec ? `⚡-${dmg}` : `-${dmg}`,
+              sfx: gutsSpec ? 'special' : 'crit', highlight: true, isGuts: true
             });
             // Guts survivor gets immediate comeback turn!
             turnSide = defSide;
@@ -23080,7 +23093,20 @@
             ? `⚡ 第${actNum}幕：スピード 割り込み連撃！！`
             : (actNum === 1 ? '⚡ 第1幕：先制のぶつかり合い！' : `🔥 第${actNum}幕：白熱の攻防！`);
           let actSfx = 'hit';
-          if (isCrit) {
+          let nonKoDmgLabel = `-${dmg}`;
+          if (isMidSpecial) {
+            actSfx = 'special';
+            nonKoDmgLabel = `⚡-${dmg}`;
+            const sk = attF.skill || '必殺技';
+            badgeText = `⚡ 第${actNum}幕：必殺技 ${sk}！！`;
+            if (defS.def >= attS.atk + 6 && dmg <= 28) {
+              baseLine = `${cleanName(attF)}の 必殺技「${sk}」が さく裂！`;
+              extraNote = ` だが かたい！！ ${cleanName(defF)}は 鉄壁のまもりで 耐えきった！！`;
+            } else {
+              baseLine = `${cleanName(attF)}の 必殺技「${sk}」が ちょくげき！！`;
+              extraNote = ` だが ${cleanName(defF)}は まだ たおれない！！`;
+            }
+          } else if (isCrit) {
             badgeText = isFollowUp ? `⚡ 第${actNum}幕：連撃のきゅうしょ直撃！！` : `💥 第${actNum}幕：きゅうしょに 当たった！！`;
             extraNote = ' きゅうしょに ちょくげき！';
             actSfx = 'crit';
@@ -23105,7 +23131,7 @@
             speech: `${baseLine}${extraNote}`,
             hpA, hpB, maxHpA, maxHpB,
             poisonA, poisonB,
-            attacker: attSide, dmgSide: defSide, dmgVal: `-${dmg}`,
+            attacker: attSide, dmgSide: defSide, dmgVal: nonKoDmgLabel,
             sfx: actSfx, highlight: true, isDoubleStrike: isFollowUp
           });
 
@@ -23549,7 +23575,8 @@
 
           stageGroup.add(group);
           return {
-            side, raw: fighter, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, poseHolder, shadow, aura, auraMat, info,
+            side, raw: fighter, elemStyle: (typeof getElementStyleForFighter === 'function' ? getElementStyleForFighter(fighter ? fighter.id : '', '') : 'claw'),
+            baseX, hoverY: info.hoverY || 0, group, sprite, spMat, poseHolder, shadow, aura, auraMat, info,
             x: baseX, y: 0, z: 0, atkPoseT: 0, awakened: false, awakeEmitT: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
             ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
@@ -23864,7 +23891,7 @@
           if (!att || att.ko) return;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const dir = (side === 'A') ? 1 : -1;
-          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning', 'poison'].includes(style);
+          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning'].includes(style);
           att.state = 'windup';
           att.stateT = 0;
           att.stateDur = isSpec ? 1.58 : 0.46;
@@ -23894,7 +23921,7 @@
           const def = (side === 'A') ? fighterB : fighterA;
           if (!att || !def || att.ko) return;
           if (typeof playBattleElementSfx === 'function') playBattleElementSfx(style, isSpec);
-          att.atkPoseT = isSpec ? 0.92 : 0.68;
+          att.atkPoseT = isSpec ? 1.65 : 1.35;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const dir = (side === 'A') ? 1 : -1;
           const sxBase = att.x + dir * 0.82;
@@ -24016,22 +24043,45 @@
               });
             }
           } else if (style === 'poison') {
-            // ☠️ Bubbling venomous mist stream
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.48;
-            const count = isSpec ? 26 : 18;
-            for (let i = 0; i < count; i++) {
+            // 🦎 Komodo Dragon: Fierce Lunge Venom-Fang Bite + Bubbling Toxic Mist!
+            att.state = 'dash'; att.stateT = 0; att.stateDur = isSpec ? 0.54 : 0.46;
+            const fangPal = { core: 0xf7fee7, mid: 0xa3e635, outer: 0x7e22ce };
+            const biteAngles = [-0.65, 0.65];
+            biteAngles.forEach((ang, idx) => {
+              const sm = new THREE.SpriteMaterial({
+                map: slashTex, color: idx === 0 ? fangPal.mid : fangPal.outer, transparent: true, opacity: 0.95,
+                blending: THREE.AdditiveBlending, depthWrite: false, rotation: ang * dir
+              });
+              const sl = new THREE.Sprite(sm);
+              sl.position.set(def.x - dir * 0.15, defY + (idx === 0 ? 0.22 : -0.18), 0.58);
+              sl.scale.set(0.3, 0.3, 1);
+              fxGroup.add(sl);
+              particles.push({
+                mesh: sl, vx: dir * 0.5, vy: (idx === 0 ? -0.8 : 0.8), grav: 0,
+                t: -0.12 - idx * 0.04, dur: 0.34,
+                s0: isSpec ? 2.4 : 1.85, s1: isSpec ? 3.5 : 2.65
+              });
+            });
+            // Rising toxic purple-lime mist around bitten opponent
+            const mistCount = isSpec ? 24 : 16;
+            for (let i = 0; i < mistCount; i++) {
               const mat = new THREE.SpriteMaterial({
-                map: glowTex, color: i % 2 === 0 ? pal.mid : pal.outer, transparent: true, opacity: 0.88,
+                map: glowTex, color: i % 2 === 0 ? 0xa3e635 : 0x9333ea, transparent: true, opacity: 0.82,
                 blending: THREE.AdditiveBlending, depthWrite: false
               });
               const sp = new THREE.Sprite(mat);
-              const sz = (isSpec ? 0.95 : 0.68) * (0.7 + Math.random() * 0.55);
-              sp.scale.set(sz, sz, 1);
-              sp.position.set(sxBase, syBase, 0.38);
+              sp.position.set(def.x + (Math.random() - 0.5) * 1.4, defY - 0.4 + Math.random() * 0.9, 0.48);
+              sp.scale.set(0.5, 0.5, 1);
               fxGroup.add(sp);
-              projectiles.push({
-                mesh: sp, sx: sxBase, sy: syBase, ex: def.x, ey: defY + (Math.random() - 0.5) * 0.5,
-                t: -i * 0.012, dur: 0.26, kind: 'water', waveAmp: 0.24, wavePhase: i * 0.6, baseSize: sz
+              particles.push({
+                mesh: sp,
+                vx: (Math.random() - 0.5) * 1.6,
+                vy: 1.0 + Math.random() * 1.8,
+                grav: -0.4,
+                t: -0.10 - i * 0.015,
+                dur: 0.65 + Math.random() * 0.25,
+                s0: isSpec ? 0.9 : 0.65,
+                s1: isSpec ? 1.9 : 1.35
               });
             }
           } else {
@@ -24203,7 +24253,7 @@
 
             // v223: Swap between idle & attack pose texture seamlessly
             if (f.atkPoseT > 0) f.atkPoseT = Math.max(0, f.atkPoseT - dt);
-            const wantAtk = (f.state === 'dash' || f.state === 'cast' || f.atkPoseT > 0) && !f.ko && f.state !== 'hit';
+            const wantAtk = (f.state === 'windup' || f.state === 'dash' || f.state === 'cast' || f.state === 'clash' || f.atkPoseT > 0) && !f.ko && f.state !== 'hit';
             if (f.poseHolder) {
               const targetPose = (wantAtk && f.poseHolder.atkTex) ? 'atk' : 'idle';
               if (f.poseHolder.curPose !== targetPose) {
@@ -24212,6 +24262,8 @@
                 if (nextTex) {
                   f.spMat.map = nextTex;
                   f.spMat.needsUpdate = true;
+                  const atkPop = (targetPose === 'atk') ? 1.07 : 1.0;
+                  f.sprite.scale.set((f.side === 'B' ? -1 : 1) * atkPop, atkPop, 1);
                 }
               }
             }
@@ -24318,13 +24370,14 @@
             const shSc = Math.max(0.40, 1.0 - oy * 0.16);
             f.shadow.scale.set(shSc, shSc, 1);
             if (f.awakened && !f.ko) {
-              f.auraMat.color.setHex(0xf97316);
+              const ath = AWAKE_THEMES[f.elemStyle] || AWAKE_THEMES.claw;
+              f.auraMat.color.setHex(ath.aura);
               f.auraMat.opacity = 0.68 + Math.sin(clockT * 14) * 0.22;
               f.aura.scale.setScalar(1.05 + Math.sin(clockT * 12) * 0.12);
               f.awakeEmitT -= rawDt;
               if (f.awakeEmitT <= 0) {
-                f.awakeEmitT = 0.11;
-                spawnGlowBurst(f.x + (Math.random() - 0.5) * 1.1, 0.35 + f.hoverY, 0.2, { core: 0xfffbeb, mid: 0xfacc15, outer: 0xef4444 }, 2, 1.6, 0.34, false, -3.6, flameTex);
+                f.awakeEmitT = 0.12;
+                spawnGlowBurst(f.x + (Math.random() - 0.5) * 1.1, 0.35 + f.hoverY, 0.2, { core: ath.core, mid: ath.mid, outer: ath.outer }, 2, 1.6, 0.34, false, -3.4, ath.useFlame ? flameTex : glowTex);
               }
             }
           });
@@ -24468,15 +24521,25 @@
         }
 
         window.addEventListener('resize', () => { if (running) resize(); });
+        const AWAKE_THEMES = {
+          fire:   { aura: 0xf97316, core: 0xfffbeb, mid: 0xfacc15, outer: 0xef4444, useFlame: true },
+          wind:   { aura: 0x10b981, core: 0xecfdf5, mid: 0x34d399, outer: 0x059669, useFlame: false },
+          water:  { aura: 0x38bdf8, core: 0xf0f9ff, mid: 0x38bdf8, outer: 0x0284c7, useFlame: false },
+          ice:    { aura: 0x67e8f9, core: 0xffffff, mid: 0x7dd3fc, outer: 0x0284c7, useFlame: false },
+          poison: { aura: 0xa3e635, core: 0xf7fee7, mid: 0xa3e635, outer: 0x7e22ce, useFlame: false },
+          earth:  { aura: 0xfacc15, core: 0xffffff, mid: 0xfef08a, outer: 0xf59e0b, useFlame: false },
+          claw:   { aura: 0xfacc15, core: 0xffffff, mid: 0xfef08a, outer: 0xf59e0b, useFlame: false }
+        };
         function setAwakened(side, on) {
           const f = (side === 'A') ? fighterA : fighterB;
           if (!f) return;
           f.awakened = !!on;
           if (f.awakened && !f.ko) {
-            f.auraMat.color.setHex(0xf97316);
+            const ath = AWAKE_THEMES[f.elemStyle] || AWAKE_THEMES.claw;
+            f.auraMat.color.setHex(ath.aura);
             f.auraMat.opacity = 0.85;
-            spawnShockwave(f.x, 1.45 + f.hoverY, 0.45, 0xfacc15, 0.5, 3.4, 0.42);
-            spawnGlowBurst(f.x, 1.35 + f.hoverY, 0.35, { core: 0xffffff, mid: 0xfacc15, outer: 0xef4444 }, 22, 4.4, 0.38, false, -2.8);
+            spawnShockwave(f.x, 1.45 + f.hoverY, 0.45, ath.mid, 0.5, 3.4, 0.42);
+            spawnGlowBurst(f.x, 1.35 + f.hoverY, 0.35, { core: ath.core, mid: ath.mid, outer: ath.outer }, 22, 4.4, 0.38, false, -2.8, ath.useFlame ? flameTex : glowTex);
           }
         }
 
@@ -24871,6 +24934,10 @@
               if (st.attacker === 'A') spGaugeA = Math.min(88, spGaugeA + 32);
               else if (st.attacker === 'B') spGaugeB = Math.min(88, spGaugeB + 32);
             }
+            if (isSpec && !isKoStep) {
+              if (st.attacker === 'A') spGaugeA = 18;
+              else if (st.attacker === 'B') spGaugeB = 18;
+            }
             if (st.dmgSide === 'A') spGaugeA = Math.min(88, spGaugeA + 26);
             else if (st.dmgSide === 'B') spGaugeB = Math.min(88, spGaugeB + 26);
             syncSpBars();
@@ -24880,12 +24947,8 @@
 
           const myActToken = tournActToken;
           const playerControlSide = (fa && fa.isPlayerBuddy) ? 'A' : ((fb && fb.isPlayerBuddy) ? 'B' : (predictedSide || 'A'));
-          const shouldSlingshot = Boolean(
-            (st.attacker === 'A' || st.attacker === 'B') &&
-            st.attacker === playerControlSide &&
-            (isSpec || isKoStep) &&
-            st.sfx !== 'comical_out'
-          );
+          // v232: Slingshot disabled completely so wins aren't spoiled and full special eye-cut-in always plays
+          const shouldSlingshot = false;
 
           const executeAttackSequence = (instantFromSlingshot = false) => {
             if (!tournState || myActToken !== tournActToken) return;
