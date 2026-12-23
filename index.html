@@ -620,20 +620,20 @@
     .cutin-side-b .cutin-text-wrap { text-align: left; padding-right: 42%; }
     @keyframes cutin-slide-a {
       0%   { transform: translateX(-106%) skewY(-3deg); opacity: 0; }
-      14%  { transform: translateX(2%) skewY(-3deg); opacity: 1; }
-      22%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
-      82%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
+      9%   { transform: translateX(1.5%) skewY(-3deg); opacity: 1; }
+      14%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
+      87%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
       100% { transform: translateX(106%) skewY(-3deg); opacity: 0; }
     }
     @keyframes cutin-slide-b {
       0%   { transform: translateX(106%) skewY(3deg); opacity: 0; }
-      14%  { transform: translateX(-2%) skewY(3deg); opacity: 1; }
-      22%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
-      82%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
+      9%   { transform: translateX(-1.5%) skewY(3deg); opacity: 1; }
+      14%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
+      87%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
       100% { transform: translateX(-106%) skewY(3deg); opacity: 0; }
     }
-    .anim-cutin-a { animation: cutin-slide-a 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .anim-cutin-b { animation: cutin-slide-b 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-cutin-a { animation: cutin-slide-a 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-cutin-b { animation: cutin-slide-b 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     /* v159: Saikyo-O Double-Page Climax Clash Illustration Overlay */
     @keyframes clash-art-slam {
       0% { transform: scale(1.28); opacity: 0; filter: brightness(2.0) contrast(1.4); }
@@ -23867,7 +23867,7 @@
           const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning', 'poison'].includes(style);
           att.state = 'windup';
           att.stateT = 0;
-          att.stateDur = isSpec ? 0.82 : 0.46;
+          att.stateDur = isSpec ? 1.58 : 0.46;
           att.auraMat.color.setHex(pal.mid);
           att.auraMat.opacity = isSpec ? 0.92 : 0.62;
           if (isSpec) {
@@ -24831,16 +24831,16 @@
               }, 290);
             }
             if (isKoStep && st.sfx !== 'comical_out') {
-              // v219: 3-Beat Anime KO Finisher Rhythm (0ms Explosion -> 950ms KO Banner & Gong -> 2450ms Linger!)
-              koFinishReadyAt = Date.now() + 2450;
+              // v231: Leisurely Anime KO Finisher Rhythm (0ms Impact & Launch -> 1150ms KO Banner & Gong -> 2850ms Banner Hold -> 4200ms Total Linger!)
+              koFinishReadyAt = Date.now() + 4200;
               scheduleTournTimer(() => {
                 const koBanner = $('arena-ko-banner');
                 if (koBanner) {
                   koBanner.classList.remove('hidden');
-                  scheduleTournTimer(() => koBanner.classList.add('hidden'), 1450);
+                  scheduleTournTimer(() => koBanner.classList.add('hidden'), 2850);
                 }
                 playBattleSfx('ko');
-              }, 950);
+              }, 1150);
               scheduleTournTimer(() => {
                 if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
                 if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
@@ -24895,7 +24895,7 @@
               ? (isSpec ? 'state-windup-special-r' : 'state-windup-r')
               : (isSpec ? 'state-windup-special-l' : 'state-windup-l');
             const impactCls = st.attacker === 'A' ? 'state-impact-r' : 'state-impact-l';
-            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 780 : 250);
+            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 1550 : 250);
             const hitstopMs = (isSpec || isKoStep) ? 195 : 95;
 
             // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + TV Skill Telop + Pre-Impact Special Cut-In!
@@ -25015,7 +25015,7 @@
               scheduleTournTimer(() => {
                 cutinEl.classList.add('hidden');
                 if (cutinVeilEl) { cutinVeilEl.classList.remove('is-active'); cutinVeilEl.classList.add('hidden'); }
-              }, 860);
+              }, 1760);
             }
 
             // 2) Explosive Lunge + Kinetic Dash Lines + Flying Elemental Projectile!
@@ -25044,10 +25044,12 @@
           // Snappy sports-announcer sync + instant Skip support + KO Finisher Linger!
           let advanced = false;
           let koFinishReadyAt = 0;
+          let specFinishReadyAt = isSpec ? (Date.now() + 3100) : 0;
           const goNext = (isManualSkip = false) => {
             if (advanced || !tournState) return;
-            if (!isManualSkip && koFinishReadyAt > Date.now()) {
-              const remain = Math.min(2600, koFinishReadyAt - Date.now());
+            const minHoldAt = Math.max(koFinishReadyAt, isSpec ? specFinishReadyAt : 0);
+            if (!isManualSkip && minHoldAt > Date.now()) {
+              const remain = Math.min(4600, minHoldAt - Date.now());
               scheduleTournTimer(() => goNext(true), remain);
               return;
             }
