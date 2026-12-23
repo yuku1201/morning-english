@@ -534,17 +534,106 @@
       text-shadow: -3px -3px 0 #7f1d1d, 3px -3px 0 #7f1d1d, -3px 3px 0 #7f1d1d, 3px 3px 0 #7f1d1d, 0 6px 14px rgba(0,0,0,0.95);
       transform: skewX(-8deg);
     }
-    /* Full-Bleed Anime Special Cut-In */
+    /* v230: Full-Bleed TV-Anime Eye-Close-Up Special Cut-In */
+    #arena-cutin-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 38;
+      pointer-events: none;
+      background: radial-gradient(circle at center, rgba(6, 10, 24, 0.46) 0%, rgba(2, 6, 20, 0.82) 100%);
+      opacity: 0;
+      transition: opacity 0.14s ease-out;
+    }
+    #arena-cutin-veil.is-active { opacity: 1; }
     .arena-cutin-pro {
       position: relative;
-      height: 112px;
+      height: 128px;
       overflow: hidden;
-      transform: skewY(-2.5deg);
-      border-top: 3px solid #fef08a;
-      border-bottom: 3px solid #fef08a;
-      box-shadow: 0 0 36px rgba(250, 204, 21, 0.95), 0 12px 30px rgba(0,0,0,0.85);
-      background: #0f172a;
+      border-top: 3px solid var(--cutin-border, #fef08a);
+      border-bottom: 3px solid var(--cutin-border, #fef08a);
+      box-shadow: 0 0 38px var(--cutin-glow, rgba(250, 204, 21, 0.95)), 0 14px 34px rgba(0,0,0,0.9);
+      background: var(--cutin-bg, linear-gradient(105deg, #1e1b4b 0%, #991b1b 55%, #f59e0b 100%));
     }
+    .arena-cutin-pro.cutin-side-a { transform: skewY(-3deg); }
+    .arena-cutin-pro.cutin-side-b { transform: skewY(3deg); }
+    .cutin-speedlines {
+      position: absolute;
+      inset: -12px -40px;
+      background-image: repeating-linear-gradient(
+        -12deg,
+        rgba(255,255,255,0.22) 0px,
+        rgba(255,255,255,0.22) 2px,
+        transparent 2px,
+        transparent 14px,
+        rgba(255,255,255,0.09) 14px,
+        rgba(255,255,255,0.09) 19px,
+        transparent 19px,
+        transparent 34px
+      );
+      opacity: 0.78;
+      animation: cutin-lines-rush 0.32s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes cutin-lines-rush {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(48px); }
+    }
+    .cutin-portrait-box {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 56%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .cutin-side-a .cutin-portrait-box {
+      left: 0;
+      -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(90deg, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+    }
+    .cutin-side-b .cutin-portrait-box {
+      right: 0;
+      -webkit-mask-image: linear-gradient(270deg, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(270deg, rgba(0,0,0,1) 66%, rgba(0,0,0,0) 100%);
+    }
+    .cutin-flip-wrap {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+    .cutin-side-b .cutin-flip-wrap { transform: scaleX(-1); }
+    #arena-cutin-img {
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      max-width: none;
+      filter: contrast(1.14) saturate(1.22) drop-shadow(0 0 14px var(--cutin-glow, rgba(250, 204, 21, 0.85)));
+      will-change: transform;
+    }
+    .cutin-text-wrap {
+      position: relative;
+      z-index: 12;
+      width: 100%;
+      padding: 8px 18px;
+    }
+    .cutin-side-a .cutin-text-wrap { text-align: right; padding-left: 42%; }
+    .cutin-side-b .cutin-text-wrap { text-align: left; padding-right: 42%; }
+    @keyframes cutin-slide-a {
+      0%   { transform: translateX(-106%) skewY(-3deg); opacity: 0; }
+      14%  { transform: translateX(2%) skewY(-3deg); opacity: 1; }
+      22%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
+      82%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
+      100% { transform: translateX(106%) skewY(-3deg); opacity: 0; }
+    }
+    @keyframes cutin-slide-b {
+      0%   { transform: translateX(106%) skewY(3deg); opacity: 0; }
+      14%  { transform: translateX(-2%) skewY(3deg); opacity: 1; }
+      22%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
+      82%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
+      100% { transform: translateX(-106%) skewY(3deg); opacity: 0; }
+    }
+    .anim-cutin-a { animation: cutin-slide-a 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-cutin-b { animation: cutin-slide-b 0.86s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     /* v159: Saikyo-O Double-Page Climax Clash Illustration Overlay */
     @keyframes clash-art-slam {
       0% { transform: scale(1.28); opacity: 0; filter: brightness(2.0) contrast(1.4); }
@@ -5438,14 +5527,19 @@
         <canvas id="arena-fx-canvas" class="pointer-events-none absolute inset-0 w-full h-full z-30"></canvas>
         <!-- Full-Card Impact Flash Overlay -->
         <div id="arena-flash" class="hidden pointer-events-none absolute inset-0 bg-amber-100 z-40"></div>
-        <!-- v158: Full-Bleed Widescreen Anime Special Move Cut-In Banner -->
+        <!-- v230: Full-Bleed TV-Anime Eye-Close-Up Special Move Cut-In Banner -->
+        <div id="arena-cutin-veil" class="hidden"></div>
         <div id="arena-cutin" class="hidden pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 z-40">
-          <div id="arena-cutin-inner" class="arena-cutin-pro flex items-center">
-            <img id="arena-cutin-img" src="" alt="" class="absolute inset-0 w-full h-full object-cover object-center scale-115 brightness-95 saturate-125" />
-            <div class="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-orange-600/45 to-rose-600/35"></div>
-            <div class="relative z-10 w-full px-4 py-2 text-left">
-              <p class="inline-block px-2 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-black tracking-[0.18em] shadow mb-1">⚡ SPECIAL FINISHER !!</p>
-              <p id="arena-cutin-title" class="text-lg font-black text-white leading-tight drop-shadow-[0_3px_8px_rgba(0,0,0,0.98)]">必殺技さく裂！！</p>
+          <div id="arena-cutin-inner" class="arena-cutin-pro cutin-side-a flex items-center">
+            <div class="cutin-speedlines"></div>
+            <div class="cutin-portrait-box">
+              <div id="arena-cutin-flip" class="cutin-flip-wrap">
+                <img id="arena-cutin-img" src="" alt="" />
+              </div>
+            </div>
+            <div class="cutin-text-wrap">
+              <p id="arena-cutin-badge" class="inline-block px-2.5 py-0.5 rounded-sm bg-yellow-300 text-slate-950 text-[11px] font-black tracking-[0.14em] shadow-md mb-1">⚡ 必殺技</p>
+              <p id="arena-cutin-title" class="text-xl sm:text-2xl font-black text-white leading-tight tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.98)]">必殺技さく裂！！</p>
             </div>
           </div>
         </div>
@@ -20539,6 +20633,7 @@
         if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
         if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
         if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
+        if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
         if ($('arena-flash')) $('arena-flash').classList.add('hidden');
         syncTournamentStageBackdrop('none');
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
@@ -22707,8 +22802,9 @@
         const stage = stageObj || BATTLE_STAGES[0];
         const sa = fa.stats || { hp: 50, atk: 50, def: 50, spd: 50, int: 50 };
         const sb = fb.stats || { hp: 50, atk: 50, def: 50, spd: 50, int: 50 };
-        const maxHpA = 80 + sa.hp;
-        const maxHpB = 80 + sb.hp;
+        // v228: Stat-driven HP spread (agile glass-cannons ~113-129 HP vs heavy tanks ~175-185 HP)
+        const maxHpA = Math.round(55 + Math.max(0, (sa.hp || 65) - 40) * 2.65);
+        const maxHpB = Math.round(55 + Math.max(0, (sb.hp || 65) - 40) * 2.65);
         const flA = FIGHTER_FLAVOR[fa.id] || { act1: `${fa.name}の先制攻撃！`, counter: `${fa.name}の反撃！`, finisher: `${fa.name}の必殺技が決まった！` };
         const flB = FIGHTER_FLAVOR[fb.id] || { act1: `${fb.name}の先制攻撃！`, counter: `${fb.name}の反撃！`, finisher: `${fb.name}の必殺技が決まった！` };
 
@@ -22746,6 +22842,23 @@
         let lastFinishWasType = false;
 
         const cleanName = (f) => String(f.name || '').replace(/（.*）/, '');
+        // v228: True ATK vs DEF damage curve (high DEF genuinely walls to 10-20 dmg; high ATK smashes for 60-85+ dmg!)
+        const calcStatDrivenDmg = (attStat, defStat, tM, sM, actN, isCr, isAwk, isFol, scale = 1.0) => {
+          const atkVal = attStat.atk || 70;
+          const defVal = defStat.def || 70;
+          const baseAtk = 18 + Math.max(0, atkVal - 54) * 0.92;
+          let delta = atkVal - defVal;
+          if (isCr && delta < 0) delta = delta * 0.35;
+          const armorMult = delta >= 0
+            ? Math.min(1.62, 1.0 + delta * 0.025)
+            : Math.max(0.28, 1.0 + delta * 0.038);
+          const climaxMult = actN >= 7 ? 1.72 : (actN === 6 ? 1.44 : (actN === 5 ? 1.22 : 1.0));
+          const critM = isCr ? 1.42 : 1.0;
+          const awakeM = isAwk ? 1.25 : 1.0;
+          const followM = isFol ? 0.78 : 1.0;
+          const variance = 0.88 + Math.random() * 0.24;
+          return Math.max(8, Math.round(baseAtk * armorMult * tM * sM * climaxMult * critM * awakeM * followM * scale * variance));
+        };
 
         // v224: Unpredictable Non-Alternating Battle Loop (Double Strike / Dodge-Counter / Cross-Clash / HP1 Guts!)
         for (let actNum = 1; actNum <= 8; actNum++) {
@@ -22778,10 +22891,8 @@
           // v224: Simultaneous Cross-Clash (相打ち！ Act 2-5, ~18% chance when both have safe HP)
           if (!clashUsed && actNum >= 2 && actNum <= 5 && hpA > maxHpA * 0.28 && hpB > maxHpB * 0.28 && Math.random() < 0.18) {
             clashUsed = true;
-            const ratioA = Math.max(0.75, Math.min(1.35, ((sa.atk || 70) * 1.04) / ((sb.def || 70) * 0.94 + 14)));
-            const ratioB = Math.max(0.75, Math.min(1.35, ((sb.atk || 70) * 1.04) / ((sa.def || 70) * 0.94 + 14)));
-            const dmgToB = Math.max(12, Math.min(hpB - 8, Math.round(maxHpB * 0.23 * ratioA * typeMult(effAB) * stageMultA * (0.9 + Math.random() * 0.2))));
-            const dmgToA = Math.max(12, Math.min(hpA - 8, Math.round(maxHpA * 0.23 * ratioB * typeMult(effBA) * stageMultB * (0.9 + Math.random() * 0.2))));
+            const dmgToB = Math.max(8, Math.min(hpB - 8, calcStatDrivenDmg(sa, sb, typeMult(effAB), stageMultA, actNum, false, false, false, 0.78)));
+            const dmgToA = Math.max(8, Math.min(hpA - 8, calcStatDrivenDmg(sb, sa, typeMult(effBA), stageMultB, actNum, false, false, false, 0.78)));
             hpA = Math.max(5, hpA - dmgToA);
             hpB = Math.max(5, hpB - dmgToB);
             const clashTxt = `ドゴォォン！！ ${cleanName(fa)}と${cleanName(fb)}の こうげきが どうじに しょうとつ！ はげしい 相打ちだ！！`;
@@ -22824,9 +22935,9 @@
           if (Math.random() < dodgeChance) {
             const doCounter = Math.random() < 0.68;
             if (doCounter) {
-              const cntRatio = Math.max(0.75, Math.min(1.40, ((defS.atk || 70) * 1.05) / ((attS.def || 70) * 0.94 + 14)));
               const cntEff = defSide === 'A' ? effAB : effBA;
-              let cntDmg = Math.max(14, Math.round(attMaxHp * 0.28 * cntRatio * typeMult(cntEff) * (0.9 + Math.random() * 0.22)));
+              const cntStageM = defSide === 'A' ? stageMultA : stageMultB;
+              let cntDmg = calcStatDrivenDmg(defS, attS, typeMult(cntEff), cntStageM, actNum, false, false, false, 0.92);
               let curAttHp = attSide === 'A' ? hpA : hpB;
               // Don't accidentally KO forced winner
               if (forceWinnerSide && attSide === forceWinnerSide && curAttHp - cntDmg <= 0) {
@@ -22873,16 +22984,11 @@
             }
           }
 
-          // Real ATK vs DEF + Type + Favored Stage + Awakening Boost + Variance damage calculation!
+          // v228: Stat-Driven ATK vs DEF + Type + Favored Stage + Awakening + Climax Escalation!
           const isAttAwakened = (attSide === 'A' ? (awakenedA || hpA <= maxHpA * 0.30) : (awakenedB || hpB <= maxHpB * 0.30));
-          const atkDefRatio = Math.max(0.65, Math.min(1.48, ((attS.atk || 70) * 1.06) / ((defS.def || 70) * 0.94 + 14)));
-          const critRate = isAttAwakened ? 0.28 : 0.14;
+          const critRate = isAttAwakened ? 0.28 : 0.15;
           const isCrit = actNum >= 2 && Math.random() < critRate;
-          const critMult = isCrit ? 1.40 : 1.0;
-          const awakeMult = isAttAwakened ? 1.24 : 1.0;
-          const followMult = isFollowUp ? 0.78 : 1.0;
-          const variance = 0.85 + Math.random() * 0.30;
-          let dmg = Math.max(12, Math.round(defMaxHp * 0.32 * atkDefRatio * tMult * sMult * critMult * awakeMult * followMult * variance));
+          let dmg = calcStatDrivenDmg(attS, defS, tMult, sMult, actNum, isCrit, isAttAwakened, isFollowUp, 1.0);
 
           const isDefPoisoned = defSide === 'A' ? poisonA : poisonB;
           if (isDefPoisoned) dmg += Math.round(defMaxHp * 0.06);
@@ -22984,12 +23090,14 @@
           } else if (attFav && actNum >= 3) {
             badgeText = `⛰️ 第${actNum}幕：${stage.name}の地の利！`;
             extraNote = ` ${stage.turfLine}`;
-          } else if (defS.def >= attS.atk + 10) {
-            badgeText = `🛡️ 第${actNum}幕：かたい防御で耐えた！`;
-            extraNote = ` ${cleanName(defF)}は かたいまもりで ダメージをおさえた！`;
+          } else if (defS.def >= attS.atk + 6 && dmg <= 24) {
+            badgeText = `🛡️ 第${actNum}幕：鉄壁のまもり！！`;
+            extraNote = ` かたい！！ ${cleanName(defF)}の 鉄壁の防御が ダメージをガッチリ おさえた！`;
             actSfx = 'guard';
-          } else if (attS.atk >= defS.def + 12) {
-            extraNote = ' 強烈な攻撃が 防御をつらぬいた！';
+          } else if (attS.atk >= defS.def + 12 && dmg >= 55) {
+            badgeText = `💥 第${actNum}幕：圧倒的パワー直撃！！`;
+            extraNote = ' すごい攻撃力だ！ 防御をぶちぬく 強烈な一撃！！';
+            actSfx = 'crit';
           }
           acts.push({
             badge: badgeText,
@@ -23067,10 +23175,16 @@
       // v218: 3-tier compressed game scale (S: 0.85x, M: 1.0x, L: 1.15x) + flying hoverY
       const BATTLE_3D_BASE_SIZE = 3.20;
       const BATTLE_3D_SPRITES = {
-        enc_tiger:    { url: './assets/images/b3d_tiger.webp',    atkUrl: './assets/images/b3d_tiger_atk.webp',    tier: 'M', scale: 1.00, hoverY: 0.00 },
-        enc_elephant: { url: './assets/images/b3d_elephant.webp', atkUrl: './assets/images/b3d_elephant_atk.webp', tier: 'L', scale: 1.15, hoverY: 0.00 },
-        wind_4:       { url: './assets/images/b3d_wind4.webp',    atkUrl: './assets/images/b3d_wind4_atk.webp',    tier: 'L', scale: 1.15, hoverY: 0.52 },
-        fire_4:       { url: './assets/images/b3d_fire4.webp',    atkUrl: './assets/images/b3d_fire4_atk.webp',    tier: 'L', scale: 1.15, hoverY: 0.56 }
+        enc_tiger:       { url: './assets/images/b3d_tiger.webp',       atkUrl: './assets/images/b3d_tiger_atk.webp',       tier: 'M', scale: 1.00, hoverY: 0.00, cutinFocus: { cx: 0.76, cy: 0.47, zoom: 2.35 } },
+        enc_elephant:    { url: './assets/images/b3d_elephant.webp',    atkUrl: './assets/images/b3d_elephant_atk.webp',    tier: 'L', scale: 1.15, hoverY: 0.00, cutinFocus: { cx: 0.68, cy: 0.36, zoom: 2.25 } },
+        enc_panda:       { url: './assets/images/b3d_panda.webp',       atkUrl: './assets/images/b3d_panda_atk.webp',       tier: 'M', scale: 1.00, hoverY: 0.00, cutinFocus: { cx: 0.80, cy: 0.37, zoom: 2.35 } },
+        enc_komodo:      { url: './assets/images/b3d_komodo.webp',      atkUrl: './assets/images/b3d_komodo_atk.webp',      tier: 'S', scale: 0.85, hoverY: 0.00, cutinFocus: { cx: 0.78, cy: 0.64, zoom: 2.55 } },
+        enc_snowleopard: { url: './assets/images/b3d_snowleopard.webp', atkUrl: './assets/images/b3d_snowleopard_atk.webp', tier: 'S', scale: 0.85, hoverY: 0.00, cutinFocus: { cx: 0.81, cy: 0.54, zoom: 2.45 } },
+        emma_snowyowl:   { url: './assets/images/b3d_snowyowl.webp',    atkUrl: './assets/images/b3d_snowyowl_atk.webp',    tier: 'S', scale: 0.85, hoverY: 0.58, cutinFocus: { cx: 0.77, cy: 0.61, zoom: 2.45 } },
+        wind_4:          { url: './assets/images/b3d_wind4.webp',       atkUrl: './assets/images/b3d_wind4_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.52, cutinFocus: { cx: 0.82, cy: 0.51, zoom: 2.55 } },
+        wind_5:          { url: './assets/images/b3d_wind5.webp',       atkUrl: './assets/images/b3d_wind5_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.54, cutinFocus: { cx: 0.79, cy: 0.55, zoom: 2.45 } },
+        fire_4:          { url: './assets/images/b3d_fire4.webp',       atkUrl: './assets/images/b3d_fire4_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.56, cutinFocus: { cx: 0.79, cy: 0.62, zoom: 2.50 } },
+        fire_5:          { url: './assets/images/b3d_fire5.webp',       atkUrl: './assets/images/b3d_fire5_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.56, cutinFocus: { cx: 0.81, cy: 0.53, zoom: 2.45 } }
       };
       function getBattle3DSpriteInfo(fighter) {
         if (!fighter) return { url: '', w: 3.2, h: 3.2, hoverY: 0, isCutout: false };
@@ -23081,12 +23195,18 @@
         if (!entry) {
           if (nm.includes('ベンガルトラ') || img.includes('039_img_')) entry = BATTLE_3D_SPRITES.enc_tiger;
           else if (nm.includes('アジアゾウ') || img.includes('034_img_')) entry = BATTLE_3D_SPRITES.enc_elephant;
+          else if (nm.includes('パンダ')) entry = BATTLE_3D_SPRITES.enc_panda;
+          else if (nm.includes('コモドドラゴン')) entry = BATTLE_3D_SPRITES.enc_komodo;
+          else if (nm.includes('ユキヒョウ')) entry = BATTLE_3D_SPRITES.enc_snowleopard;
+          else if (nm.includes('シロフクロウ')) entry = BATTLE_3D_SPRITES.emma_snowyowl;
           else if (nm.includes('ストーム・ナーガ') || img.includes('030_img_')) entry = BATTLE_3D_SPRITES.wind_4;
+          else if (nm.includes('ヴリトラ') || img.includes('031_img_')) entry = BATTLE_3D_SPRITES.wind_5;
           else if (nm.includes('ブレイズ・ワイバーン') || img.includes('016_img_')) entry = BATTLE_3D_SPRITES.fire_4;
+          else if (nm.includes('ファイヤー・ドレイク') || img.includes('017_img_')) entry = BATTLE_3D_SPRITES.fire_5;
         }
         if (entry) {
           const sz = BATTLE_3D_BASE_SIZE * entry.scale;
-          return { url: entry.url, atkUrl: entry.atkUrl || '', w: sz, h: sz, hoverY: entry.hoverY || 0, isCutout: true };
+          return { url: entry.url, atkUrl: entry.atkUrl || '', w: sz, h: sz, hoverY: entry.hoverY || 0, isCutout: true, cutinFocus: entry.cutinFocus || { cx: 0.75, cy: 0.45, zoom: 2.35 } };
         }
         // Fallback sizing for unconverted fighters following Option A (S:0.85 / M:1.0 / L:1.15 + hover for flyers)
         const isFlyer = /owl|フクロウ|ワイバーン|ナーガ|ドレイク|ヴリトラ|フェニックス|ドラゴン/i.test(id + nm) || id.startsWith('wind_') || id.startsWith('fire_');
@@ -24484,6 +24604,7 @@
           if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
           if ($('arena-flash')) $('arena-flash').classList.add('hidden');
           if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
+        if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
           if ($('arena-speedlines')) $('arena-speedlines').classList.add('hidden');
           if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
           if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
@@ -24774,7 +24895,7 @@
               ? (isSpec ? 'state-windup-special-r' : 'state-windup-r')
               : (isSpec ? 'state-windup-special-l' : 'state-windup-l');
             const impactCls = st.attacker === 'A' ? 'state-impact-r' : 'state-impact-l';
-            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 380 : 250);
+            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 780 : 250);
             const hitstopMs = (isSpec || isKoStep) ? 195 : 95;
 
             // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + TV Skill Telop + Pre-Impact Special Cut-In!
@@ -24792,7 +24913,7 @@
             const telopWrap = $('arena-skill-telop');
             const telopInner = $('arena-skill-telop-inner');
             const telopTxt = $('arena-skill-telop-text');
-            if (telopWrap && telopInner && telopTxt && attFighter) {
+            if (telopWrap && telopInner && telopTxt && attFighter && !(!instantFromSlingshot && isSpec)) {
               const elemVerbMap = {
                 fire: '🔥 炎の猛攻！', water: '🌊 激流アタック！', wind: '🌪️ 暴風ラッシュ！',
                 ice: '❄️ 氷結ストライク！', earth: '🪨 大地の一撃！', poison: '☠️ 猛毒ファング！',
@@ -24832,13 +24953,69 @@
               if (typeof Arena3D !== 'undefined') Arena3D.windup(st.attacker, elemStyle, isSpec);
             }
             if (!instantFromSlingshot && cutinEl && cutinInner && isSpec && attFighter) {
-              $('arena-cutin-img').src = attFighter.winImg || attFighter.img;
-              $('arena-cutin-title').textContent = `${attFighter.name.replace(/（.*）/, '')}・${attFighter.skill || '必殺技'}！`;
+              const spInfo = (typeof getBattle3DSpriteInfo === 'function') ? getBattle3DSpriteInfo(attFighter) : null;
+              const cutinImgEl = $('arena-cutin-img');
+              const cutinBadgeEl = $('arena-cutin-badge');
+              const cutinVeilEl = $('arena-cutin-veil');
+              const side = (st.attacker === 'B') ? 'B' : 'A';
+              const CUTIN_THEMES = {
+                fire:    { bg: 'linear-gradient(105deg, #2b0909 0%, #b91c1c 52%, #f97316 100%)', border: '#fde047', glow: 'rgba(251, 146, 60, 0.95)', badgeBg: '#fde047', badgeTxt: '#450a0a' },
+                wind:    { bg: 'linear-gradient(105deg, #042f2e 0%, #0f766e 52%, #34d399 100%)', border: '#a7f3d0', glow: 'rgba(52, 211, 153, 0.95)', badgeBg: '#a7f3d0', badgeTxt: '#042f2e' },
+                water:   { bg: 'linear-gradient(105deg, #0c1938 0%, #0369a1 52%, #38bdf8 100%)', border: '#bae6fd', glow: 'rgba(56, 189, 248, 0.95)', badgeBg: '#bae6fd', badgeTxt: '#082f49' },
+                ice:     { bg: 'linear-gradient(105deg, #0f172a 0%, #0284c7 50%, #67e8f9 100%)', border: '#e0f2fe', glow: 'rgba(103, 232, 249, 0.95)', badgeBg: '#e0f2fe', badgeTxt: '#0c4a6e' },
+                earth:   { bg: 'linear-gradient(105deg, #27170b 0%, #92400e 52%, #eab308 100%)', border: '#fef08a', glow: 'rgba(234, 179, 8, 0.95)', badgeBg: '#fef08a', badgeTxt: '#451a03' },
+                poison:  { bg: 'linear-gradient(105deg, #1e0b36 0%, #6b21a8 52%, #a3e635 100%)', border: '#d9f99d', glow: 'rgba(163, 230, 53, 0.92)', badgeBg: '#d9f99d', badgeTxt: '#1e0b36' },
+                claw:    { bg: 'linear-gradient(105deg, #18181b 0%, #9a3412 52%, #facc15 100%)', border: '#fef08a', glow: 'rgba(250, 204, 21, 0.95)', badgeBg: '#fef08a', badgeTxt: '#18181b' }
+              };
+              const th = CUTIN_THEMES[elemStyle] || CUTIN_THEMES.fire;
+              cutinInner.style.setProperty('--cutin-bg', th.bg);
+              cutinInner.style.setProperty('--cutin-border', th.border);
+              cutinInner.style.setProperty('--cutin-glow', th.glow);
+              cutinInner.classList.remove('cutin-side-a', 'cutin-side-b', 'anim-cutin', 'anim-cutin-a', 'anim-cutin-b');
+              cutinInner.classList.add(side === 'B' ? 'cutin-side-b' : 'cutin-side-a');
+
+              if (cutinImgEl) {
+                const useCutout = !!(spInfo && spInfo.isCutout && (spInfo.atkUrl || spInfo.url));
+                cutinImgEl.src = useCutout ? (spInfo.atkUrl || spInfo.url) : (attFighter.winImg || attFighter.img);
+                if (useCutout) {
+                  const foc = spInfo.cutinFocus || { cx: 0.76, cy: 0.48, zoom: 2.4 };
+                  const imgPx = 240;
+                  cutinImgEl.style.width = imgPx + 'px';
+                  cutinImgEl.style.height = imgPx + 'px';
+                  cutinImgEl.style.left = `calc(50% - ${Math.round(foc.cx * imgPx)}px)`;
+                  cutinImgEl.style.top = `calc(50% - ${Math.round(foc.cy * imgPx)}px)`;
+                  cutinImgEl.style.transformOrigin = `${Math.round(foc.cx * 100)}% ${Math.round(foc.cy * 100)}%`;
+                  cutinImgEl.style.transform = `scale(${foc.zoom})`;
+                  cutinImgEl.style.objectFit = 'contain';
+                } else {
+                  cutinImgEl.style.width = '100%';
+                  cutinImgEl.style.height = '100%';
+                  cutinImgEl.style.left = '0';
+                  cutinImgEl.style.top = '0';
+                  cutinImgEl.style.transformOrigin = '50% 35%';
+                  cutinImgEl.style.transform = 'scale(1.22)';
+                  cutinImgEl.style.objectFit = 'cover';
+                }
+              }
+              const cleanName = attFighter.name.replace(/（.*）/, '');
+              if (cutinBadgeEl) {
+                cutinBadgeEl.textContent = `⚡ 必殺技 — ${cleanName}`;
+                cutinBadgeEl.style.backgroundColor = th.badgeBg;
+                cutinBadgeEl.style.color = th.badgeTxt;
+              }
+              $('arena-cutin-title').textContent = `${attFighter.skill || '必殺技'}！！`;
+              if (cutinVeilEl) {
+                cutinVeilEl.classList.remove('hidden');
+                void cutinVeilEl.offsetWidth;
+                cutinVeilEl.classList.add('is-active');
+              }
               cutinEl.classList.remove('hidden');
-              cutinInner.classList.remove('anim-cutin');
               void cutinInner.offsetWidth;
-              cutinInner.classList.add('anim-cutin');
-              scheduleTournTimer(() => cutinEl.classList.add('hidden'), 1120);
+              cutinInner.classList.add(side === 'B' ? 'anim-cutin-b' : 'anim-cutin-a');
+              scheduleTournTimer(() => {
+                cutinEl.classList.add('hidden');
+                if (cutinVeilEl) { cutinVeilEl.classList.remove('is-active'); cutinVeilEl.classList.add('hidden'); }
+              }, 860);
             }
 
             // 2) Explosive Lunge + Kinetic Dash Lines + Flying Elemental Projectile!
@@ -24878,6 +25055,7 @@
             stopTournamentTimers();
             if (flashEl) flashEl.classList.add('hidden');
             if (cutinEl) cutinEl.classList.add('hidden');
+            if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
             if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
             tournBattleTimerId = setTimeout(runAct, 150);
           };
