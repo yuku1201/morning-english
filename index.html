@@ -20696,6 +20696,7 @@
         if (fighterId === 'enc_snowleopard') return 'ice';
         if (fighterId === 'enc_komodo') return 'poison';
         if (fighterId === 'enc_elephant') return 'earth';
+        if (fighterId === 'emma_snowyowl') return 'wind';
         if (fighterId === 'enc_tiger' || fighterId === 'enc_panda') return 'claw';
         return 'fire';
       }
@@ -22731,23 +22732,37 @@
       // =========================================================================
       // v215: Saikyo-O & 3v3 Finale 6-Stage Three.js 3D Battle Arena (Arena3D)
       // =========================================================================
+      // v218: 3-tier compressed game scale (S: 0.85x, M: 1.0x, L: 1.15x) + flying hoverY
+      const BATTLE_3D_BASE_SIZE = 3.20;
       const BATTLE_3D_SPRITES = {
-        enc_tiger:    { url: './assets/images/b3d_tiger.webp',    w: 3.15, h: 3.15 },
-        enc_elephant: { url: './assets/images/b3d_elephant.webp', w: 3.55, h: 3.55 },
-        wind_4:       { url: './assets/images/b3d_wind4.webp',    w: 3.55, h: 3.55 },
-        fire_4:       { url: './assets/images/b3d_fire4.webp',    w: 3.65, h: 3.65 }
+        enc_tiger:    { url: './assets/images/b3d_tiger.webp',    tier: 'M', scale: 1.00, hoverY: 0.00 },
+        enc_elephant: { url: './assets/images/b3d_elephant.webp', tier: 'L', scale: 1.15, hoverY: 0.00 },
+        wind_4:       { url: './assets/images/b3d_wind4.webp',    tier: 'L', scale: 1.15, hoverY: 0.52 },
+        fire_4:       { url: './assets/images/b3d_fire4.webp',    tier: 'L', scale: 1.15, hoverY: 0.56 }
       };
       function getBattle3DSpriteInfo(fighter) {
-        if (!fighter) return { url: '', w: 3.1, h: 3.1, isCutout: false };
+        if (!fighter) return { url: '', w: 3.2, h: 3.2, hoverY: 0, isCutout: false };
         const id = String(fighter.id || '');
         const nm = String(fighter.name || '');
         const img = String(fighter.img || '');
-        if (BATTLE_3D_SPRITES[id]) return { ...BATTLE_3D_SPRITES[id], isCutout: true };
-        if (nm.includes('ベンガルトラ') || img.includes('039_img_')) return { ...BATTLE_3D_SPRITES.enc_tiger, isCutout: true };
-        if (nm.includes('アジアゾウ') || img.includes('034_img_')) return { ...BATTLE_3D_SPRITES.enc_elephant, isCutout: true };
-        if (nm.includes('ストーム・ナーガ') || img.includes('030_img_')) return { ...BATTLE_3D_SPRITES.wind_4, isCutout: true };
-        if (nm.includes('ブレイズ・ワイバーン') || img.includes('016_img_')) return { ...BATTLE_3D_SPRITES.fire_4, isCutout: true };
-        return { url: img, w: 2.55, h: 2.55, isCutout: false };
+        let entry = BATTLE_3D_SPRITES[id] || null;
+        if (!entry) {
+          if (nm.includes('ベンガルトラ') || img.includes('039_img_')) entry = BATTLE_3D_SPRITES.enc_tiger;
+          else if (nm.includes('アジアゾウ') || img.includes('034_img_')) entry = BATTLE_3D_SPRITES.enc_elephant;
+          else if (nm.includes('ストーム・ナーガ') || img.includes('030_img_')) entry = BATTLE_3D_SPRITES.wind_4;
+          else if (nm.includes('ブレイズ・ワイバーン') || img.includes('016_img_')) entry = BATTLE_3D_SPRITES.fire_4;
+        }
+        if (entry) {
+          const sz = BATTLE_3D_BASE_SIZE * entry.scale;
+          return { url: entry.url, w: sz, h: sz, hoverY: entry.hoverY || 0, isCutout: true };
+        }
+        // Fallback sizing for unconverted fighters following Option A (S:0.85 / M:1.0 / L:1.15 + hover for flyers)
+        const isFlyer = /owl|フクロウ|ワイバーン|ナーガ|ドレイク|ヴリトラ|フェニックス|ドラゴン/i.test(id + nm) || id.startsWith('wind_') || id.startsWith('fire_');
+        const isSmall = /owl|フクロウ|snowleopard|ユキヒョウ|komodo|コモド/i.test(id + nm);
+        const isLarge = /elephant|ゾウ|wind_4|wind_5|fire_4|fire_5|water_4|water_5|ボス/i.test(id + nm);
+        const sc = isLarge ? 1.15 : (isSmall ? 0.85 : 1.00);
+        const sz = 2.55 * sc;
+        return { url: img, w: sz, h: sz, hoverY: isFlyer ? 0.45 : 0.0, isCutout: false };
       }
 
       const Arena3D = (() => {
@@ -22755,14 +22770,15 @@
         let rafId = null, running = false, lastTs = 0;
         let stageGroup = null, fxGroup = null;
         let fighterA = null, fighterB = null;
-        let particles = [], ambientParts = [], projectiles = [], shockwaves = [];
+        let veilMesh = null, veilMat = null, flashMesh = null, flashMat = null;
+        let particles = [], ambientParts = [], projectiles = [], shockwaves = [], customFx = [];
         let texList = [];
-        let glowTex = null, slashTex = null, ringTex = null, shadowTex = null;
+        let glowTex = null, flameTex = null, crescentTex = null, dropletTex = null, slashTex = null, ringTex = null, shadowTex = null;
         let camShakeT = 0, camShakeAmt = 0;
-        let hitstopT = 0;
-        let baseXSpan = 2.15, baseCamZ = 9.2, baseCamY = 2.65, baseLookY = 1.55;
+        let hitstopT = 0, veilT = 0, flashOverlayT = 0;
+        let baseXSpan = 2.15, baseCamZ = 9.2, baseCamY = 2.65, baseLookY = 1.65;
         let camTargetX = 0, camTargetY = 2.65, camTargetZ = 9.2;
-        let camLookX = 0, camLookY = 1.55, camLookZ = 0;
+        let camLookX = 0, camLookY = 1.65, camLookZ = 0;
         let introT = 0, clockT = 0;
         let currentStageId = 'plain';
 
@@ -22787,7 +22803,7 @@
 
         function makeProceduralTextures() {
           if (glowTex) return;
-          // 1. Soft radial glow for additive fire/wind/water/sparks
+          // 1. Soft radial glow (sparks, cores, embers, ambient motes)
           const gc = document.createElement('canvas');
           gc.width = 128; gc.height = 128;
           const gctx = gc.getContext('2d');
@@ -22800,16 +22816,70 @@
           gctx.fillRect(0, 0, 128, 128);
           glowTex = new THREE.CanvasTexture(gc);
 
-          // 2. Razor-sharp tapered glowing slash streak
+          // 2. Licking teardrop flame tongue texture (for blazing fire breath & fire pillars)
+          const fc = document.createElement('canvas');
+          fc.width = 128; fc.height = 192;
+          const fctx = fc.getContext('2d');
+          const fg = fctx.createRadialGradient(64, 132, 6, 64, 108, 78);
+          fg.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+          fg.addColorStop(0.35, 'rgba(255,235,160,0.92)');
+          fg.addColorStop(0.72, 'rgba(255,140,40,0.55)');
+          fg.addColorStop(1.0, 'rgba(255,60,0,0.0)');
+          fctx.fillStyle = fg;
+          fctx.beginPath();
+          fctx.moveTo(64, 8);
+          fctx.bezierCurveTo(106, 56, 118, 126, 94, 168);
+          fctx.quadraticCurveTo(64, 190, 34, 168);
+          fctx.bezierCurveTo(10, 126, 22, 56, 64, 8);
+          fctx.closePath();
+          fctx.fill();
+          flameTex = new THREE.CanvasTexture(fc);
+
+          // 3. Curved crescent wind-blade (kamaitachi)
+          const cc = document.createElement('canvas');
+          cc.width = 192; cc.height = 192;
+          const cctx = cc.getContext('2d');
+          const cg = cctx.createLinearGradient(32, 16, 160, 176);
+          cg.addColorStop(0.0, 'rgba(255,255,255,0.05)');
+          cg.addColorStop(0.45, 'rgba(255,255,255,1.0)');
+          cg.addColorStop(0.55, 'rgba(255,255,255,1.0)');
+          cg.addColorStop(1.0, 'rgba(255,255,255,0.05)');
+          cctx.fillStyle = cg;
+          cctx.beginPath();
+          cctx.moveTo(46, 14);
+          cctx.quadraticCurveTo(176, 96, 46, 178);
+          cctx.quadraticCurveTo(116, 96, 46, 14);
+          cctx.closePath();
+          cctx.fill();
+          crescentTex = new THREE.CanvasTexture(cc);
+
+          // 4. Elongated water jet / droplet splash
+          const dc = document.createElement('canvas');
+          dc.width = 160; dc.height = 96;
+          const dctx = dc.getContext('2d');
+          const dg = dctx.createLinearGradient(8, 48, 152, 48);
+          dg.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+          dg.addColorStop(0.45, 'rgba(255,255,255,0.85)');
+          dg.addColorStop(0.82, 'rgba(255,255,255,1.0)');
+          dg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+          dctx.fillStyle = dg;
+          dctx.beginPath();
+          dctx.moveTo(8, 48);
+          dctx.quadraticCurveTo(112, 8, 146, 48);
+          dctx.quadraticCurveTo(112, 88, 8, 48);
+          dctx.closePath();
+          dctx.fill();
+          dropletTex = new THREE.CanvasTexture(dc);
+
+          // 5. Razor-sharp tapered claw / ice spear / starburst ray
           const sc = document.createElement('canvas');
           sc.width = 256; sc.height = 64;
           const sctx = sc.getContext('2d');
-          sctx.clearRect(0, 0, 256, 64);
           const sg = sctx.createLinearGradient(0, 32, 256, 32);
           sg.addColorStop(0.0, 'rgba(255,255,255,0.0)');
-          sg.addColorStop(0.22, 'rgba(255,255,255,0.85)');
+          sg.addColorStop(0.22, 'rgba(255,255,255,0.88)');
           sg.addColorStop(0.5, 'rgba(255,255,255,1.0)');
-          sg.addColorStop(0.78, 'rgba(255,255,255,0.85)');
+          sg.addColorStop(0.78, 'rgba(255,255,255,0.88)');
           sg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
           sctx.fillStyle = sg;
           sctx.beginPath();
@@ -22820,7 +22890,7 @@
           sctx.fill();
           slashTex = new THREE.CanvasTexture(sc);
 
-          // 3. Soft expanding shockwave / shield energy ring
+          // 6. Soft expanding shockwave / tornado vortex ring
           const rc = document.createElement('canvas');
           rc.width = 128; rc.height = 128;
           const rctx = rc.getContext('2d');
@@ -22834,7 +22904,7 @@
           rctx.fillRect(0, 0, 128, 128);
           ringTex = new THREE.CanvasTexture(rc);
 
-          // 4. Soft elliptical contact shadow for natural ground footing
+          // 7. Soft elliptical contact shadow
           const hc = document.createElement('canvas');
           hc.width = 128; hc.height = 128;
           const hctx = hc.getContext('2d');
@@ -22850,14 +22920,13 @@
         function computeResponsiveFraming(w, h) {
           const aspect = Math.max(0.36, w / Math.max(1, h));
           const isPortrait = aspect < 0.85;
-          baseXSpan = isPortrait ? 1.62 : (aspect < 1.15 ? 2.02 : 2.35);
+          baseXSpan = isPortrait ? 1.66 : (aspect < 1.15 ? 2.05 : 2.40);
           const halfTanV = Math.tan((44 * Math.PI) / 360);
-          // Ensure full fighter width (baseXSpan + ~1.45 sprite half-width + margin) fits cleanly inside viewport
-          const halfNeed = baseXSpan + 1.52;
+          const halfNeed = baseXSpan + 1.62;
           const neededZ = halfNeed / (halfTanV * aspect);
-          baseCamZ = Math.max(8.2, Math.min(19.5, neededZ));
-          baseCamY = isPortrait ? 2.45 : 2.95;
-          baseLookY = isPortrait ? 1.50 : 1.48;
+          baseCamZ = Math.max(8.4, Math.min(20.0, neededZ));
+          baseCamY = isPortrait ? 2.55 : 3.00;
+          baseLookY = isPortrait ? 1.68 : 1.62;
           if (fighterA) fighterA.baseX = -baseXSpan;
           if (fighterB) fighterB.baseX = baseXSpan;
         }
@@ -22890,6 +22959,18 @@
             scene.add(stageGroup);
             scene.add(fxGroup);
             makeProceduralTextures();
+
+            // Dramatic dark contrast veil (placed behind fighters during specials/KO to make VFX pop!)
+            veilMat = new THREE.MeshBasicMaterial({ color: 0x020617, transparent: true, opacity: 0, depthWrite: false });
+            veilMesh = new THREE.Mesh(new THREE.PlaneGeometry(42, 42), veilMat);
+            veilMesh.position.set(0, 2, -2.5);
+            scene.add(veilMesh);
+
+            // Brief white-gold impact flash plane right in front of scene on KO/special smash
+            flashMat = new THREE.MeshBasicMaterial({ color: 0xfffbeb, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+            flashMesh = new THREE.Mesh(new THREE.PlaneGeometry(42, 42), flashMat);
+            flashMesh.position.set(0, 2, 2.2);
+            scene.add(flashMesh);
           }
           resize();
           return true;
@@ -22930,19 +23011,14 @@
           ambientParts = [];
           currentStageId = STAGE_THEMES[stageId] ? stageId : 'plain';
           const th = STAGE_THEMES[currentStageId];
-          // v217: Pure transparent hybrid 3D layer over painted stage illustration (zero giant rings/borders)
           scene.background = null;
           scene.fog = null;
 
-          // Soft glowing ambient stage motes (snowflakes, sea spray, desert dust, lightning sparks, ruin embers)
           for (let i = 0; i < 28; i++) {
             const spMat = new THREE.SpriteMaterial({
-              map: glowTex,
-              color: th.amb,
-              transparent: true,
-              opacity: 0.25 + Math.random() * 0.42,
-              blending: THREE.AdditiveBlending,
-              depthWrite: false
+              map: glowTex, color: th.amb, transparent: true,
+              opacity: 0.24 + Math.random() * 0.40,
+              blending: THREE.AdditiveBlending, depthWrite: false
             });
             const sp = new THREE.Sprite(spMat);
             const sz = 0.14 + Math.random() * 0.24;
@@ -22964,15 +23040,13 @@
           const baseX = (side === 'A') ? -baseXSpan : baseXSpan;
           group.position.set(baseX, 0, 0);
 
-          // Soft elliptical ground contact shadow
-          const shGeo = new THREE.PlaneGeometry(info.w * 0.96, info.w * 0.38);
-          const shMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.78, depthWrite: false });
+          const shGeo = new THREE.PlaneGeometry(info.w * 0.94, info.w * 0.36);
+          const shMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: info.hoverY > 0 ? 0.56 : 0.78, depthWrite: false });
           const shadow = new THREE.Mesh(shGeo, shMat);
           shadow.rotation.x = -Math.PI / 2;
           shadow.position.set(0, 0.02, 0);
           group.add(shadow);
 
-          // Soft additive floor aura (visible only during windup / specials)
           const auraGeo = new THREE.PlaneGeometry(info.w * 1.35, info.w * 0.75);
           const auraMat = new THREE.MeshBasicMaterial({
             map: glowTex, color: 0xfacc15, transparent: true, opacity: 0.0,
@@ -22996,7 +23070,7 @@
             });
           }
           const sprite = new THREE.Mesh(spGeo, spMat);
-          sprite.position.y = info.h * 0.5 + 0.02;
+          sprite.position.y = info.h * 0.5 + 0.02 + info.hoverY;
           if (side === 'B') sprite.scale.x = -1;
           group.add(sprite);
 
@@ -23005,45 +23079,47 @@
               new THREE.PlaneGeometry(info.w + 0.18, info.h + 0.18),
               new THREE.MeshBasicMaterial({ color: side === 'A' ? 0xf43f5e : 0x38bdf8, side: THREE.DoubleSide })
             );
-            frame.position.set(0, info.h * 0.5 + 0.02, -0.04);
+            frame.position.set(0, info.h * 0.5 + 0.02 + info.hoverY, -0.04);
             group.add(frame);
           }
 
           stageGroup.add(group);
           return {
-            side, baseX, group, sprite, spMat, shadow, aura, auraMat, info,
+            side, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, shadow, aura, auraMat, info,
             x: baseX, y: 0, z: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
-            flashT: 0, ko: false, winBounce: false
+            ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
           };
         }
 
-        function spawnGlowBurst(x, y, z, pal, count = 24, speed = 4.5, sizeBase = 0.42, inward = false) {
+        function spawnGlowBurst(x, y, z, pal, count = 24, speed = 4.5, sizeBase = 0.42, inward = false, gravity = 6.2, texOverride = null) {
           if (!fxGroup) return;
+          const useTex = texOverride || glowTex;
           for (let i = 0; i < count; i++) {
             const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
             const mat = new THREE.SpriteMaterial({
-              map: glowTex, color: col, transparent: true, opacity: 0.95,
+              map: useTex, color: col, transparent: true, opacity: 0.95,
               blending: THREE.AdditiveBlending, depthWrite: false
             });
             const sp = new THREE.Sprite(mat);
             const sz = sizeBase * (0.55 + Math.random() * 0.95);
-            sp.scale.set(sz, sz, 1);
+            sp.scale.set(sz, sz * (useTex === flameTex ? 1.45 : 1.0), 1);
             const ang = Math.random() * Math.PI * 2;
             const elev = (Math.random() - 0.35) * Math.PI * 0.8;
             if (inward) {
-              const r = 1.4 + Math.random() * 1.1;
-              sp.position.set(x + Math.cos(ang) * r, y + Math.sin(elev) * r * 0.7, z + (Math.random() - 0.5) * 0.5);
+              const r = 1.2 + Math.random() * 1.1;
+              sp.position.set(x + Math.cos(ang) * r, y + Math.sin(elev) * r * 0.75, z + (Math.random() - 0.5) * 0.4);
               fxGroup.add(sp);
               particles.push({
                 mesh: sp,
-                vx: (x - sp.position.x) * 2.6,
-                vy: (y - sp.position.y) * 2.6,
-                vz: (z - sp.position.z) * 2.6,
+                vx: (x - sp.position.x) * 3.0,
+                vy: (y - sp.position.y) * 3.0,
+                vz: (z - sp.position.z) * 3.0,
                 gravity: 0,
-                life: 0.36 + Math.random() * 0.16,
-                maxLife: 0.52,
-                baseSize: sz
+                life: 0.34 + Math.random() * 0.14,
+                maxLife: 0.48,
+                baseSize: sz,
+                aspectY: useTex === flameTex ? 1.45 : 1.0
               });
             } else {
               sp.position.set(x, y, z);
@@ -23052,12 +23128,13 @@
               particles.push({
                 mesh: sp,
                 vx: Math.cos(ang) * Math.cos(elev) * spd,
-                vy: (Math.abs(Math.sin(elev)) * 0.75 + 0.25) * spd,
-                vz: Math.sin(ang) * spd * 0.45,
-                gravity: 6.2,
-                life: 0.38 + Math.random() * 0.34,
-                maxLife: 0.72,
-                baseSize: sz
+                vy: (Math.abs(Math.sin(elev)) * 0.78 + 0.25) * spd,
+                vz: Math.sin(ang) * spd * 0.42,
+                gravity,
+                life: 0.40 + Math.random() * 0.38,
+                maxLife: 0.78,
+                baseSize: sz,
+                aspectY: useTex === flameTex ? 1.45 : 1.0
               });
             }
           }
@@ -23076,6 +23153,136 @@
           shockwaves.push({ mesh: sp, s0: startScale, s1: endScale, t: 0, dur });
         }
 
+        function spawnAfterimage(f, hex) {
+          if (!fxGroup || !f || !f.spMat.map) return;
+          const gGeo = new THREE.PlaneGeometry(f.info.w, f.info.h);
+          const gMat = new THREE.MeshBasicMaterial({
+            map: f.spMat.map, color: hex || 0xfef08a, transparent: true, opacity: 0.48,
+            blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+          });
+          const ghost = new THREE.Mesh(gGeo, gMat);
+          ghost.position.set(f.x, f.sprite.position.y, -0.08);
+          ghost.scale.copy(f.sprite.scale);
+          ghost.rotation.z = f.sprite.rotation.z;
+          fxGroup.add(ghost);
+          customFx.push({ mesh: ghost, t: 0, dur: 0.24, kind: 'fade' });
+        }
+
+        function spawnLightningBolt(targetX, targetY, pal, isSpec) {
+          if (!fxGroup) return;
+          const bolts = isSpec ? 5 : 3;
+          for (let b = 0; b < bolts; b++) {
+            const topX = targetX + (Math.random() - 0.5) * 1.4;
+            const topY = 6.2;
+            const segs = 9;
+            let px = topX, py = topY;
+            for (let s = 1; s <= segs; s++) {
+              const frac = s / segs;
+              const nx = topX + (targetX - topX) * frac + (s < segs ? (Math.random() - 0.5) * 0.75 : 0);
+              const ny = topY + (targetY - topY) * frac;
+              const dx = nx - px, dy = ny - py;
+              const len = Math.hypot(dx, dy);
+              const ang = Math.atan2(dy, dx);
+              const qGeo = new THREE.PlaneGeometry(len + 0.08, (b === 0 ? 0.24 : 0.14) * (isSpec ? 1.35 : 1.0));
+              const qMat = new THREE.MeshBasicMaterial({
+                map: slashTex, color: b === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.98,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const seg = new THREE.Mesh(qGeo, qMat);
+              seg.position.set((px + nx) * 0.5, (py + ny) * 0.5, 0.55 + b * 0.02);
+              seg.rotation.z = ang;
+              fxGroup.add(seg);
+              customFx.push({ mesh: seg, t: -b * 0.035, dur: 0.26, kind: 'flicker' });
+              px = nx; py = ny;
+            }
+          }
+        }
+
+        function spawnElementalImpact(defX, defY, style, pal, isSpec, isKo) {
+          if (!fxGroup) return;
+          const mult = isKo ? 1.55 : (isSpec ? 1.25 : 1.0);
+          if (style === 'fire') {
+            // Roaring vertical fire pillar shooting skyward + rising glowing embers
+            const pillarCount = isKo ? 18 : (isSpec ? 14 : 9);
+            for (let i = 0; i < pillarCount; i++) {
+              const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+              const mat = new THREE.SpriteMaterial({
+                map: flameTex, color: col, transparent: true, opacity: 0.92,
+                blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const w = (0.75 + Math.random() * 0.7) * mult;
+              const h = (1.6 + Math.random() * 1.4) * mult;
+              sp.scale.set(w, h, 1);
+              sp.position.set(defX + (Math.random() - 0.5) * 1.15 * mult, 0.35 + Math.random() * 0.5, 0.4 + (Math.random() - 0.5) * 0.3);
+              fxGroup.add(sp);
+              customFx.push({
+                mesh: sp, t: -i * 0.018, dur: 0.52 * mult, kind: 'pillar',
+                vy: (3.2 + Math.random() * 2.6) * mult, baseW: w, baseH: h
+              });
+            }
+            // Rising embers (negative gravity!)
+            spawnGlowBurst(defX, defY, 0.4, pal, Math.round(28 * mult), 3.8 * mult, 0.28, false, -3.5);
+          } else if (style === 'wind') {
+            // Spiraling 3D Tornado (stacked tilted glowing vortex rings rising around defender)
+            const ringCount = isKo ? 12 : (isSpec ? 9 : 6);
+            for (let i = 0; i < ringCount; i++) {
+              const rGeo = new THREE.PlaneGeometry((1.3 + i * 0.24) * mult, (0.48 + i * 0.08) * mult);
+              const rMat = new THREE.MeshBasicMaterial({
+                map: ringTex, color: i % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.9,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const ring = new THREE.Mesh(rGeo, rMat);
+              ring.position.set(defX, 0.25 + i * 0.32, 0.45);
+              ring.rotation.x = Math.PI * 0.32;
+              ring.rotation.z = i * 0.55;
+              fxGroup.add(ring);
+              customFx.push({
+                mesh: ring, t: -i * 0.02, dur: 0.56 * mult, kind: 'tornado',
+                vy: 2.4 * mult, spin: (i % 2 === 0 ? 11 : -9)
+              });
+            }
+            spawnGlowBurst(defX, defY, 0.4, pal, Math.round(22 * mult), 5.2 * mult, 0.36, false, -1.5);
+          } else if (style === 'water') {
+            // Aqua splash geyser erupting upward & outward + white-blue foam droplets
+            spawnGlowBurst(defX, defY, 0.42, pal, Math.round(30 * mult), 5.4 * mult, 0.48, false, 8.8, dropletTex);
+            spawnShockwave(defX, 0.28, 0.35, pal.core, 0.5, 3.6 * mult, 0.44);
+            spawnShockwave(defX, 0.28, 0.32, pal.mid, 0.4, 4.4 * mult, 0.52);
+          } else if (style === 'lightning') {
+            spawnLightningBolt(defX, defY, pal, isSpec || isKo);
+            spawnGlowBurst(defX, defY, 0.42, pal, Math.round(28 * mult), 6.2 * mult, 0.32, false, 4.5);
+          } else {
+            spawnGlowBurst(defX, defY, 0.38, pal, Math.round(26 * mult), 5.0 * mult, 0.46, false, 6.2);
+          }
+        }
+
+        function spawnFinisherStarburst(x, y, pal) {
+          if (!fxGroup) return;
+          // 18 radial starburst speed-lines exploding 360 degrees from the KO impact core!
+          const rays = 18;
+          for (let i = 0; i < rays; i++) {
+            const ang = (i / rays) * Math.PI * 2 + (Math.random() - 0.5) * 0.14;
+            const len = 3.2 + Math.random() * 2.6;
+            const rGeo = new THREE.PlaneGeometry(len, 0.22 + Math.random() * 0.18);
+            const rMat = new THREE.MeshBasicMaterial({
+              map: slashTex, color: i % 2 === 0 ? 0xffffff : pal.mid, transparent: true, opacity: 0.98,
+              blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+            });
+            const ray = new THREE.Mesh(rGeo, rMat);
+            ray.position.set(x + Math.cos(ang) * 0.6, y + Math.sin(ang) * 0.6, 0.65);
+            ray.rotation.z = ang;
+            fxGroup.add(ray);
+            customFx.push({
+              mesh: ray, t: 0, dur: 0.46, kind: 'ray',
+              vx: Math.cos(ang) * 7.5, vy: Math.sin(ang) * 7.5
+            });
+          }
+          // Triple concentric shockwave rings
+          spawnShockwave(x, y, 0.62, 0xffffff, 0.4, 5.4, 0.38);
+          spawnShockwave(x, y, 0.58, pal.core, 0.3, 6.2, 0.48);
+          spawnShockwave(x, y, 0.54, pal.mid, 0.2, 7.0, 0.58);
+        }
+
         function start(fa, fb, activeStage) {
           if (!ensureInit()) return false;
           stop(false);
@@ -23091,7 +23298,9 @@
           fighterB = createFighter(fb, 'B');
           fighterA.y = 3.0; fighterB.y = 3.0;
           introT = 0.58;
-          hitstopT = 0;
+          hitstopT = 0; veilT = 0; flashOverlayT = 0;
+          if (veilMat) veilMat.opacity = 0;
+          if (flashMat) flashMat.opacity = 0;
           clockT = 0;
           camTargetX = 0; camTargetY = baseCamY; camTargetZ = baseCamZ;
           camLookX = 0; camLookY = baseLookY; camLookZ = 0;
@@ -23109,9 +23318,11 @@
           clearGroup(stageGroup);
           clearGroup(fxGroup);
           disposeTextures();
-          particles = []; ambientParts = []; projectiles = []; shockwaves = [];
+          particles = []; ambientParts = []; projectiles = []; shockwaves = []; customFx = [];
           fighterA = null; fighterB = null;
-          hitstopT = 0;
+          hitstopT = 0; veilT = 0; flashOverlayT = 0;
+          if (veilMat) veilMat.opacity = 0;
+          if (flashMat) flashMat.opacity = 0;
           if (hideEl) {
             const wrap = $('arena-3d-wrap');
             const clash = $('arena-clash-stage');
@@ -23127,9 +23338,10 @@
           const f = (side === 'A') ? fighterA : fighterB;
           if (!f) return;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.water;
-          spawnShockwave(f.x, 1.45, 0.55, pal.core, 0.9, 2.8, 0.42);
-          spawnShockwave(f.x, 1.45, 0.52, pal.mid, 0.7, 3.2, 0.48);
-          spawnGlowBurst(f.x, 1.45, 0.45, pal, 16, 3.2, 0.36, false);
+          const cy = 1.45 + f.hoverY;
+          spawnShockwave(f.x, cy, 0.55, pal.core, 0.9, 2.9, 0.42);
+          spawnShockwave(f.x, cy, 0.52, pal.mid, 0.7, 3.3, 0.48);
+          spawnGlowBurst(f.x, cy, 0.45, pal, 18, 3.4, 0.36, false);
         }
 
         function windup(side, style, isSpec) {
@@ -23137,18 +23349,26 @@
           const att = (side === 'A') ? fighterA : fighterB;
           if (!att || att.ko) return;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
+          const dir = (side === 'A') ? 1 : -1;
+          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning', 'poison'].includes(style);
           att.state = 'windup';
           att.stateT = 0;
           att.stateDur = isSpec ? 0.82 : 0.46;
           att.auraMat.color.setHex(pal.mid);
           att.auraMat.opacity = isSpec ? 0.92 : 0.62;
+          if (isSpec) veilT = Math.max(veilT, 0.95);
+
           camTargetX = att.baseX * 0.24;
-          camTargetY = baseCamY * (isSpec ? 0.86 : 0.94);
-          camTargetZ = baseCamZ * (isSpec ? 0.86 : 0.93);
+          camTargetY = baseCamY * (isSpec ? 0.85 : 0.94);
+          camTargetZ = baseCamZ * (isSpec ? 0.84 : 0.93);
           camLookX = att.baseX * 0.28;
-          camLookY = baseLookY + 0.08;
-          spawnGlowBurst(att.x, 1.35, 0.25, pal, isSpec ? 22 : 12, 3.2, isSpec ? 0.44 : 0.32, true);
-          if (isSpec) spawnShockwave(att.x, 1.35, 0.3, pal.mid, 2.6, 0.5, 0.42);
+          camLookY = baseLookY + att.hoverY * 0.45;
+
+          // Mouth/core charge-up suction right before firing!
+          const chargeX = isRanged ? (att.x + dir * 0.78) : att.x;
+          const chargeY = (isRanged ? 1.72 : 1.25) + att.hoverY;
+          spawnGlowBurst(chargeX, chargeY, 0.35, pal, isSpec ? 26 : 14, 3.4, isSpec ? 0.46 : 0.32, true);
+          spawnShockwave(chargeX, chargeY, 0.38, pal.core, isSpec ? 2.5 : 1.6, 0.22, isSpec ? 0.48 : 0.32);
         }
 
         function attack(side, style, isSpec) {
@@ -23158,68 +23378,155 @@
           if (!att || !def || att.ko) return;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const dir = (side === 'A') ? 1 : -1;
-          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning', 'poison'].includes(style);
-          if (isRanged) {
-            // v217: Luminous additive elemental breath/beam stream with core + outer billow + wave turbulence
-            att.state = 'cast';
-            att.stateT = 0;
-            att.stateDur = 0.48;
-            const sxBase = att.x + dir * 0.82;
-            const syBase = 1.62;
-            spawnShockwave(sxBase, syBase, 0.38, pal.core, 0.4, isSpec ? 1.85 : 1.25, 0.28);
-            const count = isSpec ? 30 : 20;
+          const sxBase = att.x + dir * 0.82;
+          const syBase = 1.70 + att.hoverY;
+          const defY = 1.50 + def.hoverY;
+
+          if (style === 'fire') {
+            // 🔥 Fanning flamethrower cone of licking flame tongues!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.52;
+            spawnShockwave(sxBase, syBase, 0.4, pal.core, 0.35, isSpec ? 2.1 : 1.35, 0.28);
+            const count = isSpec ? 38 : 24;
             for (let i = 0; i < count; i++) {
-              const isCore = (i % 3 === 0);
-              const col = isCore ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+              const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
               const mat = new THREE.SpriteMaterial({
-                map: glowTex, color: col, transparent: true, opacity: isCore ? 0.95 : 0.82,
+                map: flameTex, color: col, transparent: true, opacity: 0.92,
                 blending: THREE.AdditiveBlending, depthWrite: false
               });
               const sp = new THREE.Sprite(mat);
-              const sz = (isSpec ? 1.05 : 0.72) * (isCore ? 0.62 : 1.15) * (0.75 + Math.random() * 0.55);
-              sp.scale.set(sz, sz, 1);
-              sp.position.set(sxBase, syBase, 0.35 + (Math.random() - 0.5) * 0.2);
+              const sz = (isSpec ? 1.05 : 0.75) * (0.65 + Math.random() * 0.65);
+              sp.scale.set(sz * 0.85, sz * 1.35, 1);
+              sp.position.set(sxBase, syBase, 0.38);
+              fxGroup.add(sp);
+              const spread = (Math.random() - 0.5) * (isSpec ? 1.45 : 0.95);
+              projectiles.push({
+                mesh: sp, sx: sxBase, sy: syBase + (Math.random() - 0.5) * 0.16,
+                ex: def.x + (Math.random() - 0.5) * 0.55, ey: defY + spread,
+                t: -i * (isSpec ? 0.008 : 0.010), dur: isSpec ? 0.30 : 0.24,
+                kind: 'fire', baseSize: sz
+              });
+            }
+          } else if (style === 'wind') {
+            // 🌪️ Spinning curved crescent kamaitachi wind blades!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.48;
+            spawnShockwave(sxBase, syBase, 0.4, pal.mid, 0.4, isSpec ? 2.2 : 1.4, 0.26);
+            const blades = isSpec ? 6 : 4;
+            for (let i = 0; i < blades; i++) {
+              const bGeo = new THREE.PlaneGeometry(isSpec ? 1.85 : 1.35, isSpec ? 1.85 : 1.35);
+              const bMat = new THREE.MeshBasicMaterial({
+                map: crescentTex, color: i % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.96,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const blade = new THREE.Mesh(bGeo, bMat);
+              blade.position.set(sxBase, syBase, 0.48 + i * 0.02);
+              blade.scale.x = dir;
+              fxGroup.add(blade);
+              projectiles.push({
+                mesh: blade, sx: sxBase, sy: syBase + (i - (blades - 1) / 2) * 0.38,
+                ex: def.x, ey: defY + (i - (blades - 1) / 2) * 0.44,
+                t: -i * 0.032, dur: isSpec ? 0.27 : 0.22,
+                kind: 'wind', arcAmp: (i % 2 === 0 ? 1 : -1) * (0.45 + Math.random() * 0.35),
+                spinDir: dir * (10 + i * 2)
+              });
+            }
+          } else if (style === 'water') {
+            // 💧 Surging sinusoidal high-pressure hydro-jet ribbon!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.50;
+            spawnShockwave(sxBase, syBase, 0.4, pal.core, 0.4, isSpec ? 2.0 : 1.3, 0.28);
+            const count = isSpec ? 34 : 22;
+            for (let i = 0; i < count; i++) {
+              const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+              const mat = new THREE.SpriteMaterial({
+                map: (i % 2 === 0) ? dropletTex : glowTex, color: col, transparent: true, opacity: 0.92,
+                blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const sz = (isSpec ? 1.05 : 0.72) * (0.7 + Math.random() * 0.5);
+              sp.scale.set(sz * 1.35, sz * 0.75, 1);
+              sp.position.set(sxBase, syBase, 0.4);
               fxGroup.add(sp);
               projectiles.push({
-                mesh: sp, sx: sxBase, sy: syBase + (Math.random() - 0.5) * 0.22,
-                ex: def.x + (Math.random() - 0.5) * 0.45, ey: 1.42 + (Math.random() - 0.5) * 0.52,
-                t: -i * (isSpec ? 0.011 : 0.012), dur: isSpec ? 0.29 : 0.23,
-                waveAmp: (style === 'wind' ? 0.36 : 0.16) * (0.5 + Math.random() * 0.8),
-                waveFreq: 9 + Math.random() * 6,
-                baseSize: sz, isSlash: false
+                mesh: sp, sx: sxBase, sy: syBase,
+                ex: def.x, ey: defY + (Math.random() - 0.5) * 0.35,
+                t: -i * 0.009, dur: isSpec ? 0.29 : 0.23,
+                kind: 'water', waveAmp: 0.32, wavePhase: i * 0.42, baseSize: sz
+              });
+            }
+          } else if (style === 'lightning') {
+            // ⚡ Sky-splitting jagged lightning bolt strike!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.46;
+            spawnLightningBolt(def.x, defY, pal, isSpec);
+          } else if (style === 'ice') {
+            // ❄️ Volley of sharp tapered ice spears!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.48;
+            const spears = isSpec ? 7 : 5;
+            for (let i = 0; i < spears; i++) {
+              const sGeo = new THREE.PlaneGeometry(isSpec ? 2.0 : 1.45, 0.28);
+              const sMat = new THREE.MeshBasicMaterial({
+                map: slashTex, color: i % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.98,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const spear = new THREE.Mesh(sGeo, sMat);
+              const sy = syBase + 0.65 + (i - (spears - 1) / 2) * 0.35;
+              const ey = defY + (Math.random() - 0.5) * 0.65;
+              spear.position.set(sxBase, sy, 0.5);
+              spear.rotation.z = Math.atan2(ey - sy, def.x - sxBase);
+              fxGroup.add(spear);
+              projectiles.push({
+                mesh: spear, sx: sxBase, sy, ex: def.x, ey,
+                t: -i * 0.028, dur: 0.22, kind: 'spear'
+              });
+            }
+          } else if (style === 'poison') {
+            // ☠️ Bubbling venomous mist stream
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.48;
+            const count = isSpec ? 26 : 18;
+            for (let i = 0; i < count; i++) {
+              const mat = new THREE.SpriteMaterial({
+                map: glowTex, color: i % 2 === 0 ? pal.mid : pal.outer, transparent: true, opacity: 0.88,
+                blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const sz = (isSpec ? 0.95 : 0.68) * (0.7 + Math.random() * 0.55);
+              sp.scale.set(sz, sz, 1);
+              sp.position.set(sxBase, syBase, 0.38);
+              fxGroup.add(sp);
+              projectiles.push({
+                mesh: sp, sx: sxBase, sy: syBase, ex: def.x, ey: defY + (Math.random() - 0.5) * 0.5,
+                t: -i * 0.012, dur: 0.26, kind: 'water', waveAmp: 0.24, wavePhase: i * 0.6, baseSize: sz
               });
             }
           } else {
-            // v217: Fierce melee lunge + 3 razor-sharp luminous claw slashes across target
-            att.state = 'dash';
-            att.stateT = 0;
-            att.stateDur = isSpec ? 0.52 : 0.42;
+            // 🐾 Fierce melee afterimage dash + 3-4 arcing luminous claw slashes!
+            att.state = 'dash'; att.stateT = 0; att.stateDur = isSpec ? 0.52 : 0.42;
+            att.ghostCooldown = 0;
             const slashCount = isSpec ? 4 : 3;
             for (let k = 0; k < slashCount; k++) {
-              const off = (k - (slashCount - 1) / 2) * 0.34;
+              const off = (k - (slashCount - 1) / 2) * 0.36;
               const col = (k === 1) ? pal.core : ((k % 2 === 0) ? pal.mid : pal.outer);
-              const sGeo = new THREE.PlaneGeometry(isSpec ? 2.9 : 2.25, isSpec ? 0.42 : 0.32);
+              const sGeo = new THREE.PlaneGeometry(isSpec ? 3.1 : 2.35, isSpec ? 0.46 : 0.34);
               const sMat = new THREE.MeshBasicMaterial({
                 map: slashTex, color: col, transparent: true, opacity: 0.98,
                 blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
               });
               const slash = new THREE.Mesh(sGeo, sMat);
-              slash.position.set(def.x + off * 0.65, 1.55 + off * 0.45, 0.55 + k * 0.02);
-              slash.rotation.z = dir * (-0.68 + (k - 1) * 0.14);
+              slash.position.set(def.x + off * 0.65, defY + off * 0.45, 0.55 + k * 0.02);
+              slash.rotation.z = dir * (-0.72 + (k - 1) * 0.14);
               fxGroup.add(slash);
               projectiles.push({
                 mesh: slash,
-                sx: def.x + off * 0.65 - dir * 0.35, sy: 1.75 + off * 0.45,
-                ex: def.x + off * 0.65 + dir * 0.35, ey: 1.25 + off * 0.45,
-                t: -0.14 - k * 0.032, dur: 0.24, isSlash: true
+                sx: def.x + off * 0.65 - dir * 0.38, sy: defY + 0.25 + off * 0.45,
+                ex: def.x + off * 0.65 + dir * 0.38, ey: defY - 0.25 + off * 0.45,
+                t: -0.14 - k * 0.032, dur: 0.24, kind: 'slash'
               });
             }
           }
-          spawnGlowBurst(att.x, 0.25, 0.1, { core: 0xffffff, mid: 0xfde68a, outer: pal.mid }, 10, 2.8, 0.32, false);
-          camTargetX = def.baseX * 0.12;
+
+          spawnGlowBurst(att.x, 0.22, 0.1, { core: 0xffffff, mid: 0xfde68a, outer: pal.mid }, 10, 2.8, 0.32, false);
+          camTargetX = def.baseX * 0.14;
           camTargetY = baseCamY * 0.92;
-          camTargetZ = baseCamZ * (isSpec ? 0.88 : 0.94);
-          camLookX = def.baseX * 0.16;
+          camTargetZ = baseCamZ * (isSpec ? 0.86 : 0.94);
+          camLookX = def.baseX * 0.18;
         }
 
         function hit(dmgSide, style, isSpec, isKo) {
@@ -23228,26 +23535,47 @@
           const att = (dmgSide === 'A') ? fighterB : fighterA;
           if (!def) return;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
-          // Tactile Hitstop freeze + bright impact flash + expanding double shockwave
-          hitstopT = isKo ? 0.15 : (isSpec ? 0.12 : 0.08);
-          camShakeT = isKo ? 0.52 : (isSpec ? 0.38 : 0.24);
-          camShakeAmt = isKo ? 0.36 : (isSpec ? 0.24 : 0.14);
-          def.flashT = isKo ? 0.32 : 0.18;
+          const defY = 1.48 + def.hoverY;
 
-          spawnShockwave(def.x, 1.48, 0.52, pal.core, 0.45, isKo ? 4.2 : (isSpec ? 3.2 : 2.2), 0.34);
-          spawnShockwave(def.x, 1.48, 0.48, pal.mid, 0.35, isKo ? 4.8 : (isSpec ? 3.6 : 2.5), 0.42);
-          spawnGlowBurst(def.x, 1.45, 0.35, pal, isKo ? 42 : (isSpec ? 32 : 22), isKo ? 6.2 : 4.8, isSpec ? 0.56 : 0.42, false);
-          spawnGlowBurst(def.x, 0.22, 0.15, { core: 0xfffbeb, mid: 0xfde68a, outer: 0xd97706 }, 12, 3.2, 0.36, false);
+          // Extended cinematic hitstop + flash + contrast veil on specials & KO finishers!
+          hitstopT = isKo ? 0.22 : (isSpec ? 0.13 : 0.08);
+          camShakeT = isKo ? 0.68 : (isSpec ? 0.42 : 0.24);
+          camShakeAmt = isKo ? 0.46 : (isSpec ? 0.26 : 0.14);
+          def.flashT = isKo ? 0.42 : (isSpec ? 0.24 : 0.16);
+          if (isKo) {
+            veilT = 1.25;
+            flashOverlayT = 0.22;
+            spawnFinisherStarburst(def.x, defY, pal);
+          } else if (isSpec) {
+            veilT = Math.max(veilT, 0.55);
+            flashOverlayT = 0.12;
+            spawnShockwave(def.x, defY, 0.55, pal.core, 0.4, 3.8, 0.36);
+            spawnShockwave(def.x, defY, 0.50, pal.mid, 0.3, 4.4, 0.44);
+          } else {
+            spawnShockwave(def.x, defY, 0.52, pal.core, 0.4, 2.3, 0.30);
+          }
+
+          // Per-element dramatic impact (Fire pillar / Wind tornado / Water geyser / Lightning bolt)
+          spawnElementalImpact(def.x, defY, style, pal, isSpec, isKo);
+          spawnGlowBurst(def.x, 0.22, 0.15, { core: 0xfffbeb, mid: 0xfde68a, outer: 0xd97706 }, isKo ? 20 : 12, isKo ? 4.4 : 3.2, 0.38, false);
 
           if (isKo) {
             def.ko = true;
             def.state = 'ko';
             def.stateT = 0;
-            if (att) att.winBounce = true;
-            camTargetX = def.baseX * 0.22;
-            camTargetY = baseCamY * 1.04;
-            camTargetZ = baseCamZ * 0.98;
-            camLookX = def.baseX * 0.25;
+            if (att) {
+              att.winBounce = true;
+              att.auraMat.color.setHex(0xfacc15);
+              att.auraMat.opacity = 0.85;
+              // Victorious golden celebration sparks around winner!
+              spawnGlowBurst(att.x, 1.8 + att.hoverY, 0.3, { core: 0xffffff, mid: 0xfacc15, outer: 0xf97316 }, 26, 4.2, 0.34, false, -1.8);
+            }
+            // Dramatic punch-in zoom toward KO impact!
+            camTargetX = def.baseX * 0.26;
+            camTargetY = baseCamY * 0.88;
+            camTargetZ = baseCamZ * 0.78;
+            camLookX = def.baseX * 0.30;
+            camLookY = defY * 0.95;
           } else {
             def.state = 'hit';
             def.stateT = 0;
@@ -23256,8 +23584,9 @@
             camTargetY = baseCamY;
             camTargetZ = baseCamZ;
             camLookX = 0;
+            camLookY = baseLookY;
+            if (att) att.auraMat.opacity = 0;
           }
-          if (att) att.auraMat.opacity = 0;
         }
 
         function loop(ts) {
@@ -23266,13 +23595,31 @@
           const rawDt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
           lastTs = ts;
 
-          // Hitstop freezes fighter & projectile motion briefly while keeping camera shake & flash alive!
           let dt = rawDt;
           if (hitstopT > 0) {
             hitstopT = Math.max(0, hitstopT - rawDt);
-            dt = rawDt * 0.08;
+            dt = rawDt * 0.06;
           }
           clockT += dt;
+
+          // Update dramatic contrast veil & impact flash overlay
+          if (veilMat) {
+            if (veilT > 0) {
+              veilT = Math.max(0, veilT - rawDt);
+              const targetOp = veilT > 0.25 ? 0.52 : (veilT / 0.25) * 0.52;
+              veilMat.opacity += (targetOp - veilMat.opacity) * Math.min(1, rawDt * 12);
+            } else if (veilMat.opacity > 0.005) {
+              veilMat.opacity *= Math.max(0, 1 - rawDt * 8);
+            }
+          }
+          if (flashMat) {
+            if (flashOverlayT > 0) {
+              flashOverlayT = Math.max(0, flashOverlayT - rawDt);
+              flashMat.opacity = Math.min(0.75, (flashOverlayT / 0.16) * 0.75);
+            } else {
+              flashMat.opacity = 0;
+            }
+          }
 
           if (introT > 0) {
             introT = Math.max(0, introT - dt);
@@ -23283,8 +23630,8 @@
             if (introT === 0) {
               camShakeT = 0.20; camShakeAmt = 0.12;
               const dustPal = { core: 0xfffbeb, mid: 0xfde68a, outer: 0xd97706 };
-              if (fighterA) spawnGlowBurst(fighterA.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
-              if (fighterB) spawnGlowBurst(fighterB.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
+              if (fighterA && fighterA.hoverY <= 0) spawnGlowBurst(fighterA.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
+              if (fighterB && fighterB.hoverY <= 0) spawnGlowBurst(fighterB.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
             }
           }
 
@@ -23292,7 +23639,10 @@
             if (!f) return;
             const dir = (f.side === 'A') ? 1 : -1;
             const baseScaleX = (f.side === 'B') ? -1 : 1;
-            let ox = f.baseX, oy = f.y, rot = 0, scY = 1.0, scXMul = 1.0;
+            const floatBob = (f.hoverY > 0 && !f.ko && introT <= 0)
+              ? (f.hoverY + Math.sin(clockT * 2.8 + (f.side === 'A' ? 0 : 1.9)) * 0.15)
+              : f.hoverY;
+            let ox = f.baseX, oy = f.y + floatBob, rot = 0, scY = 1.0, scXMul = 1.0;
 
             if (f.flashT > 0) {
               f.flashT = Math.max(0, f.flashT - rawDt);
@@ -23306,29 +23656,34 @@
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
               const s = Math.sin(p * Math.PI);
-              ox = f.baseX - dir * s * 0.34;
+              ox = f.baseX - dir * s * 0.36;
               scY = 1.0 - s * 0.13;
               scXMul = 1.0 + s * 0.08;
               rot = dir * 0.14 * s;
-              f.aura.scale.setScalar(1.0 + Math.sin(clockT * 18) * 0.12);
+              f.aura.scale.setScalar(1.0 + Math.sin(clockT * 18) * 0.14);
               if (p >= 1) f.state = 'idle';
             } else if (f.state === 'dash') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
               const lunge = Math.sin(p * Math.PI);
-              const dist = Math.max(1.8, baseXSpan * 1.48);
+              const dist = Math.max(1.85, baseXSpan * 1.48);
               ox = f.baseX + dir * lunge * dist;
-              oy = lunge * 0.72;
+              oy = floatBob + lunge * 0.72;
               scY = 1.0 + lunge * 0.06;
               scXMul = 1.0 + lunge * 0.06;
-              rot = -dir * lunge * 0.22;
+              rot = -dir * lunge * 0.24;
+              f.ghostCooldown -= dt;
+              if (f.ghostCooldown <= 0 && p > 0.08 && p < 0.72) {
+                f.ghostCooldown = 0.075;
+                spawnAfterimage(f, 0xfef08a);
+              }
               if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
             } else if (f.state === 'cast') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
               const s = Math.sin(p * Math.PI);
-              ox = f.baseX + dir * s * 0.25;
-              oy = s * 0.38;
+              ox = f.baseX + dir * s * 0.28;
+              oy = floatBob + s * 0.36;
               scY = 1.0 + s * 0.07;
               rot = -dir * s * 0.14;
               if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
@@ -23336,21 +23691,33 @@
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
               const kb = Math.sin(p * Math.PI);
-              ox = f.baseX - dir * kb * 0.92;
-              oy = kb * 0.38;
+              ox = f.baseX - dir * kb * 0.95;
+              oy = floatBob + kb * 0.38;
               scY = 1.0 - kb * 0.09;
               rot = dir * kb * 0.30;
               if (p >= 1) f.state = 'idle';
             } else if (f.state === 'ko') {
+              // Dramatic high-arc KO launch + spin tumble + ground bounce!
               f.stateT += dt;
-              const p = Math.min(1, f.stateT / 0.55);
-              ox = f.baseX - dir * p * 1.25;
-              oy = Math.sin(p * Math.PI) * 0.65;
-              rot = dir * p * 1.42;
+              const p = Math.min(1, f.stateT / 0.78);
+              const arc = p < 0.68
+                ? Math.sin((p / 0.68) * Math.PI) * 1.95
+                : Math.sin(((p - 0.68) / 0.32) * Math.PI) * 0.42;
+              ox = f.baseX - dir * (1 - Math.pow(1 - p, 2)) * 2.15;
+              oy = Math.max(0, floatBob * (1 - p) + arc);
+              rot = dir * p * 1.62;
               scY = 1.0 - p * 0.14;
+              if (p > 0.75) {
+                // Smoothly pull camera back slightly to frame victory
+                camTargetX = 0;
+                camTargetY = baseCamY;
+                camTargetZ = baseCamZ * 0.96;
+                camLookX = 0;
+                camLookY = baseLookY;
+              }
             } else {
               if (f.winBounce) {
-                oy = Math.abs(Math.sin(clockT * 7.5)) * 0.55;
+                oy = floatBob + Math.abs(Math.sin(clockT * 7.2)) * 0.58;
               } else if (introT <= 0) {
                 scY = 1.0 + Math.sin(clockT * 3.4 + (f.side === 'A' ? 0 : 1.7)) * 0.028;
               }
@@ -23361,7 +23728,7 @@
             f.sprite.position.y = f.info.h * 0.5 * scY + 0.02 + oy;
             f.sprite.scale.set(baseScaleX * scXMul, scY, 1);
             f.sprite.rotation.z = rot;
-            const shSc = Math.max(0.45, 1.0 - oy * 0.15);
+            const shSc = Math.max(0.40, 1.0 - oy * 0.16);
             f.shadow.scale.set(shSc, shSc, 1);
           });
 
@@ -23372,23 +23739,73 @@
             pr.mesh.visible = true;
             const p = Math.min(1, pr.t / pr.dur);
             pr.mesh.position.x = pr.sx + (pr.ex - pr.sx) * p;
-            if (pr.isSlash) {
+            if (pr.kind === 'slash') {
               pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p;
-              const sGrow = 0.25 + Math.sin(p * Math.PI) * 1.05;
-              pr.mesh.scale.set(0.45 + p * 0.85, sGrow, 1);
+              const sGrow = 0.25 + Math.sin(p * Math.PI) * 1.1;
+              pr.mesh.scale.set(0.45 + p * 0.9, sGrow, 1);
               pr.mesh.material.opacity = Math.max(0, 1.0 - p * 0.95);
-            } else {
-              const wave = Math.sin(p * pr.waveFreq) * pr.waveAmp * Math.sin(p * Math.PI);
+            } else if (pr.kind === 'fire') {
+              // Fanning fire tongue rises slightly as it billows outward
+              pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p + p * p * 0.45;
+              const grow = 0.45 + p * 1.15;
+              pr.mesh.scale.set(pr.baseSize * 0.85 * grow, pr.baseSize * 1.35 * grow, 1);
+              pr.mesh.material.opacity = Math.max(0, Math.sin(p * Math.PI) * 0.95 + 0.2 * (1 - p));
+            } else if (pr.kind === 'wind') {
+              pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p + Math.sin(p * Math.PI) * pr.arcAmp;
+              pr.mesh.rotation.z += pr.spinDir * dt;
+              const sc = 0.6 + Math.sin(p * Math.PI) * 0.75;
+              pr.mesh.scale.set(Math.sign(pr.mesh.scale.x || 1) * sc, sc, 1);
+              pr.mesh.material.opacity = Math.max(0, Math.sin(p * Math.PI) * 1.1);
+            } else if (pr.kind === 'water') {
+              const wave = Math.sin(p * 12 + (pr.wavePhase || 0)) * (pr.waveAmp || 0.28) * Math.sin(p * Math.PI);
               pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p + wave;
-              const sz = pr.baseSize * (0.55 + Math.sin(p * Math.PI) * 0.95);
-              pr.mesh.scale.set(sz, sz, 1);
+              const sz = pr.baseSize * (0.55 + Math.sin(p * Math.PI) * 0.85);
+              pr.mesh.scale.set(sz * 1.35, sz * 0.75, 1);
               pr.mesh.material.opacity = Math.max(0, Math.sin(p * Math.PI) * 0.95 + 0.15 * (1 - p));
+            } else if (pr.kind === 'spear') {
+              pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p;
+              pr.mesh.material.opacity = Math.max(0, 1.0 - Math.max(0, p - 0.7) / 0.3);
             }
             if (p >= 1) {
               fxGroup.remove(pr.mesh);
               if (pr.mesh.geometry) pr.mesh.geometry.dispose();
               if (pr.mesh.material) pr.mesh.material.dispose();
               projectiles.splice(i, 1);
+            }
+          }
+
+          for (let i = customFx.length - 1; i >= 0; i--) {
+            const fx = customFx[i];
+            fx.t += rawDt;
+            if (fx.t < 0) { fx.mesh.visible = false; continue; }
+            fx.mesh.visible = true;
+            const p = Math.min(1, fx.t / fx.dur);
+            if (fx.kind === 'fade') {
+              fx.mesh.material.opacity = Math.max(0, (1 - p) * 0.48);
+            } else if (fx.kind === 'flicker') {
+              fx.mesh.material.opacity = (Math.floor(fx.t * 48) % 2 === 0 ? 1.0 : 0.35) * (1 - p);
+            } else if (fx.kind === 'pillar') {
+              fx.mesh.position.y += fx.vy * rawDt;
+              const sc = 0.7 + Math.sin(p * Math.PI) * 0.75;
+              fx.mesh.scale.set(fx.baseW * sc, fx.baseH * (0.8 + p * 0.8), 1);
+              fx.mesh.material.opacity = Math.max(0, (1 - p) * 0.95);
+            } else if (fx.kind === 'tornado') {
+              fx.mesh.position.y += fx.vy * rawDt;
+              fx.mesh.rotation.z += fx.spin * rawDt;
+              const grow = 0.85 + p * 0.65;
+              fx.mesh.scale.set(grow, grow, 1);
+              fx.mesh.material.opacity = Math.max(0, Math.sin(p * Math.PI) * 0.95);
+            } else if (fx.kind === 'ray') {
+              fx.mesh.position.x += fx.vx * rawDt;
+              fx.mesh.position.y += fx.vy * rawDt;
+              fx.mesh.scale.set(1 + p * 0.9, Math.max(0.05, 1 - p * 0.85), 1);
+              fx.mesh.material.opacity = Math.max(0, 1 - p);
+            }
+            if (p >= 1) {
+              fxGroup.remove(fx.mesh);
+              if (fx.mesh.geometry) fx.mesh.geometry.dispose();
+              if (fx.mesh.material) fx.mesh.material.dispose();
+              customFx.splice(i, 1);
             }
           }
 
@@ -23399,7 +23816,7 @@
             const ease = 1 - Math.pow(1 - p, 2);
             const sc = sw.s0 + (sw.s1 - sw.s0) * ease;
             sw.mesh.scale.set(sc, sc, 1);
-            sw.mesh.material.opacity = Math.max(0, (1 - p) * 0.9);
+            sw.mesh.material.opacity = Math.max(0, (1 - p) * 0.92);
             if (p >= 1) {
               fxGroup.remove(sw.mesh);
               sw.mesh.material.dispose();
@@ -23417,7 +23834,7 @@
             const ratio = Math.max(0, pt.life / pt.maxLife);
             pt.mesh.material.opacity = ratio * 0.92;
             const sz = pt.baseSize * (0.35 + ratio * 0.75);
-            pt.mesh.scale.set(sz, sz, 1);
+            pt.mesh.scale.set(sz, sz * (pt.aspectY || 1.0), 1);
             if (pt.life <= 0) {
               fxGroup.remove(pt.mesh);
               pt.mesh.material.dispose();
@@ -23437,11 +23854,11 @@
           let shX = 0, shY = 0;
           if (camShakeT > 0) {
             camShakeT = Math.max(0, camShakeT - rawDt);
-            const k = camShakeAmt * (camShakeT / 0.35);
+            const k = camShakeAmt * (camShakeT / 0.40);
             shX = (Math.random() - 0.5) * k;
             shY = (Math.random() - 0.5) * k;
           }
-          const lerpK = Math.min(1, rawDt * 6.5);
+          const lerpK = Math.min(1, rawDt * 6.8);
           camera.position.x += (camTargetX + driftX - camera.position.x) * lerpK;
           camera.position.y += (camTargetY - camera.position.y) * lerpK;
           camera.position.z += (camTargetZ - camera.position.z) * lerpK;
