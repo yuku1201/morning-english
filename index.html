@@ -13798,7 +13798,7 @@
             const utter = new SpeechSynthesisUtterance(cleanText);
             activeUtterance = utter;
             utter.lang = 'ja-JP';
-            utter.rate = 1.24;
+            utter.rate = 1.02;
             if (!useDefaultVoiceOnly) {
               const voices = synth.getVoices ? synth.getVoices() : [];
               const jaVoices = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
@@ -22897,7 +22897,7 @@
             const dmgToA = Math.max(8, Math.min(hpA - 8, calcStatDrivenDmg(sb, sa, typeMult(effBA), stageMultB, actNum, false, false, false, 0.78)));
             hpA = Math.max(5, hpA - dmgToA);
             hpB = Math.max(5, hpB - dmgToB);
-            const clashTxt = `ドゴォォン！！ ${cleanName(fa)}と${cleanName(fb)}の こうげきが どうじに しょうとつ！ はげしい 相打ちだ！！`;
+            const clashTxt = `ドゴォン！！ 技と技が 真正面から ぶつかった！ はげしい相打ちだ！！`;
             acts.push({
               badge: `💥 第${actNum}幕：どうじ しょうとつ（相打ち）！！`,
               text: clashTxt,
@@ -22949,9 +22949,10 @@
               if (attSide === 'A') hpA = nextAttHp;
               else hpB = nextAttHp;
               const isCntKO = nextAttHp === 0;
+              const cntWep = String(defFl.weapon || defF.skill || '反撃').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
               const cntTxt = isCntKO
-                ? `ひらり！${cleanName(defF)}が こうげきを みきって こんしんの カウンター！！ ${defFl.finisher}`
-                : `ひらり！${cleanName(defF)}が こうげきを かわし、すかさず 強烈な カウンターを たたきこんだ！！`;
+                ? `ひらりとかわした！ ${cleanName(defF)}、こんしんのカウンター「${cntWep}」で決着！！`
+                : `ひらりとかわした！ すかさず「${cntWep}」で 即カウンター！！`;
               acts.push({
                 badge: isCntKO ? `⚡ 第${actNum}幕：ぎゃくてんカウンター決着！！` : `🔄 第${actNum}幕：かわして即カウンター！！`,
                 text: cntTxt,
@@ -22970,7 +22971,7 @@
               consecutiveSide = defSide; consecutiveCount = 1;
               continue;
             } else {
-              const dodgeTxt = `ひらり！${cleanName(defF)}が高いかしこさ（${defS.int}）で動きを見切り、攻撃をかわした！！`;
+              const dodgeTxt = `動きを見切った！ ひらりとかわす！！`;
               acts.push({
                 badge: `🧠 第${actNum}幕：見切って回避！！`,
                 text: dodgeTxt,
@@ -23041,9 +23042,10 @@
 
           if (triggeredGuts) {
             const gutsSpec = (isMidSpecial || actNum >= 3);
+            const cleanSkG = String(attF.skill || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
             const gutsTxt = gutsSpec
-              ? `うおおっ！！ ${cleanName(attF)}の 必殺技「${attF.skill || '大技'}」を 受けながらも、${cleanName(defF)}は なんと HP 1 で ふみとどまった！！ ぎゃくてんの オーラが あふれだす！！`
-              : `うおおっ！！ ${cleanName(attF)}の もうこうを うけながらも、${cleanName(defF)}は なんと HP 1 で ふみとどまった！！ ぜんしんから ぎゃくてんの オーラが あふれだす！！`;
+              ? `うおおっ！ 必殺「${cleanSkG}」を なんとHP 1で 耐えた！！ 覚醒だ！！`
+              : `うおおっ！ こんじょうで HP 1 ふみとどまった！！ 逆転のオーラだ！！`;
             acts.push({
               badge: `🔥 第${actNum}幕：きせきの HP 1 こんじょう耐え！！`,
               text: gutsTxt,
@@ -23064,10 +23066,11 @@
             winSide = attSide;
             lastFinishWasCrit = isCrit;
             lastFinishWasType = rawEff > 1;
-            const turfPrefix = attFav ? `${stage.turfLine}` : '';
-            const awakePrefix = isAttAwakened ? 'かくせいパワー ぜんかい！！' : '';
-            const critPrefix = isCrit ? 'きゅうしょに ちょくげき！！' : '';
-            const finText = `${awakePrefix}${turfPrefix}${critPrefix}${attFl.finisher}`;
+            const cleanFinSk = String(attF.skill || attFl.weapon || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
+            const finLead = isAttAwakened
+              ? '大逆転！ 覚醒の'
+              : (isCrit ? 'きゅうしょ直撃！ ' : (attFav ? '地の利を活かした！ ' : '決まったァ！ '));
+            const finText = `${finLead}${cleanName(attF)}の 必殺「${cleanFinSk}」さく裂！！`;
             acts.push({
               badge: isAttAwakened
                 ? `🔥 第${actNum}幕：かくせい ぎゃくてん決着！！`
@@ -23084,10 +23087,19 @@
             break;
           }
 
-          // Non-KO Turn narration
+          // v234: Option A (Name ONLY on Act 1 & KO) + Option 2 (Saikyo-O Zukan short weapon/trait punchlines!)
+          const cleanWep = String(attFl.weapon || attF.skill || '必殺の技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
+          const cleanSk = String(attF.skill || cleanWep).replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
+          const midLines = [
+            `するどい「${cleanWep}」が うなる！！`,
+            `スキをついた「${cleanWep}」が 命中！！`,
+            `力いっぱいの「${cleanWep}」だ！！`
+          ];
           let baseLine = isFollowUp
-            ? `はやい！！ ${cleanName(attF)}が すばやさを いかして れんぞく こうげき！！`
-            : (actNum === 1 ? attFl.act1 : (actNum === 2 ? attFl.counter : `${cleanName(attF)}のするどいアタック！`));
+            ? `はやい！ すばやさで「${cleanWep}」の 割り込み連撃！！`
+            : (actNum === 1
+              ? `${cleanName(attF)}、先制の「${cleanWep}」！！`
+              : midLines[(actNum + (attSide === 'B' ? 1 : 0)) % midLines.length]);
           let extraNote = '';
           let badgeText = isFollowUp
             ? `⚡ 第${actNum}幕：スピード 割り込み連撃！！`
@@ -23097,18 +23109,27 @@
           if (isMidSpecial) {
             actSfx = 'special';
             nonKoDmgLabel = `⚡-${dmg}`;
-            const sk = attF.skill || '必殺技';
-            badgeText = `⚡ 第${actNum}幕：必殺技 ${sk}！！`;
+            badgeText = `⚡ 第${actNum}幕：必殺技 ${cleanSk}！！`;
             if (defS.def >= attS.atk + 6 && dmg <= 28) {
-              baseLine = `${cleanName(attF)}の 必殺技「${sk}」が さく裂！`;
-              extraNote = ` だが かたい！！ ${cleanName(defF)}は 鉄壁のまもりで 耐えきった！！`;
+              baseLine = `必殺「${cleanSk}」さく裂！`;
+              extraNote = ' だが鉄壁のまもりで 耐えた！！';
             } else {
-              baseLine = `${cleanName(attF)}の 必殺技「${sk}」が ちょくげき！！`;
-              extraNote = ` だが ${cleanName(defF)}は まだ たおれない！！`;
+              baseLine = `必殺「${cleanSk}」直撃！！`;
+              extraNote = ' だが まだ倒れない！！';
             }
+          } else if (defS.def >= attS.atk + 6 && dmg <= 24) {
+            badgeText = `🛡️ 第${actNum}幕：鉄壁のまもり！！`;
+            baseLine = `「${cleanWep}」を受け止めた！`;
+            extraNote = ' かたい！ びくともしない！！';
+            actSfx = 'guard';
+          } else if (attS.atk >= defS.def + 12 && dmg >= 55) {
+            badgeText = `💥 第${actNum}幕：圧倒的パワー直撃！！`;
+            baseLine = `すさまじいパワーの「${cleanWep}」！`;
+            extraNote = ' 防御をぶちぬく 一撃！！';
+            actSfx = 'crit';
           } else if (isCrit) {
             badgeText = isFollowUp ? `⚡ 第${actNum}幕：連撃のきゅうしょ直撃！！` : `💥 第${actNum}幕：きゅうしょに 当たった！！`;
-            extraNote = ' きゅうしょに ちょくげき！';
+            extraNote = ' きゅうしょに 直撃！！';
             actSfx = 'crit';
           } else if (rawEff > 1) {
             badgeText = `💥 第${actNum}幕：こうかは ばつぐんだ！`;
@@ -23116,14 +23137,6 @@
           } else if (attFav && actNum >= 3) {
             badgeText = `⛰️ 第${actNum}幕：${stage.name}の地の利！`;
             extraNote = ` ${stage.turfLine}`;
-          } else if (defS.def >= attS.atk + 6 && dmg <= 24) {
-            badgeText = `🛡️ 第${actNum}幕：鉄壁のまもり！！`;
-            extraNote = ` かたい！！ ${cleanName(defF)}の 鉄壁の防御が ダメージをガッチリ おさえた！`;
-            actSfx = 'guard';
-          } else if (attS.atk >= defS.def + 12 && dmg >= 55) {
-            badgeText = `💥 第${actNum}幕：圧倒的パワー直撃！！`;
-            extraNote = ' すごい攻撃力だ！ 防御をぶちぬく 強烈な一撃！！';
-            actSfx = 'crit';
           }
           acts.push({
             badge: badgeText,
