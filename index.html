@@ -4385,6 +4385,9 @@
               <button id="btn-test-day30-leo" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 ⚡ カザフスタン・レオ戦だけ即テスト（風・ゾウ・トラ vs 炎竜）
               </button>
+              <button id="btn-test-day48-leo" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white text-xs font-black shadow-sm active:scale-95 transition">
+                👑 Day 48 アジア決勝 3対3 レオ戦即テスト（風・ゾウ・トラ vs 炎竜組）
+              </button>
               <button id="btn-preview-tomorrow" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 👀 あしたのレッスンをテストプレイ（記録は増えません）
               </button>
@@ -20621,6 +20624,8 @@
       }
 
       function closeTournamentModal() {
+        if ($('btn-close-tournament')) $('btn-close-tournament').classList.remove('hidden');
+        if ($('btn-arena-cinema-close')) $('btn-arena-cinema-close').classList.remove('hidden');
         stopTournamentTimers();
         if (typeof stopActiveSlingshot === 'function') stopActiveSlingshot();
         if (typeof clearArenaFxCanvas === 'function') clearArenaFxCanvas();
@@ -22658,6 +22663,9 @@
         $('predict-round-pill').textContent = tournState.isAsiaFinale3v3
           ? `👑 3対3 最終決戦 第${(tournState.finaleRound || 0) + 1}戦`
           : (tournState.isPetraSparring ? '🏜️ ペトラ特別戦・Lv.5力試し！' : (tournState.isRivalDuel ? '🔥 ライバル特別戦（1対1）' : `${roundTitle} 第${matchIdx + 1}試合`));
+        const lockPredClose = Boolean(tournState && tournState.isAsiaFinale3v3 && !tournState.isPreviewFinale);
+        if ($('btn-close-tournament')) $('btn-close-tournament').classList.toggle('hidden', lockPredClose);
+        if ($('btn-arena-cinema-close')) $('btn-arena-cinema-close').classList.toggle('hidden', lockPredClose);
         if ($('predict-stage-pill')) $('predict-stage-pill').textContent = `ステージ：${pickedStage.name}`;
         const playerLabel = (appState.childName || 'KEIGO').toUpperCase();
         const leoEv = getSpecialCountryEvent(12);
@@ -24589,7 +24597,13 @@
         const sim = buildThreeActBattle(fa, fb, activeStage, tournState ? (tournState.forceWinnerSide || null) : null);
         tournState.predictedSide = predictedSide;
 
-        $('arena-round-pill').textContent = roundTitle;
+        const arenaRoundLabel = (tournState && tournState.isAsiaFinale3v3)
+          ? `👑 最終決戦 第${(tournState.finaleRound || 0) + 1}戦`
+          : (tournState && tournState.isPetraSparring ? '🏜️ ペトラ特別戦' : (tournState && tournState.isRivalDuel ? '🔥 ライバル特別戦' : roundTitle));
+        $('arena-round-pill').textContent = arenaRoundLabel;
+        const lockFinaleClose = Boolean(tournState && tournState.isAsiaFinale3v3 && !tournState.isPreviewFinale);
+        if ($('btn-close-tournament')) $('btn-close-tournament').classList.toggle('hidden', lockFinaleClose);
+        if ($('btn-arena-cinema-close')) $('btn-arena-cinema-close').classList.toggle('hidden', lockFinaleClose);
         if ($('arena-turn-num')) $('arena-turn-num').textContent = 'ACT 1';
         if ($('arena-stage-pill')) $('arena-stage-pill').textContent = `ステージ：${activeStage.name}`;
         const stageBgEl = $('arena-stage-bg');
@@ -25384,16 +25398,19 @@
 
       let finaleOrderState = null;
 
-      function getAsiaFinaleTeams() {
-        const myKey = appState.starterId || 'fire';
+      function getAsiaFinaleTeams(useKeigoPreview = false) {
+        const myKey = useKeigoPreview ? 'wind' : (appState.starterId || 'fire');
         const leoKey = getLeoStarterKey(myKey);
-        const myTopRaw = BUDDY_STAGES[BUDDY_STAGES.length - 1];
-        const myBuddy = { ...myTopRaw, name: getBuddyDisplayName(myTopRaw, true), isPlayerBuddy: true };
+        const myLine = STARTER_LINES[myKey] || BUDDY_STAGES;
+        const myTopRaw = myLine[myLine.length - 1];
+        const myBuddy = { ...myTopRaw, name: useKeigoPreview ? myTopRaw.name : getBuddyDisplayName(myTopRaw, true), isPlayerBuddy: true };
         const leoTopRaw = STARTER_LINES[leoKey][STARTER_LINES[leoKey].length - 1];
         const leoBuddy = { ...leoTopRaw, isRival: true, rivalOwner: 'ライバル・レオの相棒' };
 
         const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
-        const partyIds = Array.isArray(appState.partyAnimalIds) ? appState.partyAnimalIds.slice(0, 2) : [];
+        const partyIds = useKeigoPreview
+          ? ['enc_elephant', 'enc_tiger']
+          : (Array.isArray(appState.partyAnimalIds) ? appState.partyAnimalIds.slice(0, 2) : []);
         const playerAnimals = partyIds
           .map((id) => asiaWorldDex.find((w) => w.id === id))
           .filter(Boolean);
@@ -25532,7 +25549,7 @@
 
       function openLeoThreeOnThreeOrderModal(isPreviewFinale = false, isEuropeFinale = false, euBattleStep = 92) {
         const isSpainPre = Boolean(isEuropeFinale && euBattleStep === 60);
-        const teamData = isEuropeFinale ? getEuropeFinaleTeams(euBattleStep) : getAsiaFinaleTeams();
+        const teamData = isEuropeFinale ? getEuropeFinaleTeams(euBattleStep) : getAsiaFinaleTeams(Boolean(isPreviewFinale));
         finaleOrderState = {
           playerTeam: teamData.playerTeam,
           leoTeam: teamData.leoTeam,
@@ -25768,7 +25785,7 @@
         $('btn-close-asia-finale-end').addEventListener('click', () => {
           playSfx('tap');
           $('modal-asia-finale-end').classList.add('hidden');
-          if (isAsiaCleared() && !appState.europeStorySeen) {
+          if (!(finaleOrderState && finaleOrderState.isPreviewFinale) && isAsiaCleared() && !appState.europeStorySeen) {
             openEuropeUnlockStory();
           }
         });
@@ -26148,6 +26165,13 @@
           playSfx('tap');
           if ($('modal-settings')) $('modal-settings').classList.add('hidden');
           openDay30PartyPicker(true);
+        });
+      }
+      if ($('btn-test-day48-leo')) {
+        $('btn-test-day48-leo').addEventListener('click', () => {
+          playSfx('tap');
+          if ($('modal-settings')) $('modal-settings').classList.add('hidden');
+          openLeoThreeOnThreeOrderModal(true, false);
         });
       }
       if ($('btn-test-tournament')) {
