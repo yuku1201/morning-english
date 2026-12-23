@@ -22845,12 +22845,13 @@
 
         const cleanName = (f) => String(f.name || '').replace(/（.*）/, '');
         // v228: True ATK vs DEF damage curve (high DEF genuinely walls to 10-20 dmg; high ATK smashes for 60-85+ dmg!)
-        const calcStatDrivenDmg = (attStat, defStat, tM, sM, actN, isCr, isAwk, isFol, scale = 1.0) => {
+        const calcStatDrivenDmg = (attStat, defStat, tM, sM, actN, isCr, isAwk, isFol, scale = 1.0, isSpecMove = false) => {
           const atkVal = attStat.atk || 70;
           const defVal = defStat.def || 70;
           const baseAtk = 18 + Math.max(0, atkVal - 54) * 0.92;
           let delta = atkVal - defVal;
           if (isCr && delta < 0) delta = delta * 0.35;
+          else if (isSpecMove && delta < 0) delta = delta * 0.45;
           const armorMult = delta >= 0
             ? Math.min(1.62, 1.0 + delta * 0.025)
             : Math.max(0.28, 1.0 + delta * 0.038);
@@ -22998,8 +22999,8 @@
             else specialUsedB = true;
           }
           const critRate = isAttAwakened ? 0.28 : 0.15;
-          const isCrit = actNum >= 2 && Math.random() < critRate;
-          let dmg = calcStatDrivenDmg(attS, defS, tMult, sMult, actNum, isCrit, isAttAwakened, isFollowUp, isMidSpecial ? 1.15 : 1.0);
+          const isCrit = !isMidSpecial && actNum >= 2 && Math.random() < critRate;
+          let dmg = calcStatDrivenDmg(attS, defS, tMult, sMult, actNum, isCrit, isAttAwakened, isFollowUp, isMidSpecial ? 1.55 : 1.0, isMidSpecial);
 
           const isDefPoisoned = defSide === 'A' ? poisonA : poisonB;
           if (isDefPoisoned) dmg += Math.round(defMaxHp * 0.06);
@@ -23110,7 +23111,7 @@
             actSfx = 'special';
             nonKoDmgLabel = `⚡-${dmg}`;
             badgeText = `⚡ 第${actNum}幕：必殺技 ${cleanSk}！！`;
-            if (defS.def >= attS.atk + 6 && dmg <= 28) {
+            if (defS.def >= attS.atk + 6 && dmg <= 42) {
               baseLine = `必殺「${cleanSk}」さく裂！`;
               extraNote = ' だが鉄壁のまもりで 耐えた！！';
             } else {
