@@ -534,25 +534,109 @@
       text-shadow: -3px -3px 0 #7f1d1d, 3px -3px 0 #7f1d1d, -3px 3px 0 #7f1d1d, 3px 3px 0 #7f1d1d, 0 6px 14px rgba(0,0,0,0.95);
       transform: skewX(-8deg);
     }
-    /* v230: Full-Bleed TV-Anime Eye-Close-Up Special Cut-In */
+    /* v230+v241: Full-Bleed TV-Anime Special Cut-In (Cinema Letterbox + Flash + Gloss Sweep + Portrait Push-Zoom + Title Slam) */
     #arena-cutin-veil {
       position: absolute;
       inset: 0;
       z-index: 38;
       pointer-events: none;
-      background: radial-gradient(circle at center, rgba(6, 10, 24, 0.46) 0%, rgba(2, 6, 20, 0.82) 100%);
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgba(6, 10, 24, 0.48) 0%, rgba(2, 6, 20, 0.86) 100%);
       opacity: 0;
       transition: opacity 0.14s ease-out;
     }
+    #arena-cutin-veil::before,
+    #arena-cutin-veil::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 11.5%;
+      background: #020617;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 2;
+    }
+    #arena-cutin-veil::before {
+      top: 0;
+      border-bottom: 1.5px solid rgba(254, 240, 138, 0.35);
+      transform: translateY(-105%);
+    }
+    #arena-cutin-veil::after {
+      bottom: 0;
+      border-top: 1.5px solid rgba(254, 240, 138, 0.35);
+      transform: translateY(105%);
+    }
     #arena-cutin-veil.is-active { opacity: 1; }
+    #arena-cutin-veil.is-active::before,
+    #arena-cutin-veil.is-active::after { transform: translateY(0); }
     .arena-cutin-pro {
       position: relative;
-      height: 128px;
+      height: 142px;
       overflow: hidden;
-      border-top: 3px solid var(--cutin-border, #fef08a);
-      border-bottom: 3px solid var(--cutin-border, #fef08a);
-      box-shadow: 0 0 38px var(--cutin-glow, rgba(250, 204, 21, 0.95)), 0 14px 34px rgba(0,0,0,0.9);
+      border-top: 3.5px solid var(--cutin-border, #fef08a);
+      border-bottom: 3.5px solid var(--cutin-border, #fef08a);
+      box-shadow: 0 0 44px var(--cutin-glow, rgba(250, 204, 21, 0.95)), 0 16px 36px rgba(0,0,0,0.92);
       background: var(--cutin-bg, linear-gradient(105deg, #1e1b4b 0%, #991b1b 55%, #f59e0b 100%));
+    }
+    .cutin-gloss-sweep {
+      position: absolute;
+      inset: -10% -30%;
+      z-index: 15;
+      pointer-events: none;
+      background: linear-gradient(112deg, transparent 34%, rgba(255,255,255,0.28) 45%, rgba(255,255,255,0.88) 50%, rgba(254,249,195,0.45) 54%, transparent 64%);
+      opacity: 0;
+      transform: translateX(-110%);
+    }
+    .anim-cutin-a .cutin-gloss-sweep,
+    .anim-cutin-b .cutin-gloss-sweep {
+      animation: cutin-gloss-flash 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.14s forwards;
+    }
+    @keyframes cutin-gloss-flash {
+      0%   { transform: translateX(-115%); opacity: 0; }
+      15%  { opacity: 0.95; }
+      85%  { opacity: 0.75; }
+      100% { transform: translateX(120%); opacity: 0; }
+    }
+    .cutin-portrait-zoom {
+      position: absolute;
+      inset: 0;
+      will-change: transform;
+    }
+    .anim-cutin-a .cutin-portrait-zoom,
+    .anim-cutin-b .cutin-portrait-zoom {
+      animation: cutin-portrait-push 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes cutin-portrait-push {
+      0%   { transform: scale(0.98); filter: brightness(1.7); }
+      14%  { transform: scale(1.04); filter: brightness(1.1); }
+      86%  { transform: scale(1.17); filter: brightness(1.04); }
+      100% { transform: scale(1.24); filter: brightness(1.0); }
+    }
+    .anim-cutin-a #arena-cutin-badge,
+    .anim-cutin-b #arena-cutin-badge {
+      opacity: 0;
+      animation: cutin-badge-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+    }
+    @keyframes cutin-badge-pop {
+      0%   { opacity: 0; transform: translateY(-8px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    #arena-cutin-title {
+      -webkit-text-stroke: 0.7px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.92), 0 0 18px var(--cutin-glow, rgba(250, 204, 21, 0.9));
+      display: inline-block;
+      will-change: transform, opacity;
+    }
+    .anim-cutin-a #arena-cutin-title,
+    .anim-cutin-b #arena-cutin-title {
+      opacity: 0;
+      animation: cutin-title-slam 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+    }
+    @keyframes cutin-title-slam {
+      0%   { opacity: 0; transform: scale(2.05) translateY(-4px); filter: brightness(2.2); }
+      58%  { opacity: 1; transform: scale(0.93) translateY(1px); filter: brightness(1.25); }
+      80%  { opacity: 1; transform: scale(1.04) translateY(0); filter: brightness(1.05); }
+      100% { opacity: 1; transform: scale(1) translateY(0); filter: brightness(1); }
     }
     .arena-cutin-pro.cutin-side-a { transform: skewY(-3deg); }
     .arena-cutin-pro.cutin-side-b { transform: skewY(3deg); }
@@ -619,21 +703,126 @@
     .cutin-side-a .cutin-text-wrap { text-align: right; padding-left: 42%; }
     .cutin-side-b .cutin-text-wrap { text-align: left; padding-right: 42%; }
     @keyframes cutin-slide-a {
-      0%   { transform: translateX(-106%) skewY(-3deg); opacity: 0; }
-      9%   { transform: translateX(1.5%) skewY(-3deg); opacity: 1; }
-      14%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
-      87%  { transform: translateX(0%) skewY(-3deg); opacity: 1; }
-      100% { transform: translateX(106%) skewY(-3deg); opacity: 0; }
+      0%   { transform: translateX(-106%) skewY(-3deg); opacity: 0; filter: brightness(2.0); }
+      9%   { transform: translateX(1.8%) skewY(-3deg); opacity: 1; filter: brightness(1.25); }
+      15%  { transform: translateX(0%) skewY(-3deg); opacity: 1; filter: brightness(1); }
+      87%  { transform: translateX(0%) skewY(-3deg); opacity: 1; filter: brightness(1); }
+      100% { transform: translateX(106%) skewY(-3deg); opacity: 0; filter: brightness(1.2); }
     }
     @keyframes cutin-slide-b {
-      0%   { transform: translateX(106%) skewY(3deg); opacity: 0; }
-      9%   { transform: translateX(-1.5%) skewY(3deg); opacity: 1; }
-      14%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
-      87%  { transform: translateX(0%) skewY(3deg); opacity: 1; }
-      100% { transform: translateX(-106%) skewY(3deg); opacity: 0; }
+      0%   { transform: translateX(106%) skewY(3deg); opacity: 0; filter: brightness(2.0); }
+      9%   { transform: translateX(-1.8%) skewY(3deg); opacity: 1; filter: brightness(1.25); }
+      15%  { transform: translateX(0%) skewY(3deg); opacity: 1; filter: brightness(1); }
+      87%  { transform: translateX(0%) skewY(3deg); opacity: 1; filter: brightness(1); }
+      100% { transform: translateX(-106%) skewY(3deg); opacity: 0; filter: brightness(1.2); }
     }
-    .anim-cutin-a { animation: cutin-slide-a 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-    .anim-cutin-b { animation: cutin-slide-b 1.75s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-cutin-a { animation: cutin-slide-a 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .anim-cutin-b { animation: cutin-slide-b 1.85s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    /* v242: Full-Screen 0.72s Manga Impact Koma Insert (Special / Critical / Counter / KO) */
+    #arena-impact-koma {
+      position: absolute;
+      inset: 0;
+      z-index: 39;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--koma-bg, radial-gradient(circle at 50% 48%, #f97316 0%, #7f1d1d 54%, #020617 100%));
+    }
+    .koma-frame-border {
+      position: absolute;
+      inset: 8px;
+      border: 4px solid var(--koma-accent, #fef08a);
+      box-shadow: inset 0 0 42px rgba(0, 0, 0, 0.75), 0 0 28px var(--koma-glow, rgba(250, 204, 21, 0.85));
+      z-index: 12;
+      pointer-events: none;
+    }
+    .koma-radial-lines {
+      position: absolute;
+      inset: -35%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.24) 0deg 2.2deg,
+        transparent 2.2deg 9.5deg,
+        rgba(255, 255, 255, 0.1) 9.5deg 11deg,
+        transparent 11deg 18deg
+      );
+      opacity: 0.75;
+      animation: koma-spin 0.75s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes koma-spin {
+      0%   { transform: rotate(0deg) scale(1.02); }
+      100% { transform: rotate(18deg) scale(1.12); }
+    }
+    .koma-sprite-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+    .koma-side-b .koma-sprite-flip { transform: scaleX(-1); }
+    .koma-sprite-flip {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #arena-koma-img {
+      width: 88%;
+      height: 88%;
+      max-width: 440px;
+      max-height: 440px;
+      object-fit: contain;
+      filter: contrast(1.18) saturate(1.28) drop-shadow(0 0 26px var(--koma-glow, rgba(250, 204, 21, 0.95))) drop-shadow(0 14px 24px rgba(0,0,0,0.9));
+      will-change: transform;
+    }
+    .koma-slash-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 9;
+      pointer-events: none;
+      filter: drop-shadow(0 0 14px var(--koma-glow, rgba(250, 204, 21, 0.95)));
+    }
+    .koma-stamp {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%) skewX(-10deg);
+      z-index: 14;
+      padding: 4px 18px;
+      background: linear-gradient(90deg, rgba(2,6,23,0.92), var(--koma-stamp-bg, rgba(185,28,28,0.95)), rgba(2,6,23,0.92));
+      border-top: 2.5px solid var(--koma-accent, #fef08a);
+      border-bottom: 2.5px solid var(--koma-accent, #fef08a);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 22px;
+      letter-spacing: 0.1em;
+      white-space: nowrap;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.95), 0 0 18px var(--koma-glow, rgba(250, 204, 21, 0.95));
+      box-shadow: 0 8px 26px rgba(0,0,0,0.85);
+    }
+    @keyframes koma-slam-in {
+      0%   { opacity: 0; transform: scale(1.22); filter: grayscale(1) contrast(3.2) brightness(1.7); }
+      10%  { opacity: 1; transform: scale(1.04) rotate(-1.2deg); filter: grayscale(1) contrast(2.8) brightness(1.45); }
+      18%  { opacity: 1; transform: scale(1.0) rotate(0.6deg); filter: grayscale(0) contrast(1.12) brightness(1.12); }
+      78%  { opacity: 1; transform: scale(1.05) rotate(0deg); filter: grayscale(0) contrast(1.05) brightness(1.0); }
+      100% { opacity: 0; transform: scale(1.16); filter: brightness(1.3); }
+    }
+    .anim-koma-play {
+      animation: koma-slam-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes koma-img-lunge {
+      0%   { transform: scale(1.08) translateX(-18px); }
+      20%  { transform: scale(1.34) translateX(8px); }
+      100% { transform: scale(1.48) translateX(22px); }
+    }
+    .anim-koma-play #arena-koma-img {
+      animation: koma-img-lunge 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
     /* v159: Saikyo-O Double-Page Climax Clash Illustration Overlay */
     @keyframes clash-art-slam {
       0% { transform: scale(1.28); opacity: 0; filter: brightness(2.0) contrast(1.4); }
@@ -5535,9 +5724,12 @@
         <div id="arena-cutin" class="hidden pointer-events-none absolute inset-x-0 top-[44%] -translate-y-1/2 z-40">
           <div id="arena-cutin-inner" class="arena-cutin-pro cutin-side-a flex items-center">
             <div class="cutin-speedlines"></div>
+            <div class="cutin-gloss-sweep"></div>
             <div class="cutin-portrait-box">
-              <div id="arena-cutin-flip" class="cutin-flip-wrap">
-                <img id="arena-cutin-img" src="" alt="" />
+              <div class="cutin-portrait-zoom">
+                <div id="arena-cutin-flip" class="cutin-flip-wrap">
+                  <img id="arena-cutin-img" src="" alt="" />
+                </div>
               </div>
             </div>
             <div class="cutin-text-wrap">
@@ -5545,6 +5737,18 @@
               <p id="arena-cutin-title" class="text-xl sm:text-2xl font-black text-white leading-tight tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.98)]">必殺技さく裂！！</p>
             </div>
           </div>
+        </div>
+        <!-- v242: 0.72s Full-Screen Manga Impact Koma Overlay (Special / Critical / Counter / KO) -->
+        <div id="arena-impact-koma" class="hidden">
+          <div class="koma-radial-lines"></div>
+          <div class="koma-sprite-wrap">
+            <div class="koma-sprite-flip">
+              <img id="arena-koma-img" src="" alt="" />
+            </div>
+          </div>
+          <svg id="arena-koma-slash" class="koma-slash-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"></svg>
+          <div id="arena-koma-stamp" class="koma-stamp">💥 必殺炸裂！！</div>
+          <div class="koma-frame-border"></div>
         </div>
         <!-- v164: Interactive Monst-Style Pull-and-Release Special Slingshot Overlay -->
         <div id="arena-slingshot-overlay" class="hidden">
@@ -20645,6 +20849,7 @@
         if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
         if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
         if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
+        if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play'); }
         if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
         if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
         if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
@@ -23369,6 +23574,7 @@
         let baseXSpan = 2.15, baseCamZ = 9.2, baseCamY = 2.65, baseLookY = 1.65;
         let camTargetX = 0, camTargetY = 2.65, camTargetZ = 9.2;
         let camLookX = 0, camLookY = 1.65, camLookZ = 0;
+        let camRoll = 0, camTargetRoll = 0, camReturnT = 0;
         let introT = 0, clockT = 0;
         let currentStageId = 'plain';
 
@@ -23955,6 +24161,7 @@
           clockT = 0;
           camTargetX = 0; camTargetY = baseCamY; camTargetZ = baseCamZ;
           camLookX = 0; camLookY = baseLookY; camLookZ = 0;
+          camRoll = 0; camTargetRoll = 0; camReturnT = 0;
           camera.position.set(0, baseCamY + 0.8, baseCamZ * 1.08);
           camera.lookAt(0, baseLookY, 0);
           if (typeof preloadBattleMp3Sfx === 'function') preloadBattleMp3Sfx();
@@ -24006,9 +24213,15 @@
           const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning'].includes(style);
           att.state = 'windup';
           att.stateT = 0;
-          att.stateDur = isSpec ? 1.58 : 0.46;
+          att.stateDur = isSpec ? 1.65 : 0.46;
           att.auraMat.color.setHex(pal.mid);
           att.auraMat.opacity = isSpec ? 0.92 : 0.62;
+          camReturnT = 0;
+          camTargetX = att.baseX * 0.24;
+          camTargetY = baseCamY * 0.96;
+          camTargetZ = baseCamZ * (isSpec ? 0.84 : 0.90);
+          camLookX = att.baseX * 0.18;
+          camTargetRoll = (side === 'A' ? -0.042 : 0.042);
           if (isSpec) {
             veilT = Math.max(veilT, 0.95);
             if (typeof playFighterRoarSfx === 'function') playFighterRoarSfx(att.raw, 'charge');
@@ -24224,9 +24437,12 @@
 
           spawnGlowBurst(att.x, 0.22, 0.1, { core: 0xffffff, mid: 0xfde68a, outer: pal.mid }, 10, 2.8, 0.32, false);
           camTargetX = def.baseX * 0.14;
-          camTargetY = baseCamY * 0.92;
-          camTargetZ = baseCamZ * (isSpec ? 0.86 : 0.94);
-          camLookX = def.baseX * 0.18;
+          camReturnT = 0;
+          camTargetX = def.baseX * 0.26;
+          camTargetY = baseCamY * 0.88;
+          camTargetZ = baseCamZ * (isSpec ? 0.76 : 0.84);
+          camLookX = def.baseX * 0.24;
+          camTargetRoll = (side === 'A' ? 0.052 : -0.052);
         }
 
         function hit(dmgSide, style, isSpec, isKo) {
@@ -24237,11 +24453,15 @@
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const defY = 1.48 + def.hoverY;
 
-          // Extended cinematic hitstop + flash + contrast veil on specials & KO finishers!
-          hitstopT = isKo ? 0.22 : (isSpec ? 0.13 : 0.08);
-          camShakeT = isKo ? 0.68 : (isSpec ? 0.42 : 0.24);
-          camShakeAmt = isKo ? 0.46 : (isSpec ? 0.26 : 0.14);
-          def.flashT = isKo ? 0.42 : (isSpec ? 0.24 : 0.16);
+          // v242: Heavier hitstop + punch-in flash on every hit so attacks feel weighty & dramatic!
+          hitstopT = isKo ? 0.24 : (isSpec ? 0.16 : 0.115);
+          camShakeT = isKo ? 0.72 : (isSpec ? 0.48 : 0.30);
+          camShakeAmt = isKo ? 0.52 : (isSpec ? 0.32 : 0.19);
+          def.flashT = isKo ? 0.42 : (isSpec ? 0.26 : 0.18);
+          if (!isKo && !isSpec) {
+            flashOverlayT = Math.max(flashOverlayT, 0.075);
+            spawnShockwave(def.x, defY, 0.52, pal.core, 0.28, 2.5, 0.26);
+          }
           if (typeof tryPlayBattleMp3 === 'function') {
             if (isKo || isSpec) {
               tryPlayBattleMp3('special_hit', isKo ? 0.98 : 0.92);
@@ -24295,11 +24515,14 @@
             def.state = 'hit';
             def.stateT = 0;
             def.stateDur = 0.46;
-            camTargetX = 0;
-            camTargetY = baseCamY;
-            camTargetZ = baseCamZ;
-            camLookX = 0;
-            camLookY = baseLookY;
+            // v242: Punch camera IN on defender at impact, then smoothly pull back after recoil!
+            camTargetX = def.baseX * 0.34;
+            camTargetY = baseCamY * 0.87;
+            camTargetZ = baseCamZ * (isSpec ? 0.74 : 0.82);
+            camLookX = def.baseX * 0.28;
+            camLookY = defY * 0.96;
+            camTargetRoll = (dmgSide === 'A' ? -0.068 : 0.068);
+            camReturnT = isSpec ? 0.54 : 0.36;
             if (att) att.auraMat.opacity = 0;
           }
         }
@@ -24621,13 +24844,22 @@
             shX = (Math.random() - 0.5) * k;
             shY = (Math.random() - 0.5) * k;
           }
-          const lerpK = Math.min(1, rawDt * 6.8);
+          if (camReturnT > 0) {
+            camReturnT = Math.max(0, camReturnT - rawDt);
+            if (camReturnT === 0) {
+              camTargetX = 0; camTargetY = baseCamY; camTargetZ = baseCamZ;
+              camLookX = 0; camLookY = baseLookY; camTargetRoll = 0;
+            }
+          }
+          const lerpK = Math.min(1, rawDt * 9.5);
           camera.position.x += (camTargetX + driftX - camera.position.x) * lerpK;
           camera.position.y += (camTargetY - camera.position.y) * lerpK;
           camera.position.z += (camTargetZ - camera.position.z) * lerpK;
+          camRoll += (camTargetRoll - camRoll) * lerpK;
           camera.position.x += shX;
           camera.position.y += shY;
           camera.lookAt(camLookX, camLookY, camLookZ);
+          camera.rotation.z += camRoll;
 
           renderer.render(scene, camera);
         }
@@ -24783,6 +25015,7 @@
           if (!tournState) return;
           if (typeof Arena3D !== 'undefined') Arena3D.stop(true);
           if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
+          if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play'); }
           if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
           if ($('arena-flash')) $('arena-flash').classList.add('hidden');
           if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
@@ -24907,6 +25140,50 @@
             const _relTxt = `${st.badge || ''} ${st.text || ''}`;
             const _relCrit = /きゅうしょ|会心|クリティカル|ばつぐん/.test(_relTxt);
             const _relCounter = /カウンター|反撃/.test(_relTxt);
+            // v242: 0.72s Full-Screen Manga Impact Koma Insert on Special / Critical / Counter / KO!
+            if ((isSpec || isKoStep || _relCrit || _relCounter || st.isCounter) && attFighter && st.sfx !== 'comical_out') {
+              const komaEl = $('arena-impact-koma');
+              const komaImg = $('arena-koma-img');
+              const komaSlash = $('arena-koma-slash');
+              const komaStamp = $('arena-koma-stamp');
+              if (komaEl && komaImg) {
+                const KOMA_THEMES = {
+                  fire:      { bg: 'radial-gradient(circle at 50% 45%, #fb923c 0%, #991b1b 52%, #09040a 100%)', accent: '#fef08a', glow: 'rgba(251, 146, 60, 0.95)', stampBg: 'rgba(185, 28, 28, 0.95)' },
+                  wind:      { bg: 'radial-gradient(circle at 50% 45%, #34d399 0%, #065f46 52%, #021210 100%)', accent: '#a7f3d0', glow: 'rgba(52, 211, 153, 0.95)', stampBg: 'rgba(4, 120, 87, 0.95)' },
+                  water:     { bg: 'radial-gradient(circle at 50% 45%, #38bdf8 0%, #075985 52%, #020b1a 100%)', accent: '#bae6fd', glow: 'rgba(56, 189, 248, 0.95)', stampBg: 'rgba(3, 105, 161, 0.95)' },
+                  ice:       { bg: 'radial-gradient(circle at 50% 45%, #67e8f9 0%, #0369a1 52%, #040d1f 100%)', accent: '#e0f2fe', glow: 'rgba(103, 232, 249, 0.95)', stampBg: 'rgba(2, 132, 199, 0.95)' },
+                  earth:     { bg: 'radial-gradient(circle at 50% 45%, #facc15 0%, #92400e 52%, #140c04 100%)', accent: '#fef08a', glow: 'rgba(250, 204, 21, 0.95)', stampBg: 'rgba(146, 64, 14, 0.95)' },
+                  poison:    { bg: 'radial-gradient(circle at 50% 45%, #a3e635 0%, #581c87 54%, #0d0418 100%)', accent: '#d9f99d', glow: 'rgba(163, 230, 53, 0.95)', stampBg: 'rgba(107, 33, 168, 0.95)' },
+                  claw:      { bg: 'radial-gradient(circle at 50% 45%, #fbbf24 0%, #9a3412 52%, #0d0604 100%)', accent: '#fef08a', glow: 'rgba(251, 191, 36, 0.95)', stampBg: 'rgba(154, 52, 18, 0.95)' },
+                  lightning: { bg: 'radial-gradient(circle at 50% 45%, #fde047 0%, #1d4ed8 54%, #04081a 100%)', accent: '#fef08a', glow: 'rgba(250, 204, 21, 0.95)', stampBg: 'rgba(30, 64, 175, 0.95)' }
+                };
+                const kth = KOMA_THEMES[elemStyle] || KOMA_THEMES.claw;
+                komaEl.style.setProperty('--koma-bg', kth.bg);
+                komaEl.style.setProperty('--koma-accent', kth.accent);
+                komaEl.style.setProperty('--koma-glow', kth.glow);
+                komaEl.style.setProperty('--koma-stamp-bg', kth.stampBg);
+                const spInfoK = (typeof getBattle3DSpriteInfo === 'function') ? getBattle3DSpriteInfo(attFighter) : null;
+                komaImg.src = (spInfoK && (spInfoK.atkUrl || spInfoK.url)) ? (spInfoK.atkUrl || spInfoK.url) : (attFighter.winImg || attFighter.img);
+                komaEl.classList.toggle('koma-side-b', st.attacker === 'B');
+                if (komaSlash) {
+                  komaSlash.innerHTML = (elemStyle === 'claw' || elemStyle === 'poison' || elemStyle === 'wind')
+                    ? `<path d="M 35 65 Q 200 185 365 325" stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.92"/><path d="M 85 35 Q 230 155 385 275" stroke="${kth.accent}" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.88"/><path d="M 15 115 Q 165 225 320 365" stroke="${kth.accent}" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85"/>`
+                    : `<polygon points="200,18 228,150 375,110 258,205 385,300 232,254 200,385 168,254 15,300 142,205 25,110 172,150" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.85"/><circle cx="200" cy="200" r="125" fill="none" stroke="${kth.accent}" stroke-width="5" stroke-dasharray="28 14" opacity="0.85"/>`;
+                }
+                if (komaStamp) {
+                  komaStamp.textContent = isKoStep
+                    ? '👑 決着の一撃！！'
+                    : (isSpec ? `💥 ${attFighter.skill || '必殺技'}！！` : (st.isCounter || _relCounter ? '🔥 カウンター炸裂！！' : '⚡ 会心の一撃！！'));
+                }
+                komaEl.classList.remove('hidden', 'anim-koma-play');
+                void komaEl.offsetWidth;
+                komaEl.classList.add('anim-koma-play');
+                scheduleTournTimer(() => {
+                  komaEl.classList.add('hidden');
+                  komaEl.classList.remove('anim-koma-play');
+                }, 730);
+              }
+            }
             if ($('arena-crit-a')) $('arena-crit-a').classList.add('hidden');
             if ($('arena-crit-b')) $('arena-crit-b').classList.add('hidden');
             if (st.dmgSide === 'BOTH') {
@@ -25078,7 +25355,7 @@
               ? (isSpec ? 'state-windup-special-r' : 'state-windup-r')
               : (isSpec ? 'state-windup-special-l' : 'state-windup-l');
             const impactCls = st.attacker === 'A' ? 'state-impact-r' : 'state-impact-l';
-            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 1550 : 420);
+            const windupMs = instantFromSlingshot ? 0 : (isSpec ? 1620 : 420);
             const hitstopMs = (isSpec || isKoStep) ? 195 : 95;
 
             // 1) 0ms: Camera Spotlight Zoom on Attacker + Wind-Up Charge + TV Skill Telop + Pre-Impact Special Cut-In!
@@ -25192,13 +25469,18 @@
                 void cutinVeilEl.offsetWidth;
                 cutinVeilEl.classList.add('is-active');
               }
+              if (flashEl) {
+                flashEl.className = 'pointer-events-none absolute inset-0 bg-yellow-100/75 z-40';
+                flashEl.classList.remove('hidden');
+                scheduleTournTimer(() => flashEl.classList.add('hidden'), 130);
+              }
               cutinEl.classList.remove('hidden');
               void cutinInner.offsetWidth;
               cutinInner.classList.add(side === 'B' ? 'anim-cutin-b' : 'anim-cutin-a');
               scheduleTournTimer(() => {
                 cutinEl.classList.add('hidden');
                 if (cutinVeilEl) { cutinVeilEl.classList.remove('is-active'); cutinVeilEl.classList.add('hidden'); }
-              }, 1760);
+              }, 1860);
             }
 
             // 2) Explosive Lunge + Kinetic Dash Lines + Flying Elemental Projectile!
@@ -25242,6 +25524,7 @@
             if (flashEl) flashEl.classList.add('hidden');
             if (cutinEl) cutinEl.classList.add('hidden');
             if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
+            if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play'); }
             if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
             const nextDelayMs = isManualSkip ? 140 : (isKoStep ? 350 : 750);
             tournBattleTimerId = setTimeout(runAct, nextDelayMs);
