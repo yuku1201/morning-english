@@ -22691,6 +22691,12 @@
         let poisonB = false;
         const acts = [];
         let happeningUsed = false;
+        let clashUsed = false;
+        let gutsUsed = false;
+        let awakenedA = false;
+        let awakenedB = false;
+        let consecutiveSide = null;
+        let consecutiveCount = 0;
         let turnSide = firstSide;
         let winSide = null;
         let lastFinishWasCrit = false;
@@ -22698,15 +22704,14 @@
 
         const cleanName = (f) => String(f.name || '').replace(/（.*）/, '');
 
-        // Real turn-by-turn loop (naturally finishes in 4-6 acts; hard cap 7 acts)
-        for (let actNum = 1; actNum <= 7; actNum++) {
-          // Optional single mid-match Stage Happening (Act 3 or 4, 28% chance)
-          if (!happeningUsed && (actNum === 3 || actNum === 4) && Math.random() < 0.28) {
+        // v224: Unpredictable Non-Alternating Battle Loop (Double Strike / Dodge-Counter / Cross-Clash / HP1 Guts!)
+        for (let actNum = 1; actNum <= 8; actNum++) {
+          // Optional single mid-match Stage Happening (Act 3 or 4, 24% chance)
+          if (!happeningUsed && (actNum === 3 || actNum === 4) && Math.random() < 0.24) {
             happeningUsed = true;
             const stageHaps = BATTLE_HAPPENINGS.filter((h) => !h.stages || h.stages.includes(stage.id));
             const hapPool = stageHaps.length ? stageHaps : BATTLE_HAPPENINGS;
             const hap = hapPool[Math.floor(Math.random() * hapPool.length)];
-            // Target slightly favors whoever has more HP so happenings create exciting tension instead of unfair KOs
             let hapTarget = hpA >= hpB ? (Math.random() < 0.65 ? 'A' : 'B') : (Math.random() < 0.65 ? 'B' : 'A');
             if (forceWinnerSide && hapTarget === forceWinnerSide) hapTarget = (forceWinnerSide === 'A' ? 'B' : 'A');
             const hapTargetF = hapTarget === 'A' ? fa : fb;
@@ -22727,6 +22732,32 @@
             continue;
           }
 
+          // v224: Simultaneous Cross-Clash (相打ち！ Act 2-5, ~18% chance when both have safe HP)
+          if (!clashUsed && actNum >= 2 && actNum <= 5 && hpA > maxHpA * 0.28 && hpB > maxHpB * 0.28 && Math.random() < 0.18) {
+            clashUsed = true;
+            const ratioA = Math.max(0.75, Math.min(1.35, ((sa.atk || 70) * 1.04) / ((sb.def || 70) * 0.94 + 14)));
+            const ratioB = Math.max(0.75, Math.min(1.35, ((sb.atk || 70) * 1.04) / ((sa.def || 70) * 0.94 + 14)));
+            const dmgToB = Math.max(12, Math.min(hpB - 8, Math.round(maxHpB * 0.23 * ratioA * typeMult(effAB) * stageMultA * (0.9 + Math.random() * 0.2))));
+            const dmgToA = Math.max(12, Math.min(hpA - 8, Math.round(maxHpA * 0.23 * ratioB * typeMult(effBA) * stageMultB * (0.9 + Math.random() * 0.2))));
+            hpA = Math.max(5, hpA - dmgToA);
+            hpB = Math.max(5, hpB - dmgToB);
+            const clashTxt = `ドゴォォン！！ ${cleanName(fa)}と${cleanName(fb)}の こうげきが どうじに しょうとつ！ はげしい 相打ちだ！！`;
+            acts.push({
+              badge: `💥 第${actNum}幕：どうじ しょうとつ（相打ち）！！`,
+              text: clashTxt,
+              speech: clashTxt,
+              hpA, hpB, maxHpA, maxHpB,
+              poisonA, poisonB,
+              attacker: 'BOTH', dmgSide: 'BOTH',
+              dmgValA: `-${dmgToA}`, dmgValB: `-${dmgToB}`, dmgVal: `-${dmgToA}/-${dmgToB}`,
+              sfx: 'crit', highlight: true, isClash: true
+            });
+            // After a clash, faster fighter (with randomness) seizes next initiative!
+            turnSide = ((sa.spd + Math.random() * 20) >= (sb.spd + Math.random() * 20)) ? 'A' : 'B';
+            consecutiveSide = null; consecutiveCount = 0;
+            continue;
+          }
+
           const attSide = turnSide;
           const defSide = attSide === 'A' ? 'B' : 'A';
           const attF = attSide === 'A' ? fa : fb;
@@ -22734,45 +22765,86 @@
           const attS = attSide === 'A' ? sa : sb;
           const defS = defSide === 'A' ? sa : sb;
           const attFl = attSide === 'A' ? flA : flB;
+          const defFl = defSide === 'A' ? flA : flB;
+          const attMaxHp = attSide === 'A' ? maxHpA : maxHpB;
           const defMaxHp = defSide === 'A' ? maxHpA : maxHpB;
           const attFav = attSide === 'A' ? favA : favB;
           const rawEff = attSide === 'A' ? effAB : effBA;
           const tMult = typeMult(rawEff);
           const sMult = attSide === 'A' ? stageMultA : stageMultB;
+          const isFollowUp = (consecutiveSide === attSide && consecutiveCount >= 1);
 
-          // INT-driven dodge check (not on Act 1 or final Act 7; ~6% to 16% based on defender INT)
-          const dodgeChance = (actNum >= 2 && actNum <= 5 && !(forceWinnerSide && attSide === forceWinnerSide))
-            ? Math.min(0.16, 0.05 + Math.max(0, (defS.int || 60) - 55) * 0.0025)
+          // v224: INT-driven Dodge -> 65% Instant Counter-Attack! (Breaks turn predictability!)
+          const dodgeChance = (actNum >= 2 && actNum <= 6 && !isFollowUp && !(forceWinnerSide && attSide === forceWinnerSide))
+            ? Math.min(0.20, 0.08 + Math.max(0, (defS.int || 60) - 52) * 0.0028)
             : 0;
           if (Math.random() < dodgeChance) {
-            const dodgeTxt = `ひらり！${cleanName(defF)}が高いかしこさ（${defS.int}）で動きを見切り、攻撃をかわした！！`;
-            acts.push({
-              badge: `🧠 第${actNum}幕：見切って回避！！`,
-              text: dodgeTxt,
-              speech: dodgeTxt,
-              hpA, hpB, maxHpA, maxHpB,
-              poisonA, poisonB,
-              attacker: attSide, dmgSide: defSide, dmgVal: 'MISS!',
-              sfx: 'dodge', highlight: true
-            });
-            turnSide = defSide;
-            continue;
+            const doCounter = Math.random() < 0.68;
+            if (doCounter) {
+              const cntRatio = Math.max(0.75, Math.min(1.40, ((defS.atk || 70) * 1.05) / ((attS.def || 70) * 0.94 + 14)));
+              const cntEff = defSide === 'A' ? effAB : effBA;
+              let cntDmg = Math.max(14, Math.round(attMaxHp * 0.28 * cntRatio * typeMult(cntEff) * (0.9 + Math.random() * 0.22)));
+              let curAttHp = attSide === 'A' ? hpA : hpB;
+              // Don't accidentally KO forced winner
+              if (forceWinnerSide && attSide === forceWinnerSide && curAttHp - cntDmg <= 0) {
+                cntDmg = Math.max(8, curAttHp - Math.round(attMaxHp * 0.14));
+              }
+              const nextAttHp = Math.max(0, curAttHp - cntDmg);
+              if (attSide === 'A') hpA = nextAttHp;
+              else hpB = nextAttHp;
+              const isCntKO = nextAttHp === 0;
+              const cntTxt = isCntKO
+                ? `ひらり！${cleanName(defF)}が こうげきを みきって こんしんの カウンター！！ ${defFl.finisher}`
+                : `ひらり！${cleanName(defF)}が こうげきを かわし、すかさず 強烈な カウンターを たたきこんだ！！`;
+              acts.push({
+                badge: isCntKO ? `⚡ 第${actNum}幕：ぎゃくてんカウンター決着！！` : `🔄 第${actNum}幕：かわして即カウンター！！`,
+                text: cntTxt,
+                speech: cntTxt,
+                hpA, hpB, maxHpA, maxHpB,
+                poisonA, poisonB,
+                attacker: defSide, dmgSide: attSide, dmgVal: isCntKO ? `⚡-${cntDmg}` : `-${cntDmg}`,
+                sfx: isCntKO ? 'special' : 'crit', highlight: true, isCounter: true
+              });
+              if (isCntKO) {
+                winSide = defSide;
+                lastFinishWasCrit = true;
+                break;
+              }
+              turnSide = attSide;
+              consecutiveSide = defSide; consecutiveCount = 1;
+              continue;
+            } else {
+              const dodgeTxt = `ひらり！${cleanName(defF)}が高いかしこさ（${defS.int}）で動きを見切り、攻撃をかわした！！`;
+              acts.push({
+                badge: `🧠 第${actNum}幕：見切って回避！！`,
+                text: dodgeTxt,
+                speech: dodgeTxt,
+                hpA, hpB, maxHpA, maxHpB,
+                poisonA, poisonB,
+                attacker: attSide, dmgSide: defSide, dmgVal: 'MISS!',
+                sfx: 'dodge', highlight: true
+              });
+              turnSide = defSide;
+              consecutiveSide = null; consecutiveCount = 0;
+              continue;
+            }
           }
 
-          // Real ATK vs DEF + Type + Favored Stage + Variance damage calculation!
+          // Real ATK vs DEF + Type + Favored Stage + Awakening Boost + Variance damage calculation!
+          const isAttAwakened = (attSide === 'A' ? (awakenedA || hpA <= maxHpA * 0.30) : (awakenedB || hpB <= maxHpB * 0.30));
           const atkDefRatio = Math.max(0.65, Math.min(1.48, ((attS.atk || 70) * 1.06) / ((defS.def || 70) * 0.94 + 14)));
-          const isCrit = actNum >= 2 && Math.random() < 0.14;
+          const critRate = isAttAwakened ? 0.28 : 0.14;
+          const isCrit = actNum >= 2 && Math.random() < critRate;
           const critMult = isCrit ? 1.40 : 1.0;
-          const variance = 0.86 + Math.random() * 0.28;
-          // Base hit ~33% of defender maxHP -> naturally 4-6 acts!
-          let dmg = Math.max(12, Math.round(defMaxHp * 0.33 * atkDefRatio * tMult * sMult * critMult * variance));
+          const awakeMult = isAttAwakened ? 1.24 : 1.0;
+          const followMult = isFollowUp ? 0.78 : 1.0;
+          const variance = 0.85 + Math.random() * 0.30;
+          let dmg = Math.max(12, Math.round(defMaxHp * 0.32 * atkDefRatio * tMult * sMult * critMult * awakeMult * followMult * variance));
 
-          // Poison chip damage if defender is poisoned
           const isDefPoisoned = defSide === 'A' ? poisonA : poisonB;
           if (isDefPoisoned) dmg += Math.round(defMaxHp * 0.06);
 
-          // On final safety act 7, ensure clean decisive finish
-          if (actNum === 7) {
+          if (actNum === 8) {
             const curDefHp = defSide === 'A' ? hpA : hpB;
             if (forceWinnerSide) {
               if (attSide === forceWinnerSide) dmg = curDefHp;
@@ -22784,10 +22856,20 @@
           let curDefHp = defSide === 'A' ? hpA : hpB;
           let nextDefHp = Math.max(0, curDefHp - dmg);
 
-          // Respect forceWinnerSide (Day 40 Petra Lv.5 debut sparring)
           if (forceWinnerSide && defSide === forceWinnerSide && nextDefHp === 0) {
             nextDefHp = Math.max(10, Math.round(defMaxHp * 0.12));
             dmg = curDefHp - nextDefHp;
+          }
+
+          // v224: Low-probability HP 1 Guts Survive! (~24% chance once per match when fatal blow hits on Act <= 6!)
+          let triggeredGuts = false;
+          if (nextDefHp === 0 && !gutsUsed && actNum <= 6 && curDefHp > 1 && !(forceWinnerSide && attSide === forceWinnerSide) && Math.random() < 0.24) {
+            gutsUsed = true;
+            triggeredGuts = true;
+            nextDefHp = 1;
+            dmg = curDefHp - 1;
+            if (defSide === 'A') awakenedA = true;
+            else awakenedB = true;
           }
 
           if (defSide === 'A') hpA = nextDefHp;
@@ -22798,18 +22880,38 @@
             else poisonB = true;
           }
 
+          if (triggeredGuts) {
+            const gutsTxt = `うおおっ！！ ${cleanName(attF)}の もうこうを うけながらも、${cleanName(defF)}は なんと HP 1 で ふみとどまった！！ ぜんしんから ぎゃくてんの オーラが あふれだす！！`;
+            acts.push({
+              badge: `🔥 第${actNum}幕：きせきの HP 1 こんじょう耐え！！`,
+              text: gutsTxt,
+              speech: gutsTxt,
+              hpA, hpB, maxHpA, maxHpB,
+              poisonA, poisonB,
+              attacker: attSide, dmgSide: defSide, dmgVal: `-${dmg}`,
+              sfx: 'crit', highlight: true, isGuts: true
+            });
+            // Guts survivor gets immediate comeback turn!
+            turnSide = defSide;
+            consecutiveSide = attSide; consecutiveCount = 1;
+            continue;
+          }
+
           const isKO = nextDefHp === 0;
           if (isKO) {
             winSide = attSide;
             lastFinishWasCrit = isCrit;
             lastFinishWasType = rawEff > 1;
             const turfPrefix = attFav ? `${stage.turfLine}` : '';
+            const awakePrefix = isAttAwakened ? 'かくせいパワー ぜんかい！！' : '';
             const critPrefix = isCrit ? 'きゅうしょに ちょくげき！！' : '';
-            const finText = `${turfPrefix}${critPrefix}${attFl.finisher}`;
+            const finText = `${awakePrefix}${turfPrefix}${critPrefix}${attFl.finisher}`;
             acts.push({
-              badge: isCrit
-                ? `⚡ 第${actNum}幕：急所のきめワザさく裂！！`
-                : (attFav ? `⚡ 第${actNum}幕：${stage.name}の地の利で決着！！` : `⚡ 第${actNum}幕：きめワザさく裂！！`),
+              badge: isAttAwakened
+                ? `🔥 第${actNum}幕：かくせい ぎゃくてん決着！！`
+                : (isCrit
+                  ? `⚡ 第${actNum}幕：急所のきめワザさく裂！！`
+                  : (attFav ? `⚡ 第${actNum}幕：${stage.name}の地の利で決着！！` : `⚡ 第${actNum}幕：きめワザさく裂！！`)),
               text: finText,
               speech: finText,
               hpA, hpB, maxHpA, maxHpB,
@@ -22820,13 +22922,17 @@
             break;
           }
 
-          // Non-KO Turn narration (reflects actual ATK vs DEF, Type, Stage, and Crit!)
-          let baseLine = actNum === 1 ? attFl.act1 : (actNum === 2 ? attFl.counter : `${cleanName(attF)}のするどいアタック！`);
+          // Non-KO Turn narration
+          let baseLine = isFollowUp
+            ? `はやい！！ ${cleanName(attF)}が すばやさを いかして れんぞく こうげき！！`
+            : (actNum === 1 ? attFl.act1 : (actNum === 2 ? attFl.counter : `${cleanName(attF)}のするどいアタック！`));
           let extraNote = '';
-          let badgeText = actNum === 1 ? '⚡ 第1幕：先制のぶつかり合い！' : `🔥 第${actNum}幕：白熱の攻防！`;
+          let badgeText = isFollowUp
+            ? `⚡ 第${actNum}幕：スピード 割り込み連撃！！`
+            : (actNum === 1 ? '⚡ 第1幕：先制のぶつかり合い！' : `🔥 第${actNum}幕：白熱の攻防！`);
           let actSfx = 'hit';
           if (isCrit) {
-            badgeText = `💥 第${actNum}幕：きゅうしょに 当たった！！`;
+            badgeText = isFollowUp ? `⚡ 第${actNum}幕：連撃のきゅうしょ直撃！！` : `💥 第${actNum}幕：きゅうしょに 当たった！！`;
             extraNote = ' きゅうしょに ちょくげき！';
             actSfx = 'crit';
           } else if (rawEff > 1) {
@@ -22849,10 +22955,25 @@
             hpA, hpB, maxHpA, maxHpB,
             poisonA, poisonB,
             attacker: attSide, dmgSide: defSide, dmgVal: `-${dmg}`,
-            sfx: actSfx, highlight: true
+            sfx: actSfx, highlight: true, isDoubleStrike: isFollowUp
           });
 
-          turnSide = defSide;
+          // v224: Speed-based Interrupt Double Strike! (Breaks strict A->B->A->B order!)
+          if (consecutiveSide === attSide) {
+            consecutiveCount++;
+          } else {
+            consecutiveSide = attSide;
+            consecutiveCount = 1;
+          }
+          const spdDiff = (attS.spd || 60) - (defS.spd || 60);
+          const doubleChance = (consecutiveCount < 2 && actNum <= 6)
+            ? Math.max(0.10, Math.min(0.32, 0.16 + spdDiff * 0.004))
+            : 0;
+          if (Math.random() < doubleChance) {
+            turnSide = attSide; // Same fighter interrupts for a 2nd strike!
+          } else {
+            turnSide = defSide;
+          }
         }
 
         // Safety fallback if loop ended at act 7 without KO (only possible under forced edge case)
@@ -23266,7 +23387,7 @@
           stageGroup.add(group);
           return {
             side, raw: fighter, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, poseHolder, shadow, aura, auraMat, info,
-            x: baseX, y: 0, z: 0, atkPoseT: 0,
+            x: baseX, y: 0, z: 0, atkPoseT: 0, awakened: false, awakeEmitT: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
             ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
           };
@@ -23965,6 +24086,22 @@
                 spawnAfterimage(f, 0xfef08a);
               }
               if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'clash') {
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              if (p < 0.42) {
+                const lp = p / 0.42;
+                ox = f.baseX + dir * lp * (baseXSpan * 0.72);
+                oy = floatBob + Math.sin(lp * Math.PI) * 0.55;
+                rot = -dir * lp * 0.22;
+              } else {
+                const rp = (p - 0.42) / 0.58;
+                const kb = Math.sin(rp * Math.PI);
+                ox = f.baseX + dir * (1 - rp) * (baseXSpan * 0.72) - dir * kb * 0.65;
+                oy = floatBob + kb * 0.42;
+                rot = dir * kb * 0.28;
+              }
+              if (p >= 1) f.state = 'idle';
             } else if (f.state === 'cast') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
@@ -24017,6 +24154,16 @@
             f.sprite.rotation.z = rot;
             const shSc = Math.max(0.40, 1.0 - oy * 0.16);
             f.shadow.scale.set(shSc, shSc, 1);
+            if (f.awakened && !f.ko) {
+              f.auraMat.color.setHex(0xf97316);
+              f.auraMat.opacity = 0.68 + Math.sin(clockT * 14) * 0.22;
+              f.aura.scale.setScalar(1.05 + Math.sin(clockT * 12) * 0.12);
+              f.awakeEmitT -= rawDt;
+              if (f.awakeEmitT <= 0) {
+                f.awakeEmitT = 0.11;
+                spawnGlowBurst(f.x + (Math.random() - 0.5) * 1.1, 0.35 + f.hoverY, 0.2, { core: 0xfffbeb, mid: 0xfacc15, outer: 0xef4444 }, 2, 1.6, 0.34, false, -3.6, flameTex);
+              }
+            }
           });
 
           for (let i = projectiles.length - 1; i >= 0; i--) {
@@ -24158,7 +24305,37 @@
         }
 
         window.addEventListener('resize', () => { if (running) resize(); });
-        return { start, stop, isRunning, shield, windup, attack, hit, resize };
+        function setAwakened(side, on) {
+          const f = (side === 'A') ? fighterA : fighterB;
+          if (!f) return;
+          f.awakened = !!on;
+          if (f.awakened && !f.ko) {
+            f.auraMat.color.setHex(0xf97316);
+            f.auraMat.opacity = 0.85;
+            spawnShockwave(f.x, 1.45 + f.hoverY, 0.45, 0xfacc15, 0.5, 3.4, 0.42);
+            spawnGlowBurst(f.x, 1.35 + f.hoverY, 0.35, { core: 0xffffff, mid: 0xfacc15, outer: 0xef4444 }, 22, 4.4, 0.38, false, -2.8);
+          }
+        }
+
+        function clash(styleA, styleB) {
+          if (!running || !fighterA || !fighterB) return;
+          const palA = ELEM_PALETTES[styleA] || ELEM_PALETTES.fire;
+          const palB = ELEM_PALETTES[styleB] || ELEM_PALETTES.wind;
+          fighterA.state = 'clash'; fighterA.stateT = 0; fighterA.stateDur = 0.62; fighterA.atkPoseT = 0.58;
+          fighterB.state = 'clash'; fighterB.stateT = 0; fighterB.stateDur = 0.62; fighterB.atkPoseT = 0.58;
+          hitstopT = 0.14;
+          camShakeT = 0.44; camShakeAmt = 0.30;
+          flashOverlayT = 0.14;
+          if (typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('special_hit', 0.90, 1.05);
+          spawnShockwave(0, 1.65, 0.58, 0xffffff, 0.4, 4.2, 0.36);
+          spawnShockwave(0, 1.65, 0.54, palA.mid, 0.35, 3.6, 0.42);
+          spawnShockwave(0, 1.65, 0.50, palB.mid, 0.35, 4.8, 0.48);
+          spawnGlowBurst(0, 1.65, 0.45, palA, 22, 5.5, 0.44, false, 4.0);
+          spawnGlowBurst(0, 1.65, 0.45, palB, 22, 5.5, 0.44, false, 4.0);
+          camTargetX = 0; camTargetY = baseCamY * 0.90; camTargetZ = baseCamZ * 0.86; camLookX = 0;
+        }
+
+        return { start, stop, isRunning, shield, windup, attack, hit, clash, setAwakened, resize };
       })();
 
       function playCurrentMatchWithPrediction(predictedSide) {
@@ -24386,11 +24563,21 @@
             const _relCounter = /カウンター|反撃/.test(_relTxt);
             if ($('arena-crit-a')) $('arena-crit-a').classList.add('hidden');
             if ($('arena-crit-b')) $('arena-crit-b').classList.add('hidden');
-            if (st.dmgSide === 'A') {
+            if (st.dmgSide === 'BOTH') {
+              cardA.classList.add('anim-knockback-l');
+              cardB.classList.add('anim-knockback-r');
+              $('arena-dmg-a').classList.remove('hidden');
+              $('arena-dmg-b').classList.remove('hidden');
+              if ($('arena-crit-a')) { $('arena-crit-a').textContent = 'CLASH!!'; $('arena-crit-a').classList.remove('hidden'); }
+              if ($('arena-crit-b')) { $('arena-crit-b').textContent = 'CLASH!!'; $('arena-crit-b').classList.remove('hidden'); }
+              const tA = $('arena-dmg-text-a'), tB = $('arena-dmg-text-b');
+              if (tA) { tA.textContent = String(st.dmgValA || st.dmgVal); tA.classList.remove('anim-dmg-pop'); void tA.offsetWidth; tA.classList.add('anim-dmg-pop'); }
+              if (tB) { tB.textContent = String(st.dmgValB || st.dmgVal); tB.classList.remove('anim-dmg-pop'); void tB.offsetWidth; tB.classList.add('anim-dmg-pop'); }
+            } else if (st.dmgSide === 'A') {
               cardA.classList.add(st.hpA <= 0 ? 'anim-ko-l' : 'anim-knockback-l');
               $('arena-dmg-a').classList.remove('hidden');
-              if ($('arena-crit-a') && (_relCrit || _relCounter)) {
-                $('arena-crit-a').textContent = _relCrit ? 'CRITICAL!!' : 'COUNTER!!';
+              if ($('arena-crit-a') && (st.isGuts || _relCrit || _relCounter || st.isCounter)) {
+                $('arena-crit-a').textContent = st.isGuts ? 'GUTS!! HP1' : (st.isCounter || _relCounter ? 'COUNTER!!' : 'CRITICAL!!');
                 $('arena-crit-a').classList.remove('hidden');
               }
               const tA = $('arena-dmg-text-a');
@@ -24403,8 +24590,8 @@
             } else if (st.dmgSide === 'B') {
               cardB.classList.add(st.hpB <= 0 ? 'anim-ko-r' : 'anim-knockback-r');
               $('arena-dmg-b').classList.remove('hidden');
-              if ($('arena-crit-b') && (_relCrit || _relCounter)) {
-                $('arena-crit-b').textContent = _relCrit ? 'CRITICAL!!' : 'COUNTER!!';
+              if ($('arena-crit-b') && (st.isGuts || _relCrit || _relCounter || st.isCounter)) {
+                $('arena-crit-b').textContent = st.isGuts ? 'GUTS!! HP1' : (st.isCounter || _relCounter ? 'COUNTER!!' : 'CRITICAL!!');
                 $('arena-crit-b').classList.remove('hidden');
               }
               const tB = $('arena-dmg-text-b');
@@ -24460,8 +24647,16 @@
             }
 
             spawnArenaVfx(st.dmgSide || 'center', elemStyle, isSpec || isKoStep);
-            if (typeof Arena3D !== 'undefined' && (st.dmgSide === 'A' || st.dmgSide === 'B')) {
-              Arena3D.hit(st.dmgSide, elemStyle, isSpec, isKoStep);
+            if (typeof Arena3D !== 'undefined') {
+              if (st.dmgSide === 'BOTH') {
+                const stA = getElementStyleForFighter(fa.id, 'hit');
+                const stB = getElementStyleForFighter(fb.id, 'hit');
+                Arena3D.clash(stA, stB);
+              } else if (st.dmgSide === 'A' || st.dmgSide === 'B') {
+                Arena3D.hit(st.dmgSide, elemStyle, isSpec || !!st.isGuts, isKoStep);
+              }
+              if (st.hpA > 0 && st.hpA <= st.maxHpA * 0.30) Arena3D.setAwakened('A', true);
+              if (st.hpB > 0 && st.hpB <= st.maxHpB * 0.30) Arena3D.setAwakened('B', true);
             }
             if (isSpec || isKoStep) {
               scheduleTournTimer(() => {
