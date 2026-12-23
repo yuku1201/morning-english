@@ -20890,7 +20890,9 @@
 
       function launchArenaProjectile(fromSide, toSide, style, isSpecial, onArrive) {
         if (typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning()) {
-          setTimeout(() => { if (typeof onArrive === 'function') onArrive(); }, isSpecial ? 320 : 250);
+          const _cb = () => { if (typeof onArrive === 'function') onArrive(); };
+          if (typeof scheduleTournTimer === 'function') scheduleTournTimer(_cb, isSpecial ? 320 : 250);
+          else setTimeout(_cb, isSpecial ? 320 : 250);
           return;
         }
         const cv = $('arena-fx-canvas');
@@ -21964,9 +21966,9 @@
 
       function preloadBattleMp3Sfx() {
         if (_battleMp3Preloaded) return;
-        _battleMp3Preloaded = true;
         const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
         if (!ctx || typeof fetch !== 'function') return;
+        _battleMp3Preloaded = true;
         Object.keys(BATTLE_SFX_MP3_MAP).forEach((key) => {
           if (_battleMp3State[key]) return;
           _battleMp3State[key] = 'loading';
@@ -22901,10 +22903,10 @@
       // v218: 3-tier compressed game scale (S: 0.85x, M: 1.0x, L: 1.15x) + flying hoverY
       const BATTLE_3D_BASE_SIZE = 3.20;
       const BATTLE_3D_SPRITES = {
-        enc_tiger:    { url: './assets/images/b3d_tiger.webp',    tier: 'M', scale: 1.00, hoverY: 0.00 },
-        enc_elephant: { url: './assets/images/b3d_elephant.webp', tier: 'L', scale: 1.15, hoverY: 0.00 },
-        wind_4:       { url: './assets/images/b3d_wind4.webp',    tier: 'L', scale: 1.15, hoverY: 0.52 },
-        fire_4:       { url: './assets/images/b3d_fire4.webp',    tier: 'L', scale: 1.15, hoverY: 0.56 }
+        enc_tiger:    { url: './assets/images/b3d_tiger.webp',    atkUrl: './assets/images/b3d_tiger_atk.webp',    tier: 'M', scale: 1.00, hoverY: 0.00 },
+        enc_elephant: { url: './assets/images/b3d_elephant.webp', atkUrl: './assets/images/b3d_elephant_atk.webp', tier: 'L', scale: 1.15, hoverY: 0.00 },
+        wind_4:       { url: './assets/images/b3d_wind4.webp',    atkUrl: './assets/images/b3d_wind4_atk.webp',    tier: 'L', scale: 1.15, hoverY: 0.52 },
+        fire_4:       { url: './assets/images/b3d_fire4.webp',    atkUrl: './assets/images/b3d_fire4_atk.webp',    tier: 'L', scale: 1.15, hoverY: 0.56 }
       };
       function getBattle3DSpriteInfo(fighter) {
         if (!fighter) return { url: '', w: 3.2, h: 3.2, hoverY: 0, isCutout: false };
@@ -22920,7 +22922,7 @@
         }
         if (entry) {
           const sz = BATTLE_3D_BASE_SIZE * entry.scale;
-          return { url: entry.url, w: sz, h: sz, hoverY: entry.hoverY || 0, isCutout: true };
+          return { url: entry.url, atkUrl: entry.atkUrl || '', w: sz, h: sz, hoverY: entry.hoverY || 0, isCutout: true };
         }
         // Fallback sizing for unconverted fighters following Option A (S:0.85 / M:1.0 / L:1.15 + hover for flyers)
         const isFlyer = /owl|フクロウ|ワイバーン|ナーガ|ドレイク|ヴリトラ|フェニックス|ドラゴン/i.test(id + nm) || id.startsWith('wind_') || id.startsWith('fire_');
@@ -22933,7 +22935,7 @@
 
       const Arena3D = (() => {
         let renderer = null, scene = null, camera = null;
-        let rafId = null, running = false, lastTs = 0;
+        let rafId = null, running = false, lastTs = 0, koFallTimerId = null;
         let stageGroup = null, fxGroup = null;
         let fighterA = null, fighterB = null;
         let veilMesh = null, veilMat = null, flashMesh = null, flashMat = null;
@@ -23225,15 +23227,27 @@
 
           const spGeo = new THREE.PlaneGeometry(info.w, info.h);
           const spMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, opacity: 1, color: 0xffffff });
+          const poseHolder = { idleTex: null, atkTex: null, curPose: 'idle' };
           if (info.url) {
             const loader = new THREE.TextureLoader();
             loader.load(info.url, (tex) => {
               tex.minFilter = THREE.LinearFilter;
               tex.magFilter = THREE.LinearFilter;
               texList.push(tex);
-              spMat.map = tex;
-              spMat.needsUpdate = true;
+              poseHolder.idleTex = tex;
+              if (poseHolder.curPose === 'idle' || !spMat.map) {
+                spMat.map = tex;
+                spMat.needsUpdate = true;
+              }
             });
+            if (info.atkUrl) {
+              loader.load(info.atkUrl, (tex) => {
+                tex.minFilter = THREE.LinearFilter;
+                tex.magFilter = THREE.LinearFilter;
+                texList.push(tex);
+                poseHolder.atkTex = tex;
+              });
+            }
           }
           const sprite = new THREE.Mesh(spGeo, spMat);
           sprite.position.y = info.h * 0.5 + 0.02 + info.hoverY;
@@ -23251,8 +23265,8 @@
 
           stageGroup.add(group);
           return {
-            side, raw: fighter, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, shadow, aura, auraMat, info,
-            x: baseX, y: 0, z: 0,
+            side, raw: fighter, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, poseHolder, shadow, aura, auraMat, info,
+            x: baseX, y: 0, z: 0, atkPoseT: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
             ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
           };
@@ -23530,6 +23544,7 @@
         function stop(hideEl = true) {
           running = false;
           if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          if (koFallTimerId) { clearTimeout(koFallTimerId); koFallTimerId = null; }
           clearGroup(stageGroup);
           clearGroup(fxGroup);
           disposeTextures();
@@ -23595,6 +23610,7 @@
           const def = (side === 'A') ? fighterB : fighterA;
           if (!att || !def || att.ko) return;
           if (typeof playBattleElementSfx === 'function') playBattleElementSfx(style, isSpec);
+          att.atkPoseT = isSpec ? 0.92 : 0.68;
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const dir = (side === 'A') ? 1 : -1;
           const sxBase = att.x + dir * 0.82;
@@ -23793,7 +23809,9 @@
             if (style === 'fire' && typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('fire_special', 0.86, 0.92);
             if (typeof playFighterRoarSfx === 'function') playFighterRoarSfx(def.raw, 'ko');
             // Play dramatic collapse thud right as KO'd fighter hits the ground before KO banner!
-            setTimeout(() => {
+            if (koFallTimerId) { clearTimeout(koFallTimerId); koFallTimerId = null; }
+            koFallTimerId = setTimeout(() => {
+              koFallTimerId = null;
               if (running && typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('ko_fall', 0.92);
             }, 520);
             spawnFinisherStarburst(def.x, defY, pal);
@@ -23899,6 +23917,20 @@
               : f.hoverY;
             let ox = f.baseX, oy = f.y + floatBob, rot = 0, scY = 1.0, scXMul = 1.0;
 
+            // v223: Swap between idle & attack pose texture seamlessly
+            if (f.atkPoseT > 0) f.atkPoseT = Math.max(0, f.atkPoseT - dt);
+            const wantAtk = (f.state === 'dash' || f.state === 'cast' || f.atkPoseT > 0) && !f.ko && f.state !== 'hit';
+            if (f.poseHolder) {
+              const targetPose = (wantAtk && f.poseHolder.atkTex) ? 'atk' : 'idle';
+              if (f.poseHolder.curPose !== targetPose) {
+                f.poseHolder.curPose = targetPose;
+                const nextTex = (targetPose === 'atk') ? f.poseHolder.atkTex : f.poseHolder.idleTex;
+                if (nextTex) {
+                  f.spMat.map = nextTex;
+                  f.spMat.needsUpdate = true;
+                }
+              }
+            }
             if (f.flashT > 0) {
               f.flashT = Math.max(0, f.flashT - rawDt);
               const blink = Math.floor(f.flashT * 38) % 2 === 0;
@@ -24228,6 +24260,7 @@
         let sIdx = 0;
         const finishMatch = () => {
           if (!tournState) return;
+          if (typeof Arena3D !== 'undefined') Arena3D.stop(true);
           if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
           if ($('arena-flash')) $('arena-flash').classList.add('hidden');
           if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
@@ -24389,7 +24422,7 @@
               void modalCard.offsetWidth;
               modalCard.classList.add(isSpec ? 'anim-super-quake' : 'anim-quake');
             }
-            if (isSpec || isKoStep) {
+            if ((isSpec || isKoStep) && !(typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning())) {
               playBattleSfx('boom_special');
             }
             if (flashEl && (isSpec || isKoStep || st.sfx === 'hit')) {
@@ -24403,7 +24436,7 @@
             }
 
             // v159: Slam dedicated full-stage Saikyo-O Clash Illustration on Special / KO climax!
-            if (_matchClashArt && _matchClashArtReady && (isSpec || isKoStep) && st.sfx !== 'comical_out') {
+            if (_matchClashArt && _matchClashArtReady && (isSpec || isKoStep) && st.sfx !== 'comical_out' && !(typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning())) {
               const cOv = $('arena-clash-art-overlay');
               const cImg = $('arena-clash-art-img');
               const cCap = $('arena-clash-art-caption');
