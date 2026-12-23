@@ -347,19 +347,28 @@
       background: transparent !important;
     }
     .arena-clash-stage.arena-3d-active .arena-panel {
+      width: 50% !important;
       background: transparent !important;
       box-shadow: none !important;
       border: none !important;
       clip-path: none !important;
       -webkit-clip-path: none !important;
       filter: none !important;
+      transform: none !important;
+    }
+    .arena-clash-stage.arena-3d-active .arena-panel > .pointer-events-none {
+      display: none !important;
     }
     .arena-clash-stage.arena-3d-active .arena-panel-img {
       opacity: 0 !important;
       pointer-events: none !important;
     }
-    .arena-clash-stage.arena-3d-active .arena-vs-seam {
+    .arena-clash-stage.arena-3d-active .arena-vs-seam,
+    .arena-clash-stage.arena-3d-active .arena-shield-dome {
       display: none !important;
+    }
+    .arena-clash-stage.arena-3d-active #arena-skill-telop {
+      top: 112px !important;
     }
     .arena-clash-stage.arena-3d-active #arena-dmg-a,
     .arena-clash-stage.arena-3d-active #arena-dmg-b {
@@ -20734,6 +20743,7 @@
 
       // 1A) Converging Wind-Up Charge Aura + Imploding Rings + Peak Eye-Glint Flare!
       function spawnWindupCharge(side, style, isSpecial) {
+        if (typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning()) return;
         const pt = getCardCenterInModal(side);
         const dpr = ensureCanvasSized(pt);
         const [coreCol, glowCol] = getFxPalettePair(style);
@@ -20793,6 +20803,7 @@
 
       // 1B) Explosive Lunge Kinetic Dash Lines + Forward Launch Ring!
       function spawnLungeBurst(fromSide, toSide, style, isSpecial) {
+        if (typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning()) return;
         const fromPt = getCardCenterInModal(fromSide);
         const toPt = getCardCenterInModal(toSide);
         const dpr = ensureCanvasSized(fromPt);
@@ -20850,6 +20861,7 @@
 
       // 1C) Commercial Fighting-Game Hit-Stop Impact Frame (Radial Manga Impact Spikes + High-Contrast Flash!)
       function spawnHitstopImpactFrame(defSide, style, isSpecial, isKo) {
+        if (typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning()) return;
         const pt = getCardCenterInModal(defSide);
         const dpr = ensureCanvasSized(pt);
         const [coreCol, glowCol] = getFxPalettePair(style);
@@ -20876,6 +20888,10 @@
       }
 
       function launchArenaProjectile(fromSide, toSide, style, isSpecial, onArrive) {
+        if (typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning()) {
+          setTimeout(() => { if (typeof onArrive === 'function') onArrive(); }, isSpecial ? 320 : 250);
+          return;
+        }
         const cv = $('arena-fx-canvas');
         const card = $('tourn-modal-card');
         if (!cv || !card || !fromSide || !toSide) {
@@ -22739,26 +22755,112 @@
         let rafId = null, running = false, lastTs = 0;
         let stageGroup = null, fxGroup = null;
         let fighterA = null, fighterB = null;
-        let particles = [], ambientParts = [], projectiles = [];
+        let particles = [], ambientParts = [], projectiles = [], shockwaves = [];
         let texList = [];
+        let glowTex = null, slashTex = null, ringTex = null, shadowTex = null;
         let camShakeT = 0, camShakeAmt = 0;
-        let camTargetX = 0, camTargetY = 3.25, camTargetZ = 8.4;
-        let camLookX = 0, camLookY = 1.45, camLookZ = 0;
+        let hitstopT = 0;
+        let baseXSpan = 2.15, baseCamZ = 9.2, baseCamY = 2.65, baseLookY = 1.55;
+        let camTargetX = 0, camTargetY = 2.65, camTargetZ = 9.2;
+        let camLookX = 0, camLookY = 1.55, camLookZ = 0;
         let introT = 0, clockT = 0;
-        let currentStageId = 'snow';
+        let currentStageId = 'plain';
 
         const STAGE_THEMES = {
-          snow:   { rim: 0x7dd3fc, amb: 0xffffff, dirY: -1.15, driftX: 0.55 },
-          jungle: { rim: 0x4ade80, amb: 0x86efac, dirY: -0.45, driftX: 0.70 },
-          island: { rim: 0x38bdf8, amb: 0xe0f2fe, dirY:  0.40, driftX: 0.90 },
-          sky:    { rim: 0xfacc15, amb: 0xfef08a, dirY:  0.65, driftX: 1.20 },
-          plain:  { rim: 0xfb923c, amb: 0xfed7aa, dirY:  0.18, driftX: 1.55 },
-          ruins:  { rim: 0xf59e0b, amb: 0xfde047, dirY:  0.50, driftX: 0.45 }
+          snow:   { rim: 0x7dd3fc, amb: 0xe0f2fe, dirY: -1.15, driftX: 0.55 },
+          jungle: { rim: 0x4ade80, amb: 0xbbf7d0, dirY: -0.45, driftX: 0.65 },
+          island: { rim: 0x38bdf8, amb: 0xe0f2fe, dirY:  0.35, driftX: 0.85 },
+          sky:    { rim: 0xfacc15, amb: 0xfef08a, dirY:  0.60, driftX: 1.15 },
+          plain:  { rim: 0xfb923c, amb: 0xfed7aa, dirY:  0.18, driftX: 1.45 },
+          ruins:  { rim: 0xf59e0b, amb: 0xfde68a, dirY:  0.45, driftX: 0.45 }
         };
-        const ELEM_COLORS = {
-          fire: 0xf97316, water: 0x38bdf8, wind: 0x34d399, ice: 0x7dd3fc,
-          earth: 0xd97706, poison: 0xa855f7, claw: 0xfef08a, lightning: 0xfacc15
+        const ELEM_PALETTES = {
+          fire:      { core: 0xfffbeb, mid: 0xf97316, outer: 0xdc2626 },
+          water:     { core: 0xf0f9ff, mid: 0x38bdf8, outer: 0x0284c7 },
+          wind:      { core: 0xecfdf5, mid: 0x34d399, outer: 0x059669 },
+          ice:       { core: 0xffffff, mid: 0x7dd3fc, outer: 0x0ea5e9 },
+          earth:     { core: 0xfef3c7, mid: 0xf59e0b, outer: 0xb45309 },
+          poison:    { core: 0xf5f3ff, mid: 0xc084fc, outer: 0x7e22ce },
+          claw:      { core: 0xffffff, mid: 0xfef08a, outer: 0xf43f5e },
+          lightning: { core: 0xffffff, mid: 0xfacc15, outer: 0x38bdf8 }
         };
+
+        function makeProceduralTextures() {
+          if (glowTex) return;
+          // 1. Soft radial glow for additive fire/wind/water/sparks
+          const gc = document.createElement('canvas');
+          gc.width = 128; gc.height = 128;
+          const gctx = gc.getContext('2d');
+          const g = gctx.createRadialGradient(64, 64, 2, 64, 64, 62);
+          g.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+          g.addColorStop(0.26, 'rgba(255,255,255,0.85)');
+          g.addColorStop(0.58, 'rgba(255,255,255,0.28)');
+          g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+          gctx.fillStyle = g;
+          gctx.fillRect(0, 0, 128, 128);
+          glowTex = new THREE.CanvasTexture(gc);
+
+          // 2. Razor-sharp tapered glowing slash streak
+          const sc = document.createElement('canvas');
+          sc.width = 256; sc.height = 64;
+          const sctx = sc.getContext('2d');
+          sctx.clearRect(0, 0, 256, 64);
+          const sg = sctx.createLinearGradient(0, 32, 256, 32);
+          sg.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+          sg.addColorStop(0.22, 'rgba(255,255,255,0.85)');
+          sg.addColorStop(0.5, 'rgba(255,255,255,1.0)');
+          sg.addColorStop(0.78, 'rgba(255,255,255,0.85)');
+          sg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+          sctx.fillStyle = sg;
+          sctx.beginPath();
+          sctx.moveTo(4, 32);
+          sctx.quadraticCurveTo(128, 4, 252, 32);
+          sctx.quadraticCurveTo(128, 60, 4, 32);
+          sctx.closePath();
+          sctx.fill();
+          slashTex = new THREE.CanvasTexture(sc);
+
+          // 3. Soft expanding shockwave / shield energy ring
+          const rc = document.createElement('canvas');
+          rc.width = 128; rc.height = 128;
+          const rctx = rc.getContext('2d');
+          const rg = rctx.createRadialGradient(64, 64, 34, 64, 64, 62);
+          rg.addColorStop(0.0, 'rgba(255,255,255,0.0)');
+          rg.addColorStop(0.45, 'rgba(255,255,255,0.35)');
+          rg.addColorStop(0.72, 'rgba(255,255,255,0.95)');
+          rg.addColorStop(0.88, 'rgba(255,255,255,0.35)');
+          rg.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+          rctx.fillStyle = rg;
+          rctx.fillRect(0, 0, 128, 128);
+          ringTex = new THREE.CanvasTexture(rc);
+
+          // 4. Soft elliptical contact shadow for natural ground footing
+          const hc = document.createElement('canvas');
+          hc.width = 128; hc.height = 128;
+          const hctx = hc.getContext('2d');
+          const hg = hctx.createRadialGradient(64, 64, 8, 64, 64, 60);
+          hg.addColorStop(0.0, 'rgba(0,0,0,0.68)');
+          hg.addColorStop(0.55, 'rgba(0,0,0,0.34)');
+          hg.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+          hctx.fillStyle = hg;
+          hctx.fillRect(0, 0, 128, 128);
+          shadowTex = new THREE.CanvasTexture(hc);
+        }
+
+        function computeResponsiveFraming(w, h) {
+          const aspect = Math.max(0.36, w / Math.max(1, h));
+          const isPortrait = aspect < 0.85;
+          baseXSpan = isPortrait ? 1.62 : (aspect < 1.15 ? 2.02 : 2.35);
+          const halfTanV = Math.tan((44 * Math.PI) / 360);
+          // Ensure full fighter width (baseXSpan + ~1.45 sprite half-width + margin) fits cleanly inside viewport
+          const halfNeed = baseXSpan + 1.52;
+          const neededZ = halfNeed / (halfTanV * aspect);
+          baseCamZ = Math.max(8.2, Math.min(19.5, neededZ));
+          baseCamY = isPortrait ? 2.45 : 2.95;
+          baseLookY = isPortrait ? 1.50 : 1.48;
+          if (fighterA) fighterA.baseX = -baseXSpan;
+          if (fighterB) fighterB.baseX = baseXSpan;
+        }
 
         function ensureInit() {
           if (typeof THREE === 'undefined') return false;
@@ -22777,7 +22879,7 @@
           }
           if (!scene) {
             scene = new THREE.Scene();
-            camera = new THREE.PerspectiveCamera(44, 1, 0.1, 90);
+            camera = new THREE.PerspectiveCamera(44, 1, 0.1, 100);
             const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 0.95);
             scene.add(hemi);
             const dir = new THREE.DirectionalLight(0xfffbeb, 1.05);
@@ -22787,6 +22889,7 @@
             fxGroup = new THREE.Group();
             scene.add(stageGroup);
             scene.add(fxGroup);
+            makeProceduralTextures();
           }
           resize();
           return true;
@@ -22796,11 +22899,12 @@
           if (!renderer || !camera) return;
           const wrap = $('arena-3d-wrap');
           if (!wrap) return;
-          const w = Math.max(240, wrap.clientWidth || 340);
-          const h = Math.max(200, wrap.clientHeight || 300);
+          const w = Math.max(240, wrap.clientWidth || window.innerWidth || 360);
+          const h = Math.max(200, wrap.clientHeight || window.innerHeight || 600);
           renderer.setSize(w, h, false);
           camera.aspect = w / h;
           camera.updateProjectionMatrix();
+          computeResponsiveFraming(w, h);
         }
 
         function clearGroup(g) {
@@ -22826,37 +22930,29 @@
           ambientParts = [];
           currentStageId = STAGE_THEMES[stageId] ? stageId : 'plain';
           const th = STAGE_THEMES[currentStageId];
-          // v216: Transparent hybrid 3D layer directly over the painted full-screen stage illustration!
+          // v217: Pure transparent hybrid 3D layer over painted stage illustration (zero giant rings/borders)
           scene.background = null;
           scene.fog = null;
 
-          // Subtle translucent ground battle ring to anchor fighters naturally onto the painted terrain
-          const softDisc = new THREE.Mesh(
-            new THREE.CircleGeometry(4.9, 40),
-            new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.24, depthWrite: false })
-          );
-          softDisc.rotation.x = -Math.PI / 2;
-          softDisc.position.y = 0.005;
-          stageGroup.add(softDisc);
-
-          const rimGeo = new THREE.RingGeometry(4.55, 4.78, 48);
-          const rimMat = new THREE.MeshBasicMaterial({ color: th.rim, side: THREE.DoubleSide, transparent: true, opacity: 0.36, depthWrite: false });
-          const rimMesh = new THREE.Mesh(rimGeo, rimMat);
-          rimMesh.rotation.x = -Math.PI / 2;
-          rimMesh.position.y = 0.015;
-          stageGroup.add(rimMesh);
-
-          // Stage-matched ambient drifting particles (snow, leaves, desert dust, lightning sparks, ruin motes)
-          const pGeo = new THREE.SphereGeometry(0.065, 6, 6);
-          const pMat = new THREE.MeshBasicMaterial({ color: th.amb, transparent: true, opacity: 0.65 });
-          for (let i = 0; i < 32; i++) {
-            const m = new THREE.Mesh(pGeo, pMat);
-            m.position.set((Math.random() - 0.5) * 13, 0.3 + Math.random() * 5.2, (Math.random() - 0.5) * 6);
-            stageGroup.add(m);
+          // Soft glowing ambient stage motes (snowflakes, sea spray, desert dust, lightning sparks, ruin embers)
+          for (let i = 0; i < 28; i++) {
+            const spMat = new THREE.SpriteMaterial({
+              map: glowTex,
+              color: th.amb,
+              transparent: true,
+              opacity: 0.25 + Math.random() * 0.42,
+              blending: THREE.AdditiveBlending,
+              depthWrite: false
+            });
+            const sp = new THREE.Sprite(spMat);
+            const sz = 0.14 + Math.random() * 0.24;
+            sp.scale.set(sz, sz, 1);
+            sp.position.set((Math.random() - 0.5) * 11, 0.2 + Math.random() * 4.8, (Math.random() - 0.5) * 4.5);
+            stageGroup.add(sp);
             ambientParts.push({
-              mesh: m,
-              spdY: th.dirY * (0.6 + Math.random() * 0.7),
-              spdX: th.driftX * (0.4 + Math.random() * 0.6),
+              mesh: sp,
+              spdY: th.dirY * (0.55 + Math.random() * 0.65),
+              spdX: th.driftX * (0.35 + Math.random() * 0.65),
               ph: Math.random() * 6.28
             });
           }
@@ -22865,25 +22961,30 @@
         function createFighter(fighter, side) {
           const info = getBattle3DSpriteInfo(fighter);
           const group = new THREE.Group();
-          const baseX = (side === 'A') ? -2.45 : 2.45;
+          const baseX = (side === 'A') ? -baseXSpan : baseXSpan;
           group.position.set(baseX, 0, 0);
 
-          const shGeo = new THREE.CircleGeometry(1.15, 20);
-          const shMat = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.36, depthWrite: false });
+          // Soft elliptical ground contact shadow
+          const shGeo = new THREE.PlaneGeometry(info.w * 0.96, info.w * 0.38);
+          const shMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: 0.78, depthWrite: false });
           const shadow = new THREE.Mesh(shGeo, shMat);
           shadow.rotation.x = -Math.PI / 2;
-          shadow.position.y = 0.03;
+          shadow.position.set(0, 0.02, 0);
           group.add(shadow);
 
-          const auraGeo = new THREE.RingGeometry(1.05, 1.42, 28);
-          const auraMat = new THREE.MeshBasicMaterial({ color: 0xfacc15, side: THREE.DoubleSide, transparent: true, opacity: 0.0, depthWrite: false });
+          // Soft additive floor aura (visible only during windup / specials)
+          const auraGeo = new THREE.PlaneGeometry(info.w * 1.35, info.w * 0.75);
+          const auraMat = new THREE.MeshBasicMaterial({
+            map: glowTex, color: 0xfacc15, transparent: true, opacity: 0.0,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          });
           const aura = new THREE.Mesh(auraGeo, auraMat);
           aura.rotation.x = -Math.PI / 2;
-          aura.position.y = 0.05;
+          aura.position.set(0, 0.04, 0);
           group.add(aura);
 
           const spGeo = new THREE.PlaneGeometry(info.w, info.h);
-          const spMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.05, side: THREE.DoubleSide, opacity: 1 });
+          const spMat = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, side: THREE.DoubleSide, opacity: 1, color: 0xffffff });
           if (info.url) {
             const loader = new THREE.TextureLoader();
             loader.load(info.url, (tex) => {
@@ -22901,7 +23002,7 @@
 
           if (!info.isCutout) {
             const frame = new THREE.Mesh(
-              new THREE.PlaneGeometry(info.w + 0.22, info.h + 0.22),
+              new THREE.PlaneGeometry(info.w + 0.18, info.h + 0.18),
               new THREE.MeshBasicMaterial({ color: side === 'A' ? 0xf43f5e : 0x38bdf8, side: THREE.DoubleSide })
             );
             frame.position.set(0, info.h * 0.5 + 0.02, -0.04);
@@ -22910,33 +23011,69 @@
 
           stageGroup.add(group);
           return {
-            side, baseX, group, sprite, shadow, aura, auraMat, info,
+            side, baseX, group, sprite, spMat, shadow, aura, auraMat, info,
             x: baseX, y: 0, z: 0,
-            vx: 0, vy: 0, rotZ: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
-            ko: false, winBounce: false
+            flashT: 0, ko: false, winBounce: false
           };
         }
 
-        function spawnBurst(x, y, z, hex, count = 22, speed = 4.2) {
+        function spawnGlowBurst(x, y, z, pal, count = 24, speed = 4.5, sizeBase = 0.42, inward = false) {
           if (!fxGroup) return;
-          const geo = new THREE.SphereGeometry(0.11, 6, 6);
           for (let i = 0; i < count; i++) {
-            const mat = new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.95 });
-            const m = new THREE.Mesh(geo, mat);
-            m.position.set(x, y, z);
-            fxGroup.add(m);
-            const ang = Math.random() * Math.PI * 2;
-            const spd = speed * (0.4 + Math.random() * 0.9);
-            particles.push({
-              mesh: m,
-              vx: Math.cos(ang) * spd,
-              vy: (Math.random() * 0.8 + 0.35) * spd,
-              vz: Math.sin(ang) * spd * 0.7,
-              life: 0.45 + Math.random() * 0.35,
-              maxLife: 0.80
+            const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+            const mat = new THREE.SpriteMaterial({
+              map: glowTex, color: col, transparent: true, opacity: 0.95,
+              blending: THREE.AdditiveBlending, depthWrite: false
             });
+            const sp = new THREE.Sprite(mat);
+            const sz = sizeBase * (0.55 + Math.random() * 0.95);
+            sp.scale.set(sz, sz, 1);
+            const ang = Math.random() * Math.PI * 2;
+            const elev = (Math.random() - 0.35) * Math.PI * 0.8;
+            if (inward) {
+              const r = 1.4 + Math.random() * 1.1;
+              sp.position.set(x + Math.cos(ang) * r, y + Math.sin(elev) * r * 0.7, z + (Math.random() - 0.5) * 0.5);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp,
+                vx: (x - sp.position.x) * 2.6,
+                vy: (y - sp.position.y) * 2.6,
+                vz: (z - sp.position.z) * 2.6,
+                gravity: 0,
+                life: 0.36 + Math.random() * 0.16,
+                maxLife: 0.52,
+                baseSize: sz
+              });
+            } else {
+              sp.position.set(x, y, z);
+              fxGroup.add(sp);
+              const spd = speed * (0.35 + Math.random() * 0.95);
+              particles.push({
+                mesh: sp,
+                vx: Math.cos(ang) * Math.cos(elev) * spd,
+                vy: (Math.abs(Math.sin(elev)) * 0.75 + 0.25) * spd,
+                vz: Math.sin(ang) * spd * 0.45,
+                gravity: 6.2,
+                life: 0.38 + Math.random() * 0.34,
+                maxLife: 0.72,
+                baseSize: sz
+              });
+            }
           }
+        }
+
+        function spawnShockwave(x, y, z, colorHex, startScale, endScale, dur) {
+          if (!fxGroup) return;
+          const mat = new THREE.SpriteMaterial({
+            map: ringTex, color: colorHex, transparent: true, opacity: 0.95,
+            blending: THREE.AdditiveBlending, depthWrite: false
+          });
+          const sp = new THREE.Sprite(mat);
+          sp.position.set(x, y, z);
+          sp.scale.set(startScale, startScale, 1);
+          fxGroup.add(sp);
+          shockwaves.push({ mesh: sp, s0: startScale, s1: endScale, t: 0, dur });
         }
 
         function start(fa, fb, activeStage) {
@@ -22949,14 +23086,17 @@
           const stImg = $('arena-stage-img');
           if (stImg) stImg.classList.remove('hidden');
           resize();
-          buildStage((activeStage && activeStage.id) || 'snow');
+          buildStage((activeStage && activeStage.id) || 'plain');
           fighterA = createFighter(fa, 'A');
           fighterB = createFighter(fb, 'B');
-          fighterA.y = 3.2; fighterB.y = 3.2;
-          introT = 0.65;
+          fighterA.y = 3.0; fighterB.y = 3.0;
+          introT = 0.58;
+          hitstopT = 0;
           clockT = 0;
-          camTargetX = 0; camTargetY = 3.25; camTargetZ = 8.8;
-          camLookX = 0; camLookY = 1.45; camLookZ = 0;
+          camTargetX = 0; camTargetY = baseCamY; camTargetZ = baseCamZ;
+          camLookX = 0; camLookY = baseLookY; camLookZ = 0;
+          camera.position.set(0, baseCamY + 0.8, baseCamZ * 1.08);
+          camera.lookAt(0, baseLookY, 0);
           running = true;
           lastTs = performance.now();
           rafId = requestAnimationFrame(loop);
@@ -22969,8 +23109,9 @@
           clearGroup(stageGroup);
           clearGroup(fxGroup);
           disposeTextures();
-          particles = []; ambientParts = []; projectiles = [];
+          particles = []; ambientParts = []; projectiles = []; shockwaves = [];
           fighterA = null; fighterB = null;
+          hitstopT = 0;
           if (hideEl) {
             const wrap = $('arena-3d-wrap');
             const clash = $('arena-clash-stage');
@@ -22979,22 +23120,35 @@
           }
         }
 
+        function isRunning() { return running; }
+
+        function shield(side, style) {
+          if (!running) return;
+          const f = (side === 'A') ? fighterA : fighterB;
+          if (!f) return;
+          const pal = ELEM_PALETTES[style] || ELEM_PALETTES.water;
+          spawnShockwave(f.x, 1.45, 0.55, pal.core, 0.9, 2.8, 0.42);
+          spawnShockwave(f.x, 1.45, 0.52, pal.mid, 0.7, 3.2, 0.48);
+          spawnGlowBurst(f.x, 1.45, 0.45, pal, 16, 3.2, 0.36, false);
+        }
+
         function windup(side, style, isSpec) {
           if (!running) return;
           const att = (side === 'A') ? fighterA : fighterB;
           if (!att || att.ko) return;
-          const hex = ELEM_COLORS[style] || 0xfacc15;
+          const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           att.state = 'windup';
           att.stateT = 0;
-          att.stateDur = isSpec ? 0.85 : 0.48;
-          att.auraMat.color.setHex(hex);
-          att.auraMat.opacity = isSpec ? 0.92 : 0.60;
-          camTargetX = att.baseX * 0.42;
-          camTargetY = isSpec ? 2.55 : 2.95;
-          camTargetZ = isSpec ? 6.6 : 7.6;
-          camLookX = att.baseX * 0.48;
-          camLookY = 1.55;
-          spawnBurst(att.x, 0.35, 0, hex, isSpec ? 22 : 10, 2.8);
+          att.stateDur = isSpec ? 0.82 : 0.46;
+          att.auraMat.color.setHex(pal.mid);
+          att.auraMat.opacity = isSpec ? 0.92 : 0.62;
+          camTargetX = att.baseX * 0.24;
+          camTargetY = baseCamY * (isSpec ? 0.86 : 0.94);
+          camTargetZ = baseCamZ * (isSpec ? 0.86 : 0.93);
+          camLookX = att.baseX * 0.28;
+          camLookY = baseLookY + 0.08;
+          spawnGlowBurst(att.x, 1.35, 0.25, pal, isSpec ? 22 : 12, 3.2, isSpec ? 0.44 : 0.32, true);
+          if (isSpec) spawnShockwave(att.x, 1.35, 0.3, pal.mid, 2.6, 0.5, 0.42);
         }
 
         function attack(side, style, isSpec) {
@@ -23002,55 +23156,70 @@
           const att = (side === 'A') ? fighterA : fighterB;
           const def = (side === 'A') ? fighterB : fighterA;
           if (!att || !def || att.ko) return;
-          const hex = ELEM_COLORS[style] || 0xfacc15;
+          const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const dir = (side === 'A') ? 1 : -1;
-          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning'].includes(style);
+          const isRanged = ['fire', 'water', 'wind', 'ice', 'lightning', 'poison'].includes(style);
           if (isRanged) {
-            // v216: Multi-orb elemental breath/beam stream from attacker's head across the stage!
+            // v217: Luminous additive elemental breath/beam stream with core + outer billow + wave turbulence
             att.state = 'cast';
             att.stateT = 0;
             att.stateDur = 0.48;
-            const streamCount = isSpec ? 12 : 7;
-            for (let i = 0; i < streamCount; i++) {
-              const rad = (isSpec ? 0.38 : 0.24) * (1.15 - (i / streamCount) * 0.55);
-              const orb = new THREE.Mesh(
-                new THREE.SphereGeometry(rad, 10, 10),
-                new THREE.MeshBasicMaterial({ color: (i % 2 === 0) ? hex : 0xfef08a, transparent: true, opacity: 0.92 })
-              );
-              const sx = att.x + dir * 0.95;
-              const sy = 1.65 + (Math.random() - 0.5) * 0.35;
-              orb.position.set(sx, sy, 0.25 + (Math.random() - 0.5) * 0.25);
-              fxGroup.add(orb);
+            const sxBase = att.x + dir * 0.82;
+            const syBase = 1.62;
+            spawnShockwave(sxBase, syBase, 0.38, pal.core, 0.4, isSpec ? 1.85 : 1.25, 0.28);
+            const count = isSpec ? 30 : 20;
+            for (let i = 0; i < count; i++) {
+              const isCore = (i % 3 === 0);
+              const col = isCore ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+              const mat = new THREE.SpriteMaterial({
+                map: glowTex, color: col, transparent: true, opacity: isCore ? 0.95 : 0.82,
+                blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const sz = (isSpec ? 1.05 : 0.72) * (isCore ? 0.62 : 1.15) * (0.75 + Math.random() * 0.55);
+              sp.scale.set(sz, sz, 1);
+              sp.position.set(sxBase, syBase, 0.35 + (Math.random() - 0.5) * 0.2);
+              fxGroup.add(sp);
               projectiles.push({
-                mesh: orb, sx, sy, ex: def.x, ey: 1.45 + (Math.random() - 0.5) * 0.45,
-                t: -i * 0.025, dur: isSpec ? 0.32 : 0.26, hex
+                mesh: sp, sx: sxBase, sy: syBase + (Math.random() - 0.5) * 0.22,
+                ex: def.x + (Math.random() - 0.5) * 0.45, ey: 1.42 + (Math.random() - 0.5) * 0.52,
+                t: -i * (isSpec ? 0.011 : 0.012), dur: isSpec ? 0.29 : 0.23,
+                waveAmp: (style === 'wind' ? 0.36 : 0.16) * (0.5 + Math.random() * 0.8),
+                waveFreq: 9 + Math.random() * 6,
+                baseSize: sz, isSlash: false
               });
             }
           } else {
-            // v216: Fierce melee dash + 3 glowing claw-slash streaks across target!
+            // v217: Fierce melee lunge + 3 razor-sharp luminous claw slashes across target
             att.state = 'dash';
             att.stateT = 0;
-            att.stateDur = isSpec ? 0.54 : 0.44;
-            for (let k = -1; k <= 1; k++) {
-              const slash = new THREE.Mesh(
-                new THREE.PlaneGeometry(0.18, isSpec ? 2.6 : 1.9),
-                new THREE.MeshBasicMaterial({ color: k === 0 ? 0xffffff : hex, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
-              );
-              slash.position.set(def.x + k * 0.32, 1.55 + k * 0.14, 0.45);
-              slash.rotation.z = dir * -0.58;
+            att.stateDur = isSpec ? 0.52 : 0.42;
+            const slashCount = isSpec ? 4 : 3;
+            for (let k = 0; k < slashCount; k++) {
+              const off = (k - (slashCount - 1) / 2) * 0.34;
+              const col = (k === 1) ? pal.core : ((k % 2 === 0) ? pal.mid : pal.outer);
+              const sGeo = new THREE.PlaneGeometry(isSpec ? 2.9 : 2.25, isSpec ? 0.42 : 0.32);
+              const sMat = new THREE.MeshBasicMaterial({
+                map: slashTex, color: col, transparent: true, opacity: 0.98,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const slash = new THREE.Mesh(sGeo, sMat);
+              slash.position.set(def.x + off * 0.65, 1.55 + off * 0.45, 0.55 + k * 0.02);
+              slash.rotation.z = dir * (-0.68 + (k - 1) * 0.14);
               fxGroup.add(slash);
               projectiles.push({
-                mesh: slash, sx: def.x + k * 0.32, sy: 1.55 + k * 0.14,
-                ex: def.x + k * 0.32 + dir * 0.25, ey: 1.25,
-                t: -0.14 - Math.abs(k) * 0.03, dur: 0.24, hex, isSlash: true
+                mesh: slash,
+                sx: def.x + off * 0.65 - dir * 0.35, sy: 1.75 + off * 0.45,
+                ex: def.x + off * 0.65 + dir * 0.35, ey: 1.25 + off * 0.45,
+                t: -0.14 - k * 0.032, dur: 0.24, isSlash: true
               });
             }
           }
-          spawnBurst(att.x, 0.2, 0, 0xfde68a, 12, 2.8);
-          camTargetX = 0;
-          camTargetY = 2.65;
-          camTargetZ = isSpec ? 7.2 : 8.2;
-          camLookX = def.baseX * 0.25;
+          spawnGlowBurst(att.x, 0.25, 0.1, { core: 0xffffff, mid: 0xfde68a, outer: pal.mid }, 10, 2.8, 0.32, false);
+          camTargetX = def.baseX * 0.12;
+          camTargetY = baseCamY * 0.92;
+          camTargetZ = baseCamZ * (isSpec ? 0.88 : 0.94);
+          camLookX = def.baseX * 0.16;
         }
 
         function hit(dmgSide, style, isSpec, isKo) {
@@ -23058,27 +23227,34 @@
           const def = (dmgSide === 'A') ? fighterA : fighterB;
           const att = (dmgSide === 'A') ? fighterB : fighterA;
           if (!def) return;
-          const hex = ELEM_COLORS[style] || 0xf97316;
-          camShakeT = isKo ? 0.55 : (isSpec ? 0.42 : 0.26);
-          camShakeAmt = isKo ? 0.42 : (isSpec ? 0.30 : 0.16);
-          spawnBurst(def.x, 1.45, 0.2, hex, isKo ? 38 : (isSpec ? 28 : 18), isKo ? 5.6 : 4.2);
-          spawnBurst(def.x, 0.2, 0, 0xf3d8a3, 14, 3.0);
+          const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
+          // Tactile Hitstop freeze + bright impact flash + expanding double shockwave
+          hitstopT = isKo ? 0.15 : (isSpec ? 0.12 : 0.08);
+          camShakeT = isKo ? 0.52 : (isSpec ? 0.38 : 0.24);
+          camShakeAmt = isKo ? 0.36 : (isSpec ? 0.24 : 0.14);
+          def.flashT = isKo ? 0.32 : 0.18;
+
+          spawnShockwave(def.x, 1.48, 0.52, pal.core, 0.45, isKo ? 4.2 : (isSpec ? 3.2 : 2.2), 0.34);
+          spawnShockwave(def.x, 1.48, 0.48, pal.mid, 0.35, isKo ? 4.8 : (isSpec ? 3.6 : 2.5), 0.42);
+          spawnGlowBurst(def.x, 1.45, 0.35, pal, isKo ? 42 : (isSpec ? 32 : 22), isKo ? 6.2 : 4.8, isSpec ? 0.56 : 0.42, false);
+          spawnGlowBurst(def.x, 0.22, 0.15, { core: 0xfffbeb, mid: 0xfde68a, outer: 0xd97706 }, 12, 3.2, 0.36, false);
+
           if (isKo) {
             def.ko = true;
             def.state = 'ko';
             def.stateT = 0;
             if (att) att.winBounce = true;
-            camTargetX = def.baseX * 0.30;
-            camTargetY = 3.6;
-            camTargetZ = 9.0;
-            camLookX = def.baseX * 0.35;
+            camTargetX = def.baseX * 0.22;
+            camTargetY = baseCamY * 1.04;
+            camTargetZ = baseCamZ * 0.98;
+            camLookX = def.baseX * 0.25;
           } else {
             def.state = 'hit';
             def.stateT = 0;
-            def.stateDur = 0.48;
+            def.stateDur = 0.46;
             camTargetX = 0;
-            camTargetY = 3.25;
-            camTargetZ = 8.6;
+            camTargetY = baseCamY;
+            camTargetZ = baseCamZ;
             camLookX = 0;
           }
           if (att) att.auraMat.opacity = 0;
@@ -23087,20 +23263,28 @@
         function loop(ts) {
           if (!running) return;
           rafId = requestAnimationFrame(loop);
-          const dt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
+          const rawDt = Math.min(0.05, Math.max(0.001, (ts - lastTs) / 1000));
           lastTs = ts;
+
+          // Hitstop freezes fighter & projectile motion briefly while keeping camera shake & flash alive!
+          let dt = rawDt;
+          if (hitstopT > 0) {
+            hitstopT = Math.max(0, hitstopT - rawDt);
+            dt = rawDt * 0.08;
+          }
           clockT += dt;
 
           if (introT > 0) {
             introT = Math.max(0, introT - dt);
-            const p = 1 - (introT / 0.65);
-            const dropY = Math.max(0, (1 - p * p) * 3.2);
+            const p = 1 - (introT / 0.58);
+            const dropY = Math.max(0, (1 - p * p) * 3.0);
             if (fighterA) fighterA.y = dropY;
             if (fighterB) fighterB.y = dropY;
             if (introT === 0) {
-              camShakeT = 0.22; camShakeAmt = 0.14;
-              if (fighterA) spawnBurst(fighterA.baseX, 0.1, 0, 0xfde68a, 10, 2.4);
-              if (fighterB) spawnBurst(fighterB.baseX, 0.1, 0, 0xfde68a, 10, 2.4);
+              camShakeT = 0.20; camShakeAmt = 0.12;
+              const dustPal = { core: 0xfffbeb, mid: 0xfde68a, outer: 0xd97706 };
+              if (fighterA) spawnGlowBurst(fighterA.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
+              if (fighterB) spawnGlowBurst(fighterB.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
             }
           }
 
@@ -23108,59 +23292,76 @@
             if (!f) return;
             const dir = (f.side === 'A') ? 1 : -1;
             const baseScaleX = (f.side === 'B') ? -1 : 1;
-            let ox = f.baseX, oy = f.y, rot = 0, scY = 1.0;
+            let ox = f.baseX, oy = f.y, rot = 0, scY = 1.0, scXMul = 1.0;
+
+            if (f.flashT > 0) {
+              f.flashT = Math.max(0, f.flashT - rawDt);
+              const blink = Math.floor(f.flashT * 38) % 2 === 0;
+              f.spMat.color.setHex(blink ? 0xff7b7b : 0xffffff);
+            } else {
+              f.spMat.color.setHex(0xffffff);
+            }
 
             if (f.state === 'windup') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
-              ox = f.baseX - dir * Math.sin(p * Math.PI) * 0.42;
-              scY = 1.0 - Math.sin(p * Math.PI) * 0.12;
-              rot = dir * 0.12 * Math.sin(p * Math.PI);
-              f.aura.rotation.z += dt * 3.5;
+              const s = Math.sin(p * Math.PI);
+              ox = f.baseX - dir * s * 0.34;
+              scY = 1.0 - s * 0.13;
+              scXMul = 1.0 + s * 0.08;
+              rot = dir * 0.14 * s;
+              f.aura.scale.setScalar(1.0 + Math.sin(clockT * 18) * 0.12);
               if (p >= 1) f.state = 'idle';
             } else if (f.state === 'dash') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
               const lunge = Math.sin(p * Math.PI);
-              ox = f.baseX + dir * lunge * 3.35;
-              oy = Math.sin(p * Math.PI) * 0.95;
-              rot = -dir * lunge * 0.24;
+              const dist = Math.max(1.8, baseXSpan * 1.48);
+              ox = f.baseX + dir * lunge * dist;
+              oy = lunge * 0.72;
+              scY = 1.0 + lunge * 0.06;
+              scXMul = 1.0 + lunge * 0.06;
+              rot = -dir * lunge * 0.22;
               if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
             } else if (f.state === 'cast') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
-              oy = Math.sin(p * Math.PI) * 0.55;
-              rot = dir * Math.sin(p * Math.PI) * 0.18;
+              const s = Math.sin(p * Math.PI);
+              ox = f.baseX + dir * s * 0.25;
+              oy = s * 0.38;
+              scY = 1.0 + s * 0.07;
+              rot = -dir * s * 0.14;
               if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
             } else if (f.state === 'hit') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / f.stateDur);
               const kb = Math.sin(p * Math.PI);
-              ox = f.baseX - dir * kb * 1.45;
-              oy = Math.sin(p * Math.PI) * 0.45;
-              rot = dir * kb * 0.34;
+              ox = f.baseX - dir * kb * 0.92;
+              oy = kb * 0.38;
+              scY = 1.0 - kb * 0.09;
+              rot = dir * kb * 0.30;
               if (p >= 1) f.state = 'idle';
             } else if (f.state === 'ko') {
               f.stateT += dt;
               const p = Math.min(1, f.stateT / 0.55);
-              ox = f.baseX - dir * p * 1.85;
-              oy = Math.sin(p * Math.PI) * 0.75;
+              ox = f.baseX - dir * p * 1.25;
+              oy = Math.sin(p * Math.PI) * 0.65;
               rot = dir * p * 1.42;
-              scY = 1.0 - p * 0.15;
+              scY = 1.0 - p * 0.14;
             } else {
               if (f.winBounce) {
-                oy = Math.abs(Math.sin(clockT * 7.5)) * 0.65;
+                oy = Math.abs(Math.sin(clockT * 7.5)) * 0.55;
               } else if (introT <= 0) {
-                scY = 1.0 + Math.sin(clockT * 3.4 + (f.side === 'A' ? 0 : 1.7)) * 0.032;
+                scY = 1.0 + Math.sin(clockT * 3.4 + (f.side === 'A' ? 0 : 1.7)) * 0.028;
               }
             }
 
             f.x = ox;
             f.group.position.set(ox, 0, 0);
             f.sprite.position.y = f.info.h * 0.5 * scY + 0.02 + oy;
-            f.sprite.scale.set(baseScaleX, scY, 1);
+            f.sprite.scale.set(baseScaleX * scXMul, scY, 1);
             f.sprite.rotation.z = rot;
-            const shSc = Math.max(0.45, 1.0 - oy * 0.14);
+            const shSc = Math.max(0.45, 1.0 - oy * 0.15);
             f.shadow.scale.set(shSc, shSc, 1);
           });
 
@@ -23173,28 +23374,50 @@
             pr.mesh.position.x = pr.sx + (pr.ex - pr.sx) * p;
             if (pr.isSlash) {
               pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p;
-              pr.mesh.scale.set(1.0 + p * 0.5, 0.3 + Math.sin(p * Math.PI) * 1.15, 1);
-              pr.mesh.material.opacity = Math.max(0, 1.0 - p);
+              const sGrow = 0.25 + Math.sin(p * Math.PI) * 1.05;
+              pr.mesh.scale.set(0.45 + p * 0.85, sGrow, 1);
+              pr.mesh.material.opacity = Math.max(0, 1.0 - p * 0.95);
             } else {
-              pr.mesh.position.y = (pr.sy || 1.65) + ((pr.ey || 1.45) - (pr.sy || 1.65)) * p + Math.sin(p * Math.PI) * 0.35;
-              pr.mesh.scale.setScalar(1.0 + Math.sin(p * Math.PI) * 0.55);
+              const wave = Math.sin(p * pr.waveFreq) * pr.waveAmp * Math.sin(p * Math.PI);
+              pr.mesh.position.y = pr.sy + (pr.ey - pr.sy) * p + wave;
+              const sz = pr.baseSize * (0.55 + Math.sin(p * Math.PI) * 0.95);
+              pr.mesh.scale.set(sz, sz, 1);
+              pr.mesh.material.opacity = Math.max(0, Math.sin(p * Math.PI) * 0.95 + 0.15 * (1 - p));
             }
             if (p >= 1) {
               fxGroup.remove(pr.mesh);
-              pr.mesh.geometry.dispose();
-              pr.mesh.material.dispose();
+              if (pr.mesh.geometry) pr.mesh.geometry.dispose();
+              if (pr.mesh.material) pr.mesh.material.dispose();
               projectiles.splice(i, 1);
+            }
+          }
+
+          for (let i = shockwaves.length - 1; i >= 0; i--) {
+            const sw = shockwaves[i];
+            sw.t += rawDt;
+            const p = Math.min(1, sw.t / sw.dur);
+            const ease = 1 - Math.pow(1 - p, 2);
+            const sc = sw.s0 + (sw.s1 - sw.s0) * ease;
+            sw.mesh.scale.set(sc, sc, 1);
+            sw.mesh.material.opacity = Math.max(0, (1 - p) * 0.9);
+            if (p >= 1) {
+              fxGroup.remove(sw.mesh);
+              sw.mesh.material.dispose();
+              shockwaves.splice(i, 1);
             }
           }
 
           for (let i = particles.length - 1; i >= 0; i--) {
             const pt = particles[i];
-            pt.life -= dt;
-            pt.vy -= 9.5 * dt;
-            pt.mesh.position.x += pt.vx * dt;
-            pt.mesh.position.y = Math.max(0.05, pt.mesh.position.y + pt.vy * dt);
-            pt.mesh.position.z += pt.vz * dt;
-            pt.mesh.material.opacity = Math.max(0, pt.life / pt.maxLife);
+            pt.life -= rawDt;
+            pt.vy -= (pt.gravity || 0) * rawDt;
+            pt.mesh.position.x += pt.vx * rawDt;
+            pt.mesh.position.y = Math.max(0.05, pt.mesh.position.y + pt.vy * rawDt);
+            pt.mesh.position.z += pt.vz * rawDt;
+            const ratio = Math.max(0, pt.life / pt.maxLife);
+            pt.mesh.material.opacity = ratio * 0.92;
+            const sz = pt.baseSize * (0.35 + ratio * 0.75);
+            pt.mesh.scale.set(sz, sz, 1);
             if (pt.life <= 0) {
               fxGroup.remove(pt.mesh);
               pt.mesh.material.dispose();
@@ -23203,22 +23426,22 @@
           }
 
           ambientParts.forEach((ap) => {
-            ap.mesh.position.y += ap.spdY * dt;
-            ap.mesh.position.x += ((ap.spdX || 0.4) + Math.sin(clockT * 1.4 + ap.ph) * 0.35) * dt;
-            if (ap.mesh.position.y < 0.15) ap.mesh.position.y = 5.4;
-            if (ap.mesh.position.y > 5.6) ap.mesh.position.y = 0.25;
-            if (ap.mesh.position.x > 7.0) ap.mesh.position.x = -7.0;
+            ap.mesh.position.y += ap.spdY * rawDt;
+            ap.mesh.position.x += ((ap.spdX || 0.4) + Math.sin(clockT * 1.4 + ap.ph) * 0.35) * rawDt;
+            if (ap.mesh.position.y < 0.15) ap.mesh.position.y = 5.0;
+            if (ap.mesh.position.y > 5.2) ap.mesh.position.y = 0.25;
+            if (ap.mesh.position.x > 6.2) ap.mesh.position.x = -6.2;
           });
 
-          const driftX = Math.sin(clockT * 0.7) * 0.22;
+          const driftX = Math.sin(clockT * 0.65) * 0.14;
           let shX = 0, shY = 0;
           if (camShakeT > 0) {
-            camShakeT = Math.max(0, camShakeT - dt);
+            camShakeT = Math.max(0, camShakeT - rawDt);
             const k = camShakeAmt * (camShakeT / 0.35);
             shX = (Math.random() - 0.5) * k;
             shY = (Math.random() - 0.5) * k;
           }
-          const lerpK = Math.min(1, dt * 6.5);
+          const lerpK = Math.min(1, rawDt * 6.5);
           camera.position.x += (camTargetX + driftX - camera.position.x) * lerpK;
           camera.position.y += (camTargetY - camera.position.y) * lerpK;
           camera.position.z += (camTargetZ - camera.position.z) * lerpK;
@@ -23230,7 +23453,7 @@
         }
 
         window.addEventListener('resize', () => { if (running) resize(); });
-        return { start, stop, windup, attack, hit, resize };
+        return { start, stop, isRunning, shield, windup, attack, hit, resize };
       })();
 
       function playCurrentMatchWithPrediction(predictedSide) {
@@ -23642,12 +23865,16 @@
             }
             // Show Blue Guard Shield Dome on attacker if countering/blocking an attack
             if (_isGuardAct) {
-              const shEl = st.attacker === 'A' ? $('arena-shield-a') : $('arena-shield-b');
-              if (shEl) {
-                shEl.classList.remove('hidden', 'anim-shield-flash');
-                void shEl.offsetWidth;
-                shEl.classList.add('anim-shield-flash');
-                scheduleTournTimer(() => shEl.classList.add('hidden'), 560);
+              if (typeof Arena3D !== 'undefined' && Arena3D.isRunning && Arena3D.isRunning()) {
+                Arena3D.shield(st.attacker, elemStyle);
+              } else {
+                const shEl = st.attacker === 'A' ? $('arena-shield-a') : $('arena-shield-b');
+                if (shEl) {
+                  shEl.classList.remove('hidden', 'anim-shield-flash');
+                  void shEl.offsetWidth;
+                  shEl.classList.add('anim-shield-flash');
+                  scheduleTournTimer(() => shEl.classList.add('hidden'), 560);
+                }
               }
             }
             if (!instantFromSlingshot) {
