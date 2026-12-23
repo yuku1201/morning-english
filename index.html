@@ -21937,8 +21937,174 @@
       }
 
       // Heavy Web Audio API Battle SFX Synthesizer (punchy bass impacts, thunder specials, whoosh, comical slides, gong)
+      // v221: Full 18-MP3 Hybrid Battle SFX (zero-latency AudioBuffer playback + Web Audio fallback)
+      const BATTLE_SFX_MP3_MAP = {
+        fire_breath:   './assets/audio/sfx_fire_breath.mp3',
+        fire_special:  './assets/audio/sfx_fire_special.mp3',
+        wing_gust:     './assets/audio/sfx_wing_gust.mp3',
+        wind_magic:    './assets/audio/sfx_wind_magic.mp3',
+        ice_magic:     './assets/audio/sfx_ice_magic.mp3',
+        thunder_magic: './assets/audio/sfx_thunder_magic.mp3',
+        poison_magic:  './assets/audio/sfx_poison_magic.mp3',
+        dragon_roar:   './assets/audio/sfx_dragon_roar.mp3',
+        beast_roar1:   './assets/audio/sfx_beast_roar1.mp3',
+        beast_roar2:   './assets/audio/sfx_beast_roar2.mp3',
+        beast_roar3:   './assets/audio/sfx_beast_roar3.mp3',
+        heavy_step:    './assets/audio/sfx_heavy_step.mp3',
+        energy_blast:  './assets/audio/sfx_energy_blast.mp3',
+        heavy_hit:     './assets/audio/sfx_heavy_hit.mp3',
+        hit1:          './assets/audio/sfx_hit1.mp3',
+        hit2:          './assets/audio/sfx_hit2.mp3',
+        special_hit:   './assets/audio/sfx_special_hit.mp3',
+        ko_fall:       './assets/audio/sfx_ko_fall.mp3'
+      };
+      const _battleMp3Buffers = {};
+      const _battleMp3State = {};
+      let _battleMp3Preloaded = false;
+
+      function preloadBattleMp3Sfx() {
+        if (_battleMp3Preloaded) return;
+        _battleMp3Preloaded = true;
+        const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+        if (!ctx || typeof fetch !== 'function') return;
+        Object.keys(BATTLE_SFX_MP3_MAP).forEach((key) => {
+          if (_battleMp3State[key]) return;
+          _battleMp3State[key] = 'loading';
+          fetch(BATTLE_SFX_MP3_MAP[key])
+            .then((res) => (res && res.ok) ? res.arrayBuffer() : null)
+            .then((arr) => {
+              if (!arr) { _battleMp3State[key] = 'missing'; return null; }
+              return new Promise((resolve) => {
+                try {
+                  ctx.decodeAudioData(arr, (buf) => resolve(buf), () => resolve(null));
+                } catch (e) { resolve(null); }
+              });
+            })
+            .then((buf) => {
+              if (buf) { _battleMp3Buffers[key] = buf; _battleMp3State[key] = 'ready'; }
+              else { _battleMp3State[key] = 'missing'; }
+            })
+            .catch(() => { _battleMp3State[key] = 'missing'; });
+        });
+      }
+
+      function tryPlayBattleMp3(key, gainVal = 0.85, playbackRate = 1.0) {
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return true;
+        const buf = _battleMp3Buffers[key];
+        if (!buf) return false;
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return false;
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          if (playbackRate && playbackRate !== 1.0) src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(gainVal, ctx.currentTime);
+          src.connect(g);
+          g.connect(ctx.destination);
+          src.start(ctx.currentTime);
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function isDragonFighterObj(f) {
+        if (!f) return false;
+        const id = String(f.id || '');
+        const nm = String(f.name || '');
+        return id.startsWith('fire_') || id.startsWith('wind_') || id.startsWith('water_') || /ドラゴン|ワイバーン|ナーガ|ドレイク|ヴリトラ|リヴァイアサン/i.test(nm);
+      }
+
+      function playFighterRoarSfx(fighterObj, mode = 'charge') {
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
+        preloadBattleMp3Sfx();
+        const isDrg = isDragonFighterObj(fighterObj);
+        if (mode === 'ko') {
+          if (isDrg) tryPlayBattleMp3('dragon_roar', 0.72, 0.76);
+          else tryPlayBattleMp3('beast_roar3', 0.82, 0.90);
+          return;
+        }
+        if (isDrg) {
+          tryPlayBattleMp3('dragon_roar', 0.82, mode === 'intro' ? 1.05 : 1.0);
+        } else {
+          const k = Math.random() < 0.5 ? 'beast_roar1' : 'beast_roar2';
+          tryPlayBattleMp3(k, 0.76, 1.0);
+        }
+      }
+
+      function playBattleElementSfx(elemStyle, isSpec) {
+        if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
+        preloadBattleMp3Sfx();
+        let mp3Played = false;
+        if (elemStyle === 'fire') {
+          mp3Played = tryPlayBattleMp3(isSpec ? 'fire_special' : 'fire_breath', isSpec ? 0.96 : 0.86);
+          if (mp3Played) return;
+        } else if (elemStyle === 'wind') {
+          mp3Played = tryPlayBattleMp3('wind_magic', isSpec ? 0.95 : 0.85);
+          if (isSpec) tryPlayBattleMp3('wing_gust', 0.75, 0.92);
+          if (mp3Played) return;
+        } else if (elemStyle === 'ice') {
+          mp3Played = tryPlayBattleMp3('ice_magic', isSpec ? 0.95 : 0.85);
+          if (mp3Played) return;
+        } else if (elemStyle === 'lightning') {
+          mp3Played = tryPlayBattleMp3('thunder_magic', isSpec ? 0.92 : 0.82);
+          if (mp3Played) return;
+        } else if (elemStyle === 'poison') {
+          mp3Played = tryPlayBattleMp3('poison_magic', isSpec ? 0.95 : 0.85);
+          if (mp3Played) return;
+        } else if (elemStyle === 'water') {
+          mp3Played = tryPlayBattleMp3('energy_blast', isSpec ? 0.90 : 0.78, 0.86);
+          // Layer water splash synth on top of energy_blast for hydro-stream feel
+        } else if (elemStyle === 'earth') {
+          mp3Played = tryPlayBattleMp3('heavy_step', isSpec ? 0.95 : 0.85, 0.95);
+          if (mp3Played) return;
+        } else {
+          // Claw / melee attack
+          mp3Played = tryPlayBattleMp3(isSpec ? 'heavy_hit' : (Math.random() < 0.5 ? 'hit1' : 'hit2'), isSpec ? 0.94 : 0.82);
+          if (mp3Played) return;
+        }
+        try {
+          const ctx = getAudioCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const mkNoise = (dur, fType, fStart, fEnd, qVal, peak, t0) => {
+            const sz = Math.max(1, Math.floor(ctx.sampleRate * dur));
+            const b = ctx.createBuffer(1, sz, ctx.sampleRate);
+            const d = b.getChannelData(0);
+            for (let i = 0; i < sz; i++) d[i] = Math.random() * 2 - 1;
+            const s = ctx.createBufferSource(); s.buffer = b;
+            const f = ctx.createBiquadFilter(); f.type = fType; f.Q.setValueAtTime(qVal, t0);
+            f.frequency.setValueAtTime(fStart, t0);
+            if (fEnd) f.frequency.exponentialRampToValueAtTime(Math.max(25, fEnd), t0 + dur);
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.001, t0);
+            g.gain.linearRampToValueAtTime(peak, t0 + Math.min(0.05, dur * 0.2));
+            g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+            s.connect(f); f.connect(g); g.connect(ctx.destination);
+            s.start(t0); s.stop(t0 + dur);
+          };
+          const boost = (isSpec ? 1.25 : 1.0) * (mp3Played ? 0.65 : 1.0);
+          if (elemStyle === 'fire') {
+            mkNoise(isSpec ? 0.65 : 0.45, 'lowpass', 950, 220, 1.4, 0.34 * boost, now);
+          } else if (elemStyle === 'wind') {
+            mkNoise(isSpec ? 0.78 : 0.50, 'bandpass', 420, 2400, 4.2, 0.28 * boost, now);
+          } else if (elemStyle === 'water') {
+            mkNoise(isSpec ? 0.72 : 0.48, 'bandpass', 1450, 320, 1.8, 0.30 * boost, now);
+            mkNoise(0.32, 'highpass', 2400, 900, 1.5, 0.22 * boost, now + 0.14);
+          } else if (elemStyle === 'lightning' || elemStyle === 'ice') {
+            mkNoise(0.14, 'highpass', 3200, 900, 1.2, 0.34 * boost, now);
+          } else {
+            mkNoise(0.20, 'bandpass', 3600, 620, 2.5, 0.34 * boost, now);
+          }
+        } catch (e) {}
+      }
+
       function playBattleSfx(type) {
         if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
+        preloadBattleMp3Sfx();
+        if (type === 'hit' && tryPlayBattleMp3(Math.random() < 0.5 ? 'hit1' : 'hit2', 0.82)) return;
+        if (type === 'boom_special' && tryPlayBattleMp3('special_hit', 0.95)) return;
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
@@ -23085,7 +23251,7 @@
 
           stageGroup.add(group);
           return {
-            side, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, shadow, aura, auraMat, info,
+            side, raw: fighter, baseX, hoverY: info.hoverY || 0, group, sprite, spMat, shadow, aura, auraMat, info,
             x: baseX, y: 0, z: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
             ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
@@ -23224,30 +23390,78 @@
             // Rising embers (negative gravity!)
             spawnGlowBurst(defX, defY, 0.4, pal, Math.round(28 * mult), 3.8 * mult, 0.28, false, -3.5);
           } else if (style === 'wind') {
-            // Spiraling 3D Tornado (stacked tilted glowing vortex rings rising around defender)
-            const ringCount = isKo ? 12 : (isSpec ? 9 : 6);
+            // v219: Full-Screen Giant Funnel Tornado engulfing the entire battlefield!
+            const ringCount = isKo ? 24 : (isSpec ? 20 : 16);
+            const funnelCx = defX * 0.55; // Spreads across center & defender to swallow the screen!
             for (let i = 0; i < ringCount; i++) {
-              const rGeo = new THREE.PlaneGeometry((1.3 + i * 0.24) * mult, (0.48 + i * 0.08) * mult);
+              const frac = i / Math.max(1, ringCount - 1);
+              const funnelW = (1.15 + Math.pow(frac, 1.15) * (isSpec || isKo ? 5.6 : 4.2)) * mult;
+              const funnelH = (0.42 + frac * 1.15) * mult;
+              const rGeo = new THREE.PlaneGeometry(funnelW, funnelH);
               const rMat = new THREE.MeshBasicMaterial({
-                map: ringTex, color: i % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.9,
+                map: ringTex, color: (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer),
+                transparent: true, opacity: 0.92,
                 blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
               });
               const ring = new THREE.Mesh(rGeo, rMat);
-              ring.position.set(defX, 0.25 + i * 0.32, 0.45);
-              ring.rotation.x = Math.PI * 0.32;
-              ring.rotation.z = i * 0.55;
+              ring.position.set(funnelCx + Math.sin(i * 0.7) * 0.35, 0.08 + frac * 4.6, 0.48 + (i % 2) * 0.05);
+              ring.rotation.x = Math.PI * 0.34;
+              ring.rotation.z = i * 0.48;
               fxGroup.add(ring);
               customFx.push({
-                mesh: ring, t: -i * 0.02, dur: 0.56 * mult, kind: 'tornado',
-                vy: 2.4 * mult, spin: (i % 2 === 0 ? 11 : -9)
+                mesh: ring, t: -i * 0.015, dur: 0.72 * mult, kind: 'tornado',
+                vy: (1.9 + frac * 1.4) * mult, spin: (i % 2 === 0 ? 13 : -11),
+                swayAmp: 0.28 + frac * 0.45, swayPh: i * 0.65, baseX: funnelCx
               });
             }
-            spawnGlowBurst(defX, defY, 0.4, pal, Math.round(22 * mult), 5.2 * mult, 0.36, false, -1.5);
+            // Spiraling vertical wind ribbons whipping across the entire screen
+            const ribCount = isKo ? 18 : (isSpec ? 14 : 10);
+            for (let k = 0; k < ribCount; k++) {
+              const bGeo = new THREE.PlaneGeometry((2.4 + Math.random() * 2.2) * mult, 0.26 + Math.random() * 0.16);
+              const bMat = new THREE.MeshBasicMaterial({
+                map: slashTex, color: k % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.88,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const rib = new THREE.Mesh(bGeo, bMat);
+              const rx = funnelCx + (Math.random() - 0.5) * 4.2;
+              const ry = 0.4 + Math.random() * 4.0;
+              rib.position.set(rx, ry, 0.55);
+              rib.rotation.z = 0.22 + (Math.random() - 0.5) * 0.35;
+              fxGroup.add(rib);
+              customFx.push({
+                mesh: rib, t: -k * 0.022, dur: 0.58 * mult, kind: 'tornado',
+                vy: (2.8 + Math.random() * 1.8) * mult, spin: (k % 2 === 0 ? 7 : -7),
+                swayAmp: 1.4 + Math.random() * 1.2, swayPh: k * 0.9, baseX: funnelCx
+              });
+            }
+            // Swirling storm motes sucked skyward across the whole arena
+            spawnGlowBurst(funnelCx, 1.4, 0.42, pal, Math.round(36 * mult), 5.8 * mult, 0.36, false, -3.2);
           } else if (style === 'water') {
-            // Aqua splash geyser erupting upward & outward + white-blue foam droplets
-            spawnGlowBurst(defX, defY, 0.42, pal, Math.round(30 * mult), 5.4 * mult, 0.48, false, 8.8, dropletTex);
-            spawnShockwave(defX, 0.28, 0.35, pal.core, 0.5, 3.6 * mult, 0.44);
-            spawnShockwave(defX, 0.28, 0.32, pal.mid, 0.4, 4.4 * mult, 0.52);
+            // v219: Towering Water Geyser Pillar + Arcing Ocean Spray + Triple Floor Ripples!
+            const pillarCount = isKo ? 20 : (isSpec ? 16 : 12);
+            for (let i = 0; i < pillarCount; i++) {
+              const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+              const mat = new THREE.SpriteMaterial({
+                map: flameTex, color: col, transparent: true, opacity: 0.92,
+                blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const w = (0.85 + Math.random() * 0.78) * mult;
+              const h = (1.8 + Math.random() * 1.65) * mult;
+              sp.scale.set(w, h, 1);
+              sp.position.set(defX + (Math.random() - 0.5) * 1.25 * mult, 0.25 + Math.random() * 0.45, 0.44 + (Math.random() - 0.5) * 0.28);
+              fxGroup.add(sp);
+              customFx.push({
+                mesh: sp, t: -i * 0.016, dur: 0.56 * mult, kind: 'pillar',
+                vy: (3.8 + Math.random() * 2.8) * mult, baseW: w, baseH: h
+              });
+            }
+            // Arcing high-velocity water spray droplets & bright white sea foam!
+            spawnGlowBurst(defX, defY + 0.4, 0.48, pal, Math.round(42 * mult), 6.4 * mult, 0.52, false, 10.2, dropletTex);
+            spawnGlowBurst(defX, 0.55, 0.45, { core: 0xffffff, mid: 0xe0f2fe, outer: pal.mid }, Math.round(20 * mult), 4.6 * mult, 0.36, false, 6.5);
+            spawnShockwave(defX, 0.26, 0.38, 0xffffff, 0.45, 3.8 * mult, 0.40);
+            spawnShockwave(defX, 0.26, 0.35, pal.core, 0.40, 4.6 * mult, 0.48);
+            spawnShockwave(defX, 0.26, 0.32, pal.mid, 0.35, 5.4 * mult, 0.56);
           } else if (style === 'lightning') {
             spawnLightningBolt(defX, defY, pal, isSpec || isKo);
             spawnGlowBurst(defX, defY, 0.42, pal, Math.round(28 * mult), 6.2 * mult, 0.32, false, 4.5);
@@ -23306,6 +23520,7 @@
           camLookX = 0; camLookY = baseLookY; camLookZ = 0;
           camera.position.set(0, baseCamY + 0.8, baseCamZ * 1.08);
           camera.lookAt(0, baseLookY, 0);
+          if (typeof preloadBattleMp3Sfx === 'function') preloadBattleMp3Sfx();
           running = true;
           lastTs = performance.now();
           rafId = requestAnimationFrame(loop);
@@ -23356,7 +23571,10 @@
           att.stateDur = isSpec ? 0.82 : 0.46;
           att.auraMat.color.setHex(pal.mid);
           att.auraMat.opacity = isSpec ? 0.92 : 0.62;
-          if (isSpec) veilT = Math.max(veilT, 0.95);
+          if (isSpec) {
+            veilT = Math.max(veilT, 0.95);
+            if (typeof playFighterRoarSfx === 'function') playFighterRoarSfx(att.raw, 'charge');
+          }
 
           camTargetX = att.baseX * 0.24;
           camTargetY = baseCamY * (isSpec ? 0.85 : 0.94);
@@ -23376,6 +23594,7 @@
           const att = (side === 'A') ? fighterA : fighterB;
           const def = (side === 'A') ? fighterB : fighterA;
           if (!att || !def || att.ko) return;
+          if (typeof playBattleElementSfx === 'function') playBattleElementSfx(style, isSpec);
           const pal = ELEM_PALETTES[style] || ELEM_PALETTES.fire;
           const dir = (side === 'A') ? 1 : -1;
           const sxBase = att.x + dir * 0.82;
@@ -23407,12 +23626,12 @@
               });
             }
           } else if (style === 'wind') {
-            // 🌪️ Spinning curved crescent kamaitachi wind blades!
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.48;
-            spawnShockwave(sxBase, syBase, 0.4, pal.mid, 0.4, isSpec ? 2.2 : 1.4, 0.26);
-            const blades = isSpec ? 6 : 4;
+            // v219: Spinning crescent kamaitachi blades + full-screen sweeping storm gusts!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.50;
+            spawnShockwave(sxBase, syBase, 0.4, pal.mid, 0.45, isSpec ? 2.5 : 1.6, 0.28);
+            const blades = isSpec ? 8 : 5;
             for (let i = 0; i < blades; i++) {
-              const bGeo = new THREE.PlaneGeometry(isSpec ? 1.85 : 1.35, isSpec ? 1.85 : 1.35);
+              const bGeo = new THREE.PlaneGeometry(isSpec ? 2.15 : 1.55, isSpec ? 2.15 : 1.55);
               const bMat = new THREE.MeshBasicMaterial({
                 map: crescentTex, color: i % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.96,
                 blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
@@ -23422,34 +23641,53 @@
               blade.scale.x = dir;
               fxGroup.add(blade);
               projectiles.push({
-                mesh: blade, sx: sxBase, sy: syBase + (i - (blades - 1) / 2) * 0.38,
-                ex: def.x, ey: defY + (i - (blades - 1) / 2) * 0.44,
-                t: -i * 0.032, dur: isSpec ? 0.27 : 0.22,
-                kind: 'wind', arcAmp: (i % 2 === 0 ? 1 : -1) * (0.45 + Math.random() * 0.35),
-                spinDir: dir * (10 + i * 2)
+                mesh: blade, sx: sxBase, sy: syBase + (i - (blades - 1) / 2) * 0.42,
+                ex: def.x + dir * 0.45, ey: defY + (i - (blades - 1) / 2) * 0.52,
+                t: -i * 0.024, dur: isSpec ? 0.27 : 0.22,
+                kind: 'wind', arcAmp: (i % 2 === 0 ? 1 : -1) * (0.55 + Math.random() * 0.45),
+                spinDir: dir * (12 + i * 2)
+              });
+            }
+            // Full-screen sweeping horizontal gale ribbons
+            const gusts = isSpec ? 10 : 6;
+            for (let g = 0; g < gusts; g++) {
+              const gGeo = new THREE.PlaneGeometry(3.4 + Math.random() * 1.8, 0.22);
+              const gMat = new THREE.MeshBasicMaterial({
+                map: slashTex, color: g % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.85,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const gust = new THREE.Mesh(gGeo, gMat);
+              const gy = 0.5 + (g / gusts) * 3.8;
+              gust.position.set(-dir * 4.5, gy, 0.44);
+              fxGroup.add(gust);
+              projectiles.push({
+                mesh: gust, sx: -dir * 4.2, sy: gy, ex: dir * 4.5, ey: gy + (Math.random() - 0.5) * 0.6,
+                t: -g * 0.02, dur: 0.28, kind: 'spear'
               });
             }
           } else if (style === 'water') {
-            // 💧 Surging sinusoidal high-pressure hydro-jet ribbon!
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.50;
-            spawnShockwave(sxBase, syBase, 0.4, pal.core, 0.4, isSpec ? 2.0 : 1.3, 0.28);
-            const count = isSpec ? 34 : 22;
+            // v219: Thick surging multi-layer hydro-torrent + white foam spray!
+            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.52;
+            spawnShockwave(sxBase, syBase, 0.4, pal.core, 0.45, isSpec ? 2.3 : 1.5, 0.28);
+            const count = isSpec ? 48 : 32;
             for (let i = 0; i < count; i++) {
-              const col = (i % 3 === 0) ? pal.core : ((i % 3 === 1) ? pal.mid : pal.outer);
+              const isCore = (i % 3 === 0);
+              const col = isCore ? 0xffffff : ((i % 3 === 1) ? pal.core : pal.mid);
               const mat = new THREE.SpriteMaterial({
-                map: (i % 2 === 0) ? dropletTex : glowTex, color: col, transparent: true, opacity: 0.92,
+                map: (i % 2 === 0) ? dropletTex : flameTex, color: col, transparent: true, opacity: 0.94,
                 blending: THREE.AdditiveBlending, depthWrite: false
               });
               const sp = new THREE.Sprite(mat);
-              const sz = (isSpec ? 1.05 : 0.72) * (0.7 + Math.random() * 0.5);
-              sp.scale.set(sz * 1.35, sz * 0.75, 1);
-              sp.position.set(sxBase, syBase, 0.4);
+              const sz = (isSpec ? 1.25 : 0.92) * (isCore ? 0.72 : 1.15) * (0.7 + Math.random() * 0.55);
+              sp.scale.set(sz * 1.45, sz * 0.82, 1);
+              sp.position.set(sxBase, syBase, 0.42);
               fxGroup.add(sp);
+              const spreadY = (Math.random() - 0.5) * (isSpec ? 1.05 : 0.72);
               projectiles.push({
-                mesh: sp, sx: sxBase, sy: syBase,
-                ex: def.x, ey: defY + (Math.random() - 0.5) * 0.35,
-                t: -i * 0.009, dur: isSpec ? 0.29 : 0.23,
-                kind: 'water', waveAmp: 0.32, wavePhase: i * 0.42, baseSize: sz
+                mesh: sp, sx: sxBase, sy: syBase + (Math.random() - 0.5) * 0.22,
+                ex: def.x + (Math.random() - 0.5) * 0.45, ey: defY + spreadY,
+                t: -i * (isSpec ? 0.006 : 0.008), dur: isSpec ? 0.29 : 0.23,
+                kind: 'water', waveAmp: 0.36, wavePhase: i * 0.35, baseSize: sz
               });
             }
           } else if (style === 'lightning') {
@@ -23542,9 +23780,22 @@
           camShakeT = isKo ? 0.68 : (isSpec ? 0.42 : 0.24);
           camShakeAmt = isKo ? 0.46 : (isSpec ? 0.26 : 0.14);
           def.flashT = isKo ? 0.42 : (isSpec ? 0.24 : 0.16);
+          if (typeof tryPlayBattleMp3 === 'function') {
+            if (isKo || isSpec) {
+              tryPlayBattleMp3('special_hit', isKo ? 0.98 : 0.92);
+            } else {
+              tryPlayBattleMp3(Math.random() < 0.5 ? 'hit1' : 'hit2', 0.82);
+            }
+          }
           if (isKo) {
             veilT = 1.25;
             flashOverlayT = 0.22;
+            if (style === 'fire' && typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('fire_special', 0.86, 0.92);
+            if (typeof playFighterRoarSfx === 'function') playFighterRoarSfx(def.raw, 'ko');
+            // Play dramatic collapse thud right as KO'd fighter hits the ground before KO banner!
+            setTimeout(() => {
+              if (running && typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('ko_fall', 0.92);
+            }, 520);
             spawnFinisherStarburst(def.x, defY, pal);
           } else if (isSpec) {
             veilT = Math.max(veilT, 0.55);
@@ -23630,6 +23881,10 @@
             if (introT === 0) {
               camShakeT = 0.20; camShakeAmt = 0.12;
               const dustPal = { core: 0xfffbeb, mid: 0xfde68a, outer: 0xd97706 };
+              const hasGround = (fighterA && fighterA.hoverY <= 0) || (fighterB && fighterB.hoverY <= 0);
+              const hasFlyer = (fighterA && fighterA.hoverY > 0) || (fighterB && fighterB.hoverY > 0);
+              if (hasGround && typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('heavy_step', 0.82);
+              if (hasFlyer && typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('wing_gust', 0.68, 1.06);
               if (fighterA && fighterA.hoverY <= 0) spawnGlowBurst(fighterA.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
               if (fighterB && fighterB.hoverY <= 0) spawnGlowBurst(fighterB.baseX, 0.12, 0.1, dustPal, 10, 2.5, 0.34, false);
             }
@@ -23791,8 +24046,9 @@
               fx.mesh.material.opacity = Math.max(0, (1 - p) * 0.95);
             } else if (fx.kind === 'tornado') {
               fx.mesh.position.y += fx.vy * rawDt;
+              if (fx.swayAmp) fx.mesh.position.x = (fx.baseX || 0) + Math.sin(fx.t * 14 + (fx.swayPh || 0)) * fx.swayAmp;
               fx.mesh.rotation.z += fx.spin * rawDt;
-              const grow = 0.85 + p * 0.65;
+              const grow = 0.85 + p * 0.72;
               fx.mesh.scale.set(grow, grow, 1);
               fx.mesh.material.opacity = Math.max(0, Math.sin(p * Math.PI) * 0.95);
             } else if (fx.kind === 'ray') {
@@ -24183,17 +24439,21 @@
               }, 290);
             }
             if (isKoStep && st.sfx !== 'comical_out') {
-              const koBanner = $('arena-ko-banner');
-              if (koBanner) {
-                koBanner.classList.remove('hidden');
-                scheduleTournTimer(() => koBanner.classList.add('hidden'), 1250);
-              }
-              scheduleTournTimer(() => playBattleSfx('ko'), 240);
+              // v219: 3-Beat Anime KO Finisher Rhythm (0ms Explosion -> 950ms KO Banner & Gong -> 2450ms Linger!)
+              koFinishReadyAt = Date.now() + 2450;
+              scheduleTournTimer(() => {
+                const koBanner = $('arena-ko-banner');
+                if (koBanner) {
+                  koBanner.classList.remove('hidden');
+                  scheduleTournTimer(() => koBanner.classList.add('hidden'), 1450);
+                }
+                playBattleSfx('ko');
+              }, 950);
               scheduleTournTimer(() => {
                 if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
                 if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
                 if ($('tourn-card-stage-bg')) $('tourn-card-stage-bg').classList.remove('finisher-zoom');
-              }, 950);
+              }, 1050);
             }
 
             const pctA = Math.max(0, Math.round((st.hpA / st.maxHpA) * 100));
@@ -24333,10 +24593,16 @@
             }, windupMs);
           };
 
-          // Snappy sports-announcer sync + instant Skip support!
+          // Snappy sports-announcer sync + instant Skip support + KO Finisher Linger!
           let advanced = false;
-          const goNext = () => {
+          let koFinishReadyAt = 0;
+          const goNext = (isManualSkip = false) => {
             if (advanced || !tournState) return;
+            if (!isManualSkip && koFinishReadyAt > Date.now()) {
+              const remain = Math.min(2600, koFinishReadyAt - Date.now());
+              scheduleTournTimer(() => goNext(true), remain);
+              return;
+            }
             advanced = true;
             stopTournamentTimers();
             if (flashEl) flashEl.classList.add('hidden');
@@ -24348,7 +24614,7 @@
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
             if (typeof stopActiveSlingshot === 'function') stopActiveSlingshot();
             if (typeof clearArenaFxCanvas === 'function') clearArenaFxCanvas();
-            goNext();
+            goNext(true);
           };
 
           const startAnnouncerAndFallback = () => {
