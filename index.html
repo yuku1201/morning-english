@@ -21940,25 +21940,26 @@
 
       // Heavy Web Audio API Battle SFX Synthesizer (punchy bass impacts, thunder specials, whoosh, comical slides, gong)
       // v221: Full 18-MP3 Hybrid Battle SFX (zero-latency AudioBuffer playback + Web Audio fallback)
+      // v226: Primary path ./assets/sfx_*.mp3 (directly inside assets/), with automatic fallback to ./assets/audio/
       const BATTLE_SFX_MP3_MAP = {
-        fire_breath:   './assets/audio/sfx_fire_breath.mp3',
-        fire_special:  './assets/audio/sfx_fire_special.mp3',
-        wing_gust:     './assets/audio/sfx_wing_gust.mp3',
-        wind_magic:    './assets/audio/sfx_wind_magic.mp3',
-        ice_magic:     './assets/audio/sfx_ice_magic.mp3',
-        thunder_magic: './assets/audio/sfx_thunder_magic.mp3',
-        poison_magic:  './assets/audio/sfx_poison_magic.mp3',
-        dragon_roar:   './assets/audio/sfx_dragon_roar.mp3',
-        beast_roar1:   './assets/audio/sfx_beast_roar1.mp3',
-        beast_roar2:   './assets/audio/sfx_beast_roar2.mp3',
-        beast_roar3:   './assets/audio/sfx_beast_roar3.mp3',
-        heavy_step:    './assets/audio/sfx_heavy_step.mp3',
-        energy_blast:  './assets/audio/sfx_energy_blast.mp3',
-        heavy_hit:     './assets/audio/sfx_heavy_hit.mp3',
-        hit1:          './assets/audio/sfx_hit1.mp3',
-        hit2:          './assets/audio/sfx_hit2.mp3',
-        special_hit:   './assets/audio/sfx_special_hit.mp3',
-        ko_fall:       './assets/audio/sfx_ko_fall.mp3'
+        fire_breath:   './assets/sfx_fire_breath.mp3',
+        fire_special:  './assets/sfx_fire_special.mp3',
+        wing_gust:     './assets/sfx_wing_gust.mp3',
+        wind_magic:    './assets/sfx_wind_magic.mp3',
+        ice_magic:     './assets/sfx_ice_magic.mp3',
+        thunder_magic: './assets/sfx_thunder_magic.mp3',
+        poison_magic:  './assets/sfx_poison_magic.mp3',
+        dragon_roar:   './assets/sfx_dragon_roar.mp3',
+        beast_roar1:   './assets/sfx_beast_roar1.mp3',
+        beast_roar2:   './assets/sfx_beast_roar2.mp3',
+        beast_roar3:   './assets/sfx_beast_roar3.mp3',
+        heavy_step:    './assets/sfx_heavy_step.mp3',
+        energy_blast:  './assets/sfx_energy_blast.mp3',
+        heavy_hit:     './assets/sfx_heavy_hit.mp3',
+        hit1:          './assets/sfx_hit1.mp3',
+        hit2:          './assets/sfx_hit2.mp3',
+        special_hit:   './assets/sfx_special_hit.mp3',
+        ko_fall:       './assets/sfx_ko_fall.mp3'
       };
       const _battleMp3Buffers = {};
       const _battleMp3State = {};
@@ -21972,8 +21973,10 @@
         Object.keys(BATTLE_SFX_MP3_MAP).forEach((key) => {
           if (_battleMp3State[key]) return;
           _battleMp3State[key] = 'loading';
-          fetch(BATTLE_SFX_MP3_MAP[key])
-            .then((res) => (res && res.ok) ? res.arrayBuffer() : null)
+          const primaryUrl = BATTLE_SFX_MP3_MAP[key];
+          const altUrl = primaryUrl.replace('./assets/', './assets/audio/');
+          fetch(primaryUrl)
+            .then((res) => (res && res.ok) ? res.arrayBuffer() : fetch(altUrl).then((r2) => (r2 && r2.ok) ? r2.arrayBuffer() : null))
             .then((arr) => {
               if (!arr) { _battleMp3State[key] = 'missing'; return null; }
               return new Promise((resolve) => {
@@ -21990,26 +21993,62 @@
         });
       }
 
-      function tryPlayBattleMp3(key, gainVal = 0.85, playbackRate = 1.0) {
+      // v225: Bulletproof MP3 playback (awaits ctx.resume() on suspended AudioContext + HTML5 Audio fallback while decoding)
+      function tryPlayBattleMp3(key, gainVal = 0.88, playbackRate = 1.0) {
         if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return true;
+        const url = BATTLE_SFX_MP3_MAP[key];
+        if (!url) return false;
         const buf = _battleMp3Buffers[key];
-        if (!buf) return false;
-        try {
-          const ctx = getAudioCtx();
-          if (!ctx) return false;
-          const src = ctx.createBufferSource();
-          src.buffer = buf;
-          if (playbackRate && playbackRate !== 1.0) src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
-          const g = ctx.createGain();
-          g.gain.setValueAtTime(gainVal, ctx.currentTime);
-          src.connect(g);
-          g.connect(ctx.destination);
-          src.start(ctx.currentTime);
-          return true;
-        } catch (e) {
-          return false;
+        if (buf) {
+          try {
+            const ctx = getAudioCtx();
+            if (!ctx) return false;
+            const fireBuf = () => {
+              try {
+                const src = ctx.createBufferSource();
+                src.buffer = buf;
+                if (playbackRate && playbackRate !== 1.0) src.playbackRate.setValueAtTime(playbackRate, ctx.currentTime);
+                const g = ctx.createGain();
+                g.gain.setValueAtTime(gainVal, ctx.currentTime);
+                src.connect(g);
+                g.connect(ctx.destination);
+                src.start(0);
+              } catch (e) {}
+            };
+            if (ctx.state !== 'running') {
+              ctx.resume().then(() => { if (ctx.state === 'running') fireBuf(); }).catch(() => {});
+            } else {
+              fireBuf();
+            }
+            return true;
+          } catch (e) {}
         }
+        // If not decoded yet (and not confirmed 404 missing), play immediately via HTML5 Audio element!
+        if (_battleMp3State[key] !== 'missing') {
+          try {
+            const a = new Audio(url);
+            a.volume = Math.max(0.05, Math.min(1.0, gainVal));
+            if (playbackRate && playbackRate !== 1.0) a.playbackRate = playbackRate;
+            const p = a.play();
+            if (p && typeof p.catch === 'function') p.catch(() => {});
+            return true;
+          } catch (e) {}
+        }
+        return false;
       }
+
+      // Unlock AudioContext & start MP3 preload on first user gesture anywhere in document
+      (function bindBattleAudioUnlock() {
+        const unlock = () => {
+          try {
+            const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+            if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
+            preloadBattleMp3Sfx();
+          } catch (e) {}
+        };
+        document.addEventListener('pointerdown', unlock, { once: true, passive: true });
+        document.addEventListener('touchstart', unlock, { once: true, passive: true });
+      })();
 
       function isDragonFighterObj(f) {
         if (!f) return false;
@@ -22069,6 +22108,9 @@
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
+          if (ctx.state !== 'running') {
+            ctx.resume().catch(() => {});
+          }
           const now = ctx.currentTime;
           const mkNoise = (dur, fType, fStart, fEnd, qVal, peak, t0) => {
             const sz = Math.max(1, Math.floor(ctx.sampleRate * dur));
@@ -22102,14 +22144,18 @@
         } catch (e) {}
       }
 
-      function playBattleSfx(type) {
+      function playBattleSfx(type, _retried) {
         if (typeof appState !== 'undefined' && appState && appState.sfxEnabled === false) return;
         preloadBattleMp3Sfx();
-        if (type === 'hit' && tryPlayBattleMp3(Math.random() < 0.5 ? 'hit1' : 'hit2', 0.82)) return;
+        if (type === 'hit' && tryPlayBattleMp3(Math.random() < 0.5 ? 'hit1' : 'hit2', 0.85)) return;
         if (type === 'boom_special' && tryPlayBattleMp3('special_hit', 0.95)) return;
         try {
           const ctx = getAudioCtx();
           if (!ctx) return;
+          if (ctx.state !== 'running') {
+            if (!_retried) ctx.resume().then(() => { if (ctx.state === 'running') playBattleSfx(type, true); }).catch(() => {});
+            return;
+          }
           const now = ctx.currentTime;
 
           const makeNoise = (dur, filterType, freqStart, freqEnd, gainPeak, startTime) => {
