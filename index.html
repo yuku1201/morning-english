@@ -2591,6 +2591,53 @@
       margin-top: 2px;
       text-align: center;
     }
+    /* v260: 3D Volleyball Skin Collection Strip */
+    .f25-vol-skins {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
+      margin-bottom: 6px;
+    }
+    .f25-vol-skin-btn {
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 4px 5px; border-radius: 12px;
+      background: #f8fafc; border: 2px solid #cbd5e1; border-bottom-width: 3px;
+      color: #0f172a; cursor: pointer; font-family: inherit;
+      transition: transform 0.08s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+    .f25-vol-skin-btn:active { transform: scale(0.96); }
+    .f25-vol-skin-btn.active {
+      background: #fffbeb; border-color: #f59e0b;
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.25);
+    }
+    .f25-vol-skin-btn.locked {
+      opacity: 0.68; background: #f1f5f9; border-color: #cbd5e1;
+    }
+    .f25-vol-skin-orb {
+      width: 28px; height: 28px; border-radius: 999px;
+      border: 2px solid rgba(15, 23, 42, 0.35);
+      box-shadow: inset -4px -4px 7px rgba(0,0,0,0.22), inset 3px 3px 6px rgba(255,255,255,0.45);
+      flex-shrink: 0;
+    }
+    .f25-vol-skin-btn.locked .f25-vol-skin-orb {
+      filter: grayscale(0.7) brightness(0.85);
+    }
+    .f25-vol-skin-name {
+      font-size: 9.5px; font-weight: 900; line-height: 1.1; white-space: nowrap;
+      color: #1e293b;
+    }
+    .f25-vol-skin-cond {
+      font-size: 8.5px; font-weight: 800; line-height: 1.05; color: #64748b; white-space: nowrap;
+    }
+    .f25-vol-skin-btn.active .f25-vol-skin-cond { color: #b45309; }
+    .f25-vol-skin-hint {
+      min-height: 14px; margin: -2px 0 6px;
+      font-size: 10.5px; font-weight: 900; color: #b45309; text-align: center;
+    }
+    .f25-vol-res-unlock {
+      margin-top: 6px; padding: 6px 10px; border-radius: 10px;
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 1.5px solid #f59e0b; color: #78350f;
+      font-size: 12px; font-weight: 900;
+    }
     .f25-vol-stat-panel {
       margin-top: 8px;
       padding: 8px 10px 9px;
@@ -2628,9 +2675,9 @@
     }
     .f25-vol-stat-row {
       display: grid;
-      grid-template-columns: 64px 1fr 34px;
+      grid-template-columns: 62px 1fr 30px 26px;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
     .f25-vol-stat-lbl {
       font-size: 10.5px;
@@ -2640,9 +2687,132 @@
     }
     .f25-vol-stat-segs {
       display: grid;
-      grid-template-columns: repeat(10, 1fr);
+      grid-template-columns: repeat(9, 1fr);
       gap: 2.5px;
       height: 10px;
+    }
+    .f25-vol-sp-btn {
+      width: 24px; height: 22px; border-radius: 7px; border: 1.5px solid #d97706;
+      background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
+      color: #78350f; font-size: 13px; font-weight: 900; line-height: 1;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      box-shadow: 0 1px 3px rgba(217,119,6,0.28); padding: 0;
+    }
+    .f25-vol-sp-btn:active { transform: scale(0.92); }
+    .f25-vol-sp-btn:disabled {
+      opacity: 0.25; cursor: default; background: #e2e8f0; border-color: #cbd5e1;
+      color: #94a3b8; box-shadow: none;
+    }
+    .f25-vol-lv-wrap { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .f25-vol-lv-pill {
+      font-size: 10.5px; font-weight: 900; color: #0369a1;
+      background: #e0f2fe; border: 1px solid #7dd3fc;
+      padding: 1.5px 7px; border-radius: 999px;
+    }
+    .f25-vol-sp-pill {
+      font-size: 10.5px; font-weight: 900; color: #78350f;
+      background: linear-gradient(90deg, #fef08a, #fde047);
+      border: 1.5px solid #f59e0b; padding: 1.5px 8px; border-radius: 999px;
+      animation: f25SpPulse 1.3s ease-in-out infinite alternate;
+    }
+    .f25-vol-sp-pill.zero {
+      background: #f1f5f9; border-color: #cbd5e1; color: #64748b; animation: none;
+    }
+    @keyframes f25SpPulse {
+      from { box-shadow: 0 0 0 0 rgba(245,158,11,0.35); }
+      to   { box-shadow: 0 0 0 4px rgba(245,158,11,0.0); }
+    }
+    .f25-vol-exp-row {
+      display: flex; align-items: center; gap: 6px; margin-bottom: 6px;
+    }
+    .f25-vol-exp-bar {
+      flex: 1; height: 6px; border-radius: 999px; background: rgba(140,90,43,0.14); overflow: hidden;
+    }
+    .f25-vol-exp-fill {
+      height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+      transition: width 0.25s ease;
+    }
+    .f25-vol-exp-txt {
+      font-size: 9.5px; font-weight: 800; color: #7c4a1d; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .f25-vol-mode-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 8px;
+    }
+    .f25-vol-mode-btn {
+      padding: 7px 6px; border-radius: 12px; border: 2px solid #d6c3a3;
+      background: rgba(255,255,255,0.75); color: #5c3a1e;
+      font-size: 12px; font-weight: 900; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 1px;
+    }
+    .f25-vol-mode-btn em { font-style: normal; font-size: 9.5px; font-weight: 800; opacity: 0.8; }
+    .f25-vol-mode-btn.active {
+      border-color: #0284c7; background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      color: #0c4a6e; box-shadow: 0 2px 6px rgba(2,132,199,0.22);
+    }
+    .f25-vol-mode-btn.mv.active {
+      border-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #a7f3d0 100%);
+      color: #064e3b; box-shadow: 0 2px 6px rgba(5,150,105,0.25);
+    }
+    .f25-vol-pbtn { position: relative; }
+    .f25-vol-plv {
+      position: absolute; top: 4px; right: 4px;
+      font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+      background: #0284c7; color: #fff; line-height: 1.2;
+    }
+    .f25-vol-plv.has-sp {
+      background: linear-gradient(90deg, #f59e0b, #ea580c);
+      box-shadow: 0 0 0 2px #fef08a;
+    }
+    .f25-vol-mv-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;
+    }
+    .f25-vol-mv-card {
+      display: flex; align-items: center; gap: 7px; padding: 6px 7px;
+      border-radius: 12px; border: 2px solid #cbd5e1;
+      background: rgba(255,255,255,0.88); text-align: left; cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.14s ease;
+    }
+    .f25-vol-mv-card:active { transform: scale(0.97); }
+    .f25-vol-mv-card.active {
+      border-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      box-shadow: 0 2px 8px rgba(5,150,105,0.25);
+    }
+    .f25-vol-mv-card.locked {
+      opacity: 0.52; cursor: not-allowed; filter: grayscale(0.65);
+    }
+    .f25-vol-mv-card img {
+      width: 44px; height: 44px; object-fit: contain; border-radius: 9px;
+      background: radial-gradient(circle, #f8fafc 30%, #e2e8f0 100%); flex-shrink: 0;
+    }
+    .f25-vol-mv-info { min-width: 0; flex: 1; }
+    .f25-vol-mv-top {
+      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
+      font-size: 9.5px; font-weight: 900; color: #047857;
+    }
+    .f25-vol-mv-clr {
+      background: #10b981; color: #fff; padding: 0.5px 5px; border-radius: 999px; font-size: 8.5px;
+    }
+    .f25-vol-mv-name {
+      font-size: 11.5px; font-weight: 900; color: #1e293b; line-height: 1.2;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .f25-vol-mv-tag {
+      font-size: 9.5px; font-weight: 800; color: #64748b; line-height: 1.2;
+    }
+    .f25-vol-mv-st {
+      font-size: 9px; font-weight: 800; color: #475569; margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .f25-vol-res-exp {
+      margin-top: 6px; padding: 6px 10px; border-radius: 10px;
+      background: linear-gradient(90deg, #e0f2fe, #bae6fd);
+      border: 1.5px solid #0284c7; color: #0c4a6e;
+      font-size: 11.5px; font-weight: 900; text-align: center;
+    }
+    .f25-vol-res-exp .lvup {
+      display: block; margin-top: 3px; color: #b45309;
+      background: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; padding: 3px 6px;
     }
     .f25-vol-stat-seg {
       border-radius: 2.5px;
@@ -3301,8 +3471,63 @@
       box-shadow: 0 2px 0 #c2410c !important;
     }
     #f25-vol-miss-next:disabled {
-      opacity: 0.55;
-      box-shadow: 0 2px 0 #c2410c !important;
+      opacity: 0.52;
+      background: linear-gradient(180deg, #94a3b8 0%, #64748b 100%) !important;
+      box-shadow: 0 2px 0 #475569 !important;
+      cursor: not-allowed;
+    }
+    .f25-vol-miss-qhead {
+      display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
+    }
+    .f25-vol-miss-qspeak {
+      flex-shrink: 0; padding: 5px 11px; border-radius: 999px;
+      background: #f0f9ff; border: 1.5px solid #bae6fd; color: #0284c7;
+      font-size: 12px; font-weight: 900; cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .f25-vol-miss-qspeak:active { transform: scale(0.94); }
+    .f25-vol-miss-try-wrap {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 16px;
+      padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
+      text-align: center;
+    }
+    .f25-vol-miss-try-lbl {
+      font-size: 12.5px; font-weight: 900; color: #0f172a; letter-spacing: 0.02em;
+    }
+    .f25-vol-miss-try-opts {
+      display: grid; grid-template-columns: 1fr; gap: 8px;
+    }
+    .f25-vol-miss-try-btn {
+      width: 100%; padding: 11px 14px; border-radius: 13px;
+      background: #ffffff; border: 2px solid #cbd5e1; border-bottom-width: 4px;
+      color: #0f172a; font-size: 16px; font-weight: 900; cursor: pointer;
+      text-align: center; transition: transform 0.08s ease, background 0.14s ease, border-color 0.14s ease;
+      font-family: inherit;
+    }
+    .f25-vol-miss-try-btn:active:not(:disabled) { transform: translateY(2px); }
+    .f25-vol-miss-try-btn.is-ok {
+      background: #ecfdf5; border-color: #10b981; color: #065f46;
+    }
+    .f25-vol-miss-try-btn.is-ng {
+      background: #fef2f2; border-color: #ef4444; color: #b91c1c;
+      animation: f25VolMissShake 0.34s ease;
+    }
+    .f25-vol-miss-try-fb {
+      font-size: 12.5px; font-weight: 900; min-height: 18px; line-height: 1.35;
+    }
+    .f25-vol-miss-try-fb.is-ng { color: #dc2626; }
+    .f25-vol-miss-try-fb.is-ok { color: #059669; }
+    .f25-vol-miss-ans-row.is-hidden { display: none !important; }
+    @keyframes f25VolMissShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      45% { transform: translateX(6px); }
+      70% { transform: translateX(-4px); }
+      88% { transform: translateX(3px); }
+    }
+    @media (min-width: 640px) {
+      .f25-vol-miss-try-opts { grid-template-columns: 1fr 1fr; }
+      .f25-vol-miss-try-btn { font-size: 17px; padding: 13px 14px; }
     }
     @media (min-width: 640px) {
       .f25-vol-miss-card {
@@ -7001,22 +7226,30 @@
   <div class="f25-vol-miss-card" role="dialog" aria-modal="true" aria-label="もんだいのかいせつ">
     <div id="f25-vol-miss-badge" class="f25-vol-miss-badge">💡 まちがえちゃった！</div>
     <div class="f25-vol-miss-qwrap">
-      <div id="f25-vol-miss-q" class="f25-vol-miss-q"></div>
+      <div class="f25-vol-miss-qhead">
+        <div id="f25-vol-miss-q" class="f25-vol-miss-q"></div>
+        <button id="f25-vol-miss-qspeak" type="button" class="f25-vol-miss-qspeak">🔊 きく</button>
+      </div>
       <div id="f25-vol-miss-qja" class="f25-vol-miss-qja"></div>
     </div>
     <div class="f25-vol-miss-tip">
       <div class="f25-vol-miss-tip-lbl">💡 おぼえるポイント</div>
       <div id="f25-vol-miss-tip" class="f25-vol-miss-tip-body"></div>
     </div>
-    <div class="f25-vol-miss-ans-row">
+    <div id="f25-vol-miss-try-wrap" class="f25-vol-miss-try-wrap">
+      <div id="f25-vol-miss-try-lbl" class="f25-vol-miss-try-lbl">👇 ポイントを見て、せいかいを1回タップしよう！</div>
+      <div id="f25-vol-miss-try-opts" class="f25-vol-miss-try-opts"></div>
+      <div id="f25-vol-miss-try-fb" class="f25-vol-miss-try-fb"></div>
+    </div>
+    <div id="f25-vol-miss-ans-row" class="f25-vol-miss-ans-row is-hidden">
       <div class="f25-vol-miss-ans-box">
-        <span class="f25-vol-miss-ans-lbl">● せいかい</span>
+        <span class="f25-vol-miss-ans-lbl">✅ せいかい</span>
         <span id="f25-vol-miss-ans" class="f25-vol-miss-ans"></span>
         <span id="f25-vol-miss-aja" class="f25-vol-miss-aja"></span>
       </div>
-      <button id="f25-vol-miss-speak" type="button" class="f25-vol-miss-speak">🔊 きく</button>
+      <button id="f25-vol-miss-speak" type="button" class="f25-vol-miss-speak">🔊 もういちど</button>
     </div>
-    <button id="f25-vol-miss-next" type="button" class="f25-vol-next-btn">わかった！つぎへ ▶</button>
+    <button id="f25-vol-miss-next" type="button" class="f25-vol-next-btn" disabled>👆 せいかいをタップしてね</button>
   </div>
 </div>
 <div id="modal-world-farm" class="hidden fixed inset-0 z-[45] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-3">
@@ -7183,31 +7416,53 @@
                   <div id="f25-volley-setup" class="hidden">
                     <div class="f25-vol-card" role="dialog" aria-modal="true" aria-label="ビーチバレー じゅんび">
                       <div class="f25-vol-title">🏐 南のビーチ 2on2 えいごバレー</div>
-                      <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう</div>
+                      <div class="f25-vol-mode-tabs" role="tablist" aria-label="対戦モード">
+                        <button type="button" class="f25-vol-mode-btn active" data-vol-mode="free">
+                          <span>🏐 フリー対戦</span>
+                          <em>5点先取・コインかせぎ</em>
+                        </button>
+                        <button type="button" class="f25-vol-mode-btn mv" data-vol-mode="marvelous">
+                          <span>🏆 マーヴェラス挑戦</span>
+                          <em>7点先取・大阪マーヴェラス4連戦</em>
+                        </button>
+                      </div>
+                      <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
                       <div class="f25-vol-partners">
                         <button type="button" class="f25-vol-pbtn active" data-vol-partner="panda">
+                          <span class="f25-vol-plv" data-vol-plv="panda">Lv.1</span>
                           <img src="./assets/images/093_wc_panda_4de2016dec.webp" alt="パンダ">
                           <span>パンダ</span>
                           <em class="f25-vol-pos s" style="font-style:normal;">S セッター</em>
                         </button>
                         <button type="button" class="f25-vol-pbtn" data-vol-partner="elephant">
+                          <span class="f25-vol-plv" data-vol-plv="elephant">Lv.1</span>
                           <img src="./assets/images/097_wc_elephant_9c36990066.webp" alt="ゾウ">
                           <span>ゾウ</span>
                           <em class="f25-vol-pos l" style="font-style:normal;">L リベロ</em>
                         </button>
                         <button type="button" class="f25-vol-pbtn" data-vol-partner="tiger">
+                          <span class="f25-vol-plv" data-vol-plv="tiger">Lv.1</span>
                           <img src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="トラ">
                           <span>トラ</span>
                           <em class="f25-vol-pos oh" style="font-style:normal;">OH エース</em>
                         </button>
                       </div>
                       <div id="f25-vol-stat-panel" class="f25-vol-stat-panel" aria-live="polite"></div>
-                      <div class="f25-vol-sec-lbl">🔥 つよさ</div>
-                      <div class="f25-vol-seg">
-                        <button type="button" class="f25-vol-sbtn" data-vol-diff="easy">よわい</button>
-                        <button type="button" class="f25-vol-sbtn active" data-vol-diff="normal">ふつう</button>
-                        <button type="button" class="f25-vol-sbtn" data-vol-diff="hard">つよい</button>
+                      <div id="f25-vol-free-box">
+                        <div class="f25-vol-sec-lbl">🔥 つよさ</div>
+                        <div class="f25-vol-seg">
+                          <button type="button" class="f25-vol-sbtn" data-vol-diff="easy">よわい</button>
+                          <button type="button" class="f25-vol-sbtn active" data-vol-diff="normal">ふつう</button>
+                          <button type="button" class="f25-vol-sbtn" data-vol-diff="hard">つよい</button>
+                        </div>
                       </div>
+                      <div id="f25-vol-mv-box" class="hidden">
+                        <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦（7点先取・全範囲）</div>
+                        <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
+                      </div>
+                      <div class="f25-vol-sec-lbl">🎨 ボールスキン（3D）</div>
+                      <div id="f25-vol-skins" class="f25-vol-skins" role="group" aria-label="ボールスキンえらび"></div>
+                      <div id="f25-vol-skin-hint" class="f25-vol-skin-hint"></div>
                       <div class="f25-vol-actions">
                         <button id="f25-vol-btn-cancel" type="button" class="f25-vol-back">もどる</button>
                         <button id="f25-vol-btn-start" type="button" class="f25-vol-start">🏐 試合スタート！</button>
@@ -12741,6 +12996,15 @@
           volleyQuestStep: 0,
           volleyMaterials: [],
           volleyWins: { easy: 0, normal: 0, hard: 0 },
+          volleyBallSkin: 'classic',
+          volleyUnlockedSkins: ['classic'],
+          volleyRevengeTotal: 0,
+          volleyBuddyProg: {
+            panda:    { lv: 1, exp: 0, sp: 0, bonus: { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 } },
+            elephant: { lv: 1, exp: 0, sp: 0, bonus: { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 } },
+            tiger:    { lv: 1, exp: 0, sp: 0, bonus: { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 } }
+          },
+          volleyMvCleared: 0,
           slideBestDist: 0,
           slideTop5: [],
           slideQuizMissed: [],
@@ -12908,6 +13172,38 @@
                 hard: typeof raw.volleyWins.hard === 'number' && raw.volleyWins.hard >= 0 ? Math.floor(raw.volleyWins.hard) : 0
               }
             : { easy: 0, normal: 0, hard: 0 },
+          volleyBallSkin: (typeof raw.volleyBallSkin === 'string' && raw.volleyBallSkin) ? raw.volleyBallSkin : 'classic',
+          volleyUnlockedSkins: Array.isArray(raw.volleyUnlockedSkins)
+            ? [...new Set(['classic', ...raw.volleyUnlockedSkins.filter((s) => typeof s === 'string' && s)])]
+            : ['classic'],
+          volleyRevengeTotal: (typeof raw.volleyRevengeTotal === 'number' && Number.isFinite(raw.volleyRevengeTotal) && raw.volleyRevengeTotal >= 0)
+            ? Math.floor(raw.volleyRevengeTotal)
+            : 0,
+          volleyBuddyProg: (() => {
+            const out = {};
+            const srcProg = (raw.volleyBuddyProg && typeof raw.volleyBuddyProg === 'object') ? raw.volleyBuddyProg : {};
+            ['panda', 'elephant', 'tiger'].forEach((bid) => {
+              const p = (srcProg[bid] && typeof srcProg[bid] === 'object') ? srcProg[bid] : {};
+              const b = (p.bonus && typeof p.bonus === 'object') ? p.bonus : {};
+              const clampN = (v, lo, hi) => (typeof v === 'number' && Number.isFinite(v)) ? Math.max(lo, Math.min(hi, Math.floor(v))) : lo;
+              out[bid] = {
+                lv: clampN(p.lv, 1, 20),
+                exp: clampN(p.exp, 0, 99999),
+                sp: clampN(p.sp, 0, 20),
+                bonus: {
+                  atk: clampN(b.atk, 0, 9),
+                  def: clampN(b.def, 0, 9),
+                  srv: clampN(b.srv, 0, 9),
+                  blk: clampN(b.blk, 0, 9),
+                  tec: clampN(b.tec, 0, 9)
+                }
+              };
+            });
+            return out;
+          })(),
+          volleyMvCleared: (typeof raw.volleyMvCleared === 'number' && Number.isFinite(raw.volleyMvCleared))
+            ? Math.max(0, Math.min(4, Math.floor(raw.volleyMvCleared)))
+            : 0,
           unlockedZones: Array.isArray(raw.unlockedZones)
             ? [...new Set(raw.unlockedZones.filter((z) => typeof z === 'string' && z))]
             : [],
@@ -21693,8 +21989,10 @@
         if ($('tourn-card-stage-bg')) $('tourn-card-stage-bg').classList.remove('finisher-zoom');
         if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
         if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
-        if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
-        if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
+        if ($('arena-ko-banner')) { $('arena-ko-banner').classList.add('hidden'); $('arena-ko-banner').classList.remove('is-active'); }
+        if ($('arena-start-banner')) { $('arena-start-banner').classList.add('hidden'); $('arena-start-banner').classList.remove('is-active'); }
+        if ($('arena-crit-a')) $('arena-crit-a').classList.remove('is-poison-tag');
+        if ($('arena-crit-b')) $('arena-crit-b').classList.remove('is-poison-tag');
         if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play', 'koma-side-b'); }
         if ($('arena-koma-slash')) $('arena-koma-slash').innerHTML = '';
         if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
@@ -23783,18 +24081,70 @@
           svgLines.push(`<path d="M 36 50 H 64" fill="none" stroke="#fb923c" stroke-width="3.5" class="tree-line-next" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
         }
 
-        const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-        svgEl.setAttribute('viewBox', '0 0 100 100');
-        svgEl.setAttribute('preserveAspectRatio', 'none');
-        svgEl.setAttribute('class', 'tourn-tree-svg');
-        svgEl.innerHTML = svgLines.join('');
-        stageBox.appendChild(svgEl);
+        if (numR0 <= 4) {
+          const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svgEl.setAttribute('viewBox', '0 0 100 100');
+          svgEl.setAttribute('preserveAspectRatio', 'none');
+          svgEl.setAttribute('class', 'tourn-tree-svg');
+          svgEl.innerHTML = svgLines.join('');
+          stageBox.appendChild(svgEl);
 
-        gridWrap.appendChild(leftCol);
-        gridWrap.appendChild(centerCol);
-        gridWrap.appendChild(rightCol);
-        stageBox.appendChild(gridWrap);
-        listEl.appendChild(stageBox);
+          gridWrap.appendChild(leftCol);
+          gridWrap.appendChild(centerCol);
+          gridWrap.appendChild(rightCol);
+          stageBox.appendChild(gridWrap);
+          listEl.appendChild(stageBox);
+        } else {
+          // v258: 9+ fighters (16-slot future Europe tournaments) -> symmetric fight-card rounds fallback
+          const fallbackWrap = document.createElement('div');
+          fallbackWrap.className = 'space-y-2';
+          tournState.rounds.forEach((rnd, rIdx) => {
+            const rHeader = document.createElement('div');
+            rHeader.className = 'flex items-center justify-center gap-2 pt-0.5';
+            rHeader.innerHTML = `<span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-amber-400/60"></span><span class="text-[10px] font-black text-amber-300 tracking-[0.18em]">${getRoundTitle(rnd.length)}</span><span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-amber-400/60"></span>`;
+            fallbackWrap.appendChild(rHeader);
+
+            const byeMatches = rnd.filter((m) => m.isBye);
+            const realMatches = rnd.map((m, idx) => ({ m, idx })).filter((x) => !x.m.isBye);
+            if (byeMatches.length > 0) {
+              const seedRow = document.createElement('div');
+              seedRow.className = 'tourn-seed-row';
+              const chips = byeMatches.map((bm) => `
+                <span class="inline-flex items-center gap-1.5 text-[10.5px] font-black text-teal-100">
+                  <img src="${bm.a.img}" alt="" class="w-5 h-5 rounded-md object-cover border border-teal-300/80" />
+                  <span>${rowName(bm.a.name)}</span>
+                </span>
+              `).join('');
+              seedRow.innerHTML = `<span class="tourn-seed-tag shrink-0">シード突破</span><div class="flex items-center gap-2 flex-wrap justify-end">${chips}</div>`;
+              fallbackWrap.appendChild(seedRow);
+            }
+            realMatches.forEach(({ m, idx: mIdx }) => {
+              const isCurrent = (rIdx === nextInfo.roundIdx && mIdx === nextInfo.matchIdx);
+              const row = document.createElement('div');
+              row.className = `tourn-fight-row ${isCurrent ? 'is-next' : (m.winner ? 'is-done' : '')}`;
+              const aLost = m.winner && m.winner.id !== m.a.id;
+              const bLost = m.winner && m.winner.id !== m.b.id;
+              const badgeCls = m.winner ? 'is-done' : (isCurrent ? 'is-next' : 'is-wait');
+              const badgeTxt = m.winner ? 'DONE' : (isCurrent ? 'NEXT' : 'WAIT');
+              row.innerHTML = `
+                <div class="flex items-center gap-1.5 min-w-0 ${aLost ? 'opacity-40 line-through text-slate-400' : (m.winner ? 'text-amber-300' : 'text-white')}">
+                  <img src="${m.a.img}" alt="" class="w-7 h-7 rounded-lg object-cover shrink-0 border ${isCurrent ? 'border-sky-400/85' : 'border-slate-600/80'} ${aLost ? 'grayscale' : ''}" />
+                  <span class="text-[11px] font-black truncate">${rowName(m.a.name)}</span>
+                </div>
+                <div class="flex flex-col items-center justify-center gap-0.5 shrink-0 px-0.5">
+                  <span class="tourn-fight-badge ${badgeCls}">${badgeTxt}</span>
+                  <span class="text-[9.5px] font-black ${isCurrent ? 'text-amber-300' : 'text-slate-500'} leading-none tracking-wider">VS</span>
+                </div>
+                <div class="flex items-center justify-end gap-1.5 min-w-0 ${bLost ? 'opacity-40 line-through text-slate-400' : (m.winner ? 'text-amber-300' : 'text-white')}">
+                  <span class="text-[11px] font-black truncate text-right">${rowName(m.b.name)}</span>
+                  <img src="${m.b.img}" alt="" class="w-7 h-7 rounded-lg object-cover shrink-0 border ${isCurrent ? 'border-rose-400/85' : 'border-slate-600/80'} ${bLost ? 'grayscale' : ''}" />
+                </div>
+              `;
+              fallbackWrap.appendChild(row);
+            });
+          });
+          listEl.appendChild(fallbackWrap);
+        }
 
         setTournamentBracketTab('match');
         showTournamentPhase('tourn-phase-bracket');
@@ -26794,8 +27144,8 @@
           if (!tournState) return;
           stopTournamentTimers();
           if (typeof Arena3D !== 'undefined') Arena3D.stop(true);
-          if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
-          if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
+          if ($('arena-start-banner')) { $('arena-start-banner').classList.add('hidden'); $('arena-start-banner').classList.remove('is-active'); }
+          if ($('arena-ko-banner')) { $('arena-ko-banner').classList.add('hidden'); $('arena-ko-banner').classList.remove('is-active'); }
           if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
           if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
           if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play', 'koma-side-b'); }
@@ -38734,6 +39084,18 @@
         wc_boy_hammock: "data:image/webp;base64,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",
         wc_dragon: "./assets/images/092_wc_dragon_5143b0fed7.webp",
         wc_panda: "./assets/images/093_wc_panda_4de2016dec.webp",
+  mv_tokumoto: "./assets/images/mv_tokumoto_ready.webp",
+  mv_tokumoto_spike: "./assets/images/mv_tokumoto_spike.webp",
+  mv_tokumoto_block: "./assets/images/mv_tokumoto_block.webp",
+  mv_akahoshi: "./assets/images/mv_akahoshi_ready.webp",
+  mv_akahoshi_toss: "./assets/images/mv_akahoshi_toss.webp",
+  mv_akahoshi_block: "./assets/images/mv_akahoshi_block.webp",
+  mv_naruse: "./assets/images/mv_naruse_ready.webp",
+  mv_naruse_spike: "./assets/images/mv_naruse_spike.webp",
+  mv_naruse_block: "./assets/images/mv_naruse_block.webp",
+  mv_furukawa: "./assets/images/mv_furukawa_ready.webp",
+  mv_furukawa_spike: "./assets/images/mv_furukawa_spike.webp",
+  mv_furukawa_block: "./assets/images/mv_furukawa_block.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
         wc_pig: "./assets/images/096_wc_pig_967ce43f66.webp",
@@ -47347,38 +47709,210 @@
         { cat: 'daily', q: 'Are you ready to order?', a: 'Yes, curry and rice, please.', d: ['At the restaurant.', "No, I don't."], qJa: "ちゅうもんは おきまりですか？", aJa: "はい、カレーライスを ください。", tip: "レストランで「ready to order?（ちゅうもんは？）」→ たべたいもの＋「please」でこたえよう！" }
       ];
 
+      const VOLLEY_STAT_MAX = 9;
+      const VOLLEY_LV_MAX = 20;
       const VOLLEY_BUDDIES = {
-        panda:    { id: 'panda',    emoji: '🐼', name: 'パンダ', pos: 'S',  posJa: 'セッター', artKey: 'wc_panda',    w: 1.95, h: 2.15, stats: { atk: 4, def: 3, tec: 7, spd: 5 }, trait: '◎必殺2問＆空きナビ ／ △強打に弱い', specialName: '🌈 パンダ・レインボー速攻!!' },
-        elephant: { id: 'elephant', emoji: '🐘', name: 'ゾウ',   pos: 'L',  posJa: 'リベロ',   artKey: 'wc_elephant', w: 2.05, h: 2.10, stats: { atk: 3, def: 7, tec: 5, spd: 4 }, trait: '◎Aパス広＆救済2回 ／ △弱アタック', specialName: '🛡️ ゾウ・アイアンガード!!' },
-        tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 7, def: 3, tec: 3, spd: 6 }, trait: '◎稲妻球＆ブロック粉砕 ／ △トス乱れ', specialName: '⚡ トラ・サンダースマッシュ!!' }
+        panda:    { id: 'panda',    emoji: '🐼', name: 'パンダ', pos: 'S',  posJa: 'セッター', artKey: 'wc_panda',    w: 1.95, h: 2.15, stats: { atk: 3, def: 2, srv: 3, blk: 2, tec: 5 }, trait: '◎必殺2問＆空きナビ ／ 育てて強化！', specialName: '🌈 パンダ・レインボー速攻!!' },
+        elephant: { id: 'elephant', emoji: '🐘', name: 'ゾウ',   pos: 'L',  posJa: 'リベロ',   artKey: 'wc_elephant', w: 2.05, h: 2.10, stats: { atk: 2, def: 5, srv: 2, blk: 2, tec: 4 }, trait: '◎Aパス広＆救済2回 ／ 育てて強化！', specialName: '🛡️ ゾウ・アイアンガード!!' },
+        tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 5, def: 2, srv: 4, blk: 2, tec: 2 }, trait: '◎稲妻球＆ブロック粉砕 ／ 育てて強化！', specialName: '⚡ トラ・サンダースマッシュ!!' }
       };
-      function getVolleyBuddyStats(id) {
+      const VOLLEY_MARVELOUS_PLAYERS = {
+        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🏐', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 1.92, h: 2.58, stats: { atk: 5, def: 6, srv: 4, blk: 4, tec: 4 } },
+        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 1.92, h: 2.60, stats: { atk: 4, def: 5, srv: 5, blk: 5, tec: 7 } },
+        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 1.96, h: 2.66, stats: { atk: 6, def: 4, srv: 5, blk: 7, tec: 5 } },
+        mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 1.98, h: 2.72, stats: { atk: 7, def: 4, srv: 6, blk: 6, tec: 5 } }
+      };
+      const VOLLEY_MARVELOUS_STAGES = [
+        { stage: 1, label: 'STAGE 1', badge: '入門',      bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 3, winCoins: 120, firstCoins: 180 },
+        { stage: 2, label: 'STAGE 2', badge: '壁①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 3, winCoins: 180, firstCoins: 260 },
+        { stage: 3, label: 'STAGE 3', badge: '壁②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 4, winCoins: 240, firstCoins: 350 },
+        { stage: 4, label: 'STAGE 4', badge: '第1弾ボス', bossId: 'mv_furukawa', partnerId: 'mv_naruse',   timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 5, winCoins: 350, firstCoins: 500 }
+      ];
+      function getVolleyWinPts() {
+        return (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mode === 'marvelous') ? 7 : VOLLEY_WIN_PTS;
+      }
+      function getVolleyActiveStage() {
+        const idx = (typeof volleyGame !== 'undefined' && volleyGame && typeof volleyGame.mvStageIdx === 'number') ? volleyGame.mvStageIdx : 0;
+        return VOLLEY_MARVELOUS_STAGES[Math.max(0, Math.min(VOLLEY_MARVELOUS_STAGES.length - 1, idx))] || VOLLEY_MARVELOUS_STAGES[0];
+      }
+      function getVolleyActiveDiff() {
+        if (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mode === 'marvelous') {
+          const st = getVolleyActiveStage();
+          const boss = VOLLEY_MARVELOUS_PLAYERS[st.bossId] || VOLLEY_MARVELOUS_PLAYERS.mv_tokumoto;
+          return { ...st, cup: '🏆', cupName: `${st.label} ${boss.name}`, label: `${st.label} ${boss.shortName}` };
+        }
+        const did = (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.diffId) ? volleyGame.diffId : 'normal';
+        return VOLLEY_DIFFS[did] || VOLLEY_DIFFS.normal;
+      }
+      function getVolleyExpForNextLv(lv) {
+        return 60 + Math.max(0, (lv || 1) - 1) * 25;
+      }
+      function ensureVolleyBuddyProg(bid) {
+        const key = VOLLEY_BUDDIES[bid] ? bid : 'panda';
+        const def = { lv: 1, exp: 0, sp: 0, bonus: { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 } };
+        try {
+          if (typeof getFarmState !== 'function') return def;
+          const fs = getFarmState();
+          if (!fs.volleyBuddyProg || typeof fs.volleyBuddyProg !== 'object') fs.volleyBuddyProg = {};
+          if (!fs.volleyBuddyProg[key] || typeof fs.volleyBuddyProg[key] !== 'object') {
+            fs.volleyBuddyProg[key] = { lv: 1, exp: 0, sp: 0, bonus: { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 } };
+          }
+          const p = fs.volleyBuddyProg[key];
+          if (!p.bonus || typeof p.bonus !== 'object') p.bonus = { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 };
+          return p;
+        } catch (_) {
+          return def;
+        }
+      }
+      function getVolleyBuddyStats(id, usePlayerBonus = true) {
         const bid = id || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda');
+        if (VOLLEY_MARVELOUS_PLAYERS[bid]) {
+          const ms = VOLLEY_MARVELOUS_PLAYERS[bid].stats;
+          return { ...ms, spd: Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round((ms.def + ms.tec) * 0.5))) };
+        }
         const b = VOLLEY_BUDDIES[bid] || VOLLEY_BUDDIES.panda;
-        return (b && b.stats) ? b.stats : { atk: 5, def: 5, tec: 5, spd: 5 };
+        const base = (b && b.stats) ? b.stats : { atk: 3, def: 3, srv: 3, blk: 3, tec: 3 };
+        const prog = usePlayerBonus ? ensureVolleyBuddyProg(b.id) : null;
+        const bon = (prog && prog.bonus) ? prog.bonus : { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 };
+        const atk = Math.min(VOLLEY_STAT_MAX, (base.atk || 3) + (bon.atk || 0));
+        const def = Math.min(VOLLEY_STAT_MAX, (base.def || 3) + (bon.def || 0));
+        const srv = Math.min(VOLLEY_STAT_MAX, (base.srv || 3) + (bon.srv || 0));
+        const blk = Math.min(VOLLEY_STAT_MAX, (base.blk || 3) + (bon.blk || 0));
+        const tec = Math.min(VOLLEY_STAT_MAX, (base.tec || 3) + (bon.tec || 0));
+        const spd = Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round((def + tec) * 0.5)));
+        return { atk, def, srv, blk, tec, spd };
+      }
+      function grantVolleyBuddyExp(bid, expGain) {
+        const prog = ensureVolleyBuddyProg(bid);
+        const startLv = prog.lv || 1;
+        let gainedLv = 0;
+        const gain = Math.max(0, Math.floor(expGain || 0));
+        if (prog.lv < VOLLEY_LV_MAX && gain > 0) {
+          prog.exp = (prog.exp || 0) + gain;
+          while (prog.lv < VOLLEY_LV_MAX) {
+            const need = getVolleyExpForNextLv(prog.lv);
+            if (prog.exp >= need) {
+              prog.exp -= need;
+              prog.lv += 1;
+              prog.sp = (prog.sp || 0) + 1;
+              gainedLv += 1;
+            } else {
+              break;
+            }
+          }
+          if (prog.lv >= VOLLEY_LV_MAX) prog.exp = 0;
+        }
+        return { gain, startLv, newLv: prog.lv, gainedLv, spLeft: prog.sp || 0 };
+      }
+      function spendVolleyBuddySp(bid, statKey) {
+        const validKeys = ['atk', 'def', 'srv', 'blk', 'tec'];
+        if (!validKeys.includes(statKey)) return;
+        const prog = ensureVolleyBuddyProg(bid);
+        if ((prog.sp || 0) <= 0) return;
+        const cur = getVolleyBuddyStats(bid, true)[statKey] || 1;
+        if (cur >= VOLLEY_STAT_MAX) return;
+        prog.bonus[statKey] = (prog.bonus[statKey] || 0) + 1;
+        prog.sp = Math.max(0, (prog.sp || 0) - 1);
+        if (typeof saveState === 'function') saveState();
+        if (typeof playVolleySfx === 'function') playVolleySfx('toss');
+        renderVolleyPartnerStats(bid);
+        renderVolleyPartnerBadges();
+      }
+      function renderVolleyPartnerBadges() {
+        const root = document.getElementById('f25-volley-setup');
+        if (!root) return;
+        ['panda', 'elephant', 'tiger'].forEach((bid) => {
+          const el = root.querySelector(`[data-vol-plv="${bid}"]`);
+          if (!el) return;
+          const p = ensureVolleyBuddyProg(bid);
+          const hasSp = (p.sp || 0) > 0;
+          el.textContent = hasSp ? `Lv.${p.lv} +${p.sp}` : `Lv.${p.lv}`;
+          el.classList.toggle('has-sp', hasSp);
+        });
+      }
+      function renderVolleyMarvelousGrid() {
+        const grid = document.getElementById('f25-vol-mv-grid');
+        if (!grid) return;
+        let cleared = 0;
+        try {
+          if (typeof getFarmState === 'function') cleared = getFarmState().volleyMvCleared || 0;
+        } catch (_) {}
+        const maxUnlockedIdx = Math.min(VOLLEY_MARVELOUS_STAGES.length - 1, cleared);
+        if (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mvStageIdx > maxUnlockedIdx) {
+          volleyGame.mvStageIdx = maxUnlockedIdx;
+        }
+        grid.innerHTML = VOLLEY_MARVELOUS_STAGES.map((st, idx) => {
+          const boss = VOLLEY_MARVELOUS_PLAYERS[st.bossId];
+          const mate = VOLLEY_MARVELOUS_PLAYERS[st.partnerId] || VOLLEY_BUDDIES[st.partnerId];
+          const isCleared = cleared >= st.stage;
+          const isLocked = idx > maxUnlockedIdx;
+          const isActive = (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mvStageIdx === idx);
+          const s = boss.stats;
+          const mateName = mate ? (mate.shortName || mate.name) : '';
+          const statusHtml = isCleared
+            ? '<span class="f25-vol-mv-clr">CLEAR</span>'
+            : (isLocked ? '<span>🔒</span>' : '');
+          const subLine = isLocked
+            ? '前の選手を倒すと開放'
+            : `相方：${mateName} ／ ${st.timeSec.toFixed(1)}秒`;
+          return `<button type="button" class="f25-vol-mv-card${isActive ? ' active' : ''}${isLocked ? ' locked' : ''}" data-vol-mv-stage="${idx}"${isLocked ? ' disabled' : ''}>` +
+            `<img src="${ART[boss.artKey] || ''}" alt="${boss.name}">` +
+            `<div class="f25-vol-mv-info">` +
+              `<div class="f25-vol-mv-top"><span>${st.label}・${st.badge}</span>${statusHtml}</div>` +
+              `<div class="f25-vol-mv-name">#${boss.num} ${boss.name}（${boss.pos}）</div>` +
+              `<div class="f25-vol-mv-tag">${subLine}</div>` +
+              `<div class="f25-vol-mv-st">攻${s.atk} 守${s.def} サ${s.srv} ブ${s.blk} 技${s.tec}</div>` +
+            `</div>` +
+          `</button>`;
+        }).join('');
+        grid.querySelectorAll('[data-vol-mv-stage]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-vol-mv-stage') || 0);
+            if (!Number.isFinite(idx) || idx > maxUnlockedIdx) return;
+            volleyGame.mvStageIdx = idx;
+            renderVolleyMarvelousGrid();
+            buildVolleyActors();
+          });
+        });
       }
       function renderVolleyPartnerStats(id) {
         const panel = document.getElementById('f25-vol-stat-panel');
         if (!panel) return;
-        const b = VOLLEY_BUDDIES[id || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda')] || VOLLEY_BUDDIES.panda;
-        const s = b.stats || { atk: 5, def: 5, tec: 5, spd: 5 };
+        const bid = id || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda');
+        const b = VOLLEY_BUDDIES[bid] || VOLLEY_BUDDIES.panda;
+        const s = getVolleyBuddyStats(b.id, true);
+        const prog = ensureVolleyBuddyProg(b.id);
+        const sp = prog.sp || 0;
+        const lv = prog.lv || 1;
+        const isMaxLv = lv >= VOLLEY_LV_MAX;
+        const nextExp = getVolleyExpForNextLv(lv);
+        const expPct = isMaxLv ? 100 : Math.min(100, Math.round(((prog.exp || 0) / Math.max(1, nextExp)) * 100));
         const rows = [
-          { lbl: 'こうげき', val: s.atk },
-          { lbl: 'しゅび',   val: s.def },
-          { lbl: 'テクニック', val: s.tec },
-          { lbl: 'スピード', val: s.spd }
+          { key: 'atk', lbl: 'こうげき', val: s.atk },
+          { key: 'def', lbl: 'しゅび',   val: s.def },
+          { key: 'srv', lbl: 'サーブ',   val: s.srv },
+          { key: 'blk', lbl: 'ブロック', val: s.blk },
+          { key: 'tec', lbl: 'テクニック', val: s.tec }
         ];
         const rowsHtml = rows.map((r) => {
-          const v = Math.max(1, Math.min(10, Math.round(r.val || 5)));
+          const v = Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round(r.val || 1)));
           const cls = v >= 7 ? 'on-hi' : (v >= 4 ? 'on-mid' : 'on-lo');
           let segs = '';
-          for (let i = 1; i <= 10; i++) {
+          for (let i = 1; i <= VOLLEY_STAT_MAX; i++) {
             segs += `<span class="f25-vol-stat-seg${i <= v ? ' ' + cls : ''}"></span>`;
           }
-          return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/10</em></span></div>`;
+          const canAdd = sp > 0 && v < VOLLEY_STAT_MAX;
+          return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span><button type="button" class="f25-vol-sp-btn" data-vol-sp-stat="${r.key}"${canAdd ? '' : ' disabled'} aria-label="${r.lbl}を1上げる">+</button></div>`;
         }).join('');
+        const spPill = `<span class="f25-vol-sp-pill${sp > 0 ? '' : ' zero'}">${sp > 0 ? `✨ のこりSP ${sp}（＋で強化！）` : 'SP 0'}</span>`;
+        const expRow = `<div class="f25-vol-exp-row"><div class="f25-vol-exp-bar"><div class="f25-vol-exp-fill" style="width:${expPct}%"></div></div><span class="f25-vol-exp-txt">${isMaxLv ? 'MAX Lv.20' : `EXP ${prog.exp || 0}/${nextExp}`}</span></div>`;
         const spHtml = b.specialName ? `<div class="f25-vol-stat-sp"><span>⚡ ひっさつわざ</span><span class="f25-vol-stat-sp-val">${b.specialName}</span></div>` : '';
-        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span></div><div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}</div></div>${expRow}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.querySelectorAll('[data-vol-sp-stat]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            spendVolleyBuddySp(b.id, btn.getAttribute('data-vol-sp-stat'));
+          });
+        });
       }
       const VOLLEY_DIFFS = {
         easy:   { timeSec: 15.0, cpuMistake: 0.48, blockRate: 0.12, aceThreshold: 0.48, coinMult: 1, winCoins: 30,  firstCoins: 50,  cup: '🥉', cupName: 'ブロンズ', label: 'よわい' },
@@ -47397,6 +47931,870 @@
         const safe = esc(qStr);
         const reKw = /^(Are you ready to order|What day of the week|What time|What color|What day|What sport|What season|What subject|What class|What a cute|What a|What|Where|When|Whose|Who|Which|Why|How many|How much|How old|How long|How often|How|Did|Does|Do|Was|Were|Can|Will|Are|Is|May I|Shall we|Would you like|Here you are|Here is|Nice to meet|See you|Have a nice|Happy birthday|Good luck|Good night|Thank you|I'm sorry|I'm home|Let's|Let me|Don't forget|It's time for|Pass me|Wait a minute|Excuse me|I won)\b/i;
         return safe.replace(reKw, '<mark class="f25-vol-kw">$1</mark>');
+      }
+
+      // === v259: Dynamic Template Question Engine + Dynamic Distractors + Sister-Question Revenge ===
+      const _vPick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+      const _vShuffle = (arr) => {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      const _vPick2 = (pool, exclude) => {
+        const exSet = new Set(Array.isArray(exclude) ? exclude : [exclude]);
+        const cands = _vShuffle(pool.filter((x) => x && !exSet.has(x)));
+        return cands.slice(0, 2);
+      };
+
+      const _V_BOYS = [
+        { en: 'Asei', ja: 'あせい' }, { en: 'Soya', ja: 'そうや' },
+        { en: 'Ken', ja: 'ケン' }, { en: 'your brother', ja: 'おにいちゃん（おとうと）' },
+        { en: 'your dad', ja: 'パパ' }, { en: 'Mr. Tanaka', ja: 'たなかせんせい' }
+      ];
+      const _V_GIRLS = [
+        { en: 'Akari', ja: 'あかり' }, { en: 'Mayo', ja: 'まよ' },
+        { en: 'Yumi', ja: 'ユミ' }, { en: 'your sister', ja: 'おねえちゃん（いもうと）' },
+        { en: 'your mom', ja: 'ママ' }, { en: 'Ms. Sato', ja: 'さとうせんせい' }
+      ];
+      const _V_PLURAL_ANIMALS = [
+        { en: 'those monkeys', ja: 'あのサルたち', like: 'bananas', likeJa: 'バナナ' },
+        { en: 'pandas', ja: 'パンダたち', like: 'bamboo', likeJa: 'たけ（ササ）' },
+        { en: 'lions', ja: 'ライオンたち', like: 'meat', likeJa: 'おにく' },
+        { en: 'your friends', ja: 'ともだち', like: 'volleyball', likeJa: 'バレーボール' },
+        { en: 'those dogs', ja: 'あのいぬたち', like: 'milk', likeJa: 'ミルク' },
+        { en: 'cats', ja: 'ネコたち', like: 'fish', likeJa: 'さかな' }
+      ];
+      const _V_WH_DISTRACTOR_POOLS = {
+        time:   ['At three thirty.', "At seven o'clock.", "At nine o'clock.", 'At noon.', "At five o'clock."],
+        day:    ["It's Monday.", "It's Friday.", 'On Sundays.', 'On Saturdays.', 'On Wednesdays.'],
+        month:  ['In October.', 'In May.', 'In December.', 'In July.'],
+        place:  ['In the gym.', 'In the park.', 'On the sofa.', 'Under the table.', 'At school.', 'In the kitchen.', 'Next to the park.', 'To the library.'],
+        person: ["She's our coach.", 'My friend Soya.', 'My grandmother did.', "It's Mayo's.", 'With my parents.'],
+        thing:  ['A new volleyball.', 'Rice balls and yogurt.', 'Cold water, please.', 'Some books.', 'English class.'],
+        means:  ['By train.', 'By bus.', 'On foot.', 'By bike.'],
+        weather:["It's sunny and warm.", "It's rainy.", "It's snowy and cold."],
+        count:  ['Three apples.', 'Six per team.', 'Five books.', "It's ten dollars."],
+        yesno:  ['Yes, I do.', 'Yes, they are.', 'No, I am not.'],
+        reason: ['Because I have volleyball.', 'Because it is cold.']
+      };
+      function _vWhDistractors(excludeCats, correctAns, extraTrap) {
+        const pool = [];
+        Object.keys(_V_WH_DISTRACTOR_POOLS).forEach((k) => {
+          if (!excludeCats.includes(k)) pool.push(..._V_WH_DISTRACTOR_POOLS[k]);
+        });
+        const out = [];
+        if (extraTrap && extraTrap !== correctAns && Math.random() < 0.65) out.push(extraTrap);
+        const picks = _vPick2(pool, [correctAns, ...out]);
+        for (const p of picks) {
+          if (out.length < 2) out.push(p);
+        }
+        return out;
+      }
+
+      const _V_DAILY_DISTRACTORS = [
+        'See you later.', "I'm fine.", 'Nice to meet you.', 'On Monday.', "You're welcome.",
+        'In the park.', 'Yes, I am.', 'Yes, I do.', 'On Sunday.', 'Good night.',
+        'Yes, it is.', "At three o'clock.", 'In the morning.', 'By train.', 'Under the desk.',
+        "No, it isn't.", 'In the kitchen.', 'Excuse me.', 'By bus.', 'In my room.',
+        "It's sunny.", 'Good afternoon.', "It's ten dollars.", 'Yes, I can.', 'Good luck.',
+        "At five o'clock.", 'Under the chair.', "No, I don't."
+      ];
+
+      function _mkReply(rule, easy, q, qJa, yesAns, yesJa, noAns, noJa, yesTraps, noTraps, yesTip, noTip) {
+        const isYes = Math.random() < 0.5;
+        const a = isYes ? yesAns : noAns;
+        const d = _vPick2(isYes ? yesTraps : noTraps, a);
+        return {
+          cat: 'reply', rule, easy, q, qJa, a, d,
+          aJa: isYes ? yesJa : noJa,
+          tip: isYes ? yesTip : noTip
+        };
+      }
+
+      const VOLLEY_RULE_GENERATORS = {
+        // === REPLY (19 rules: dynamic subject/action + 50/50 Yes/No + confusable traps) ===
+        reply_do_you: () => {
+          const act = _vPick([
+            { en: 'walk to school every day', ja: 'まいにち あるいて がっこうへ いく', yJa: 'はい、いくよ。', nJa: 'いいえ、いかないよ。' },
+            { en: 'like spicy curry', ja: 'からい カレーは すき', yJa: 'はい、すきだよ。', nJa: 'いいえ、すきじゃないよ。' },
+            { en: 'play volleyball on Sunday', ja: 'にちようびに バレーボールを する', yJa: 'はい、するよ。', nJa: 'いいえ、しないよ。' },
+            { en: 'have a blue water bottle', ja: 'あおい すいとうを もっている', yJa: 'はい、もっているよ。', nJa: 'いいえ、もっていないよ。' },
+            { en: 'eat yogurt for breakfast', ja: 'あさごはんに ヨーグルトを たべる', yJa: 'はい、たべるよ。', nJa: 'いいえ、たべないよ。' },
+            { en: 'read comic books at home', ja: 'いえで まんがを よむ', yJa: 'はい、よむよ。', nJa: 'いいえ、よまないよ。' }
+          ]);
+          return _mkReply('reply_do_you', true, `Do you ${act.en}?`, `${act.ja}？`,
+            'Yes, I do.', act.yJa, "No, I don't.", act.nJa,
+            ['Yes, I am.', 'Yes, I can.', 'Yes, it does.', 'Yes, you do.'],
+            ["No, I'm not.", "No, I can't.", "No, it isn't.", "No, you don't."],
+            '「Do you 〜?」できかれたら、「Yes, I do.」でかえそう！（am や can はちがうよ）',
+            "「Do you 〜?」の No は「No, I don't.」！（I'm not や can't はちがうよ）");
+        },
+        reply_does_he: () => {
+          const p = _vPick(_V_BOYS);
+          const act = _vPick([
+            { en: 'play volleyball', ja: 'バレーボールを する', yJa: 'はい、するよ。', nJa: 'いいえ、しないよ。' },
+            { en: 'like pandas', ja: 'パンダが すき', yJa: 'はい、すきだよ。', nJa: 'いいえ、すきじゃないよ。' },
+            { en: 'live near the park', ja: 'こうえんの ちかくに すんでいる', yJa: 'はい、すんでいるよ。', nJa: 'いいえ、すんでいないよ。' },
+            { en: 'walk to school', ja: 'あるいて がっこうへ いく', yJa: 'はい、いくよ。', nJa: 'いいえ、いかないよ。' },
+            { en: 'have a dog', ja: 'いぬを かっている', yJa: 'はい、かっているよ。', nJa: 'いいえ、かっていないよ。' }
+          ]);
+          return _mkReply('reply_does_he', true, `Does ${p.en} ${act.en}?`, `${p.ja}は ${act.ja}？`,
+            'Yes, he does.', act.yJa, "No, he doesn't.", act.nJa,
+            ['Yes, she does.', 'Yes, he is.', 'Yes, he can.', 'Yes, I do.'],
+            ["No, she doesn't.", "No, he isn't.", "No, he can't.", "No, I don't."],
+            `「Does」できかれたら does！${p.en}（おとこのひと1人）だから「he」になるよ！`,
+            `「Does」の No は doesn't！${p.en}（おとこのひと1人）だから「he」になるよ！`);
+        },
+        reply_does_she: () => {
+          const p = _vPick(_V_GIRLS);
+          const act = _vPick([
+            { en: 'live near the park', ja: 'こうえんの ちかくに すんでいる', yJa: 'はい、すんでいるよ。', nJa: 'いいえ、すんでいないよ。' },
+            { en: 'play the piano', ja: 'ピアノを ひく', yJa: 'はい、ひくよ。', nJa: 'いいえ、ひかないよ。' },
+            { en: 'like curry and rice', ja: 'カレーライスが すき', yJa: 'はい、すきだよ。', nJa: 'いいえ、すきじゃないよ。' },
+            { en: 'speak English well', ja: 'えいごを じょうずに はなす', yJa: 'はい、はなすよ。', nJa: 'いいえ、はなさないよ。' },
+            { en: 'like winter', ja: 'ふゆが すき', yJa: 'はい、すきだよ。', nJa: 'いいえ、すきじゃないよ。' }
+          ]);
+          return _mkReply('reply_does_she', true, `Does ${p.en} ${act.en}?`, `${p.ja}は ${act.ja}？`,
+            'Yes, she does.', act.yJa, "No, she doesn't.", act.nJa,
+            ['Yes, he does.', 'Yes, she is.', 'Yes, she can.', 'Yes, it does.'],
+            ["No, he doesn't.", "No, she isn't.", "No, she can't.", "No, it doesn't."],
+            `「Does」できかれたら does！${p.en}（おんなのひと1人）だから「she」になるよ！`,
+            `「Does」の No は doesn't！${p.en}（おんなのひと1人）だから「she」になるよ！`);
+        },
+        reply_does_it: () => {
+          const it = _vPick([
+            { en: 'this bus go to the zoo', ja: 'このバスは どうぶつえんへ いく', sub: 'this bus', yJa: 'はい、いくよ。', nJa: 'いいえ、いかないよ。' },
+            { en: 'this train stop at Osaka', ja: 'このでんしゃは おおさかに とまる', sub: 'this train', yJa: 'はい、とまるよ。', nJa: 'いいえ、とまらないよ。' },
+            { en: 'the shop open at nine', ja: 'そのお店は 9じに あく', sub: 'the shop', yJa: 'はい、あくよ。', nJa: 'いいえ、あかないよ。' },
+            { en: 'your dog like milk', ja: 'きみのいぬは ミルクが すき', sub: 'your dog', yJa: 'はい、すきだよ。', nJa: 'いいえ、すきじゃないよ。' }
+          ]);
+          return _mkReply('reply_does_it', true, `Does ${it.en}?`, `${it.ja}？`,
+            'Yes, it does.', it.yJa, "No, it doesn't.", it.nJa,
+            ['Yes, it is.', 'Yes, I do.', 'Yes, they do.', 'Yes, it can.'],
+            ["No, it isn't.", "No, I don't.", "No, they don't.", "No, it can't."],
+            `「Does」できかれたら does！${it.sub}（もの・動物1つ）だから「it」になるよ！`,
+            `「Does」の No は doesn't！${it.sub}（もの・動物1つ）だから「it」になるよ！`);
+        },
+        reply_do_they: () => {
+          const pl = _vPick(_V_PLURAL_ANIMALS);
+          return _mkReply('reply_do_they', true, `Do ${pl.en} like ${pl.like}?`, `${pl.ja}は ${pl.likeJa}が すき？`,
+            'Yes, they do.', 'はい、すきだよ。', "No, they don't.", 'いいえ、すきじゃないよ。',
+            ['Yes, it does.', 'Yes, they are.', 'Yes, they can.', 'Yes, we do.'],
+            ["No, it doesn't.", "No, they aren't.", "No, they can't.", "No, I don't."],
+            `「Do」できかれたら do！${pl.en}（2つ以上）だから「they」になるよ！`,
+            `「Do」の No は don't！${pl.en}（2つ以上）だから「they」になるよ！`);
+        },
+        reply_are_you: () => {
+          const st = _vPick([
+            { en: 'ready for the game', ja: 'しあいの じゅんびは できた', yJa: 'はい、できたよ。', nJa: 'いいえ、まだだよ。' },
+            { en: 'tired after practice', ja: 'れんしゅうの あと、つかれた', yJa: 'はい、つかれたよ。', nJa: 'いいえ、つかれていないよ。' },
+            { en: 'hungry right now', ja: 'いま おなかが すいている', yJa: 'はい、すいているよ。', nJa: 'いいえ、すいていないよ。' },
+            { en: 'from Osaka', ja: 'おおさか しゅっしん', yJa: 'はい、そうだよ。', nJa: 'いいえ、ちがうよ。' },
+            { en: 'a volleyball player', ja: 'バレーボールの せんしゅ', yJa: 'はい、そうだよ。', nJa: 'いいえ、ちがうよ。' }
+          ]);
+          return _mkReply('reply_are_you', true, `Are you ${st.en}?`, `${st.ja}？`,
+            'Yes, I am.', st.yJa, "No, I'm not.", st.nJa,
+            ['Yes, I do.', 'Yes, it is.', 'Yes, I can.', 'Yes, you are.'],
+            ["No, I don't.", "No, I can't.", "No, it isn't.", "No, you aren't."],
+            '「Are you 〜?」できかれたら、「Yes, I am.」でかえそう！（do や can はちがうよ）',
+            "「Are you 〜?」の No は「No, I'm not.」！（don't や can't はちがうよ）");
+        },
+        reply_is_he: () => {
+          const p = _vPick(_V_BOYS);
+          const st = _vPick([
+            { en: 'your math teacher', ja: 'さんすうの せんせい' },
+            { en: 'in the gym now', ja: 'いま たいいくかんに いる' },
+            { en: 'a good runner', ja: 'はしるのが はやい' },
+            { en: 'your new classmate', ja: 'あたらしい クラスメート' }
+          ]);
+          return _mkReply('reply_is_he', true, `Is ${p.en} ${st.en}?`, `${p.ja}は ${st.ja}？`,
+            'Yes, he is.', 'はい、そうだよ。', "No, he isn't.", 'いいえ、ちがうよ。',
+            ['Yes, he does.', 'Yes, she is.', 'Yes, he can.', 'Yes, it is.'],
+            ["No, he doesn't.", "No, she isn't.", "No, he can't.", "No, it isn't."],
+            `「Is」できかれたら is！${p.en}（おとこのひと1人）だから「he」になるよ！`,
+            `「Is」の No は isn't！${p.en}（おとこのひと1人）だから「he」になるよ！`);
+        },
+        reply_is_she: () => {
+          const p = _vPick(_V_GIRLS);
+          const st = _vPick([
+            { en: 'in the kitchen', ja: 'だいどころに いる' },
+            { en: 'your English teacher', ja: 'えいごの せんせい' },
+            { en: 'at the library now', ja: 'いま としょかんに いる' },
+            { en: 'a good singer', ja: 'うたが じょうず' }
+          ]);
+          return _mkReply('reply_is_she', true, `Is ${p.en} ${st.en}?`, `${p.ja}は ${st.ja}？`,
+            'Yes, she is.', 'はい、そうだよ。', "No, she isn't.", 'いいえ、ちがうよ。',
+            ['Yes, she does.', 'Yes, he is.', 'Yes, she can.', 'Yes, it is.'],
+            ["No, she doesn't.", "No, he isn't.", "No, she can't.", "No, it isn't."],
+            `「Is」できかれたら is！${p.en}（おんなのひと1人）だから「she」になるよ！`,
+            `「Is」の No は isn't！${p.en}（おんなのひと1人）だから「she」になるよ！`);
+        },
+        reply_is_it: () => {
+          const it = _vPick([
+            { en: 'this your blue water bottle', ja: 'これは きみの あおい すいとう' },
+            { en: 'that your new cap', ja: 'あれは きみの あたらしい ぼうし' },
+            { en: 'it raining outside right now', ja: 'いま そとは あめが ふっている' },
+            { en: 'it cold in winter here', ja: 'ここの ふゆは さむい' },
+            { en: 'this bag heavy', ja: 'このカバンは おもい' }
+          ]);
+          return _mkReply('reply_is_it', true, `Is ${it.en}?`, `${it.ja}？`,
+            'Yes, it is.', 'はい、そうだよ。', "No, it isn't.", 'いいえ、ちがうよ。',
+            ['Yes, I am.', 'Yes, it does.', 'Yes, they are.', 'Yes, it can.'],
+            ["No, it doesn't.", "No, I'm not.", "No, they aren't.", "No, it can't."],
+            '「Is this / Is it 〜?」は もの1つ・天気だから「Yes, it is.」でかえそう！',
+            "「Is this / Is it 〜?」の No は「No, it isn't.」！（doesn't はちがうよ）");
+        },
+        reply_are_they: () => {
+          const pl = _vPick([
+            { en: 'these your running shoes', ja: 'これらは きみの うんどうぐつ' },
+            { en: 'those your comic books', ja: 'あれらは きみの まんが' },
+            { en: 'the kids still at the gym', ja: 'こどもたちは まだ たいいくかんに いる' },
+            { en: 'your friends at the park', ja: 'ともだちは こうえんに いる' }
+          ]);
+          return _mkReply('reply_are_they', true, `Are ${pl.en}?`, `${pl.ja}？`,
+            'Yes, they are.', 'はい、そうだよ。', "No, they aren't.", 'いいえ、ちがうよ。',
+            ['Yes, it is.', 'Yes, they do.', 'Yes, they can.', 'Yes, we are.'],
+            ["No, it isn't.", "No, they don't.", "No, they can't.", "No, we aren't."],
+            '「Are 〜?」で2つ以上のときは「Yes, they are.」でかえそう！（do はちがうよ）',
+            "「Are 〜?」で2つ以上の No は「No, they aren't.」！（don't はちがうよ）");
+        },
+        reply_can_you: () => {
+          const act = _vPick([
+            { en: 'ride a bicycle', ja: 'じてんしゃに のれる' },
+            { en: 'speak French', ja: 'フランスごを はなせる' },
+            { en: 'swim fast', ja: 'はやく およげる' },
+            { en: 'cook curry', ja: 'カレーを つくれる' },
+            { en: 'play the piano', ja: 'ピアノを ひける' },
+            { en: 'jump high', ja: 'たかく ジャンプできる' }
+          ]);
+          return _mkReply('reply_can_you', true, `Can you ${act.en}?`, `${act.ja}？`,
+            'Yes, I can.', 'はい、できるよ。', "No, I can't.", 'いいえ、できないよ。',
+            ['Yes, I do.', 'Yes, I am.', 'Yes, it can.', 'Yes, you can.'],
+            ["No, I don't.", "No, I'm not.", "No, it can't.", "No, you can't."],
+            '「Can you 〜?（できる？）」できかれたら、「Yes, I can.」でかえそう！',
+            "「Can you 〜?（できる？）」の No は「No, I can't.」！（don't や I'm not はちがうよ）");
+        },
+        reply_can_he: () => {
+          const p = _vPick(_V_BOYS);
+          const act = _vPick([
+            { en: 'jump over that rope', ja: 'あのなわを とびこえられる' },
+            { en: 'run very fast', ja: 'とても はやく はしれる' },
+            { en: 'play soccer well', ja: 'サッカーを じょうずに できる' },
+            { en: 'swim twenty meters', ja: '20メートル およげる' }
+          ]);
+          return _mkReply('reply_can_he', true, `Can ${p.en} ${act.en}?`, `${p.ja}は ${act.ja}？`,
+            'Yes, he can.', 'はい、できるよ。', "No, he can't.", 'いいえ、できないよ。',
+            ['Yes, he does.', 'Yes, he is.', 'Yes, she can.', 'Yes, I can.'],
+            ["No, he doesn't.", "No, he isn't.", "No, she can't.", "No, I can't."],
+            `「Can」できかれたら can！${p.en}（おとこのひと1人）だから「he」になるよ！`,
+            `「Can」の No は can't！${p.en}（おとこのひと1人）だから「he」になるよ！`);
+        },
+        reply_can_she: () => {
+          const p = _vPick(_V_GIRLS);
+          const act = _vPick([
+            { en: 'make delicious curry', ja: 'おいしいカレーを つくれる' },
+            { en: 'play tennis well', ja: 'テニスを じょうずに できる' },
+            { en: 'draw pandas well', ja: 'パンダを じょうずに かける' },
+            { en: 'speak English', ja: 'えいごを はなせる' }
+          ]);
+          return _mkReply('reply_can_she', true, `Can ${p.en} ${act.en}?`, `${p.ja}は ${act.ja}？`,
+            'Yes, she can.', 'はい、できるよ。', "No, she can't.", 'いいえ、できないよ。',
+            ['Yes, she does.', 'Yes, she is.', 'Yes, he can.', 'Yes, I can.'],
+            ["No, she doesn't.", "No, she isn't.", "No, he can't.", "No, I can't."],
+            `「Can」できかれたら can！${p.en}（おんなのひと1人）だから「she」になるよ！`,
+            `「Can」の No は can't！${p.en}（おんなのひと1人）だから「she」になるよ！`);
+        },
+        reply_can_it: () => {
+          const it = _vPick([
+            { en: 'your dog catch a ball', ja: 'きみのいぬは ボールを キャッチできる', sub: 'your dog' },
+            { en: 'that bird sing a song', ja: 'あのとりは うたを うたえる', sub: 'that bird' },
+            { en: 'a panda climb a tree', ja: 'パンダは きに のぼれる', sub: 'a panda' }
+          ]);
+          return _mkReply('reply_can_it', true, `Can ${it.en}?`, `${it.ja}？`,
+            'Yes, it can.', 'はい、できるよ。', "No, it can't.", 'いいえ、できないよ。',
+            ['Yes, it is.', 'Yes, it does.', 'Yes, I can.', 'Yes, they can.'],
+            ["No, it isn't.", "No, it doesn't.", "No, I can't.", "No, they can't."],
+            `「Can」できかれたら can！${it.sub}（動物1ぴき）だから「it」になるよ！`,
+            `「Can」の No は can't！${it.sub}（動物1ぴき）だから「it」になるよ！`);
+        },
+        reply_can_they: () => {
+          const it = _vPick([
+            { en: 'penguins fly in the sky', ja: 'ペンギンは そらを とべる', sub: 'penguins' },
+            { en: 'lions swim in the river', ja: 'ライオンは かわで およげる', sub: 'lions' },
+            { en: 'monkeys climb tall trees', ja: 'サルは たかいきに のぼれる', sub: 'monkeys' }
+          ]);
+          return _mkReply('reply_can_they', true, `Can ${it.en}?`, `${it.ja}？`,
+            'Yes, they can.', 'はい、できるよ。', "No, they can't.", 'いいえ、できないよ。',
+            ['Yes, they do.', 'Yes, they are.', 'Yes, it can.', 'Yes, we can.'],
+            ["No, they don't.", "No, they aren't.", "No, it can't.", "No, we can't."],
+            `「Can」できかれたら can！${it.sub}（2ひき以上）だから「they」になるよ！`,
+            `「Can」の No は can't！${it.sub}（2ひき以上）だから「they」になるよ！`);
+        },
+        reply_did_you: () => {
+          const act = _vPick([
+            { en: 'watch the match last night', ja: 'きのうの よる、しあいを みた' },
+            { en: 'go to the park yesterday', ja: 'きのう こうえんへ いった' },
+            { en: 'eat rice balls this morning', ja: 'けさ おにぎりを たべた' },
+            { en: 'practice volleyball on Sunday', ja: 'にちようびに バレーを れんしゅうした' },
+            { en: 'finish your homework', ja: 'しゅくだいを おわらせた' }
+          ]);
+          return _mkReply('reply_did_you', false, `Did you ${act.en}?`, `${act.ja}？`,
+            'Yes, I did.', 'はい、したよ。', "No, I didn't.", 'いいえ、しなかったよ。',
+            ['Yes, I do.', 'Yes, I was.', 'Yes, I am.', 'Yes, I can.'],
+            ["No, I don't.", "No, I wasn't.", "No, I'm not.", "No, I can't."],
+            '「Did（〜した？）」できかれたら、「Yes, I did.」でかえそう！（do や was はちがうよ）',
+            "「Did（〜した？）」の No は「No, I didn't.」！（don't や wasn't はちがうよ）");
+        },
+        reply_did_it: () => {
+          const it = _vPick([
+            { en: 'snow here yesterday', ja: 'きのう ここで ゆきが ふった' },
+            { en: 'rain in Osaka last night', ja: 'きのうのよる おおさかで あめが ふった' },
+            { en: 'take a long time', ja: 'ながい じかんが かかった' }
+          ]);
+          return _mkReply('reply_did_it', false, `Did it ${it.en}?`, `${it.ja}？`,
+            'Yes, it did.', 'はい、そうだよ。', "No, it didn't.", 'いいえ、ちがうよ。',
+            ['Yes, it is.', 'Yes, it was.', 'Yes, it does.', 'Yes, I did.'],
+            ["No, it isn't.", "No, it wasn't.", "No, it doesn't.", "No, I didn't."],
+            '「Did it 〜?」できかれたら、「Yes, it did.」でかえそう！',
+            "「Did it 〜?」の No は「No, it didn't.」！（isn't や doesn't はちがうよ）");
+        },
+        reply_was_it: () => {
+          const it = _vPick([
+            { en: 'the curry spicy', ja: 'そのカレーは からかった', sub: 'curry' },
+            { en: 'the game exciting', ja: 'そのしあいは ワクワクした', sub: 'game' },
+            { en: 'the movie funny', ja: 'そのえいがは おもしろかった', sub: 'movie' },
+            { en: 'the water cold', ja: 'そのみずは つめたかった', sub: 'water' }
+          ]);
+          return _mkReply('reply_was_it', false, `Was ${it.en}?`, `${it.ja}？`,
+            'Yes, it was.', 'はい、そうだったよ。', "No, it wasn't.", 'いいえ、ちがったよ。',
+            ['Yes, it did.', 'Yes, it is.', 'Yes, I was.', 'Yes, it does.'],
+            ["No, it didn't.", "No, it isn't.", "No, I wasn't.", "No, it doesn't."],
+            `「Was（〜だった？）」できかれたら was！${it.sub}（もの1つ）だから「it」だよ！`,
+            `「Was（〜だった？）」の No は wasn't！${it.sub}（もの1つ）だから「it」だよ！`);
+        },
+        reply_were_you: () => {
+          const it = _vPick([
+            { en: 'at the beach on Sunday', ja: 'にちようびに うみに いた' },
+            { en: 'at home last night', ja: 'きのうのよる いえに いた' },
+            { en: 'sleepy this morning', ja: 'けさ ねむかった' },
+            { en: 'happy with the score', ja: 'てんすうに うれしかった' }
+          ]);
+          return _mkReply('reply_were_you', false, `Were you ${it.en}?`, `${it.ja}？`,
+            'Yes, I was.', 'はい、そうだったよ。', "No, I wasn't.", 'いいえ、ちがったよ。',
+            ['Yes, I did.', 'Yes, I am.', 'Yes, I were.', 'Yes, you were.'],
+            ["No, I didn't.", "No, I'm not.", "No, I weren't.", "No, you weren't."],
+            '「Were you 〜?（いた？／だった？）」は「Yes, I was.」でかえそう！（I のときは was！）',
+            "「Were you 〜?」の No は「No, I wasn't.」！（didn't や I'm not はちがうよ）");
+        },
+
+        // === WH (20 rules: dynamic items + dynamic cross-category distractors) ===
+        wh_what_time: () => {
+          const ev = _vPick([
+            { en: 'the game start', ja: 'しあいは なんじに はじまる' },
+            { en: 'English class start', ja: 'えいごきょうしつは なんじに はじまる' },
+            { en: 'the bus leave', ja: 'バスは なんじに しゅっぱつする' },
+            { en: 'the library open', ja: 'としょかんは なんじに あく' },
+            { en: 'you eat dinner', ja: 'ばんごはんは なんじに たべる' }
+          ]);
+          const ans = _vPick([
+            { en: 'At three thirty.', ja: '3じ 30ぷんだよ。' },
+            { en: "At ten o'clock.", ja: '10じだよ。' },
+            { en: 'At six fifteen.', ja: '6じ 15ふんだよ。' },
+            { en: "At four o'clock.", ja: '4じだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_what_time', easy: true,
+            q: `What time ${ev.en.startsWith('you ') ? 'do ' : 'does '}${ev.en}?`, qJa: `${ev.ja}？`,
+            a: ans.en, aJa: ans.ja, d: _vWhDistractors(['time'], ans.en),
+            tip: `「What time」＝なんじ？ → じかん（${ans.en}）を えらぼう！` };
+        },
+        wh_what_day: () => {
+          const when = _vPick([{ en: 'today', ja: 'きょう' }, { en: 'tomorrow', ja: 'あした' }]);
+          const day = _vPick([
+            { en: "It's Friday.", ja: 'きんようびだよ。' },
+            { en: "It's Sunday.", ja: 'にちようびだよ。' },
+            { en: "It's Wednesday.", ja: 'すいようびだよ。' },
+            { en: "It's Saturday.", ja: 'どようびだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_what_day', easy: true,
+            q: `What day of the week is it ${when.en}?`, qJa: `${when.ja}は なんようび？`,
+            a: day.en, aJa: day.ja, d: _vWhDistractors(['day'], day.en),
+            tip: `「What day」＝なんようび？ → ようび（${day.en}）を えらぼう！` };
+        },
+        wh_what_thing: () => {
+          const box = _vPick([
+            { en: 'inside that blue box', ja: 'あの あおい はこの なかに' },
+            { en: 'in your backpack', ja: 'きみの リュックの なかに' },
+            { en: 'on the kitchen table', ja: 'だいどころの テーブルの うえに' },
+            { en: 'inside this big bag', ja: 'この おおきな カバンの なかに' }
+          ]);
+          const item = _vPick([
+            { en: 'A new volleyball.', ja: 'あたらしい バレーボールだよ。' },
+            { en: 'A blue water bottle.', ja: 'あおい すいとうだよ。' },
+            { en: 'Two comic books.', ja: '2さつの まんがだよ。' },
+            { en: 'My lunch box.', ja: 'ぼくの おべんとうばこだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_what_thing', easy: true,
+            q: `What is ${box.en}?`, qJa: `${box.ja} なにが ある？`,
+            a: item.en, aJa: item.ja, d: _vWhDistractors(['thing'], item.en),
+            tip: `「What」＝なに？ → 中にある「もの（${item.en}）」を えらぼう！` };
+        },
+        wh_what_doing: () => {
+          const who = _vPick([
+            { q: 'What are you doing right now?', qJa: 'いま、なにを しているの？', sub: "I'm" },
+            { q: 'What is Asei doing now?', qJa: 'あせいは いま なにを しているの？', sub: "He's" },
+            { q: 'What is Akari doing now?', qJa: 'あかりは いま なにを しているの？', sub: "She's" }
+          ]);
+          const act = _vPick([
+            { en: 'reading on the sofa.', ja: 'ソファで 本を よんでいるよ。' },
+            { en: 'drawing a panda.', ja: 'パンダの えを かいているよ。' },
+            { en: 'studying English.', ja: 'えいごを べんきょうしているよ。' },
+            { en: 'eating yogurt.', ja: 'ヨーグルトを たべているよ。' }
+          ]);
+          const ans = `${who.sub} ${act.en}`;
+          return { cat: 'wh', rule: 'wh_what_doing', easy: true,
+            q: who.q, qJa: who.qJa, a: ans, aJa: act.ja, d: _vWhDistractors(['thing'], ans),
+            tip: '「What 〜 doing?」＝なにを している？ → 〜ing のうごきで こたえよう！' };
+        },
+        wh_what_food: () => {
+          const meal = _vPick([
+            { en: 'breakfast', ja: 'あさごはん' }, { en: 'lunch', ja: 'ひるごはん' }, { en: 'dinner', ja: 'ばんごはん' }
+          ]);
+          const food = _vPick([
+            { en: 'Rice balls and yogurt.', ja: 'おにぎりと ヨーグルトだよ。' },
+            { en: 'Curry and rice.', ja: 'カレーライスだよ。' },
+            { en: 'Fresh fruit and bread.', ja: 'フルーツと パンだよ。' },
+            { en: 'Ramen and salad.', ja: 'ラーメンと サラダだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_what_food', easy: true,
+            q: `What do you want for ${meal.en}?`, qJa: `${meal.ja}に なにが たべたい？`,
+            a: food.en, aJa: food.ja, d: _vWhDistractors(['thing'], food.en),
+            tip: `「What 〜 for ${meal.en}?」＝なにが たべたい？ → たべもの（${food.en}）を えらぼう！` };
+        },
+        wh_what_drink: () => {
+          const dr = _vPick([
+            { en: 'Cold water, please.', ja: 'つめたい おみずを ください。' },
+            { en: 'Orange juice, please.', ja: 'オレンジジュースを ください。' },
+            { en: 'Warm milk, please.', ja: 'あたたかい ぎゅうにゅうを ください。' },
+            { en: 'Green tea, please.', ja: 'おちゃを ください。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_what_drink', easy: true,
+            q: 'What do you want to drink?', qJa: 'なにを のみたい？',
+            a: dr.en, aJa: dr.ja, d: _vWhDistractors(['thing'], dr.en),
+            tip: `「What 〜 drink?」＝なにを のみたい？ → のみもの（${dr.en}）を えらぼう！` };
+        },
+        wh_where_place: () => {
+          const obj = _vPick([
+            { en: 'my blue cap', ja: 'あおい ぼうし' },
+            { en: 'the volleyball', ja: 'バレーボール' },
+            { en: 'my notebook', ja: 'ぼくの ノート' },
+            { en: 'the water bottle', ja: 'すいとう' },
+            { en: 'the supermarket', ja: 'スーパー' }
+          ]);
+          const loc = obj.en === 'the supermarket'
+            ? _vPick([{ en: 'Next to the park.', ja: 'こうえんの となりだよ。' }, { en: 'Near the station.', ja: 'えきの ちかくだよ。' }])
+            : _vPick([
+                { en: 'On the sofa.', ja: 'ソファの うえだよ。' },
+                { en: 'Under the table.', ja: 'テーブルの しただよ。' },
+                { en: 'In your bag.', ja: 'カバンの なかだよ。' },
+                { en: 'By the door.', ja: 'ドアの そばだよ。' }
+              ]);
+          return { cat: 'wh', rule: 'wh_where_place', easy: true,
+            q: `Where is ${obj.en}?`, qJa: `${obj.ja}は どこ？`,
+            a: loc.en, aJa: loc.ja, d: _vWhDistractors(['place'], loc.en),
+            tip: `「Where」＝どこ？ → ばしょ（${loc.en}）を えらぼう！` };
+        },
+        wh_where_from: () => {
+          const who = _vPick([
+            { en: 'your new teacher', ja: 'あたらしい せんせい', sub: "She's" },
+            { en: 'your coach', ja: 'コーチ', sub: "He's" },
+            { en: 'that exchange student', ja: 'あの りゅうがくせい', sub: "He's" },
+            { en: 'your friend', ja: 'ともだち', sub: "She's" }
+          ]);
+          const country = _vPick([
+            { en: 'Canada', ja: 'カナダ' }, { en: 'Australia', ja: 'オーストラリア' },
+            { en: 'America', ja: 'アメリカ' }, { en: 'France', ja: 'フランス' }
+          ]);
+          const ans = `${who.sub} from ${country.en}.`;
+          return { cat: 'wh', rule: 'wh_where_from', easy: true,
+            q: `Where is ${who.en} from?`, qJa: `${who.ja}は どこの しゅっしん？`,
+            a: ans, aJa: `${country.ja} しゅっしんだよ。`, d: _vWhDistractors(['place'], ans, 'At school.'),
+            tip: `「Where 〜 from?」＝どこから きた？ → くに（from ${country.en}）を えらぼう！` };
+        },
+        wh_where_going: () => {
+          const dest = _vPick([
+            { en: 'To the library.', ja: 'としょかんへ いくよ。' },
+            { en: 'To the gym.', ja: 'たいいくかんへ いくよ。' },
+            { en: 'To the park.', ja: 'こうえんへ いくよ。' },
+            { en: 'To the zoo.', ja: 'どうぶつえんへ いくよ。' }
+          ]);
+          const qObj = _vPick([
+            { en: 'Where are you going now?', ja: 'いま どこへ いくの？' },
+            { en: 'Where are you going with that blue bag?', ja: 'そのあおいカバンをもって どこへ いくの？' },
+            { en: 'Where are you going after school?', ja: 'ほうかご どこへ いくの？' }
+          ]);
+          return { cat: 'wh', rule: 'wh_where_going', easy: true,
+            q: qObj.en, qJa: qObj.ja, a: dest.en, aJa: dest.ja, d: _vWhDistractors(['place'], dest.en),
+            tip: `「Where 〜 going?」＝どこへ いく？ → ばしょ（${dest.en}）を えらぼう！` };
+        },
+        wh_when_month: () => {
+          const ev = _vPick([
+            { en: 'your school sports day', ja: 'うんどうかい' },
+            { en: 'your birthday', ja: 'たんじょうび' },
+            { en: 'the summer festival', ja: 'なつまつり' },
+            { en: 'the school trip', ja: 'えんそく' }
+          ]);
+          const m = _vPick([
+            { en: 'In October.', ja: '10がつだよ。' }, { en: 'In May.', ja: '5がつだよ。' },
+            { en: 'In July.', ja: '7がつだよ。' }, { en: 'In December.', ja: '12がつだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_when_month', easy: true,
+            q: `When is ${ev.en}?`, qJa: `${ev.ja}は いつ？`,
+            a: m.en, aJa: m.ja, d: _vWhDistractors(['month', 'day', 'time'], m.en),
+            tip: `「When」＝いつ？ → つき（${m.en}）を えらぼう！` };
+        },
+        wh_when_day: () => {
+          const ev = _vPick([
+            { en: 'have abacus class', ja: 'そろばんきょうしつが ある', ans: 'On Wednesdays and Fridays.', ansJa: 'すいようびと きんようびだよ。' },
+            { en: 'play volleyball', ja: 'バレーボールを する', ans: 'On Sundays.', ansJa: 'にちようびだよ。' },
+            { en: 'have English class', ja: 'えいごきょうしつが ある', ans: 'On Saturdays.', ansJa: 'どようびだよ。' },
+            { en: 'visit your grandma', ja: 'おばあちゃんの いえへ いく', ans: 'On Sundays.', ansJa: 'にちようびだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_when_day', easy: true,
+            q: `When do you ${ev.en}?`, qJa: `いつ ${ev.ja}？`,
+            a: ev.ans, aJa: ev.ansJa, d: _vWhDistractors(['day', 'month', 'time'], ev.ans),
+            tip: `「When」＝いつ？ → ようび（${ev.ans}）を えらぼう！` };
+        },
+        wh_when_time: () => {
+          const ev = _vPick([
+            { en: 'usually go to bed', ja: 'ふだん いつ ねる', ans: "At nine o'clock.", ansJa: '9じに ねるよ。' },
+            { en: 'wake up in the morning', ja: 'あさ いつ おきる', ans: "At seven o'clock.", ansJa: '7じに おきるよ。' },
+            { en: 'come home from school', ja: 'がっこうから いつ かえる', ans: 'At three thirty.', ansJa: '3じ 30ぷんに かえるよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_when_time', easy: true,
+            q: `When do you ${ev.en}?`, qJa: `${ev.ja}？`,
+            a: ev.ans, aJa: ev.ansJa, d: _vWhDistractors(['time', 'day', 'month'], ev.ans),
+            tip: `「When」＝いつ？ → じかん（${ev.ans}）を えらぼう！` };
+        },
+        wh_who: () => {
+          const it = _vPick([
+            { q: 'Who is that woman talking to Dad?', qJa: 'パパと はなしている あの女のひとは だれ？', a: "She's our coach.", aJa: 'わたしたちの コーチだよ。' },
+            { q: 'Who sits next to you in class?', qJa: 'クラスで となりに すわっているのは だれ？', a: 'My friend Soya.', aJa: 'ともだちの そうやだよ。' },
+            { q: 'Who baked this chocolate cake?', qJa: 'この チョコレートケーキは だれが やいたの？', a: 'My grandmother did.', aJa: 'おばあちゃんが やいたよ。' },
+            { q: 'Who is that tall boy over there?', qJa: 'むこうの せのたかい 男の子は だれ？', a: "He's my friend Asei.", aJa: 'ともだちの あせいだよ。' },
+            { q: 'Who teaches you math?', qJa: 'だれが さんすうを おしえてくれる？', a: 'Mr. Tanaka does.', aJa: 'たなかせんせいだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_who', easy: true,
+            q: it.q, qJa: it.qJa, a: it.a, aJa: it.aJa, d: _vWhDistractors(['person'], it.a),
+            tip: `「Who」＝だれ？ → 人のこと（${it.a}）を えらぼう！` };
+        },
+        wh_whose: () => {
+          const item = _vPick([
+            { en: 'umbrella is by the door', ja: 'ドアの そばの かさ' },
+            { en: 'notebook is on my desk', ja: 'つくえの うえの ノート' },
+            { en: 'blue cap is this', ja: 'この あおい ぼうし' },
+            { en: 'water bottle is that', ja: 'あの すいとう' }
+          ]);
+          const own = _vPick([
+            { en: "It's Mayo's.", ja: 'まよの だよ。' },
+            { en: "That's mine.", ja: 'わたしの だよ。' },
+            { en: "It's Asei's.", ja: 'あせいの だよ。' },
+            { en: "It's Akari's.", ja: 'あかりの だよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_whose', easy: false,
+            q: `Whose ${item.en}?`, qJa: `${item.ja}は だれの？`,
+            a: own.en, aJa: own.ja, d: _vWhDistractors(['person'], own.en),
+            tip: `「Whose」＝だれの？ → 「〜のもの（${own.en}）」を えらぼう！` };
+        },
+        wh_which: () => {
+          const pair = _vPick([
+            { a: 'pandas', aJa: 'パンダ', b: 'lions', bJa: 'ライオン' },
+            { a: 'winter', aJa: 'ふゆ', b: 'summer', bJa: 'なつ' },
+            { a: 'curry', aJa: 'カレー', b: 'ramen', bJa: 'ラーメン' },
+            { a: 'dogs', aJa: 'いぬ', b: 'cats', bJa: 'ネコ' },
+            { a: 'apples', aJa: 'りんご', b: 'oranges', bJa: 'みかん' }
+          ]);
+          const pickFirst = Math.random() < 0.5;
+          const winEn = pickFirst ? pair.a : pair.b;
+          const winJa = pickFirst ? pair.aJa : pair.bJa;
+          const ans = `I like ${winEn} better.`;
+          return { cat: 'wh', rule: 'wh_which', easy: true,
+            q: `Which do you like better, ${pair.a} or ${pair.b}?`,
+            qJa: `${pair.aJa}と ${pair.bJa}、どっちの ほうが すき？`,
+            a: ans, aJa: `${winJa}の ほうが すきだよ。`,
+            d: _vWhDistractors(['thing'], ans, 'Yes, I do.'),
+            tip: `「Which 〜 better?」＝どっちが すき？ → Yes/No じゃなく「${ans}」でこたえよう！` };
+        },
+        wh_why: () => {
+          const it = _vPick([
+            { q: 'Why are you carrying a blue water bottle?', qJa: 'なぜ あおい すいとうを もっているの？', a: 'Because I have volleyball.', aJa: 'バレーボールが あるからだよ。' },
+            { q: 'Why is everyone cheering so loudly?', qJa: 'なぜ みんな おおきな こえで おうえんしてるの？', a: 'Because we scored a point.', aJa: '1てん とったからだよ。' },
+            { q: 'Why are you wearing a warm coat?', qJa: 'なぜ あたたかい コートを きているの？', a: 'Because it is snowy today.', aJa: 'きょうは ゆきが ふっているからだよ。' },
+            { q: 'Why are you running so fast?', qJa: 'なぜ そんなに はやく はしっているの？', a: "Because I'm late for class.", aJa: 'じゅぎょうに おくれそうだからだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_why', easy: true,
+            q: it.q, qJa: it.qJa, a: it.a, aJa: it.aJa, d: _vWhDistractors(['reason'], it.a),
+            tip: '「Why」＝なぜ？ → かならず「Because（〜だから）」でこたえよう！' };
+        },
+        wh_how_old: () => {
+          const p = _vPick([
+            { en: 'your little brother', ja: 'おとうと', sub: 'He is', fine: 'He is fine.' },
+            { en: 'your little sister', ja: 'いもうと', sub: 'She is', fine: 'She is fine.' },
+            { en: 'your dog', ja: 'きみの いぬ', sub: 'It is', fine: 'It is fine.' },
+            { en: 'your friend Asei', ja: 'ともだちの あせい', sub: 'He is', fine: 'He is fine.' }
+          ]);
+          const age = _vPick([
+            { en: 'five', ja: '5さい' }, { en: 'six', ja: '6さい' },
+            { en: 'eight', ja: '8さい' }, { en: 'ten', ja: '10さい' }
+          ]);
+          const ans = `${p.sub} ${age.en}.`;
+          return { cat: 'wh', rule: 'wh_how_old', easy: true,
+            q: `How old is ${p.en}?`, qJa: `${p.ja}は なんさい？`,
+            a: ans, aJa: `${age.ja}だよ。`, d: _vWhDistractors(['count'], ans, p.fine),
+            tip: `「How old」＝なんさい？ → ねんれいのかず（${ans}）！（fine＝げんき とまちがえないで！）` };
+        },
+        wh_how_get: () => {
+          const dest = _vPick([
+            { en: 'school', ja: 'がっこう' }, { en: 'the library', ja: 'としょかん' },
+            { en: 'the zoo', ja: 'どうぶつえん' }, { en: "your grandma's house", ja: 'おばあちゃんの いえ' }
+          ]);
+          const way = _vPick([
+            { en: 'By train.', ja: 'でんしゃで いくよ。' },
+            { en: 'By bus.', ja: 'バスで いくよ。' },
+            { en: 'By bike.', ja: 'じてんしゃで いくよ。' },
+            { en: 'On foot.', ja: 'あるいて いくよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_get', easy: true,
+            q: `How do you get to ${dest.en}?`, qJa: `${dest.ja}まで どうやって いく？`,
+            a: way.en, aJa: way.ja, d: _vWhDistractors(['means'], way.en),
+            tip: `「How do you get to 〜?」＝どうやって いく？ → いきかた（${way.en}）を えらぼう！` };
+        },
+        wh_how_weather: () => {
+          const city = _vPick([
+            { en: 'Okinawa', ja: 'おきなわ' }, { en: 'Osaka', ja: 'おおさか' },
+            { en: 'Tokyo', ja: 'とうきょう' }, { en: 'Hokkaido', ja: 'ほっかいどう' }
+          ]);
+          const w = _vPick([
+            { en: "It's sunny and warm.", ja: 'はれて あたたかいよ。' },
+            { en: "It's snowy and cold.", ja: 'ゆきで さむいよ。' },
+            { en: "It's rainy today.", ja: 'きょうは あめだよ。' },
+            { en: "It's cloudy and cool.", ja: 'くもりで すずしいよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_weather', easy: true,
+            q: `How is the weather in ${city.en} today?`, qJa: `きょうの ${city.ja}の てんきは どう？`,
+            a: w.en, aJa: w.ja, d: _vWhDistractors(['weather'], w.en),
+            tip: `「How is the weather?」＝てんきは どう？ → てんき（${w.en}）を えらぼう！` };
+        },
+        wh_how_many: () => {
+          const it = _vPick([
+            { q: 'How many players are on a volleyball court?', qJa: 'バレーの コートには なん人の せんしゅが いる？', a: 'Six per team.', aJa: '1チーム 6人だよ。' },
+            { q: 'How many apples are on the table?', qJa: 'テーブルの うえに りんごは いくつ ある？', a: 'Five apples.', aJa: 'りんごが 5こだよ。' },
+            { q: 'How many books are in your bag?', qJa: 'カバンの なかに 本は なんさつ ある？', a: 'Three books.', aJa: '3さつだよ。' },
+            { q: 'How many pandas are in that picture?', qJa: 'あの しゃしんに パンダは なんびき いる？', a: 'Two pandas.', aJa: '2ひきだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_many', easy: true,
+            q: it.q, qJa: it.qJa, a: it.a, aJa: it.aJa, d: _vWhDistractors(['count'], it.a, 'Yes, they are.'),
+            tip: `「How many」＝いくつ・なん人？ → かず（${it.a}）を えらぼう！` };
+        },
+        wh_how_much: () => {
+          const item = _vPick([
+            { en: 'this blue T-shirt', ja: 'この あおい Tシャツ' },
+            { en: 'that volleyball', ja: 'あの バレーボール' },
+            { en: 'this notebook', ja: 'この ノート' },
+            { en: 'that cap', ja: 'あの ぼうし' }
+          ]);
+          const pr = _vPick([
+            { en: "It's ten dollars.", ja: '10ドルだよ。' },
+            { en: "It's five dollars.", ja: '5ドルだよ。' },
+            { en: "It's twelve dollars.", ja: '12ドルだよ。' },
+            { en: "It's twenty dollars.", ja: '20ドルだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_much', easy: true,
+            q: `How much is ${item.en}?`, qJa: `${item.ja}は いくら？`,
+            a: pr.en, aJa: pr.ja, d: _vWhDistractors(['count'], pr.en, "It's blue."),
+            tip: `「How much」＝いくら？ → ねだん（${pr.en}）を えらぼう！` };
+        },
+
+        // === DAILY (12 dynamic everyday conversation rules with fresh variants & distractors) ===
+        daily_here: () => {
+          const it = _vPick([
+            { q: 'Here you are.', qJa: 'はい、どうぞ。', a: 'Thank you.', aJa: 'ありがとう。' },
+            { q: 'Here is a gift for you.', qJa: 'きみへの プレゼントだよ。', a: 'Thank you very much.', aJa: 'ほんとうに ありがとう。' },
+            { q: 'Here is your water bottle.', qJa: 'はい、きみの すいとうだよ。', a: 'Thanks a lot.', aJa: 'ほんとうに ありがとう。' }
+          ]);
+          return { cat: 'daily', rule: 'daily_here', easy: true, ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'Thank you.', 'Thank you very much.', 'Thanks a lot.']),
+            tip: '「Here you are. / Here is 〜（はい、どうぞ）」と わたされたら → 「Thank you / Thanks（ありがとう）」！' };
+        },
+        daily_welcome: () => {
+          const it = _vPick([
+            { q: 'Thank you for your help.', qJa: 'てつだってくれて ありがとう。' },
+            { q: 'Thank you for the water.', qJa: 'おみずを ありがとう。' },
+            { q: 'Thanks for the nice gift!', qJa: 'すてきな プレゼントを ありがとう！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_welcome', easy: true, ...it,
+            a: "You're welcome.", aJa: 'どういたしまして。',
+            d: _vPick2(_V_DAILY_DISTRACTORS, ["You're welcome."]),
+            tip: "「Thank you.（ありがとう）」と いわれたら → 「You're welcome.（どういたしまして）」！" };
+        },
+        daily_sorry: () => {
+          const it = _vPick([
+            { q: "I'm sorry I'm late.", qJa: 'おくれて ごめんなさい。' },
+            { q: "I'm sorry I dropped your pen.", qJa: 'ペンを おとして ごめんなさい。' },
+            { q: 'Sorry about that!', qJa: 'それについては ごめんね！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_sorry', easy: true, ...it,
+            a: "That's all right.", aJa: 'だいじょうぶだよ（気にしないで）。',
+            d: _vPick2(_V_DAILY_DISTRACTORS, ["That's all right."]),
+            tip: "「I'm sorry.（ごめんね）」と あやまられたら → 「That's all right.（いいよ）」！" };
+        },
+        daily_meet: () => ({
+          cat: 'daily', rule: 'daily_meet', easy: true,
+          q: 'Nice to meet you.', qJa: 'はじめまして。',
+          a: 'Nice to meet you, too.', aJa: 'こちらこそ、はじめまして。',
+          d: _vPick2(_V_DAILY_DISTRACTORS, ['Nice to meet you.', 'Nice to meet you, too.']),
+          tip: '「Nice to meet you.」といわれたら、さいごに「too（こちらこそ）」をつけてかえそう！'
+        }),
+        daily_bye: () => {
+          const it = _vPick([
+            { q: 'See you tomorrow!', qJa: 'また あしたね！', a: 'See you then.', aJa: 'また そのときにね！', tip: '「See you tomorrow!（またあした）」→ 「See you then.（またそのときね）」でかえそう！' },
+            { q: 'Have a nice weekend!', qJa: 'たのしい しゅうまつを！', a: 'Thanks, you too.', aJa: 'ありがとう、きみもね。', tip: '「Have a nice 〜!（たのしんでね）」→ 「Thanks, you too.（ありがとう、あなたもね）」！' },
+            { q: 'Have a nice trip!', qJa: 'たのしい りょこうを！', a: 'Thanks, you too.', aJa: 'ありがとう、あなたもね。', tip: '「Have a nice 〜!（たのしんでね）」→ 「Thanks, you too.（ありがとう、あなたもね）」！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_bye', easy: true, ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'See you later.']) };
+        },
+        daily_cheer: () => {
+          const it = _vPick([
+            { q: 'Good luck at the game!', qJa: 'しあい、がんばってね！' },
+            { q: 'Good luck on your test!', qJa: 'テスト、がんばってね！' },
+            { q: 'Good luck at the race!', qJa: 'きょうそう、がんばってね！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_cheer', easy: true, ...it,
+            a: "Thanks, I'll do my best.", aJa: 'ありがとう、ぜんりょくで がんばるよ。',
+            d: _vPick2(_V_DAILY_DISTRACTORS, ["Thanks, I'll do my best."]),
+            tip: "「Good luck!（がんばって）」と おうえんされたら → 「Thanks, I'll do my best.（がんばるよ）」！" };
+        },
+        daily_invite: () => {
+          const it = _vPick([
+            { q: "Let's play volleyball after school!", qJa: 'ほうかごに バレーボールを しよう！', a: 'Sounds great.', aJa: 'いいね！（さんせい！）', tip: "「Let's 〜!（〜しよう！）」と さそわれたら → 「Sounds great.（いいね！）」でかえそう！" },
+            { q: "Let's go to the park together!", qJa: 'いっしょに こうえんへ いこう！', a: 'Sounds great.', aJa: 'いいね！（さんせい！）', tip: "「Let's 〜!（〜しよう！）」と さそわれたら → 「Sounds great.（いいね！）」でかえそう！" },
+            { q: 'Shall we take a short break?', qJa: 'すこし きゅうけい しようか？', a: 'Good idea.', aJa: 'いい かんがえだね！', tip: '「Shall we 〜?（〜しようか？）」と さそわれたら → 「Good idea.（いいね！）」！' },
+            { q: 'Shall we eat curry for lunch?', qJa: 'ひるごはんに カレーを たべようか？', a: 'Good idea.', aJa: 'いい かんがえだね！', tip: '「Shall we 〜?（〜しようか？）」と さそわれたら → 「Good idea.（いいね！）」！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_invite', easy: !it.q.startsWith('Shall'), ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a]) };
+        },
+        daily_may_i: () => {
+          const it = _vPick([
+            { q: 'May I open the window?', qJa: 'まどを あけても いい？', a: 'Sure, go ahead.', aJa: 'いいよ、どうぞ。' },
+            { q: 'May I sit here?', qJa: 'ここに すわっても いい？', a: 'Sure, go ahead.', aJa: 'いいよ、どうぞ。' },
+            { q: 'May I try on this jacket?', qJa: 'このジャケットを きてみても いいですか？', a: 'Yes, of course.', aJa: 'はい、もちろんです。' },
+            { q: 'May I use your pen?', qJa: 'きみの ペンを つかっても いい？', a: 'Yes, of course.', aJa: 'はい、もちろんです。' }
+          ]);
+          return { cat: 'daily', rule: 'daily_may_i', easy: true, ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a]),
+            tip: `「May I 〜?（〜してもいい？）」→ 「${it.a}（いいよ、もちろん）」でOKを出そう！` };
+        },
+        daily_would_like: () => {
+          const food = _vPick([
+            { en: 'some fruit and yogurt', ja: 'フルーツと ヨーグルト' },
+            { en: 'some cold water', ja: 'つめたい おみず' },
+            { en: 'a rice ball', ja: 'おにぎり' },
+            { en: 'some orange juice', ja: 'オレンジジュース' }
+          ]);
+          return { cat: 'daily', rule: 'daily_would_like', easy: false,
+            q: `Would you like ${food.en}?`, qJa: `${food.ja}は いかがですか？`,
+            a: 'Yes, please.', aJa: 'はい、おねがいします。',
+            d: _vPick2(_V_DAILY_DISTRACTORS, ['Yes, please.']),
+            tip: '「Would you like 〜?（いかが？）」の Yes は かならず「Yes, please.」！' };
+        },
+        daily_help: () => {
+          const it = _vPick([
+            { q: 'Can you help me carry this box?', qJa: 'このはこを はこぶのを てつだってくれる？', a: 'Of course.', aJa: 'もちろん！', tip: '「Can you help me?（てつだって？）」と たのまれたら → 「Of course.（もちろん！）」！' },
+            { q: 'Pass me the salt, please.', qJa: 'しおを とって ください。', a: 'Sure, here it is.', aJa: 'いいよ、はいどうぞ。', tip: '「Pass me 〜（〜をとって）」と たのまれたら → 「Sure, here it is.（はいどうぞ）」！' },
+            { q: 'Pass me the towel, please.', qJa: 'タオルを とって ください。', a: 'Sure, here it is.', aJa: 'いいよ、はいどうぞ。', tip: '「Pass me 〜（〜をとって）」と たのまれたら → 「Sure, here it is.（はいどうぞ）」！' },
+            { q: 'Let me carry that heavy bag.', qJa: 'その おもい カバン、わたしが もつよ。', a: "That's very kind of you.", aJa: 'とても やさしいね（ありがとう）。', tip: "「Let me 〜（わたしがやるよ）」と しんせつにしてくれたら → 「That's very kind of you.」！" }
+          ]);
+          return { cat: 'daily', rule: 'daily_help', easy: true, ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a]) };
+        },
+        daily_congrats: () => {
+          const it = _vPick([
+            { q: 'I won the race today!', qJa: 'きょう、きょうそうで 1ばんに なったよ！', a: 'Congratulations.', aJa: 'おめでとう！', tip: '「I won!（かったよ！）」とうれしい ほうこくをきいたら → 「Congratulations.（おめでとう）」！' },
+            { q: 'We won the volleyball match!', qJa: 'バレーの しあいに かったよ！', a: 'Congratulations.', aJa: 'おめでとう！', tip: '「We won!（かったよ！）」とうれしい ほうこくをきいたら → 「Congratulations.（おめでとう）」！' },
+            { q: 'Happy birthday, Keigo!', qJa: 'たんじょうび おめでとう、けいご！', a: 'Thank you so much.', aJa: 'ほんとうに ありがとう。', tip: '「Happy birthday!（おめでとう）」と おいわいされたら → 「Thank you so much.」！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_congrats', easy: !it.a.startsWith('Congrat'), ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a]) };
+        },
+        daily_home: () => {
+          const it = _vPick([
+            { q: "I'm home!", qJa: 'ただいま！', a: 'Welcome back.', aJa: 'おかえりなさい！', tip: "「I'm home!（ただいま！）」といわれたら → 「Welcome back.（おかえり！）」！" },
+            { q: 'Good night, Mom.', qJa: 'おやすみ、ママ。', a: 'Sweet dreams.', aJa: 'いい ゆめを みてね。', tip: '「Good night.（おやすみ）」と いわれたら → 「Sweet dreams.（いいゆめを）」でかえそう！' },
+            { q: "It's time for dinner.", qJa: 'ばんごはんの じかんだよ。', a: "I'm coming now.", aJa: 'いま いくよー！', tip: "「It's time for dinner.（ごはんだよ）」と よばれたら → 「I'm coming now.（いまいくよ）」！" },
+            { q: "Don't forget your umbrella.", qJa: 'かさを わすれないでね。', a: 'Thanks for telling me.', aJa: 'おしえてくれて ありがとう。', tip: "「Don't forget 〜（わすれないで）」と おしえてくれたら → 「Thanks for telling me.」！" },
+            { q: 'Wait a minute, please.', qJa: 'ちょっと まって ください。', a: 'Okay, take your time.', aJa: 'いいよ、ゆっくりで だいじょうぶだよ。', tip: '「Wait a minute.（ちょっとまって）」といわれたら → 「Okay, take your time.（ゆっくりどうぞ）」！' }
+          ]);
+          return { cat: 'daily', rule: 'daily_home', easy: true, ...it,
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'Good night.']) };
+        }
+      };
+
+      const VOLLEY_CAT_RULES = {
+        reply: Object.keys(VOLLEY_RULE_GENERATORS).filter((k) => k.startsWith('reply_')),
+        wh:    Object.keys(VOLLEY_RULE_GENERATORS).filter((k) => k.startsWith('wh_')),
+        daily: Object.keys(VOLLEY_RULE_GENERATORS).filter((k) => k.startsWith('daily_'))
+      };
+
+      function buildVolleyDynamicPool(catId, diffId) {
+        const rules = (catId === 'mix')
+          ? [...VOLLEY_CAT_RULES.reply, ...VOLLEY_CAT_RULES.wh, ...VOLLEY_CAT_RULES.daily]
+          : (VOLLEY_CAT_RULES[catId] || VOLLEY_CAT_RULES.reply);
+        const generated = [];
+        const seenQ = new Set();
+        const rounds = (catId === 'mix') ? 1 : 2;
+        for (let r = 0; r < rounds; r++) {
+          for (const ruleKey of _vShuffle(rules)) {
+            const fn = VOLLEY_RULE_GENERATORS[ruleKey];
+            if (!fn) continue;
+            let item = null;
+            for (let attempt = 0; attempt < 5; attempt++) {
+              const cand = fn();
+              if (diffId === 'easy' && cand.easy === false) { item = null; break; }
+              if (!seenQ.has(cand.q)) { item = cand; break; }
+              item = cand;
+            }
+            if (item && !seenQ.has(item.q)) {
+              seenQ.add(item.q);
+              generated.push(item);
+            }
+          }
+        }
+        return _vShuffle(generated);
+      }
+
+      function generateVolleySisterQuestion(qObj) {
+        if (!qObj) return null;
+        const ruleKey = qObj.rule;
+        const fn = ruleKey && VOLLEY_RULE_GENERATORS[ruleKey];
+        if (fn) {
+          let best = null;
+          for (let attempt = 0; attempt < 10; attempt++) {
+            const cand = fn();
+            if (cand && cand.q !== qObj.q) {
+              best = cand;
+              break;
+            }
+            best = cand;
+          }
+          if (best) {
+            return { ...best, isSisterRevenge: (best.q !== qObj.q) };
+          }
+        }
+        return { ...qObj, isSisterRevenge: false };
       }
 
       // 3D Permanent South Beach Court Group (visible ONLY in Parent Test Mode)
@@ -47637,6 +49035,199 @@
       }
       const volleyBallTex = makeVolleyballTex();
 
+      // === v260: 3D Volleyball Skin Collection (6 skins with custom textures, outlines & trails) ===
+      const _vTotalWins = (fs) => ((fs.volleyWins?.easy || 0) + (fs.volleyWins?.normal || 0) + (fs.volleyWins?.hard || 0));
+      const VOLLEY_BALL_SKINS = [
+        {
+          id: 'classic', name: 'ノーマル球', unlockTip: '',
+          condText: () => '基本',
+          orbBg: 'conic-gradient(#2563eb 0deg 120deg, #fde047 120deg 240deg, #2563eb 240deg 360deg)',
+          trailHex: [0xffffff, 0xe0f2fe], outlineHex: 0x334155, emissiveHex: 0x383838,
+          isUnlocked: () => true
+        },
+        {
+          id: 'blue_pro', name: 'ブループロ球', unlockTip: 'どれでも合計10勝すると解放！',
+          condText: (fs) => `🔒${Math.min(10, _vTotalWins(fs))}/10勝`,
+          orbBg: 'conic-gradient(#0284c7 0deg 110deg, #38bdf8 110deg 220deg, #e0f2fe 220deg 360deg)',
+          trailHex: [0x38bdf8, 0xe0f2fe], outlineHex: 0x0c4a6e, emissiveHex: 0x164e63,
+          isUnlocked: (fs) => _vTotalWins(fs) >= 10
+        },
+        {
+          id: 'sun_flame', name: '炎サンセット', unlockTip: '類題リベンジ累計15回 or 合計30勝で解放！',
+          condText: (fs) => `🔒類題${Math.min(15, fs.volleyRevengeTotal || 0)}/15`,
+          orbBg: 'conic-gradient(#dc2626 0deg 120deg, #f97316 120deg 240deg, #fde047 240deg 360deg)',
+          trailHex: [0xf97316, 0xfde047], outlineHex: 0x7c2d12, emissiveHex: 0x7c2d12,
+          isUnlocked: (fs) => (fs.volleyRevengeTotal || 0) >= 15 || _vTotalWins(fs) >= 30
+        },
+        {
+          id: 'thunder_gold', name: 'サンダー金', unlockTip: '「つよい」で50勝すると解放！',
+          condText: (fs) => `🔒強${Math.min(50, fs.volleyWins?.hard || 0)}/50勝`,
+          orbBg: 'conic-gradient(#f59e0b 0deg 130deg, #fef08a 130deg 230deg, #ca8a04 230deg 360deg)',
+          trailHex: [0xfacc15, 0xfef9c3], outlineHex: 0x713f12, emissiveHex: 0x78350f,
+          isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 50
+        },
+        {
+          id: 'rainbow_cloud', name: '虹の雲の島', unlockTip: '「つよい」で100勝すると解放！',
+          condText: (fs) => `🔒強${Math.min(100, fs.volleyWins?.hard || 0)}/100勝`,
+          orbBg: 'conic-gradient(#f43f5e, #fb923c, #facc15, #4ade80, #38bdf8, #a78bfa, #f43f5e)',
+          trailHex: [0xf472b6, 0x38bdf8], outlineHex: 0x4c1d95, emissiveHex: 0x3b0764,
+          isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 100
+        },
+        {
+          id: 'galaxy_king', name: '銀河王者球', unlockTip: '「つよい」で200勝すると解放！',
+          condText: (fs) => `🔒強${Math.min(200, fs.volleyWins?.hard || 0)}/200勝`,
+          orbBg: 'radial-gradient(circle at 35% 30%, #38bdf8, #6366f1 45%, #312e81 75%, #0f172a)',
+          trailHex: [0xa855f7, 0x38bdf8], outlineHex: 0x1e1b4b, emissiveHex: 0x312e81,
+          isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 200
+        }
+      ];
+      const _volleySkinTexCache = { classic: volleyBallTex };
+      function makeVolleySkinTex(skinId) {
+        if (_volleySkinTexCache[skinId]) return _volleySkinTexCache[skinId];
+        const cv = document.createElement('canvas');
+        cv.width = 512; cv.height = 256;
+        const g = cv.getContext('2d');
+        if (skinId === 'blue_pro') {
+          g.fillStyle = '#0284c7'; g.fillRect(0, 0, 512, 256);
+          g.fillStyle = '#38bdf8'; g.fillRect(172, 0, 168, 128); g.fillRect(0, 128, 172, 128);
+          g.fillStyle = '#0369a1'; g.fillRect(172, 128, 168, 128);
+          g.fillStyle = '#e0f2fe'; g.fillRect(340, 0, 172, 128);
+          g.fillStyle = 'rgba(255,255,255,0.9)';
+          g.fillRect(0, 54, 512, 14); g.fillRect(0, 182, 512, 14);
+          g.strokeStyle = 'rgba(12,74,110,0.85)'; g.lineWidth = 6;
+        } else if (skinId === 'sun_flame') {
+          const grd = g.createLinearGradient(0, 0, 512, 256);
+          grd.addColorStop(0, '#dc2626'); grd.addColorStop(0.5, '#f97316'); grd.addColorStop(1, '#facc15');
+          g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
+          g.fillStyle = 'rgba(254, 240, 138, 0.85)';
+          g.beginPath();
+          for (let x = 0; x <= 512; x += 64) {
+            g.moveTo(x, 128); g.quadraticCurveTo(x + 24, 52, x + 48, 128); g.quadraticCurveTo(x + 24, 204, x, 128);
+          }
+          g.fill();
+          g.strokeStyle = 'rgba(124,45,18,0.8)'; g.lineWidth = 6;
+        } else if (skinId === 'thunder_gold') {
+          const grd = g.createLinearGradient(0, 0, 0, 256);
+          grd.addColorStop(0, '#fef08a'); grd.addColorStop(0.5, '#f59e0b'); grd.addColorStop(1, '#b45309');
+          g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
+          g.fillStyle = '#fffbeb';
+          for (let i = 0; i < 4; i++) {
+            const ox = i * 128 + 30;
+            g.beginPath();
+            g.moveTo(ox + 26, 20); g.lineTo(ox, 118); g.lineTo(ox + 26, 118);
+            g.lineTo(ox + 8, 236); g.lineTo(ox + 54, 108); g.lineTo(ox + 28, 108);
+            g.closePath(); g.fill();
+          }
+          g.strokeStyle = 'rgba(113,63,18,0.85)'; g.lineWidth = 7;
+        } else if (skinId === 'rainbow_cloud') {
+          const cols = ['#f43f5e', '#fb923c', '#facc15', '#4ade80', '#38bdf8', '#a78bfa'];
+          const w = 512 / cols.length;
+          cols.forEach((c, i) => { g.fillStyle = c; g.fillRect(i * w, 0, w + 2, 256); });
+          g.fillStyle = 'rgba(255,255,255,0.86)';
+          g.fillRect(0, 112, 512, 32);
+          g.strokeStyle = 'rgba(76,29,149,0.55)'; g.lineWidth = 5;
+        } else if (skinId === 'galaxy_king') {
+          const grd = g.createLinearGradient(0, 0, 512, 256);
+          grd.addColorStop(0, '#0f172a'); grd.addColorStop(0.45, '#312e81'); grd.addColorStop(0.8, '#6d28d9'); grd.addColorStop(1, '#0284c7');
+          g.fillStyle = grd; g.fillRect(0, 0, 512, 256);
+          g.fillStyle = 'rgba(56, 189, 248, 0.35)';
+          g.beginPath(); g.ellipse(256, 128, 220, 48, -0.25, 0, Math.PI * 2); g.fill();
+          g.fillStyle = 'rgba(244, 114, 182, 0.32)';
+          g.beginPath(); g.ellipse(256, 128, 170, 28, 0.2, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#fef08a';
+          for (let i = 0; i < 42; i++) {
+            const sx = (i * 97 + 23) % 500 + 6;
+            const sy = (i * 61 + 17) % 244 + 6;
+            const sr = (i % 4 === 0) ? 4.2 : 2.1;
+            g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+          }
+          g.strokeStyle = 'rgba(165, 243, 252, 0.72)'; g.lineWidth = 5;
+        } else {
+          return volleyBallTex;
+        }
+        g.beginPath();
+        g.moveTo(0, 128); g.lineTo(512, 128);
+        g.moveTo(172, 0); g.lineTo(172, 256);
+        g.moveTo(340, 0); g.lineTo(340, 256);
+        g.stroke();
+        const tex = new THREE.CanvasTexture(cv);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 4;
+        _volleySkinTexCache[skinId] = tex;
+        return tex;
+      }
+      function getActiveVolleySkinObj() {
+        const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        const id = (fs && fs.volleyBallSkin) ? fs.volleyBallSkin : 'classic';
+        return VOLLEY_BALL_SKINS.find((s) => s.id === id) || VOLLEY_BALL_SKINS[0];
+      }
+      function syncVolleySkinUnlocks() {
+        if (typeof getFarmState !== 'function') return [];
+        const fs = getFarmState();
+        if (!Array.isArray(fs.volleyUnlockedSkins)) fs.volleyUnlockedSkins = ['classic'];
+        const prevSet = new Set(fs.volleyUnlockedSkins);
+        const nowUnlocked = VOLLEY_BALL_SKINS.filter((s) => s.isUnlocked(fs)).map((s) => s.id);
+        const newly = VOLLEY_BALL_SKINS.filter((s) => nowUnlocked.includes(s.id) && !prevSet.has(s.id));
+        fs.volleyUnlockedSkins = nowUnlocked;
+        if (!nowUnlocked.includes(fs.volleyBallSkin)) fs.volleyBallSkin = 'classic';
+        return newly;
+      }
+      function applyVolleyBallSkin(skinId) {
+        const sk = VOLLEY_BALL_SKINS.find((s) => s.id === skinId) || VOLLEY_BALL_SKINS[0];
+        const tex = makeVolleySkinTex(sk.id);
+        if (typeof volleyBallMesh !== 'undefined' && volleyBallMesh && volleyBallMesh.material) {
+          volleyBallMesh.material.map = tex;
+          volleyBallMesh.material.emissive.setHex(sk.emissiveHex || 0x383838);
+          volleyBallMesh.material.needsUpdate = true;
+        }
+        if (typeof volleyBallOutline !== 'undefined' && volleyBallOutline && volleyBallOutline.material) {
+          volleyBallOutline.material.color.setHex(sk.outlineHex || 0x334155);
+          volleyBallOutline.material.needsUpdate = true;
+        }
+        if (typeof volleyIdleBall !== 'undefined' && volleyIdleBall && volleyIdleBall.material) {
+          volleyIdleBall.material.map = tex;
+          volleyIdleBall.material.needsUpdate = true;
+        }
+        return sk;
+      }
+      function renderVolleySkinSelector() {
+        const wrap = $('f25-vol-skins');
+        const hint = $('f25-vol-skin-hint');
+        if (!wrap || typeof getFarmState !== 'function') return;
+        syncVolleySkinUnlocks();
+        const fs = getFarmState();
+        const unlocked = new Set(fs.volleyUnlockedSkins || ['classic']);
+        if (!unlocked.has(fs.volleyBallSkin)) fs.volleyBallSkin = 'classic';
+        if (hint) hint.textContent = '';
+        wrap.innerHTML = '';
+        const nextLocked = VOLLEY_BALL_SKINS.find((s) => !unlocked.has(s.id)) || null;
+        const visibleSkins = VOLLEY_BALL_SKINS.filter((s) => unlocked.has(s.id) || (nextLocked && s.id === nextLocked.id));
+        visibleSkins.forEach((s) => {
+          const isUn = unlocked.has(s.id);
+          const isAct = (fs.volleyBallSkin === s.id);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'f25-vol-skin-btn' + (isAct ? ' active' : '') + (isUn ? '' : ' locked');
+          btn.innerHTML = `<span class="f25-vol-skin-orb" style="background:${s.orbBg};"></span>`
+            + `<span class="f25-vol-skin-name">${isUn ? s.name : 'つぎのボール'}</span>`
+            + `<span class="f25-vol-skin-cond">${isUn ? (isAct ? '装備中' : 'OK') : s.condText(fs)}</span>`;
+          btn.onclick = () => {
+            if (!isUn) {
+              if (hint) hint.textContent = `🔒 つぎのボール：${s.unlockTip}`;
+              try { playVolleySfx('point_cpu'); } catch (_) {}
+              return;
+            }
+            fs.volleyBallSkin = s.id;
+            applyVolleyBallSkin(s.id);
+            if (typeof saveState === 'function') saveState();
+            if (hint) hint.textContent = `✨ 『${s.name}』をそうびしたよ！`;
+            try { playVolleySfx('toss'); } catch (_) {}
+            renderVolleySkinSelector();
+          };
+          wrap.appendChild(btn);
+        });
+      }
+
       // Resting decorative ball on South Beach when court is unlocked
       const volleyIdleBall = new THREE.Mesh(
         new THREE.SphereGeometry(0.36, 16, 12),
@@ -47792,6 +49383,7 @@
       volleyBallOutline.renderOrder = 13;
       volleyBallMesh.add(volleyBallOutline);
       volleyMatchGroup.add(volleyBallMesh);
+      applyVolleyBallSkin(getActiveVolleySkinObj().id);
 
       const volleyBallShadow = new THREE.Mesh(
         new THREE.CircleGeometry(0.45, 18),
@@ -48275,9 +49867,10 @@
           wc_boy_side: { base: '#fbd0b0', shade: '#e8a87c', stroke: '#7c4a2d', accent: '#93c5fd', kind: 'boy' },
           wc_panda:    { base: '#44403c', shade: '#292524', stroke: '#1c1917', accent: '#f9a8d4', kind: 'panda' },
           wc_elephant: { base: '#d6dde6', shade: '#a8b5c4', stroke: '#64748b', accent: '#f8fafc', kind: 'elephant' },
-          wc_tiger:    { base: '#fdba74', shade: '#ea8c3a', stroke: '#9a3412', accent: '#fef3c7', kind: 'tiger' }
+          wc_tiger:    { base: '#fdba74', shade: '#ea8c3a', stroke: '#9a3412', accent: '#fef3c7', kind: 'tiger' },
+          mv_player:   { base: '#fbd3b6', shade: '#e8aa82', stroke: '#7c4a2d', accent: '#10b981', kind: 'boy' }
         };
-        const pal = palettes[artKey] || palettes.wc_boy_side;
+        const pal = palettes[artKey] || (String(artKey || '').startsWith('mv_') ? palettes.mv_player : palettes.wc_boy_side);
         // Soft drop glow for readability against court & net
         g.save();
         g.fillStyle = 'rgba(255, 252, 245, 0.34)';
@@ -48771,6 +50364,8 @@
       const volleyGame = {
         active: false,
         phase: 'idle', // 'setup' | 'ready' | 'question' | 'anim' | 'point' | 'result'
+        mode: 'free', // 'free' | 'marvelous'
+        mvStageIdx: 0,
         partnerId: 'panda',
         diffId: 'normal',
         catId: 'mix',
@@ -49545,14 +51140,15 @@
       }
 
       function showVolleyMatchPointBanner() {
-        const isMP = (volleyGame.youScore === VOLLEY_WIN_PTS - 1 || volleyGame.cpuScore === VOLLEY_WIN_PTS - 1);
+        const winPts = getVolleyWinPts();
+        const isMP = (volleyGame.youScore === winPts - 1 || volleyGame.cpuScore === winPts - 1);
         const sb = document.querySelector('#f25-volley-hud .f25-vol-scorebar');
         if (sb) sb.classList.toggle('matchpoint', isMP);
         if (isMP && volMpBannerEl) {
           playVolleySfx('match_point');
-          volMpBannerEl.textContent = (volleyGame.youScore === VOLLEY_WIN_PTS - 1 && volleyGame.cpuScore === VOLLEY_WIN_PTS - 1)
+          volMpBannerEl.textContent = (volleyGame.youScore === winPts - 1 && volleyGame.cpuScore === winPts - 1)
             ? '🔥 FINAL POINT!! 運命の1点！'
-            : (volleyGame.youScore === VOLLEY_WIN_PTS - 1 ? '🚨 MATCH POINT!! あと1点！' : '🚨 PINCH!! ここで止めろ！');
+            : (volleyGame.youScore === winPts - 1 ? '🚨 MATCH POINT!! あと1点！' : '🚨 PINCH!! ここで止めろ！');
           volMpBannerEl.classList.add('show');
           if (volMpTimer) clearTimeout(volMpTimer);
           volMpTimer = setTimeout(() => volMpBannerEl.classList.remove('show'), 1450);
@@ -49629,9 +51225,16 @@
       function buildVolleyActors() {
         clearVolleyActors();
         const pInfo = VOLLEY_BUDDIES[volleyGame.partnerId] || VOLLEY_BUDDIES.panda;
-        const oppIds = Object.keys(VOLLEY_BUDDIES).filter((id) => id !== pInfo.id);
-        const c1 = VOLLEY_BUDDIES[oppIds[0]];
-        const c2 = VOLLEY_BUDDIES[oppIds[1]];
+        let c1, c2;
+        if (volleyGame.mode === 'marvelous') {
+          const st = getVolleyActiveStage();
+          c1 = VOLLEY_MARVELOUS_PLAYERS[st.bossId] || VOLLEY_MARVELOUS_PLAYERS.mv_tokumoto;
+          c2 = VOLLEY_MARVELOUS_PLAYERS[st.partnerId] || VOLLEY_BUDDIES[st.partnerId] || VOLLEY_BUDDIES.panda;
+        } else {
+          const oppIds = Object.keys(VOLLEY_BUDDIES).filter((id) => id !== pInfo.id);
+          c1 = VOLLEY_BUDDIES[oppIds[0]];
+          c2 = VOLLEY_BUDDIES[oppIds[1]];
+        }
         const you     = makeVolleyActor('wc_boy_side', 1.75, 2.55, 'きみ', true);
         const partner = makeVolleyActor(pInfo.artKey, pInfo.w, pInfo.h, `${pInfo.name}(${pInfo.pos})`, true);
         const cpu1    = makeVolleyActor(c1.artKey, c1.w, c1.h, c1.name, false);
@@ -49725,7 +51328,7 @@
         const goalZ = startZ + uz * goalDist;
 
         const _hasBuddySpd = Boolean(actor && actor.buddyId);
-        const _spdStat = _hasBuddySpd ? getVolleyBuddyStats(actor.buddyId).spd : 5;
+        const _spdStat = _hasBuddySpd ? getVolleyBuddyStats(actor.buddyId, actor === volleyGame.actors.partner).spd : 5;
         const _reactMs = _hasBuddySpd ? Math.max(75, Math.round(170 - (_spdStat - 5) * 24)) : 170;
         const _spdMult = _hasBuddySpd ? (1.0 + (_spdStat - 5) * 0.12) : 1.0;
         addVolleyTimer(() => {
@@ -49749,7 +51352,7 @@
             actor.sandTrailT = 0.50;
             spawnVolleyBurst(actor.x, 0.12, actor.z, 0xf3d8a3, 8, 0.08);
             if (allowDramaSlowMo) {
-              const isMP = (volleyGame.youScore >= VOLLEY_WIN_PTS - 1 || volleyGame.cpuScore >= VOLLEY_WIN_PTS - 1);
+              const isMP = (volleyGame.youScore >= getVolleyWinPts() - 1 || volleyGame.cpuScore >= getVolleyWinPts() - 1);
               const dramaRoll = isMP || (volleyGame.rally >= 3 && Math.random() < 0.55) || (Math.random() < 0.20);
               if (dramaRoll && (volleyGame.slowMoT || 0) <= 0.05) {
                 triggerVolleySlowMo(0.34, 0.42, 0.85);
@@ -49837,27 +51440,19 @@
         }
         volleyGame.curIsRevenge = false;
         if (!volleyGame.qPool.length) {
-          let filtered = volleyGame.catId === 'mix'
-            ? VOLLEY_QUESTIONS.slice()
-            : VOLLEY_QUESTIONS.filter((q) => q.cat === volleyGame.catId);
-          if (volleyGame.diffId === 'easy') {
-            const easyOnly = filtered.filter(isEasyVolleyQuestion);
-            if (easyOnly.length >= 12) filtered = easyOnly;
-          }
-          for (let i = filtered.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
-          }
-          volleyGame.qPool = filtered;
+          const dynPool = buildVolleyDynamicPool(volleyGame.catId, volleyGame.mode === 'marvelous' ? 'hard' : volleyGame.diffId);
+          volleyGame.qPool = dynPool.length ? dynPool : VOLLEY_QUESTIONS.slice();
         }
         return volleyGame.qPool.pop();
       }
       function enqueueVolleyRevenge(qObj) {
         if (!qObj || !qObj.q) return;
         if (!Array.isArray(volleyGame.revengeQueue)) volleyGame.revengeQueue = [];
-        if (volleyGame.revengeQueue.some((it) => it.q && it.q.q === qObj.q)) return;
+        const rKey = qObj.rule || qObj.q;
+        if (volleyGame.revengeQueue.some((it) => it.q && (it.q.rule || it.q.q) === rKey)) return;
         if (volleyGame.revengeQueue.length >= 3) return;
-        volleyGame.revengeQueue.push({ q: qObj, wait: 2 });
+        const sisterQ = generateVolleySisterQuestion(qObj) || qObj;
+        volleyGame.revengeQueue.push({ q: sisterQ, wait: 2 });
       }
 
       function updateVolleyScoreUI() {
@@ -49886,7 +51481,7 @@
         volleyGame.qAnswered = false;
         volleyGame.textRevealed = true;
         volleyGame.replayBonusUsed = false;
-        const diff = VOLLEY_DIFFS[volleyGame.diffId] || VOLLEY_DIFFS.normal;
+        const diff = getVolleyActiveDiff();
         let posBonusMs = 0;
         if (volleyGame.partnerId === 'panda' && (mode === 'spike' || mode === 'direct')) posBonusMs = 600;
         if (volleyGame.partnerId === 'elephant' && (mode === 'receive' || mode === 'follow')) posBonusMs = 800;
@@ -49922,11 +51517,17 @@
         };
         const tm = tagMap[mode] || tagMap.serve;
         if (volPhaseTagEl) {
-          volPhaseTagEl.textContent = volleyGame.curIsRevenge ? `🔥 リベンジ！ ${tm.txt}` : tm.txt;
+          const revLabel = (q && q.isSisterRevenge) ? '🔥 類題リベンジ！' : '🔥 リベンジ！';
+          volPhaseTagEl.textContent = volleyGame.curIsRevenge ? `${revLabel} ${tm.txt}` : tm.txt;
           volPhaseTagEl.className = 'f25-vol-tag ' + (volleyGame.curIsRevenge ? 'revenge' : tm.cls);
         }
         if (volQTextEl) volQTextEl.textContent = q.q;
-        if (volHintEl) { volHintEl.classList.remove('is-miss'); volHintEl.textContent = volleyGame.curIsRevenge ? '🔥 さっきの問題にリベンジ！おぼえてるかな？' : '🔊 まずはえいごをきこう…'; }
+        if (volHintEl) {
+          volHintEl.classList.remove('is-miss');
+          volHintEl.textContent = volleyGame.curIsRevenge
+            ? ((q && q.isSisterRevenge) ? '🔥 さっきと同じルールで類題リベンジ！こんどは解けるかな？' : '🔥 さっきの問題にリベンジ！おぼえてるかな？')
+            : '🔊 まずはえいごをきこう…';
+        }
         if (volTimerBarEl) volTimerBarEl.style.width = '100%';
 
         const opts = [q.a, q.d[0], q.d[1]];
@@ -49965,19 +51566,31 @@
         const mm = $('f25-volley-miss-modal');
         if (mm) mm.classList.add('hidden');
       }
-      function showVolleyMissModal({ qObj, badgeText, fallbackTip, nextText, onNext, guardFn }) {
+      function showVolleyMissModal({ qObj, badgeText, fallbackTip, nextText, onNext, guardFn, chosenWrong }) {
         hideVolleyMissModal();
         const mm = $('f25-volley-miss-modal');
         const mBadge = $('f25-vol-miss-badge');
         const mQ = $('f25-vol-miss-q');
+        const mQSpeak = $('f25-vol-miss-qspeak');
         const mQJa = $('f25-vol-miss-qja');
         const mTip = $('f25-vol-miss-tip');
+        const mTryWrap = $('f25-vol-miss-try-wrap');
+        const mTryLbl = $('f25-vol-miss-try-lbl');
+        const mTryOpts = $('f25-vol-miss-try-opts');
+        const mTryFb = $('f25-vol-miss-try-fb');
+        const mAnsRow = $('f25-vol-miss-ans-row');
         const mAns = $('f25-vol-miss-ans');
         const mAJa = $('f25-vol-miss-aja');
         const mSpeak = $('f25-vol-miss-speak');
         const mNext = $('f25-vol-miss-next');
+        const cleanNextLabel = String(nextText || 'わかった！つぎへ ▶').replace(/^✅\s*/, '');
+
         if (mBadge) mBadge.textContent = badgeText || '💡 まちがえちゃった！';
         if (mQ) mQ.innerHTML = qObj ? formatVolleyMissQuestionHTML(qObj.q) : '';
+        if (mQSpeak) {
+          mQSpeak.style.display = qObj ? '' : 'none';
+          mQSpeak.onclick = () => { if (qObj) speakVolleyLine(qObj.q); };
+        }
         if (mQJa) {
           mQJa.textContent = (qObj && qObj.qJa) ? `「${qObj.qJa}」` : '';
           mQJa.style.display = (qObj && qObj.qJa) ? '' : 'none';
@@ -49998,27 +51611,81 @@
           };
         }
         if (mNext) {
-          mNext.textContent = String(nextText || 'わかった！つぎへ ▶').replace(/^✅\s*/, '');
-          mNext.disabled = true;
           mNext.onclick = () => {
             if (typeof guardFn === 'function' && !guardFn()) return;
             hideVolleyMissModal();
             if (typeof onNext === 'function') onNext();
           };
         }
+
+        // v259: Interactive 1-tap mini-retry inside Miss Modal (prevents instant blind close)
+        if (qObj && mTryWrap && mTryOpts) {
+          mTryWrap.style.display = '';
+          if (mAnsRow) mAnsRow.classList.add('is-hidden');
+          if (mTryLbl) mTryLbl.textContent = '👇 ポイントを見て、せいかいを1回タップしよう！';
+          if (mTryFb) { mTryFb.textContent = ''; mTryFb.className = 'f25-vol-miss-try-fb'; }
+          if (mNext) {
+            mNext.disabled = true;
+            mNext.textContent = '👆 せいかいをタップしてね';
+          }
+          const decoy = (chosenWrong && chosenWrong !== qObj.a)
+            ? chosenWrong
+            : ((Array.isArray(qObj.d) && qObj.d[0] && qObj.d[0] !== qObj.a) ? qObj.d[0] : 'No, it is not.');
+          const pair = Math.random() < 0.5 ? [qObj.a, decoy] : [decoy, qObj.a];
+          mTryOpts.innerHTML = '';
+          let solved = false;
+          pair.forEach((optTxt) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'f25-vol-miss-try-btn';
+            b.textContent = optTxt;
+            b.onclick = () => {
+              if (solved) return;
+              if (optTxt === qObj.a) {
+                solved = true;
+                b.classList.add('is-ok');
+                b.textContent = `✅ ${optTxt}`;
+                mTryOpts.querySelectorAll('button').forEach((ob) => { ob.disabled = true; });
+                if (mTryFb) {
+                  mTryFb.textContent = 'ナイス！つぎは類題リベンジで決めよう！';
+                  mTryFb.className = 'f25-vol-miss-try-fb is-ok';
+                }
+                if (mAnsRow) mAnsRow.classList.remove('is-hidden');
+                if (mNext) {
+                  mNext.disabled = false;
+                  mNext.textContent = cleanNextLabel;
+                }
+                try { playVolleySfx('toss'); } catch (_) {}
+                speakVolleyLine(qObj.a);
+              } else {
+                b.classList.remove('is-ng');
+                void b.offsetWidth;
+                b.classList.add('is-ng');
+                if (mTryFb) {
+                  mTryFb.textContent = 'おしい！上の「おぼえるポイント」を見て もう1回！';
+                  mTryFb.className = 'f25-vol-miss-try-fb is-ng';
+                }
+              }
+            };
+            mTryOpts.appendChild(b);
+          });
+        } else {
+          if (mTryWrap) mTryWrap.style.display = 'none';
+          if (mAnsRow) mAnsRow.classList.remove('is-hidden');
+          if (mNext) {
+            mNext.textContent = cleanNextLabel;
+            mNext.disabled = false;
+          }
+        }
+
         if (mm) mm.classList.remove('hidden');
         if (qObj) {
           _volleyMissSpeakTimer = setTimeout(() => {
             _volleyMissSpeakTimer = null;
             if (typeof guardFn === 'function' && !guardFn()) return;
-            speakVolleyLine(qObj.a);
-          }, 340);
+            speakVolleyLine(qObj.q);
+          }, 280);
         }
-        _volleyMissUnlockTimer = setTimeout(() => {
-          _volleyMissUnlockTimer = null;
-          if (typeof guardFn === 'function' && !guardFn()) return;
-          if (mNext) mNext.disabled = false;
-        }, 700);
       }
       function hideVolleySpecialCutin() {
         if (volleyGame.cutinTimer) { clearTimeout(volleyGame.cutinTimer); volleyGame.cutinTimer = null; }
@@ -50137,13 +51804,20 @@
           volleyGame.phase = 'anim';
           if (volHintEl) { volHintEl.classList.remove('is-miss'); volHintEl.textContent = '👀 あいてのサーブがくるぞ！よく聞いてレシーブ！'; }
           addVolleyTimer(() => {
-            const isCpuFloater = Math.random() < 0.42;
-            triggerVolleyJump(cpu1, isCpuFloater ? 'floater' : 'spike', isCpuFloater ? 0.95 : 1.85, isCpuFloater ? -0.42 : -1.15, isCpuFloater ? 0.46 : 0.62);
+            const _cpuSrvStat = (cpu1 && cpu1.buddyId) ? getVolleyBuddyStats(cpu1.buddyId, false).srv : 4;
+            const _mvServer = (cpu1 && cpu1.buddyId) ? VOLLEY_MARVELOUS_PLAYERS[cpu1.buddyId] : null;
+            const isCpuFloater = Math.random() < (_cpuSrvStat >= 6 ? 0.24 : 0.42);
+            triggerVolleyJump(cpu1, isCpuFloater ? 'floater' : 'spike', isCpuFloater ? 0.95 : 1.92, isCpuFloater ? -0.42 : -1.15, isCpuFloater ? 0.46 : 0.62);
             triggerVolleyCamShot({ dur: 1.25, camX: 8.6, camY: 4.8, camZ: 10.6, lookX: -2.8, lookY: 1.7, lookZ: 0.2, trackBall: 0.45 });
             cpu1.tx = 4.6; cpu1.tz = -1.6; // Sprint back onto court after serving!
             playVolleySfx(isCpuFloater ? 'hit' : 'spike');
-            if (isCpuFloater) showVolleyCallout('🌊 FLOATER SERVE!', 'あいての変化球サーブ！', 850);
-            const cpuServeOut = Math.random() < 0.06;
+            if (_mvServer && !isCpuFloater && _cpuSrvStat >= 5) {
+              showVolleyCallout(`🔥 #${_mvServer.num} ${_mvServer.shortName}の強烈サーブ!!`, 'プロ級のジャンプサーブがとんでくる！', 900);
+            } else if (isCpuFloater) {
+              showVolleyCallout('🌊 FLOATER SERVE!', 'あいての変化球サーブ！', 850);
+            }
+            const cpuServeOutProb = Math.max(0.015, 0.065 - (_cpuSrvStat - 4) * 0.012);
+            const cpuServeOut = Math.random() < cpuServeOutProb;
             if (cpuServeOut) {
               const outX = -VOLLEY_HALF_W - 0.48;
               const outZ = (Math.random() - 0.5) * 4.8;
@@ -50161,8 +51835,23 @@
               tx = (you.x < -4.2) ? (-2.2 - Math.random() * 0.9) : (-5.8 - Math.random() * 0.8);
             }
             shiftYouReceiveFormation(tx, tz);
-            launchVolleyBall(tx, 2.65, tz, isCpuFloater ? 4.3 : 3.9, isCpuFloater ? 0.96 : 0.84, !isCpuFloater, () => {
-              presentVolleyQuestion('receive', isCpuFloater ? '🌊 ゆれるフローター！こたえてレシーブしよう！' : '🏐 ナイスコース！こたえてレシーブしよう！', 1.0);
+            const _youDefStat = getVolleyBuddyStats().def;
+            const _srvGap = _cpuSrvStat - _youDefStat;
+            const _proServeAce = (volleyGame.mode === 'marvelous' && _cpuSrvStat >= 5 && _srvGap >= 3 && Math.random() < Math.min(0.24, (_srvGap - 2) * 0.08));
+            const _srvDur = Math.max(0.62, (isCpuFloater ? 0.96 : 0.84) - Math.max(0, _cpuSrvStat - 4) * 0.04);
+            if (_proServeAce) {
+              launchVolleyBall(tx, 0.36, tz, 3.4, _srvDur, true, () => {
+                spawnVolleyBurst(tx, 0.15, tz, 0xf97316, 18, 0.13);
+                triggerVolleyImpactRing(tx, tz, 0xef4444);
+                playVolleySfx('spike');
+                const sName = _mvServer ? `#${_mvServer.num} ${_mvServer.shortName}` : '相手';
+                awardVolleyPoint('cpu', `⚡ ${sName} サービスエース!!`, 'サーブが速すぎる…！どうぶつの「しゅび」をレベルアップしよう！');
+              }, true, 'power', true);
+              return;
+            }
+            const _srvTimeScale = Math.max(0.84, 1.0 - Math.max(0, _cpuSrvStat - 4) * 0.045);
+            launchVolleyBall(tx, 2.65, tz, isCpuFloater ? 4.3 : 3.9, _srvDur, !isCpuFloater, () => {
+              presentVolleyQuestion('receive', isCpuFloater ? '🌊 ゆれるフローター！こたえてレシーブしよう！' : '🏐 ナイスコース！こたえてレシーブしよう！', _srvTimeScale);
             }, true, isCpuFloater ? 'floater' : 'power');
           }, 1150);
         }
@@ -50191,7 +51880,7 @@
           playVolleySfx('point_you');
           playVolleySfx('crowd_cheer');
           triggerVolleyJuice({ hitStop: 0, shake: 0, zoom: 0.30, flash: false, speedlines: true, rainbow: true, speedDur: 550 });
-          spawnVolleyConfetti(0, 5.0, 0, volleyGame.youScore >= VOLLEY_WIN_PTS ? 64 : 42);
+          spawnVolleyConfetti(0, 5.0, 0, volleyGame.youScore >= getVolleyWinPts() ? 64 : 42);
           spawnVolleyStarBurst(volleyGame.ball.x, Math.max(1.4, volleyGame.ball.y), volleyGame.ball.z, VOLLEY_RAINBOW, 28, 0.20);
           if (volleyGame.actors) {
             const { you, partner, cpu1, cpu2 } = volleyGame.actors;
@@ -50239,7 +51928,7 @@
         updateVolleyScoreUI();
         showVolleyCallout(title, isQuizMiss ? '' : sub, isQuizMiss ? 600000 : 1550, isQuizMiss);
 
-        const isMatchEnd = (volleyGame.youScore >= VOLLEY_WIN_PTS || volleyGame.cpuScore >= VOLLEY_WIN_PTS);
+        const isMatchEnd = (volleyGame.youScore >= getVolleyWinPts() || volleyGame.cpuScore >= getVolleyWinPts());
         const nextDelay = isMatchEnd ? 1850 : 1950;
         if (isQuizMiss) {
           // v166: Full-screen big center miss explanation modal (iPad + Phone)
@@ -50247,6 +51936,7 @@
           const isTimeout = String(sub || '').includes('じかんぎれ');
           showVolleyMissModal({
             qObj: curQ,
+            chosenWrong: isTimeout ? '' : (volleyGame.lastWrongChoice || ''),
             badgeText: isTimeout ? '⏰ じかんぎれ！' : '💡 まちがえちゃった！',
             fallbackTip: sub || '',
             nextText: isMatchEnd ? '✅ わかった！けっかへ ▶' : '✅ わかった！つぎへ ▶',
@@ -50268,7 +51958,7 @@
       }
 
       function triggerCpuReturn(incomingPower, shotType, customCurve = null, forcedBlocker = null, specialOpt = null, tacticalOpt = null) {
-        const diff = VOLLEY_DIFFS[volleyGame.diffId] || VOLLEY_DIFFS.normal;
+        const diff = getVolleyActiveDiff();
         const { you, partner, cpu1, cpu2 } = volleyGame.actors;
         const isSpecialShot = (shotType === 'SPECIAL' && !!specialOpt);
         const extraMiss = isSpecialShot
@@ -50389,12 +52079,13 @@
           }
         }
 
-        const _cpuDefStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId).def : 5;
+        const _cpuDefStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId, false).def : 5;
         const _isServeShot = (shotType === 'ACE' || shotType === 'FLOATER');
+        const _youSrvBonus = _isServeShot ? ((getVolleyBuddyStats().srv - 4) * 0.05) : 0;
         const _cpuDefAdj = isSpecialShot
           ? ((_cpuDefStat - 5) * -0.04)
           : (_isServeShot ? ((_cpuDefStat - 5) * -0.15) : ((_cpuDefStat - 5) * -0.095));
-        let effMissProb = Math.max(0.04, Math.min(isSpecialShot ? 0.96 : 0.92, missProb + _cpuDefAdj));
+        let effMissProb = Math.max(0.03, Math.min(isSpecialShot ? 0.96 : 0.92, missProb + _cpuDefAdj + _youSrvBonus));
         // High-DEF Libero (def >= 7, e.g. Elephant) almost never gets aced by normal serves!
         if (_isServeShot && _cpuDefStat >= 7) {
           effMissProb = Math.min(effMissProb, (volleyGame.diffId === 'easy') ? 0.14 : 0.06);
@@ -50655,9 +52346,9 @@
           defender.tx = Math.min(6.4, atkStartX + 1.65);
           defender.tz = atkStartZ;
           launchVolleyBall(setX, 2.75, setZ, 4.75, 0.46, false, () => {
-            const _cpuSetTec = (setter && setter.buddyId) ? getVolleyBuddyStats(setter.buddyId).tec : 5;
-            const _twoProb = Math.max(0.05, Math.min(0.42, 0.18 + (_cpuSetTec - 5) * 0.09));
-            const doTwoAttack = (volleyGame.diffId !== 'easy') && Math.random() < _twoProb;
+            const _cpuSetTec = (setter && setter.buddyId) ? getVolleyBuddyStats(setter.buddyId, false).tec : 5;
+            const _twoProb = Math.max(0.05, Math.min(0.45, 0.18 + (_cpuSetTec - 5) * 0.09));
+            const doTwoAttack = (volleyGame.mode === 'marvelous' || volleyGame.diffId !== 'easy') && Math.random() < _twoProb;
             if (doTwoAttack) {
               // Legal 2nd-touch Two-Attack by setter!
               triggerVolleyJump(setter, 'feint', 1.55, -0.45, 0.54);
@@ -50681,11 +52372,16 @@
               launchVolleyBall(atkStartX - 0.25, 3.15, atkStartZ, isCpuPandaSet ? 5.35 : 4.75, 0.46, false, () => {
                 // 3rd touch: defender jumps & spikes! (v106: CPU Tiger also gets Tiger's signature sparkling spike!)
                 const isCpuTiger = (defender.artKey === 'wc_tiger');
-                const _cpuAtkStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId).atk : 5;
+                const _mvSpiker = (defender && defender.buddyId) ? VOLLEY_MARVELOUS_PLAYERS[defender.buddyId] : null;
+                const _cpuAtkStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId, false).atk : 5;
                 const isCpuLowAtk = (_cpuAtkStat <= 3);
-                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike', isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88), isCpuLowAtk ? -0.25 : -0.70, isCpuLowAtk ? 0.52 : 0.62);
+                const _cpuJumpH = _mvSpiker ? Math.min(2.38, 1.80 + _cpuAtkStat * 0.08) : (isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88));
+                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike', _cpuJumpH, isCpuLowAtk ? -0.25 : -0.70, isCpuLowAtk ? 0.52 : 0.62);
                 playVolleySfx(isCpuLowAtk ? 'feint' : 'spike');
-                if (isCpuTiger) {
+                if (_mvSpiker && _cpuAtkStat >= 6) {
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 22, 0.19);
+                  showVolleyCallout(`🔥 #${_mvSpiker.num} ${_mvSpiker.shortName}の強打!!`, '大阪マーヴェラスの強烈スパイク！', 950);
+                } else if (isCpuTiger) {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, VOLLEY_RAINBOW, 22, 0.19);
                   showVolleyCallout('🐯 トラのキラキラ強打!!', 'あいてのエースが強烈スパイク！', 950);
                 } else if (isCpuLowAtk) {
@@ -50697,12 +52393,12 @@
                 // YOU-side non-receiver leaps at the net to contest the block (never conflicts with receiver!)
                 const blockZ = Math.max(-2.6, Math.min(2.6, atkStartZ));
                 if (youBlocker) { youBlocker.tx = -1.10; youBlocker.tz = blockZ; }
-                const cpuStrong = isCpuLowAtk ? false : (isCpuTiger || Math.random() < (volleyGame.diffId === 'hard' ? 0.60 : 0.36));
-                const cpuCurve = isCpuTiger ? 'rainbow' : (isCpuLowAtk ? 'feint' : (cpuStrong ? 'power' : 'normal'));
-                const isPandaBlocker = (volleyGame.partnerId === 'panda' && youBlocker === partner);
-                const _blkDef = (youBlocker === partner) ? getVolleyBuddyStats().def : 5;
-                const _baseYouBlk = (volleyGame.diffId === 'easy') ? 0.26 : (volleyGame.diffId === 'hard' ? 0.18 : 0.22);
-                const youBlockProb = isPandaBlocker ? 0.10 : Math.max(0.08, Math.min(0.48, _baseYouBlk + (_blkDef - 5) * 0.04));
+                const cpuStrong = isCpuLowAtk ? false : (isCpuTiger || _cpuAtkStat >= 6 || Math.random() < ((volleyGame.mode === 'marvelous' || volleyGame.diffId === 'hard') ? 0.62 : 0.36));
+                const cpuCurve = (isCpuTiger || (_mvSpiker && _cpuAtkStat >= 7)) ? 'rainbow' : (isCpuLowAtk ? 'feint' : (cpuStrong ? 'power' : 'normal'));
+                const _blkDef = (youBlocker === partner) ? getVolleyBuddyStats().blk : 5;
+                const _baseYouBlk = (volleyGame.mode === 'marvelous') ? 0.16 : ((volleyGame.diffId === 'easy') ? 0.26 : (volleyGame.diffId === 'hard' ? 0.18 : 0.22));
+                const youBlockProb = Math.max(0.06, Math.min(0.52, _baseYouBlk + (_blkDef - 4) * 0.055 - Math.max(0, _cpuAtkStat - 5) * 0.03));
+                const isPandaBlocker = (volleyGame.partnerId === 'panda' && youBlocker === partner && _blkDef <= 2);
                 const youBlockTriggered = Math.random() < youBlockProb;
                 if (youBlockTriggered) {
                   const _blkJumpH = isPandaBlocker ? 1.25 : Math.min(2.40, 1.82 + _blkDef * 0.06);
@@ -50772,11 +52468,24 @@
                       awardVolleyPoint('you', '🍀 相手スパイクアウト!!', 'ラッキー！相手のアタックがライン外へ！');
                     }, true, cpuCurve, true);
                   } else {
-                    launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
-                      volleyGame.rally++;
-                      if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
-                      presentVolleyQuestion('receive', isCpuTiger ? '🐯 トラのキラキラ強打！こたえてレシーブだ！' : '🏐 あいてのアタック！こたえてレシーブだ！', cpuStrong ? 0.92 : 1.0);
-                    }, true, cpuCurve);
+                    const _youDefVsAtk = getVolleyBuddyStats().def;
+                    const _atkGap = _cpuAtkStat - _youDefVsAtk;
+                    const _proSmashKill = (volleyGame.mode === 'marvelous' && _cpuAtkStat >= 6 && _atkGap >= 3 && Math.random() < Math.min(0.28, (_atkGap - 2) * 0.085));
+                    if (_proSmashKill) {
+                      launchVolleyBall(ax, 0.36, az, 3.10, 0.56, true, () => {
+                        spawnVolleyBurst(ax, 0.15, az, 0xf97316, 20, 0.14);
+                        triggerVolleyImpactRing(ax, az, 0xef4444);
+                        playVolleySfx('spike');
+                        const spName = _mvSpiker ? `#${_mvSpiker.num} ${_mvSpiker.shortName}` : '相手';
+                        awardVolleyPoint('cpu', `💥 ${spName} 剛速スパイク決まる!!`, 'パワーにおされた…！どうぶつの「しゅび」「ブロック」を育てよう！');
+                      }, true, cpuCurve, true);
+                    } else {
+                      launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
+                        volleyGame.rally++;
+                        if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+                        presentVolleyQuestion('receive', isCpuTiger ? '🐯 トラのキラキラ強打！こたえてレシーブだ！' : '🏐 あいてのアタック！こたえてレシーブだ！', cpuStrong ? 0.92 : 1.0);
+                      }, true, cpuCurve);
+                    }
                   }
                 }
               }, false);
@@ -50797,7 +52506,7 @@
         const ratio = Math.min(1, elapsed / Math.max(1, volleyGame.qDurMs));
         const chosen = volleyGame.curChoices[choiceIdx];
         const isCorrect = (chosen === volleyGame.curQ.a);
-        const diff = VOLLEY_DIFFS[volleyGame.diffId] || VOLLEY_DIFFS.normal;
+        const diff = getVolleyActiveDiff();
 
         volChoiceBtns.forEach((btn, i) => {
           btn.disabled = true;
@@ -50807,6 +52516,7 @@
         if (volQTextEl) volQTextEl.textContent = volleyGame.curQ.q;
 
         if (!isCorrect) {
+          volleyGame.lastWrongChoice = chosen || '';
           enqueueVolleyRevenge(volleyGame.curQ);
           const _tip = getVolleyMissTip(volleyGame.curQ);
           const _missLine = `💡 ${_tip} → せいかい: ${volleyGame.curQ.a}`;
@@ -50817,6 +52527,12 @@
 
         if (volleyGame.curIsRevenge) {
           volleyGame.revengeSuccess = (volleyGame.revengeSuccess || 0) + 1;
+          try {
+            if (typeof getFarmState === 'function') {
+              const _fsR = getFarmState();
+              _fsR.volleyRevengeTotal = (_fsR.volleyRevengeTotal || 0) + 1;
+            }
+          } catch (_) {}
           volleyGame.curIsRevenge = false;
           volleyGame.specialGauge = Math.min(getVolleySpecialMax(), (volleyGame.specialGauge || 0) + 1);
           showVolleyCallout('🔥 リベンジせいこう!!', 'さっきのミスを克服！すごいぞ！', 1200);
@@ -51545,9 +53261,12 @@
         const isNoBlock = (blockerStance === 'no_block');
         const hitIntoBlock = (blockerStance === 'block_straight' && isStraightCourse) || (blockerStance === 'block_cross' && isCrossCourse);
         const beatBlock = isNoBlock || !hitIntoBlock;
+        const _cpuBlkStat = (blocker && blocker.buddyId) ? getVolleyBuddyStats(blocker.buddyId, false).blk : 5;
+        const _cpuBlkAdj = (_cpuBlkStat - 5) * 0.06;
+        const _readBlockChase = Math.max(0.04, 0.04 + Math.max(0, _cpuBlkStat - 5) * 0.06);
         const effBlockProb = isNoBlock
           ? 0.0
-          : (hitIntoBlock ? Math.min(0.84, diff.blockRate + 0.44) : 0.04);
+          : (hitIntoBlock ? Math.max(0.18, Math.min(0.90, diff.blockRate + 0.40 + _cpuBlkAdj)) : _readBlockChase);
 
         // v127+v200: Crisp windup (if Tiger Ace cut-in plays, wait 780ms for cut-in to clear before launch!)
         volleyGame.spikeWindup = { spiker, blocker, blockerStance, isSpecial: false };
@@ -51578,7 +53297,8 @@
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: false, speedDur: 520 });
             spawnVolleyStarBurst(0.22, 2.75, spiker.tz, [0xfef08a, 0xffffff, 0xf97316], 16, 0.15);
             const _blkSpikerAtk = (spiker === volleyGame.actors.you) ? 5 : getVolleyBuddyStats().atk;
-            const blockOutProb = Math.min(0.92, Math.max(0.18, 0.22 + _blkSpikerAtk * 0.08));
+            const _cpuBlkWall = (blocker && blocker.buddyId) ? getVolleyBuddyStats(blocker.buddyId, false).blk : 5;
+            const blockOutProb = Math.min(0.90, Math.max(0.12, 0.24 + (_blkSpikerAtk - (_cpuBlkWall - 5)) * 0.075));
             if (isTigerAceAttack && blocker) {
               blocker.recoilT = 1.55;
               blocker.tx = Math.min(5.2, blocker.x + 1.35);
@@ -51833,35 +53553,59 @@
         if (volDockEl) volDockEl.classList.add('hidden');
         requestAnimationFrame(() => resize25D());
         const won = volleyGame.youScore > volleyGame.cpuScore;
+        const isMv = (volleyGame.mode === 'marvelous');
         const diffId = volleyGame.diffId || 'normal';
-        const diff = VOLLEY_DIFFS[diffId] || VOLLEY_DIFFS.normal;
+        const diff = getVolleyActiveDiff();
+        const mvStage = isMv ? getVolleyActiveStage() : null;
+        const mvBoss = mvStage ? VOLLEY_MARVELOUS_PLAYERS[mvStage.bossId] : null;
         if (won) playVolleySfx('win');
         hideVolleySpecialCutin();
-        if ($('f25-vol-res-title')) $('f25-vol-res-title').textContent = won ? `${diff.cup} YOU WIN!!` : '🔥 NICE FIGHT!';
+        if ($('f25-vol-res-title')) $('f25-vol-res-title').textContent = won
+          ? (isMv ? `🏆 ${mvStage.label} クリア!!` : `${diff.cup} YOU WIN!!`)
+          : '🔥 NICE FIGHT!';
         if ($('f25-vol-res-art')) $('f25-vol-res-art').src = won ? './assets/images/volley_win.webp' : './assets/images/volley_lose.webp';
         if ($('f25-vol-res-you')) $('f25-vol-res-you').textContent = String(volleyGame.youScore);
         if ($('f25-vol-res-cpu')) $('f25-vol-res-cpu').textContent = String(volleyGame.cpuScore);
 
-        // v148: Award coins + save difficulty cup wins + render Step-Up Challenge nudge!
+        // v148 + v264: Award coins, buddy EXP/Lv/SP, and Marvelous stage clear!
         let prevWins = 0;
         let isFirstClear = false;
+        let mvNewlyUnlocked = false;
         const qCoins = (volleyGame.correctCount || 0) * 5 * (diff.coinMult || 1);
         const revCoins = (volleyGame.revengeSuccess || 0) * 10;
         const winCoins = won ? (diff.winCoins || 30) : 0;
         let firstCoins = 0;
+        const expGain = (volleyGame.correctCount || 0) * 10 + (volleyGame.revengeSuccess || 0) * 15 + (won ? 40 : 0);
+        let expRes = { gain: expGain, startLv: 1, newLv: 1, gainedLv: 0, spLeft: 0 };
         try {
           if (typeof getFarmState === 'function') {
             const fs = getFarmState();
             if (!fs.volleyWins || typeof fs.volleyWins !== 'object') fs.volleyWins = { easy: 0, normal: 0, hard: 0 };
-            prevWins = fs.volleyWins[diffId] || 0;
-            if (won) {
-              if (prevWins === 0) {
-                isFirstClear = true;
-                firstCoins = diff.firstCoins || 50;
+            if (isMv) {
+              const prevCleared = fs.volleyMvCleared || 0;
+              if (won) {
+                if (prevCleared < mvStage.stage) {
+                  isFirstClear = true;
+                  mvNewlyUnlocked = mvStage.stage < VOLLEY_MARVELOUS_STAGES.length;
+                  firstCoins = mvStage.firstCoins || 180;
+                  fs.volleyMvCleared = mvStage.stage;
+                }
+                fs.volleyWins.hard = (fs.volleyWins.hard || 0) + 1;
               }
-              fs.volleyWins[diffId] = prevWins + 1;
+            } else {
+              prevWins = fs.volleyWins[diffId] || 0;
+              if (won) {
+                if (prevWins === 0) {
+                  isFirstClear = true;
+                  firstCoins = diff.firstCoins || 50;
+                }
+                fs.volleyWins[diffId] = prevWins + 1;
+              }
             }
+            expRes = grantVolleyBuddyExp(volleyGame.partnerId, expGain);
             const totalGain = qCoins + revCoins + winCoins + firstCoins;
+            const newSkins = syncVolleySkinUnlocks();
+            volleyGame._lastNewSkins = newSkins;
             if (totalGain > 0) {
               fs.coins = (fs.coins || 0) + totalGain;
               if ($('farm-coin-pill')) $('farm-coin-pill').textContent = `🪙 ${fs.coins}`;
@@ -51872,19 +53616,47 @@
         const totalCoins = qCoins + revCoins + winCoins + firstCoins;
         const rewardEl = $('f25-vol-res-reward');
         if (rewardEl) {
-          if (isFirstClear) {
+          if (isMv && isFirstClear) {
+            const unlockNote = mvNewlyUnlocked
+              ? `<br>✨ <b>STAGE ${mvStage.stage + 1} が開放されたぞ!!</b>`
+              : (mvStage.stage >= VOLLEY_MARVELOUS_STAGES.length ? '<br>👑 <b>大阪マーヴェラス第1弾 全制覇!!</b>' : '');
+            rewardEl.innerHTML = `🎉 #${mvBoss.num} ${mvBoss.name} に初勝利!!${unlockNote}<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
+          } else if (isFirstClear) {
             rewardEl.innerHTML = `🎉 ${diff.cup} ${diff.cupName}カップ初制覇!!<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
           } else if (won) {
             rewardEl.innerHTML = `🪙 <b>+${totalCoins}コイン GET!</b>（${diff.label} ×${diff.coinMult}倍）`;
           } else {
             rewardEl.innerHTML = totalCoins > 0
-              ? `🪙 <b>+${totalCoins}コイン GET!</b>（正解ボーナス）<br><span style="font-size:11px;font-weight:800;">つぎはきっと勝てるぞ！</span>`
+              ? `🪙 <b>+${totalCoins}コイン GET!</b>（正解ボーナス）<br><span style="font-size:11px;font-weight:800;">${isMv ? 'どうぶつをレベルアップして再挑戦だ！' : 'つぎはきっと勝てるぞ！'}</span>`
               : `🔥 ナイスファイト！もう1回チャレンジしよう！`;
+          }
+          const bInfo = VOLLEY_BUDDIES[volleyGame.partnerId] || VOLLEY_BUDDIES.panda;
+          let expHtml = `<div class="f25-vol-res-exp">${bInfo.emoji} ${bInfo.name} <b>EXP +${expRes.gain}</b>（Lv.${expRes.newLv}）`;
+          if (expRes.gainedLv > 0) {
+            expHtml += `<span class="lvup">🎉 レベルアップ！ SP +${expRes.gainedLv} GET!（チーム変更の「＋」で強化しよう）</span>`;
+          } else if (expRes.spLeft > 0) {
+            expHtml += `<span class="lvup">✨ のこりSP ${expRes.spLeft} があるよ！（チーム変更で強化できるよ）</span>`;
+          }
+          expHtml += `</div>`;
+          rewardEl.innerHTML += expHtml;
+          if (Array.isArray(volleyGame._lastNewSkins) && volleyGame._lastNewSkins.length) {
+            const names = volleyGame._lastNewSkins.map((s) => `『${s.name}』`).join(' ');
+            rewardEl.innerHTML += `<div class="f25-vol-res-unlock">✨ NEW ボール解放！ ${names}</div>`;
+            volleyGame._lastNewSkins = [];
           }
         }
         const stepBtn = $('f25-vol-res-stepup');
         if (stepBtn) {
-          if (won && diffId === 'easy') {
+          if (isMv && won && mvStage && mvStage.stage < VOLLEY_MARVELOUS_STAGES.length) {
+            const nextSt = VOLLEY_MARVELOUS_STAGES[mvStage.stage];
+            const nextBoss = VOLLEY_MARVELOUS_PLAYERS[nextSt.bossId];
+            stepBtn.textContent = `🏆 つぎは ${nextSt.label}（#${nextBoss.num} ${nextBoss.name}）に挑戦！`;
+            stepBtn.classList.remove('hidden');
+            stepBtn.onclick = () => {
+              volleyGame.mvStageIdx = mvStage.stage;
+              startVolleyMatch();
+            };
+          } else if (!isMv && won && diffId === 'easy') {
             stepBtn.textContent = '🥈 つぎは「ふつう（コイン2倍）」に挑戦！';
             stepBtn.classList.remove('hidden');
             stepBtn.onclick = () => {
@@ -51892,7 +53664,7 @@
               if (volSetupEl) volSetupEl.querySelectorAll('[data-vol-diff]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-vol-diff') === 'normal'));
               startVolleyMatch();
             };
-          } else if (won && diffId === 'normal') {
+          } else if (!isMv && won && diffId === 'normal') {
             stepBtn.textContent = '🥇 つぎは「つよい（コイン3倍）」に挑戦！';
             stepBtn.classList.remove('hidden');
             stepBtn.onclick = () => {
@@ -52339,11 +54111,8 @@
 
       function startVolleyTrialStage(stageIdx) {
         const st = VOLLEY_TRIAL_STAGES[stageIdx] || VOLLEY_TRIAL_STAGES[0];
-        const pool = VOLLEY_QUESTIONS.filter((q) => q.cat === st.cat);
-        for (let i = pool.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [pool[i], pool[j]] = [pool[j], pool[i]];
-        }
+        const dynPool = buildVolleyDynamicPool(st.cat, 'normal');
+        const pool = dynPool.length >= st.total ? dynPool : VOLLEY_QUESTIONS.filter((q) => q.cat === st.cat);
         volleyQuestState.stage = 'trial';
         volleyQuestState.stageIdx = stageIdx;
         volleyQuestState.questions = pool.slice(0, st.total);
@@ -52469,6 +54238,7 @@
               const isLastQ = (idx + 1 >= st.total);
               showVolleyMissModal({
                 qObj: q,
+                chosenWrong: chosen || '',
                 badgeText: '💡 まちがえちゃった！',
                 fallbackTip: ngMsg,
                 nextText: isLastQ ? '✅ わかった！けっかへ ▶' : '✅ わかった！つぎへ ▶',
@@ -52671,7 +54441,15 @@
         if (volOverlayEl) volOverlayEl.classList.remove('hidden');
         if (volSetupEl) {
           volSetupEl.classList.remove('hidden');
+          const _isMvMode = (volleyGame.mode === 'marvelous');
+          volSetupEl.querySelectorAll('[data-vol-mode]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-vol-mode') === volleyGame.mode));
+          if ($('f25-vol-free-box')) $('f25-vol-free-box').classList.toggle('hidden', _isMvMode);
+          if ($('f25-vol-mv-box')) $('f25-vol-mv-box').classList.toggle('hidden', !_isMvMode);
+          renderVolleyPartnerBadges();
           renderVolleyPartnerStats(volleyGame.partnerId);
+          renderVolleyMarvelousGrid();
+          renderVolleySkinSelector();
+          applyVolleyBallSkin(getActiveVolleySkinObj().id);
           try {
             const fsW = (typeof getFarmState === 'function' && getFarmState().volleyWins) ? getFarmState().volleyWins : { easy: 0, normal: 0, hard: 0 };
             volSetupEl.querySelectorAll('[data-vol-diff]').forEach((btn) => {
@@ -52850,6 +54628,7 @@
               if (volleyGame.curChoices[i] === volleyGame.curQ.a) btn.classList.add('correct');
             });
             if (volQTextEl) volQTextEl.textContent = volleyGame.curQ.q;
+            volleyGame.lastWrongChoice = '';
             enqueueVolleyRevenge(volleyGame.curQ);
             const _tTip = getVolleyMissTip(volleyGame.curQ);
             const _tLine = `⏰ じかんぎれ！ ${_tTip} → ${volleyGame.curQ.a}`;
@@ -53048,7 +54827,7 @@
               : (h.mode === 'panda_toss' ? (idx % 2 === 0 ? 0xfacc15 : 0xfef08a)
                 : (h.mode === 'floater' ? (idx % 2 === 0 ? 0x00b8ff : 0xe0f2fe)
                   : (h.mode === 'feint' ? (idx % 2 === 0 ? 0xffffff : 0xd8b4fe)
-                    : (h.mode === 'power' ? (idx % 2 === 0 ? 0xfef08a : 0xffffff) : 0xffffff))));
+                    : (h.mode === 'power' ? (idx % 2 === 0 ? 0xfef08a : 0xffffff) : (getActiveVolleySkinObj().trailHex[idx % 2] || 0xffffff)))));
             tm.material.color.setHex(col);
             const _tSc = (volleyGame.serveBackViewT || 0) > 0 ? 0.46 : 1.0;
             tm.scale.set(_tSc, _tSc, _tSc);
@@ -53716,6 +55495,17 @@
         });
       }
       if (volSetupEl) {
+        volSetupEl.querySelectorAll('[data-vol-mode]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            volleyGame.mode = btn.getAttribute('data-vol-mode') || 'free';
+            const _isMv = (volleyGame.mode === 'marvelous');
+            volSetupEl.querySelectorAll('[data-vol-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+            if ($('f25-vol-free-box')) $('f25-vol-free-box').classList.toggle('hidden', _isMv);
+            if ($('f25-vol-mv-box')) $('f25-vol-mv-box').classList.toggle('hidden', !_isMv);
+            if (_isMv) renderVolleyMarvelousGrid();
+            buildVolleyActors();
+          });
+        });
         volSetupEl.querySelectorAll('[data-vol-partner]').forEach((btn) => {
           btn.addEventListener('click', () => {
             volleyGame.partnerId = btn.getAttribute('data-vol-partner') || 'panda';
