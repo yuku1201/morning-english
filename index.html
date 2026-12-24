@@ -835,6 +835,103 @@
       text-shadow: 0 3px 0 rgba(0,0,0,0.96), 0 0 20px var(--koma-glow, rgba(250, 204, 21, 0.95));
       box-shadow: 0 10px 28px rgba(0,0,0,0.9);
     }
+    /* v249: Day 48 / Europe Finale 3v3 Anime Face-Off Screen */
+    .finale-bg-layer {
+      position: absolute;
+      inset: 0;
+      background-image: url('./assets/images/055_bgImg_46be352d02.jpg');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.34;
+      filter: saturate(1.25) contrast(1.1);
+      pointer-events: none;
+    }
+    .finale-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(225, 29, 72, 0.38) 0%, transparent 52%),
+        radial-gradient(circle at 50% 82%, rgba(14, 165, 233, 0.34) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.72) 50%, rgba(2, 6, 23, 0.94) 100%);
+      pointer-events: none;
+    }
+    .finale-bg-streaks {
+      position: absolute;
+      inset: -20%;
+      background: repeating-linear-gradient(
+        -24deg,
+        transparent 0px,
+        transparent 38px,
+        rgba(255, 255, 255, 0.03) 38px,
+        rgba(255, 255, 255, 0.03) 42px
+      );
+      pointer-events: none;
+    }
+    .finale-slanted-badge {
+      display: inline-block;
+      transform: skewX(-12deg);
+      padding: 3px 16px;
+      background: linear-gradient(95deg, #f59e0b 0%, #fde047 52%, #f97316 100%);
+      border-left: 4px solid #ffffff;
+      color: #0f172a;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      box-shadow: 0 4px 18px rgba(250, 204, 21, 0.45);
+    }
+    .finale-secret-card {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(69, 10, 10, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 1.5px solid rgba(244, 63, 94, 0.65);
+      box-shadow: inset 0 0 18px rgba(225, 29, 72, 0.25), 0 6px 16px rgba(0, 0, 0, 0.55);
+    }
+    .finale-secret-orb {
+      background: radial-gradient(circle at 50% 45%, rgba(244, 63, 94, 0.34) 0%, rgba(15, 23, 42, 0.92) 72%);
+      border: 1.5px solid rgba(251, 113, 133, 0.55);
+      box-shadow: 0 0 14px rgba(225, 29, 72, 0.45);
+      animation: finale-secret-pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes finale-secret-pulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(225, 29, 72, 0.35); transform: scale(1); }
+      50% { box-shadow: 0 0 20px rgba(244, 63, 94, 0.72); transform: scale(1.03); }
+    }
+    .finale-vs-emblem {
+      transform: skewX(-12deg);
+      background: linear-gradient(135deg, #be123c 0%, #f59e0b 52%, #0284c7 100%);
+      border: 2px solid #fef08a;
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.65), 0 4px 12px rgba(0, 0, 0, 0.7);
+    }
+    .finale-player-card-locked {
+      background: linear-gradient(165deg, rgba(12, 74, 110, 0.95) 0%, rgba(15, 23, 42, 0.96) 100%);
+      border: 2px solid #fcd34d;
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.52), inset 0 0 14px rgba(56, 189, 248, 0.25);
+      animation: finale-lock-pop 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes finale-lock-pop {
+      0% { transform: scale(0.93); }
+      60% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+    .finale-order-tag-locked {
+      display: inline-block;
+      transform: skewX(-12deg);
+      padding: 1px 10px;
+      background: linear-gradient(95deg, #fde047, #f59e0b);
+      color: #0f172a;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      box-shadow: 0 2px 8px rgba(250, 204, 21, 0.55);
+    }
+    .finale-start-ready {
+      animation: finale-cta-glow 1.35s ease-in-out infinite;
+      border: 2px solid #fef08a !important;
+    }
+    @keyframes finale-cta-glow {
+      0%, 100% { box-shadow: 0 0 18px rgba(249, 115, 22, 0.72), 0 6px 20px rgba(0, 0, 0, 0.65); transform: scale(1); }
+      50% { box-shadow: 0 0 32px rgba(250, 204, 21, 0.98), 0 8px 26px rgba(225, 29, 72, 0.7); transform: scale(1.02); }
+    }
     .telop-plate-spec {
       padding: 4px 20px;
       transform: skewX(-12deg);
@@ -5074,33 +5171,54 @@
       </div>
     </div>
 
-    <!-- Day 48 Asia Finale: 3v3 Order Selection Modal -->
-    <div id="modal-leo-3v3-order" class="hidden fixed inset-0 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900 z-50 flex flex-col items-center justify-between px-4 py-5 text-center text-white overflow-hidden">
-      <div class="w-full max-w-md space-y-1.5 shrink-0">
-        <span id="finale-order-badge" class="inline-block px-3 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black tracking-wider">👑 アジア編 最終決戦（1回かぎり）</span>
-        <h2 id="finale-order-title" class="text-xl font-black leading-snug">レオと 3対3 チームバトル！</h2>
-        <p id="finale-leo-taunt" class="text-[11px] font-bold text-amber-200 leading-snug bg-white/10 border border-amber-300/40 rounded-2xl px-3 py-2 text-left"></p>
+    <!-- Day 48 Asia Finale: 3v3 Order Selection Modal (v249 Anime Face-Off) -->
+    <div id="modal-leo-3v3-order" class="hidden fixed inset-0 bg-slate-950 z-50 flex flex-col items-center justify-between px-4 py-4 text-center text-white overflow-hidden">
+      <div class="finale-bg-layer"></div>
+      <div class="finale-bg-overlay"></div>
+      <div class="finale-bg-streaks"></div>
+
+      <div class="relative z-10 w-full max-w-md space-y-2 shrink-0">
+        <span id="finale-order-badge" class="finale-slanted-badge">アジア編 最終決戦（1回かぎり）</span>
+        <h2 id="finale-order-title" class="text-[22px] font-black italic tracking-wide leading-tight text-white drop-shadow-[0_3px_10px_rgba(0,0,0,0.95)]">レオと 3対3 チームバトル！</h2>
+        <!-- Rival Leo Portrait + Taunt Card -->
+        <div class="flex items-center gap-2.5 rounded-2xl bg-slate-950/75 border border-rose-500/60 border-l-4 border-l-rose-500 px-2.5 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.65)]">
+          <div class="relative shrink-0">
+            <img id="finale-leo-portrait" src="" alt="ライバル・レオ" class="w-14 h-14 rounded-xl object-cover border-2 border-rose-400 shadow-[0_0_16px_rgba(244,63,94,0.65)] bg-slate-900" />
+            <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-1.5 py-[1px] bg-rose-600 text-[8px] font-black tracking-wider text-white whitespace-nowrap shadow">RIVAL</span>
+          </div>
+          <p id="finale-leo-taunt" class="text-[11px] font-bold text-amber-100 leading-snug text-left flex-1"></p>
+        </div>
       </div>
 
-      <div class="w-full max-w-md my-auto space-y-3 min-h-0 flex flex-col">
-        <div class="space-y-1 shrink-0">
-          <p class="text-[11px] font-extrabold text-rose-300 text-left">🔥 レオの3体チーム（1番手 → 2番手 → 3番手）</p>
+      <div class="relative z-10 w-full max-w-md my-auto space-y-2.5 min-h-0 flex flex-col py-1">
+        <div class="space-y-1.5 shrink-0">
+          <div class="flex items-center justify-between">
+            <p class="text-[11px] font-black tracking-wider text-rose-300 text-left">レオの3体チーム（1番手 → 2番手 → 3番手）</p>
+            <span class="text-[9px] font-black tracking-widest text-rose-400/90 uppercase">SECRET</span>
+          </div>
           <div id="finale-leo-team" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Glowing Center VS Divider -->
+        <div class="relative flex items-center justify-center py-0.5 shrink-0">
+          <div class="h-[2px] flex-1 bg-gradient-to-r from-transparent via-rose-500/80 to-amber-300"></div>
+          <div class="finale-vs-emblem mx-2.5 px-3.5 py-0.5 text-xs font-black italic tracking-[0.16em] text-white">3番勝負 VS</div>
+          <div class="h-[2px] flex-1 bg-gradient-to-l from-transparent via-sky-400/80 to-amber-300"></div>
         </div>
 
         <div class="space-y-1.5 min-h-0 flex flex-col">
           <div class="flex items-center justify-between shrink-0">
-            <p id="finale-player-label" class="text-[11px] font-extrabold text-sky-300">⚡ キミの出す順番をタップでえらぼう！</p>
-            <button id="btn-finale-reset-order" type="button" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[10px] font-extrabold text-white active:scale-95">↺ えらびなおす</button>
+            <p id="finale-player-label" class="text-[11px] font-black tracking-wide text-sky-300">キミの出す順番をタップでえらぼう！</p>
+            <button id="btn-finale-reset-order" type="button" class="px-2.5 py-0.5 rounded-md bg-slate-800/90 border border-sky-400/40 text-[10px] font-extrabold text-sky-200 active:scale-95 transition">↺ えらびなおす</button>
           </div>
-          <div id="finale-player-team" class="grid grid-cols-3 gap-2 max-h-[40vh] overflow-y-auto pr-0.5"></div>
+          <div id="finale-player-team" class="grid grid-cols-3 gap-2 max-h-[38vh] overflow-y-auto pr-0.5"></div>
         </div>
       </div>
 
-      <div class="w-full max-w-md flex gap-2 shrink-0">
-        <button id="btn-finale-cancel-order" type="button" class="px-4 py-3.5 rounded-2xl bg-slate-700 text-slate-200 font-extrabold text-sm active:scale-95 transition shrink-0">もどる</button>
-        <button id="btn-finale-start-3v3" type="button" disabled class="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white font-black text-base shadow-xl disabled:opacity-40 active:scale-95 transition">
-          🔥 3対3 最終決戦スタート！
+      <div class="relative z-10 w-full max-w-md flex gap-2 shrink-0">
+        <button id="btn-finale-cancel-order" type="button" class="px-4 py-3.5 rounded-xl bg-slate-800/90 border border-slate-600/80 text-slate-200 font-extrabold text-sm active:scale-95 transition shrink-0">もどる</button>
+        <button id="btn-finale-start-3v3" type="button" disabled class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 border border-amber-300/40 text-white font-black italic tracking-wider text-base shadow-xl disabled:opacity-35 active:scale-95 transition">
+          3対3 最終決戦スタート！
         </button>
       </div>
     </div>
@@ -26593,10 +26711,10 @@
         const leoWrap = $('finale-leo-team');
         if (leoWrap) {
           leoWrap.innerHTML = leoTeam.map((_, idx) => `
-            <div class="rounded-2xl bg-slate-800/90 border border-rose-400/50 p-2 flex flex-col items-center gap-1">
-              <span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[9px] font-black">${idx + 1}番手</span>
-              <div class="w-14 h-14 rounded-xl border border-dashed border-rose-300/60 bg-slate-900 flex items-center justify-center text-2xl font-black text-rose-300">？</div>
-              <span class="text-[10px] font-black text-rose-200 truncate w-full">ヒミツ</span>
+            <div class="finale-secret-card rounded-xl p-2 flex flex-col items-center gap-1.5">
+              <span class="inline-block px-2.5 py-0.5 bg-gradient-to-r from-rose-600 to-red-700 text-white text-[9px] font-black tracking-wider shadow" style="transform:skewX(-12deg);">${idx + 1}番手</span>
+              <div class="finale-secret-orb w-14 h-14 rounded-xl flex items-center justify-center text-2xl font-black italic text-rose-200 drop-shadow-[0_0_8px_rgba(244,63,94,0.9)]">?</div>
+              <span class="text-[10px] font-black tracking-widest text-rose-200/90 truncate w-full">ヒミツ</span>
             </div>
           `).join('');
         }
@@ -26609,29 +26727,30 @@
             const blockedByLegendRule = isEuropeFinale && orderPos < 0 && f.isLegendSlot && legendPickedCount >= 1;
             const btn = document.createElement('button');
             btn.type = 'button';
-            btn.className = `rounded-2xl p-2 flex flex-col items-center gap-1 border-2 transition active:scale-95 ${
+            btn.className = `rounded-xl p-2 flex flex-col items-center gap-1.5 transition active:scale-95 ${
               orderPos >= 0
-                ? 'bg-sky-900/90 border-amber-400 ring-2 ring-amber-300'
+                ? 'finale-player-card-locked'
                 : blockedByLegendRule
-                  ? 'bg-slate-900/60 border-slate-700 opacity-45'
-                  : 'bg-slate-800/80 border-slate-600'
+                  ? 'bg-slate-900/65 border border-slate-700 opacity-40'
+                  : 'bg-slate-900/85 border border-sky-400/45 hover:border-sky-300 shadow-[0_6px_16px_rgba(0,0,0,0.45)]'
             }`;
-            const tagText = orderPos >= 0
-              ? `${orderPos + 1}番手`
-              : (blockedByLegendRule ? '伝説1体まで' : (f.isLegendSlot ? '👑 伝説' : 'タップで選択'));
+            const tagHtml = orderPos >= 0
+              ? `<span class="finale-order-tag-locked">${orderPos + 1}番手</span>`
+              : `<span class="px-2 py-0.5 rounded text-[9px] font-black ${
+                  blockedByLegendRule ? 'bg-slate-800 text-slate-400' : (f.isLegendSlot ? 'bg-indigo-600 text-white' : 'bg-slate-800/95 text-sky-200 border border-sky-500/35')
+                }">${blockedByLegendRule ? '伝説1体まで' : (f.isLegendSlot ? '伝説' : 'タップで選択')}</span>`;
+            const cleanN = String(f.name || '').replace(/（.*）/, '');
             btn.innerHTML = `
-              <span class="px-2 py-0.5 rounded-full text-[9px] font-black ${
-                orderPos >= 0 ? 'bg-amber-400 text-slate-950' : (f.isLegendSlot ? 'bg-indigo-600 text-white' : 'bg-slate-700 text-slate-300')
-              }">${tagText}</span>
-              <img src="${f.img}" alt="${f.name}" class="w-14 h-14 rounded-xl object-cover border border-sky-300/60 bg-slate-900" />
-              <span class="text-[10px] font-black text-white truncate w-full">${f.name}</span>
+              ${tagHtml}
+              <img src="${f.img}" alt="${cleanN}" class="w-15 h-15 rounded-xl object-cover border-2 ${orderPos >= 0 ? 'border-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.55)]' : 'border-sky-300/60'} bg-slate-950" style="width:60px;height:60px;" />
+              <span class="text-[10.5px] font-black text-white truncate w-full drop-shadow">${cleanN}</span>
             `;
             btn.addEventListener('click', () => {
               playSfx('tap');
               if (orderPos >= 0) {
                 finaleOrderState.chosenIndices = chosenIndices.filter((x) => x !== idx);
               } else if (blockedByLegendRule) {
-                showToast('👑 伝説キャラはチームに1体まで！別の伝説を外してえらんでね');
+                showToast('伝説キャラはチームに1体まで！別の伝説を外してえらんでね');
                 return;
               } else if (chosenIndices.length < 3) {
                 finaleOrderState.chosenIndices.push(idx);
@@ -26641,8 +26760,13 @@
             playerWrap.appendChild(btn);
           });
         }
-        if ($('btn-finale-start-3v3')) {
-          $('btn-finale-start-3v3').disabled = finaleOrderState.chosenIndices.length !== 3;
+        const startBtn = $('btn-finale-start-3v3');
+        if (startBtn) {
+          const ready = finaleOrderState.chosenIndices.length === 3;
+          startBtn.disabled = !ready;
+          startBtn.classList.toggle('finale-start-ready', ready);
+          const rem = Math.max(0, 3 - finaleOrderState.chosenIndices.length);
+          startBtn.textContent = ready ? '3対3 最終決戦スタート！' : `あと ${rem}体 えらんでね`;
         }
       }
 
@@ -26659,10 +26783,13 @@
           isEuropeFinale,
           euBattleStep: isEuropeFinale ? euBattleStep : 48
         };
+        if ($('finale-leo-portrait')) {
+          $('finale-leo-portrait').src = (typeof SHARED_IMG_POOL !== 'undefined' && SHARED_IMG_POOL.img_2) ? SHARED_IMG_POOL.img_2 : '';
+        }
         if ($('finale-order-badge')) {
           $('finale-order-badge').textContent = isSpainPre
-            ? '🇪🇸 スペイン・3対3前哨戦（1回かぎり）'
-            : (isEuropeFinale ? '👑 ヨーロッパ編 最終決戦（1回かぎり）' : '👑 アジア編 最終決戦（1回かぎり）');
+            ? 'スペイン・3対3前哨戦（1回かぎり）'
+            : (isEuropeFinale ? 'ヨーロッパ編 最終決戦（1回かぎり）' : 'アジア編 最終決戦（1回かぎり）');
         }
         if ($('finale-order-title')) {
           $('finale-order-title').textContent = isSpainPre
@@ -26671,8 +26798,8 @@
         }
         if ($('finale-player-label')) {
           $('finale-player-label').textContent = isEuropeFinale
-            ? '⚡ 伝説1体＋仲間2体の3体を順番にえらぼう！'
-            : '⚡ キミの出す順番をタップでえらぼう！';
+            ? '伝説1体＋仲間2体の3体を順番にえらぼう！'
+            : 'キミの出す順番をタップでえらぼう！';
         }
         if ($('finale-leo-taunt')) {
           const icelandTaunt = appState.euSpainLeoResult === 'win'
