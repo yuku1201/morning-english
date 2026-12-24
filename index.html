@@ -2640,11 +2640,11 @@
     }
     .f25-vol-stat-panel {
       margin-top: 8px;
-      padding: 8px 10px 9px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.78);
-      border: 1.5px solid #e2cfa9;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+      padding: 10px 11px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid rgba(180, 145, 95, 0.34);
+      box-shadow: 0 2px 10px rgba(92, 58, 30, 0.06);
     }
     .f25-vol-stat-head {
       display: flex;
@@ -2737,79 +2737,89 @@
       font-size: 9.5px; font-weight: 800; color: #7c4a1d; white-space: nowrap; font-variant-numeric: tabular-nums;
     }
     .f25-vol-mode-tabs {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 6px 0 8px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
+      margin: 8px 0 10px; padding: 4px; border-radius: 16px;
+      background: rgba(140, 90, 43, 0.10);
+      border: 1px solid rgba(140, 90, 43, 0.14);
     }
     .f25-vol-mode-btn {
-      padding: 7px 6px; border-radius: 12px; border: 2px solid #d6c3a3;
-      background: rgba(255,255,255,0.75); color: #5c3a1e;
+      padding: 8px 6px; border-radius: 12px; border: 1.5px solid transparent;
+      background: transparent; color: #6b4c2e;
       font-size: 12px; font-weight: 900; cursor: pointer; text-align: center;
-      display: flex; flex-direction: column; align-items: center; gap: 1px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.15s ease; min-width: 0;
     }
-    .f25-vol-mode-btn em { font-style: normal; font-size: 9.5px; font-weight: 800; opacity: 0.8; }
+    .f25-vol-mode-btn em {
+      font-style: normal; font-size: 9.5px; font-weight: 800; opacity: 0.82;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
     .f25-vol-mode-btn.active {
-      border-color: #0284c7; background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-      color: #0c4a6e; box-shadow: 0 2px 6px rgba(2,132,199,0.22);
+      border-color: #38bdf8; background: #ffffff;
+      color: #0369a1; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.18);
     }
     .f25-vol-mode-btn.mv.active {
-      border-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #a7f3d0 100%);
-      color: #064e3b; box-shadow: 0 2px 6px rgba(5,150,105,0.25);
+      border-color: #10b981; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+      color: #065f46; box-shadow: 0 2px 8px rgba(5, 150, 105, 0.20);
     }
-    .f25-vol-pbtn { position: relative; }
+    .f25-vol-pbtn { position: relative; padding-top: 18px !important; }
     .f25-vol-plv {
-      position: absolute; top: 4px; right: 4px;
-      font-size: 9px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+      position: absolute; top: 5px; right: 5px; z-index: 3;
+      font-size: 9px; font-weight: 900; padding: 1.5px 6px; border-radius: 999px;
       background: #0284c7; color: #fff; line-height: 1.2;
+      border: 1.5px solid #ffffff; box-shadow: 0 1px 3px rgba(0,0,0,0.16);
     }
     .f25-vol-plv.has-sp {
       background: linear-gradient(90deg, #f59e0b, #ea580c);
       box-shadow: 0 0 0 2px #fef08a;
     }
     .f25-vol-mv-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px;
     }
     .f25-vol-mv-card {
-      display: flex; align-items: center; gap: 6px; padding: 6px 6px;
+      display: flex; align-items: center; gap: 8px; padding: 7px 8px;
       min-width: 0; overflow: hidden;
-      border-radius: 12px; border: 2px solid #cbd5e1;
-      background: rgba(255,255,255,0.88); text-align: left; cursor: pointer;
-      transition: transform 0.12s ease, border-color 0.14s ease;
+      border-radius: 14px; border: 1.5px solid rgba(148, 163, 184, 0.45);
+      background: rgba(255,255,255,0.92); text-align: left; cursor: pointer;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
+      transition: transform 0.12s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
     .f25-vol-mv-card:active { transform: scale(0.97); }
     .f25-vol-mv-card.active {
-      border-color: #059669; background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-      box-shadow: 0 2px 8px rgba(5,150,105,0.25);
+      border-color: #059669; background: linear-gradient(180deg, #ffffff 0%, #ecfdf5 100%);
+      box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22), 0 3px 10px rgba(5,150,105,0.16);
     }
     .f25-vol-mv-card.locked {
-      opacity: 0.52; cursor: not-allowed; filter: grayscale(0.65);
+      opacity: 0.50; cursor: not-allowed; filter: grayscale(0.75);
     }
     .f25-vol-mv-ava {
-      width: 48px; height: 48px; border-radius: 10px; overflow: hidden;
-      background: radial-gradient(circle at 50% 35%, #ffffff 30%, #e2e8f0 100%);
-      border: 1.5px solid rgba(5, 150, 105, 0.25);
+      width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #ffffff 35%, #e2e8f0 100%);
+      border: 2px solid rgba(5, 150, 105, 0.35);
       flex-shrink: 0; display: block;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.10);
+    }
+    .f25-vol-mv-card.active .f25-vol-mv-ava {
+      border-color: #059669;
     }
     .f25-vol-mv-ava img {
       width: 100%; height: 100%; object-fit: cover; display: block;
-      transform: scale(2.6); transform-origin: 51% 8%;
+      transform: scale(3.65); transform-origin: 51% 6.5%;
     }
-    .f25-vol-mv-info { min-width: 0; flex: 1; }
+    .f25-vol-mv-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
     .f25-vol-mv-top {
-      display: flex; align-items: center; gap: 4px; flex-wrap: wrap;
-      font-size: 9.5px; font-weight: 900; color: #047857;
+      display: flex; align-items: center; gap: 4px;
+      font-size: 9.5px; font-weight: 900; color: #059669; letter-spacing: 0.02em;
     }
     .f25-vol-mv-clr {
-      background: #10b981; color: #fff; padding: 0.5px 5px; border-radius: 999px; font-size: 8.5px;
+      background: #10b981; color: #fff; padding: 0.5px 5px; border-radius: 999px; font-size: 8px;
     }
     .f25-vol-mv-name {
-      font-size: 11.5px; font-weight: 900; color: #1e293b; line-height: 1.2;
+      font-size: 12px; font-weight: 900; color: #0f172a; line-height: 1.2;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .f25-vol-mv-tag {
       font-size: 9.5px; font-weight: 800; color: #64748b; line-height: 1.2;
-    }
-    .f25-vol-mv-st {
-      font-size: 9px; font-weight: 800; color: #475569; margin-top: 2px;
-      font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .f25-vol-res-exp {
       margin-top: 6px; padding: 6px 10px; border-radius: 10px;
@@ -7450,11 +7460,11 @@
                       <div class="f25-vol-mode-tabs" role="tablist" aria-label="対戦モード">
                         <button type="button" class="f25-vol-mode-btn active" data-vol-mode="free">
                           <span>🏐 フリー対戦</span>
-                          <em>5点先取・コインかせぎ</em>
+                          <em>5点・けいけんち＆コイン</em>
                         </button>
                         <button type="button" class="f25-vol-mode-btn mv" data-vol-mode="marvelous">
                           <span>🏆 マーヴェラス戦</span>
-                          <em>7点さきどり・大阪マーヴェラス4連戦</em>
+                          <em>7点・大阪マーヴェラス</em>
                         </button>
                       </div>
                       <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
@@ -7488,7 +7498,7 @@
                         </div>
                       </div>
                       <div id="f25-vol-mv-box" class="hidden">
-                        <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦（7点さきどり・全はんい）</div>
+                        <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦</div>
                         <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
                       </div>
                       <div class="f25-vol-sec-lbl">🎨 ボールスキン（3D）</div>
@@ -47912,25 +47922,19 @@
         }
         grid.innerHTML = VOLLEY_MARVELOUS_STAGES.map((st, idx) => {
           const boss = VOLLEY_MARVELOUS_PLAYERS[st.bossId];
-          const mate = VOLLEY_MARVELOUS_PLAYERS[st.partnerId] || VOLLEY_BUDDIES[st.partnerId];
           const isCleared = cleared >= st.stage;
           const isLocked = idx > maxUnlockedIdx;
           const isActive = (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mvStageIdx === idx);
-          const s = boss.stats;
-          const mateName = mate ? (mate.shortName || mate.name) : '';
           const statusHtml = isCleared
             ? '<span class="f25-vol-mv-clr">CLEAR</span>'
             : (isLocked ? '<span>🔒</span>' : '');
-          const subLine = isLocked
-            ? '前のせんしゅに勝つと かいほう'
-            : `ペア：${mateName} ／ ${st.timeSec.toFixed(1)}秒`;
+          const subLine = isLocked ? '🔒 ロック中' : `${boss.pos} ／ ${st.timeSec.toFixed(1)}秒`;
           return `<button type="button" class="f25-vol-mv-card${isActive ? ' active' : ''}${isLocked ? ' locked' : ''}" data-vol-mv-stage="${idx}"${isLocked ? ' disabled' : ''}>` +
             `<span class="f25-vol-mv-ava"><img src="${ART[boss.artKey] || ''}" alt="${boss.name}"></span>` +
             `<div class="f25-vol-mv-info">` +
-              `<div class="f25-vol-mv-top"><span>${st.label}・${st.badge}</span>${statusHtml}</div>` +
-              `<div class="f25-vol-mv-name">#${boss.num} ${boss.name}（${boss.pos}）</div>` +
+              `<div class="f25-vol-mv-top"><span>${st.label}</span>${statusHtml}</div>` +
+              `<div class="f25-vol-mv-name">#${boss.num} ${boss.name}</div>` +
               `<div class="f25-vol-mv-tag">${subLine}</div>` +
-              `<div class="f25-vol-mv-st">攻${s.atk} 守${s.def} サ${s.srv} ブ${s.blk} 技${s.tec}</div>` +
             `</div>` +
           `</button>`;
         }).join('');
