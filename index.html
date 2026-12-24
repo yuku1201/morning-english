@@ -7335,7 +7335,7 @@
                           <span id="f25-vol-sc-you" class="f25-vol-sc-num you">0</span>
                           <span>-</span>
                           <span id="f25-vol-sc-cpu" class="f25-vol-sc-num cpu">0</span>
-                          <span>CPU</span>
+                          <span id="f25-vol-sc-cpu-label">CPU</span>
                         </div>
                         <div id="f25-vol-ok-count" class="f25-vol-ok-pill">✅ 0問</div>
                       </div>
@@ -7343,7 +7343,7 @@
                         <div class="f25-vol-qrow1">
                           <span id="f25-vol-phase-tag" class="f25-vol-tag">YOUR SERVE</span>
                           <div class="f25-vol-qbtns">
-                            <span id="f25-vol-libero-pill" class="hidden f25-vol-mini" style="background:#d1fae5; border-color:#10b981; color:#065f46; cursor:default;">🐘 救済1</span>
+                            <span id="f25-vol-libero-pill" class="hidden f25-vol-mini" style="background:#d1fae5; border-color:#10b981; color:#065f46; cursor:default;">🐘 ガード1</span>
                             <button id="f25-vol-btn-text" type="button" class="f25-vol-mini hidden">👀 文字</button>
                             <button id="f25-vol-btn-speak" type="button" class="f25-vol-mini speak">🔊 きく</button>
                           </div>
@@ -47584,6 +47584,9 @@
           const realComp = list[c.compIdx] || null;
           c.unlocked = Boolean(realComp);
           c.obj.group.visible = c.unlocked;
+          if (c.unlocked && !(typeof hideGame !== 'undefined' && hideGame && hideGame.active && c.isHiding)) {
+            c.obj.sprite.visible = true;
+          }
           if (realComp) {
             if (realComp.name) c.name = realComp.name;
             c.statSpd = typeof realComp.spd === 'number' ? realComp.spd : 55;
@@ -49113,41 +49116,41 @@
       const VOLLEY_BALL_SKINS = [
         {
           id: 'classic', name: 'ノーマル球', unlockTip: '',
-          condText: () => '基本',
+          condText: () => 'きほん',
           orbBg: 'conic-gradient(#2563eb 0deg 120deg, #fde047 120deg 240deg, #2563eb 240deg 360deg)',
           trailHex: [0xffffff, 0xe0f2fe], outlineHex: 0x334155, emissiveHex: 0x383838,
           isUnlocked: () => true
         },
         {
-          id: 'blue_pro', name: 'ブループロ球', unlockTip: 'どれでも合計10勝すると解放！',
+          id: 'blue_pro', name: 'ブループロ球', unlockTip: 'どれでもごうけい10勝で かいほう！',
           condText: (fs) => `🔒${Math.min(10, _vTotalWins(fs))}/10勝`,
           orbBg: 'conic-gradient(#0284c7 0deg 110deg, #38bdf8 110deg 220deg, #e0f2fe 220deg 360deg)',
           trailHex: [0x38bdf8, 0xe0f2fe], outlineHex: 0x0c4a6e, emissiveHex: 0x164e63,
           isUnlocked: (fs) => _vTotalWins(fs) >= 10
         },
         {
-          id: 'sun_flame', name: '炎サンセット', unlockTip: '類題リベンジ累計15回 or 合計30勝で解放！',
-          condText: (fs) => `🔒類題${Math.min(15, fs.volleyRevengeTotal || 0)}/15`,
+          id: 'sun_flame', name: 'ほのおサンセット', unlockTip: 'リベンジ15回 か ごうけい30勝で かいほう！',
+          condText: (fs) => `🔒リベンジ${Math.min(15, fs.volleyRevengeTotal || 0)}/15`,
           orbBg: 'conic-gradient(#dc2626 0deg 120deg, #f97316 120deg 240deg, #fde047 240deg 360deg)',
           trailHex: [0xf97316, 0xfde047], outlineHex: 0x7c2d12, emissiveHex: 0x7c2d12,
           isUnlocked: (fs) => (fs.volleyRevengeTotal || 0) >= 15 || _vTotalWins(fs) >= 30
         },
         {
-          id: 'thunder_gold', name: 'サンダー金', unlockTip: '「つよい」で50勝すると解放！',
+          id: 'thunder_gold', name: 'サンダー金', unlockTip: '「つよい」で50勝すると かいほう！',
           condText: (fs) => `🔒強${Math.min(50, fs.volleyWins?.hard || 0)}/50勝`,
           orbBg: 'conic-gradient(#f59e0b 0deg 130deg, #fef08a 130deg 230deg, #ca8a04 230deg 360deg)',
           trailHex: [0xfacc15, 0xfef9c3], outlineHex: 0x713f12, emissiveHex: 0x78350f,
           isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 50
         },
         {
-          id: 'rainbow_cloud', name: '虹の雲の島', unlockTip: '「つよい」で100勝すると解放！',
+          id: 'rainbow_cloud', name: 'にじの雲の島', unlockTip: '「つよい」で100勝すると かいほう！',
           condText: (fs) => `🔒強${Math.min(100, fs.volleyWins?.hard || 0)}/100勝`,
           orbBg: 'conic-gradient(#f43f5e, #fb923c, #facc15, #4ade80, #38bdf8, #a78bfa, #f43f5e)',
           trailHex: [0xf472b6, 0x38bdf8], outlineHex: 0x4c1d95, emissiveHex: 0x3b0764,
           isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 100
         },
         {
-          id: 'galaxy_king', name: '銀河王者球', unlockTip: '「つよい」で200勝すると解放！',
+          id: 'galaxy_king', name: 'ぎんがキング球', unlockTip: '「つよい」で200勝すると かいほう！',
           condText: (fs) => `🔒強${Math.min(200, fs.volleyWins?.hard || 0)}/200勝`,
           orbBg: 'radial-gradient(circle at 35% 30%, #38bdf8, #6366f1 45%, #312e81 75%, #0f172a)',
           trailHex: [0xa855f7, 0x38bdf8], outlineHex: 0x1e1b4b, emissiveHex: 0x312e81,
@@ -49287,17 +49290,21 @@
         if (!unlocked.has(fs.volleyBallSkin)) fs.volleyBallSkin = 'classic';
         if (hint) hint.textContent = '';
         wrap.innerHTML = '';
-        const nextLocked = VOLLEY_BALL_SKINS.find((s) => !unlocked.has(s.id)) || null;
-        const visibleSkins = VOLLEY_BALL_SKINS.filter((s) => unlocked.has(s.id) || (nextLocked && s.id === nextLocked.id));
+        // v275: Always show marvelous_green as a visible goal alongside the next normal locked skin
+        const nextLocked = VOLLEY_BALL_SKINS.find((s) => !unlocked.has(s.id) && s.id !== 'marvelous_green') || null;
+        const visibleSkins = VOLLEY_BALL_SKINS.filter((s) =>
+          unlocked.has(s.id) || (nextLocked && s.id === nextLocked.id) || s.id === 'marvelous_green'
+        );
         visibleSkins.forEach((s) => {
           const isUn = unlocked.has(s.id);
           const isAct = (fs.volleyBallSkin === s.id);
+          const lockedLabel = (s.id === 'marvelous_green') ? 'マーヴェラス球' : 'つぎのボール';
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'f25-vol-skin-btn' + (isAct ? ' active' : '') + (isUn ? '' : ' locked');
           btn.innerHTML = `<span class="f25-vol-skin-orb" style="background:${s.orbBg};"></span>`
-            + `<span class="f25-vol-skin-name">${isUn ? s.name : 'つぎのボール'}</span>`
-            + `<span class="f25-vol-skin-cond">${isUn ? (isAct ? '装備中' : 'OK') : s.condText(fs)}</span>`;
+            + `<span class="f25-vol-skin-name">${isUn ? s.name : lockedLabel}</span>`
+            + `<span class="f25-vol-skin-cond">${isUn ? (isAct ? 'そうび中' : 'OK') : s.condText(fs)}</span>`;
           btn.onclick = () => {
             if (!isUn) {
               if (hint) hint.textContent = `🔒 つぎのボール：${s.unlockTip}`;
@@ -50121,7 +50128,7 @@
           jumpT: 0, jumpH: 0, jumpFwdX: 0, jumpType: 'spike', jumpDur: 0.58,
           setT: 0, digT: 0, recoilT: 0, slumpT: 0, stepSandAcc: 0,
           diveT: 0, diveDir: 0, slideVX: 0, slideVZ: 0, sandTrailT: 0,
-          celebT: 0, squashT: 0, posePopT: 0
+          celebT: 0, mvCeleb: null, mvCelebT: 0, squashT: 0, posePopT: 0
         };
         getVolleyActorTex(artKey + '_block', (bt) => { actor.blockTex = bt; });
         getVolleyActorTex(artKey + '_dig',   (dt) => { actor.digTex = dt; });
@@ -50812,8 +50819,10 @@
         if (typeof volPhaseTagEl !== 'undefined' && volPhaseTagEl) {
           volPhaseTagEl.textContent = (mode === 'follow') ? '🏃 FOLLOW!' : '🏐 RECEIVE!';
         }
+        // v274: Show pro serve/spike warning hint on receive banner when triggered
+        const isFastProHint = (typeof hintText === 'string' && (hintText.includes('すごいサーブ') || hintText.includes('すごいスパイク') || hintText.includes('ツーアタック')));
         if (typeof volQTextEl !== 'undefined' && volQTextEl) {
-          volQTextEl.textContent = 'リングが黄色になったらタップしてレシーブ！';
+          volQTextEl.textContent = isFastProHint ? hintText : 'リングが黄色になったらタップしてレシーブ！';
         }
         if (typeof volTimerBarEl !== 'undefined' && volTimerBarEl) {
           volTimerBarEl.style.width = '100%';
@@ -50831,15 +50840,18 @@
           return;
         }
         if (banner) {
-          banner.textContent = (mode === 'follow')
-            ? '🏃 輪が重なったら ボールをタップ！'
-            : '🏐 輪が黄色く重なったら ボールをパンッとタップ！';
+          banner.textContent = isFastProHint
+            ? hintText
+            : ((mode === 'follow')
+                ? '🏃 輪が重なったら ボールをタップ！'
+                : '🏐 輪が黄色く重なったら ボールをパンッとタップ！');
         }
         pad.classList.remove('hidden');
 
-        // Generous timing window for 2nd grader
+        // Generous timing window for 2nd grader (+18% slower ring when Elephant is partner!)
         const baseWindowMs = (volleyGame.diffId === 'easy') ? 1650 : (volleyGame.diffId === 'hard' ? 1150 : 1380);
-        const windowMs = Math.round(baseWindowMs * Math.max(0.84, Math.min(1.30, timeScale || 1.0)));
+        const eleRecBonus = (volleyGame.partnerId === 'elephant') ? 1.18 : 1.0;
+        const windowMs = Math.round(baseWindowMs * Math.max(0.84, Math.min(1.30, timeScale || 1.0)) * eleRecBonus);
         const startMs = performance.now();
         let finished = false;
         let rafId = 0;
@@ -50990,6 +51002,48 @@
 
       function completeVolleyReceiveSwipe(mode, grade, prog, isTeammateAuto = false) {
         if (!volleyGame.active || !volleyGame.actors) return;
+        const { you, partner } = volleyGame.actors;
+        const isYouRec = isTeammateAuto
+          ? false
+          : (volleyGame.expectedReceiverKey
+              ? (volleyGame.expectedReceiverKey === 'you')
+              : (Math.hypot(volleyGame.ball.x - you.tx, volleyGame.ball.z - you.tz) <= Math.hypot(volleyGame.ball.x - partner.tx, volleyGame.ball.z - partner.tz)));
+        volleyGame.expectedReceiverKey = null;
+        const receiver = isYouRec ? you : partner;
+        const setter   = isYouRec ? partner : you;
+
+        // v274: Pro Wall (moved into active receive handler) — in Marvelous mode, if buddy DEF is >=3 below pro ATK/SRV, pro power can occasionally overpower receive (0% once trained!)
+        const _wallHitterId = volleyGame.lastCpuHitterId;
+        const _wallHitType = volleyGame.lastCpuHitType;
+        volleyGame.lastCpuHitterId = null;
+        volleyGame.lastCpuHitType = null;
+        if (volleyGame.mode === 'marvelous' && mode === 'receive' && _wallHitterId && VOLLEY_MARVELOUS_PLAYERS[_wallHitterId]) {
+          const _mvH = VOLLEY_MARVELOUS_PLAYERS[_wallHitterId];
+          const _cpuPow = (_wallHitType === 'serve') ? _mvH.stats.srv : _mvH.stats.atk;
+          const _youDef = getVolleyBuddyStats().def;
+          const _defGap = _cpuPow - _youDef;
+          if (_defGap >= 3 && Math.random() < Math.min(0.22, 0.14 + (_defGap - 3) * 0.04)) {
+            volleyGame.phase = 'anim';
+            receiver.recoilT = 1.35;
+            receiver.sandTrailT = 0.45;
+            playVolleySfx('spike');
+            triggerVolleyJuice({ hitStop: 0.07, shake: 0.85, zoom: 0.75, flash: true, speedlines: true, goldLines: false, speedDur: 450 });
+            spawnVolleyBurst(receiver.x, 0.45, receiver.z, 0xf97316, 18, 0.14);
+            triggerVolleyContactRing(receiver.x, 1.05, receiver.z, 1.35);
+            const _shX = -VOLLEY_HALF_W - 1.25;
+            const _shZ = Math.max(-4.2, Math.min(4.2, receiver.z + (receiver.z >= 0 ? 1.35 : -1.35)));
+            const _wTitle = (_wallHitType === 'serve')
+              ? `⚡ #${_mvH.num} ${_mvH.shortName}のサーブに おしきられた!!`
+              : `💥 #${_mvH.num} ${_mvH.shortName}のパワーに おしきられた!!`;
+            launchVolleyBall(_shX, 0.35, _shZ, 3.2, 0.62, false, () => {
+              spawnVolleyBurst(_shX, 0.15, _shZ, 0xf3d8a3, 14, 0.11);
+              triggerVolleyImpactRing(_shX, _shZ, 0xef4444);
+              awardVolleyPoint('cpu', _wTitle, 'どうぶつの「しゅび」を そだてると 止められるぞ！');
+            }, false, 'floater', true);
+            return;
+          }
+        }
+
         const isAPass = (grade === 'A');
         volleyGame.lastPassGrade = grade;
         volleyGame.rally++;
@@ -51007,16 +51061,6 @@
         updateVolleyRallyBadge();
         updateVolleyScoreUI();
         volleyGame.phase = 'anim';
-
-        const { you, partner } = volleyGame.actors;
-        const isYouRec = isTeammateAuto
-          ? false
-          : (volleyGame.expectedReceiverKey
-              ? (volleyGame.expectedReceiverKey === 'you')
-              : (Math.hypot(volleyGame.ball.x - you.tx, volleyGame.ball.z - you.tz) <= Math.hypot(volleyGame.ball.x - partner.tx, volleyGame.ball.z - partner.tz)));
-        volleyGame.expectedReceiverKey = null;
-        const receiver = isYouRec ? you : partner;
-        const setter   = isYouRec ? partner : you;
         volleyGame.activeSpikerKey = isYouRec ? 'you' : 'partner';
 
         const isOutOfCourt = Math.abs(receiver.z) > VOLLEY_HALF_D + 0.1 || receiver.x < -VOLLEY_HALF_W - 0.1;
@@ -51244,6 +51288,7 @@
       const volPillEl      = $('f25-volley-pill');
       const volScYouEl     = $('f25-vol-sc-you');
       const volScCpuEl     = $('f25-vol-sc-cpu');
+      const volScCpuLabelEl = $('f25-vol-sc-cpu-label');
       const volOkEl        = $('f25-vol-ok-count');
       const volPhaseTagEl  = $('f25-vol-phase-tag');
       const volQTextEl     = $('f25-vol-qtext');
@@ -51342,7 +51387,7 @@
           a.jumpT = 0; a.jumpFwdX = 0; a.jumpType = 'spike'; a.jumpDur = 0.58;
           a.setT = 0; a.digT = 0; a.recoilT = 0; a.slumpT = 0; a.stepSandAcc = 0;
           a.diveT = 0; a.rollT = 0; a.slideVX = 0; a.slideVZ = 0; a.sandTrailT = 0; a.sprintSpeed = 0;
-          a.celebT = 0; a.squashT = 0; a.posePopT = 0;
+          a.celebT = 0; a.mvCeleb = null; a.mvCelebT = 0; a.squashT = 0; a.posePopT = 0;
         };
         if (volleyGame.server === 'you') {
           setPos(you, -7.4, 1.8);       // Behind left endline ready for serve run-up
@@ -51545,6 +51590,15 @@
       function updateVolleyScoreUI() {
         if (volScYouEl) volScYouEl.textContent = String(volleyGame.youScore);
         if (volScCpuEl) volScCpuEl.textContent = String(volleyGame.cpuScore);
+        if (volScCpuLabelEl) {
+          if (volleyGame.mode === 'marvelous') {
+            const _mvSt = getVolleyActiveStage();
+            const _mvBoss = _mvSt && VOLLEY_MARVELOUS_PLAYERS[_mvSt.bossId];
+            volScCpuLabelEl.textContent = _mvBoss ? `#${_mvBoss.num} ${_mvBoss.shortName}` : 'マーヴェラス';
+          } else {
+            volScCpuLabelEl.textContent = 'CPU';
+          }
+        }
         if (volOkEl) volOkEl.textContent = `✅ ${volleyGame.correctCount}問`;
       }
 
@@ -51571,7 +51625,6 @@
         const diff = getVolleyActiveDiff();
         let posBonusMs = 0;
         if (volleyGame.partnerId === 'panda' && (mode === 'spike' || mode === 'direct')) posBonusMs = 600;
-        if (volleyGame.partnerId === 'elephant' && (mode === 'receive' || mode === 'follow')) posBonusMs = 800;
         volleyGame.qDurMs = Math.round(diff.timeSec * 1000 * timeScale) + posBonusMs;
         volleyGame.qStartMs = performance.now() + 800; // v129: 0.8s listening lock & grace against blind tapping!
         volleyGame.qUnlockMs = volleyGame.qStartMs;
@@ -51845,6 +51898,8 @@
         clearVolleyActionFx();
         volleyGame.ballBounce = null;
         volleyGame.expectedReceiverKey = null;
+        volleyGame.lastCpuHitterId = null;
+        volleyGame.lastCpuHitType = null;
         setVolleyQuizFocus(false, false);
         volleyGame.rally = 0;
         volleyGame.touchChain = 0;
@@ -51893,6 +51948,8 @@
           addVolleyTimer(() => {
             const _cpuSrvStat = (cpu1 && cpu1.buddyId) ? getVolleyBuddyStats(cpu1.buddyId, false).srv : 4;
             const _mvServer = (cpu1 && cpu1.buddyId) ? VOLLEY_MARVELOUS_PLAYERS[cpu1.buddyId] : null;
+            volleyGame.lastCpuHitterId = _mvServer ? _mvServer.id : null;
+            volleyGame.lastCpuHitType = _mvServer ? 'serve' : null;
             const _isSetterServer = Boolean(cpu1 && cpu1.buddyId === 'mv_akahoshi');
             const isCpuFloater = _isSetterServer ? true : (Math.random() < (_cpuSrvStat >= 6 ? 0.24 : 0.42));
             triggerVolleyJump(
@@ -51938,7 +51995,7 @@
               const sName = _mvServer ? `#${_mvServer.num} ${_mvServer.shortName}` : 'あいて';
               showVolleyCallout(`⚡ ${sName} の はやいサーブ!!`, 'はやく こたえて レシーブしよう！', 950);
               launchVolleyBall(tx, 2.65, tz, 3.5, Math.max(0.56, _srvDur - 0.08), true, () => {
-                presentVolleyQuestion('receive', '⚡ すごいサーブ！はやくこたえて レシーブしよう！（しゅびを上げると楽になるよ）', Math.max(0.72, _srvTimeScale - 0.12));
+                presentVolleyQuestion('receive', '⚡ すごいサーブ！リングがはやいぞ！タップでレシーブ！', Math.max(0.72, _srvTimeScale - 0.12));
               }, true, 'power');
               return;
             }
@@ -52004,14 +52061,30 @@
             cpu1.celebT = 1.35; cpu2.celebT = 1.35;
             cpu1.tx = 3.15; cpu1.tz = 0.56; cpu1.sandTrailT = 0.38;
             cpu2.tx = 3.15; cpu2.tz = -0.56; cpu2.sandTrailT = 0.38;
+            let _mvSpecialCeleb = false;
+            [cpu1, cpu2].forEach((ca) => {
+              if (!ca) return;
+              if (ca.buddyId === 'mv_tokumoto' && Math.random() < 0.30) {
+                ca.mvCeleb = 'run_lap';
+                ca.mvCelebT = 1.85;
+                _mvSpecialCeleb = true;
+              } else if (ca.buddyId === 'mv_naruse' && Math.random() < 0.30) {
+                ca.mvCeleb = 'cute_hop';
+                ca.mvCelebT = 1.75;
+                _mvSpecialCeleb = true;
+              }
+            });
+            if (_mvSpecialCeleb && !isQuizMiss && !volleyGame.camFocus) {
+              triggerVolleyCamShot({ dur: 1.95, camX: 3.8, camY: 4.3, camZ: 8.6, lookX: 3.85, lookY: 1.45, lookZ: 0.0, trackBall: 0.0, fovZoom: 6 });
+            }
             // v203: Teammate encouraging "Don't mind!" huddle on miss
             you.slumpT = 1.05; partner.slumpT = 1.05;
             you.tx = -3.45; you.tz = 0.72;
             partner.tx = -3.45; partner.tz = -0.72;
             addVolleyTimer(() => {
               if (!volleyGame.active || !volleyGame.actors) return;
-              triggerVolleyJump(cpu1, 'feint', 0.85, 0, 0.34);
-              triggerVolleyJump(cpu2, 'feint', 0.85, 0, 0.34);
+              if (!cpu1.mvCeleb) triggerVolleyJump(cpu1, 'feint', 0.85, 0, 0.34);
+              if (!cpu2.mvCeleb) triggerVolleyJump(cpu2, 'feint', 0.85, 0, 0.34);
               playVolleySfx('highfive');
             }, 390);
           }
@@ -52454,6 +52527,8 @@
             const _twoProb = Math.max(0.05, Math.min(0.45, 0.18 + (_cpuSetTec - 5) * 0.09));
             const doTwoAttack = (volleyGame.mode === 'marvelous' || volleyGame.diffId !== 'easy') && Math.random() < _twoProb;
             if (doTwoAttack) {
+              volleyGame.lastCpuHitterId = null;
+              volleyGame.lastCpuHitType = null;
               // Legal 2nd-touch Two-Attack by setter!
               triggerVolleyJump(setter, 'feint', 1.55, -0.45, 0.54);
               playVolleySfx('spike');
@@ -52483,6 +52558,8 @@
                 const isCpuTiger = (defender.artKey === 'wc_tiger');
                 const _mvSpiker = (defender && defender.buddyId) ? VOLLEY_MARVELOUS_PLAYERS[defender.buddyId] : null;
                 const _isMvSetterTip = Boolean(defender && defender.buddyId === 'mv_akahoshi');
+                volleyGame.lastCpuHitterId = (_mvSpiker && !_isMvSetterTip) ? _mvSpiker.id : null;
+                volleyGame.lastCpuHitType = (_mvSpiker && !_isMvSetterTip) ? 'spike' : null;
                 const _cpuAtkStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId, false).atk : 5;
                 const isCpuLowAtk = (_cpuAtkStat <= 3) || _isMvSetterTip;
                 const _cpuJumpH = _isMvSetterTip ? 1.55 : (_mvSpiker ? Math.min(2.38, 1.80 + _cpuAtkStat * 0.08) : (isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88)));
@@ -52595,7 +52672,7 @@
                       launchVolleyBall(ax, 2.65, az, 3.35, 0.62, true, () => {
                         volleyGame.rally++;
                         if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
-                        presentVolleyQuestion('receive', '💥 すごいスパイク！はやくこたえて レシーブだ！（しゅびを上げると楽になるよ）', 0.78);
+                        presentVolleyQuestion('receive', '💥 すごいスパイク！リングがはやいぞ！タップでレシーブ！', 0.78);
                       }, true, cpuCurve);
                     } else {
                       launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
@@ -53420,15 +53497,16 @@
             spawnVolleyStarBurst(0.22, 2.75, spiker.tz, [0xfef08a, 0xffffff, 0xf97316], 16, 0.15);
             const _blkSpikerAtk = (spiker === volleyGame.actors.you) ? 5 : getVolleyBuddyStats().atk;
             const _cpuBlkWall = (blocker && blocker.buddyId) ? getVolleyBuddyStats(blocker.buddyId, false).blk : 5;
-            const blockOutProb = Math.min(0.90, Math.max(0.12, 0.24 + (_blkSpikerAtk - (_cpuBlkWall - 5)) * 0.075));
+            const blockOutProb = Math.min(0.36, Math.max(0.10, 0.18 + (_blkSpikerAtk - _cpuBlkWall) * 0.04));
             if (isTigerAceAttack && blocker) {
               blocker.recoilT = 1.55;
               blocker.tx = Math.min(5.2, blocker.x + 1.35);
               blocker.sandTrailT = 0.50;
             }
-            const suikomiProb = effectiveFast ? 0.28 : 0.20;
+            const effBlockOutProb = effectiveFast ? blockOutProb : 0;
+            const suikomiProb = effectiveFast ? 0.14 : 0.10;
             const rBlk = Math.random();
-            if (effectiveFast && rBlk < blockOutProb) {
+            if (rBlk < effBlockOutProb) {
               // v106: Block-Touch Challenge can be TOUCH (YOU point) OR NO TOUCH (OUT -> CPU point)!
               const doBlkChallenge = canTriggerVolleyChallenge(0.80);
               const hasTouch = doBlkChallenge ? (Math.random() < 0.62) : true;
@@ -53461,7 +53539,7 @@
                 showVolleyCallout('🖐️ ブロックに当たった…！', 'ラインの外へ飛んでいく！', 950);
                 sendBlockOut();
               }
-            } else if (rBlk < blockOutProb + suikomiProb) {
+            } else if (rBlk < effBlockOutProb + suikomiProb) {
               // v106: Suikomi Challenge can drop on CPU side (YOU point) OR get pushed back to YOU side (CPU point)!
               volleyGame.netRippleT = 1.5;
               const dropZ = Math.max(-2.6, Math.min(2.6, spiker.tz));
@@ -54614,6 +54692,8 @@
         volleyGame.specialGauge = 0;
         volleyGame.challengeCount = 0;
         volleyGame.joustZ = 0;
+        volleyGame.lastCpuHitterId = null;
+        volleyGame.lastCpuHitType = null;
         volleyGame.camFocus = null;
         volleyGame.camShot = null;
         hideVolleyMissModal();
@@ -55083,10 +55163,12 @@
             if (a.handR) a.handR.visible = false;
             // v137: Crisp airborne-only block/spike poses & single-receiver dig stance (zero landing/partner flicker!)
             const _jumpU = (a.jumpT > 0) ? (1 - a.jumpT) : 1;
+            const _isCuteHopUp = Boolean(a.mvCeleb === 'cute_hop' && (a.mvCelebT || 0) > 0 && Math.sin((((1 - a.mvCelebT / 1.75) * 3) % 1) * Math.PI) > 0.35);
             const _isBlockingPose = (
               (volleyGame.phase === 'aim' && volleyGame.aimPending && a === volleyGame.aimPending.blocker && volleyGame.aimPending.blockerStance !== 'no_block') ||
               (volleyGame.spikeWindup && a === volleyGame.spikeWindup.blocker && volleyGame.spikeWindup.blockerStance !== 'no_block') ||
-              (a.jumpT > 0 && a.jumpType === 'block' && _jumpU >= 0.16 && _jumpU < 0.84)
+              (a.jumpT > 0 && a.jumpType === 'block' && _jumpU >= 0.16 && _jumpU < 0.84) ||
+              _isCuteHopUp
             );
             const _isMvActor = String(a.artKey || '').startsWith('mv_');
             const _isSpikePose = (
@@ -55270,6 +55352,39 @@
                 sy = 1 + 0.13 * pop; sx = 1 - 0.06 * pop;
                 rotZ = -a.facing * 0.10 * (1 - pop);
               }
+            } else if (a.mvCeleb === 'run_lap' && (a.mvCelebT || 0) > 0) {
+              // v270: #18 Tokumoto victory lap around her own court!
+              a.mvCelebT = Math.max(0, a.mvCelebT - simDt);
+              const lapU = 1 - Math.min(1, a.mvCelebT / 1.85);
+              const lapAng = -Math.PI * 0.5 + lapU * Math.PI * 2;
+              a.x = a.tx = 3.85 + Math.cos(lapAng) * 2.65;
+              a.z = a.tz = Math.sin(lapAng) * 2.50;
+              const runBounce = Math.abs(Math.sin(nowSec * 20));
+              py = runBounce * 0.24;
+              sy = 0.95 + runBounce * 0.09;
+              sx = 1.03 - runBounce * 0.04;
+              rotZ = Math.sin(nowSec * 12) * 0.12;
+              a.stepSandAcc = (a.stepSandAcc || 0) + simDt;
+              if (a.stepSandAcc > 0.09) {
+                a.stepSandAcc = 0;
+                spawnVolleyBurst(a.x, 0.08, a.z, 0xf3d8a3, 3, 0.055);
+                if (Math.random() < 0.45) spawnVolleyStarBurst(a.x, 1.35, a.z, [0x10b981, 0xfef08a, 0xffffff], 4, 0.09);
+              }
+              if (a.mvCelebT <= 0) a.mvCeleb = null;
+            } else if (a.mvCeleb === 'cute_hop' && (a.mvCelebT || 0) > 0) {
+              // v270: #5 Naruse cute bouncy mini-hops!
+              a.mvCelebT = Math.max(0, a.mvCelebT - simDt);
+              const hopU = 1 - Math.min(1, a.mvCelebT / 1.75);
+              const hopP = (hopU * 3) % 1;
+              const hopArc = Math.sin(hopP * Math.PI);
+              py = hopArc * 0.85;
+              sy = 1 + hopArc * 0.14 - (1 - hopArc) * 0.08;
+              sx = 1 - hopArc * 0.08 + (1 - hopArc) * 0.06;
+              rotZ = Math.sin(hopU * Math.PI * 6) * 0.14;
+              if (hopArc > 0.90 && Math.random() < 0.35) {
+                spawnVolleyStarBurst(a.x, a.baseH * 0.85 + py, a.z, [0xf9a8d4, 0xfef08a, 0x10b981], 5, 0.10);
+              }
+              if (a.mvCelebT <= 0) a.mvCeleb = null;
             } else if (a.celebT > 0) {
               // v139: Single gentle happy hop instead of rapid eye-tiring vertical bobbing
               a.celebT = Math.max(0, a.celebT - simDt);
@@ -55357,12 +55472,14 @@
             a.group.rotation.y = Math.atan2((camera.position.x - VOLLEY_COURT_X) - _ax, (camera.position.z - VOLLEY_COURT_Z) - a.z);
             // v156: Keep head-to-foot body size consistent when switching from serve_back (461px) to serve_hit_back (402px)
             const _svHitScale = (a.serveHitBackTex && a.sprite && a.sprite.material && a.sprite.material.map === a.serveHitBackTex) ? 1.15 : 1.0;
-            const bodyY = a.baseH * 0.48 * sy * _svHitScale + py;
+            const _mvTossScale = (_isMvActor && a.tossTex && a.sprite && a.sprite.material && a.sprite.material.map === a.tossTex) ? 1.18 : 1.0;
+            const _poseScale = _svHitScale * _mvTossScale;
+            const bodyY = a.baseH * 0.48 * sy * _poseScale + py;
             const _isMvLeftSpike = Boolean(_isMvActor && a.spikeTex && a.sprite && a.sprite.material && a.sprite.material.map === a.spikeTex);
             const _mvPoseFlip = _isMvLeftSpike ? -1 : 1;
             const _effRotZ = _isServeBackHit ? (rotZ * 0.25) : ((_isMvActor && a.jumpT > 0) ? (rotZ * 0.38) : rotZ);
             a.sprite.position.y = bodyY;
-            a.sprite.scale.set(a.facing * _mvPoseFlip * sx * _svHitScale, sy * _svHitScale, 1);
+            a.sprite.scale.set(a.facing * _mvPoseFlip * sx * _poseScale, sy * _poseScale, 1);
             a.sprite.rotation.z = _effRotZ;
             const ash = Math.max(0.34, 1 - py * 0.22);
             a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
@@ -55777,6 +55894,31 @@
               }
             });
           }
+        }
+        // v273: Show all unlocked roaming companions on the minimap (hidden during hide-and-seek & tag)
+        if (!tagGame.active && !hideGame.active && typeof companions !== 'undefined' && Array.isArray(companions)) {
+          companions.forEach((c) => {
+            if (!c || !c.unlocked) return;
+            const [cxm, cym] = toM(c.x, c.z);
+            const nm = String(c.name || '');
+            let icon = '🐾';
+            if (nm.includes('パンダ')) icon = '🐼';
+            else if (nm.includes('ゾウ')) icon = '🐘';
+            else if (nm.includes('トラ')) icon = '🐯';
+            else if (nm.includes('コモド')) icon = '🦎';
+            else if (nm.includes('ユキヒョウ')) icon = '🐆';
+            else if (c.compIdx === 0) icon = '⭐';
+            mmCtx.save();
+            mmCtx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+            mmCtx.strokeStyle = '#0284c7';
+            mmCtx.lineWidth = 1.8;
+            mmCtx.beginPath(); mmCtx.arc(cxm, cym, 7.2, 0, Math.PI * 2); mmCtx.fill(); mmCtx.stroke();
+            mmCtx.font = '10.5px sans-serif';
+            mmCtx.textAlign = 'center';
+            mmCtx.textBaseline = 'middle';
+            mmCtx.fillText(icon, cxm, cym + 0.5);
+            mmCtx.restore();
+          });
         }
         const [plx, ply] = toM(player.x, player.z);
         mmCtx.fillStyle = '#ef4444'; mmCtx.strokeStyle = '#ffffff'; mmCtx.lineWidth = 3;
