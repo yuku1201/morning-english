@@ -932,6 +932,56 @@
       0%, 100% { box-shadow: 0 0 18px rgba(249, 115, 22, 0.72), 0 6px 20px rgba(0, 0, 0, 0.65); transform: scale(1); }
       50% { box-shadow: 0 0 32px rgba(250, 204, 21, 0.98), 0 8px 26px rgba(225, 29, 72, 0.7); transform: scale(1.02); }
     }
+    /* v250: 3v3 Per-Round Dramatic Opponent Reveal Overlay */
+    #modal-finale-reveal {
+      contain: strict;
+      isolation: isolate;
+    }
+    .reveal-rays {
+      position: absolute;
+      inset: -40%;
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(244, 63, 94, 0.22) 0deg 4deg,
+        transparent 4deg 14deg,
+        rgba(250, 204, 21, 0.14) 14deg 16deg,
+        transparent 16deg 26deg
+      );
+      animation: reveal-rays-spin 14s linear infinite;
+      pointer-events: none;
+    }
+    #modal-finale-reveal.hidden .reveal-rays {
+      animation: none !important;
+    }
+    @keyframes reveal-rays-spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .reveal-img-silhouette {
+      filter: brightness(0) drop-shadow(0 0 26px rgba(244, 63, 94, 0.95));
+      transform: scale(0.92);
+      animation: reveal-sil-pulse 0.45s ease-in-out infinite alternate;
+    }
+    @keyframes reveal-sil-pulse {
+      0% { transform: scale(0.91); filter: brightness(0) drop-shadow(0 0 20px rgba(244, 63, 94, 0.85)); }
+      100% { transform: scale(0.97); filter: brightness(0) drop-shadow(0 0 38px rgba(251, 191, 36, 0.95)); }
+    }
+    .reveal-img-unveiled {
+      animation: reveal-slam-in 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes reveal-slam-in {
+      0% { transform: scale(1.32); filter: brightness(2.4) contrast(1.3) drop-shadow(0 0 42px rgba(254, 240, 138, 1)); }
+      55% { transform: scale(0.97); filter: brightness(1.12) contrast(1.08) drop-shadow(0 0 28px rgba(244, 63, 94, 0.9)); }
+      100% { transform: scale(1.03); filter: brightness(1.04) contrast(1.06) drop-shadow(0 0 26px rgba(244, 63, 94, 0.85)); }
+    }
+    .reveal-name-slam {
+      animation: reveal-title-pop 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes reveal-title-pop {
+      0% { opacity: 0; transform: skewX(-8deg) scale(1.75); }
+      65% { opacity: 1; transform: skewX(-8deg) scale(0.95); }
+      100% { opacity: 1; transform: skewX(-8deg) scale(1); }
+    }
     .telop-plate-spec {
       padding: 4px 20px;
       transform: skewX(-12deg);
@@ -5220,6 +5270,50 @@
         <button id="btn-finale-start-3v3" type="button" disabled class="flex-1 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 border border-amber-300/40 text-white font-black italic tracking-wider text-base shadow-xl disabled:opacity-35 active:scale-95 transition">
           3対3 最終決戦スタート！
         </button>
+      </div>
+    </div>
+
+    <!-- v250: 3v3 Per-Round Dramatic Opponent Reveal Overlay -->
+    <div id="modal-finale-reveal" class="hidden fixed inset-0 bg-slate-950 z-[60] flex flex-col items-center justify-between px-4 py-6 text-center text-white overflow-hidden select-none">
+      <div class="finale-bg-layer"></div>
+      <div class="finale-bg-overlay"></div>
+      <div class="reveal-rays"></div>
+      <!-- Cinema Letterbox Bars -->
+      <div class="pointer-events-none absolute top-0 inset-x-0 h-3 bg-black z-20"></div>
+      <div class="pointer-events-none absolute bottom-0 inset-x-0 h-3 bg-black z-20"></div>
+      <!-- White-Gold Impact Flash -->
+      <div id="finale-reveal-flash" class="hidden pointer-events-none absolute inset-0 bg-amber-100 z-30"></div>
+
+      <div class="relative z-10 w-full max-w-md space-y-2 pt-2 shrink-0">
+        <span id="finale-reveal-round-tag" class="finale-slanted-badge">最終決戦 // 第1戦</span>
+        <p id="finale-reveal-prompt" class="text-lg font-black italic tracking-wider text-rose-200 drop-shadow-[0_3px_10px_rgba(0,0,0,0.95)]">レオの1番手は……！？</p>
+      </div>
+
+      <div class="relative z-10 w-full max-w-md flex-1 min-h-0 flex flex-col items-center justify-center gap-3">
+        <div class="relative w-60 h-60 sm:w-64 sm:h-64 flex items-center justify-center">
+          <div id="finale-reveal-ring" class="absolute inset-4 rounded-full border-2 border-rose-500/60 bg-rose-950/35 shadow-[0_0_44px_rgba(244,63,94,0.55)]"></div>
+          <img id="finale-reveal-img" src="" alt="" class="relative z-10 w-56 h-56 sm:w-60 sm:h-60 object-contain reveal-img-silhouette" />
+        </div>
+        <div id="finale-reveal-name-box" class="opacity-0 space-y-1.5">
+          <span id="finale-reveal-role-tag" class="inline-block px-3 py-0.5 bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-black tracking-[0.16em] shadow-md" style="transform:skewX(-12deg);">レオの1番手</span>
+          <h3 id="finale-reveal-name" class="text-3xl sm:text-4xl font-black italic tracking-wide text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.95)]" style="-webkit-text-stroke:0.8px rgba(0,0,0,0.85);">？？？</h3>
+          <p id="finale-reveal-sub" class="text-xs font-extrabold text-amber-200 tracking-wider drop-shadow"></p>
+        </div>
+      </div>
+
+      <div class="relative z-10 w-full max-w-md space-y-2.5 pb-2 shrink-0">
+        <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-900/85 border border-sky-400/50 px-3 py-2 shadow-lg">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="finale-reveal-player-img" src="" alt="" class="w-10 h-10 rounded-lg object-cover border border-sky-300 shrink-0 bg-slate-950" />
+            <div class="text-left min-w-0">
+              <p id="finale-reveal-player-slot" class="text-[9.5px] font-black text-sky-300 tracking-wider">キミの1番手</p>
+              <p id="finale-reveal-player-name" class="text-sm font-black text-white truncate"></p>
+            </div>
+          </div>
+          <button id="btn-finale-reveal-go" type="button" class="hidden px-4 py-2 rounded-lg bg-gradient-to-r from-amber-400 via-orange-500 to-rose-600 border border-yellow-200 text-xs font-black italic tracking-wider text-white shadow-lg active:scale-95 transition shrink-0">
+            VS画面へ ▶
+          </button>
+        </div>
       </div>
     </div>
 
@@ -26815,6 +26909,28 @@
         $('modal-leo-3v3-order').classList.remove('hidden');
       }
 
+      let _finaleRevealTimers = [];
+      function playFinaleRevealDrumrollSfx() {
+        if (typeof appState !== 'undefined' && appState.sfxEnabled === false) return;
+        try {
+          const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          for (let i = 0; i < 8; i++) {
+            const t = now + i * 0.105;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(92 + i * 10, t);
+            osc.frequency.exponentialRampToValueAtTime(48, t + 0.08);
+            g.gain.setValueAtTime(0.08 + i * 0.018, t);
+            g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(t); osc.stop(t + 0.095);
+          }
+        } catch (e) {}
+      }
+
       function launchAsiaFinaleRound(roundNum) {
         if (!tournState || !tournState.isAsiaFinale3v3) return;
         const fa = tournState.playerOrder[roundNum];
@@ -26824,8 +26940,115 @@
         tournState.rounds = [[matchObj]];
         tournState.roundIdx = 0;
         tournState.activeMatch = { match: matchObj, matchIdx: 0 };
-        $('modal-tournament').classList.remove('hidden');
-        openPredictScreenForCurrentMatch();
+
+        const revModal = $('modal-finale-reveal');
+        if (!revModal) {
+          $('modal-tournament').classList.remove('hidden');
+          openPredictScreenForCurrentMatch();
+          return;
+        }
+        _finaleRevealTimers.forEach((id) => clearTimeout(id));
+        _finaleRevealTimers = [];
+
+        const cleanA = String(fa.name || '').replace(/（.*）/, '');
+        const cleanB = String(fb.name || '').replace(/（.*）/, '');
+        const isAce = Boolean(tournState.leoBuddy && fb.id === tournState.leoBuddy.id);
+        const spInfoB = (typeof getBattle3DSpriteInfo === 'function') ? getBattle3DSpriteInfo(fb) : null;
+        const useCutoutB = Boolean(spInfoB && spInfoB.isCutout && (spInfoB.atkUrl || spInfoB.url));
+        const revImgUrl = useCutoutB ? (spInfoB.atkUrl || spInfoB.url) : (fb.winImg || fb.img);
+        const cleanSkillB = String(fb.skill || '').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '').trim();
+
+        const roundTag = $('finale-reveal-round-tag');
+        const promptEl = $('finale-reveal-prompt');
+        const imgEl = $('finale-reveal-img');
+        const ringEl = $('finale-reveal-ring');
+        const nameBox = $('finale-reveal-name-box');
+        const roleTag = $('finale-reveal-role-tag');
+        const nameEl = $('finale-reveal-name');
+        const subEl = $('finale-reveal-sub');
+        const flashEl = $('finale-reveal-flash');
+        const goBtn = $('btn-finale-reveal-go');
+
+        if (roundTag) roundTag.textContent = `最終決戦 // 第${roundNum + 1}戦`;
+        if (promptEl) promptEl.textContent = `レオの${roundNum + 1}番手は……！？`;
+        if (imgEl) {
+          imgEl.src = revImgUrl;
+          imgEl.className = `relative z-10 w-56 h-56 sm:w-60 sm:h-60 ${useCutoutB ? 'object-contain' : 'object-cover rounded-2xl border-2 border-rose-400'} reveal-img-silhouette`;
+        }
+        if (ringEl) {
+          ringEl.className = 'absolute inset-4 rounded-full border-2 border-rose-500/60 bg-rose-950/35 shadow-[0_0_44px_rgba(244,63,94,0.55)]';
+        }
+        if (nameBox) {
+          nameBox.classList.remove('reveal-name-slam');
+          nameBox.style.opacity = '0';
+        }
+        if (roleTag) {
+          roleTag.textContent = isAce ? '真打ち登場 // レオの切り札' : `レオの${roundNum + 1}番手`;
+          roleTag.className = isAce
+            ? 'inline-block px-3.5 py-0.5 bg-gradient-to-r from-amber-400 via-orange-500 to-rose-600 text-slate-950 text-[10.5px] font-black tracking-[0.16em] shadow-lg'
+            : 'inline-block px-3 py-0.5 bg-gradient-to-r from-rose-600 to-red-700 text-white text-[10px] font-black tracking-[0.16em] shadow-md';
+        }
+        if (nameEl) nameEl.textContent = `${cleanB}！！`;
+        if (subEl) subEl.textContent = cleanSkillB ? `必殺技：${cleanSkillB}` : '';
+        if ($('finale-reveal-player-img')) $('finale-reveal-player-img').src = fa.img || '';
+        if ($('finale-reveal-player-slot')) $('finale-reveal-player-slot').textContent = `キミの${roundNum + 1}番手`;
+        if ($('finale-reveal-player-name')) $('finale-reveal-player-name').textContent = cleanA;
+        if (goBtn) goBtn.classList.add('hidden');
+        if (flashEl) flashEl.classList.add('hidden');
+
+        let revealFinished = false;
+        let revealed = false;
+        const proceedToPredict = () => {
+          if (revealFinished) return;
+          revealFinished = true;
+          _finaleRevealTimers.forEach((id) => clearTimeout(id));
+          _finaleRevealTimers = [];
+          revModal.onclick = null;
+          if (goBtn) goBtn.onclick = null;
+          revModal.classList.add('hidden');
+          $('modal-tournament').classList.remove('hidden');
+          openPredictScreenForCurrentMatch();
+        };
+
+        revModal.onclick = () => { if (revealed) { playSfx('tap'); proceedToPredict(); } };
+        if (goBtn) goBtn.onclick = (ev) => { ev.stopPropagation(); playSfx('tap'); proceedToPredict(); };
+
+        revModal.classList.remove('hidden');
+        playFinaleRevealDrumrollSfx();
+
+        // Beat 2 (950ms): Flash + Slam Reveal of Opponent Identity!
+        _finaleRevealTimers.push(setTimeout(() => {
+          if (revealFinished) return;
+          revealed = true;
+          if (flashEl) {
+            flashEl.classList.remove('hidden', 'anim-flash');
+            void flashEl.offsetWidth;
+            flashEl.classList.add('anim-flash');
+            _finaleRevealTimers.push(setTimeout(() => flashEl.classList.add('hidden'), 320));
+          }
+          if (typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('special_hit', 0.90);
+          else if (typeof playBattleSfx === 'function') playBattleSfx('boom_special');
+          if (typeof playFighterRoarSfx === 'function') playFighterRoarSfx(fb, 'charge');
+          if (promptEl) promptEl.textContent = isAce ? 'レオの切り札、ついに降臨！！' : `レオの${roundNum + 1}番手が登場！！`;
+          if (imgEl) {
+            imgEl.classList.remove('reveal-img-silhouette');
+            void imgEl.offsetWidth;
+            imgEl.classList.add('reveal-img-unveiled');
+          }
+          if (ringEl && isAce) {
+            ringEl.className = 'absolute inset-2 rounded-full border-4 border-amber-300/90 bg-gradient-to-b from-amber-500/25 to-rose-700/35 shadow-[0_0_58px_rgba(250,204,21,0.85)]';
+          }
+          if (nameBox) {
+            nameBox.style.opacity = '';
+            nameBox.classList.add('reveal-name-slam');
+          }
+          if (goBtn) goBtn.classList.remove('hidden');
+        }, 950));
+
+        // Beat 3 (3450ms): Auto-advance smoothly into VS Stat Screen after dramatic hold!
+        _finaleRevealTimers.push(setTimeout(() => {
+          proceedToPredict();
+        }, 3450));
       }
 
       if ($('btn-complete-asia-finale')) {
