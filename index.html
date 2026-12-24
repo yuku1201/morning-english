@@ -1250,6 +1250,47 @@
       box-shadow: 0 3px 10px rgba(0,0,0,0.85);
       margin-bottom: 3px;
     }
+    /* v251: Komodo Dragon Poison Visuals */
+    .arena-crit-tag.is-poison-tag {
+      background: linear-gradient(135deg, #a855f7, #581c87);
+      border-color: #d9f99d;
+      color: #faf5ff;
+      box-shadow: 0 3px 12px rgba(126,34,206,0.9), 0 0 10px rgba(163,230,53,0.45);
+    }
+    @keyframes poison-pill-pulse {
+      0%, 100% {
+        box-shadow: 0 0 6px rgba(192,132,252,0.8), 0 0 12px rgba(126,34,206,0.55);
+        border-color: #d8b4fe;
+      }
+      50% {
+        box-shadow: 0 0 10px rgba(163,230,53,0.9), 0 0 16px rgba(168,85,247,0.75);
+        border-color: #bef264;
+      }
+    }
+    .poison-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7e22ce, #3b0764);
+      border: 1px solid #d8b4fe;
+      color: #f3e8ff;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 1.3;
+      animation: poison-pill-pulse 1.3s ease-in-out infinite;
+    }
+    .poison-status-pill::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 35% 35%, #ecfccb, #a3e635 60%, #7e22ce 100%);
+      box-shadow: 0 0 5px rgba(163,230,53,0.95);
+      flex-shrink: 0;
+    }
     /* v164: Monst-Style Pull-and-Release Special Slingshot Overlay */
     #arena-slingshot-overlay {
       position: absolute;
@@ -23402,8 +23443,61 @@
         let winSide = null;
         let lastFinishWasCrit = false;
         let lastFinishWasType = false;
+        let lastFinishWasPoison = false;
+        let lastFinishWasPoisonGuts = false;
 
         const cleanName = (f) => String(f.name || '').replace(/（.*）/, '');
+        const usedLines = new Set();
+        const pickLine = (pool) => {
+          const fresh = pool.filter((s) => !usedLines.has(s));
+          const list = fresh.length ? fresh : pool;
+          const chosen = list[Math.floor(Math.random() * list.length)];
+          usedLines.add(chosen);
+          return chosen;
+        };
+
+        // v252: Independent 8% poison follow-up tick (pierces HP1 Guts & ticks even on dodged turns!)
+        const pushPoisonTickIfNeeded = (targetSide, afterGuts = false) => {
+          const isTargetPoisoned = targetSide === 'A' ? poisonA : poisonB;
+          if (!isTargetPoisoned) return false;
+          const tHp = targetSide === 'A' ? hpA : hpB;
+          if (tHp <= 0) return false;
+          const tMaxHp = targetSide === 'A' ? maxHpA : maxHpB;
+          const tFighter = targetSide === 'A' ? fa : fb;
+          const otherSide = targetSide === 'A' ? 'B' : 'A';
+          let pDmg = Math.max(1, Math.round(tMaxHp * 0.08));
+          let nextTHp = Math.max(0, tHp - pDmg);
+          if (forceWinnerSide && targetSide === forceWinnerSide && nextTHp === 0) {
+            nextTHp = 1;
+            pDmg = Math.max(1, tHp - 1);
+          }
+          if (targetSide === 'A') hpA = nextTHp;
+          else hpB = nextTHp;
+          const isPoisonKO = nextTHp === 0;
+          if (isPoisonKO) {
+            winSide = otherSide;
+            lastFinishWasCrit = false;
+            lastFinishWasPoison = true;
+            lastFinishWasPoisonGuts = !!afterGuts;
+          }
+          const pTxt = isPoisonKO
+            ? (afterGuts
+              ? `しかし どくが じわじわ回っていた！！ ${cleanName(tFighter)}は たえきれず 力つきた！！`
+              : `どくが 全身に 回った！！ ${cleanName(tFighter)}は もう たちあがれない！！`)
+            : `どくが じわじわ 効いている！！ ${cleanName(tFighter)}の 体力を けずった！！`;
+          acts.push({
+            badge: isPoisonKO
+              ? (afterGuts ? 'どくトドメ：こんじょう貫通KO！！' : 'どくトドメ：もうどく決着！！')
+              : 'どく追撃：もうどくダメージ！',
+            text: pTxt,
+            speech: pTxt,
+            hpA, hpB, maxHpA, maxHpB,
+            poisonA, poisonB, poisonDmg: pDmg,
+            attacker: null, dmgSide: targetSide, dmgVal: `-${pDmg}`,
+            sfx: 'poison_tick', highlight: true, isPoisonTick: true, isPoisonGutsKo: isPoisonKO && afterGuts
+          });
+          return isPoisonKO;
+        };
         const statTotal = (s) => (s.hp || 60) + (s.atk || 60) + (s.def || 60) + (s.spd || 60) + (s.int || 60);
         // v238: Smooth Continuous Giant-Killing Underdog Curve (no threshold cliff; preserves Elephant/Tiger > Panda/Komodo/Leopard!)
         const gkRatio = (aS, dS) => Math.min(1.0, Math.max(0.0, (statTotal(dS) - statTotal(aS) - 20) / 65.0));
@@ -23444,7 +23538,7 @@
             else hpB = Math.max(10, hpB - hapDmg);
             const hapTxt = hap.text.replace(/\{target\}/g, cleanName(hapTargetF));
             acts.push({
-              badge: `💥 第${actNum}幕：まさかのハプニング！！`,
+              badge: `第${actNum}幕：まさかのハプニング！！`,
               text: hapTxt,
               speech: hapTxt.replace(/[💥🐝🌩️]/g, ''),
               hpA, hpB, maxHpA, maxHpB,
@@ -23462,9 +23556,13 @@
             const dmgToA = Math.max(8, Math.min(hpA - 8, calcStatDrivenDmg(sb, sa, typeMult(effBA), stageMultB, actNum, false, false, false, 0.78)));
             hpA = Math.max(5, hpA - dmgToA);
             hpB = Math.max(5, hpB - dmgToB);
-            const clashTxt = `ドゴォン！！ 技と技が 真正面から ぶつかった！ はげしい相打ちだ！！`;
+            const clashTxt = pickLine([
+              'ドゴォン！！ 真正面からぶつかった！ はげしい相打ちだ！！',
+              '火花が散る！！ 互いに一歩もゆずらぬ 同時ヒット！！',
+              'すさまじい衝撃！ 両者ふっ飛ぶ 大激突だ！！'
+            ]);
             acts.push({
-              badge: `💥 第${actNum}幕：どうじ しょうとつ（相打ち）！！`,
+              badge: `第${actNum}幕：どうじ しょうとつ（相打ち）！！`,
               text: clashTxt,
               speech: clashTxt,
               hpA, hpB, maxHpA, maxHpB,
@@ -23515,12 +23613,17 @@
               if (attSide === 'A') hpA = nextAttHp;
               else hpB = nextAttHp;
               const isCntKO = nextAttHp === 0;
-              const cntWep = String(defFl.weapon || defF.skill || '反撃').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
+              const cntSk = String(defF.skill || defFl.weapon || '反撃').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
               const cntTxt = isCntKO
-                ? `ひらりとかわした！ ${cleanName(defF)}、こんしんのカウンター「${cntWep}」で決着！！`
-                : `ひらりとかわした！ すかさず「${cntWep}」で 即カウンター！！`;
+                ? `ひらりとかわした！ ${cleanName(defF)}、こんしんの「${cntSk}」で逆転決着！！`
+                : pickLine([
+                    'ひらりとかわして すかさずカウンター！！',
+                    '攻撃を受け流して 痛烈な反撃！！',
+                    'スキだらけの懐へ 即カウンター！！',
+                    '見切ってからの 電光石火の反撃だ！！'
+                  ]);
               acts.push({
-                badge: isCntKO ? `⚡ 第${actNum}幕：ぎゃくてんカウンター決着！！` : `🔄 第${actNum}幕：かわして即カウンター！！`,
+                badge: isCntKO ? `第${actNum}幕：ぎゃくてんカウンター決着！！` : `第${actNum}幕：かわして即カウンター！！`,
                 text: cntTxt,
                 speech: cntTxt,
                 hpA, hpB, maxHpA, maxHpB,
@@ -23537,9 +23640,14 @@
               consecutiveSide = defSide; consecutiveCount = 1;
               continue;
             } else {
-              const dodgeTxt = `動きを見切った！ ひらりとかわす！！`;
+              const dodgeTxt = pickLine([
+                '動きを見切った！ ひらりとかわす！！',
+                '紙一重でかわした！ 空を切る一撃！！',
+                'すばやくバックステップ！ 当たらない！！',
+                '完全に読まれていた！ 見事な回避だ！！'
+              ]);
               acts.push({
-                badge: `🧠 第${actNum}幕：見切って回避！！`,
+                badge: `第${actNum}幕：見切って回避！！`,
                 text: dodgeTxt,
                 speech: dodgeTxt,
                 hpA, hpB, maxHpA, maxHpB,
@@ -23547,6 +23655,7 @@
                 attacker: attSide, dmgSide: defSide, dmgVal: 'MISS!',
                 sfx: 'dodge', highlight: true
               });
+              if (pushPoisonTickIfNeeded(defSide, false)) break;
               turnSide = defSide;
               consecutiveSide = null; consecutiveCount = 0;
               continue;
@@ -23568,8 +23677,7 @@
           const isCrit = !isMidSpecial && actNum >= 2 && Math.random() < critRate;
           let dmg = calcStatDrivenDmg(attS, defS, tMult, sMult, actNum, isCrit, isAttAwakened, isFollowUp, isMidSpecial ? 1.55 : 1.0, isMidSpecial);
 
-          const isDefPoisoned = defSide === 'A' ? poisonA : poisonB;
-          if (isDefPoisoned) dmg += Math.round(defMaxHp * 0.06);
+          const wasDefPoisoned = defSide === 'A' ? poisonA : poisonB;
 
           if (actNum === 8) {
             const curDefHp = defSide === 'A' ? hpA : hpB;
@@ -23612,16 +23720,21 @@
             const cleanSkG = String(attF.skill || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
             const gutsTxt = gutsSpec
               ? `うおおっ！ 必殺「${cleanSkG}」を なんとHP 1で 耐えた！！ 覚醒だ！！`
-              : `うおおっ！ こんじょうで HP 1 ふみとどまった！！ 逆転のオーラだ！！`;
+              : pickLine([
+                  'うおおっ！ なんと HP 1 で耐えた！！ 覚醒のオーラだ！！',
+                  'まだ倒れない！ 執念の HP 1 ふみとどまった！！',
+                  '奇跡のこんじょう！ HP 1 で逆転の炎が燃え上がる！！'
+                ]);
             acts.push({
-              badge: `🔥 第${actNum}幕：きせきの HP 1 こんじょう耐え！！`,
+              badge: `第${actNum}幕：きせきの HP 1 こんじょう耐え！！`,
               text: gutsTxt,
               speech: gutsTxt,
               hpA, hpB, maxHpA, maxHpB,
-              poisonA, poisonB,
+              poisonA, poisonB, poisonDmg: 0,
               attacker: attSide, dmgSide: defSide, dmgVal: gutsSpec ? `⚡-${dmg}` : `-${dmg}`,
               sfx: gutsSpec ? 'special' : 'crit', highlight: true, isGuts: true
             });
+            if (pushPoisonTickIfNeeded(defSide, true)) break;
             // Guts survivor gets immediate comeback turn!
             turnSide = defSide;
             consecutiveSide = attSide; consecutiveCount = 1;
@@ -23640,43 +23753,58 @@
             const finText = `${finLead}${cleanName(attF)}の 必殺「${cleanFinSk}」さく裂！！`;
             acts.push({
               badge: isAttAwakened
-                ? `🔥 第${actNum}幕：かくせい ぎゃくてん決着！！`
+                ? `第${actNum}幕：かくせい ぎゃくてん決着！！`
                 : (isCrit
-                  ? `⚡ 第${actNum}幕：急所のきめワザさく裂！！`
-                  : (attFav ? `⚡ 第${actNum}幕：${stage.name}の地の利で決着！！` : `⚡ 第${actNum}幕：きめワザさく裂！！`)),
+                  ? `第${actNum}幕：急所のきめワザさく裂！！`
+                  : (attFav ? `第${actNum}幕：${stage.name}の地の利で決着！！` : `第${actNum}幕：きめワザさく裂！！`)),
               text: finText,
               speech: finText,
               hpA, hpB, maxHpA, maxHpB,
-              poisonA, poisonB,
+              poisonA, poisonB, poisonDmg: 0,
               attacker: attSide, dmgSide: defSide, dmgVal: `⚡-${dmg}`,
               sfx: 'special', highlight: true
             });
             break;
           }
 
-          // v234: Option A (Name ONLY on Act 1 & KO) + Option 2 (Saikyo-O Zukan short weapon/trait punchlines!)
-          const cleanWep = String(attFl.weapon || attF.skill || '必殺の技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
-          const cleanSk = String(attF.skill || cleanWep).replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
-          const midLines = [
-            `するどい「${cleanWep}」が うなる！！`,
-            `スキをついた「${cleanWep}」が 命中！！`,
-            `力いっぱいの「${cleanWep}」だ！！`
-          ];
+          // v253: Snappy high-variety announcer (skill name ONLY on Mid-Special & KO, emoji-free badges)
+          const cleanSk = String(attF.skill || attFl.weapon || '必殺の技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '');
           let baseLine = isFollowUp
-            ? `はやい！ すばやさで「${cleanWep}」の 割り込み連撃！！`
+            ? pickLine([
+                'はやい！ すばやさで そのまま連撃！！',
+                '休ませない！ 怒とうの 連続アタック！！',
+                'まだ終わらない！ 追撃が 突きささる！！',
+                '電光石火の スピード連撃だ！！'
+              ])
             : (actNum === 1
-              ? `${cleanName(attF)}、先制の「${cleanWep}」！！`
-              : midLines[(actNum + (attSide === 'B' ? 1 : 0)) % midLines.length]);
+              ? pickLine([
+                  `${cleanName(attF)}、いきなり先制攻撃！！`,
+                  `まずは ${cleanName(attF)} が仕掛けた！！`,
+                  `ゴングと同時に ${cleanName(attF)} が飛びこむ！！`,
+                  `先手をとったのは ${cleanName(attF)} だ！！`
+                ])
+              : pickLine([
+                  'するどい一撃が まともにヒット！！',
+                  'スキをついて 鋭く踏みこんだ！！',
+                  '体ごとぶつける 強烈なタックル！！',
+                  '一瞬のスキを見のがさない！！',
+                  'たたみかけるような 激しい一撃！！',
+                  '真正面から ぶちかました！！',
+                  'スピードに乗った 鋭いアタック！！',
+                  '相手のバランスをくずす 強烈ヒット！！',
+                  '勢いそのまま 押しこんでいく！！',
+                  '重たい一撃が ずしんと響いた！！'
+                ]));
           let extraNote = '';
           let badgeText = isFollowUp
-            ? `⚡ 第${actNum}幕：スピード 割り込み連撃！！`
-            : (actNum === 1 ? '⚡ 第1幕：先制のぶつかり合い！' : `🔥 第${actNum}幕：白熱の攻防！`);
+            ? `第${actNum}幕：スピード 割り込み連撃！！`
+            : (actNum === 1 ? '第1幕：先制のぶつかり合い！' : `第${actNum}幕：白熱の攻防！`);
           let actSfx = 'hit';
           let nonKoDmgLabel = `-${dmg}`;
           if (isMidSpecial) {
             actSfx = 'special';
             nonKoDmgLabel = `⚡-${dmg}`;
-            badgeText = `⚡ 第${actNum}幕：必殺技 ${cleanSk}！！`;
+            badgeText = `第${actNum}幕：必殺技 ${cleanSk}！！`;
             if (defS.def >= attS.atk + 6 && dmg <= 42) {
               baseLine = `必殺「${cleanSk}」さく裂！`;
               extraNote = ' だが鉄壁のまもりで 耐えた！！';
@@ -23685,24 +23813,37 @@
               extraNote = ' だが まだ倒れない！！';
             }
           } else if (defS.def >= attS.atk + 6 && dmg <= 24) {
-            badgeText = `🛡️ 第${actNum}幕：鉄壁のまもり！！`;
-            baseLine = `「${cleanWep}」を受け止めた！`;
-            extraNote = ' かたい！ びくともしない！！';
+            badgeText = `第${actNum}幕：鉄壁のまもり！！`;
+            baseLine = pickLine([
+              'がっちり受け止めた！ びくともしない！！',
+              'かたい！ ほとんどダメージが通らない！！',
+              '鉄壁のガードで 衝撃をはじき返した！！',
+              'びくともしない！ 圧倒的なタフさだ！！'
+            ]);
             actSfx = 'guard';
           } else if (attS.atk >= defS.def + 12 && dmg >= 55) {
-            badgeText = `💥 第${actNum}幕：圧倒的パワー直撃！！`;
-            baseLine = `すさまじいパワーの「${cleanWep}」！`;
-            extraNote = ' 防御をぶちぬく 一撃！！';
+            badgeText = `第${actNum}幕：圧倒的パワー直撃！！`;
+            baseLine = pickLine([
+              'すさまじいパワー！ 防御をぶちぬいた！！',
+              '重たい一撃！ 吹き飛ばされる勢いだ！！',
+              '圧倒的な破壊力！ 大地がゆれる！！',
+              'パワーでねじ伏せる 強烈な一撃！！'
+            ]);
             actSfx = 'crit';
           } else if (isCrit) {
-            badgeText = isFollowUp ? `⚡ 第${actNum}幕：連撃のきゅうしょ直撃！！` : `💥 第${actNum}幕：きゅうしょに 当たった！！`;
-            extraNote = ' きゅうしょに 直撃！！';
+            badgeText = isFollowUp ? `第${actNum}幕：連撃のきゅうしょ直撃！！` : `第${actNum}幕：きゅうしょに 当たった！！`;
+            baseLine = pickLine([
+              '急所にクリーンヒット！ 大ダメージだ！！',
+              'ど真ん中をとらえた！ 痛恨の一撃！！',
+              '完璧なタイミングで 急所に直撃！！',
+              '手ごたえあり！ 急所をえぐる一撃！！'
+            ]);
             actSfx = 'crit';
           } else if (rawEff > 1) {
-            badgeText = `💥 第${actNum}幕：こうかは ばつぐんだ！`;
+            badgeText = `第${actNum}幕：こうかは ばつぐんだ！`;
             extraNote = ' こうかは ばつぐんだ！！';
           } else if (attFav && actNum >= 3) {
-            badgeText = `⛰️ 第${actNum}幕：${stage.name}の地の利！`;
+            badgeText = `第${actNum}幕：${stage.name}の地の利！`;
             extraNote = ` ${stage.turfLine}`;
           }
           acts.push({
@@ -23710,10 +23851,11 @@
             text: `${baseLine}${extraNote}`,
             speech: `${baseLine}${extraNote}`,
             hpA, hpB, maxHpA, maxHpB,
-            poisonA, poisonB,
+            poisonA, poisonB, poisonDmg: 0,
             attacker: attSide, dmgSide: defSide, dmgVal: nonKoDmgLabel,
             sfx: actSfx, highlight: true, isDoubleStrike: isFollowUp
           });
+          if (wasDefPoisoned && pushPoisonTickIfNeeded(defSide, false)) break;
 
           // v224: Speed-based Interrupt Double Strike! (Breaks strict A->B->A->B order!)
           if (consecutiveSide === attSide) {
@@ -23741,7 +23883,7 @@
           if (lSide === 'A') hpA = 0; else hpB = 0;
           const wFl = winSide === 'A' ? flA : flB;
           acts.push({
-            badge: `⚡ 第${acts.length + 1}幕：こんしんのきめワザ！！`,
+            badge: `第${acts.length + 1}幕：こんしんのきめワザ！！`,
             text: wFl.finisher,
             speech: wFl.finisher,
             hpA, hpB, maxHpA, maxHpB,
@@ -23757,7 +23899,11 @@
         const sWin = winSide === 'A' ? sa : sb;
         const hasTurfAdv = isFighterFavoredOnStage(stage, winner);
         let reason = '';
-        if (lastFinishWasCrit) {
+        if (lastFinishWasPoisonGuts) {
+          reason = `「HP1 こんじょう耐え」をどくで貫通！${winner.name}のもうどくが見事にトドメを刺した！`;
+        } else if (lastFinishWasPoison) {
+          reason = `じわじわ効いたもうどくが決め手！${winner.name}が相手の体力を削り切って勝利した！`;
+        } else if (lastFinishWasCrit) {
           reason = `白熱の${acts.length}幕対決！${winner.name}のこんしんの一撃がきゅうしょに決まり勝利！`;
         } else if (lastFinishWasType) {
           reason = `タイプの相性有利を活かした${winner.name}が、${acts.length}幕の攻防を制した！`;
@@ -23831,7 +23977,7 @@
         let veilMesh = null, veilMat = null, flashMesh = null, flashMat = null;
         let particles = [], ambientParts = [], projectiles = [], shockwaves = [], customFx = [];
         let texList = [];
-        let glowTex = null, flameTex = null, crescentTex = null, dropletTex = null, slashTex = null, ringTex = null, shadowTex = null;
+        let glowTex = null, flameTex = null, crescentTex = null, dropletTex = null, slashTex = null, ringTex = null, shadowTex = null, poisonBubbleTex = null;
         let beeTex = null, rockTex = null, leafTex = null, logTex = null, nutTex = null, flakeTex = null;
         let skyFlashT = 0, skyNextFlash = 3.2;
         let camShakeT = 0, camShakeAmt = 0;
@@ -23990,6 +24136,30 @@
           hctx.fillStyle = hg;
           hctx.fillRect(0, 0, 128, 128);
           shadowTex = new THREE.CanvasTexture(hc);
+
+          // 7b. v251 Glossy violet-lime toxic bubble (no ctx.roundRect)
+          const pbc = document.createElement('canvas');
+          pbc.width = 96; pbc.height = 96;
+          const pbctx = pbc.getContext('2d');
+          const pbg = pbctx.createRadialGradient(40, 38, 4, 48, 48, 40);
+          pbg.addColorStop(0.0, 'rgba(245,243,255,0.28)');
+          pbg.addColorStop(0.55, 'rgba(168,85,247,0.48)');
+          pbg.addColorStop(0.84, 'rgba(126,34,206,0.88)');
+          pbg.addColorStop(0.95, 'rgba(163,230,53,0.92)');
+          pbg.addColorStop(1.0, 'rgba(126,34,206,0.0)');
+          pbctx.fillStyle = pbg;
+          pbctx.beginPath();
+          pbctx.arc(48, 48, 40, 0, Math.PI * 2);
+          pbctx.fill();
+          pbctx.fillStyle = 'rgba(255,255,255,0.85)';
+          pbctx.beginPath();
+          pbctx.ellipse(34, 33, 9, 5.5, -0.55, 0, Math.PI * 2);
+          pbctx.fill();
+          pbctx.fillStyle = 'rgba(217,249,157,0.75)';
+          pbctx.beginPath();
+          pbctx.arc(62, 62, 4.5, 0, Math.PI * 2);
+          pbctx.fill();
+          poisonBubbleTex = new THREE.CanvasTexture(pbc);
 
           // 8. Painted Bee sprite (translucent wings + fuzzy yellow/black striped body!)
           const bc = document.createElement('canvas');
@@ -24525,7 +24695,7 @@
           return {
             side, raw: fighter, elemStyle: (typeof getElementStyleForFighter === 'function' ? getElementStyleForFighter(fighter ? fighter.id : '', '') : 'claw'),
             baseX, hoverY: info.hoverY || 0, baseTint, group, sprite, spMat, poseHolder, shadow, shadowWide, aura, auraMat, info,
-            x: baseX, y: 0, z: 0, atkPoseT: 0, awakened: false, awakeEmitT: 0,
+            x: baseX, y: 0, z: 0, atkPoseT: 0, awakened: false, awakeEmitT: 0, poisoned: false, poisonEmitT: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
             ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
           };
@@ -25249,6 +25419,9 @@
               f.flashT = Math.max(0, f.flashT - rawDt);
               const blink = Math.floor(f.flashT * 38) % 2 === 0;
               f.spMat.color.setHex(blink ? 0xff7b7b : (f.baseTint || 0xffffff));
+            } else if (f.poisoned && !f.ko) {
+              const pPulse = Math.sin(clockT * 7.2) > 0 ? 0xd8b4fe : 0xe9d5ff;
+              f.spMat.color.setHex(pPulse);
             } else {
               f.spMat.color.setHex(f.baseTint || 0xffffff);
             }
@@ -25360,6 +25533,24 @@
               if (f.awakeEmitT <= 0) {
                 f.awakeEmitT = 0.12;
                 spawnGlowBurst(f.x + (Math.random() - 0.5) * 1.1, 0.35 + f.hoverY, 0.2, { core: ath.core, mid: ath.mid, outer: ath.outer }, 2, 1.6, 0.34, false, -3.4, ath.useFlame ? flameTex : glowTex);
+              }
+            }
+            if (f.poisoned && !f.ko) {
+              f.poisonEmitT -= rawDt;
+              if (f.poisonEmitT <= 0) {
+                f.poisonEmitT = 0.17;
+                spawnGlowBurst(
+                  f.x + (Math.random() - 0.5) * 1.25,
+                  0.65 + f.hoverY + Math.random() * 1.1,
+                  0.32,
+                  { core: 0xe9d5ff, mid: 0xc084fc, outer: 0xa3e635 },
+                  2,
+                  1.15,
+                  0.34,
+                  false,
+                  -2.4,
+                  poisonBubbleTex || glowTex
+                );
               }
             }
           });
@@ -25564,6 +25755,63 @@
             f.auraMat.opacity = 0.85;
             spawnShockwave(f.x, 1.45 + f.hoverY, 0.45, ath.mid, 0.5, 3.4, 0.42);
             spawnGlowBurst(f.x, 1.35 + f.hoverY, 0.35, { core: ath.core, mid: ath.mid, outer: ath.outer }, 22, 4.4, 0.38, false, -2.8, ath.useFlame ? flameTex : glowTex);
+          }
+        }
+
+        function playPoisonBubbleSfx() {
+          if (typeof appState !== 'undefined' && appState.sfxEnabled === false) return;
+          try {
+            const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            [0, 0.08, 0.17].forEach((off, idx) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              const f0 = 260 + idx * 95;
+              osc.frequency.setValueAtTime(f0, now + off);
+              osc.frequency.exponentialRampToValueAtTime(f0 * 1.95, now + off + 0.09);
+              g.gain.setValueAtTime(0.001, now + off);
+              g.gain.linearRampToValueAtTime(0.08, now + off + 0.015);
+              g.gain.exponentialRampToValueAtTime(0.001, now + off + 0.11);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(now + off); osc.stop(now + off + 0.12);
+            });
+          } catch (e) {}
+        }
+
+        function poisonTick(side) {
+          if (!running) return;
+          const f = (side === 'A') ? fighterA : fighterB;
+          if (!f || f.ko) return;
+          f.flashT = Math.max(f.flashT, 0.24);
+          camShakeT = Math.max(camShakeT, 0.16);
+          camShakeAmt = Math.max(camShakeAmt, 0.08);
+          spawnShockwave(f.x, 1.35 + f.hoverY, 0.42, 0xc084fc, 0.35, 2.6, 0.36);
+          spawnGlowBurst(
+            f.x,
+            1.25 + f.hoverY,
+            0.40,
+            { core: 0xf3e8ff, mid: 0xa855f7, outer: 0xa3e635 },
+            14,
+            3.1,
+            0.42,
+            false,
+            -2.9,
+            poisonBubbleTex || glowTex
+          );
+          playPoisonBubbleSfx();
+        }
+
+        function setPoisoned(side, on) {
+          const f = (side === 'A') ? fighterA : fighterB;
+          if (!f) return;
+          const wasOn = !!f.poisoned;
+          f.poisoned = !!on;
+          if (!wasOn && f.poisoned && !f.ko) {
+            f.poisonEmitT = 0.05;
+            spawnShockwave(f.x, 1.4 + f.hoverY, 0.45, 0xa855f7, 0.45, 3.2, 0.44);
+            poisonTick(side);
           }
         }
 
@@ -25794,7 +26042,7 @@
           }
         }
 
-        return { start, stop, isRunning, shield, windup, attack, hit, clash, happening, setAwakened, resize, resetCam };
+        return { start, stop, isRunning, shield, windup, attack, hit, clash, happening, setAwakened, setPoisoned, poisonTick, resize, resetCam };
       })();
 
       function playCurrentMatchWithPrediction(predictedSide) {
@@ -25977,9 +26225,9 @@
             return;
           }
           const st = sim.acts[sIdx++];
-          if ($('arena-turn-num')) $('arena-turn-num').textContent = `ACT ${sIdx}`;
+          if ($('arena-turn-num')) $('arena-turn-num').textContent = st.isPoisonTick ? 'どく追撃' : `ACT ${sIdx}`;
           if ($('arena-clash-stage')) $('arena-clash-stage').classList.add('cam-battle-live');
-          const activeEpFighter = st.attacker === 'B' ? fb : fa;
+          const activeEpFighter = st.isPoisonTick ? (st.dmgSide === 'A' ? fb : fa) : (st.attacker === 'B' ? fb : fa);
           if ($('arena-fiery-title')) {
             const baseEp = FIGHTER_EPITHETS[activeEpFighter.id] || activeEpFighter.name;
             $('arena-fiery-title').textContent = activeEpFighter.rivalOwner ? `${activeEpFighter.rivalOwner}・${activeEpFighter.name}` : baseEp;
@@ -26083,8 +26331,8 @@
                 }, 1360);
               }
             }
-            if ($('arena-crit-a')) $('arena-crit-a').classList.add('hidden');
-            if ($('arena-crit-b')) $('arena-crit-b').classList.add('hidden');
+            if ($('arena-crit-a')) { $('arena-crit-a').classList.add('hidden'); $('arena-crit-a').classList.remove('is-poison-tag'); }
+            if ($('arena-crit-b')) { $('arena-crit-b').classList.add('hidden'); $('arena-crit-b').classList.remove('is-poison-tag'); }
             if (st.dmgSide === 'BOTH') {
               cardA.classList.add('anim-knockback-l');
               cardB.classList.add('anim-knockback-r');
@@ -26098,8 +26346,12 @@
             } else if (st.dmgSide === 'A') {
               cardA.classList.add(st.hpA <= 0 ? 'anim-ko-l' : 'anim-knockback-l');
               $('arena-dmg-a').classList.remove('hidden');
-              if ($('arena-crit-a') && (st.isGuts || _relCrit || _relCounter || st.isCounter)) {
-                $('arena-crit-a').textContent = st.isGuts ? 'GUTS!! HP1' : (st.isCounter || _relCounter ? 'COUNTER!!' : 'CRITICAL!!');
+              const _baseTagA = st.isGuts ? 'GUTS!! HP1' : ((st.isCounter || _relCounter) ? 'COUNTER!!' : (_relCrit ? 'CRITICAL!!' : ''));
+              const _hasPoisonA = !!(st.isPoisonTick || st.poisonDmg > 0);
+              if ($('arena-crit-a') && (_baseTagA || _hasPoisonA)) {
+                const _pLabelA = st.isPoisonGutsKo ? 'こんじょう貫通！どくトドメ' : (st.isPoisonTick ? (isKoStep ? 'どくトドメ！！' : 'どくダメージ！') : `どく +${st.poisonDmg}`);
+                $('arena-crit-a').textContent = _baseTagA && _hasPoisonA ? `${_baseTagA} / ${_pLabelA}` : (_baseTagA || _pLabelA);
+                $('arena-crit-a').classList.toggle('is-poison-tag', !_baseTagA && _hasPoisonA);
                 $('arena-crit-a').classList.remove('hidden');
               }
               const tA = $('arena-dmg-text-a');
@@ -26112,8 +26364,12 @@
             } else if (st.dmgSide === 'B') {
               cardB.classList.add(st.hpB <= 0 ? 'anim-ko-r' : 'anim-knockback-r');
               $('arena-dmg-b').classList.remove('hidden');
-              if ($('arena-crit-b') && (st.isGuts || _relCrit || _relCounter || st.isCounter)) {
-                $('arena-crit-b').textContent = st.isGuts ? 'GUTS!! HP1' : (st.isCounter || _relCounter ? 'COUNTER!!' : 'CRITICAL!!');
+              const _baseTagB = st.isGuts ? 'GUTS!! HP1' : ((st.isCounter || _relCounter) ? 'COUNTER!!' : (_relCrit ? 'CRITICAL!!' : ''));
+              const _hasPoisonB = !!(st.isPoisonTick || st.poisonDmg > 0);
+              if ($('arena-crit-b') && (_baseTagB || _hasPoisonB)) {
+                const _pLabelB = st.isPoisonGutsKo ? 'こんじょう貫通！どくトドメ' : (st.isPoisonTick ? (isKoStep ? 'どくトドメ！！' : 'どくダメージ！') : `どく +${st.poisonDmg}`);
+                $('arena-crit-b').textContent = _baseTagB && _hasPoisonB ? `${_baseTagB} / ${_pLabelB}` : (_baseTagB || _pLabelB);
+                $('arena-crit-b').classList.toggle('is-poison-tag', !_baseTagB && _hasPoisonB);
                 $('arena-crit-b').classList.remove('hidden');
               }
               const tB = $('arena-dmg-text-b');
@@ -26176,11 +26432,20 @@
                 Arena3D.clash(stA, stB);
               } else if (st.sfx === 'happening' && (st.dmgSide === 'A' || st.dmgSide === 'B') && typeof Arena3D.happening === 'function') {
                 Arena3D.happening(st.hapKind || 'rock', st.dmgSide);
+              } else if (st.isPoisonTick && (st.dmgSide === 'A' || st.dmgSide === 'B')) {
+                if (isKoStep) Arena3D.hit(st.dmgSide, 'poison', true, true);
               } else if (st.dmgSide === 'A' || st.dmgSide === 'B') {
                 Arena3D.hit(st.dmgSide, elemStyle, isSpec || !!st.isGuts, isKoStep);
               }
               if (st.hpA > 0 && st.hpA <= st.maxHpA * 0.30) Arena3D.setAwakened('A', true);
               if (st.hpB > 0 && st.hpB <= st.maxHpB * 0.30) Arena3D.setAwakened('B', true);
+              if (typeof Arena3D.setPoisoned === 'function') {
+                Arena3D.setPoisoned('A', !!st.poisonA);
+                Arena3D.setPoisoned('B', !!st.poisonB);
+              }
+              if ((st.isPoisonTick || st.poisonDmg > 0) && (st.dmgSide === 'A' || st.dmgSide === 'B') && typeof Arena3D.poisonTick === 'function') {
+                Arena3D.poisonTick(st.dmgSide);
+              }
             }
             if (isSpec || isKoStep) {
               scheduleTournTimer(() => {
@@ -26223,8 +26488,8 @@
             }, 420);
             $('arena-hptext-a').textContent = `${st.hpA}/${st.maxHpA}`;
             $('arena-hptext-b').textContent = `${st.hpB}/${st.maxHpB}`;
-            $('arena-status-a').textContent = st.poisonA ? '☠️ どく' : '';
-            $('arena-status-b').textContent = st.poisonB ? '☠️ どく' : '';
+            $('arena-status-a').innerHTML = st.poisonA ? '<span class="poison-status-pill">どく状態</span>' : '';
+            $('arena-status-b').innerHTML = st.poisonB ? '<span class="poison-status-pill">どく状態</span>' : '';
             // v169: Cap normal-act SP charge at 88% so ⚡MAX! only lights up when a special/KO actually fires
             if (isSpec || isKoStep) {
               if (st.attacker === 'A') spGaugeA = 0;
@@ -26413,7 +26678,7 @@
           let advanced = false;
           let koFinishReadyAt = isKoStep ? (Date.now() + (isSpec ? 9200 : 7600)) : 0;
           let specFinishReadyAt = isSpec ? (Date.now() + 3400) : 0;
-          let normalActReadyAt = Date.now() + 2200;
+          let normalActReadyAt = Date.now() + (st.isPoisonTick ? 1350 : 2200);
           const goNext = (isManualSkip = false) => {
             if (advanced || !tournState) return;
             const minHoldAt = Math.max(koFinishReadyAt, specFinishReadyAt, normalActReadyAt);
@@ -26479,7 +26744,7 @@
           if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
           runAct();
         };
-        if ($('arena-log-badge')) $('arena-log-badge').textContent = '🔥 バトル開始！';
+        if ($('arena-log-badge')) $('arena-log-badge').textContent = 'バトル開始！';
         if ($('arena-log-text')) $('arena-log-text').textContent = `${cleanName(fa.name)} と ${cleanName(fb.name)} が にらみ合う！`;
         tournState.skipCurrentAct = () => {
           stopTournamentTimers();
