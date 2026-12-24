@@ -636,12 +636,10 @@
       font-weight: 900;
       line-height: 0.95;
       letter-spacing: 0.05em;
-      background: linear-gradient(180deg, #ffffff 0%, #fef9c3 28%, #facc15 56%, #f97316 84%, #b45309 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 2.5px #1c0a00;
-      filter: drop-shadow(0 5px 0 #451a03) drop-shadow(0 0 18px rgba(250,204,21,0.85)) drop-shadow(0 12px 24px rgba(0,0,0,0.95));
+      color: #fef08a;
+      -webkit-text-stroke: 6px #271002;
+      paint-order: stroke fill;
+      text-shadow: 0 5px 0 #451a03, 0 0 22px rgba(250,204,21,0.95), 0 12px 24px rgba(0,0,0,0.95);
       transform: skewX(-12deg) rotate(-3deg);
       padding: 0 12px;
     }
@@ -656,12 +654,10 @@
       font-weight: 900;
       line-height: 0.9;
       letter-spacing: 0.06em;
-      background: linear-gradient(180deg, #ffffff 0%, #fef08a 26%, #fb923c 54%, #ef4444 82%, #7f1d1d 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-stroke: 3px #1a0303;
-      filter: drop-shadow(0 7px 0 #3b0505) drop-shadow(0 0 26px rgba(244,63,94,0.95)) drop-shadow(0 16px 32px rgba(0,0,0,0.98));
+      color: #fde047;
+      -webkit-text-stroke: 7px #2a0404;
+      paint-order: stroke fill;
+      text-shadow: 0 7px 0 #450a0a, 0 0 28px rgba(244,63,94,0.95), 0 16px 32px rgba(0,0,0,0.98);
       transform: skewX(-14deg) rotate(-4deg);
       padding: 0 16px;
     }
@@ -909,6 +905,132 @@
       font-weight: 900;
       letter-spacing: 0.1em;
       transform: skewX(-10deg);
+    }
+    /* v257: True Glowing Gold Tournament Bracket Tree + Sharp Esports HUD */
+    .tourn-tab-esports {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(2,6,23,0.75);
+      border: 1px solid rgba(251,191,36,0.25);
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .tourn-tab-esports .tourn-tab-btn {
+      position: relative;
+      border-radius: 6px;
+      padding: 7px 8px;
+      background: rgba(15,23,42,0.85);
+      color: #94a3b8;
+      border: 1px solid rgba(71,85,105,0.45);
+      transition: all 0.16s ease;
+    }
+    .tourn-tab-esports .tourn-tab-btn.active {
+      background: linear-gradient(135deg, rgba(250,204,21,0.22) 0%, rgba(180,83,9,0.36) 100%);
+      color: #fef08a;
+      border-color: #fbbf24;
+      box-shadow: inset 0 -2px 0 #fde047, 0 0 12px rgba(251,191,36,0.25);
+    }
+    .tourn-cta-esports {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #b91c1c 0%, #ea580c 48%, #f59e0b 100%);
+      border: 1.5px solid #fef08a;
+      box-shadow: 0 0 22px rgba(249,115,22,0.55), inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 0 #7c2d12;
+      border-radius: 10px;
+    }
+    .tourn-cta-esports::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,0.22) 50%, transparent 65%);
+      pointer-events: none;
+    }
+    .tourn-tree-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 45%, rgba(180,83,9,0.2) 0%, rgba(15,23,42,0.92) 58%, rgba(2,6,23,0.98) 100%);
+      border: 1px solid rgba(251,191,36,0.32);
+      box-shadow: inset 0 0 24px rgba(0,0,0,0.65);
+      padding: 8px 6px;
+      overflow: hidden;
+    }
+    .tourn-tree-grid {
+      position: relative;
+      width: 100%;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr);
+      align-items: center;
+      z-index: 2;
+    }
+    .tourn-tree-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+    @keyframes tree-line-pulse {
+      0%, 100% { opacity: 0.7; stroke-width: 2.8; }
+      50% { opacity: 1; stroke-width: 3.8; }
+    }
+    .tree-line-next {
+      animation: tree-line-pulse 1.2s ease-in-out infinite;
+    }
+    .tourn-tree-node {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 5px;
+      border-radius: 9px;
+      background: linear-gradient(180deg, rgba(30,41,59,0.92), rgba(15,23,42,0.96));
+      border: 1.5px solid rgba(100,116,139,0.5);
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+      min-width: 0;
+      width: 100%;
+    }
+    .tourn-tree-node:active { transform: scale(0.96); }
+    .tourn-tree-node.is-right {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+    .tourn-tree-node.is-next {
+      background: linear-gradient(135deg, rgba(180,83,9,0.52), rgba(15,23,42,0.95));
+      border-color: #fbbf24;
+      box-shadow: 0 0 14px rgba(251,191,36,0.5), inset 0 0 8px rgba(254,240,138,0.2);
+    }
+    .tourn-tree-node.is-won {
+      border-color: rgba(251,191,36,0.75);
+      box-shadow: 0 0 8px rgba(251,191,36,0.25);
+    }
+    .tourn-tree-node.is-seed {
+      background: linear-gradient(135deg, rgba(13,148,136,0.34), rgba(15,23,42,0.95));
+      border-color: rgba(45,212,191,0.75);
+    }
+    .tourn-tree-node.is-lost {
+      opacity: 0.42;
+      border-color: rgba(71,85,105,0.45);
+    }
+    .tourn-tree-node.is-lost img {
+      filter: grayscale(1) brightness(0.65);
+    }
+    .tourn-tree-apex {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 6px 4px;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 30%, rgba(250,204,21,0.34), rgba(15,23,42,0.94));
+      border: 1.5px solid rgba(251,191,36,0.85);
+      box-shadow: 0 0 18px rgba(251,191,36,0.38);
+      width: 68px;
+      margin: 0 auto;
     }
     .arena-dmg-comic {
       font-size: 2.5rem;
@@ -6477,56 +6599,72 @@
 
         <!-- PHASE 1: BRACKET OVERVIEW (v256 Arcade Fight-Card Arena) -->
         <div id="tourn-phase-bracket" class="relative z-10 flex-1 min-h-0 flex flex-col space-y-2">
-          <!-- 2-Tab Metallic Switcher -->
-          <div class="tourn-tab-bar grid grid-cols-2 gap-1 p-1 rounded-xl shrink-0">
-            <button id="btn-tourn-btab-match" type="button" class="tourn-tab-btn active py-1.5 px-2 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 whitespace-nowrap tracking-wide">
-              <span>つぎの試合</span>
+          <!-- 2-Tab Sharp Esports Switcher -->
+          <div class="tourn-tab-esports shrink-0">
+            <button id="btn-tourn-btab-match" type="button" class="tourn-tab-btn active text-[11px] font-black flex items-center justify-center gap-1.5 whitespace-nowrap tracking-wider">
+              <span>トーナメント表</span>
             </button>
-            <button id="btn-tourn-btab-members" type="button" class="tourn-tab-btn py-1.5 px-2 rounded-lg text-[11px] font-black flex items-center justify-center gap-1.5 whitespace-nowrap tracking-wide">
+            <button id="btn-tourn-btab-members" type="button" class="tourn-tab-btn text-[11px] font-black flex items-center justify-center gap-1.5 whitespace-nowrap tracking-wider">
               <span>メンバー</span>
-              <span id="tourn-survivor-count" class="px-1.5 py-0.5 rounded bg-slate-950/80 border border-sky-400/50 text-sky-200 text-[9px] font-black leading-none tabular-nums">8/8</span>
+              <span id="tourn-survivor-count" class="px-1.5 py-0.5 rounded bg-slate-950/85 border border-sky-400/50 text-sky-200 text-[9px] font-black leading-none tabular-nums">8/8</span>
             </button>
           </div>
 
-          <!-- TAB PANEL 1: Big VS Poster + Fight-Card Bracket List -->
-          <div id="tourn-bpanel-match" class="flex-1 min-h-0 flex flex-col space-y-2.5">
-            <!-- Heroic Large VS Match Poster (Tap left/right fighter to view stats!) -->
+          <!-- TAB PANEL 1: Big VS Poster + True Glowing Gold Bracket Tree -->
+          <div id="tourn-bpanel-match" class="flex-1 min-h-0 flex flex-col space-y-2">
+            <!-- Heroic Large VS Match Poster (176px full impact + true SVG glowing gold VS!) -->
             <div class="tourn-vs-poster-v2 overflow-hidden shrink-0">
-              <div class="relative h-[168px] flex items-stretch overflow-hidden">
+              <div class="relative h-[176px] flex items-stretch overflow-hidden">
                 <button id="btn-tourn-vs-a" type="button" class="relative w-1/2 h-full overflow-hidden text-left focus:outline-none active:brightness-110 transition">
                   <img id="tourn-vs-img-a" src="" alt="" class="w-full h-full object-cover object-center" />
-                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-950/25 via-transparent to-slate-950/80"></div>
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-950/20 via-transparent to-slate-950/80"></div>
                   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-transparent"></div>
                   <div class="pointer-events-none absolute bottom-2 left-2.5 right-4 space-y-0.5">
                     <div class="flex items-center gap-1.5">
                       <span id="tourn-vs-type-a" class="inline-block px-1.5 py-0.5 rounded bg-sky-500 text-white text-[8.5px] font-black shadow">タイプ</span>
-                      <span id="tourn-vs-pwr-a" class="text-[9px] font-black text-amber-300 tabular-nums drop-shadow"></span>
+                      <span id="tourn-vs-pwr-a" class="text-[9.5px] font-black text-amber-300 tabular-nums drop-shadow"></span>
                     </div>
-                    <p id="tourn-vs-name-a" class="text-[12.5px] font-black text-white leading-tight truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.98)]">キャラA</p>
+                    <p id="tourn-vs-name-a" class="text-[13px] font-black text-white leading-tight truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.98)]">キャラA</p>
                   </div>
                 </button>
                 <button id="btn-tourn-vs-b" type="button" class="relative w-1/2 h-full overflow-hidden text-right focus:outline-none active:brightness-110 transition">
                   <img id="tourn-vs-img-b" src="" alt="" class="w-full h-full object-cover object-center" />
-                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-rose-950/25 via-transparent to-slate-950/80"></div>
+                  <div class="pointer-events-none absolute inset-0 bg-gradient-to-l from-rose-950/20 via-transparent to-slate-950/80"></div>
                   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/95 via-slate-950/65 to-transparent"></div>
                   <div class="pointer-events-none absolute bottom-2 left-4 right-2.5 space-y-0.5">
                     <div class="flex items-center justify-end gap-1.5">
-                      <span id="tourn-vs-pwr-b" class="text-[9px] font-black text-amber-300 tabular-nums drop-shadow"></span>
+                      <span id="tourn-vs-pwr-b" class="text-[9.5px] font-black text-amber-300 tabular-nums drop-shadow"></span>
                       <span id="tourn-vs-type-b" class="inline-block px-1.5 py-0.5 rounded bg-rose-500 text-white text-[8.5px] font-black shadow">タイプ</span>
                     </div>
-                    <p id="tourn-vs-name-b" class="text-[12.5px] font-black text-white leading-tight truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.98)]">キャラB</p>
+                    <p id="tourn-vs-name-b" class="text-[13px] font-black text-white leading-tight truncate drop-shadow-[0_2px_4px_rgba(0,0,0,0.98)]">キャラB</p>
                   </div>
                 </button>
                 <div class="tourn-vs-slash"></div>
                 <span id="tourn-round-label" class="tourn-vs-round-plate pointer-events-none absolute top-2 left-1/2 whitespace-nowrap">準々決勝</span>
-                <span class="tourn-vs-emblem-v2 pointer-events-none absolute top-[48%] left-1/2 select-none">VS</span>
+                <svg class="pointer-events-none absolute top-[48%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[92px] h-[64px] select-none overflow-visible" viewBox="0 0 110 76" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="tournVsGoldGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#ffffff"/>
+                      <stop offset="32%" stop-color="#fef08a"/>
+                      <stop offset="68%" stop-color="#f97316"/>
+                      <stop offset="100%" stop-color="#dc2626"/>
+                    </linearGradient>
+                    <filter id="tournVsGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feDropShadow dx="0" dy="4" stdDeviation="3" flood-color="#000000" flood-opacity="0.95"/>
+                      <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#f97316" flood-opacity="0.85"/>
+                    </filter>
+                  </defs>
+                  <g transform="skewX(-12) translate(8, 0)" filter="url(#tournVsGlow)">
+                    <text x="50" y="58" text-anchor="middle" font-family="Impact, Arial Black, sans-serif" font-weight="900" font-size="56" fill="url(#tournVsGoldGrad)" stroke="#1c0a00" stroke-width="8" stroke-linejoin="round" paint-order="stroke">VS</text>
+                  </g>
+                </svg>
                 <span id="tourn-vs-affinity-pill" class="hidden pointer-events-none absolute bottom-10 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded bg-slate-950/90 border border-amber-300/80 text-amber-200 text-[9px] font-black whitespace-nowrap shadow"></span>
                 <p id="tourn-next-matchup-label" class="hidden">つぎの試合</p>
               </div>
             </div>
 
-            <!-- Fight-Card Bracket List -->
-            <div id="tourn-bracket-list" class="flex-1 min-h-0 overflow-y-auto space-y-2 pr-0.5"></div>
+            <!-- True Glowing Gold Tournament Bracket Tree -->
+            <div id="tourn-bracket-list" class="flex-1 min-h-0 overflow-y-auto pr-0.5"></div>
           </div>
 
           <!-- TAB PANEL 2: Portrait Survivor Member Cards -->
@@ -6535,7 +6673,7 @@
             <div id="tourn-survivor-strip" class="flex-1 min-h-0 overflow-y-auto grid grid-cols-3 gap-2 pr-0.5 content-start"></div>
           </div>
 
-          <button id="btn-tourn-start-match" type="button" class="tourn-cta-fire w-full py-3 rounded-xl text-white font-black text-base active:translate-y-[2px] transition flex items-center justify-center gap-2 shrink-0 tracking-wider">
+          <button id="btn-tourn-start-match" type="button" class="tourn-cta-esports w-full py-3 text-white font-black text-base active:translate-y-[2px] transition flex items-center justify-center gap-2 shrink-0 tracking-widest">
             <span>試合スタート！</span>
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
           </button>
@@ -23511,57 +23649,152 @@
         // Render ALL rounds cleanly — collapse BYE seeds into 1 tidy chip row so actual matches & Final are always in view!
         const listEl = $('tourn-bracket-list');
         listEl.innerHTML = '';
-        const rowName = (n) => String(n || '').replace(/（.*）/, '').replace('ジャイアントパンダ', 'パンダ').replace('ファイヤー・ドレイク', 'F・ドレイク');
-        tournState.rounds.forEach((rnd, rIdx) => {
-          const rHeader = document.createElement('div');
-          rHeader.className = 'flex items-center justify-center gap-2 pt-0.5';
-          rHeader.innerHTML = `<span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-amber-400/60"></span><span class="text-[10px] font-black text-amber-300 tracking-[0.18em]">${getRoundTitle(rnd.length)}</span><span class="h-[1px] flex-1 bg-gradient-to-l from-transparent to-amber-400/60"></span>`;
-          listEl.appendChild(rHeader);
+        const rowName = (n) => String(n || '').replace(/（.*）/, '').replace('ジャイアントパンダ', 'パンダ').replace('ファイヤー・ドレイク', 'F・ドレイク').replace('コモドドラゴン', 'コモド').replace('ベンガルトラ', 'トラ');
+        // v257: True Symmetric Glowing Gold Bracket Tree (Left Block -> Center FINAL Crown <- Right Block)
+        const r0 = tournState.rounds[0] || [];
+        const numR0 = r0.length; // 1 (2 fighters), 2 (3-4 fighters), 4 (5-8 fighters)
+        const stageBox = document.createElement('div');
+        stageBox.className = 'tourn-tree-stage';
 
-          const byeMatches = rnd.filter((m) => m.isBye);
-          const realMatches = rnd.map((m, idx) => ({ m, idx })).filter((x) => !x.m.isBye);
-
-          if (byeMatches.length > 0) {
-            const seedRow = document.createElement('div');
-            seedRow.className = 'tourn-seed-row';
-            const chips = byeMatches.map((bm) => `
-              <span class="inline-flex items-center gap-1.5 text-[10.5px] font-black text-teal-100">
-                <img src="${bm.a.img}" alt="" class="w-5 h-5 rounded-md object-cover border border-teal-300/80" />
-                <span>${bm.a.name.replace(/（.*）/, '')}</span>
-              </span>
-            `).join('');
-            seedRow.innerHTML = `
-              <span class="tourn-seed-tag shrink-0">シード突破</span>
-              <div class="flex items-center gap-2 flex-wrap justify-end">${chips}</div>
-            `;
-            listEl.appendChild(seedRow);
+        const makeTreeCard = (fighter, opts = {}) => {
+          const { side = 'left', isNext = false, isWon = false, isLost = false, isSeed = false, sizeCls = 'w-10 h-10' } = opts;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `tourn-tree-node ${side === 'right' ? 'is-right' : ''} ${isNext ? 'is-next' : (isSeed ? 'is-seed' : (isLost ? 'is-lost' : (isWon ? 'is-won' : '')))}`;
+          if (!fighter) {
+            btn.disabled = true;
+            btn.className += ' opacity-35 cursor-default';
+            btn.innerHTML = `<div class="${sizeCls} rounded-lg bg-slate-950/80 border border-dashed border-slate-600 shrink-0 flex items-center justify-center text-[10px] font-black text-slate-500">SEED</div><span class="text-[10px] font-black text-slate-500 truncate">シード</span>`;
+            return btn;
           }
-
-          realMatches.forEach(({ m, idx: mIdx }) => {
-            const isCurrent = (rIdx === nextInfo.roundIdx && mIdx === nextInfo.matchIdx);
-            const row = document.createElement('div');
-            row.className = `tourn-fight-row ${isCurrent ? 'is-next' : (m.winner ? 'is-done' : '')}`;
-            const aLost = m.winner && m.winner.id !== m.a.id;
-            const bLost = m.winner && m.winner.id !== m.b.id;
-            const badgeCls = m.winner ? 'is-done' : (isCurrent ? 'is-next' : 'is-wait');
-            const badgeTxt = m.winner ? 'DONE' : (isCurrent ? 'NEXT' : 'WAIT');
-            row.innerHTML = `
-              <div class="flex items-center gap-1.5 min-w-0 ${aLost ? 'opacity-40 line-through text-slate-400' : (m.winner ? 'text-amber-300' : 'text-white')}">
-                <img src="${m.a.img}" alt="" class="w-7 h-7 rounded-lg object-cover shrink-0 border ${isCurrent ? 'border-sky-400/85' : 'border-slate-600/80'} ${aLost ? 'grayscale' : ''}" />
-                <span class="text-[11px] font-black truncate">${rowName(m.a.name)}</span>
-              </div>
-              <div class="flex flex-col items-center justify-center gap-0.5 shrink-0 px-0.5">
-                <span class="tourn-fight-badge ${badgeCls}">${badgeTxt}</span>
-                <span class="text-[9.5px] font-black ${isCurrent ? 'text-amber-300' : 'text-slate-500'} leading-none tracking-wider">VS</span>
-              </div>
-              <div class="flex items-center justify-end gap-1.5 min-w-0 ${bLost ? 'opacity-40 line-through text-slate-400' : (m.winner ? 'text-amber-300' : 'text-white')}">
-                <span class="text-[11px] font-black truncate text-right">${rowName(m.b.name)}</span>
-                <img src="${m.b.img}" alt="" class="w-7 h-7 rounded-lg object-cover shrink-0 border ${isCurrent ? 'border-rose-400/85' : 'border-slate-600/80'} ${bLost ? 'grayscale' : ''}" />
-              </div>
-            `;
-            listEl.appendChild(row);
+          const subTag = isNext
+            ? '<span class="text-[8px] font-black text-amber-300 tracking-wider leading-none">NEXT</span>'
+            : (isSeed
+              ? '<span class="text-[8px] font-black text-teal-300 tracking-wider leading-none">SEED</span>'
+              : (isLost
+                ? '<span class="text-[8px] font-black text-rose-400 leading-none">K.O.</span>'
+                : (isWon ? '<span class="text-[8px] font-black text-amber-300 leading-none">WIN</span>' : `<span class="text-[8px] font-black text-slate-400 tabular-nums leading-none">PWR ${calcPwr(fighter)}</span>`)));
+          btn.innerHTML = `
+            <img src="${fighter.img}" alt="${fighter.name}" class="${sizeCls} rounded-lg object-cover shrink-0 border ${isNext ? 'border-amber-300' : (isSeed ? 'border-teal-300' : 'border-slate-600/80')}" />
+            <div class="min-w-0 flex-1 flex flex-col ${side === 'right' ? 'items-end' : 'items-start'} gap-0.5">
+              <span class="text-[11px] font-black leading-tight truncate w-full ${isLost ? 'line-through text-slate-400' : 'text-white'}">${rowName(fighter.name)}</span>
+              ${subTag}
+            </div>
+          `;
+          btn.addEventListener('click', () => {
+            playSfx('tap');
+            openTournFighterDetail(fighter);
           });
-        });
+          return btn;
+        };
+
+        // Determine left & right matches and build orthogonal glowing gold SVG lines
+        const isNextFighter = (f) => f && nextInfo && nextInfo.match && ((nextInfo.match.a && nextInfo.match.a.id === f.id) || (nextInfo.match.b && nextInfo.match.b.id === f.id));
+        const r1 = tournState.rounds[1] || [];
+        const r2 = tournState.rounds[2] || [];
+        const finalMatch = numR0 === 1 ? r0[0] : (numR0 === 2 ? r1[0] : r2[0]);
+        const champFighter = finalMatch && finalMatch.winner ? finalMatch.winner : null;
+
+        const gridWrap = document.createElement('div');
+        gridWrap.className = 'tourn-tree-grid';
+        const leftCol = document.createElement('div');
+        leftCol.className = 'flex flex-col justify-between gap-2';
+        const centerCol = document.createElement('div');
+        centerCol.className = 'flex flex-col items-center justify-center relative z-10';
+        const rightCol = document.createElement('div');
+        rightCol.className = 'flex flex-col justify-between gap-2';
+
+        const apex = document.createElement('div');
+        apex.className = 'tourn-tree-apex';
+        apex.innerHTML = champFighter
+          ? `<img src="${champFighter.img}" alt="" class="w-11 h-11 rounded-lg object-cover border border-amber-300" /><span class="text-[8.5px] font-black text-amber-200 tracking-widest">KING</span>`
+          : `<svg class="w-7 h-7 text-amber-300 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]" viewBox="0 0 24 24" fill="currentColor"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg><span class="text-[9px] font-black text-amber-200 tracking-[0.16em]">決勝</span><span class="text-[8px] font-black text-amber-400/90">${roundTitle}</span>`;
+        centerCol.appendChild(apex);
+
+        const svgLines = [];
+        const lineCol = (won, next) => next ? '#fb923c' : (won ? '#fbbf24' : '#475569');
+        const lineCls = (next) => next ? 'tree-line-next' : '';
+        const lineW = (won, next) => next ? '3.2' : (won ? '2.8' : '1.8');
+
+        if (numR0 === 4) {
+          // 5-8 fighters: 2 matches (4 slots) on Left Wing, 2 matches (4 slots) on Right Wing
+          const buildWing = (matches, side, mOffset) => {
+            const col = side === 'left' ? leftCol : rightCol;
+            const slotYs = [13, 37, 63, 87]; // % vertical centers
+            const xEdge = side === 'left' ? 36 : 64;
+            const xMid = side === 'left' ? 42 : 58;
+            const xSf = side === 'left' ? 46 : 54;
+            const xApex = 50;
+
+            matches.forEach((m, localIdx) => {
+              const gIdx = mOffset + localIdx;
+              const pairBox = document.createElement('div');
+              pairBox.className = 'flex flex-col gap-1';
+              const isCurM = (nextInfo.roundIdx === 0 && nextInfo.matchIdx === gIdx);
+              const aWon = Boolean(m.winner && m.winner.id === m.a.id);
+              const bWon = Boolean(m.winner && m.b && m.winner.id === m.b.id);
+              const aLost = Boolean(m.winner && !aWon);
+              const bLost = Boolean(m.winner && m.b && !bWon);
+
+              pairBox.appendChild(makeTreeCard(m.a, { side, isNext: isCurM || isNextFighter(m.a), isWon: aWon, isLost: aLost, isSeed: m.isBye, sizeCls: 'w-9 h-9' }));
+              pairBox.appendChild(makeTreeCard(m.b, { side, isNext: isCurM || isNextFighter(m.b), isWon: bWon, isLost: bLost, sizeCls: 'w-9 h-9' }));
+              col.appendChild(pairBox);
+
+              const yA = slotYs[localIdx * 2];
+              const yB = slotYs[localIdx * 2 + 1];
+              const yJoin = (yA + yB) / 2;
+              svgLines.push(`<path d="M ${xEdge} ${yA} H ${xMid} V ${yJoin}" fill="none" stroke="${lineCol(aWon, isCurM)}" stroke-width="${lineW(aWon, isCurM)}" class="${lineCls(isCurM)}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+              svgLines.push(`<path d="M ${xEdge} ${yB} H ${xMid} V ${yJoin}" fill="none" stroke="${lineCol(bWon, isCurM)}" stroke-width="${lineW(bWon, isCurM)}" class="${lineCls(isCurM)}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+
+              // SF line from yJoin to center apex
+              const sfMatch = r1[side === 'left' ? 0 : 1];
+              const isCurSf = (nextInfo.roundIdx === 1 && nextInfo.matchIdx === (side === 'left' ? 0 : 1));
+              const sfAdv = Boolean(sfMatch && sfMatch.winner && m.winner && sfMatch.winner.id === m.winner.id);
+              const sfActive = isCurSf || (Boolean(m.winner) && !sfMatch);
+              svgLines.push(`<path d="M ${xMid} ${yJoin} H ${xSf} V 50 H ${xApex}" fill="none" stroke="${lineCol(sfAdv || Boolean(m.winner), isCurSf)}" stroke-width="${lineW(sfAdv || Boolean(m.winner), isCurSf)}" class="${lineCls(isCurSf)}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+            });
+          };
+          buildWing([r0[0], r0[1]], 'left', 0);
+          buildWing([r0[2], r0[3]], 'right', 2);
+        } else if (numR0 === 2) {
+          // 3-4 fighters: 1 match (2 BIG slots) on Left Wing, 1 match (2 BIG slots) on Right Wing
+          const buildHalf = (m, side, gIdx) => {
+            const col = side === 'left' ? leftCol : rightCol;
+            const isCurM = (nextInfo.roundIdx === 0 && nextInfo.matchIdx === gIdx);
+            const aWon = Boolean(m.winner && m.winner.id === m.a.id);
+            const bWon = Boolean(m.winner && m.b && m.winner.id === m.b.id);
+            col.appendChild(makeTreeCard(m.a, { side, isNext: isCurM || isNextFighter(m.a), isWon: aWon, isLost: Boolean(m.winner && !aWon), isSeed: m.isBye, sizeCls: 'w-12 h-12' }));
+            col.appendChild(makeTreeCard(m.b, { side, isNext: isCurM || isNextFighter(m.b), isWon: bWon, isLost: Boolean(m.winner && m.b && !bWon), sizeCls: 'w-12 h-12' }));
+            const xEdge = side === 'left' ? 36 : 64;
+            const xMid = side === 'left' ? 44 : 56;
+            svgLines.push(`<path d="M ${xEdge} 25 H ${xMid} V 50" fill="none" stroke="${lineCol(aWon, isCurM)}" stroke-width="${lineW(aWon, isCurM)}" class="${lineCls(isCurM)}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+            svgLines.push(`<path d="M ${xEdge} 75 H ${xMid} V 50" fill="none" stroke="${lineCol(bWon, isCurM)}" stroke-width="${lineW(bWon, isCurM)}" class="${lineCls(isCurM)}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+            const isCurFin = (nextInfo.roundIdx === 1 && nextInfo.matchIdx === 0);
+            svgLines.push(`<path d="M ${xMid} 50 H 50" fill="none" stroke="${lineCol(Boolean(m.winner), isCurFin)}" stroke-width="${lineW(Boolean(m.winner), isCurFin)}" class="${lineCls(isCurFin)}" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+          };
+          buildHalf(r0[0], 'left', 0);
+          buildHalf(r0[1], 'right', 1);
+        } else if (numR0 === 1) {
+          // 2 fighters: Direct Final!
+          const m = r0[0];
+          const isCurM = (nextInfo.roundIdx === 0 && nextInfo.matchIdx === 0);
+          leftCol.appendChild(makeTreeCard(m.a, { side: 'left', isNext: isCurM, sizeCls: 'w-14 h-14' }));
+          rightCol.appendChild(makeTreeCard(m.b, { side: 'right', isNext: isCurM, sizeCls: 'w-14 h-14' }));
+          svgLines.push(`<path d="M 36 50 H 64" fill="none" stroke="#fb923c" stroke-width="3.5" class="tree-line-next" vector-effect="non-scaling-stroke" stroke-linecap="round" stroke-linejoin="round"/>`);
+        }
+
+        const svgEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svgEl.setAttribute('viewBox', '0 0 100 100');
+        svgEl.setAttribute('preserveAspectRatio', 'none');
+        svgEl.setAttribute('class', 'tourn-tree-svg');
+        svgEl.innerHTML = svgLines.join('');
+        stageBox.appendChild(svgEl);
+
+        gridWrap.appendChild(leftCol);
+        gridWrap.appendChild(centerCol);
+        gridWrap.appendChild(rightCol);
+        stageBox.appendChild(gridWrap);
+        listEl.appendChild(stageBox);
 
         setTournamentBracketTab('match');
         showTournamentPhase('tourn-phase-bracket');
