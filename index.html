@@ -2765,10 +2765,11 @@
       box-shadow: 0 0 0 2px #fef08a;
     }
     .f25-vol-mv-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 6px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 6px;
     }
     .f25-vol-mv-card {
-      display: flex; align-items: center; gap: 7px; padding: 6px 7px;
+      display: flex; align-items: center; gap: 6px; padding: 6px 6px;
+      min-width: 0; overflow: hidden;
       border-radius: 12px; border: 2px solid #cbd5e1;
       background: rgba(255,255,255,0.88); text-align: left; cursor: pointer;
       transition: transform 0.12s ease, border-color 0.14s ease;
@@ -2781,9 +2782,15 @@
     .f25-vol-mv-card.locked {
       opacity: 0.52; cursor: not-allowed; filter: grayscale(0.65);
     }
-    .f25-vol-mv-card img {
-      width: 44px; height: 44px; object-fit: contain; border-radius: 9px;
-      background: radial-gradient(circle, #f8fafc 30%, #e2e8f0 100%); flex-shrink: 0;
+    .f25-vol-mv-ava {
+      width: 48px; height: 48px; border-radius: 10px; overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #ffffff 30%, #e2e8f0 100%);
+      border: 1.5px solid rgba(5, 150, 105, 0.25);
+      flex-shrink: 0; display: block;
+    }
+    .f25-vol-mv-ava img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transform: scale(2.6); transform-origin: 51% 8%;
     }
     .f25-vol-mv-info { min-width: 0; flex: 1; }
     .f25-vol-mv-top {
@@ -3570,6 +3577,30 @@
     }
     .f25-vol-stepup-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #9a3412; }
     .f25-vol-stepup-btn.hidden { display: none !important; }
+    .f25-vol-res-sp {
+      margin: 6px 0 4px; padding: 7px 8px; border-radius: 12px;
+      background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid #10b981; color: #065f46;
+      text-align: left;
+    }
+    .f25-vol-res-sp.hidden { display: none !important; }
+    .f25-vol-res-sp-hd {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11.5px; font-weight: 900; margin-bottom: 5px;
+    }
+    .f25-vol-res-sp-grid {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px;
+    }
+    .f25-vol-res-sp-btn {
+      padding: 5px 2px; border-radius: 9px; border: 1.8px solid #059669;
+      background: #ffffff; color: #065f46; font-size: 10px; font-weight: 900;
+      line-height: 1.2; cursor: pointer; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 1px;
+      box-shadow: 0 2px 0 #047857;
+    }
+    .f25-vol-res-sp-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 #047857; }
+    .f25-vol-res-sp-btn:disabled { opacity: 0.45; box-shadow: none; cursor: default; }
+    .f25-vol-res-sp-btn em { font-style: normal; font-size: 11px; color: #047857; }
     /* v149: Result Watercolor Art Banner & Special Spike Cut-In */
     .f25-vol-res-art-wrap {
       width: 100%; aspect-ratio: 16 / 9; max-height: 152px;
@@ -7422,8 +7453,8 @@
                           <em>5点先取・コインかせぎ</em>
                         </button>
                         <button type="button" class="f25-vol-mode-btn mv" data-vol-mode="marvelous">
-                          <span>🏆 マーヴェラス挑戦</span>
-                          <em>7点先取・大阪マーヴェラス4連戦</em>
+                          <span>🏆 マーヴェラス戦</span>
+                          <em>7点さきどり・大阪マーヴェラス4連戦</em>
                         </button>
                       </div>
                       <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
@@ -7457,7 +7488,7 @@
                         </div>
                       </div>
                       <div id="f25-vol-mv-box" class="hidden">
-                        <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦（7点先取・全範囲）</div>
+                        <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦（7点さきどり・全はんい）</div>
                         <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
                       </div>
                       <div class="f25-vol-sec-lbl">🎨 ボールスキン（3D）</div>
@@ -7498,6 +7529,7 @@
                         <span style="color:#e11d48;"><span id="f25-vol-res-cpu">2</span> CPU</span>
                       </div>
                       <div id="f25-vol-res-reward" class="f25-vol-res-reward"></div>
+                      <div id="f25-vol-res-sp" class="f25-vol-res-sp hidden"></div>
                       <button id="f25-vol-res-stepup" type="button" class="f25-vol-stepup-btn hidden"></button>
                       <div id="f25-vol-res-stats" class="f25-vol-res-stats"></div>
                       <div class="f25-vol-actions">
@@ -47717,16 +47749,16 @@
         tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 5, def: 2, srv: 4, blk: 2, tec: 2 }, trait: '◎稲妻球＆ブロック粉砕 ／ 育てて強化！', specialName: '⚡ トラ・サンダースマッシュ!!' }
       };
       const VOLLEY_MARVELOUS_PLAYERS = {
-        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🏐', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 1.92, h: 2.58, stats: { atk: 5, def: 6, srv: 4, blk: 4, tec: 4 } },
-        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 1.92, h: 2.60, stats: { atk: 4, def: 5, srv: 5, blk: 5, tec: 7 } },
-        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 1.96, h: 2.66, stats: { atk: 6, def: 4, srv: 5, blk: 7, tec: 5 } },
-        mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 1.98, h: 2.72, stats: { atk: 7, def: 4, srv: 6, blk: 6, tec: 5 } }
+        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🏐', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 2.56, h: 2.56, stats: { atk: 5, def: 6, srv: 4, blk: 4, tec: 4 } },
+        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 2.58, h: 2.58, stats: { atk: 4, def: 5, srv: 5, blk: 5, tec: 7 } },
+        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 6, def: 4, srv: 5, blk: 7, tec: 5 } },
+        mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 7, def: 4, srv: 6, blk: 6, tec: 5 } }
       };
       const VOLLEY_MARVELOUS_STAGES = [
-        { stage: 1, label: 'STAGE 1', badge: '入門',      bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 3, winCoins: 120, firstCoins: 180 },
-        { stage: 2, label: 'STAGE 2', badge: '壁①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 3, winCoins: 180, firstCoins: 260 },
-        { stage: 3, label: 'STAGE 3', badge: '壁②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 4, winCoins: 240, firstCoins: 350 },
-        { stage: 4, label: 'STAGE 4', badge: '第1弾ボス', bossId: 'mv_furukawa', partnerId: 'mv_naruse',   timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 5, winCoins: 350, firstCoins: 500 }
+        { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 3, winCoins: 120, firstCoins: 180 },
+        { stage: 2, label: 'STAGE 2', badge: 'カベ①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 3, winCoins: 180, firstCoins: 260 },
+        { stage: 3, label: 'STAGE 3', badge: 'カベ②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 4, winCoins: 240, firstCoins: 350 },
+        { stage: 4, label: 'STAGE 4', badge: 'さいしゅうボス', bossId: 'mv_furukawa', partnerId: 'mv_naruse', timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 5, winCoins: 350, firstCoins: 500 }
       ];
       function getVolleyWinPts() {
         return (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mode === 'marvelous') ? 7 : VOLLEY_WIN_PTS;
@@ -47745,7 +47777,7 @@
         return VOLLEY_DIFFS[did] || VOLLEY_DIFFS.normal;
       }
       function getVolleyExpForNextLv(lv) {
-        return 60 + Math.max(0, (lv || 1) - 1) * 25;
+        return 120 + Math.max(0, (lv || 1) - 1) * 60;
       }
       function ensureVolleyBuddyProg(bid) {
         const key = VOLLEY_BUDDIES[bid] ? bid : 'panda';
@@ -47817,6 +47849,43 @@
         if (typeof playVolleySfx === 'function') playVolleySfx('toss');
         renderVolleyPartnerStats(bid);
         renderVolleyPartnerBadges();
+        renderVolleyResultSpBox(bid);
+      }
+      function renderVolleyResultSpBox(bid) {
+        const box = document.getElementById('f25-vol-res-sp');
+        if (!box) return;
+        const id = bid || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda');
+        const b = VOLLEY_BUDDIES[id] || VOLLEY_BUDDIES.panda;
+        const prog = ensureVolleyBuddyProg(b.id);
+        const sp = prog.sp || 0;
+        if (sp <= 0) {
+          box.classList.add('hidden');
+          box.innerHTML = '';
+          return;
+        }
+        const s = getVolleyBuddyStats(b.id, true);
+        const items = [
+          { key: 'atk', lbl: 'こうげき', val: s.atk },
+          { key: 'def', lbl: 'しゅび',   val: s.def },
+          { key: 'srv', lbl: 'サーブ',   val: s.srv },
+          { key: 'blk', lbl: 'ブロック', val: s.blk },
+          { key: 'tec', lbl: 'テク',     val: s.tec }
+        ];
+        box.innerHTML =
+          `<div class="f25-vol-res-sp-hd"><span>⚡ ${b.emoji} ${b.name} パワーアップ！</span><span>のこりSP ${sp}</span></div>` +
+          `<div class="f25-vol-res-sp-grid">` +
+          items.map((it) => {
+            const maxed = it.val >= VOLLEY_STAT_MAX;
+            return `<button type="button" class="f25-vol-res-sp-btn" data-vol-res-sp="${it.key}"${maxed ? ' disabled' : ''}>` +
+              `<span>${it.lbl}</span><em>${maxed ? 'MAX' : `${it.val}→${it.val + 1}`}</em></button>`;
+          }).join('') +
+          `</div>`;
+        box.classList.remove('hidden');
+        box.querySelectorAll('[data-vol-res-sp]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            spendVolleyBuddySp(b.id, btn.getAttribute('data-vol-res-sp'));
+          });
+        });
       }
       function renderVolleyPartnerBadges() {
         const root = document.getElementById('f25-volley-setup');
@@ -47853,10 +47922,10 @@
             ? '<span class="f25-vol-mv-clr">CLEAR</span>'
             : (isLocked ? '<span>🔒</span>' : '');
           const subLine = isLocked
-            ? '前の選手を倒すと開放'
-            : `相方：${mateName} ／ ${st.timeSec.toFixed(1)}秒`;
+            ? '前のせんしゅに勝つと かいほう'
+            : `ペア：${mateName} ／ ${st.timeSec.toFixed(1)}秒`;
           return `<button type="button" class="f25-vol-mv-card${isActive ? ' active' : ''}${isLocked ? ' locked' : ''}" data-vol-mv-stage="${idx}"${isLocked ? ' disabled' : ''}>` +
-            `<img src="${ART[boss.artKey] || ''}" alt="${boss.name}">` +
+            `<span class="f25-vol-mv-ava"><img src="${ART[boss.artKey] || ''}" alt="${boss.name}"></span>` +
             `<div class="f25-vol-mv-info">` +
               `<div class="f25-vol-mv-top"><span>${st.label}・${st.badge}</span>${statusHtml}</div>` +
               `<div class="f25-vol-mv-name">#${boss.num} ${boss.name}（${boss.pos}）</div>` +
@@ -49079,6 +49148,13 @@
           orbBg: 'radial-gradient(circle at 35% 30%, #38bdf8, #6366f1 45%, #312e81 75%, #0f172a)',
           trailHex: [0xa855f7, 0x38bdf8], outlineHex: 0x1e1b4b, emissiveHex: 0x312e81,
           isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 200
+        },
+        {
+          id: 'marvelous_green', name: 'マーヴェラス緑金', unlockTip: '大阪マーヴェラス4連戦を ぜんクリアで かいほう！',
+          condText: (fs) => `🔒MV ${Math.min(4, fs.volleyMvCleared || 0)}/4`,
+          orbBg: 'conic-gradient(#047857 0deg 115deg, #10b981 115deg 220deg, #facc15 220deg 290deg, #111827 290deg 360deg)',
+          trailHex: [0x10b981, 0xfacc15], outlineHex: 0x064e3b, emissiveHex: 0x064e3b,
+          isUnlocked: (fs) => (fs.volleyMvCleared || 0) >= 4
         }
       ];
       const _volleySkinTexCache = { classic: volleyBallTex };
@@ -49142,6 +49218,13 @@
             g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
           }
           g.strokeStyle = 'rgba(165, 243, 252, 0.72)'; g.lineWidth = 5;
+        } else if (skinId === 'marvelous_green') {
+          g.fillStyle = '#047857'; g.fillRect(0, 0, 512, 256);
+          g.fillStyle = '#10b981'; g.fillRect(172, 0, 168, 128); g.fillRect(0, 128, 172, 128);
+          g.fillStyle = '#111827'; g.fillRect(340, 0, 172, 128); g.fillRect(172, 128, 168, 128);
+          g.fillStyle = '#facc15';
+          g.fillRect(0, 54, 512, 16); g.fillRect(0, 184, 512, 16);
+          g.strokeStyle = 'rgba(254, 240, 138, 0.9)'; g.lineWidth = 6;
         } else {
           return volleyBallTex;
         }
@@ -51806,13 +51889,20 @@
           addVolleyTimer(() => {
             const _cpuSrvStat = (cpu1 && cpu1.buddyId) ? getVolleyBuddyStats(cpu1.buddyId, false).srv : 4;
             const _mvServer = (cpu1 && cpu1.buddyId) ? VOLLEY_MARVELOUS_PLAYERS[cpu1.buddyId] : null;
-            const isCpuFloater = Math.random() < (_cpuSrvStat >= 6 ? 0.24 : 0.42);
-            triggerVolleyJump(cpu1, isCpuFloater ? 'floater' : 'spike', isCpuFloater ? 0.95 : 1.92, isCpuFloater ? -0.42 : -1.15, isCpuFloater ? 0.46 : 0.62);
+            const _isSetterServer = Boolean(cpu1 && cpu1.buddyId === 'mv_akahoshi');
+            const isCpuFloater = _isSetterServer ? true : (Math.random() < (_cpuSrvStat >= 6 ? 0.24 : 0.42));
+            triggerVolleyJump(
+              cpu1,
+              _isSetterServer ? 'serve_float' : (isCpuFloater ? 'floater' : 'spike'),
+              _isSetterServer ? 0.58 : (isCpuFloater ? 0.95 : 1.92),
+              _isSetterServer ? -0.32 : (isCpuFloater ? -0.42 : -1.15),
+              _isSetterServer ? 0.42 : (isCpuFloater ? 0.46 : 0.62)
+            );
             triggerVolleyCamShot({ dur: 1.25, camX: 8.6, camY: 4.8, camZ: 10.6, lookX: -2.8, lookY: 1.7, lookZ: 0.2, trackBall: 0.45 });
             cpu1.tx = 4.6; cpu1.tz = -1.6; // Sprint back onto court after serving!
             playVolleySfx(isCpuFloater ? 'hit' : 'spike');
             if (_mvServer && !isCpuFloater && _cpuSrvStat >= 5) {
-              showVolleyCallout(`🔥 #${_mvServer.num} ${_mvServer.shortName}の強烈サーブ!!`, 'プロ級のジャンプサーブがとんでくる！', 900);
+              showVolleyCallout(`🔥 #${_mvServer.num} ${_mvServer.shortName}のすごいサーブ!!`, 'プロのジャンプサーブが とんでくる！', 900);
             } else if (isCpuFloater) {
               showVolleyCallout('🌊 FLOATER SERVE!', 'あいての変化球サーブ！', 850);
             }
@@ -51839,17 +51929,15 @@
             const _srvGap = _cpuSrvStat - _youDefStat;
             const _proServeAce = (volleyGame.mode === 'marvelous' && _cpuSrvStat >= 5 && _srvGap >= 3 && Math.random() < Math.min(0.24, (_srvGap - 2) * 0.08));
             const _srvDur = Math.max(0.62, (isCpuFloater ? 0.96 : 0.84) - Math.max(0, _cpuSrvStat - 4) * 0.04);
+            const _srvTimeScale = Math.max(0.84, 1.0 - Math.max(0, _cpuSrvStat - 4) * 0.045);
             if (_proServeAce) {
-              launchVolleyBall(tx, 0.36, tz, 3.4, _srvDur, true, () => {
-                spawnVolleyBurst(tx, 0.15, tz, 0xf97316, 18, 0.13);
-                triggerVolleyImpactRing(tx, tz, 0xef4444);
-                playVolleySfx('spike');
-                const sName = _mvServer ? `#${_mvServer.num} ${_mvServer.shortName}` : '相手';
-                awardVolleyPoint('cpu', `⚡ ${sName} サービスエース!!`, 'サーブが速すぎる…！どうぶつの「しゅび」をレベルアップしよう！');
-              }, true, 'power', true);
+              const sName = _mvServer ? `#${_mvServer.num} ${_mvServer.shortName}` : 'あいて';
+              showVolleyCallout(`⚡ ${sName} の はやいサーブ!!`, 'はやく こたえて レシーブしよう！', 950);
+              launchVolleyBall(tx, 2.65, tz, 3.5, Math.max(0.56, _srvDur - 0.08), true, () => {
+                presentVolleyQuestion('receive', '⚡ すごいサーブ！はやくこたえて レシーブしよう！（しゅびを上げると楽になるよ）', Math.max(0.72, _srvTimeScale - 0.12));
+              }, true, 'power');
               return;
             }
-            const _srvTimeScale = Math.max(0.84, 1.0 - Math.max(0, _cpuSrvStat - 4) * 0.045);
             launchVolleyBall(tx, 2.65, tz, isCpuFloater ? 4.3 : 3.9, _srvDur, !isCpuFloater, () => {
               presentVolleyQuestion('receive', isCpuFloater ? '🌊 ゆれるフローター！こたえてレシーブしよう！' : '🏐 ナイスコース！こたえてレシーブしよう！', _srvTimeScale);
             }, true, isCpuFloater ? 'floater' : 'power');
@@ -52062,10 +52150,19 @@
           dur = Math.max(0.32, dur / tacticalOpt.speedMult);
         }
 
-        // Choose defender & setter without clumping
-        const defender = forcedBlocker
-          ? ((forcedBlocker === cpu1) ? cpu2 : cpu1)
-          : ((Math.hypot(cpu1.x - lx, cpu1.z - lz) <= Math.hypot(cpu2.x - lx, cpu2.z - lz)) ? cpu1 : cpu2);
+        // Choose defender & setter without clumping (prefer setter mv_akahoshi on 2nd-touch set!)
+        const _d1 = Math.hypot(cpu1.x - lx, cpu1.z - lz);
+        const _d2 = Math.hypot(cpu2.x - lx, cpu2.z - lz);
+        let defender;
+        if (forcedBlocker) {
+          defender = (forcedBlocker === cpu1) ? cpu2 : cpu1;
+        } else if (cpu1.buddyId === 'mv_akahoshi' && cpu2.buddyId !== 'mv_akahoshi') {
+          defender = (_d1 + 2.4 < _d2) ? cpu1 : cpu2;
+        } else if (cpu2.buddyId === 'mv_akahoshi' && cpu1.buddyId !== 'mv_akahoshi') {
+          defender = (_d2 + 2.4 < _d1) ? cpu2 : cpu1;
+        } else {
+          defender = (_d1 <= _d2) ? cpu1 : cpu2;
+        }
         const setter = (defender === cpu1) ? cpu2 : cpu1;
 
         const isCloseLineShot = !isSpecialShot && (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
@@ -52336,6 +52433,9 @@
           if (defender && defender.buddyId === 'elephant' && (_isServeShot || incomingPower)) {
             spawnVolleyStarBurst(lx, 1.35, lz, [0x34d399, 0xfef08a, 0xffffff], 14, 0.14);
             showVolleyCallout('🐘 ゾウの鉄壁レシーブ!!', _isServeShot ? 'リベロ・ゾウにはサーブが効かない！' : 'さすがの守備力！強打を拾い上げた！', 950);
+          } else if (defender && defender.buddyId === 'mv_tokumoto' && (_isServeShot || incomingPower)) {
+            spawnVolleyStarBurst(lx, 1.35, lz, [0x10b981, 0xfef08a, 0xffffff], 14, 0.14);
+            showVolleyCallout('🛡️ #18 徳元のナイスレシーブ!!', 'ねばりづよく ボールをつないだ！', 950);
           }
           const setX = 2.0;
           const setZ = Math.max(-2.1, Math.min(2.1, -lz * 0.45));
@@ -52353,7 +52453,12 @@
               // Legal 2nd-touch Two-Attack by setter!
               triggerVolleyJump(setter, 'feint', 1.55, -0.45, 0.54);
               playVolleySfx('spike');
-              showVolleyCallout('⚡ TWO ATTACK!!', 'あいての意表をつくツーアタック！', 950);
+              if (setter && setter.buddyId === 'mv_akahoshi') {
+                spawnVolleyStarBurst(setter.x, 2.8, setter.z, [0x10b981, 0xfef08a, 0xffffff], 14, 0.14);
+                showVolleyCallout('✨ #14 赤星のフェイントツー!!', 'すきをついた わざあり攻撃！', 950);
+              } else {
+                showVolleyCallout('⚡ TWO ATTACK!!', 'ふいをついた ツーアタック！', 950);
+              }
               const ax = -1.6 - Math.random() * 2.2;
               const az = (Math.random() - 0.5) * 5.2;
               shiftYouReceiveFormation(ax, az);
@@ -52373,19 +52478,28 @@
                 // 3rd touch: defender jumps & spikes! (v106: CPU Tiger also gets Tiger's signature sparkling spike!)
                 const isCpuTiger = (defender.artKey === 'wc_tiger');
                 const _mvSpiker = (defender && defender.buddyId) ? VOLLEY_MARVELOUS_PLAYERS[defender.buddyId] : null;
+                const _isMvSetterTip = Boolean(defender && defender.buddyId === 'mv_akahoshi');
                 const _cpuAtkStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId, false).atk : 5;
-                const isCpuLowAtk = (_cpuAtkStat <= 3);
-                const _cpuJumpH = _mvSpiker ? Math.min(2.38, 1.80 + _cpuAtkStat * 0.08) : (isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88));
-                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike', _cpuJumpH, isCpuLowAtk ? -0.25 : -0.70, isCpuLowAtk ? 0.52 : 0.62);
+                const isCpuLowAtk = (_cpuAtkStat <= 3) || _isMvSetterTip;
+                const _cpuJumpH = _isMvSetterTip ? 1.55 : (_mvSpiker ? Math.min(2.38, 1.80 + _cpuAtkStat * 0.08) : (isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88)));
+                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike', _cpuJumpH, isCpuLowAtk ? -0.28 : -0.70, isCpuLowAtk ? 0.52 : 0.62);
                 playVolleySfx(isCpuLowAtk ? 'feint' : 'spike');
-                if (_mvSpiker && _cpuAtkStat >= 6) {
+                if (_isMvSetterTip) {
+                  showVolleyCallout('✨ #14 赤星のフェイント!!', 'すきまに ポトリと落としてきた！', 900);
+                } else if (_mvSpiker && _mvSpiker.id === 'mv_furukawa') {
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
+                  showVolleyCallout('🔥 #3 古川のごうかいスパイク!!', 'エースの すごい一撃が とんでくる！', 950);
+                } else if (_mvSpiker && _mvSpiker.id === 'mv_naruse') {
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 20, 0.18);
+                  showVolleyCallout('🔥 #5 成瀬のクイックスパイク!!', 'ネットぎわからの はやい攻撃！', 950);
+                } else if (_mvSpiker && _cpuAtkStat >= 6) {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 22, 0.19);
-                  showVolleyCallout(`🔥 #${_mvSpiker.num} ${_mvSpiker.shortName}の強打!!`, '大阪マーヴェラスの強烈スパイク！', 950);
+                  showVolleyCallout(`🔥 #${_mvSpiker.num} ${_mvSpiker.shortName}のスパイク!!`, '大阪マーヴェラスの すごいスパイク！', 950);
                 } else if (isCpuTiger) {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, VOLLEY_RAINBOW, 22, 0.19);
-                  showVolleyCallout('🐯 トラのキラキラ強打!!', 'あいてのエースが強烈スパイク！', 950);
-                } else if (isCpuLowAtk) {
-                  showVolleyCallout('🐘 ゾウのふんわり返し！', '攻撃は控えめ！チャンスボールだ！', 850);
+                  showVolleyCallout('🐯 トラのキラキラ強打!!', 'あいてのエースが すごいスパイク！', 950);
+                } else if (isCpuLowAtk && defender.artKey === 'wc_elephant') {
+                  showVolleyCallout('🐘 ゾウのふんわり返し！', 'こうげきは やさしめ！チャンスボールだ！', 850);
                 }
                 const ax = -2.2 - Math.random() * 4.4;
                 const az = (Math.random() - 0.5) * 6.0;
@@ -52472,13 +52586,13 @@
                     const _atkGap = _cpuAtkStat - _youDefVsAtk;
                     const _proSmashKill = (volleyGame.mode === 'marvelous' && _cpuAtkStat >= 6 && _atkGap >= 3 && Math.random() < Math.min(0.28, (_atkGap - 2) * 0.085));
                     if (_proSmashKill) {
-                      launchVolleyBall(ax, 0.36, az, 3.10, 0.56, true, () => {
-                        spawnVolleyBurst(ax, 0.15, az, 0xf97316, 20, 0.14);
-                        triggerVolleyImpactRing(ax, az, 0xef4444);
-                        playVolleySfx('spike');
-                        const spName = _mvSpiker ? `#${_mvSpiker.num} ${_mvSpiker.shortName}` : '相手';
-                        awardVolleyPoint('cpu', `💥 ${spName} 剛速スパイク決まる!!`, 'パワーにおされた…！どうぶつの「しゅび」「ブロック」を育てよう！');
-                      }, true, cpuCurve, true);
+                      const spName = _mvSpiker ? `#${_mvSpiker.num} ${_mvSpiker.shortName}` : 'あいて';
+                      showVolleyCallout(`💥 ${spName} の すごいスパイク!!`, 'はやく こたえて ひろい上げろ！', 950);
+                      launchVolleyBall(ax, 2.65, az, 3.35, 0.62, true, () => {
+                        volleyGame.rally++;
+                        if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+                        presentVolleyQuestion('receive', '💥 すごいスパイク！はやくこたえて レシーブだ！（しゅびを上げると楽になるよ）', 0.78);
+                      }, true, cpuCurve);
                     } else {
                       launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
                         volleyGame.rally++;
@@ -53155,7 +53269,11 @@
                 triggerVolleySlowMo(0.85, 0.30, 0.76);
                 const fx = -3.8;
                 const fz = -spiker.tz * 0.45;
-                showVolleyCallout('🧱 フェイントを読まれた!!', '必殺フェイントがブロックに当たった！カバーだ！', 1200);
+                if (blocker && blocker.buddyId === 'mv_naruse') {
+                  showVolleyCallout('🧱 #5 成瀬のてっぺきブロック!!', 'フェイントを読まれた！こたえてカバーだ！', 1200);
+                } else {
+                  showVolleyCallout('🧱 フェイントを読まれた!!', '必殺フェイントがブロックに当たった！カバーだ！', 1200);
+                }
                 coverer.tx = fx; coverer.tz = fz; volleyGame.expectedReceiverKey = (coverer === volleyGame.actors.you) ? 'you' : 'partner';
                 launchVolleyBall(fx, 2.65, fz, 4.1, 0.80, false, () => {
                   presentVolleyQuestion('follow', '🧱 フェイントがブロックされた！こたえてフォローだ！', 0.96);
@@ -53379,7 +53497,11 @@
               const goOut = Math.random() < 0.50;
               const fx = goOut ? -4.8 : -3.8;
               const fz = goOut ? ((spiker.tz >= 0 ? -1 : 1) * (VOLLEY_HALF_D + 0.95)) : (-spiker.tz * 0.45);
-              showVolleyCallout(goOut ? '🧱 BLOCKED! 場外へ！' : '🧱 BLOCKED! FOLLOW!', 'スローで跳ね返った！こたえてカバーだ！', 1200);
+              if (blocker && blocker.buddyId === 'mv_naruse') {
+                showVolleyCallout(goOut ? '🧱 #5 成瀬のブロック!! 場外へ！' : '🧱 #5 成瀬のてっぺきブロック!!', 'たかい カベにはねかえされた！こたえてカバーだ！', 1200);
+              } else {
+                showVolleyCallout(goOut ? '🧱 BLOCKED! 場外へ！' : '🧱 BLOCKED! FOLLOW!', 'スローで跳ね返った！こたえてカバーだ！', 1200);
+              }
               coverer.tx = fx; coverer.tz = fz; volleyGame.expectedReceiverKey = (coverer === volleyGame.actors.you) ? 'you' : 'partner';
               launchVolleyBall(fx, 2.65, fz, 4.1, 0.80, false, () => {
                 presentVolleyQuestion('follow', goOut ? '🏃 コート外へ飛んだ！こたえて必死のカバーだ！' : '🧱 ブロックされた！こたえてフォロー（カバー）だ！', 0.96);
@@ -53575,7 +53697,7 @@
         const revCoins = (volleyGame.revengeSuccess || 0) * 10;
         const winCoins = won ? (diff.winCoins || 30) : 0;
         let firstCoins = 0;
-        const expGain = (volleyGame.correctCount || 0) * 10 + (volleyGame.revengeSuccess || 0) * 15 + (won ? 40 : 0);
+        const expGain = (volleyGame.correctCount || 0) * 5 + (volleyGame.revengeSuccess || 0) * 8 + (won ? 25 : 0);
         let expRes = { gain: expGain, startLv: 1, newLv: 1, gainedLv: 0, spLeft: 0 };
         try {
           if (typeof getFarmState === 'function') {
@@ -53618,24 +53740,24 @@
         if (rewardEl) {
           if (isMv && isFirstClear) {
             const unlockNote = mvNewlyUnlocked
-              ? `<br>✨ <b>STAGE ${mvStage.stage + 1} が開放されたぞ!!</b>`
-              : (mvStage.stage >= VOLLEY_MARVELOUS_STAGES.length ? '<br>👑 <b>大阪マーヴェラス第1弾 全制覇!!</b>' : '');
-            rewardEl.innerHTML = `🎉 #${mvBoss.num} ${mvBoss.name} に初勝利!!${unlockNote}<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
+              ? `<br>✨ <b>STAGE ${mvStage.stage + 1} が かいほうされたぞ!!</b>`
+              : (mvStage.stage >= VOLLEY_MARVELOUS_STAGES.length ? '<br>👑 <b>大阪マーヴェラス ぜんクリア!!</b>' : '');
+            rewardEl.innerHTML = `🎉 #${mvBoss.num} ${mvBoss.name} に はつ勝利!!${unlockNote}<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
           } else if (isFirstClear) {
             rewardEl.innerHTML = `🎉 ${diff.cup} ${diff.cupName}カップ初制覇!!<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
           } else if (won) {
             rewardEl.innerHTML = `🪙 <b>+${totalCoins}コイン GET!</b>（${diff.label} ×${diff.coinMult}倍）`;
           } else {
             rewardEl.innerHTML = totalCoins > 0
-              ? `🪙 <b>+${totalCoins}コイン GET!</b>（正解ボーナス）<br><span style="font-size:11px;font-weight:800;">${isMv ? 'どうぶつをレベルアップして再挑戦だ！' : 'つぎはきっと勝てるぞ！'}</span>`
+              ? `🪙 <b>+${totalCoins}コイン GET!</b>（正解ボーナス）<br><span style="font-size:11px;font-weight:800;">${isMv ? 'どうぶつを 強くして もう1回チャレンジだ！' : 'つぎはきっと勝てるぞ！'}</span>`
               : `🔥 ナイスファイト！もう1回チャレンジしよう！`;
           }
           const bInfo = VOLLEY_BUDDIES[volleyGame.partnerId] || VOLLEY_BUDDIES.panda;
           let expHtml = `<div class="f25-vol-res-exp">${bInfo.emoji} ${bInfo.name} <b>EXP +${expRes.gain}</b>（Lv.${expRes.newLv}）`;
           if (expRes.gainedLv > 0) {
-            expHtml += `<span class="lvup">🎉 レベルアップ！ SP +${expRes.gainedLv} GET!（チーム変更の「＋」で強化しよう）</span>`;
+            expHtml += `<span class="lvup">🎉 レベルアップ！ SP +${expRes.gainedLv} GET!（下でパワーアップしよう）</span>`;
           } else if (expRes.spLeft > 0) {
-            expHtml += `<span class="lvup">✨ のこりSP ${expRes.spLeft} があるよ！（チーム変更で強化できるよ）</span>`;
+            expHtml += `<span class="lvup">✨ のこりSP ${expRes.spLeft} があるよ！（下でパワーアップできるよ）</span>`;
           }
           expHtml += `</div>`;
           rewardEl.innerHTML += expHtml;
@@ -53645,12 +53767,13 @@
             volleyGame._lastNewSkins = [];
           }
         }
+        renderVolleyResultSpBox(volleyGame.partnerId);
         const stepBtn = $('f25-vol-res-stepup');
         if (stepBtn) {
           if (isMv && won && mvStage && mvStage.stage < VOLLEY_MARVELOUS_STAGES.length) {
             const nextSt = VOLLEY_MARVELOUS_STAGES[mvStage.stage];
             const nextBoss = VOLLEY_MARVELOUS_PLAYERS[nextSt.bossId];
-            stepBtn.textContent = `🏆 つぎは ${nextSt.label}（#${nextBoss.num} ${nextBoss.name}）に挑戦！`;
+            stepBtn.textContent = `🏆 つぎは ${nextSt.label}（#${nextBoss.num} ${nextBoss.name}）にチャレンジ！`;
             stepBtn.classList.remove('hidden');
             stepBtn.onclick = () => {
               volleyGame.mvStageIdx = mvStage.stage;
@@ -54961,10 +55084,11 @@
               (volleyGame.spikeWindup && a === volleyGame.spikeWindup.blocker && volleyGame.spikeWindup.blockerStance !== 'no_block') ||
               (a.jumpT > 0 && a.jumpType === 'block' && _jumpU >= 0.16 && _jumpU < 0.84)
             );
+            const _isMvActor = String(a.artKey || '').startsWith('mv_');
             const _isSpikePose = (
               (a.jumpT > 0 && (
-                ((a.jumpType === 'spike' || a.jumpType === 'serve') && _jumpU >= 0.14 && _jumpU < 0.84) ||
-                ((a.jumpType === 'feint' || a.jumpType === 'floater') && _jumpU < 0.84)
+                ((a.jumpType === 'spike' || a.jumpType === 'serve') && _jumpU >= (_isMvActor ? 0.02 : 0.14) && _jumpU < (_isMvActor ? 0.90 : 0.84)) ||
+                ((a.jumpType === 'feint' || a.jumpType === 'floater') && _jumpU < (_isMvActor ? 0.88 : 0.84))
               )) ||
               (volleyGame.spikeWindup && a === volleyGame.spikeWindup.spiker) ||
               (volleyGame.phase === 'aim' && volleyGame.aimPending && a === volleyGame.aimPending.spiker)
@@ -54998,8 +55122,8 @@
                     ? a.diveTex
                     : ((_isBlockingPose && a.blockTex)
                       ? a.blockTex
-                      : ((_isSpikePose && a.spikeTex)
-                        ? a.spikeTex
+                      : ((_isSpikePose && (a.spikeTex || (_isMvActor && a.tossTex)))
+                        ? (a.spikeTex || a.tossTex)
                         : ((_isTossPose && a.tossTex)
                           ? a.tossTex
                           : ((_isDigPose && a.digTex) ? a.digTex : (a.idleTex || a.normalTex)))))));
@@ -55199,9 +55323,10 @@
               const diveArc = Math.sin(Math.min(1, a.diveT) * Math.PI);
               // v204: Dedicated horizontal flying-dive art needs only a subtle dynamic tilt (avoid over-rotating!)
               const _hasDiveArt = Boolean(a.diveTex);
-              rotZ = _hasDiveArt ? (-a.diveDir * 0.14 * diveArc) : (-a.diveDir * 1.18 * diveArc);
-              py = _hasDiveArt ? Math.max(0.14, 0.46 * diveArc) : Math.max(0.06, 0.22 * diveArc);
+              rotZ = _hasDiveArt ? (-a.diveDir * 0.14 * diveArc) : (_isMvActor ? (-a.diveDir * 0.34 * diveArc) : (-a.diveDir * 1.18 * diveArc));
+              py = _hasDiveArt ? Math.max(0.14, 0.46 * diveArc) : (_isMvActor ? Math.max(0.03, 0.10 * diveArc) : Math.max(0.06, 0.22 * diveArc));
               if (_hasDiveArt) { sx *= 1.16; sy *= 1.16; }
+              else if (_isMvActor) { sy *= (1 - 0.16 * diveArc); sx *= (1 + 0.10 * diveArc); }
               a.x += (a.slideVX || 0) * simDt * 60 * diveArc;
               a.z += (a.slideVZ || 0) * simDt * 60 * diveArc;
               if (a.sandTrailT > 0) {
@@ -55229,9 +55354,12 @@
             // v156: Keep head-to-foot body size consistent when switching from serve_back (461px) to serve_hit_back (402px)
             const _svHitScale = (a.serveHitBackTex && a.sprite && a.sprite.material && a.sprite.material.map === a.serveHitBackTex) ? 1.15 : 1.0;
             const bodyY = a.baseH * 0.48 * sy * _svHitScale + py;
+            const _isMvLeftSpike = Boolean(_isMvActor && a.spikeTex && a.sprite && a.sprite.material && a.sprite.material.map === a.spikeTex);
+            const _mvPoseFlip = _isMvLeftSpike ? -1 : 1;
+            const _effRotZ = _isServeBackHit ? (rotZ * 0.25) : ((_isMvActor && a.jumpT > 0) ? (rotZ * 0.38) : rotZ);
             a.sprite.position.y = bodyY;
-            a.sprite.scale.set(a.facing * sx * _svHitScale, sy * _svHitScale, 1);
-            a.sprite.rotation.z = _isServeBackHit ? (rotZ * 0.25) : rotZ;
+            a.sprite.scale.set(a.facing * _mvPoseFlip * sx * _svHitScale, sy * _svHitScale, 1);
+            a.sprite.rotation.z = _effRotZ;
             const ash = Math.max(0.34, 1 - py * 0.22);
             a.shadow.scale.set(ash * 1.18 * (0.6 + sx * 0.4), ash * 0.78, 1);
             a.shadow.material.opacity = Math.max(0.13, 0.38 - py * 0.09);
