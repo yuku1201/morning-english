@@ -786,7 +786,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 5;
+      z-index: 8;
     }
     .koma-side-b .koma-sprite-flip { transform: scaleX(-1); }
     .koma-sprite-flip {
@@ -810,9 +810,9 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 9;
+      z-index: 4;
       pointer-events: none;
-      filter: drop-shadow(0 0 14px var(--koma-glow, rgba(250, 204, 21, 0.95)));
+      filter: drop-shadow(0 0 18px var(--koma-glow, rgba(250, 204, 21, 0.95)));
     }
     .koma-stamp {
       position: absolute;
@@ -23906,8 +23906,8 @@
           const halfNeed = baseXSpan + 1.62;
           const neededZ = halfNeed / (halfTanV * aspect);
           baseCamZ = Math.max(8.4, Math.min(20.0, neededZ));
-          baseCamY = isPortrait ? 2.55 : 3.00;
-          baseLookY = isPortrait ? 1.68 : 1.62;
+          baseCamY = isPortrait ? 3.25 : 3.40;
+          baseLookY = isPortrait ? 2.28 : 2.02;
           if (fighterA) fighterA.baseX = -baseXSpan;
           if (fighterB) fighterB.baseX = baseXSpan;
           if (camReturnT === 0 && Math.abs(camTargetX) < 0.01 && Math.abs(camTargetRoll) < 0.001) {
@@ -24133,14 +24133,15 @@
             }
           }
 
-          // Organic feathered edge mask (destination-in) so ground melts seamlessly into 2D backdrop with ZERO hard rim!
+          // v248: Feather ONLY the far/back horizon edge (top of canvas) so the ground anchors solidly to the bottom foreground with ZERO floating gap underneath!
           ctx.globalCompositeOperation = 'destination-in';
-          const mask = ctx.createRadialGradient(256, 262, 65, 256, 256, 246);
-          mask.addColorStop(0.0, 'rgba(0,0,0,0.96)');
-          mask.addColorStop(0.55, 'rgba(0,0,0,0.82)');
-          mask.addColorStop(0.80, 'rgba(0,0,0,0.35)');
-          mask.addColorStop(1.0, 'rgba(0,0,0,0.0)');
-          ctx.fillStyle = mask;
+          const backMask = ctx.createLinearGradient(0, 0, 0, 512);
+          backMask.addColorStop(0.00, 'rgba(0,0,0,0.00)');
+          backMask.addColorStop(0.24, 'rgba(0,0,0,0.42)');
+          backMask.addColorStop(0.46, 'rgba(0,0,0,0.88)');
+          backMask.addColorStop(0.75, 'rgba(0,0,0,0.96)');
+          backMask.addColorStop(1.00, 'rgba(0,0,0,0.98)');
+          ctx.fillStyle = backMask;
           ctx.fillRect(0, 0, 512, 512);
           ctx.globalCompositeOperation = 'source-over';
 
@@ -24177,34 +24178,34 @@
           scene.background = null;
           scene.fog = null;
 
-          // 1. High-Craft Painterly 3D Ground Footing (organic feathered terrain blending into 2D painted background!)
+          // 1. v248 Grounded Painterly 3D Foreground Terrain (anchored to bottom of frame, back edge feathered seamlessly into 2D backdrop!)
           const gTex = createPainterlyStageGroundTex(currentStageId);
           const gPlane = new THREE.Mesh(
-            new THREE.PlaneGeometry(16.8, 9.4),
-            new THREE.MeshBasicMaterial({ map: gTex, transparent: true, opacity: currentStageId === 'sky' ? 0.90 : 0.86, depthWrite: false })
+            new THREE.PlaneGeometry(24.0, 14.0),
+            new THREE.MeshBasicMaterial({ map: gTex, transparent: true, opacity: currentStageId === 'sky' ? 0.92 : 0.90, depthWrite: false })
           );
           gPlane.rotation.x = -Math.PI / 2;
-          gPlane.position.set(0, -0.02, 0.25);
+          gPlane.position.set(0, -0.02, 2.8);
           stageGroup.add(gPlane);
 
-          // For Sky stage, add a second lower billowing cloud bank for true 3D volumetric parallax!
+          // For Sky stage, add a second lower billowing cloud bank for volumetric depth
           if (currentStageId === 'sky') {
             const cPlane2 = new THREE.Mesh(
-              new THREE.PlaneGeometry(20.5, 11.2),
-              new THREE.MeshBasicMaterial({ map: gTex, color: 0xc7d2fe, transparent: true, opacity: 0.55, depthWrite: false })
+              new THREE.PlaneGeometry(26.0, 14.5),
+              new THREE.MeshBasicMaterial({ map: gTex, color: 0xc7d2fe, transparent: true, opacity: 0.52, depthWrite: false })
             );
             cPlane2.rotation.x = -Math.PI / 2;
-            cPlane2.position.set(0.4, -0.38, -0.55);
+            cPlane2.position.set(0.4, -0.42, 1.8);
             stageGroup.add(cPlane2);
           }
 
-          // 2. Soft Atmospheric Horizon Mist Ribbon bridging 3D footing into the 2D backdrop
+          // 2. Subtle Atmospheric Horizon Mist bridging terrain back-edge into 2D backdrop
           const mistTex = createHorizonMistTex(th.fogRgb || '255,255,255');
           const mistPlane = new THREE.Mesh(
-            new THREE.PlaneGeometry(24, 3.8),
-            new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: 0.85, depthWrite: false })
+            new THREE.PlaneGeometry(26, 3.2),
+            new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: 0.55, depthWrite: false })
           );
-          mistPlane.position.set(0, 1.05, -3.4);
+          mistPlane.position.set(0, 0.85, -3.8);
           stageGroup.add(mistPlane);
 
           // 3. Stage-specific Ambient Atmosphere (snowflakes / jungle leaves / sea spray / storm sparks / sand streaks / ruin motes)
@@ -25822,9 +25823,9 @@
             const _relTxt = `${st.badge || ''} ${st.text || ''}`;
             const _relCrit = /きゅうしょ|会心|クリティカル|ばつぐん/.test(_relTxt);
             const _relCounter = /カウンター|反撃/.test(_relTxt);
-            // v242+v244: 1.35s Full-Screen Manga Impact Koma Insert on Special / Critical / Counter / KO!
+            // v248: Reserve 1.35s Full-Screen Impact Koma strictly for KO Finisher (1x per match) so mid-match pacing stays razor-sharp!
             let komaTriggered = false;
-            if ((isSpec || isKoStep || _relCrit || _relCounter || st.isCounter) && attFighter && st.sfx !== 'comical_out') {
+            if (isKoStep && attFighter && st.sfx !== 'comical_out') {
               komaTriggered = true;
               const komaEl = $('arena-impact-koma');
               const komaImg = $('arena-koma-img');
@@ -25850,9 +25851,8 @@
                 komaImg.src = (spInfoK && (spInfoK.atkUrl || spInfoK.url)) ? (spInfoK.atkUrl || spInfoK.url) : (attFighter.winImg || attFighter.img);
                 komaEl.classList.toggle('koma-side-b', st.attacker === 'B');
                 if (komaSlash) {
-                  komaSlash.innerHTML = (elemStyle === 'claw' || elemStyle === 'poison' || elemStyle === 'wind')
-                    ? `<path d="M 35 65 Q 200 185 365 325" stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none" opacity="0.92"/><path d="M 85 35 Q 230 155 385 275" stroke="${kth.accent}" stroke-width="8" stroke-linecap="round" fill="none" opacity="0.88"/><path d="M 15 115 Q 165 225 320 365" stroke="${kth.accent}" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.85"/>`
-                    : `<polygon points="200,18 228,150 375,110 258,205 385,300 232,254 200,385 168,254 15,300 142,205 25,110 172,150" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.85"/><circle cx="200" cy="200" r="125" fill="none" stroke="${kth.accent}" stroke-width="5" stroke-dasharray="28 14" opacity="0.85"/>`;
+                  // v248: Heroic starburst & concentric shock-rings radiating BEHIND the attacker (never slashing across their body!)
+                  komaSlash.innerHTML = `<polygon points="200,10 226,142 380,95 262,198 390,305 232,254 200,390 168,254 10,305 138,198 20,95 174,142" fill="${kth.accent}" fill-opacity="0.16" stroke="#ffffff" stroke-width="4" opacity="0.82"/><circle cx="200" cy="200" r="142" fill="none" stroke="${kth.accent}" stroke-width="4.5" stroke-dasharray="34 16" opacity="0.80"/><circle cx="200" cy="200" r="102" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="18 12" opacity="0.65"/>`;
                 }
                 if (komaStamp) {
                   const _kSk = String(attFighter.skill || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '').trim() || '必殺技';
