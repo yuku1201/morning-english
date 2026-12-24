@@ -20717,18 +20717,18 @@
       };
 
       const BATTLE_HAPPENINGS = [
-        { stages: ['snow', 'island', 'plain'], text: '💥 ハプニング！{target}は足元の岩がくずれてドスンと転んだ！', dmg: 32 },
-        { stages: ['jungle', 'island'], text: '🐝 ハプニング！{target}がハチの巣をつついてパニックに！', dmg: 28 },
-        { stages: ['sky', 'snow', 'plain'], text: '🌩️ ハプニング！とつぜんの落雷に{target}がびっくりしてスキだらけ！', dmg: 34 },
-        { stages: ['plain', 'island'], text: '🌪️ ハプニング！強い突風で砂が目に入り、{target}が前を見失った！', dmg: 30 },
-        { stages: ['jungle'], text: '🪵 ハプニング！{target}が倒れた大木に足をひっかけて盛大にズッコケた！', dmg: 31 },
-        { stages: ['jungle', 'island'], text: '🌋 ハプニング！足元のぬかるみにハマって、{target}が身動きとれなくなった！', dmg: 33 },
-        { stages: ['snow'], text: '❄️ ハプニング！氷でつるっと足がすべって、{target}が大きくバランスをくずした！', dmg: 29 },
-        { stages: ['snow'], text: '❄️ ハプニング！強い吹雪で前が見えなくなり、{target}がスキだらけに！', dmg: 31 },
-        { stages: ['jungle', 'island'], text: '🐒 ハプニング！通りかかったサルに木の実をぶつけられ、{target}が気をとられた！', dmg: 27 },
-        { stages: ['snow', 'island', 'plain'], text: '🔥 ハプニング！勢いあまって岩に激突！{target}は目が回っている！', dmg: 34 },
-        { stages: ['island', 'jungle'], text: '🌊 ハプニング！冷たい水しぶきを頭からかぶって、{target}がブルブル震えている！', dmg: 28 },
-        { stages: ['sky'], text: '🌪️ ハプニング！激しい上昇気流にまきこまれて、{target}がくるくる回っている！', dmg: 32 }
+        { kind: 'rock', stages: ['snow', 'island', 'plain', 'ruins'], text: 'ハプニング！{target}は足元の岩がくずれてドスンと転んだ！', dmg: 32 },
+        { kind: 'bees', stages: ['jungle', 'island'], text: 'ハプニング！{target}がハチの巣をつついてパニックに！', dmg: 28 },
+        { kind: 'lightning', stages: ['sky', 'snow', 'plain'], text: 'ハプニング！とつぜんの落雷に{target}がびっくりしてスキだらけ！', dmg: 34 },
+        { kind: 'sandstorm', stages: ['plain', 'island', 'ruins'], text: 'ハプニング！強い突風で砂が目に入り、{target}が前を見失った！', dmg: 30 },
+        { kind: 'log', stages: ['jungle'], text: 'ハプニング！{target}が倒れた大木に足をひっかけて盛大にズッコケた！', dmg: 31 },
+        { kind: 'mud', stages: ['jungle', 'island'], text: 'ハプニング！足元のぬかるみにハマって、{target}が身動きとれなくなった！', dmg: 33 },
+        { kind: 'ice_slip', stages: ['snow'], text: 'ハプニング！氷でつるっと足がすべって、{target}が大きくバランスをくずした！', dmg: 29 },
+        { kind: 'blizzard', stages: ['snow'], text: 'ハプニング！強い吹雪で前が見えなくなり、{target}がスキだらけに！', dmg: 31 },
+        { kind: 'monkey_nut', stages: ['jungle', 'island'], text: 'ハプニング！通りかかったサルに木の実をぶつけられ、{target}が気をとられた！', dmg: 27 },
+        { kind: 'rock', stages: ['snow', 'island', 'plain', 'ruins'], text: 'ハプニング！勢いあまって岩に激突！{target}は目が回っている！', dmg: 34 },
+        { kind: 'wave', stages: ['island', 'jungle'], text: 'ハプニング！冷たい水しぶきを頭からかぶって、{target}がブルブル震えている！', dmg: 28 },
+        { kind: 'updraft', stages: ['sky'], text: 'ハプニング！激しい上昇気流にまきこまれて、{target}がくるくる回っている！', dmg: 32 }
       ];
 
       const COMICAL_FINISHES = [
@@ -20898,9 +20898,11 @@
         if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
         if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
         if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
-        if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play'); }
+        if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play', 'koma-side-b'); }
+        if ($('arena-koma-slash')) $('arena-koma-slash').innerHTML = '';
         if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
         if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
+        if ($('arena-cutin-inner')) $('arena-cutin-inner').classList.remove('anim-cutin-a', 'anim-cutin-b');
         if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
         if ($('arena-flash')) $('arena-flash').classList.add('hidden');
         syncTournamentStageBackdrop('none');
@@ -23236,7 +23238,7 @@
               hpA, hpB, maxHpA, maxHpB,
               poisonA, poisonB,
               attacker: null, dmgSide: hapTarget, dmgVal: `-${hapDmg}`,
-              sfx: 'happening', highlight: true
+              sfx: 'happening', hapKind: hap.kind || 'rock', highlight: true
             });
             continue;
           }
@@ -23618,6 +23620,8 @@
         let particles = [], ambientParts = [], projectiles = [], shockwaves = [], customFx = [];
         let texList = [];
         let glowTex = null, flameTex = null, crescentTex = null, dropletTex = null, slashTex = null, ringTex = null, shadowTex = null;
+        let beeTex = null, rockTex = null, leafTex = null, logTex = null, nutTex = null, flakeTex = null;
+        let skyFlashT = 0, skyNextFlash = 3.2;
         let camShakeT = 0, camShakeAmt = 0;
         let hitstopT = 0, veilT = 0, flashOverlayT = 0;
         let baseXSpan = 2.15, baseCamZ = 9.2, baseCamY = 2.65, baseLookY = 1.65;
@@ -23642,12 +23646,12 @@
         let currentStageId = 'plain';
 
         const STAGE_THEMES = {
-          snow:   { rim: 0x7dd3fc, amb: 0xe0f2fe, dirY: -1.15, driftX: 0.55 },
-          jungle: { rim: 0x4ade80, amb: 0xbbf7d0, dirY: -0.45, driftX: 0.65 },
-          island: { rim: 0x38bdf8, amb: 0xe0f2fe, dirY:  0.35, driftX: 0.85 },
-          sky:    { rim: 0xfacc15, amb: 0xfef08a, dirY:  0.60, driftX: 1.15 },
-          plain:  { rim: 0xfb923c, amb: 0xfed7aa, dirY:  0.18, driftX: 1.45 },
-          ruins:  { rim: 0xf59e0b, amb: 0xfde68a, dirY:  0.45, driftX: 0.45 }
+          snow:   { rim: 0x7dd3fc, amb: 0xf0f9ff, dirY: -1.65, driftX: 1.25, tint: 0xeaf4ff, fogRgb: '219,234,254', ambKind: 'snow' },
+          jungle: { rim: 0x4ade80, amb: 0x86efac, dirY: -0.58, driftX: 0.72, tint: 0xeefdf4, fogRgb: '12,74,52',    ambKind: 'leaf' },
+          island: { rim: 0x38bdf8, amb: 0xe0f2fe, dirY:  0.42, driftX: 0.95, tint: 0xf0faff, fogRgb: '14,116,144',  ambKind: 'spray' },
+          sky:    { rim: 0xfacc15, amb: 0xfef08a, dirY:  0.55, driftX: 1.35, tint: 0xf3ebff, fogRgb: '49,46,129',   ambKind: 'storm' },
+          plain:  { rim: 0xfb923c, amb: 0xfed7aa, dirY:  0.15, driftX: 2.35, tint: 0xfff2e2, fogRgb: '180,83,9',    ambKind: 'dust' },
+          ruins:  { rim: 0xf59e0b, amb: 0xfde68a, dirY:  0.38, driftX: 0.42, tint: 0xfff5e4, fogRgb: '120,53,15',   ambKind: 'ruin' }
         };
         const ELEM_PALETTES = {
           fire:      { core: 0xfffbeb, mid: 0xf97316, outer: 0xdc2626 },
@@ -23774,6 +23778,124 @@
           hctx.fillStyle = hg;
           hctx.fillRect(0, 0, 128, 128);
           shadowTex = new THREE.CanvasTexture(hc);
+
+          // 8. Painted Bee sprite (translucent wings + fuzzy yellow/black striped body!)
+          const bc = document.createElement('canvas');
+          bc.width = 96; bc.height = 96;
+          const bctx = bc.getContext('2d');
+          // Translucent upper wings
+          bctx.save();
+          bctx.fillStyle = 'rgba(224,242,254,0.82)';
+          bctx.strokeStyle = 'rgba(148,163,184,0.65)';
+          bctx.lineWidth = 2;
+          bctx.beginPath(); bctx.ellipse(42, 30, 14, 10, -0.35, 0, Math.PI * 2); bctx.fill(); bctx.stroke();
+          bctx.beginPath(); bctx.ellipse(56, 32, 13, 9, 0.35, 0, Math.PI * 2); bctx.fill(); bctx.stroke();
+          // Stinger
+          bctx.fillStyle = '#0f172a';
+          bctx.beginPath(); bctx.moveTo(20, 52); bctx.lineTo(10, 56); bctx.lineTo(22, 58); bctx.closePath(); bctx.fill();
+          // Body base
+          const bg = bctx.createLinearGradient(24, 38, 72, 66);
+          bg.addColorStop(0, '#fef08a'); bg.addColorStop(0.5, '#facc15'); bg.addColorStop(1, '#d97706');
+          bctx.fillStyle = bg;
+          bctx.beginPath(); bctx.ellipse(48, 52, 26, 15, 0, 0, Math.PI * 2); bctx.fill();
+          // Black stripes clipped to body
+          bctx.save();
+          bctx.beginPath(); bctx.ellipse(48, 52, 26, 15, 0, 0, Math.PI * 2); bctx.clip();
+          bctx.fillStyle = '#18181b';
+          bctx.fillRect(30, 34, 7, 36);
+          bctx.fillRect(43, 34, 8, 36);
+          bctx.fillRect(57, 34, 7, 36);
+          bctx.restore();
+          // Head & eye
+          bctx.fillStyle = '#18181b';
+          bctx.beginPath(); bctx.arc(71, 50, 8, 0, Math.PI * 2); bctx.fill();
+          bctx.fillStyle = '#ffffff';
+          bctx.beginPath(); bctx.arc(74, 48, 2.4, 0, Math.PI * 2); bctx.fill();
+          bctx.restore();
+          beeTex = new THREE.CanvasTexture(bc);
+
+          // 9. Faceted painterly boulder rock texture
+          const rkc = document.createElement('canvas');
+          rkc.width = 128; rkc.height = 128;
+          const rkctx = rkc.getContext('2d');
+          const rkg = rkctx.createLinearGradient(20, 16, 108, 112);
+          rkg.addColorStop(0, '#cbd5e1'); rkg.addColorStop(0.35, '#78716c'); rkg.addColorStop(0.75, '#44403c'); rkg.addColorStop(1, '#1c1917');
+          rkctx.fillStyle = rkg;
+          rkctx.beginPath();
+          rkctx.moveTo(42, 16); rkctx.lineTo(86, 22); rkctx.lineTo(112, 54);
+          rkctx.lineTo(102, 98); rkctx.lineTo(64, 114); rkctx.lineTo(24, 96);
+          rkctx.lineTo(14, 54); rkctx.closePath();
+          rkctx.fill();
+          // Facet highlights & shadow planes
+          rkctx.fillStyle = 'rgba(255,255,255,0.22)';
+          rkctx.beginPath(); rkctx.moveTo(42, 16); rkctx.lineTo(86, 22); rkctx.lineTo(66, 54); rkctx.lineTo(30, 48); rkctx.closePath(); rkctx.fill();
+          rkctx.fillStyle = 'rgba(0,0,0,0.34)';
+          rkctx.beginPath(); rkctx.moveTo(66, 54); rkctx.lineTo(112, 54); rkctx.lineTo(102, 98); rkctx.lineTo(64, 114); rkctx.closePath(); rkctx.fill();
+          rkctx.strokeStyle = 'rgba(28,25,23,0.7)'; rkctx.lineWidth = 2.5;
+          rkctx.beginPath(); rkctx.moveTo(36, 62); rkctx.lineTo(62, 74); rkctx.lineTo(82, 66); rkctx.stroke();
+          rockTex = new THREE.CanvasTexture(rkc);
+
+          // 10. Painted jungle leaf texture
+          const lfc = document.createElement('canvas');
+          lfc.width = 96; lfc.height = 96;
+          const lfctx = lfc.getContext('2d');
+          const lfg = lfctx.createLinearGradient(16, 16, 80, 80);
+          lfg.addColorStop(0, '#bbf7d0'); lfg.addColorStop(0.5, '#22c55e'); lfg.addColorStop(1, '#14532d');
+          lfctx.fillStyle = lfg;
+          lfctx.beginPath();
+          lfctx.moveTo(14, 78); lfctx.quadraticCurveTo(22, 18, 82, 16); lfctx.quadraticCurveTo(76, 72, 14, 78);
+          lfctx.fill();
+          lfctx.strokeStyle = 'rgba(220,252,231,0.75)'; lfctx.lineWidth = 2;
+          lfctx.beginPath(); lfctx.moveTo(18, 74); lfctx.quadraticCurveTo(46, 46, 78, 20); lfctx.stroke();
+          leafTex = new THREE.CanvasTexture(lfc);
+
+          // 11. Painted wooden log texture
+          const lgc = document.createElement('canvas');
+          lgc.width = 192; lgc.height = 96;
+          const lgctx = lgc.getContext('2d');
+          const lgg = lgctx.createLinearGradient(0, 20, 0, 76);
+          lgg.addColorStop(0, '#92400e'); lgg.addColorStop(0.4, '#78350f'); lgg.addColorStop(1, '#451a03');
+          lgctx.fillStyle = lgg;
+          lgctx.fillRect(20, 22, 148, 52);
+          lgctx.strokeStyle = 'rgba(28,25,23,0.55)'; lgctx.lineWidth = 3;
+          for (let y = 30; y <= 66; y += 9) {
+            lgctx.beginPath(); lgctx.moveTo(24, y); lgctx.quadraticCurveTo(94, y + ((y % 18 === 0) ? 4 : -4), 164, y); lgctx.stroke();
+          }
+          lgctx.fillStyle = '#fde68a';
+          lgctx.beginPath(); lgctx.ellipse(168, 48, 12, 26, 0, 0, Math.PI * 2); lgctx.fill();
+          lgctx.strokeStyle = '#92400e'; lgctx.lineWidth = 2.5;
+          lgctx.beginPath(); lgctx.ellipse(168, 48, 7, 16, 0, 0, Math.PI * 2); lgctx.stroke();
+          logTex = new THREE.CanvasTexture(lgc);
+
+          // 12. Painted acorn/nut texture
+          const ntc = document.createElement('canvas');
+          ntc.width = 96; ntc.height = 96;
+          const ntctx = ntc.getContext('2d');
+          const ntg = ntctx.createRadialGradient(42, 52, 6, 48, 56, 28);
+          ntg.addColorStop(0, '#f59e0b'); ntg.addColorStop(0.6, '#b45309'); ntg.addColorStop(1, '#451a03');
+          ntctx.fillStyle = ntg;
+          ntctx.beginPath(); ntctx.ellipse(48, 56, 22, 26, 0, 0, Math.PI * 2); ntctx.fill();
+          ntctx.fillStyle = '#78350f';
+          ntctx.beginPath(); ntctx.ellipse(48, 34, 25, 13, 0, Math.PI, Math.PI * 2); ntctx.fill();
+          ntctx.fillRect(45, 14, 6, 12);
+          nutTex = new THREE.CanvasTexture(ntc);
+
+          // 13. Soft crystalline snowflake texture
+          const flc = document.createElement('canvas');
+          flc.width = 64; flc.height = 64;
+          const flctx = flc.getContext('2d');
+          const flg = flctx.createRadialGradient(32, 32, 2, 32, 32, 28);
+          flg.addColorStop(0, 'rgba(255,255,255,1)'); flg.addColorStop(0.45, 'rgba(224,242,254,0.85)'); flg.addColorStop(1, 'rgba(255,255,255,0)');
+          flctx.fillStyle = flg; flctx.fillRect(0, 0, 64, 64);
+          flctx.strokeStyle = 'rgba(255,255,255,0.92)'; flctx.lineWidth = 2;
+          for (let a = 0; a < 3; a++) {
+            const ang = (a * Math.PI) / 3;
+            flctx.beginPath();
+            flctx.moveTo(32 - Math.cos(ang) * 20, 32 - Math.sin(ang) * 20);
+            flctx.lineTo(32 + Math.cos(ang) * 20, 32 + Math.sin(ang) * 20);
+            flctx.stroke();
+          }
+          flakeTex = new THREE.CanvasTexture(flc);
         }
 
         function computeResponsiveFraming(w, h) {
@@ -23788,6 +23910,11 @@
           baseLookY = isPortrait ? 1.68 : 1.62;
           if (fighterA) fighterA.baseX = -baseXSpan;
           if (fighterB) fighterB.baseX = baseXSpan;
+          if (camReturnT === 0 && Math.abs(camTargetX) < 0.01 && Math.abs(camTargetRoll) < 0.001) {
+            camTargetY = baseCamY;
+            camTargetZ = baseCamZ;
+            camLookY = baseLookY;
+          }
         }
 
         function ensureInit() {
@@ -23865,30 +23992,247 @@
           texList = [];
         }
 
+        function createPainterlyStageGroundTex(stageId) {
+          const c = document.createElement('canvas');
+          c.width = 512; c.height = 512;
+          const ctx = c.getContext('2d');
+          // Deterministic pseudo-random for rich, consistent organic terrain painting
+          let seed = (stageId.charCodeAt(0) * 131 + stageId.charCodeAt(stageId.length - 1) * 53) % 9973;
+          const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+          if (stageId === 'snow') {
+            const bg = ctx.createRadialGradient(256, 268, 28, 256, 256, 250);
+            bg.addColorStop(0, '#f8fafc'); bg.addColorStop(0.45, '#dbeafe'); bg.addColorStop(0.78, '#93c5fd'); bg.addColorStop(1, 'rgba(148,163,184,0)');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+            // Wind-carved snowdrift ridges
+            for (let i = 0; i < 65; i++) {
+              const x = 60 + rnd() * 392, y = 80 + rnd() * 352;
+              const rx = 28 + rnd() * 64, ry = 8 + rnd() * 18;
+              ctx.fillStyle = rnd() > 0.45 ? 'rgba(255,255,255,0.48)' : 'rgba(96,165,250,0.22)';
+              ctx.beginPath(); ctx.ellipse(x, y, rx, ry, (rnd() - 0.5) * 0.25, 0, Math.PI * 2); ctx.fill();
+            }
+            // Dark slate rock outcrops peeking through snow
+            for (let i = 0; i < 14; i++) {
+              const x = 95 + rnd() * 322, y = 120 + rnd() * 260, r = 10 + rnd() * 20;
+              ctx.fillStyle = 'rgba(51,65,85,0.62)';
+              ctx.beginPath(); ctx.ellipse(x, y, r * 1.4, r * 0.72, (rnd() - 0.5) * 0.6, 0, Math.PI * 2); ctx.fill();
+              ctx.fillStyle = 'rgba(241,245,249,0.75)';
+              ctx.beginPath(); ctx.ellipse(x - r * 0.25, y - r * 0.22, r * 0.9, r * 0.36, -0.15, 0, Math.PI * 2); ctx.fill();
+            }
+            // Glittering ice crystals
+            for (let i = 0; i < 90; i++) {
+              ctx.fillStyle = 'rgba(255,255,255,0.88)';
+              ctx.fillRect(80 + rnd() * 352, 95 + rnd() * 320, 2.5, 2.5);
+            }
+          } else if (stageId === 'jungle') {
+            const bg = ctx.createRadialGradient(256, 265, 30, 256, 256, 250);
+            bg.addColorStop(0, '#3f6212'); bg.addColorStop(0.42, '#166534'); bg.addColorStop(0.76, '#14532d'); bg.addColorStop(1, 'rgba(5,46,22,0)');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+            // Damp soil & mossy patches
+            for (let i = 0; i < 90; i++) {
+              const x = 60 + rnd() * 392, y = 80 + rnd() * 352;
+              const rx = 18 + rnd() * 48, ry = 10 + rnd() * 26;
+              const pick = rnd();
+              ctx.fillStyle = pick < 0.35 ? 'rgba(69,26,3,0.34)' : (pick < 0.72 ? 'rgba(34,197,94,0.28)' : 'rgba(190,242,100,0.22)');
+              ctx.beginPath(); ctx.ellipse(x, y, rx, ry, rnd() * Math.PI, 0, Math.PI * 2); ctx.fill();
+            }
+            // Painted fallen leaves & root strokes
+            for (let i = 0; i < 45; i++) {
+              const x = 85 + rnd() * 342, y = 105 + rnd() * 300;
+              ctx.strokeStyle = rnd() > 0.5 ? 'rgba(134,239,172,0.42)' : 'rgba(120,53,15,0.48)';
+              ctx.lineWidth = 2 + rnd() * 3;
+              ctx.beginPath(); ctx.moveTo(x, y); ctx.quadraticCurveTo(x + (rnd() - 0.5) * 34, y + (rnd() - 0.5) * 20, x + (rnd() - 0.5) * 52, y + (rnd() - 0.5) * 26); ctx.stroke();
+            }
+            // Dappled golden canopy sunbeams
+            for (let i = 0; i < 12; i++) {
+              const x = 110 + rnd() * 292, y = 135 + rnd() * 235, r = 18 + rnd() * 34;
+              const sg = ctx.createRadialGradient(x, y, 2, x, y, r);
+              sg.addColorStop(0, 'rgba(254,240,138,0.32)'); sg.addColorStop(1, 'rgba(254,240,138,0)');
+              ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            }
+          } else if (stageId === 'island') {
+            const bg = ctx.createRadialGradient(256, 265, 30, 256, 256, 250);
+            bg.addColorStop(0, '#d6b48a'); bg.addColorStop(0.42, '#92704e'); bg.addColorStop(0.72, '#475569'); bg.addColorStop(1, 'rgba(2,132,199,0)');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+            // Layered coastal rock & wet sand shelves
+            for (let i = 0; i < 75; i++) {
+              const x = 65 + rnd() * 382, y = 85 + rnd() * 340;
+              const rx = 20 + rnd() * 52, ry = 10 + rnd() * 22;
+              const pick = rnd();
+              ctx.fillStyle = pick < 0.35 ? 'rgba(71,85,105,0.42)' : (pick < 0.7 ? 'rgba(217,119,6,0.22)' : 'rgba(56,189,248,0.24)');
+              ctx.beginPath(); ctx.ellipse(x, y, rx, ry, (rnd() - 0.5) * 0.5, 0, Math.PI * 2); ctx.fill();
+            }
+            // Frothy sea-foam arcs around perimeter
+            ctx.strokeStyle = 'rgba(240,249,255,0.62)';
+            for (let i = 0; i < 18; i++) {
+              const ang = (i / 18) * Math.PI * 2 + rnd() * 0.2;
+              const rad = 155 + rnd() * 44;
+              ctx.lineWidth = 3 + rnd() * 4;
+              ctx.beginPath(); ctx.arc(256, 256, rad, ang, ang + 0.22 + rnd() * 0.25); ctx.stroke();
+            }
+          } else if (stageId === 'sky') {
+            // Billowing painterly thundercloud bank (volumetric sunlit tops + violet-indigo underbelly)
+            for (let i = 0; i < 88; i++) {
+              const ang = rnd() * Math.PI * 2;
+              const dist = Math.pow(rnd(), 0.72) * 185;
+              const x = 256 + Math.cos(ang) * dist;
+              const y = 256 + Math.sin(ang) * dist * 0.78;
+              const r = 34 + rnd() * 56;
+              const cg = ctx.createRadialGradient(x - r * 0.2, y - r * 0.25, 4, x, y, r);
+              const isWarmTop = rnd() > 0.42;
+              cg.addColorStop(0, isWarmTop ? 'rgba(248,250,252,0.72)' : 'rgba(196,181,253,0.58)');
+              cg.addColorStop(0.55, isWarmTop ? 'rgba(165,180,252,0.46)' : 'rgba(99,102,241,0.38)');
+              cg.addColorStop(1, 'rgba(30,27,75,0)');
+              ctx.fillStyle = cg;
+              ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            }
+            // Subtle warm storm-gold rim glints on cloud crests
+            for (let i = 0; i < 24; i++) {
+              const x = 110 + rnd() * 292, y = 140 + rnd() * 220, r = 16 + rnd() * 30;
+              const gg = ctx.createRadialGradient(x, y, 2, x, y, r);
+              gg.addColorStop(0, 'rgba(254,240,138,0.34)'); gg.addColorStop(1, 'rgba(254,240,138,0)');
+              ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+            }
+          } else if (stageId === 'ruins') {
+            const bg = ctx.createRadialGradient(256, 260, 28, 256, 256, 248);
+            bg.addColorStop(0, '#d6c39c'); bg.addColorStop(0.48, '#a1865e'); bg.addColorStop(0.80, '#6b5336'); bg.addColorStop(1, 'rgba(69,26,3,0)');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+            // Weathered ancient stone flagstone grid + concentric carved temple ring
+            ctx.strokeStyle = 'rgba(41,37,36,0.46)'; ctx.lineWidth = 3;
+            for (let r = 68; r <= 210; r += 48) {
+              ctx.beginPath(); ctx.arc(256, 256, r, 0, Math.PI * 2); ctx.stroke();
+            }
+            for (let a = 0; a < 12; a++) {
+              const ang = (a / 12) * Math.PI * 2;
+              ctx.beginPath(); ctx.moveTo(256 + Math.cos(ang) * 68, 256 + Math.sin(ang) * 68);
+              ctx.lineTo(256 + Math.cos(ang) * 214, 256 + Math.sin(ang) * 214); ctx.stroke();
+            }
+            // Stone grain & moss crevices
+            for (let i = 0; i < 70; i++) {
+              const x = 80 + rnd() * 352, y = 90 + rnd() * 332;
+              ctx.fillStyle = rnd() > 0.72 ? 'rgba(77,124,15,0.32)' : (rnd() > 0.5 ? 'rgba(254,243,199,0.24)' : 'rgba(68,64,60,0.28)');
+              ctx.beginPath(); ctx.ellipse(x, y, 10 + rnd() * 28, 6 + rnd() * 14, rnd() * Math.PI, 0, Math.PI * 2); ctx.fill();
+            }
+          } else {
+            // plain: Sun-baked terracotta & cracked ochre canyon earth
+            const bg = ctx.createRadialGradient(256, 265, 30, 256, 256, 250);
+            bg.addColorStop(0, '#d99a5b'); bg.addColorStop(0.45, '#b46936'); bg.addColorStop(0.78, '#7c3f1d'); bg.addColorStop(1, 'rgba(67,20,7,0)');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, 512, 512);
+            for (let i = 0; i < 85; i++) {
+              const x = 65 + rnd() * 382, y = 85 + rnd() * 340;
+              ctx.fillStyle = rnd() > 0.5 ? 'rgba(253,186,116,0.26)' : 'rgba(67,20,7,0.30)';
+              ctx.beginPath(); ctx.ellipse(x, y, 16 + rnd() * 44, 6 + rnd() * 16, (rnd() - 0.5) * 0.35, 0, Math.PI * 2); ctx.fill();
+            }
+            // Cracked earth fissures & pebbles
+            ctx.strokeStyle = 'rgba(67,20,7,0.42)'; ctx.lineWidth = 2;
+            for (let i = 0; i < 22; i++) {
+              let x = 100 + rnd() * 312, y = 110 + rnd() * 292;
+              ctx.beginPath(); ctx.moveTo(x, y);
+              for (let s = 0; s < 3; s++) { x += (rnd() - 0.5) * 44; y += (rnd() - 0.5) * 32; ctx.lineTo(x, y); }
+              ctx.stroke();
+            }
+          }
+
+          // Organic feathered edge mask (destination-in) so ground melts seamlessly into 2D backdrop with ZERO hard rim!
+          ctx.globalCompositeOperation = 'destination-in';
+          const mask = ctx.createRadialGradient(256, 262, 65, 256, 256, 246);
+          mask.addColorStop(0.0, 'rgba(0,0,0,0.96)');
+          mask.addColorStop(0.55, 'rgba(0,0,0,0.82)');
+          mask.addColorStop(0.80, 'rgba(0,0,0,0.35)');
+          mask.addColorStop(1.0, 'rgba(0,0,0,0.0)');
+          ctx.fillStyle = mask;
+          ctx.fillRect(0, 0, 512, 512);
+          ctx.globalCompositeOperation = 'source-over';
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.minFilter = THREE.LinearFilter;
+          tex.magFilter = THREE.LinearFilter;
+          texList.push(tex);
+          return tex;
+        }
+
+        function createHorizonMistTex(rgbStr) {
+          const c = document.createElement('canvas');
+          c.width = 128; c.height = 128;
+          const ctx = c.getContext('2d');
+          const g = ctx.createLinearGradient(0, 128, 0, 0);
+          g.addColorStop(0.0, `rgba(${rgbStr}, 0.0)`);
+          g.addColorStop(0.22, `rgba(${rgbStr}, 0.34)`);
+          g.addColorStop(0.55, `rgba(${rgbStr}, 0.16)`);
+          g.addColorStop(1.0, `rgba(${rgbStr}, 0.0)`);
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 128, 128);
+          const tex = new THREE.CanvasTexture(c);
+          texList.push(tex);
+          return tex;
+        }
+
         function buildStage(stageId) {
           clearGroup(stageGroup);
           ambientParts = [];
           currentStageId = STAGE_THEMES[stageId] ? stageId : 'plain';
           const th = STAGE_THEMES[currentStageId];
+          skyFlashT = 0;
+          skyNextFlash = 2.8 + Math.random() * 2.5;
           scene.background = null;
           scene.fog = null;
 
-          for (let i = 0; i < 28; i++) {
+          // 1. High-Craft Painterly 3D Ground Footing (organic feathered terrain blending into 2D painted background!)
+          const gTex = createPainterlyStageGroundTex(currentStageId);
+          const gPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(16.8, 9.4),
+            new THREE.MeshBasicMaterial({ map: gTex, transparent: true, opacity: currentStageId === 'sky' ? 0.90 : 0.86, depthWrite: false })
+          );
+          gPlane.rotation.x = -Math.PI / 2;
+          gPlane.position.set(0, -0.02, 0.25);
+          stageGroup.add(gPlane);
+
+          // For Sky stage, add a second lower billowing cloud bank for true 3D volumetric parallax!
+          if (currentStageId === 'sky') {
+            const cPlane2 = new THREE.Mesh(
+              new THREE.PlaneGeometry(20.5, 11.2),
+              new THREE.MeshBasicMaterial({ map: gTex, color: 0xc7d2fe, transparent: true, opacity: 0.55, depthWrite: false })
+            );
+            cPlane2.rotation.x = -Math.PI / 2;
+            cPlane2.position.set(0.4, -0.38, -0.55);
+            stageGroup.add(cPlane2);
+          }
+
+          // 2. Soft Atmospheric Horizon Mist Ribbon bridging 3D footing into the 2D backdrop
+          const mistTex = createHorizonMistTex(th.fogRgb || '255,255,255');
+          const mistPlane = new THREE.Mesh(
+            new THREE.PlaneGeometry(24, 3.8),
+            new THREE.MeshBasicMaterial({ map: mistTex, transparent: true, opacity: 0.85, depthWrite: false })
+          );
+          mistPlane.position.set(0, 1.05, -3.4);
+          stageGroup.add(mistPlane);
+
+          // 3. Stage-specific Ambient Atmosphere (snowflakes / jungle leaves / sea spray / storm sparks / sand streaks / ruin motes)
+          const ambCount = (th.ambKind === 'snow') ? 46 : (th.ambKind === 'dust' ? 32 : 30);
+          for (let i = 0; i < ambCount; i++) {
+            const isLeaf = th.ambKind === 'leaf' && (i % 3 !== 0);
+            const isFlake = th.ambKind === 'snow';
+            const isDust = th.ambKind === 'dust' && (i % 2 === 0);
+            const useMap = isLeaf ? leafTex : (isFlake ? flakeTex : (isDust ? slashTex : glowTex));
             const spMat = new THREE.SpriteMaterial({
-              map: glowTex, color: th.amb, transparent: true,
-              opacity: 0.24 + Math.random() * 0.40,
-              blending: THREE.AdditiveBlending, depthWrite: false
+              map: useMap,
+              color: isLeaf ? 0xffffff : th.amb,
+              transparent: true,
+              opacity: isLeaf ? (0.55 + Math.random() * 0.35) : (isDust ? (0.20 + Math.random() * 0.25) : (0.28 + Math.random() * 0.45)),
+              blending: (isLeaf || isDust) ? THREE.NormalBlending : THREE.AdditiveBlending,
+              depthWrite: false
             });
             const sp = new THREE.Sprite(spMat);
-            const sz = 0.14 + Math.random() * 0.24;
-            sp.scale.set(sz, sz, 1);
-            sp.position.set((Math.random() - 0.5) * 11, 0.2 + Math.random() * 4.8, (Math.random() - 0.5) * 4.5);
+            const sz = isLeaf ? (0.24 + Math.random() * 0.22) : (isDust ? (0.45 + Math.random() * 0.55) : (isFlake ? (0.16 + Math.random() * 0.22) : (0.14 + Math.random() * 0.24)));
+            sp.scale.set(isDust ? sz * 3.2 : sz, isDust ? sz * 0.28 : sz, 1);
+            sp.position.set((Math.random() - 0.5) * 12, 0.2 + Math.random() * 5.0, (Math.random() - 0.5) * 4.5);
             stageGroup.add(sp);
             ambientParts.push({
               mesh: sp,
-              spdY: th.dirY * (0.55 + Math.random() * 0.65),
-              spdX: th.driftX * (0.35 + Math.random() * 0.65),
-              ph: Math.random() * 6.28
+              spdY: th.dirY * (0.55 + Math.random() * 0.70),
+              spdX: th.driftX * (0.45 + Math.random() * 0.70),
+              ph: Math.random() * 6.28,
+              spin: isLeaf ? ((Math.random() - 0.5) * 2.8) : 0
             });
           }
         }
@@ -23899,11 +24243,18 @@
           const baseX = (side === 'A') ? -baseXSpan : baseXSpan;
           group.position.set(baseX, 0, 0);
 
-          const shGeo = new THREE.PlaneGeometry(info.w * 0.94, info.w * 0.36);
-          const shMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: info.hoverY > 0 ? 0.56 : 0.78, depthWrite: false });
+          const shWideGeo = new THREE.PlaneGeometry(info.w * 1.38, info.w * 0.52);
+          const shWideMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: info.hoverY > 0 ? 0.32 : 0.48, depthWrite: false });
+          const shadowWide = new THREE.Mesh(shWideGeo, shWideMat);
+          shadowWide.rotation.x = -Math.PI / 2;
+          shadowWide.position.set(0, 0.015, 0);
+          group.add(shadowWide);
+
+          const shGeo = new THREE.PlaneGeometry(info.w * 0.92, info.w * 0.32);
+          const shMat = new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, opacity: info.hoverY > 0 ? 0.44 : 0.90, depthWrite: false });
           const shadow = new THREE.Mesh(shGeo, shMat);
           shadow.rotation.x = -Math.PI / 2;
-          shadow.position.set(0, 0.02, 0);
+          shadow.position.set(0, 0.025, 0);
           group.add(shadow);
 
           const auraGeo = new THREE.PlaneGeometry(info.w * 1.35, info.w * 0.75);
@@ -23955,9 +24306,12 @@
           }
 
           stageGroup.add(group);
+          const _stTh = STAGE_THEMES[currentStageId] || STAGE_THEMES.plain;
+          const baseTint = _stTh.tint || 0xffffff;
+          spMat.color.setHex(baseTint);
           return {
             side, raw: fighter, elemStyle: (typeof getElementStyleForFighter === 'function' ? getElementStyleForFighter(fighter ? fighter.id : '', '') : 'claw'),
-            baseX, hoverY: info.hoverY || 0, group, sprite, spMat, poseHolder, shadow, aura, auraMat, info,
+            baseX, hoverY: info.hoverY || 0, baseTint, group, sprite, spMat, poseHolder, shadow, shadowWide, aura, auraMat, info,
             x: baseX, y: 0, z: 0, atkPoseT: 0, awakened: false, awakeEmitT: 0,
             state: 'idle', stateT: 0, stateDur: 0.4,
             ghostCooldown: 0, flashT: 0, ko: false, winBounce: false
@@ -24681,9 +25035,9 @@
             if (f.flashT > 0) {
               f.flashT = Math.max(0, f.flashT - rawDt);
               const blink = Math.floor(f.flashT * 38) % 2 === 0;
-              f.spMat.color.setHex(blink ? 0xff7b7b : 0xffffff);
+              f.spMat.color.setHex(blink ? 0xff7b7b : (f.baseTint || 0xffffff));
             } else {
-              f.spMat.color.setHex(0xffffff);
+              f.spMat.color.setHex(f.baseTint || 0xffffff);
             }
 
             if (f.state === 'windup') {
@@ -24783,6 +25137,7 @@
             f.sprite.rotation.z = rot;
             const shSc = Math.max(0.40, 1.0 - oy * 0.16);
             f.shadow.scale.set(shSc, shSc, 1);
+            if (f.shadowWide) f.shadowWide.scale.set(shSc * 1.05, shSc * 1.05, 1);
             if (f.awakened && !f.ko) {
               const ath = AWAKE_THEMES[f.elemStyle] || AWAKE_THEMES.claw;
               f.auraMat.color.setHex(ath.aura);
@@ -24892,14 +25247,27 @@
           for (let i = particles.length - 1; i >= 0; i--) {
             const pt = particles[i];
             pt.life -= rawDt;
-            pt.vy -= (pt.gravity || 0) * rawDt;
-            pt.mesh.position.x += pt.vx * rawDt;
-            pt.mesh.position.y = Math.max(0.05, pt.mesh.position.y + pt.vy * rawDt);
-            pt.mesh.position.z += pt.vz * rawDt;
-            const ratio = Math.max(0, pt.life / pt.maxLife);
-            pt.mesh.material.opacity = ratio * 0.92;
-            const sz = pt.baseSize * (0.35 + ratio * 0.75);
-            pt.mesh.scale.set(sz, sz * (pt.aspectY || 1.0), 1);
+            if (pt.kind === 'bee') {
+              pt.ang = (pt.ang || 0) + (pt.angSpd || 7.5) * rawDt;
+              const rad = (pt.rad || 0.9) * (0.75 + 0.25 * Math.sin(pt.ang * 2.1));
+              pt.mesh.position.x = pt.cx + Math.cos(pt.ang) * rad;
+              pt.mesh.position.y = Math.max(0.25, pt.cy + Math.sin(pt.ang * 1.7 + (pt.ph || 0)) * (rad * 0.65));
+              pt.mesh.position.z = 0.55 + Math.sin(pt.ang) * 0.35;
+              const ratio = Math.max(0, pt.life / pt.maxLife);
+              pt.mesh.material.opacity = Math.min(1, ratio * 3.5);
+              const flipX = Math.sin(pt.ang) > 0 ? -1 : 1;
+              pt.mesh.scale.set(flipX * pt.baseSize, pt.baseSize, 1);
+            } else {
+              pt.vy -= (pt.gravity || 0) * rawDt;
+              pt.mesh.position.x += pt.vx * rawDt;
+              pt.mesh.position.y = Math.max(0.05, pt.mesh.position.y + pt.vy * rawDt);
+              pt.mesh.position.z += pt.vz * rawDt;
+              if (pt.spin && pt.mesh.material) pt.mesh.material.rotation = (pt.mesh.material.rotation || 0) + pt.spin * rawDt;
+              const ratio = Math.max(0, pt.life / pt.maxLife);
+              pt.mesh.material.opacity = pt.keepOpaque ? Math.min(1, ratio * 2.8) : (ratio * 0.92);
+              const sz = pt.keepSize ? pt.baseSize : (pt.baseSize * (0.35 + ratio * 0.75));
+              pt.mesh.scale.set(sz, sz * (pt.aspectY || 1.0), 1);
+            }
             if (pt.life <= 0) {
               fxGroup.remove(pt.mesh);
               pt.mesh.material.dispose();
@@ -24910,10 +25278,24 @@
           ambientParts.forEach((ap) => {
             ap.mesh.position.y += ap.spdY * rawDt;
             ap.mesh.position.x += ((ap.spdX || 0.4) + Math.sin(clockT * 1.4 + ap.ph) * 0.35) * rawDt;
+            if (ap.spin && ap.mesh.material) ap.mesh.material.rotation = (ap.mesh.material.rotation || 0) + ap.spin * rawDt;
             if (ap.mesh.position.y < 0.15) ap.mesh.position.y = 5.0;
             if (ap.mesh.position.y > 5.2) ap.mesh.position.y = 0.25;
             if (ap.mesh.position.x > 6.2) ap.mesh.position.x = -6.2;
           });
+
+          // Distant thundercloud atmospheric flash on Sky stage
+          if (currentStageId === 'sky' && flashMat && flashOverlayT <= 0) {
+            skyNextFlash -= rawDt;
+            if (skyNextFlash <= 0) {
+              skyFlashT = 0.14;
+              skyNextFlash = 3.4 + Math.random() * 3.6;
+            }
+            if (skyFlashT > 0) {
+              skyFlashT = Math.max(0, skyFlashT - rawDt);
+              flashMat.opacity = (skyFlashT / 0.14) * 0.18;
+            }
+          }
 
           const driftAmp = (camTargetZ < baseCamZ * 0.85) ? 0.03 : 0.14;
           const driftX = Math.sin(clockT * 0.65) * driftAmp;
@@ -24993,7 +25375,213 @@
           camReturnT = 0.85;
         }
 
-        return { start, stop, isRunning, shield, windup, attack, hit, clash, setAwakened, resize };
+        function resetCam() {
+          if (!running) return;
+          camReturnT = 0;
+          camShakeT = 0;
+          veilT = 0;
+          flashOverlayT = 0;
+          if (veilMat) veilMat.opacity = 0;
+          if (flashMat) flashMat.opacity = 0;
+          snapCamera(0, baseCamY, baseCamZ, 0, baseLookY, 0, 0);
+          camLerpSpeed = 6.0;
+        }
+
+        function playHappeningSfx(kind) {
+          if (typeof appState !== 'undefined' && appState.sfxEnabled === false) return;
+          try {
+            const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            if (kind === 'bees') {
+              // Buzzing swarm sawtooth with fast vibrato
+              const osc = ctx.createOscillator();
+              const lfo = ctx.createOscillator();
+              const lfoG = ctx.createGain();
+              const g = ctx.createGain();
+              osc.type = 'sawtooth'; osc.frequency.setValueAtTime(195, now);
+              osc.frequency.linearRampToValueAtTime(245, now + 0.35);
+              osc.frequency.linearRampToValueAtTime(185, now + 0.85);
+              lfo.frequency.setValueAtTime(28, now); lfoG.gain.setValueAtTime(22, now);
+              lfo.connect(lfoG); lfoG.connect(osc.frequency);
+              g.gain.setValueAtTime(0.001, now);
+              g.gain.linearRampToValueAtTime(0.11, now + 0.08);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.92);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(now); lfo.start(now);
+              osc.stop(now + 0.95); lfo.stop(now + 0.95);
+            } else if (kind === 'rock' || kind === 'log' || kind === 'mud') {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(kind === 'mud' ? 140 : 115, now);
+              osc.frequency.exponentialRampToValueAtTime(38, now + 0.36);
+              g.gain.setValueAtTime(0.24, now);
+              g.gain.exponentialRampToValueAtTime(0.001, now + 0.40);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(now); osc.stop(now + 0.42);
+            } else if (kind === 'monkey_nut') {
+              [0, 0.14, 0.28].forEach((dtOff, idx) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520 + idx * 70, now + dtOff);
+                osc.frequency.exponentialRampToValueAtTime(220, now + dtOff + 0.09);
+                g.gain.setValueAtTime(0.16, now + dtOff);
+                g.gain.exponentialRampToValueAtTime(0.001, now + dtOff + 0.10);
+                osc.connect(g); g.connect(ctx.destination);
+                osc.start(now + dtOff); osc.stop(now + dtOff + 0.11);
+              });
+            }
+          } catch (e) {}
+        }
+
+        function happening(kind, dmgSide) {
+          if (!running) return;
+          const def = (dmgSide === 'A') ? fighterA : fighterB;
+          if (!def) return;
+          const defY = 1.48 + def.hoverY;
+          playHappeningSfx(kind);
+
+          // Instant cinematic close-up cut onto the happening victim!
+          const hPx = def.baseX * 0.68 + (dmgSide === 'A' ? 0.36 : -0.36);
+          const hPy = Math.max(0.95, baseCamY * 0.58 + def.hoverY * 0.35);
+          const hPz = Math.max(4.6, baseCamZ * 0.62);
+          snapCamera(hPx, hPy, hPz, def.baseX * 0.78, defY * 0.96, 0, dmgSide === 'A' ? -0.06 : 0.06);
+          camTargetZ = Math.max(4.8, hPz * 1.08);
+          camLerpSpeed = 3.0;
+          camReturnT = 1.05;
+
+          hitstopT = 0.09;
+          camShakeT = 0.42; camShakeAmt = 0.24;
+          def.flashT = 0.26;
+          def.state = 'hit'; def.stateT = 0; def.stateDur = 0.58;
+
+          if (kind === 'bees') {
+            // 18 painted striped bees swarming erratically around the target!
+            for (let i = 0; i < 18; i++) {
+              const mat = new THREE.SpriteMaterial({ map: beeTex, transparent: true, opacity: 1.0, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.34 + Math.random() * 0.18;
+              sp.scale.set(sz, sz, 1);
+              sp.position.set(def.x, defY, 0.55);
+              fxGroup.add(sp);
+              particles.push({
+                kind: 'bee', mesh: sp, cx: def.x, cy: defY + (Math.random() - 0.5) * 0.45,
+                rad: 0.55 + Math.random() * 0.95, ang: Math.random() * Math.PI * 2,
+                angSpd: (Math.random() < 0.5 ? 1 : -1) * (7.5 + Math.random() * 5.5),
+                ph: Math.random() * 6.28, baseSize: sz, life: 1.45 + Math.random() * 0.35, maxLife: 1.8
+              });
+            }
+          } else if (kind === 'lightning') {
+            flashOverlayT = 0.18;
+            spawnLightningBolt(def.x, defY, ELEM_PALETTES.lightning, true);
+            if (typeof tryPlayBattleMp3 === 'function') tryPlayBattleMp3('special_hit', 0.90);
+          } else if (kind === 'rock') {
+            // Tumbling faceted boulders + heavy ground dust cloud
+            for (let i = 0; i < 12; i++) {
+              const mat = new THREE.SpriteMaterial({ map: rockTex, transparent: true, opacity: 1.0, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.42 + Math.random() * 0.42;
+              sp.position.set(def.x + (Math.random() - 0.5) * 1.4, defY + 1.8 + Math.random() * 1.6, 0.52);
+              sp.scale.set(sz, sz, 1);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp, vx: (Math.random() - 0.5) * 2.8, vy: -2.2 - Math.random() * 2.0, vz: (Math.random() - 0.5) * 0.6,
+                gravity: 9.5, spin: (Math.random() - 0.5) * 10, keepSize: true, keepOpaque: true,
+                baseSize: sz, life: 0.85 + Math.random() * 0.3, maxLife: 1.15
+              });
+            }
+            spawnGlowBurst(def.x, 0.22, 0.2, { core: 0xfef3c7, mid: 0xd97706, outer: 0x78350f }, 22, 4.2, 0.52, false, 3.2);
+            spawnShockwave(def.x, 0.35, 0.3, 0xfde68a, 0.4, 3.2, 0.36);
+          } else if (kind === 'log') {
+            // Tumbling wooden log + flying jungle leaves & bark dust
+            const lMat = new THREE.SpriteMaterial({ map: logTex, transparent: true, opacity: 1.0, depthWrite: false });
+            const lSp = new THREE.Sprite(lMat);
+            lSp.position.set(def.x - (dmgSide === 'A' ? -1.4 : 1.4), 0.75, 0.58);
+            lSp.scale.set(2.1, 1.05, 1);
+            fxGroup.add(lSp);
+            particles.push({
+              mesh: lSp, vx: (dmgSide === 'A' ? -2.2 : 2.2), vy: 2.2, vz: 0,
+              gravity: 8.5, spin: (dmgSide === 'A' ? 5.5 : -5.5), keepSize: true, keepOpaque: true,
+              baseSize: 2.1, aspectY: 0.5, life: 0.95, maxLife: 0.95
+            });
+            for (let i = 0; i < 14; i++) {
+              const mat = new THREE.SpriteMaterial({ map: leafTex, transparent: true, opacity: 0.95, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.32 + Math.random() * 0.24;
+              sp.position.set(def.x + (Math.random() - 0.5) * 1.1, 0.5 + Math.random() * 0.8, 0.55);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp, vx: (Math.random() - 0.5) * 4.2, vy: 2.2 + Math.random() * 2.8, vz: 0,
+                gravity: 4.5, spin: (Math.random() - 0.5) * 9, keepSize: true, baseSize: sz, life: 0.95, maxLife: 0.95
+              });
+            }
+          } else if (kind === 'mud') {
+            // Splashing dark glossy mud blobs erupting from underfoot
+            for (let i = 0; i < 24; i++) {
+              const mat = new THREE.SpriteMaterial({ map: dropletTex, color: i % 2 === 0 ? 0x78350f : 0x451a03, transparent: true, opacity: 0.96, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.34 + Math.random() * 0.36;
+              sp.position.set(def.x + (Math.random() - 0.5) * 1.1, 0.15, 0.52);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp, vx: (Math.random() - 0.5) * 3.8, vy: 3.0 + Math.random() * 3.8, vz: (Math.random() - 0.5) * 0.6,
+                gravity: 10.5, spin: (Math.random() - 0.5) * 6, keepOpaque: true, baseSize: sz, life: 0.9, maxLife: 0.9
+              });
+            }
+            spawnShockwave(def.x, 0.18, 0.35, 0x92400e, 0.4, 2.9, 0.40);
+          } else if (kind === 'ice_slip' || kind === 'blizzard') {
+            const count = kind === 'blizzard' ? 36 : 22;
+            for (let i = 0; i < count; i++) {
+              const mat = new THREE.SpriteMaterial({ map: flakeTex, color: i % 2 === 0 ? 0xffffff : 0x7dd3fc, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.28 + Math.random() * 0.36;
+              sp.position.set(kind === 'blizzard' ? (def.x - 2.6 + Math.random() * 1.6) : (def.x + (Math.random() - 0.5) * 1.1), kind === 'blizzard' ? (0.4 + Math.random() * 2.8) : 0.25, 0.55);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp, vx: kind === 'blizzard' ? (6.8 + Math.random() * 3.5) : ((Math.random() - 0.5) * 4.4),
+                vy: kind === 'blizzard' ? (-1.2 + Math.random() * 0.8) : (2.6 + Math.random() * 2.8), vz: 0,
+                gravity: kind === 'blizzard' ? 0.5 : 7.0, spin: 5, baseSize: sz, life: 0.95, maxLife: 0.95
+              });
+            }
+            spawnShockwave(def.x, kind === 'blizzard' ? defY : 0.25, 0.45, 0xbae6fd, 0.35, 3.4, 0.42);
+          } else if (kind === 'sandstorm') {
+            for (let i = 0; i < 32; i++) {
+              const mat = new THREE.SpriteMaterial({ map: i % 2 === 0 ? slashTex : glowTex, color: i % 2 === 0 ? 0xfdba74 : 0xd97706, transparent: true, opacity: 0.85, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.65 + Math.random() * 0.75;
+              sp.position.set(def.x - 2.8 + Math.random() * 1.5, 0.3 + Math.random() * 2.6, 0.55);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp, vx: 7.2 + Math.random() * 3.5, vy: 0.4 + Math.random() * 0.9, vz: 0,
+                gravity: 0, baseSize: sz, aspectY: i % 2 === 0 ? 0.28 : 0.75, life: 0.85, maxLife: 0.85
+              });
+            }
+          } else if (kind === 'monkey_nut') {
+            const fromDir = (dmgSide === 'A') ? 1 : -1;
+            for (let i = 0; i < 7; i++) {
+              const mat = new THREE.SpriteMaterial({ map: nutTex, transparent: true, opacity: 1.0, depthWrite: false });
+              const sp = new THREE.Sprite(mat);
+              const sz = 0.36 + Math.random() * 0.14;
+              sp.position.set(def.x + fromDir * (2.6 + i * 0.35), defY + 1.2 + (Math.random() - 0.5) * 0.8, 0.58);
+              fxGroup.add(sp);
+              particles.push({
+                mesh: sp, vx: -fromDir * (4.8 + Math.random() * 2.2), vy: 1.6 + Math.random() * 1.4, vz: 0,
+                gravity: 7.5, spin: -fromDir * 12, keepSize: true, keepOpaque: true, baseSize: sz, life: 0.85, maxLife: 0.85
+              });
+            }
+            spawnGlowBurst(def.x, defY + 0.35, 0.55, { core: 0xffffff, mid: 0xfacc15, outer: 0xf97316 }, 14, 3.8, 0.34, false, 4.0);
+          } else if (kind === 'wave') {
+            spawnElementalImpact(def.x, defY, 'water', ELEM_PALETTES.water, true, false);
+          } else if (kind === 'updraft') {
+            spawnElementalImpact(def.x, defY, 'wind', ELEM_PALETTES.wind, true, false);
+          } else {
+            spawnGlowBurst(def.x, defY, 0.45, ELEM_PALETTES.earth, 20, 4.0, 0.40, false, 5.0);
+          }
+        }
+
+        return { start, stop, isRunning, shield, windup, attack, hit, clash, happening, setAwakened, resize, resetCam };
       })();
 
       function playCurrentMatchWithPrediction(predictedSide) {
@@ -25028,7 +25616,7 @@
         }
         if ($('arena-fiery-title')) {
           const baseEp = FIGHTER_EPITHETS[fa.id] || fa.name;
-          $('arena-fiery-title').textContent = fa.rivalOwner ? `⚡ ${fa.rivalOwner}・${fa.name}` : baseEp;
+          $('arena-fiery-title').textContent = fa.rivalOwner ? `${fa.rivalOwner}・${fa.name}` : baseEp;
         }
         $('arena-img-a').src = fa.img;
         $('arena-img-b').src = fb.img;
@@ -25101,13 +25689,19 @@
         let sIdx = 0;
         const finishMatch = () => {
           if (!tournState) return;
+          stopTournamentTimers();
           if (typeof Arena3D !== 'undefined') Arena3D.stop(true);
           if ($('arena-start-banner')) $('arena-start-banner').classList.add('hidden');
-          if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play'); }
+          if ($('arena-ko-banner')) $('arena-ko-banner').classList.add('hidden');
+          if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
+          if ($('arena-pinch-vignette')) $('arena-pinch-vignette').classList.add('hidden');
+          if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play', 'koma-side-b'); }
+          if ($('arena-koma-slash')) $('arena-koma-slash').innerHTML = '';
           if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
           if ($('arena-flash')) $('arena-flash').classList.add('hidden');
           if ($('arena-cutin')) $('arena-cutin').classList.add('hidden');
-        if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
+          if ($('arena-cutin-inner')) $('arena-cutin-inner').classList.remove('anim-cutin-a', 'anim-cutin-b');
+          if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
           if ($('arena-speedlines')) $('arena-speedlines').classList.add('hidden');
           if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
           if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
@@ -25261,9 +25855,10 @@
                     : `<polygon points="200,18 228,150 375,110 258,205 385,300 232,254 200,385 168,254 15,300 142,205 25,110 172,150" fill="none" stroke="#ffffff" stroke-width="6" opacity="0.85"/><circle cx="200" cy="200" r="125" fill="none" stroke="${kth.accent}" stroke-width="5" stroke-dasharray="28 14" opacity="0.85"/>`;
                 }
                 if (komaStamp) {
+                  const _kSk = String(attFighter.skill || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '').trim() || '必殺技';
                   komaStamp.textContent = isKoStep
                     ? '決着の一撃！！'
-                    : (isSpec ? `${attFighter.skill || '必殺技'}！！` : (st.isCounter || _relCounter ? '反撃一閃！！' : '会心の一撃！！'));
+                    : (isSpec ? `${_kSk}！！` : (st.isCounter || _relCounter ? '反撃一閃！！' : '会心の一撃！！'));
                 }
                 komaEl.classList.remove('hidden', 'anim-koma-play');
                 void komaEl.offsetWidth;
@@ -25367,6 +25962,8 @@
                 const stA = getElementStyleForFighter(fa.id, 'hit');
                 const stB = getElementStyleForFighter(fb.id, 'hit');
                 Arena3D.clash(stA, stB);
+              } else if (st.sfx === 'happening' && (st.dmgSide === 'A' || st.dmgSide === 'B') && typeof Arena3D.happening === 'function') {
+                Arena3D.happening(st.hapKind || 'rock', st.dmgSide);
               } else if (st.dmgSide === 'A' || st.dmgSide === 'B') {
                 Arena3D.hit(st.dmgSide, elemStyle, isSpec || !!st.isGuts, isKoStep);
               }
@@ -25472,8 +26069,9 @@
                 ice: '氷結ストライク！', earth: '大地の一撃！', poison: '猛毒ファング！',
                 claw: '烈爪スラッシュ！', lightning: '雷撃スマッシュ！'
               };
+              const _tSk = String(attFighter.skill || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '').trim() || '必殺技';
               const skillLabel = (isSpec || isKoStep)
-                ? `${attFighter.skill || '必殺技'}！！`
+                ? `${_tSk}！！`
                 : (_isCounterAct ? '反撃一閃！！' : (_isCritAct ? '急所ストライク！！' : (elemVerbMap[elemStyle] || '猛攻アタック！')));
               telopTxt.textContent = skillLabel;
               telopInner.className = (isSpec || isKoStep) ? 'telop-plate-spec' : 'telop-plate-norm';
@@ -25554,7 +26152,8 @@
                 cutinBadgeEl.style.backgroundColor = th.badgeBg;
                 cutinBadgeEl.style.color = th.badgeTxt;
               }
-              $('arena-cutin-title').textContent = `${attFighter.skill || '必殺技'}！！`;
+              const _cSk = String(attFighter.skill || '必殺技').replace(/^[^ぁ-んァ-ヶ一-龥A-Za-z0-9]+/, '').trim() || '必殺技';
+              $('arena-cutin-title').textContent = `${_cSk}！！`;
               if (cutinVeilEl) {
                 cutinVeilEl.classList.remove('hidden');
                 void cutinVeilEl.offsetWidth;
@@ -25615,9 +26214,13 @@
             stopTournamentTimers();
             if (flashEl) flashEl.classList.add('hidden');
             if (cutinEl) cutinEl.classList.add('hidden');
+            if (cutinInner) cutinInner.classList.remove('anim-cutin-a', 'anim-cutin-b');
             if ($('arena-cutin-veil')) { $('arena-cutin-veil').classList.remove('is-active'); $('arena-cutin-veil').classList.add('hidden'); }
-            if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play'); }
+            if ($('arena-impact-koma')) { $('arena-impact-koma').classList.add('hidden'); $('arena-impact-koma').classList.remove('anim-koma-play', 'koma-side-b'); }
+            if ($('arena-koma-slash')) $('arena-koma-slash').innerHTML = '';
+            if ($('arena-skill-telop')) $('arena-skill-telop').classList.add('hidden');
             if ($('arena-clash-art-overlay')) $('arena-clash-art-overlay').classList.add('hidden');
+            if (isManualSkip && typeof Arena3D !== 'undefined' && typeof Arena3D.resetCam === 'function') Arena3D.resetCam();
             const nextDelayMs = isManualSkip ? 140 : (isKoStep ? 350 : 750);
             tournBattleTimerId = setTimeout(runAct, nextDelayMs);
           };
