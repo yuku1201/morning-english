@@ -2689,9 +2689,58 @@
     }
     .f25-vol-stat-row {
       display: grid;
-      grid-template-columns: 62px 1fr 30px 26px;
+      grid-template-columns: 62px 1fr 30px 24px 24px;
+      align-items: center;
+      gap: 4px;
+    }
+    .f25-vol-sp-btn.minus {
+      background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+      border-color: #94a3b8;
+      color: #475569;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.12);
+    }
+    .f25-vol-sp-reset {
+      font-size: 10px; font-weight: 900; color: #0369a1;
+      background: #f0f9ff; border: 1.5px solid #7dd3fc;
+      padding: 1.5px 7px; border-radius: 999px; cursor: pointer;
+      white-space: nowrap;
+    }
+    .f25-vol-sp-reset:active { transform: scale(0.95); }
+    .f25-vol-sp-reset:disabled {
+      opacity: 0.35; cursor: default; background: #f1f5f9; border-color: #cbd5e1; color: #94a3b8;
+    }
+    .f25-vol-mv-stat {
+      margin-top: 2px;
+      margin-bottom: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.96) 0%, rgba(255, 255, 255, 0.96) 100%);
+      border: 1.5px solid rgba(5, 150, 105, 0.38);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.09);
+    }
+    .f25-vol-mv-stat-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 6px; flex-wrap: wrap;
+    }
+    .f25-vol-mv-stat-name {
+      font-size: 12px; font-weight: 900; color: #064e3b;
+    }
+    .f25-vol-mv-stat-pos {
+      font-size: 10px; font-weight: 900; color: #047857;
+      background: #d1fae5; border: 1px solid #6ee7b7;
+      padding: 1.5px 7px; border-radius: 999px;
+    }
+    .f25-vol-mv-stat-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 30px;
       align-items: center;
       gap: 5px;
+    }
+    .f25-vol-mv-stat-foot {
+      margin-top: 6px; padding-top: 5px;
+      border-top: 1px dashed rgba(5, 150, 105, 0.25);
+      font-size: 10px; font-weight: 800; color: #065f46;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
     }
     .f25-vol-stat-lbl {
       font-size: 10.5px;
@@ -2749,6 +2798,103 @@
     }
     .f25-vol-exp-txt {
       font-size: 9.5px; font-weight: 800; color: #7c4a1d; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .f25-vol-mode-sub {
+      text-align: center; font-size: 12px; font-weight: 800; color: #7c5230;
+      margin: -4px 0 10px; letter-spacing: 0.04em;
+    }
+    .f25-vol-hero-stack { display: flex; flex-direction: column; gap: 11px; margin-bottom: 12px; }
+    .f25-vol-hero-banner {
+      position: relative; overflow: hidden; width: 100%; min-height: 138px;
+      border-radius: 18px; padding: 14px 120px 14px 15px;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      box-sizing: border-box;
+    }
+    .f25-vol-hero-banner:active { transform: scale(0.975); }
+    .f25-vol-hero-banner.practice {
+      background: linear-gradient(132deg, #0369a1 0%, #0ea5e9 52%, #38bdf8 100%);
+      border: 2.5px solid #bae6fd;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34), inset 0 1px 0 rgba(255,255,255,0.45);
+      color: #ffffff;
+    }
+    .f25-vol-hero-banner.match {
+      background: linear-gradient(132deg, #052e16 0%, #047857 48%, #0f172a 100%);
+      border: 2.5px solid #facc15;
+      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.42), inset 0 1px 0 rgba(254, 240, 138, 0.5);
+      color: #ffffff;
+    }
+    .f25-vol-hero-banner::before {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(-24deg, rgba(255,255,255,0.08) 0 12px, transparent 12px 26px);
+    }
+    .f25-vol-hero-banner.match::before {
+      background:
+        radial-gradient(circle at 86% 24%, rgba(250, 204, 21, 0.34), transparent 56%),
+        repeating-linear-gradient(-24deg, rgba(250, 204, 21, 0.08) 0 10px, transparent 10px 24px);
+    }
+    .f25-vol-hero-kicker {
+      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
+      padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.22); color: #fff; backdrop-filter: blur(2px);
+    }
+    .f25-vol-hero-banner.match .f25-vol-hero-kicker {
+      background: linear-gradient(90deg, #facc15, #f59e0b); color: #1c1917;
+    }
+    .f25-vol-hero-title {
+      position: relative; z-index: 2; font-size: 20px; font-weight: 900; line-height: 1.15;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.30); letter-spacing: 0.02em;
+    }
+    .f25-vol-hero-desc {
+      position: relative; z-index: 2; font-size: 12px; font-weight: 800; opacity: 0.96; line-height: 1.3;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    }
+    .f25-vol-hero-tags {
+      position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px;
+    }
+    .f25-vol-hero-tag {
+      font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
+      background: rgba(15, 23, 42, 0.32); border: 1px solid rgba(255,255,255,0.28); color: #fff;
+    }
+    .f25-vol-hero-banner.match .f25-vol-hero-tag {
+      background: rgba(250, 204, 21, 0.18); border-color: rgba(250, 204, 21, 0.55); color: #fef08a;
+    }
+    .f25-vol-hero-art {
+      position: absolute; right: 6px; bottom: 0; top: 0; width: 118px; pointer-events: none; z-index: 1;
+    }
+    .f25-vol-hero-art img {
+      position: absolute; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.32));
+    }
+    .f25-vol-hero-art .art-main { right: 2px; bottom: -4px; width: 88px; height: 112px; z-index: 2; }
+    .f25-vol-hero-art .art-sub1 { right: 56px; bottom: 4px; width: 58px; height: 74px; z-index: 1; opacity: 0.92; }
+    .f25-vol-hero-art .art-sub2 { right: -4px; top: 4px; width: 52px; height: 64px; z-index: 1; opacity: 0.88; }
+    .f25-vol-hero-art.mv-art {
+      width: 122px; right: 0; overflow: hidden;
+    }
+    .f25-vol-hero-art.mv-art .mv-face {
+      position: absolute; border-radius: 50%; overflow: hidden;
+      border: 2.5px solid #facc15; background: radial-gradient(circle at 50% 30%, #ecfdf5, #a7f3d0);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.42);
+    }
+    .f25-vol-hero-art.mv-art .mv-face img {
+      position: static; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
+      transform: scale(2.85) translateY(18%); transform-origin: 50% 10%; filter: none;
+    }
+    .f25-vol-hero-art.mv-art .mv-face.f1 { width: 74px; height: 74px; right: 10px; top: 14px; z-index: 2; }
+    .f25-vol-hero-art.mv-art .mv-face.f2 { width: 56px; height: 56px; right: 54px; bottom: 10px; z-index: 3; border-color: #fef08a; }
+    .f25-vol-prep-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
+    }
+    .f25-vol-prep-back {
+      background: #fffaf0; color: #5c3415; border: 1.5px solid #d6bfa0; border-radius: 999px;
+      padding: 4px 11px; font-size: 11px; font-weight: 900; cursor: pointer;
+    }
+    .f25-vol-prep-pill {
+      padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 900; color: #fff;
+      background: linear-gradient(90deg, #0284c7, #0ea5e9);
+    }
+    .f25-vol-prep-pill.mv {
+      background: linear-gradient(90deg, #047857, #065f46); border: 1px solid #facc15; color: #fef08a;
     }
     .f25-vol-mode-tabs {
       display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px;
@@ -7471,56 +7617,88 @@
                   <div id="f25-volley-setup" class="hidden">
                     <div class="f25-vol-card" role="dialog" aria-modal="true" aria-label="ビーチバレー じゅんび">
                       <div class="f25-vol-title">🏐 南のビーチ 2on2 えいごバレー</div>
-                      <div class="f25-vol-mode-tabs" role="tablist" aria-label="対戦モード">
-                        <button type="button" class="f25-vol-mode-btn active" data-vol-mode="free">
-                          <span>🏐 れんしゅうモード</span>
-                          <em>5点・けいけんちUP！</em>
-                        </button>
-                        <button type="button" class="f25-vol-mode-btn mv" data-vol-mode="marvelous">
-                          <span>🏆 しあいモード</span>
-                          <em>7点・マーヴェラス戦（コイン）</em>
-                        </button>
-                      </div>
-                      <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
-                      <div class="f25-vol-partners">
-                        <button type="button" class="f25-vol-pbtn active" data-vol-partner="panda">
-                          <span class="f25-vol-plv" data-vol-plv="panda">Lv.1</span>
-                          <img src="./assets/images/093_wc_panda_4de2016dec.webp" alt="パンダ">
-                          <span>パンダ</span>
-                          <em class="f25-vol-pos s" style="font-style:normal;">S セッター</em>
-                        </button>
-                        <button type="button" class="f25-vol-pbtn" data-vol-partner="elephant">
-                          <span class="f25-vol-plv" data-vol-plv="elephant">Lv.1</span>
-                          <img src="./assets/images/097_wc_elephant_9c36990066.webp" alt="ゾウ">
-                          <span>ゾウ</span>
-                          <em class="f25-vol-pos l" style="font-style:normal;">L リベロ</em>
-                        </button>
-                        <button type="button" class="f25-vol-pbtn" data-vol-partner="tiger">
-                          <span class="f25-vol-plv" data-vol-plv="tiger">Lv.1</span>
-                          <img src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="トラ">
-                          <span>トラ</span>
-                          <em class="f25-vol-pos oh" style="font-style:normal;">OH エース</em>
-                        </button>
-                      </div>
-                      <div id="f25-vol-stat-panel" class="f25-vol-stat-panel" aria-live="polite"></div>
-                      <div id="f25-vol-free-box">
-                        <div class="f25-vol-sec-lbl">🔥 つよさ</div>
-                        <div class="f25-vol-seg">
-                          <button type="button" class="f25-vol-sbtn" data-vol-diff="easy">よわい</button>
-                          <button type="button" class="f25-vol-sbtn active" data-vol-diff="normal">ふつう</button>
-                          <button type="button" class="f25-vol-sbtn" data-vol-diff="hard">つよい</button>
+                      <div id="f25-vol-step-mode">
+                        <div class="f25-vol-mode-sub">どちらの モードで あそぶ？</div>
+                        <div class="f25-vol-hero-stack">
+                          <button type="button" class="f25-vol-hero-banner practice" data-vol-mode="free">
+                            <span class="f25-vol-hero-kicker">PRACTICE ・ 5点さきどり</span>
+                            <span class="f25-vol-hero-title">🏐 れんしゅうモード</span>
+                            <span class="f25-vol-hero-desc">きみ＆どうぶつを どんどんレベルアップ！</span>
+                            <span class="f25-vol-hero-tags">
+                              <span class="f25-vol-hero-tag">⚡ けいけんち大UP</span>
+                              <span class="f25-vol-hero-tag">🐾 全員にEXP</span>
+                            </span>
+                            <span class="f25-vol-hero-art" aria-hidden="true">
+                              <img class="art-sub1" src="./assets/images/097_wc_elephant_9c36990066.webp" alt="">
+                              <img class="art-sub2" src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="">
+                              <img class="art-main" src="./assets/images/093_wc_panda_4de216dec.webp" alt="">
+                            </span>
+                          </button>
+                          <button type="button" class="f25-vol-hero-banner match" data-vol-mode="marvelous">
+                            <span class="f25-vol-hero-kicker">PRO MATCH ・ 7点さきどり</span>
+                            <span class="f25-vol-hero-title">🏆 しあいモード</span>
+                            <span class="f25-vol-hero-desc">大阪マーヴェラス 4連戦に ちょうせん！</span>
+                            <span class="f25-vol-hero-tags">
+                              <span class="f25-vol-hero-tag">🪙 勝100 / 初+200</span>
+                              <span class="f25-vol-hero-tag">🔥 負けても50コイン</span>
+                            </span>
+                            <span class="f25-vol-hero-art mv-art" aria-hidden="true">
+                              <span class="mv-face f1"><img src="./assets/images/mv_tokumoto_ready.png" alt=""></span>
+                              <span class="mv-face f2"><img src="./assets/images/mv_furukawa_ready.png" alt=""></span>
+                            </span>
+                          </button>
+                        </div>
+                        <div class="f25-vol-actions">
+                          <button id="f25-vol-btn-cancel" type="button" class="f25-vol-back" style="width:100%;">もどる</button>
                         </div>
                       </div>
-                      <div id="f25-vol-mv-box" class="hidden">
-                        <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦</div>
-                        <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
-                      </div>
-                      <div class="f25-vol-sec-lbl">🎨 ボールスキン（3D）</div>
-                      <div id="f25-vol-skins" class="f25-vol-skins" role="group" aria-label="ボールスキンえらび"></div>
-                      <div id="f25-vol-skin-hint" class="f25-vol-skin-hint"></div>
-                      <div class="f25-vol-actions">
-                        <button id="f25-vol-btn-cancel" type="button" class="f25-vol-back">もどる</button>
-                        <button id="f25-vol-btn-start" type="button" class="f25-vol-start">🏐 試合スタート！</button>
+                      <div id="f25-vol-step-prep" class="hidden">
+                        <div class="f25-vol-prep-bar">
+                          <button id="f25-vol-btn-mode-back" type="button" class="f25-vol-prep-back">◀ モードえらび</button>
+                          <span id="f25-vol-prep-pill" class="f25-vol-prep-pill">🏐 れんしゅうモード</span>
+                        </div>
+                        <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
+                        <div class="f25-vol-partners">
+                          <button type="button" class="f25-vol-pbtn active" data-vol-partner="panda">
+                            <span class="f25-vol-plv" data-vol-plv="panda">Lv.1</span>
+                            <img src="./assets/images/093_wc_panda_4de216dec.webp" alt="パンダ">
+                            <span>パンダ</span>
+                            <em class="f25-vol-pos s" style="font-style:normal;">S セッター</em>
+                          </button>
+                          <button type="button" class="f25-vol-pbtn" data-vol-partner="elephant">
+                            <span class="f25-vol-plv" data-vol-plv="elephant">Lv.1</span>
+                            <img src="./assets/images/097_wc_elephant_9c36990066.webp" alt="ゾウ">
+                            <span>ゾウ</span>
+                            <em class="f25-vol-pos l" style="font-style:normal;">L リベロ</em>
+                          </button>
+                          <button type="button" class="f25-vol-pbtn" data-vol-partner="tiger">
+                            <span class="f25-vol-plv" data-vol-plv="tiger">Lv.1</span>
+                            <img src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="トラ">
+                            <span>トラ</span>
+                            <em class="f25-vol-pos oh" style="font-style:normal;">OH エース</em>
+                          </button>
+                        </div>
+                        <div id="f25-vol-stat-panel" class="f25-vol-stat-panel" aria-live="polite"></div>
+                        <div id="f25-vol-free-box">
+                          <div class="f25-vol-sec-lbl">🔥 つよさ</div>
+                          <div class="f25-vol-seg">
+                            <button type="button" class="f25-vol-sbtn" data-vol-diff="easy">よわい</button>
+                            <button type="button" class="f25-vol-sbtn active" data-vol-diff="normal">ふつう</button>
+                            <button type="button" class="f25-vol-sbtn" data-vol-diff="hard">つよい</button>
+                          </div>
+                        </div>
+                        <div id="f25-vol-mv-box" class="hidden">
+                          <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦</div>
+                          <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
+                          <div id="f25-vol-mv-stat" class="f25-vol-mv-stat" aria-live="polite"></div>
+                        </div>
+                        <div class="f25-vol-sec-lbl">🎨 ボールスキン（3D）</div>
+                        <div id="f25-vol-skins" class="f25-vol-skins" role="group" aria-label="ボールスキンえらび"></div>
+                        <div id="f25-vol-skin-hint" class="f25-vol-skin-hint"></div>
+                        <div class="f25-vol-actions">
+                          <button id="f25-vol-btn-prep-back2" type="button" class="f25-vol-back">◀ モード</button>
+                          <button id="f25-vol-btn-start" type="button" class="f25-vol-start">🏐 試合スタート！</button>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -47888,6 +48066,39 @@
         renderVolleyPartnerBadges();
         renderVolleyResultSpBox(bid);
       }
+      function refundVolleyBuddySp(bid, statKey) {
+        const validKeys = ['atk', 'def', 'srv', 'blk', 'tec'];
+        if (!validKeys.includes(statKey)) return;
+        const prog = ensureVolleyBuddyProg(bid);
+        const curBon = prog.bonus[statKey] || 0;
+        if (curBon <= 0) return;
+        prog.bonus[statKey] = curBon - 1;
+        prog.sp = (prog.sp || 0) + 1;
+        if (typeof saveState === 'function') saveState();
+        if (typeof playVolleySfx === 'function') playVolleySfx('toss');
+        renderVolleyPartnerStats(bid);
+        renderVolleyPartnerBadges();
+        renderVolleyResultSpBox(bid);
+      }
+      function resetVolleyBuddySp(bid) {
+        const validKeys = ['atk', 'def', 'srv', 'blk', 'tec'];
+        const prog = ensureVolleyBuddyProg(bid);
+        let refunded = 0;
+        validKeys.forEach((k) => {
+          const b = prog.bonus[k] || 0;
+          if (b > 0) {
+            refunded += b;
+            prog.bonus[k] = 0;
+          }
+        });
+        if (refunded <= 0) return;
+        prog.sp = (prog.sp || 0) + refunded;
+        if (typeof saveState === 'function') saveState();
+        if (typeof playVolleySfx === 'function') playVolleySfx('toss');
+        renderVolleyPartnerStats(bid);
+        renderVolleyPartnerBadges();
+        renderVolleyResultSpBox(bid);
+      }
       function renderVolleyResultSpBox(bid) {
         const box = document.getElementById('f25-vol-res-sp');
         if (!box) return;
@@ -47981,6 +48192,48 @@
             buildVolleyActors();
           });
         });
+        renderVolleyMarvelousStats(cleared, maxUnlockedIdx);
+      }
+      function renderVolleyMarvelousStats(clearedOpt, maxUnlockedOpt) {
+        const box = document.getElementById('f25-vol-mv-stat');
+        if (!box) return;
+        let cleared = (typeof clearedOpt === 'number') ? clearedOpt : 0;
+        if (typeof clearedOpt !== 'number') {
+          try { if (typeof getFarmState === 'function') cleared = getFarmState().volleyMvCleared || 0; } catch (_) {}
+        }
+        const maxUnlockedIdx = (typeof maxUnlockedOpt === 'number')
+          ? maxUnlockedOpt
+          : Math.min(VOLLEY_MARVELOUS_STAGES.length - 1, cleared);
+        const curIdx = Math.max(0, Math.min(maxUnlockedIdx, (typeof volleyGame !== 'undefined' && volleyGame && typeof volleyGame.mvStageIdx === 'number') ? volleyGame.mvStageIdx : 0));
+        const st = VOLLEY_MARVELOUS_STAGES[curIdx] || VOLLEY_MARVELOUS_STAGES[0];
+        const boss = VOLLEY_MARVELOUS_PLAYERS[st.bossId] || VOLLEY_MARVELOUS_PLAYERS.mv_tokumoto;
+        const s = boss.stats || { atk: 5, def: 5, srv: 5, blk: 5, tec: 5 };
+        const isCleared = cleared >= st.stage;
+        const rows = [
+          { lbl: 'こうげき', val: s.atk },
+          { lbl: 'しゅび',   val: s.def },
+          { lbl: 'サーブ',   val: s.srv },
+          { lbl: 'ブロック', val: s.blk },
+          { lbl: 'テクニック', val: s.tec }
+        ];
+        const rowsHtml = rows.map((r) => {
+          const v = Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round(r.val || 1)));
+          const cls = v >= 7 ? 'on-hi' : (v >= 4 ? 'on-mid' : 'on-lo');
+          let segs = '';
+          for (let i = 1; i <= VOLLEY_STAT_MAX; i++) {
+            segs += `<span class="f25-vol-stat-seg${i <= v ? ' ' + cls : ''}"></span>`;
+          }
+          return `<div class="f25-vol-mv-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span></div>`;
+        }).join('');
+        const nextHint = isCleared
+          ? '✅ クリアずみ（勝利 +100コイン）'
+          : '🎁 初勝利で合計 +300コイン！';
+        box.innerHTML = `<div class="f25-vol-mv-stat-head">`
+          + `<span class="f25-vol-mv-stat-name">${boss.emoji} #${boss.num} ${boss.name}（${boss.nick}）</span>`
+          + `<span class="f25-vol-mv-stat-pos">${boss.pos} ${boss.posJa}</span>`
+          + `</div>`
+          + `<div class="f25-vol-stat-rows">${rowsHtml}</div>`
+          + `<div class="f25-vol-mv-stat-foot"><span>${st.label} ／ 制限 ${st.timeSec.toFixed(1)}秒</span><span>${nextHint}</span></div>`;
       }
       function renderVolleyPartnerStats(id) {
         const panel = document.getElementById('f25-vol-stat-panel');
@@ -48008,6 +48261,8 @@
           { key: 'blk', lbl: 'ブロック', val: s.blk },
           { key: 'tec', lbl: 'テクニック', val: s.tec }
         ];
+        const bon = (prog && prog.bonus) ? prog.bonus : {};
+        const totalBonus = ['atk', 'def', 'srv', 'blk', 'tec'].reduce((acc, k) => acc + (bon[k] || 0), 0);
         const rowsHtml = rows.map((r) => {
           const v = Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round(r.val || 1)));
           const cls = v >= 7 ? 'on-hi' : (v >= 4 ? 'on-mid' : 'on-lo');
@@ -48015,17 +48270,19 @@
           for (let i = 1; i <= VOLLEY_STAT_MAX; i++) {
             segs += `<span class="f25-vol-stat-seg${i <= v ? ' ' + cls : ''}"></span>`;
           }
+          const canSub = (bon[r.key] || 0) > 0;
           const canAdd = sp > 0 && v < VOLLEY_STAT_MAX;
-          return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span><button type="button" class="f25-vol-sp-btn" data-vol-sp-stat="${r.key}"${canAdd ? '' : ' disabled'} aria-label="${r.lbl}を1上げる">+</button></div>`;
+          return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span><button type="button" class="f25-vol-sp-btn minus" data-vol-sp-sub="${r.key}"${canSub ? '' : ' disabled'} aria-label="${r.lbl}を1もどす">−</button><button type="button" class="f25-vol-sp-btn" data-vol-sp-stat="${r.key}"${canAdd ? '' : ' disabled'} aria-label="${r.lbl}を1上げる">+</button></div>`;
         }).join('');
         const tabsHtml = `<div class="f25-vol-stat-tabs">`
           + `<button type="button" class="f25-vol-stat-tab${isYouView ? ' active' : ''}" data-vol-stat-who="you">👦 きみ <em class="${youSp > 0 ? 'has-sp' : ''}">${youSp > 0 ? `Lv.${youProg.lv} +${youSp}` : `Lv.${youProg.lv}`}</em></button>`
           + `<button type="button" class="f25-vol-stat-tab${!isYouView ? ' active' : ''}" data-vol-stat-who="${pMeta.id}">${pMeta.emoji} ${pMeta.name} <em class="${partSp > 0 ? 'has-sp' : ''}">${partSp > 0 ? `Lv.${partProg.lv} +${partSp}` : `Lv.${partProg.lv}`}</em></button>`
           + `</div>`;
-        const spPill = `<span class="f25-vol-sp-pill${sp > 0 ? '' : ' zero'}">${sp > 0 ? `✨ のこりSP ${sp}（＋で強化！）` : 'SP 0'}</span>`;
+        const spPill = `<span class="f25-vol-sp-pill${sp > 0 ? '' : ' zero'}">${sp > 0 ? `✨ のこりSP ${sp}` : 'SP 0'}</span>`;
+        const resetBtn = `<button type="button" class="f25-vol-sp-reset" data-vol-sp-reset="1"${totalBonus > 0 ? '' : ' disabled'}>↺ ふりなおし</button>`;
         const expRow = `<div class="f25-vol-exp-row"><div class="f25-vol-exp-bar"><div class="f25-vol-exp-fill" style="width:${expPct}%"></div></div><span class="f25-vol-exp-txt">${isMaxLv ? 'MAX Lv.20' : `EXP ${prog.exp || 0}/${nextExp}`}</span></div>`;
         const spHtml = b.specialName ? `<div class="f25-vol-stat-sp"><span>⚡ ひっさつわざ</span><span class="f25-vol-stat-sp-val">${b.specialName}</span></div>` : '';
-        panel.innerHTML = `${tabsHtml}<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}</div></div>${expRow}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.innerHTML = `${tabsHtml}<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}${resetBtn}</div></div>${expRow}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
         panel.querySelectorAll('[data-vol-stat-who]').forEach((tabBtn) => {
           tabBtn.addEventListener('click', () => {
             renderVolleyPartnerStats(tabBtn.getAttribute('data-vol-stat-who'));
@@ -48036,6 +48293,17 @@
             spendVolleyBuddySp(b.id, btn.getAttribute('data-vol-sp-stat'));
           });
         });
+        panel.querySelectorAll('[data-vol-sp-sub]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            refundVolleyBuddySp(b.id, btn.getAttribute('data-vol-sp-sub'));
+          });
+        });
+        const rstEl = panel.querySelector('[data-vol-sp-reset]');
+        if (rstEl) {
+          rstEl.addEventListener('click', () => {
+            resetVolleyBuddySp(b.id);
+          });
+        }
       }
       const VOLLEY_DIFFS = {
         easy:   { timeSec: 15.0, cpuMistake: 0.48, blockRate: 0.12, aceThreshold: 0.48, coinMult: 1, winCoins: 30,  firstCoins: 50,  cup: '🥉', cupName: 'ブロンズ', label: 'よわい' },
@@ -54713,10 +54981,9 @@
         if (volOverlayEl) volOverlayEl.classList.remove('hidden');
         if (volSetupEl) {
           volSetupEl.classList.remove('hidden');
-          const _isMvMode = (volleyGame.mode === 'marvelous');
-          volSetupEl.querySelectorAll('[data-vol-mode]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-vol-mode') === volleyGame.mode));
-          if ($('f25-vol-free-box')) $('f25-vol-free-box').classList.toggle('hidden', _isMvMode);
-          if ($('f25-vol-mv-box')) $('f25-vol-mv-box').classList.toggle('hidden', !_isMvMode);
+          // v280: Start on Step 1 (big hero mode banners); tapping a banner enters Step 2 prep screen
+          if ($('f25-vol-step-mode')) $('f25-vol-step-mode').classList.remove('hidden');
+          if ($('f25-vol-step-prep')) $('f25-vol-step-prep').classList.add('hidden');
           renderVolleyPartnerBadges();
           renderVolleyPartnerStats(volleyGame.partnerId);
           renderVolleyMarvelousGrid();
@@ -54731,7 +54998,7 @@
               const rec = (id === 'normal' && (fsW.easy || 0) >= 1 && w === 0)
                 ? '<span class="f25-vol-diff-rec">つぎコレ!</span>'
                 : ((id === 'hard' && (fsW.normal || 0) >= 1 && w === 0) ? '<span class="f25-vol-diff-rec">王者挑戦!</span>' : '');
-              const subTxt = w > 0 ? `🪙×${d.coinMult}・${w}勝` : (id === 'easy' ? `🪙×1・きほん` : `🪙×${d.coinMult}`);
+              const subTxt = w > 0 ? `⚡EXP・${w}勝` : (id === 'easy' ? 'きほん練習' : '⚡EXPアップ');
               btn.innerHTML = `<span>${d.cup} ${d.label}</span><span class="f25-vol-diff-sub">${subTxt}</span>${rec}`;
               btn.classList.toggle('active', id === volleyGame.diffId);
             });
@@ -55812,17 +56079,40 @@
         });
       }
       if (volSetupEl) {
+        const showVolleyModeStep = () => {
+          if ($('f25-vol-step-mode')) $('f25-vol-step-mode').classList.remove('hidden');
+          if ($('f25-vol-step-prep')) $('f25-vol-step-prep').classList.add('hidden');
+          if (volSetupEl) volSetupEl.scrollTop = 0;
+        };
+        const showVolleyPrepStep = (modeKey) => {
+          volleyGame.mode = modeKey || 'free';
+          const _isMv = (volleyGame.mode === 'marvelous');
+          if ($('f25-vol-step-mode')) $('f25-vol-step-mode').classList.add('hidden');
+          if ($('f25-vol-step-prep')) $('f25-vol-step-prep').classList.remove('hidden');
+          if ($('f25-vol-free-box')) $('f25-vol-free-box').classList.toggle('hidden', _isMv);
+          if ($('f25-vol-mv-box')) $('f25-vol-mv-box').classList.toggle('hidden', !_isMv);
+          const pill = $('f25-vol-prep-pill');
+          if (pill) {
+            pill.textContent = _isMv ? '🏆 しあいモード（7点）' : '🏐 れんしゅうモード（5点）';
+            pill.classList.toggle('mv', _isMv);
+          }
+          const stBtn = $('f25-vol-btn-start');
+          if (stBtn) stBtn.textContent = _isMv ? '🏆 試合スタート！' : '🏐 れんしゅうスタート！';
+          renderVolleyPartnerBadges();
+          renderVolleyPartnerStats(volleyGame.partnerId);
+          if (_isMv) renderVolleyMarvelousGrid();
+          renderVolleySkinSelector();
+          buildVolleyActors();
+          if (volSetupEl) volSetupEl.scrollTop = 0;
+        };
         volSetupEl.querySelectorAll('[data-vol-mode]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            volleyGame.mode = btn.getAttribute('data-vol-mode') || 'free';
-            const _isMv = (volleyGame.mode === 'marvelous');
-            volSetupEl.querySelectorAll('[data-vol-mode]').forEach((b) => b.classList.toggle('active', b === btn));
-            if ($('f25-vol-free-box')) $('f25-vol-free-box').classList.toggle('hidden', _isMv);
-            if ($('f25-vol-mv-box')) $('f25-vol-mv-box').classList.toggle('hidden', !_isMv);
-            if (_isMv) renderVolleyMarvelousGrid();
-            buildVolleyActors();
+            try { playVolleySfx('toss'); } catch (_) {}
+            showVolleyPrepStep(btn.getAttribute('data-vol-mode') || 'free');
           });
         });
+        if ($('f25-vol-btn-mode-back')) $('f25-vol-btn-mode-back').addEventListener('click', showVolleyModeStep);
+        if ($('f25-vol-btn-prep-back2')) $('f25-vol-btn-prep-back2').addEventListener('click', showVolleyModeStep);
         volSetupEl.querySelectorAll('[data-vol-partner]').forEach((btn) => {
           btn.addEventListener('click', () => {
             volleyGame.partnerId = btn.getAttribute('data-vol-partner') || 'panda';
