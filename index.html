@@ -393,6 +393,10 @@
     .arena-clash-stage.cam-focus-b {
       transform: scale(1.035) rotate(1.1deg);
     }
+    .arena-clash-stage.arena-3d-active.cam-focus-a,
+    .arena-clash-stage.arena-3d-active.cam-focus-b {
+      transform: none;
+    }
     .arena-clash-stage.cam-impact-flash {
       filter: contrast(2.3) saturate(0.15) brightness(1.45);
     }
@@ -612,18 +616,29 @@
       86%  { transform: scale(1.17); filter: brightness(1.04); }
       100% { transform: scale(1.24); filter: brightness(1.0); }
     }
+    #arena-cutin-badge {
+      display: inline-block;
+      padding: 2px 12px 2px 10px;
+      border-radius: 0;
+      border-left: 4px solid #ffffff;
+      letter-spacing: 0.16em;
+      transform: skewX(-14deg);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72);
+    }
     .anim-cutin-a #arena-cutin-badge,
     .anim-cutin-b #arena-cutin-badge {
       opacity: 0;
-      animation: cutin-badge-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+      animation: cutin-badge-pop 0.26s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
     }
     @keyframes cutin-badge-pop {
-      0%   { opacity: 0; transform: translateY(-8px) scale(0.85); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0%   { opacity: 0; transform: skewX(-14deg) translateY(-8px) scale(0.86); }
+      100% { opacity: 1; transform: skewX(-14deg) translateY(0) scale(1); }
     }
     #arena-cutin-title {
-      -webkit-text-stroke: 0.7px rgba(0, 0, 0, 0.65);
-      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.92), 0 0 18px var(--cutin-glow, rgba(250, 204, 21, 0.9));
+      font-style: italic;
+      letter-spacing: 0.06em;
+      -webkit-text-stroke: 0.9px rgba(0, 0, 0, 0.82);
+      text-shadow: 0 4px 0 rgba(0, 0, 0, 0.96), 0 0 22px var(--cutin-glow, rgba(250, 204, 21, 0.95));
       display: inline-block;
       will-change: transform, opacity;
     }
@@ -725,7 +740,19 @@
       z-index: 39;
       pointer-events: none;
       overflow: hidden;
+      contain: strict;
+      isolation: isolate;
       background: var(--koma-bg, radial-gradient(circle at 50% 48%, #f97316 0%, #7f1d1d 54%, #020617 100%));
+    }
+    #arena-impact-koma.hidden,
+    #arena-cutin.hidden {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+    }
+    #arena-impact-koma.hidden .koma-radial-lines,
+    #arena-cutin.hidden .cutin-speedlines {
+      animation: none !important;
     }
     .koma-frame-border {
       position: absolute;
@@ -776,8 +803,8 @@
       max-height: 440px;
       object-fit: contain;
       filter: contrast(1.18) saturate(1.28) drop-shadow(0 0 26px var(--koma-glow, rgba(250, 204, 21, 0.95))) drop-shadow(0 14px 24px rgba(0,0,0,0.9));
-      will-change: transform;
     }
+    .anim-koma-play #arena-koma-img { will-change: transform; }
     .koma-slash-svg {
       position: absolute;
       inset: 0;
@@ -791,37 +818,59 @@
       position: absolute;
       bottom: 18%;
       left: 50%;
-      transform: translateX(-50%) skewX(-10deg);
+      transform: translateX(-50%) skewX(-12deg);
       z-index: 14;
-      padding: 4px 18px;
-      background: linear-gradient(90deg, rgba(2,6,23,0.92), var(--koma-stamp-bg, rgba(185,28,28,0.95)), rgba(2,6,23,0.92));
-      border-top: 2.5px solid var(--koma-accent, #fef08a);
-      border-bottom: 2.5px solid var(--koma-accent, #fef08a);
+      padding: 5px 24px;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+      background: linear-gradient(90deg, rgba(2,6,23,0.96), var(--koma-stamp-bg, rgba(185,28,28,0.96)), rgba(2,6,23,0.96));
+      border-top: 3px solid var(--koma-accent, #fef08a);
+      border-bottom: 3px solid var(--koma-accent, #fef08a);
       color: #ffffff;
       font-weight: 900;
-      font-size: 22px;
-      letter-spacing: 0.1em;
+      font-style: italic;
+      font-size: 23px;
+      letter-spacing: 0.12em;
       white-space: nowrap;
-      text-shadow: 0 3px 0 rgba(0,0,0,0.95), 0 0 18px var(--koma-glow, rgba(250, 204, 21, 0.95));
-      box-shadow: 0 8px 26px rgba(0,0,0,0.85);
+      -webkit-text-stroke: 0.8px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 3px 0 rgba(0,0,0,0.96), 0 0 20px var(--koma-glow, rgba(250, 204, 21, 0.95));
+      box-shadow: 0 10px 28px rgba(0,0,0,0.9);
+    }
+    .telop-plate-spec {
+      padding: 4px 20px;
+      transform: skewX(-12deg);
+      background: linear-gradient(95deg, #450a0a 0%, #dc2626 42%, #f59e0b 100%);
+      border-top: 2px solid #fef08a;
+      border-bottom: 2px solid #fef08a;
+      border-left: 4px solid #ffffff;
+      box-shadow: 0 8px 28px rgba(250, 204, 21, 0.8);
+    }
+    .telop-plate-norm {
+      padding: 4px 18px;
+      transform: skewX(-12deg);
+      background: linear-gradient(95deg, rgba(2,6,23,0.94) 0%, rgba(30,41,59,0.94) 55%, rgba(2,6,23,0.94) 100%);
+      border-top: 1.5px solid rgba(251, 191, 36, 0.95);
+      border-bottom: 1.5px solid rgba(251, 191, 36, 0.95);
+      border-left: 4px solid #f59e0b;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.88);
     }
     @keyframes koma-slam-in {
-      0%   { opacity: 0; transform: scale(1.22); filter: grayscale(1) contrast(3.2) brightness(1.7); }
-      10%  { opacity: 1; transform: scale(1.04) rotate(-1.2deg); filter: grayscale(1) contrast(2.8) brightness(1.45); }
-      18%  { opacity: 1; transform: scale(1.0) rotate(0.6deg); filter: grayscale(0) contrast(1.12) brightness(1.12); }
-      78%  { opacity: 1; transform: scale(1.05) rotate(0deg); filter: grayscale(0) contrast(1.05) brightness(1.0); }
-      100% { opacity: 0; transform: scale(1.16); filter: brightness(1.3); }
+      0%   { opacity: 0; transform: scale(1.18); filter: grayscale(1) contrast(2.6) brightness(1.55); }
+      5%   { opacity: 1; transform: scale(1.03) rotate(-0.8deg); filter: grayscale(0.45) contrast(1.35) brightness(1.2); }
+      11%  { opacity: 1; transform: scale(1.0) rotate(0deg); filter: grayscale(0) contrast(1.06) brightness(1.05); }
+      82%  { opacity: 1; transform: scale(1.02) rotate(0deg); filter: grayscale(0) contrast(1.04) brightness(1.0); }
+      100% { opacity: 0; transform: scale(1.08); filter: brightness(1.15); }
     }
     .anim-koma-play {
-      animation: koma-slam-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: koma-slam-in 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes koma-img-lunge {
-      0%   { transform: scale(1.08) translateX(-18px); }
-      20%  { transform: scale(1.34) translateX(8px); }
-      100% { transform: scale(1.48) translateX(22px); }
+      0%   { transform: scale(1.04) translateX(-14px); }
+      12%  { transform: scale(1.22) translateX(4px); }
+      82%  { transform: scale(1.28) translateX(10px); }
+      100% { transform: scale(1.34) translateX(14px); }
     }
     .anim-koma-play #arena-koma-img {
-      animation: koma-img-lunge 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: koma-img-lunge 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     /* v159: Saikyo-O Double-Page Climax Clash Illustration Overlay */
     @keyframes clash-art-slam {
@@ -5733,7 +5782,7 @@
               </div>
             </div>
             <div class="cutin-text-wrap">
-              <p id="arena-cutin-badge" class="inline-block px-2.5 py-0.5 rounded-sm bg-yellow-300 text-slate-950 text-[11px] font-black tracking-[0.14em] shadow-md mb-1">⚡ 必殺技</p>
+              <p id="arena-cutin-badge" class="inline-block bg-yellow-300 text-slate-950 text-[11px] font-black mb-1">必殺</p>
               <p id="arena-cutin-title" class="text-xl sm:text-2xl font-black text-white leading-tight tracking-wide drop-shadow-[0_3px_10px_rgba(0,0,0,0.98)]">必殺技さく裂！！</p>
             </div>
           </div>
@@ -5747,7 +5796,7 @@
             </div>
           </div>
           <svg id="arena-koma-slash" class="koma-slash-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"></svg>
-          <div id="arena-koma-stamp" class="koma-stamp">💥 必殺炸裂！！</div>
+          <div id="arena-koma-stamp" class="koma-stamp">必殺炸裂！！</div>
           <div class="koma-frame-border"></div>
         </div>
         <!-- v164: Interactive Monst-Style Pull-and-Release Special Slingshot Overlay -->
@@ -5951,7 +6000,7 @@
               <!-- v163: TV-Anime Slanted Skill Name Telop -->
               <div id="arena-skill-telop" class="hidden pointer-events-none absolute top-3 inset-x-3 z-[24] flex justify-center" style="z-index:24;">
                 <div id="arena-skill-telop-inner" class="px-4 py-1 rounded-md bg-gradient-to-r from-slate-950/90 via-amber-600/90 to-rose-600/90 border-y-2 border-yellow-200 shadow-[0_6px_22px_rgba(0,0,0,0.85)]">
-                  <span id="arena-skill-telop-text" class="text-sm font-black text-white tracking-wider drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">⚔️ 猛攻アタック！</span>
+                  <span id="arena-skill-telop-text" class="text-sm font-black italic text-white tracking-[0.12em] drop-shadow-[0_2px_4px_rgba(0,0,0,0.95)]">猛攻アタック！</span>
                 </div>
               </div>
 
@@ -5961,7 +6010,7 @@
                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-transparent to-slate-950/40"></div>
                 <div class="absolute inset-0 ring-4 ring-inset ring-amber-300/90 shadow-[inset_0_0_36px_rgba(250,204,21,0.75)]"></div>
                 <div class="absolute inset-x-0 bottom-2.5 px-3 flex justify-center">
-                  <span id="arena-clash-art-caption" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-rose-600 border-2 border-yellow-200 text-xs font-black text-white tracking-wide shadow-xl drop-shadow">⚡ 必殺激突！！</span>
+                  <span id="arena-clash-art-caption" class="px-4 py-1 bg-gradient-to-r from-slate-950 via-red-700 to-amber-600 border-y-2 border-yellow-200 text-xs font-black italic text-white tracking-[0.14em] shadow-xl drop-shadow">必殺激突！！</span>
                 </div>
               </div>
 
@@ -23574,7 +23623,21 @@
         let baseXSpan = 2.15, baseCamZ = 9.2, baseCamY = 2.65, baseLookY = 1.65;
         let camTargetX = 0, camTargetY = 2.65, camTargetZ = 9.2;
         let camLookX = 0, camLookY = 1.65, camLookZ = 0;
-        let camRoll = 0, camTargetRoll = 0, camReturnT = 0;
+        let camCurLookX = 0, camCurLookY = 1.65, camCurLookZ = 0;
+        let camRoll = 0, camTargetRoll = 0, camReturnT = 0, camLerpSpeed = 6.0;
+
+        function snapCamera(px, py, pz, lx, ly, lz, roll) {
+          const safeZ = Math.max(4.2, pz);
+          camTargetX = px; camTargetY = py; camTargetZ = safeZ;
+          camLookX = lx; camLookY = ly; camLookZ = lz;
+          camCurLookX = lx; camCurLookY = ly; camCurLookZ = lz;
+          camRoll = roll; camTargetRoll = roll;
+          if (camera) {
+            camera.position.set(px, py, safeZ);
+            camera.lookAt(lx, ly, lz);
+            camera.rotation.z += roll;
+          }
+        }
         let introT = 0, clockT = 0;
         let currentStageId = 'plain';
 
@@ -24161,7 +24224,8 @@
           clockT = 0;
           camTargetX = 0; camTargetY = baseCamY; camTargetZ = baseCamZ;
           camLookX = 0; camLookY = baseLookY; camLookZ = 0;
-          camRoll = 0; camTargetRoll = 0; camReturnT = 0;
+          camCurLookX = 0; camCurLookY = baseLookY; camCurLookZ = 0;
+          camRoll = 0; camTargetRoll = 0; camReturnT = 0; camLerpSpeed = 5.5;
           camera.position.set(0, baseCamY + 0.8, baseCamZ * 1.08);
           camera.lookAt(0, baseLookY, 0);
           if (typeof preloadBattleMp3Sfx === 'function') preloadBattleMp3Sfx();
@@ -24217,21 +24281,20 @@
           att.auraMat.color.setHex(pal.mid);
           att.auraMat.opacity = isSpec ? 0.92 : 0.62;
           camReturnT = 0;
-          camTargetX = att.baseX * 0.24;
-          camTargetY = baseCamY * 0.96;
-          camTargetZ = baseCamZ * (isSpec ? 0.84 : 0.90);
-          camLookX = att.baseX * 0.18;
-          camTargetRoll = (side === 'A' ? -0.042 : 0.042);
           if (isSpec) {
             veilT = Math.max(veilT, 0.95);
             if (typeof playFighterRoarSfx === 'function') playFighterRoarSfx(att.raw, 'charge');
           }
-
-          camTargetX = att.baseX * 0.24;
-          camTargetY = baseCamY * (isSpec ? 0.85 : 0.94);
-          camTargetZ = baseCamZ * (isSpec ? 0.84 : 0.93);
-          camLookX = att.baseX * 0.28;
-          camLookY = baseLookY + att.hoverY * 0.45;
+          // v245 Option A: Instant low-angle hero close-up cut on attacker + subtle slow push-in!
+          const wPx = att.baseX * 0.78 - dir * 0.36;
+          const wPy = Math.max(0.88, baseCamY * (isSpec ? 0.48 : 0.54) + att.hoverY * 0.42);
+          const wPz = Math.max(4.6, baseCamZ * (isSpec ? 0.56 : 0.63));
+          const wLx = att.baseX * 0.84;
+          const wLy = 1.56 + att.hoverY * 0.72;
+          const wRoll = (side === 'A' ? -0.056 : 0.056);
+          snapCamera(wPx, wPy, wPz, wLx, wLy, 0, wRoll);
+          camTargetZ = Math.max(4.2, wPz * 0.92);
+          camLerpSpeed = 2.2;
 
           // Mouth/core charge-up suction right before firing!
           const chargeX = isRanged ? (att.x + dir * 0.78) : att.x;
@@ -24436,13 +24499,24 @@
           }
 
           spawnGlowBurst(att.x, 0.22, 0.1, { core: 0xffffff, mid: 0xfde68a, outer: pal.mid }, 10, 2.8, 0.32, false);
-          camTargetX = def.baseX * 0.14;
           camReturnT = 0;
-          camTargetX = def.baseX * 0.26;
-          camTargetY = baseCamY * 0.88;
-          camTargetZ = baseCamZ * (isSpec ? 0.76 : 0.84);
-          camLookX = def.baseX * 0.24;
-          camTargetRoll = (side === 'A' ? 0.052 : -0.052);
+          // v245 Option A: Dynamic mid-action sweep/cut toward defender corridor!
+          const aPx = def.baseX * 0.30;
+          const aPy = baseCamY * (isSpec ? 0.74 : 0.80);
+          const aPz = Math.max(5.0, baseCamZ * (isSpec ? 0.68 : 0.76));
+          const aLx = def.baseX * 0.44;
+          const aLy = 1.54 + def.hoverY * 0.48;
+          const aRoll = (side === 'A' ? 0.048 : -0.048);
+          if (isSpec) {
+            snapCamera(aPx, aPy, aPz, aLx, aLy, 0, aRoll);
+            camTargetZ = Math.max(4.5, aPz * 0.94);
+            camLerpSpeed = 4.5;
+          } else {
+            camTargetX = aPx; camTargetY = aPy; camTargetZ = aPz;
+            camLookX = aLx; camLookY = aLy; camLookZ = 0;
+            camTargetRoll = aRoll;
+            camLerpSpeed = 12.5;
+          }
         }
 
         function hit(dmgSide, style, isSpec, isKo) {
@@ -24505,24 +24579,26 @@
               // Victorious golden celebration sparks around winner!
               spawnGlowBurst(att.x, 1.8 + att.hoverY, 0.3, { core: 0xffffff, mid: 0xfacc15, outer: 0xf97316 }, 26, 4.2, 0.34, false, -1.8);
             }
-            // Dramatic punch-in zoom toward KO impact!
-            camTargetX = def.baseX * 0.26;
-            camTargetY = baseCamY * 0.88;
-            camTargetZ = baseCamZ * 0.78;
-            camLookX = def.baseX * 0.30;
-            camLookY = defY * 0.95;
+            // v245 Option A: Instant low-angle KO impact close-up cut (level roll for clean framing)!
+            const koPx = def.baseX * 0.68 + (dmgSide === 'A' ? 0.34 : -0.34);
+            const koPy = Math.max(0.95, baseCamY * 0.56 + def.hoverY * 0.35);
+            const koPz = Math.max(4.6, baseCamZ * 0.58);
+            snapCamera(koPx, koPy, koPz, def.baseX * 0.78, defY * 0.96, 0, 0);
+            camTargetZ = Math.max(4.8, koPz * 1.12);
+            camLerpSpeed = 2.6;
           } else {
             def.state = 'hit';
             def.stateT = 0;
             def.stateDur = 0.46;
-            // v242: Punch camera IN on defender at impact, then smoothly pull back after recoil!
-            camTargetX = def.baseX * 0.34;
-            camTargetY = baseCamY * 0.87;
-            camTargetZ = baseCamZ * (isSpec ? 0.74 : 0.82);
-            camLookX = def.baseX * 0.28;
-            camLookY = defY * 0.96;
-            camTargetRoll = (dmgSide === 'A' ? -0.068 : 0.068);
-            camReturnT = isSpec ? 0.54 : 0.36;
+            // v245 Option A: Instant low-angle impact cut on defender with dramatic Dutch angle!
+            const hPx = def.baseX * 0.70 + (dmgSide === 'A' ? 0.36 : -0.36);
+            const hPy = Math.max(0.95, baseCamY * 0.56 + def.hoverY * 0.35);
+            const hPz = Math.max(4.6, baseCamZ * (isSpec ? 0.56 : 0.64));
+            const hRoll = (dmgSide === 'A' ? -0.085 : 0.085);
+            snapCamera(hPx, hPy, hPz, def.baseX * 0.80, defY * 0.96, 0, hRoll);
+            camTargetZ = Math.max(4.6, hPz * 1.08);
+            camLerpSpeed = 3.2;
+            camReturnT = isSpec ? 0.90 : 0.72;
             if (att) att.auraMat.opacity = 0;
           }
         }
@@ -24682,12 +24758,15 @@
               rot = dir * p * 1.62;
               scY = 1.0 - p * 0.14;
               if (p > 0.75) {
-                // Smoothly pull camera back slightly to frame victory
+                // Smoothly pull camera back to heroic wide victory framing
                 camTargetX = 0;
-                camTargetY = baseCamY;
-                camTargetZ = baseCamZ * 0.96;
+                camTargetY = baseCamY * 0.88;
+                camTargetZ = baseCamZ * 0.94;
                 camLookX = 0;
                 camLookY = baseLookY;
+                camLookZ = 0;
+                camTargetRoll = 0;
+                camLerpSpeed = 4.2;
               }
             } else {
               if (f.winBounce) {
@@ -24836,7 +24915,8 @@
             if (ap.mesh.position.x > 6.2) ap.mesh.position.x = -6.2;
           });
 
-          const driftX = Math.sin(clockT * 0.65) * 0.14;
+          const driftAmp = (camTargetZ < baseCamZ * 0.85) ? 0.03 : 0.14;
+          const driftX = Math.sin(clockT * 0.65) * driftAmp;
           let shX = 0, shY = 0;
           if (camShakeT > 0) {
             camShakeT = Math.max(0, camShakeT - rawDt);
@@ -24848,17 +24928,22 @@
             camReturnT = Math.max(0, camReturnT - rawDt);
             if (camReturnT === 0) {
               camTargetX = 0; camTargetY = baseCamY; camTargetZ = baseCamZ;
-              camLookX = 0; camLookY = baseLookY; camTargetRoll = 0;
+              camLookX = 0; camLookY = baseLookY; camLookZ = 0;
+              camTargetRoll = 0;
+              camLerpSpeed = 6.2;
             }
           }
-          const lerpK = Math.min(1, rawDt * 9.5);
+          const lerpK = Math.min(1, rawDt * camLerpSpeed);
           camera.position.x += (camTargetX + driftX - camera.position.x) * lerpK;
           camera.position.y += (camTargetY - camera.position.y) * lerpK;
           camera.position.z += (camTargetZ - camera.position.z) * lerpK;
+          camCurLookX += (camLookX - camCurLookX) * lerpK;
+          camCurLookY += (camLookY - camCurLookY) * lerpK;
+          camCurLookZ += (camLookZ - camCurLookZ) * lerpK;
           camRoll += (camTargetRoll - camRoll) * lerpK;
           camera.position.x += shX;
           camera.position.y += shY;
-          camera.lookAt(camLookX, camLookY, camLookZ);
+          camera.lookAt(camCurLookX, camCurLookY, camCurLookZ);
           camera.rotation.z += camRoll;
 
           renderer.render(scene, camera);
@@ -24902,7 +24987,10 @@
           spawnShockwave(0, 1.65, 0.50, palB.mid, 0.35, 4.8, 0.48);
           spawnGlowBurst(0, 1.65, 0.45, palA, 22, 5.5, 0.44, false, 4.0);
           spawnGlowBurst(0, 1.65, 0.45, palB, 22, 5.5, 0.44, false, 4.0);
-          camTargetX = 0; camTargetY = baseCamY * 0.90; camTargetZ = baseCamZ * 0.86; camLookX = 0;
+          snapCamera(0, Math.max(1.0, baseCamY * 0.62), Math.max(5.2, baseCamZ * 0.68), 0, 1.65, 0, 0);
+          camTargetZ = Math.max(5.4, baseCamZ * 0.74);
+          camLerpSpeed = 3.0;
+          camReturnT = 0.85;
         }
 
         return { start, stop, isRunning, shield, windup, attack, hit, clash, setAwakened, resize };
@@ -24920,8 +25008,8 @@
         tournState.predictedSide = predictedSide;
 
         const arenaRoundLabel = (tournState && tournState.isAsiaFinale3v3)
-          ? `👑 最終決戦 第${(tournState.finaleRound || 0) + 1}戦`
-          : (tournState && tournState.isPetraSparring ? '🏜️ ペトラ特別戦' : (tournState && tournState.isRivalDuel ? '🔥 ライバル特別戦' : roundTitle));
+          ? `最終決戦 第${(tournState.finaleRound || 0) + 1}戦`
+          : (tournState && tournState.isPetraSparring ? 'ペトラ特別戦' : (tournState && tournState.isRivalDuel ? 'ライバル特別戦' : roundTitle));
         $('arena-round-pill').textContent = arenaRoundLabel;
         const lockFinaleClose = Boolean(tournState && tournState.isAsiaFinale3v3 && !tournState.isPreviewFinale);
         if ($('btn-close-tournament')) $('btn-close-tournament').classList.toggle('hidden', lockFinaleClose);
@@ -25087,7 +25175,7 @@
           const activeEpFighter = st.attacker === 'B' ? fb : fa;
           if ($('arena-fiery-title')) {
             const baseEp = FIGHTER_EPITHETS[activeEpFighter.id] || activeEpFighter.name;
-            $('arena-fiery-title').textContent = activeEpFighter.rivalOwner ? `⚡ ${activeEpFighter.rivalOwner}・${activeEpFighter.name}` : baseEp;
+            $('arena-fiery-title').textContent = activeEpFighter.rivalOwner ? `${activeEpFighter.rivalOwner}・${activeEpFighter.name}` : baseEp;
           }
           $('arena-log-badge').textContent = st.badge;
           $('arena-log-text').textContent = st.text;
@@ -25140,8 +25228,10 @@
             const _relTxt = `${st.badge || ''} ${st.text || ''}`;
             const _relCrit = /きゅうしょ|会心|クリティカル|ばつぐん/.test(_relTxt);
             const _relCounter = /カウンター|反撃/.test(_relTxt);
-            // v242: 0.72s Full-Screen Manga Impact Koma Insert on Special / Critical / Counter / KO!
+            // v242+v244: 1.35s Full-Screen Manga Impact Koma Insert on Special / Critical / Counter / KO!
+            let komaTriggered = false;
             if ((isSpec || isKoStep || _relCrit || _relCounter || st.isCounter) && attFighter && st.sfx !== 'comical_out') {
+              komaTriggered = true;
               const komaEl = $('arena-impact-koma');
               const komaImg = $('arena-koma-img');
               const komaSlash = $('arena-koma-slash');
@@ -25172,16 +25262,18 @@
                 }
                 if (komaStamp) {
                   komaStamp.textContent = isKoStep
-                    ? '👑 決着の一撃！！'
-                    : (isSpec ? `💥 ${attFighter.skill || '必殺技'}！！` : (st.isCounter || _relCounter ? '🔥 カウンター炸裂！！' : '⚡ 会心の一撃！！'));
+                    ? '決着の一撃！！'
+                    : (isSpec ? `${attFighter.skill || '必殺技'}！！` : (st.isCounter || _relCounter ? '反撃一閃！！' : '会心の一撃！！'));
                 }
                 komaEl.classList.remove('hidden', 'anim-koma-play');
                 void komaEl.offsetWidth;
                 komaEl.classList.add('anim-koma-play');
+                normalActReadyAt = Math.max(normalActReadyAt, Date.now() + 1950);
                 scheduleTournTimer(() => {
                   komaEl.classList.add('hidden');
-                  komaEl.classList.remove('anim-koma-play');
-                }, 730);
+                  komaEl.classList.remove('anim-koma-play', 'koma-side-b');
+                  if (komaSlash) komaSlash.innerHTML = '';
+                }, 1360);
               }
             }
             if ($('arena-crit-a')) $('arena-crit-a').classList.add('hidden');
@@ -25255,7 +25347,7 @@
                 if (cCap) {
                   const nA = (fa.name || '').replace(/（.*）/, '');
                   const nB = (fb.name || '').replace(/（.*）/, '');
-                  cCap.textContent = `⚡ 必殺激突！！ ${nA} VS ${nB}`;
+                  cCap.textContent = `必殺激突！！ ${nA} VS ${nB}`;
                 }
                 cOv.classList.remove('hidden');
                 cImg.classList.remove('anim-clash-art-slam');
@@ -25291,21 +25383,22 @@
             }
             if (isKoStep && st.sfx !== 'comical_out') {
               // v231: Leisurely Anime KO Finisher Rhythm (0ms Impact & Launch -> 1150ms KO Banner & Gong -> 2850ms Banner Hold -> 4200ms Total Linger!)
-              // v240: Impact -> 1.15s KO stamp (2.65s) -> 1.8s quiet victor/defeated aftermath = 5.6s
-              koFinishReadyAt = Date.now() + 5600;
+              // v244: Wait until 1.35s Koma finishes + 0.8s battlefield view (2.15s) before stamping K.O.!!
+              const koStampDelay = komaTriggered ? 2150 : 1150;
+              koFinishReadyAt = Date.now() + (komaTriggered ? 6350 : 5200);
               scheduleTournTimer(() => {
                 const koBanner = $('arena-ko-banner');
                 if (koBanner) {
                   koBanner.classList.remove('hidden');
-                  scheduleTournTimer(() => koBanner.classList.add('hidden'), 2650);
+                  scheduleTournTimer(() => koBanner.classList.add('hidden'), 2400);
                 }
                 playBattleSfx('ko');
-              }, 1150);
+              }, koStampDelay);
               scheduleTournTimer(() => {
                 if ($('arena-blackout')) $('arena-blackout').classList.remove('finisher-blackout-on');
                 if ($('arena-stage-bg')) $('arena-stage-bg').classList.remove('finisher-zoom');
                 if ($('tourn-card-stage-bg')) $('tourn-card-stage-bg').classList.remove('finisher-zoom');
-              }, 1050);
+              }, komaTriggered ? 1400 : 1050);
             }
 
             const pctA = Math.max(0, Math.round((st.hpA / st.maxHpA) * 100));
@@ -25375,17 +25468,15 @@
             const telopTxt = $('arena-skill-telop-text');
             if (telopWrap && telopInner && telopTxt && attFighter && !(!instantFromSlingshot && isSpec)) {
               const elemVerbMap = {
-                fire: '🔥 炎の猛攻！', water: '🌊 激流アタック！', wind: '🌪️ 暴風ラッシュ！',
-                ice: '❄️ 氷結ストライク！', earth: '🪨 大地の一撃！', poison: '☠️ 猛毒ファング！',
-                claw: '⚔️ 烈爪スラッシュ！', lightning: '⚡ 雷撃スマッシュ！'
+                fire: '炎の猛攻！', water: '激流アタック！', wind: '暴風ラッシュ！',
+                ice: '氷結ストライク！', earth: '大地の一撃！', poison: '猛毒ファング！',
+                claw: '烈爪スラッシュ！', lightning: '雷撃スマッシュ！'
               };
               const skillLabel = (isSpec || isKoStep)
                 ? `${attFighter.skill || '必殺技'}！！`
-                : (_isCounterAct ? '⚡ カウンター一閃！！' : (_isCritAct ? '💥 急所ストライク！！' : (elemVerbMap[elemStyle] || '⚔️ 猛攻アタック！')));
+                : (_isCounterAct ? '反撃一閃！！' : (_isCritAct ? '急所ストライク！！' : (elemVerbMap[elemStyle] || '猛攻アタック！')));
               telopTxt.textContent = skillLabel;
-              telopInner.className = (isSpec || isKoStep)
-                ? 'px-4 py-1 rounded-md bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 border-y-2 border-yellow-100 shadow-[0_6px_26px_rgba(250,204,21,0.85)]'
-                : 'px-4 py-1 rounded-md bg-gradient-to-r from-slate-950/90 via-slate-800/90 to-slate-950/90 border-y-2 border-amber-300/90 shadow-[0_6px_20px_rgba(0,0,0,0.85)]';
+              telopInner.className = (isSpec || isKoStep) ? 'telop-plate-spec' : 'telop-plate-norm';
               telopWrap.classList.remove('hidden');
               telopInner.classList.remove('anim-telop-in');
               void telopInner.offsetWidth;
@@ -25459,7 +25550,7 @@
               }
               const cleanName = attFighter.name.replace(/（.*）/, '');
               if (cutinBadgeEl) {
-                cutinBadgeEl.textContent = `⚡ 必殺技 — ${cleanName}`;
+                cutinBadgeEl.textContent = `必殺 // ${cleanName}`;
                 cutinBadgeEl.style.backgroundColor = th.badgeBg;
                 cutinBadgeEl.style.color = th.badgeTxt;
               }
@@ -25479,6 +25570,7 @@
               cutinInner.classList.add(side === 'B' ? 'anim-cutin-b' : 'anim-cutin-a');
               scheduleTournTimer(() => {
                 cutinEl.classList.add('hidden');
+                cutinInner.classList.remove('anim-cutin-a', 'anim-cutin-b');
                 if (cutinVeilEl) { cutinVeilEl.classList.remove('is-active'); cutinVeilEl.classList.add('hidden'); }
               }, 1860);
             }
@@ -25508,14 +25600,14 @@
 
           // v240: Human-paced cinema rhythm — pre-armed KO aftermath guard, readable normal-act floor, 750ms turn breath
           let advanced = false;
-          let koFinishReadyAt = isKoStep ? (Date.now() + (isSpec ? 7600 : 6200)) : 0;
+          let koFinishReadyAt = isKoStep ? (Date.now() + (isSpec ? 9200 : 7600)) : 0;
           let specFinishReadyAt = isSpec ? (Date.now() + 3400) : 0;
           let normalActReadyAt = Date.now() + 2200;
           const goNext = (isManualSkip = false) => {
             if (advanced || !tournState) return;
             const minHoldAt = Math.max(koFinishReadyAt, specFinishReadyAt, normalActReadyAt);
             if (!isManualSkip && minHoldAt > Date.now()) {
-              const remain = Math.min(8500, minHoldAt - Date.now());
+              const remain = Math.min(10000, minHoldAt - Date.now());
               scheduleTournTimer(() => goNext(false), remain);
               return;
             }
