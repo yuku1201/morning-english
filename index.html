@@ -2646,6 +2646,20 @@
       border: 1.5px solid rgba(180, 145, 95, 0.34);
       box-shadow: 0 2px 10px rgba(92, 58, 30, 0.06);
     }
+    .f25-vol-stat-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-bottom: 7px; }
+    .f25-vol-stat-tab {
+      display: flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 5px 6px; border-radius: 9px; border: 1.5px solid #e2d5c3;
+      background: #fffaf0; color: #5c3415; font-size: 11px; font-weight: 900;
+      cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .f25-vol-stat-tab.active {
+      background: linear-gradient(180deg, #0ea5e9, #0284c7); color: #fff; border-color: #0369a1;
+      box-shadow: 0 2px 6px rgba(2,132,199,0.22);
+    }
+    .f25-vol-stat-tab em { font-style: normal; font-size: 10px; padding: 1px 5px; border-radius: 999px; background: rgba(0,0,0,0.08); }
+    .f25-vol-stat-tab.active em { background: rgba(255,255,255,0.22); }
+    .f25-vol-stat-tab em.has-sp { background: #f59e0b; color: #fff; }
     .f25-vol-stat-head {
       display: flex;
       align-items: center;
@@ -7459,12 +7473,12 @@
                       <div class="f25-vol-title">🏐 南のビーチ 2on2 えいごバレー</div>
                       <div class="f25-vol-mode-tabs" role="tablist" aria-label="対戦モード">
                         <button type="button" class="f25-vol-mode-btn active" data-vol-mode="free">
-                          <span>🏐 フリー対戦</span>
-                          <em>5点・けいけんち＆コイン</em>
+                          <span>🏐 れんしゅうモード</span>
+                          <em>5点・けいけんちUP！</em>
                         </button>
                         <button type="button" class="f25-vol-mode-btn mv" data-vol-mode="marvelous">
-                          <span>🏆 マーヴェラス戦</span>
-                          <em>7点・大阪マーヴェラス</em>
+                          <span>🏆 しあいモード</span>
+                          <em>7点・マーヴェラス戦（コイン）</em>
                         </button>
                       </div>
                       <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
@@ -47756,6 +47770,11 @@
 
       const VOLLEY_STAT_MAX = 9;
       const VOLLEY_LV_MAX = 20;
+      const VOLLEY_PLAYER_META = {
+        id: 'you', emoji: '👦', name: 'きみ', pos: 'CAP', posJa: 'キャプテン',
+        stats: { atk: 4, def: 4, srv: 4, blk: 4, tec: 4 },
+        specialName: ''
+      };
       const VOLLEY_BUDDIES = {
         panda:    { id: 'panda',    emoji: '🐼', name: 'パンダ', pos: 'S',  posJa: 'セッター', artKey: 'wc_panda',    w: 1.95, h: 2.15, stats: { atk: 3, def: 2, srv: 3, blk: 2, tec: 5 }, trait: '◎必殺2問＆空きナビ ／ 育てて強化！', specialName: '🌈 パンダ・レインボー速攻!!' },
         elephant: { id: 'elephant', emoji: '🐘', name: 'ゾウ',   pos: 'L',  posJa: 'リベロ',   artKey: 'wc_elephant', w: 2.05, h: 2.10, stats: { atk: 2, def: 5, srv: 2, blk: 2, tec: 4 }, trait: '◎Aパス広＆救済2回 ／ 育てて強化！', specialName: '🛡️ ゾウ・アイアンガード!!' },
@@ -47768,10 +47787,10 @@
         mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 7, def: 4, srv: 6, blk: 6, tec: 5 } }
       };
       const VOLLEY_MARVELOUS_STAGES = [
-        { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 3, winCoins: 120, firstCoins: 180 },
-        { stage: 2, label: 'STAGE 2', badge: 'カベ①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 3, winCoins: 180, firstCoins: 260 },
-        { stage: 3, label: 'STAGE 3', badge: 'カベ②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 4, winCoins: 240, firstCoins: 350 },
-        { stage: 4, label: 'STAGE 4', badge: 'さいしゅうボス', bossId: 'mv_furukawa', partnerId: 'mv_naruse', timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 5, winCoins: 350, firstCoins: 500 }
+        { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 1, winCoins: 100, firstCoins: 200 },
+        { stage: 2, label: 'STAGE 2', badge: 'カベ①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 1, winCoins: 100, firstCoins: 200 },
+        { stage: 3, label: 'STAGE 3', badge: 'カベ②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 1, winCoins: 100, firstCoins: 200 },
+        { stage: 4, label: 'STAGE 4', badge: 'さいしゅうボス', bossId: 'mv_furukawa', partnerId: 'mv_naruse', timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 1, winCoins: 100, firstCoins: 200 }
       ];
       function getVolleyWinPts() {
         return (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mode === 'marvelous') ? 7 : VOLLEY_WIN_PTS;
@@ -47790,10 +47809,12 @@
         return VOLLEY_DIFFS[did] || VOLLEY_DIFFS.normal;
       }
       function getVolleyExpForNextLv(lv) {
-        return 120 + Math.max(0, (lv || 1) - 1) * 60;
+        // v278: Fast early level-ups (Lv1->2: 50), steeper curve toward Lv20 (Lv19->20: 1796)
+        const d = Math.max(0, (lv || 1) - 1);
+        return 50 + d * 25 + d * d * 4;
       }
       function ensureVolleyBuddyProg(bid) {
-        const key = VOLLEY_BUDDIES[bid] ? bid : 'panda';
+        const key = (bid === 'you' || VOLLEY_BUDDIES[bid]) ? bid : 'panda';
         const def = { lv: 1, exp: 0, sp: 0, bonus: { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 } };
         try {
           if (typeof getFarmState !== 'function') return def;
@@ -47815,8 +47836,8 @@
           const ms = VOLLEY_MARVELOUS_PLAYERS[bid].stats;
           return { ...ms, spd: Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round((ms.def + ms.tec) * 0.5))) };
         }
-        const b = VOLLEY_BUDDIES[bid] || VOLLEY_BUDDIES.panda;
-        const base = (b && b.stats) ? b.stats : { atk: 3, def: 3, srv: 3, blk: 3, tec: 3 };
+        const b = (bid === 'you') ? VOLLEY_PLAYER_META : (VOLLEY_BUDDIES[bid] || VOLLEY_BUDDIES.panda);
+        const base = (b && b.stats) ? b.stats : { atk: 4, def: 4, srv: 4, blk: 4, tec: 4 };
         const prog = usePlayerBonus ? ensureVolleyBuddyProg(b.id) : null;
         const bon = (prog && prog.bonus) ? prog.bonus : { atk: 0, def: 0, srv: 0, blk: 0, tec: 0 };
         const atk = Math.min(VOLLEY_STAT_MAX, (base.atk || 3) + (bon.atk || 0));
@@ -47826,6 +47847,9 @@
         const tec = Math.min(VOLLEY_STAT_MAX, (base.tec || 3) + (bon.tec || 0));
         const spd = Math.max(1, Math.min(VOLLEY_STAT_MAX, Math.round((def + tec) * 0.5)));
         return { atk, def, srv, blk, tec, spd };
+      }
+      function getVolleyYouStats() {
+        return getVolleyBuddyStats('you', true);
       }
       function grantVolleyBuddyExp(bid, expGain) {
         const prog = ensureVolleyBuddyProg(bid);
@@ -47867,36 +47891,43 @@
       function renderVolleyResultSpBox(bid) {
         const box = document.getElementById('f25-vol-res-sp');
         if (!box) return;
-        const id = bid || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda');
-        const b = VOLLEY_BUDDIES[id] || VOLLEY_BUDDIES.panda;
-        const prog = ensureVolleyBuddyProg(b.id);
-        const sp = prog.sp || 0;
-        if (sp <= 0) {
+        const activePartnerId = (bid && bid !== 'you')
+          ? bid
+          : ((typeof volleyGame !== 'undefined' && volleyGame && VOLLEY_BUDDIES[volleyGame.partnerId]) ? volleyGame.partnerId : 'panda');
+        const targets = ['you', activePartnerId].map((tid) => ({
+          meta: (tid === 'you') ? VOLLEY_PLAYER_META : (VOLLEY_BUDDIES[tid] || VOLLEY_BUDDIES.panda),
+          prog: ensureVolleyBuddyProg(tid)
+        })).filter((t) => (t.prog.sp || 0) > 0);
+        if (!targets.length) {
           box.classList.add('hidden');
           box.innerHTML = '';
           return;
         }
-        const s = getVolleyBuddyStats(b.id, true);
-        const items = [
-          { key: 'atk', lbl: 'こうげき', val: s.atk },
-          { key: 'def', lbl: 'しゅび',   val: s.def },
-          { key: 'srv', lbl: 'サーブ',   val: s.srv },
-          { key: 'blk', lbl: 'ブロック', val: s.blk },
-          { key: 'tec', lbl: 'テク',     val: s.tec }
-        ];
-        box.innerHTML =
-          `<div class="f25-vol-res-sp-hd"><span>⚡ ${b.emoji} ${b.name} パワーアップ！</span><span>のこりSP ${sp}</span></div>` +
-          `<div class="f25-vol-res-sp-grid">` +
-          items.map((it) => {
-            const maxed = it.val >= VOLLEY_STAT_MAX;
-            return `<button type="button" class="f25-vol-res-sp-btn" data-vol-res-sp="${it.key}"${maxed ? ' disabled' : ''}>` +
-              `<span>${it.lbl}</span><em>${maxed ? 'MAX' : `${it.val}→${it.val + 1}`}</em></button>`;
-          }).join('') +
-          `</div>`;
+        box.innerHTML = targets.map((t, idx) => {
+          const b = t.meta;
+          const sp = t.prog.sp || 0;
+          const s = getVolleyBuddyStats(b.id, true);
+          const items = [
+            { key: 'atk', lbl: 'こうげき', val: s.atk },
+            { key: 'def', lbl: 'しゅび',   val: s.def },
+            { key: 'srv', lbl: 'サーブ',   val: s.srv },
+            { key: 'blk', lbl: 'ブロック', val: s.blk },
+            { key: 'tec', lbl: 'テク',     val: s.tec }
+          ];
+          return `<div style="${idx > 0 ? 'margin-top:8px;padding-top:7px;border-top:1px dashed #fcd34d;' : ''}">` +
+            `<div class="f25-vol-res-sp-hd"><span>⚡ ${b.emoji} ${b.name} パワーアップ！</span><span>のこりSP ${sp}</span></div>` +
+            `<div class="f25-vol-res-sp-grid">` +
+            items.map((it) => {
+              const maxed = it.val >= VOLLEY_STAT_MAX;
+              return `<button type="button" class="f25-vol-res-sp-btn" data-vol-res-who="${b.id}" data-vol-res-sp="${it.key}"${maxed ? ' disabled' : ''}>` +
+                `<span>${it.lbl}</span><em>${maxed ? 'MAX' : `${it.val}→${it.val + 1}`}</em></button>`;
+            }).join('') +
+            `</div></div>`;
+        }).join('');
         box.classList.remove('hidden');
         box.querySelectorAll('[data-vol-res-sp]').forEach((btn) => {
           btn.addEventListener('click', () => {
-            spendVolleyBuddySp(b.id, btn.getAttribute('data-vol-res-sp'));
+            spendVolleyBuddySp(btn.getAttribute('data-vol-res-who'), btn.getAttribute('data-vol-res-sp'));
           });
         });
       }
@@ -47954,8 +47985,15 @@
       function renderVolleyPartnerStats(id) {
         const panel = document.getElementById('f25-vol-stat-panel');
         if (!panel) return;
-        const bid = id || (typeof volleyGame !== 'undefined' && volleyGame ? volleyGame.partnerId : 'panda');
-        const b = VOLLEY_BUDDIES[bid] || VOLLEY_BUDDIES.panda;
+        const activePartnerId = (typeof volleyGame !== 'undefined' && volleyGame && VOLLEY_BUDDIES[volleyGame.partnerId]) ? volleyGame.partnerId : 'panda';
+        const bid = (id === 'you') ? 'you' : (VOLLEY_BUDDIES[id] ? id : activePartnerId);
+        const isYouView = (bid === 'you');
+        const b = isYouView ? VOLLEY_PLAYER_META : (VOLLEY_BUDDIES[bid] || VOLLEY_BUDDIES.panda);
+        const pMeta = VOLLEY_BUDDIES[activePartnerId] || VOLLEY_BUDDIES.panda;
+        const youProg = ensureVolleyBuddyProg('you');
+        const partProg = ensureVolleyBuddyProg(pMeta.id);
+        const youSp = youProg.sp || 0;
+        const partSp = partProg.sp || 0;
         const s = getVolleyBuddyStats(b.id, true);
         const prog = ensureVolleyBuddyProg(b.id);
         const sp = prog.sp || 0;
@@ -47980,10 +48018,19 @@
           const canAdd = sp > 0 && v < VOLLEY_STAT_MAX;
           return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span><button type="button" class="f25-vol-sp-btn" data-vol-sp-stat="${r.key}"${canAdd ? '' : ' disabled'} aria-label="${r.lbl}を1上げる">+</button></div>`;
         }).join('');
+        const tabsHtml = `<div class="f25-vol-stat-tabs">`
+          + `<button type="button" class="f25-vol-stat-tab${isYouView ? ' active' : ''}" data-vol-stat-who="you">👦 きみ <em class="${youSp > 0 ? 'has-sp' : ''}">${youSp > 0 ? `Lv.${youProg.lv} +${youSp}` : `Lv.${youProg.lv}`}</em></button>`
+          + `<button type="button" class="f25-vol-stat-tab${!isYouView ? ' active' : ''}" data-vol-stat-who="${pMeta.id}">${pMeta.emoji} ${pMeta.name} <em class="${partSp > 0 ? 'has-sp' : ''}">${partSp > 0 ? `Lv.${partProg.lv} +${partSp}` : `Lv.${partProg.lv}`}</em></button>`
+          + `</div>`;
         const spPill = `<span class="f25-vol-sp-pill${sp > 0 ? '' : ' zero'}">${sp > 0 ? `✨ のこりSP ${sp}（＋で強化！）` : 'SP 0'}</span>`;
         const expRow = `<div class="f25-vol-exp-row"><div class="f25-vol-exp-bar"><div class="f25-vol-exp-fill" style="width:${expPct}%"></div></div><span class="f25-vol-exp-txt">${isMaxLv ? 'MAX Lv.20' : `EXP ${prog.exp || 0}/${nextExp}`}</span></div>`;
         const spHtml = b.specialName ? `<div class="f25-vol-stat-sp"><span>⚡ ひっさつわざ</span><span class="f25-vol-stat-sp-val">${b.specialName}</span></div>` : '';
-        panel.innerHTML = `<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}</div></div>${expRow}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.innerHTML = `${tabsHtml}<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}</div></div>${expRow}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.querySelectorAll('[data-vol-stat-who]').forEach((tabBtn) => {
+          tabBtn.addEventListener('click', () => {
+            renderVolleyPartnerStats(tabBtn.getAttribute('data-vol-stat-who'));
+          });
+        });
         panel.querySelectorAll('[data-vol-sp-stat]').forEach((btn) => {
           btn.addEventListener('click', () => {
             spendVolleyBuddySp(b.id, btn.getAttribute('data-vol-sp-stat'));
@@ -48036,12 +48083,12 @@
         { en: 'your mom', ja: 'ママ' }, { en: 'Ms. Sato', ja: 'さとうせんせい' }
       ];
       const _V_PLURAL_ANIMALS = [
-        { en: 'those monkeys', ja: 'あのサルたち', like: 'bananas', likeJa: 'バナナ' },
-        { en: 'pandas', ja: 'パンダたち', like: 'bamboo', likeJa: 'たけ（ササ）' },
-        { en: 'lions', ja: 'ライオンたち', like: 'meat', likeJa: 'おにく' },
-        { en: 'your friends', ja: 'ともだち', like: 'volleyball', likeJa: 'バレーボール' },
-        { en: 'those dogs', ja: 'あのいぬたち', like: 'milk', likeJa: 'ミルク' },
-        { en: 'cats', ja: 'ネコたち', like: 'fish', likeJa: 'さかな' }
+        { en: 'those monkeys', ja: 'あのサルたち', like: 'bananas', likeJa: 'バナナ', forceYes: true },
+        { en: 'pandas', ja: 'パンダたち', like: 'bamboo', likeJa: 'たけ（ササ）', forceYes: true },
+        { en: 'lions', ja: 'ライオンたち', like: 'meat', likeJa: 'おにく', forceYes: true },
+        { en: 'your friends', ja: 'ともだち', like: 'volleyball', likeJa: 'バレーボール', forceYes: null },
+        { en: 'those dogs', ja: 'あのいぬたち', like: 'milk', likeJa: 'ミルク', forceYes: null },
+        { en: 'cats', ja: 'ネコたち', like: 'fish', likeJa: 'さかな', forceYes: true }
       ];
       const _V_WH_DISTRACTOR_POOLS = {
         time:   ['At three thirty.', "At seven o'clock.", "At nine o'clock.", 'At noon.', "At five o'clock."],
@@ -48079,8 +48126,8 @@
         "At five o'clock.", 'Under the chair.', "No, I don't."
       ];
 
-      function _mkReply(rule, easy, q, qJa, yesAns, yesJa, noAns, noJa, yesTraps, noTraps, yesTip, noTip) {
-        const isYes = Math.random() < 0.5;
+      function _mkReply(rule, easy, q, qJa, yesAns, yesJa, noAns, noJa, yesTraps, noTraps, yesTip, noTip, forceYes = null) {
+        const isYes = (forceYes === null || forceYes === undefined) ? (Math.random() < 0.5) : Boolean(forceYes);
         const a = isYes ? yesAns : noAns;
         const d = _vPick2(isYes ? yesTraps : noTraps, a);
         return {
@@ -48109,14 +48156,14 @@
             "「Do you 〜?」の No は「No, I don't.」！（I'm not や can't はちがうよ）");
         },
         reply_does_he: () => {
-          const p = _vPick(_V_BOYS);
           const act = _vPick([
             { en: 'play volleyball', ja: 'バレーボールを する', yJa: 'はい、するよ。', nJa: 'いいえ、しないよ。' },
             { en: 'like pandas', ja: 'パンダが すき', yJa: 'はい、すきだよ。', nJa: 'いいえ、すきじゃないよ。' },
             { en: 'live near the park', ja: 'こうえんの ちかくに すんでいる', yJa: 'はい、すんでいるよ。', nJa: 'いいえ、すんでいないよ。' },
-            { en: 'walk to school', ja: 'あるいて がっこうへ いく', yJa: 'はい、いくよ。', nJa: 'いいえ、いかないよ。' },
+            { en: 'walk to school', ja: 'あるいて がっこうへ いく', yJa: 'はい、いくよ。', nJa: 'いいえ、いかないよ。', noDad: true },
             { en: 'have a dog', ja: 'いぬを かっている', yJa: 'はい、かっているよ。', nJa: 'いいえ、かっていないよ。' }
           ]);
+          const p = _vPick(act.noDad ? _V_BOYS.filter((x) => x.en !== 'your dad') : _V_BOYS);
           return _mkReply('reply_does_he', true, `Does ${p.en} ${act.en}?`, `${p.ja}は ${act.ja}？`,
             'Yes, he does.', act.yJa, "No, he doesn't.", act.nJa,
             ['Yes, she does.', 'Yes, he is.', 'Yes, he can.', 'Yes, I do.'],
@@ -48161,7 +48208,8 @@
             ['Yes, it does.', 'Yes, they are.', 'Yes, they can.', 'Yes, we do.'],
             ["No, it doesn't.", "No, they aren't.", "No, they can't.", "No, I don't."],
             `「Do」できかれたら do！${pl.en}（2つ以上）だから「they」になるよ！`,
-            `「Do」の No は don't！${pl.en}（2つ以上）だから「they」になるよ！`);
+            `「Do」の No は don't！${pl.en}（2つ以上）だから「they」になるよ！`,
+            pl.forceYes);
         },
         reply_are_you: () => {
           const st = _vPick([
@@ -48179,13 +48227,13 @@
             "「Are you 〜?」の No は「No, I'm not.」！（don't や can't はちがうよ）");
         },
         reply_is_he: () => {
-          const p = _vPick(_V_BOYS);
           const st = _vPick([
-            { en: 'your math teacher', ja: 'さんすうの せんせい' },
-            { en: 'in the gym now', ja: 'いま たいいくかんに いる' },
-            { en: 'a good runner', ja: 'はしるのが はやい' },
-            { en: 'your new classmate', ja: 'あたらしい クラスメート' }
+            { en: 'your math teacher', ja: 'さんすうの せんせい', who: [{ en: 'Mr. Tanaka', ja: 'たなかせんせい' }, { en: 'that man', ja: 'あの 男のひと' }] },
+            { en: 'in the gym now', ja: 'いま たいいくかんに いる', who: _V_BOYS },
+            { en: 'a good runner', ja: 'はしるのが はやい', who: _V_BOYS },
+            { en: 'your new classmate', ja: 'あたらしい クラスメート', who: [{ en: 'Asei', ja: 'あせい' }, { en: 'Soya', ja: 'そうや' }, { en: 'Ken', ja: 'ケン' }] }
           ]);
+          const p = _vPick(st.who);
           return _mkReply('reply_is_he', true, `Is ${p.en} ${st.en}?`, `${p.ja}は ${st.ja}？`,
             'Yes, he is.', 'はい、そうだよ。', "No, he isn't.", 'いいえ、ちがうよ。',
             ['Yes, he does.', 'Yes, she is.', 'Yes, he can.', 'Yes, it is.'],
@@ -48194,13 +48242,13 @@
             `「Is」の No は isn't！${p.en}（おとこのひと1人）だから「he」になるよ！`);
         },
         reply_is_she: () => {
-          const p = _vPick(_V_GIRLS);
           const st = _vPick([
-            { en: 'in the kitchen', ja: 'だいどころに いる' },
-            { en: 'your English teacher', ja: 'えいごの せんせい' },
-            { en: 'at the library now', ja: 'いま としょかんに いる' },
-            { en: 'a good singer', ja: 'うたが じょうず' }
+            { en: 'in the kitchen', ja: 'だいどころに いる', who: _V_GIRLS },
+            { en: 'your English teacher', ja: 'えいごの せんせい', who: [{ en: 'Ms. Sato', ja: 'さとうせんせい' }, { en: 'that woman', ja: 'あの 女のひと' }] },
+            { en: 'at the library now', ja: 'いま としょかんに いる', who: _V_GIRLS },
+            { en: 'a good singer', ja: 'うたが じょうず', who: _V_GIRLS }
           ]);
+          const p = _vPick(st.who);
           return _mkReply('reply_is_she', true, `Is ${p.en} ${st.en}?`, `${p.ja}は ${st.ja}？`,
             'Yes, she is.', 'はい、そうだよ。', "No, she isn't.", 'いいえ、ちがうよ。',
             ['Yes, she does.', 'Yes, he is.', 'Yes, she can.', 'Yes, it is.'],
@@ -48285,29 +48333,31 @@
         },
         reply_can_it: () => {
           const it = _vPick([
-            { en: 'your dog catch a ball', ja: 'きみのいぬは ボールを キャッチできる', sub: 'your dog' },
-            { en: 'that bird sing a song', ja: 'あのとりは うたを うたえる', sub: 'that bird' },
-            { en: 'a panda climb a tree', ja: 'パンダは きに のぼれる', sub: 'a panda' }
+            { en: 'your dog catch a ball', ja: 'きみのいぬは ボールを キャッチできる', sub: 'your dog', forceYes: null },
+            { en: 'that bird sing a song', ja: 'あのとりは うたを うたえる', sub: 'that bird', forceYes: null },
+            { en: 'a panda climb a tree', ja: 'パンダは きに のぼれる', sub: 'a panda', forceYes: true }
           ]);
           return _mkReply('reply_can_it', true, `Can ${it.en}?`, `${it.ja}？`,
             'Yes, it can.', 'はい、できるよ。', "No, it can't.", 'いいえ、できないよ。',
             ['Yes, it is.', 'Yes, it does.', 'Yes, I can.', 'Yes, they can.'],
             ["No, it isn't.", "No, it doesn't.", "No, I can't.", "No, they can't."],
             `「Can」できかれたら can！${it.sub}（動物1ぴき）だから「it」になるよ！`,
-            `「Can」の No は can't！${it.sub}（動物1ぴき）だから「it」になるよ！`);
+            `「Can」の No は can't！${it.sub}（動物1ぴき）だから「it」になるよ！`,
+            it.forceYes);
         },
         reply_can_they: () => {
           const it = _vPick([
-            { en: 'penguins fly in the sky', ja: 'ペンギンは そらを とべる', sub: 'penguins' },
-            { en: 'lions swim in the river', ja: 'ライオンは かわで およげる', sub: 'lions' },
-            { en: 'monkeys climb tall trees', ja: 'サルは たかいきに のぼれる', sub: 'monkeys' }
+            { en: 'penguins fly in the sky', ja: 'ペンギンは そらを とべる', sub: 'penguins', forceYes: false },
+            { en: 'your friends play volleyball', ja: 'ともだちは バレーボールが できる', sub: 'your friends', forceYes: null },
+            { en: 'monkeys climb tall trees', ja: 'サルは たかいきに のぼれる', sub: 'monkeys', forceYes: true }
           ]);
           return _mkReply('reply_can_they', true, `Can ${it.en}?`, `${it.ja}？`,
             'Yes, they can.', 'はい、できるよ。', "No, they can't.", 'いいえ、できないよ。',
             ['Yes, they do.', 'Yes, they are.', 'Yes, it can.', 'Yes, we can.'],
             ["No, they don't.", "No, they aren't.", "No, it can't.", "No, we can't."],
-            `「Can」できかれたら can！${it.sub}（2ひき以上）だから「they」になるよ！`,
-            `「Can」の No は can't！${it.sub}（2ひき以上）だから「they」になるよ！`);
+            `「Can」できかれたら can！${it.sub}（2つ以上）だから「they」になるよ！`,
+            `「Can」の No は can't！${it.sub}（2つ以上）だから「they」になるよ！`,
+            it.forceYes);
         },
         reply_did_you: () => {
           const act = _vPick([
@@ -48356,7 +48406,7 @@
             { en: 'at the beach on Sunday', ja: 'にちようびに うみに いた' },
             { en: 'at home last night', ja: 'きのうのよる いえに いた' },
             { en: 'sleepy this morning', ja: 'けさ ねむかった' },
-            { en: 'happy with the score', ja: 'てんすうに うれしかった' }
+            { en: 'happy after the game', ja: 'しあいの あと うれしかった' }
           ]);
           return _mkReply('reply_were_you', false, `Were you ${it.en}?`, `${it.ja}？`,
             'Yes, I was.', 'はい、そうだったよ。', "No, I wasn't.", 'いいえ、ちがったよ。',
@@ -48369,18 +48419,13 @@
         // === WH (20 rules: dynamic items + dynamic cross-category distractors) ===
         wh_what_time: () => {
           const ev = _vPick([
-            { en: 'the game start', ja: 'しあいは なんじに はじまる' },
-            { en: 'English class start', ja: 'えいごきょうしつは なんじに はじまる' },
-            { en: 'the bus leave', ja: 'バスは なんじに しゅっぱつする' },
-            { en: 'the library open', ja: 'としょかんは なんじに あく' },
-            { en: 'you eat dinner', ja: 'ばんごはんは なんじに たべる' }
+            { en: 'the game start', ja: 'しあいは なんじに はじまる', times: [{ en: "At ten o'clock.", ja: '10じだよ。' }, { en: 'At three thirty.', ja: '3じ 30ぷんだよ。' }, { en: "At two o'clock.", ja: '2じだよ。' }] },
+            { en: 'English class start', ja: 'えいごきょうしつは なんじに はじまる', times: [{ en: "At ten o'clock.", ja: '10じだよ。' }, { en: 'At three thirty.', ja: '3じ 30ぷんだよ。' }, { en: "At four o'clock.", ja: '4じだよ。' }] },
+            { en: 'the bus leave', ja: 'バスは なんじに しゅっぱつする', times: [{ en: 'At eight thirty.', ja: '8じ 30ぷんだよ。' }, { en: "At ten o'clock.", ja: '10じだよ。' }, { en: 'At three thirty.', ja: '3じ 30ぷんだよ。' }] },
+            { en: 'the library open', ja: 'としょかんは なんじに あく', times: [{ en: "At nine o'clock.", ja: '9じだよ。' }, { en: "At ten o'clock.", ja: '10じだよ。' }] },
+            { en: 'you eat dinner', ja: 'ばんごはんは なんじに たべる', times: [{ en: 'At six fifteen.', ja: '6じ 15ふんだよ。' }, { en: "At six thirty.", ja: '6じ 30ぷんだよ。' }, { en: "At seven o'clock.", ja: '7じだよ。' }] }
           ]);
-          const ans = _vPick([
-            { en: 'At three thirty.', ja: '3じ 30ぷんだよ。' },
-            { en: "At ten o'clock.", ja: '10じだよ。' },
-            { en: 'At six fifteen.', ja: '6じ 15ふんだよ。' },
-            { en: "At four o'clock.", ja: '4じだよ。' }
-          ]);
+          const ans = _vPick(ev.times);
           return { cat: 'wh', rule: 'wh_what_time', easy: true,
             q: `What time ${ev.en.startsWith('you ') ? 'do ' : 'does '}${ev.en}?`, qJa: `${ev.ja}？`,
             a: ans.en, aJa: ans.ja, d: _vWhDistractors(['time'], ans.en),
@@ -48436,14 +48481,21 @@
         },
         wh_what_food: () => {
           const meal = _vPick([
-            { en: 'breakfast', ja: 'あさごはん' }, { en: 'lunch', ja: 'ひるごはん' }, { en: 'dinner', ja: 'ばんごはん' }
+            { en: 'breakfast', ja: 'あさごはん', foods: [
+              { en: 'Rice balls and yogurt.', ja: 'おにぎりと ヨーグルトだよ。' },
+              { en: 'Fresh fruit and bread.', ja: 'フルーツと パンだよ。' }
+            ] },
+            { en: 'lunch', ja: 'ひるごはん', foods: [
+              { en: 'Curry and rice.', ja: 'カレーライスだよ。' },
+              { en: 'Ramen and salad.', ja: 'ラーメンと サラダだよ。' },
+              { en: 'Rice balls and yogurt.', ja: 'おにぎりと ヨーグルトだよ。' }
+            ] },
+            { en: 'dinner', ja: 'ばんごはん', foods: [
+              { en: 'Curry and rice.', ja: 'カレーライスだよ。' },
+              { en: 'Ramen and salad.', ja: 'ラーメンと サラダだよ。' }
+            ] }
           ]);
-          const food = _vPick([
-            { en: 'Rice balls and yogurt.', ja: 'おにぎりと ヨーグルトだよ。' },
-            { en: 'Curry and rice.', ja: 'カレーライスだよ。' },
-            { en: 'Fresh fruit and bread.', ja: 'フルーツと パンだよ。' },
-            { en: 'Ramen and salad.', ja: 'ラーメンと サラダだよ。' }
-          ]);
+          const food = _vPick(meal.foods);
           return { cat: 'wh', rule: 'wh_what_food', easy: true,
             q: `What do you want for ${meal.en}?`, qJa: `${meal.ja}に なにが たべたい？`,
             a: food.en, aJa: food.ja, d: _vWhDistractors(['thing'], food.en),
@@ -48517,15 +48569,13 @@
         },
         wh_when_month: () => {
           const ev = _vPick([
-            { en: 'your school sports day', ja: 'うんどうかい' },
-            { en: 'your birthday', ja: 'たんじょうび' },
-            { en: 'the summer festival', ja: 'なつまつり' },
-            { en: 'the school trip', ja: 'えんそく' }
+            { en: 'your school sports day', ja: 'うんどうかい', months: [{ en: 'In October.', ja: '10がつだよ。' }, { en: 'In May.', ja: '5がつだよ。' }] },
+            { en: 'your birthday', ja: 'たんじょうび', months: [{ en: 'In May.', ja: '5がつだよ。' }, { en: 'In July.', ja: '7がつだよ。' }, { en: 'In October.', ja: '10がつだよ。' }, { en: 'In December.', ja: '12がつだよ。' }] },
+            { en: 'the summer festival', ja: 'なつまつり', months: [{ en: 'In July.', ja: '7がつだよ。' }, { en: 'In August.', ja: '8がつだよ。' }] },
+            { en: 'the school trip', ja: 'えんそく', months: [{ en: 'In May.', ja: '5がつだよ。' }, { en: 'In October.', ja: '10がつだよ。' }] },
+            { en: 'Christmas', ja: 'クリスマス', months: [{ en: 'In December.', ja: '12がつだよ。' }] }
           ]);
-          const m = _vPick([
-            { en: 'In October.', ja: '10がつだよ。' }, { en: 'In May.', ja: '5がつだよ。' },
-            { en: 'In July.', ja: '7がつだよ。' }, { en: 'In December.', ja: '12がつだよ。' }
-          ]);
+          const m = _vPick(ev.months);
           return { cat: 'wh', rule: 'wh_when_month', easy: true,
             q: `When is ${ev.en}?`, qJa: `${ev.ja}は いつ？`,
             a: m.en, aJa: m.ja, d: _vWhDistractors(['month', 'day', 'time'], m.en),
@@ -48649,15 +48699,16 @@
         },
         wh_how_weather: () => {
           const city = _vPick([
-            { en: 'Okinawa', ja: 'おきなわ' }, { en: 'Osaka', ja: 'おおさか' },
-            { en: 'Tokyo', ja: 'とうきょう' }, { en: 'Hokkaido', ja: 'ほっかいどう' }
+            { en: 'Okinawa', ja: 'おきなわ', snowyOk: false }, { en: 'Osaka', ja: 'おおさか', snowyOk: true },
+            { en: 'Tokyo', ja: 'とうきょう', snowyOk: true }, { en: 'Hokkaido', ja: 'ほっかいどう', snowyOk: true }
           ]);
-          const w = _vPick([
+          const wList = [
             { en: "It's sunny and warm.", ja: 'はれて あたたかいよ。' },
-            { en: "It's snowy and cold.", ja: 'ゆきで さむいよ。' },
             { en: "It's rainy today.", ja: 'きょうは あめだよ。' },
             { en: "It's cloudy and cool.", ja: 'くもりで すずしいよ。' }
-          ]);
+          ];
+          if (city.snowyOk) wList.push({ en: "It's snowy and cold.", ja: 'ゆきで さむいよ。' });
+          const w = _vPick(wList);
           return { cat: 'wh', rule: 'wh_how_weather', easy: true,
             q: `How is the weather in ${city.en} today?`, qJa: `きょうの ${city.ja}の てんきは どう？`,
             a: w.en, aJa: w.ja, d: _vWhDistractors(['weather'], w.en),
@@ -48737,7 +48788,7 @@
           const it = _vPick([
             { q: 'See you tomorrow!', qJa: 'また あしたね！', a: 'See you then.', aJa: 'また そのときにね！', tip: '「See you tomorrow!（またあした）」→ 「See you then.（またそのときね）」でかえそう！' },
             { q: 'Have a nice weekend!', qJa: 'たのしい しゅうまつを！', a: 'Thanks, you too.', aJa: 'ありがとう、きみもね。', tip: '「Have a nice 〜!（たのしんでね）」→ 「Thanks, you too.（ありがとう、あなたもね）」！' },
-            { q: 'Have a nice trip!', qJa: 'たのしい りょこうを！', a: 'Thanks, you too.', aJa: 'ありがとう、あなたもね。', tip: '「Have a nice 〜!（たのしんでね）」→ 「Thanks, you too.（ありがとう、あなたもね）」！' }
+            { q: 'Have a nice trip!', qJa: 'たのしい りょこうを！', a: 'Thank you very much.', aJa: 'ほんとうに ありがとう！', tip: '「Have a nice trip!（たのしい りょこうを！）」→ 「Thank you very much.（ありがとう！）」でかえそう！' }
           ]);
           return { cat: 'daily', rule: 'daily_bye', easy: true, ...it,
             d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'See you later.']) };
@@ -48771,7 +48822,7 @@
             { q: 'May I use your pen?', qJa: 'きみの ペンを つかっても いい？', a: 'Yes, of course.', aJa: 'はい、もちろんです。' }
           ]);
           return { cat: 'daily', rule: 'daily_may_i', easy: true, ...it,
-            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a]),
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'Yes, I can.', 'Yes, I do.']),
             tip: `「May I 〜?（〜してもいい？）」→ 「${it.a}（いいよ、もちろん）」でOKを出そう！` };
         },
         daily_would_like: () => {
@@ -48795,7 +48846,7 @@
             { q: 'Let me carry that heavy bag.', qJa: 'その おもい カバン、わたしが もつよ。', a: "That's very kind of you.", aJa: 'とても やさしいね（ありがとう）。', tip: "「Let me 〜（わたしがやるよ）」と しんせつにしてくれたら → 「That's very kind of you.」！" }
           ]);
           return { cat: 'daily', rule: 'daily_help', easy: true, ...it,
-            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a]) };
+            d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'Yes, I can.', 'Yes, I do.', "No, I don't."]) };
         },
         daily_congrats: () => {
           const it = _vPick([
@@ -50926,7 +50977,7 @@
           }
 
           const pt = getRingScreenPos(w, h);
-          const _defS = getVolleyBuddyStats().def;
+          const _defS = Math.max(getVolleyYouStats().def, (volleyGame.partnerId === 'elephant') ? getVolleyBuddyStats().def : 0);
           const isEleWide = (_defS >= 7);
           const _defPad = Math.max(-0.04, (_defS - 5) * 0.036);
           const inSweet = (prog >= Math.max(0.12, 0.34 - _defPad) && prog <= Math.min(0.95, 0.82 + _defPad * 0.6));
@@ -50986,7 +51037,7 @@
           // Generous direct-tap zone around the ball ring (2.1x radius so 2nd grader never feels cheated!)
           if (dist <= lastRingPt.r * 2.15) {
             const prog = Math.min(1, (performance.now() - startMs) / windowMs);
-            const _defTap = getVolleyBuddyStats().def;
+            const _defTap = Math.max(getVolleyYouStats().def, (volleyGame.partnerId === 'elephant') ? getVolleyBuddyStats().def : 0);
             const _defTapPad = Math.max(-0.04, (_defTap - 5) * 0.038);
             const grade = (prog >= Math.max(0.10, 0.32 - _defTapPad) && prog <= Math.min(0.96, 0.84 + _defTapPad * 0.6)) ? 'A' : 'B';
             finishReceive(grade, prog);
@@ -51020,7 +51071,7 @@
         if (volleyGame.mode === 'marvelous' && mode === 'receive' && _wallHitterId && VOLLEY_MARVELOUS_PLAYERS[_wallHitterId]) {
           const _mvH = VOLLEY_MARVELOUS_PLAYERS[_wallHitterId];
           const _cpuPow = (_wallHitType === 'serve') ? _mvH.stats.srv : _mvH.stats.atk;
-          const _youDef = getVolleyBuddyStats().def;
+          const _youDef = isYouRec ? getVolleyYouStats().def : getVolleyBuddyStats().def;
           const _defGap = _cpuPow - _youDef;
           if (_defGap >= 3 && Math.random() < Math.min(0.22, 0.14 + (_defGap - 3) * 0.04)) {
             volleyGame.phase = 'anim';
@@ -51368,6 +51419,7 @@
           c2 = VOLLEY_BUDDIES[oppIds[1]];
         }
         const you     = makeVolleyActor('wc_boy_side', 1.75, 2.55, 'きみ', true);
+        you.buddyId = 'you';
         const partner = makeVolleyActor(pInfo.artKey, pInfo.w, pInfo.h, `${pInfo.name}(${pInfo.pos})`, true);
         const cpu1    = makeVolleyActor(c1.artKey, c1.w, c1.h, c1.name, false);
         const cpu2    = makeVolleyActor(c2.artKey, c2.w, c2.h, c2.name, false);
@@ -51408,8 +51460,8 @@
         const { cpu1, cpu2 } = volleyGame.actors;
         const blocker = (Math.abs(cpu1.z - attackZ) <= Math.abs(cpu2.z - attackZ)) ? cpu1 : cpu2;
         const backDef = (blocker === cpu1) ? cpu2 : cpu1;
-        blocker.tx = 1.10;
-        blocker.tz = Math.max(-2.6, Math.min(2.6, attackZ));
+        blocker.tx = 0.82;
+        blocker.tz = Math.max(-2.2, Math.min(2.2, attackZ * 0.78));
         backDef.tx = 5.80;
         backDef.tz = (attackZ >= 0) ? -2.1 : 2.1; // Wide diagonal deep coverage (zero overlap!)
         return { blocker, backDef };
@@ -51460,7 +51512,7 @@
         const goalZ = startZ + uz * goalDist;
 
         const _hasBuddySpd = Boolean(actor && actor.buddyId);
-        const _spdStat = _hasBuddySpd ? getVolleyBuddyStats(actor.buddyId, actor === volleyGame.actors.partner).spd : 5;
+        const _spdStat = _hasBuddySpd ? getVolleyBuddyStats(actor.buddyId, actor === volleyGame.actors.you || actor === volleyGame.actors.partner).spd : 5;
         const _reactMs = _hasBuddySpd ? Math.max(75, Math.round(170 - (_spdStat - 5) * 24)) : 170;
         const _spdMult = _hasBuddySpd ? (1.0 + (_spdStat - 5) * 0.12) : 1.0;
         addVolleyTimer(() => {
@@ -51986,7 +52038,7 @@
               tx = (you.x < -4.2) ? (-2.2 - Math.random() * 0.9) : (-5.8 - Math.random() * 0.8);
             }
             shiftYouReceiveFormation(tx, tz);
-            const _youDefStat = getVolleyBuddyStats().def;
+            const _youDefStat = Math.round((getVolleyYouStats().def + getVolleyBuddyStats().def) * 0.5);
             const _srvGap = _cpuSrvStat - _youDefStat;
             const _proServeAce = (volleyGame.mode === 'marvelous' && _cpuSrvStat >= 5 && _srvGap >= 3 && Math.random() < Math.min(0.24, (_srvGap - 2) * 0.08));
             const _srvDur = Math.max(0.62, (isCpuFloater ? 0.96 : 0.84) - Math.max(0, _cpuSrvStat - 4) * 0.04);
@@ -52255,7 +52307,7 @@
 
         const _cpuDefStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId, false).def : 5;
         const _isServeShot = (shotType === 'ACE' || shotType === 'FLOATER');
-        const _youSrvBonus = _isServeShot ? ((getVolleyBuddyStats().srv - 4) * 0.05) : 0;
+        const _youSrvBonus = _isServeShot ? ((getVolleyYouStats().srv - 4) * 0.05) : 0;
         const _cpuDefAdj = isSpecialShot
           ? ((_cpuDefStat - 5) * -0.04)
           : (_isServeShot ? ((_cpuDefStat - 5) * -0.15) : ((_cpuDefStat - 5) * -0.095));
@@ -52590,7 +52642,7 @@
                 if (youBlocker) { youBlocker.tx = -1.10; youBlocker.tz = blockZ; }
                 const cpuStrong = isCpuLowAtk ? false : (isCpuTiger || _cpuAtkStat >= 6 || Math.random() < ((volleyGame.mode === 'marvelous' || volleyGame.diffId === 'hard') ? 0.62 : 0.36));
                 const cpuCurve = (isCpuTiger || (_mvSpiker && _cpuAtkStat >= 7)) ? 'rainbow' : (isCpuLowAtk ? 'feint' : (cpuStrong ? 'power' : 'normal'));
-                const _blkDef = (youBlocker === partner) ? getVolleyBuddyStats().blk : 5;
+                const _blkDef = (youBlocker === partner) ? getVolleyBuddyStats().blk : getVolleyYouStats().blk;
                 const _baseYouBlk = (volleyGame.mode === 'marvelous') ? 0.16 : ((volleyGame.diffId === 'easy') ? 0.26 : (volleyGame.diffId === 'hard' ? 0.18 : 0.22));
                 const youBlockProb = Math.max(0.06, Math.min(0.52, _baseYouBlk + (_blkDef - 4) * 0.055 - Math.max(0, _cpuAtkStat - 5) * 0.03));
                 const isPandaBlocker = (volleyGame.partnerId === 'panda' && youBlocker === partner && _blkDef <= 2);
@@ -52663,7 +52715,7 @@
                       awardVolleyPoint('you', '🍀 相手スパイクアウト!!', 'ラッキー！相手のアタックがライン外へ！');
                     }, true, cpuCurve, true);
                   } else {
-                    const _youDefVsAtk = getVolleyBuddyStats().def;
+                    const _youDefVsAtk = Math.round((getVolleyYouStats().def + getVolleyBuddyStats().def) * 0.5);
                     const _atkGap = _cpuAtkStat - _youDefVsAtk;
                     const _proSmashKill = (volleyGame.mode === 'marvelous' && _cpuAtkStat >= 6 && _atkGap >= 3 && Math.random() < Math.min(0.28, (_atkGap - 2) * 0.085));
                     if (_proSmashKill) {
@@ -53085,7 +53137,7 @@
           const wasAPass = (volleyGame.lastPassGrade === 'A');
           volleyGame.lastPassGrade = null;
           const baseNoBlk = (volleyGame.diffId === 'easy') ? 0.38 : (volleyGame.diffId === 'hard' ? 0.16 : 0.24);
-          const _tecS = getVolleyBuddyStats().tec;
+          const _tecS = (spiker === you) ? getVolleyBuddyStats().tec : getVolleyYouStats().tec;
           const _ironGuardBoost = Boolean(volleyGame.ironGuardNextOpen && spiker === you);
           if (_ironGuardBoost) volleyGame.ironGuardNextOpen = false;
           const tecNoBlkBonus = volleyGame.wildTossMode ? -0.15 : ((_tecS - 5) * 0.09 + (volleyGame.partnerId === 'panda' ? 0.08 : 0));
@@ -53110,8 +53162,9 @@
           const _aimDurMs = (volleyGame.diffId === 'easy' ? 6500 : (volleyGame.diffId === 'normal' ? 5800 : 4500));
           if (blocker && backDef) {
             if (blockerStance === 'block_straight') {
-              blocker.tx = 1.05;
-              blocker.tz = Math.max(-2.5, Math.min(2.5, straightZ * 0.88));
+              // v276: Pull blocker closer to net & align laterally with perspective sightline to STRAIGHT marker
+              blocker.tx = 0.72;
+              blocker.tz = Math.max(-1.65, Math.min(1.65, straightZ * 0.56));
               if (backDefStance === 'front_feint') {
                 backDef.tx = 2.55;
                 backDef.tz = crossZ * 0.28;
@@ -53119,19 +53172,19 @@
                 backDef.tx = 5.85;
                 backDef.tz = crossZ * 0.78;
               }
-              blocker.x = blocker.x * 0.25 + blocker.tx * 0.75;
-              blocker.z = blocker.z * 0.25 + blocker.tz * 0.75;
+              blocker.x = blocker.x * 0.10 + blocker.tx * 0.90;
+              blocker.z = blocker.z * 0.10 + blocker.tz * 0.90;
               backDef.x = backDef.x * 0.25 + backDef.tx * 0.75;
               backDef.z = backDef.z * 0.25 + backDef.tz * 0.75;
               triggerVolleyBlockWall(blocker, false);
               volleyBlockWall.t = (_aimDurMs / 1000) + 0.35;
             } else if (blockerStance === 'block_cross') {
-              blocker.tx = 1.05;
-              blocker.tz = Math.max(-2.2, Math.min(2.2, crossZ * 0.62));
+              blocker.tx = 0.72;
+              blocker.tz = Math.max(-1.45, Math.min(1.45, crossZ * 0.46));
               backDef.tx = 2.55;
               backDef.tz = straightZ * 0.28;
-              blocker.x = blocker.x * 0.25 + blocker.tx * 0.75;
-              blocker.z = blocker.z * 0.25 + blocker.tz * 0.75;
+              blocker.x = blocker.x * 0.10 + blocker.tx * 0.90;
+              blocker.z = blocker.z * 0.10 + blocker.tz * 0.90;
               backDef.x = backDef.x * 0.25 + backDef.tx * 0.75;
               backDef.z = backDef.z * 0.25 + backDef.tz * 0.75;
               triggerVolleyBlockWall(blocker, false);
@@ -53449,7 +53502,7 @@
           }
           startVolleySpikeArc(0xc084fc);
           triggerVolleyCamShot({ dur: 2.05, camX: -3.4, camY: 5.45, camZ: spiker.z * 0.18, lookX: 2.6, lookY: 1.25, lookZ: spiker.tz * 0.30, trackBall: 0.36, fovZoom: -4, pov: true });
-          const _tecFeintBonus = (getVolleyBuddyStats().tec - 5) * 0.035;
+          const _tecFeintBonus = (((spiker === volleyGame.actors.you) ? getVolleyYouStats().tec : getVolleyBuddyStats().tec) - 5) * 0.035;
           const feintBonus = (feintGuarded ? -0.26 : (vsJumpingBlock ? 0.30 : -0.10)) + _tecFeintBonus;
           triggerCpuReturn(false, 'FEINT', 'feint', vsJumpingBlock ? blocker : null, null, { missBonus: feintBonus });
           return;
@@ -53495,7 +53548,7 @@
             volleyGame.netRippleT = 1.25;
             triggerVolleyJuice({ hitStop: 0.10, shake: 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: false, speedDur: 520 });
             spawnVolleyStarBurst(0.22, 2.75, spiker.tz, [0xfef08a, 0xffffff, 0xf97316], 16, 0.15);
-            const _blkSpikerAtk = (spiker === volleyGame.actors.you) ? 5 : getVolleyBuddyStats().atk;
+            const _blkSpikerAtk = (spiker === volleyGame.actors.you) ? getVolleyYouStats().atk : getVolleyBuddyStats().atk;
             const _cpuBlkWall = (blocker && blocker.buddyId) ? getVolleyBuddyStats(blocker.buddyId, false).blk : 5;
             const blockOutProb = Math.min(0.36, Math.max(0.10, 0.18 + (_blkSpikerAtk - _cpuBlkWall) * 0.04));
             if (isTigerAceAttack && blocker) {
@@ -53630,7 +53683,7 @@
             noFadeIn: false
           });
           const curveChoice = isRainbowSpike ? 'rainbow' : 'power';
-          const _atkS = isPartnerSpiker ? getVolleyBuddyStats().atk : 5;
+          const _atkS = isPartnerSpiker ? getVolleyBuddyStats().atk : getVolleyYouStats().atk;
           const _atkSpeedMult = 0.80 + _atkS * 0.055;
           const _atkMissBonus = (_atkS - 5) * 0.04;
           const tactSpeed = (touchChain >= 3 ? 1.24 : (touchChain === 2 ? 1.12 : 1.0)) * (beatBlock ? 1.10 : 1.0) * _atkSpeedMult * (isTigerAceAttack ? 1.08 : 1.0);
@@ -53771,16 +53824,21 @@
         if ($('f25-vol-res-you')) $('f25-vol-res-you').textContent = String(volleyGame.youScore);
         if ($('f25-vol-res-cpu')) $('f25-vol-res-cpu').textContent = String(volleyGame.cpuScore);
 
-        // v148 + v264: Award coins, buddy EXP/Lv/SP, and Marvelous stage clear!
+        // v278: Clear mode split — Practice (high EXP, 10 coins) vs Match/Marvelous (win 100 / first +200 / lose 50, light EXP) + 50% bench EXP for all buddies!
         let prevWins = 0;
         let isFirstClear = false;
         let mvNewlyUnlocked = false;
-        const qCoins = (volleyGame.correctCount || 0) * 5 * (diff.coinMult || 1);
-        const revCoins = (volleyGame.revengeSuccess || 0) * 10;
-        const winCoins = won ? (diff.winCoins || 30) : 0;
+        const baseCoins = isMv ? (won ? (mvStage.winCoins || 100) : 50) : 10;
         let firstCoins = 0;
-        const expGain = (volleyGame.correctCount || 0) * 5 + (volleyGame.revengeSuccess || 0) * 8 + (won ? 25 : 0);
+        const _okCnt = volleyGame.correctCount || 0;
+        const _revCnt = volleyGame.revengeSuccess || 0;
+        const expGain = isMv
+          ? Math.min(35, 10 + _okCnt * 2 + (won ? 8 : 0))
+          : Math.min(160, 50 + _okCnt * 10 + _revCnt * 12 + (won ? 35 : 0));
+        const benchExpGain = Math.max(1, Math.round(expGain * 0.5));
+        let youExpRes = { gain: expGain, startLv: 1, newLv: 1, gainedLv: 0, spLeft: 0 };
         let expRes = { gain: expGain, startLv: 1, newLv: 1, gainedLv: 0, spLeft: 0 };
+        const benchResList = [];
         try {
           if (typeof getFarmState === 'function') {
             const fs = getFarmState();
@@ -53791,7 +53849,7 @@
                 if (prevCleared < mvStage.stage) {
                   isFirstClear = true;
                   mvNewlyUnlocked = mvStage.stage < VOLLEY_MARVELOUS_STAGES.length;
-                  firstCoins = mvStage.firstCoins || 180;
+                  firstCoins = mvStage.firstCoins || 200;
                   fs.volleyMvCleared = mvStage.stage;
                 }
                 fs.volleyWins.hard = (fs.volleyWins.hard || 0) + 1;
@@ -53799,15 +53857,19 @@
             } else {
               prevWins = fs.volleyWins[diffId] || 0;
               if (won) {
-                if (prevWins === 0) {
-                  isFirstClear = true;
-                  firstCoins = diff.firstCoins || 50;
-                }
+                if (prevWins === 0) isFirstClear = true;
                 fs.volleyWins[diffId] = prevWins + 1;
               }
             }
-            expRes = grantVolleyBuddyExp(volleyGame.partnerId, expGain);
-            const totalGain = qCoins + revCoins + winCoins + firstCoins;
+            const activeBid = VOLLEY_BUDDIES[volleyGame.partnerId] ? volleyGame.partnerId : 'panda';
+            youExpRes = grantVolleyBuddyExp('you', expGain);
+            expRes = grantVolleyBuddyExp(activeBid, expGain);
+            Object.keys(VOLLEY_BUDDIES).forEach((bid) => {
+              if (bid === activeBid) return;
+              const br = grantVolleyBuddyExp(bid, benchExpGain);
+              benchResList.push({ id: bid, info: VOLLEY_BUDDIES[bid], res: br });
+            });
+            const totalGain = baseCoins + firstCoins;
             const newSkins = syncVolleySkinUnlocks();
             volleyGame._lastNewSkins = newSkins;
             if (totalGain > 0) {
@@ -53815,31 +53877,36 @@
               if ($('farm-coin-pill')) $('farm-coin-pill').textContent = `🪙 ${fs.coins}`;
             }
             if (typeof saveState === 'function') saveState();
+            renderVolleyPartnerBadges();
           }
         } catch (_) {}
-        const totalCoins = qCoins + revCoins + winCoins + firstCoins;
+        const totalCoins = baseCoins + firstCoins;
         const rewardEl = $('f25-vol-res-reward');
         if (rewardEl) {
           if (isMv && isFirstClear) {
             const unlockNote = mvNewlyUnlocked
               ? `<br>✨ <b>STAGE ${mvStage.stage + 1} が かいほうされたぞ!!</b>`
               : (mvStage.stage >= VOLLEY_MARVELOUS_STAGES.length ? '<br>👑 <b>大阪マーヴェラス ぜんクリア!!</b>' : '');
-            rewardEl.innerHTML = `🎉 #${mvBoss.num} ${mvBoss.name} に はつ勝利!!${unlockNote}<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
-          } else if (isFirstClear) {
-            rewardEl.innerHTML = `🎉 ${diff.cup} ${diff.cupName}カップ初制覇!!<br>🪙 <b>+${totalCoins}コイン GET!</b>（初クリア +${firstCoins}）`;
+            rewardEl.innerHTML = `🎉 #${mvBoss.num} ${mvBoss.name} に はつ勝利!!${unlockNote}<br>🪙 <b>+${totalCoins}コイン GET!</b>（勝利100＋初勝利+${firstCoins}）`;
+          } else if (isMv && won) {
+            rewardEl.innerHTML = `🏆 #${mvBoss.num} ${mvBoss.shortName} に 勝利!!<br>🪙 <b>+${totalCoins}コイン GET!</b>`;
+          } else if (isMv) {
+            rewardEl.innerHTML = `🪙 <b>+${totalCoins}コイン GET!</b>（チャレンジほうしゅう）<br><span style="font-size:11px;font-weight:800;">れんしゅうモードで どうぶつを 強くして もう1回！</span>`;
           } else if (won) {
-            rewardEl.innerHTML = `🪙 <b>+${totalCoins}コイン GET!</b>（${diff.label} ×${diff.coinMult}倍）`;
+            rewardEl.innerHTML = `🏐 れんしゅう勝利！ 🪙 <b>+${totalCoins}コイン</b>`;
           } else {
-            rewardEl.innerHTML = totalCoins > 0
-              ? `🪙 <b>+${totalCoins}コイン GET!</b>（正解ボーナス）<br><span style="font-size:11px;font-weight:800;">${isMv ? 'どうぶつを 強くして もう1回チャレンジだ！' : 'つぎはきっと勝てるぞ！'}</span>`
-              : `🔥 ナイスファイト！もう1回チャレンジしよう！`;
+            rewardEl.innerHTML = `🔥 いい れんしゅうだった！ 🪙 <b>+${totalCoins}コイン</b>`;
           }
           const bInfo = VOLLEY_BUDDIES[volleyGame.partnerId] || VOLLEY_BUDDIES.panda;
-          let expHtml = `<div class="f25-vol-res-exp">${bInfo.emoji} ${bInfo.name} <b>EXP +${expRes.gain}</b>（Lv.${expRes.newLv}）`;
-          if (expRes.gainedLv > 0) {
-            expHtml += `<span class="lvup">🎉 レベルアップ！ SP +${expRes.gainedLv} GET!（下でパワーアップしよう）</span>`;
-          } else if (expRes.spLeft > 0) {
-            expHtml += `<span class="lvup">✨ のこりSP ${expRes.spLeft} があるよ！（下でパワーアップできるよ）</span>`;
+          let expHtml = `<div class="f25-vol-res-exp">`
+            + `<div>👦 きみ <b>EXP +${youExpRes.gain}</b>（Lv.${youExpRes.newLv}）${youExpRes.gainedLv > 0 ? ` <b style="color:#d97706;">🎉LvUP! SP+${youExpRes.gainedLv}</b>` : ''}</div>`
+            + `<div style="margin-top:2px;">${bInfo.emoji} ${bInfo.name} <b>EXP +${expRes.gain}</b>（Lv.${expRes.newLv}）${expRes.gainedLv > 0 ? ` <b style="color:#d97706;">🎉LvUP! SP+${expRes.gainedLv}</b>` : ''}</div>`;
+          if ((youExpRes.spLeft || 0) > 0 || (expRes.spLeft || 0) > 0) {
+            expHtml += `<span class="lvup">✨ 下のボタンで パワーアップできるよ！</span>`;
+          }
+          if (benchResList.length) {
+            const benchTxt = benchResList.map((x) => `${x.info.emoji}${x.info.name} +${x.res.gain}${x.res.gainedLv > 0 ? ` 🎉Lv.${x.res.newLv}` : ''}`).join(' ／ ');
+            expHtml += `<div style="font-size:11px;font-weight:800;color:#64748b;margin-top:3px;">🐾 ほかの仲間もEXPアップ：${benchTxt}</div>`;
           }
           expHtml += `</div>`;
           rewardEl.innerHTML += expHtml;
@@ -55476,7 +55543,8 @@
             const _poseScale = _svHitScale * _mvTossScale;
             const bodyY = a.baseH * 0.48 * sy * _poseScale + py;
             const _isMvLeftSpike = Boolean(_isMvActor && a.spikeTex && a.sprite && a.sprite.material && a.sprite.material.map === a.spikeTex);
-            const _mvPoseFlip = _isMvLeftSpike ? -1 : 1;
+            const _isMvFrontBlock = Boolean(_isMvActor && a.blockTex && a.sprite && a.sprite.material && a.sprite.material.map === a.blockTex);
+            const _mvPoseFlip = (_isMvLeftSpike || _isMvFrontBlock) ? -1 : 1;
             const _effRotZ = _isServeBackHit ? (rotZ * 0.25) : ((_isMvActor && a.jumpT > 0) ? (rotZ * 0.38) : rotZ);
             a.sprite.position.y = bodyY;
             a.sprite.scale.set(a.facing * _mvPoseFlip * sx * _poseScale, sy * _poseScale, 1);
