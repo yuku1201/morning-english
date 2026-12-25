@@ -15127,6 +15127,181 @@
         return EUROPE_WEEKLY_THEMES.find((t) => t.id === theme.id || t.dow === theme.dow) || EUROPE_WEEKLY_THEMES[0];
       }
 
+      // v305: Hybrid 2-blank step-up pools (NO past tense!) for Asia steps (Turns 3-5)
+      const HYBRID_NON_PAST_IDS = {
+        mon_sleep:  { answers: ['eu_m3a', 'eu_m3b', 'eu_m4'], asks: ['eu_ma2'] },
+        tue_food:   { answers: ['eu_t2a', 'eu_t2b', 'eu_t3a', 'eu_t3b', 'eu_t5'], asks: ['eu_ta2'] },
+        wed_school: { answers: ['eu_w1', 'eu_w3a', 'eu_w3b', 'eu_w4', 'eu_w5'], asks: [] },
+        thu_sports: { answers: ['eu_th1', 'eu_th2a', 'eu_th2b', 'eu_th3b', 'eu_th4', 'eu_th5'], asks: ['eu_tha1'] },
+        fri_media:   { answers: ['eu_f1', 'eu_f2a', 'eu_f2b', 'eu_f3b'], asks: ['eu_fa1'] },
+        sat_things:  { answers: ['eu_sa1', 'eu_sa2a', 'eu_sa2b', 'eu_sa3a', 'eu_sa3b', 'eu_sa4'], asks: ['eu_saa1', 'eu_saa2'] },
+        sun_family: { answers: ['eu_su2b', 'eu_su3b', 'eu_su4'], asks: ['eu_sua2'] }
+      };
+
+      const HYBRID_EXTRA_TURNS = {
+        mon_sleep: {
+          answers: [],
+          asks: [
+            {
+              id: 'hy_ma2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「いつも何時に起きるの？」と英語できいてみよう！',
+              starter: 'What time ____ you ____ up?',
+              helpers: ['do', 'wake', 'get'],
+              helperGroups: [
+                { label: '① 聞くときの言葉', items: ['do'] },
+                { label: '② 起きる', items: ['wake', 'get'] }
+              ],
+              model: 'What time do you wake up?',
+              replyEn: 'I usually wake up at six thirty!',
+              replyJp: 'たいてい6時半に起きるよ！'
+            }
+          ]
+        },
+        tue_food: {
+          answers: [],
+          asks: [
+            {
+              id: 'hy_ta2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「一番すきな食べ物（や飲み物）はなに？」ときいてみよう！',
+              starter: 'What ____ do you ____ best?',
+              helpers: ['food', 'fruit', 'drink', 'like'],
+              helperGroups: [
+                { label: '① なにを聞く？', items: ['food', 'fruit', 'drink'] },
+                { label: '② 好き', items: ['like'] }
+              ],
+              model: 'What food do you like best?',
+              replyEn: 'I like sushi and curry best!',
+              replyJp: 'おすしとカレーがいちばん好きだよ！'
+            }
+          ]
+        },
+        wed_school: {
+          answers: [],
+          asks: [
+            {
+              id: 'hy_wa1', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「どの教科がいちばん好き？」と英語できいてみよう！',
+              starter: 'What subject ____ you ____ best?',
+              helpers: ['do', 'like'],
+              helperGroups: [
+                { label: '① 聞くときの言葉', items: ['do'] },
+                { label: '② 好き', items: ['like'] }
+              ],
+              model: 'What subject do you like best?',
+              replyEn: 'I like English and music best!',
+              replyJp: '英語と音楽がいちばん好きだよ！'
+            },
+            {
+              id: 'hy_wa2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「放課後はどこへ行きたい？」と英語できいてみよう！',
+              starter: 'Where ____ you ____ to go after school?',
+              helpers: ['do', 'want'],
+              helperGroups: [
+                { label: '① 聞くときの言葉', items: ['do'] },
+                { label: '② したい', items: ['want'] }
+              ],
+              model: 'Where do you want to go after school?',
+              replyEn: 'I want to go to a nice cafe!',
+              replyJp: 'すてきなカフェに行きたいな！'
+            }
+          ]
+        },
+        thu_sports: {
+          answers: [],
+          asks: [
+            {
+              id: 'hy_tha2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「どんなスポーツを見るのが好き？」ときいてみよう！',
+              starter: 'What sport ____ you ____ to watch?',
+              helpers: ['do', 'like'],
+              helperGroups: [
+                { label: '① 聞くときの言葉', items: ['do'] },
+                { label: '② 好き', items: ['like'] }
+              ],
+              model: 'What sport do you like to watch?',
+              replyEn: 'I love watching volleyball games!',
+              replyJp: 'バレーボールの試合を見るのが大好きだよ！'
+            }
+          ]
+        },
+        fri_media: {
+          answers: [],
+          asks: [
+            {
+              id: 'hy_fa2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「どんな本を読むのが好き？」と英語できいてみよう！',
+              starter: 'What ____ do you ____ to read?',
+              helpers: ['books', 'like'],
+              helperGroups: [
+                { label: '① なにを？', items: ['books'] },
+                { label: '② 好き', items: ['like'] }
+              ],
+              model: 'What books do you like to read?',
+              replyEn: 'I like to read adventure books!',
+              replyJp: '冒険の本を読むのが好きだよ！'
+            }
+          ]
+        },
+        sat_things: { answers: [], asks: [] },
+        sun_family: {
+          answers: [
+            {
+              id: 'hy_su1', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'Where do you want to go with your family?',
+              starter: 'I want to ____ to the ____ with my family!',
+              helpers: ['go', 'park', 'zoo', 'library'],
+              helperGroups: [
+                { label: '① 行く', items: ['go'] },
+                { label: '② どこへ？', items: ['park', 'zoo', 'library'] }
+              ],
+              model: 'I want to go to the park with my family!',
+              replyEn: 'Sounds fun! Have a great time together!',
+              replyJp: '楽しそうだね！家族みんなで楽しんでね！'
+            }
+          ],
+          asks: [
+            {
+              id: 'hy_sua1', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「日曜日はどこへ行きたい？」と英語できいてみよう！',
+              starter: 'Where ____ you ____ to go on Sunday?',
+              helpers: ['do', 'want'],
+              helperGroups: [
+                { label: '① 聞くときの言葉', items: ['do'] },
+                { label: '② したい', items: ['want'] }
+              ],
+              model: 'Where do you want to go on Sunday?',
+              replyEn: 'I want to go to the park on Sunday!',
+              replyJp: '日曜日は公園に行きたいな！'
+            }
+          ]
+        }
+      };
+
+      function getHybridStepUpPools(theme) {
+        const euTheme = getEuropeThemeFor(theme);
+        const tid = (theme && theme.id) ? theme.id : 'mon_sleep';
+        const cfg = HYBRID_NON_PAST_IDS[tid] || { answers: [], asks: [] };
+        const extra = HYBRID_EXTRA_TURNS[tid] || { answers: [], asks: [] };
+        const euAll = [
+          euTheme.opener,
+          ...(euTheme.chains || []).flat(),
+          ...(euTheme.singles || []),
+          ...(euTheme.askPool || [])
+        ].filter(Boolean);
+        const byId = {};
+        euAll.forEach((t) => { byId[t.id] = t; });
+        const toHybrid = (t) => ({ ...t, europeLevel: false, hybridStepUp: true });
+        const answers = [
+          ...cfg.answers.map((id) => byId[id]).filter(Boolean).map(toHybrid),
+          ...(extra.answers || []).map(toHybrid)
+        ];
+        const asks = [
+          ...cfg.asks.map((id) => byId[id]).filter(Boolean).map(toHybrid),
+          ...(extra.asks || []).map(toHybrid)
+        ];
+        return { answers, asks };
+      }
+
       // Build 5-turn session: Opener + 1 connected follow-up chain (2 turns) + 1 single + 1 ask turn
       // On Europe (step >= 49), non-event countries automatically use EUROPE_WEEKLY_THEMES (Eiken 5->4 bridge)!
       function buildSessionTurns(theme, destCountry) {
@@ -15145,11 +15320,33 @@
         const freshSingles = shuffle(singlePool.filter((q) => !recentIds.includes(q.id)));
         const pickedSingle = freshSingles.length ? freshSingles[0] : shuffle(singlePool)[0];
 
-        // Pick 1 ask-teacher turn
-        const freshAsk = shuffle(activeTheme.askPool.filter((q) => !recentIds.includes(q.id)));
-        const pickedAsk = freshAsk.length ? freshAsk[0] : shuffle(activeTheme.askPool)[0];
+        // v305: Hybrid mode for Asia steps (Turns 1-2: 1-blank warm-up, Turns 3-5: non-past 2-blank step-up!)
+        let turn3 = pickedChain[1];
+        let turn4 = pickedSingle;
+        let pickedAsk;
+        if (!isEuropeStep) {
+          const hyPools = getHybridStepUpPools(theme);
+          const freshHyAns = shuffle(hyPools.answers.filter((q) => !recentIds.includes(q.id)));
+          const fallbackHyAns = shuffle(hyPools.answers.filter((q) => !freshHyAns.some((f) => f.id === q.id)));
+          const orderedHyAns = [...freshHyAns, ...fallbackHyAns];
+          if (orderedHyAns.length >= 2) {
+            turn3 = orderedHyAns[0];
+            turn4 = orderedHyAns[1];
+          } else if (orderedHyAns.length === 1) {
+            turn4 = orderedHyAns[0];
+          }
+          const askSrc = hyPools.asks.length ? hyPools.asks : activeTheme.askPool;
+          const freshHyAsk = shuffle(askSrc.filter((q) => !recentIds.includes(q.id)));
+          pickedAsk = freshHyAsk.length ? freshHyAsk[0] : shuffle(askSrc)[0];
+        } else {
+          const freshAsk = shuffle(activeTheme.askPool.filter((q) => !recentIds.includes(q.id)));
+          pickedAsk = freshAsk.length ? freshAsk[0] : shuffle(activeTheme.askPool)[0];
+        }
 
-        appState.recentIdsByTheme[recentKey] = [pickedChain[0].id, pickedSingle.id, pickedAsk.id];
+        // Preserve any parent-added custom question in Turn 2 when present on Asia steps
+        const turn2 = (!isEuropeStep && customExtras.length) ? customExtras[Math.floor(Math.random() * customExtras.length)] : pickedChain[0];
+
+        appState.recentIdsByTheme[recentKey] = [pickedChain[0].id, turn3.id, turn4.id, pickedAsk.id];
         saveState();
 
         const specialEv = destCountry ? getSpecialCountryEvent(destCountry.step) : null;
@@ -15161,9 +15358,9 @@
           if (evTurns.length >= 3) {
             return [activeTheme.opener, evTurns[0], evTurns[1], evTurns[2], pickedAsk];
           }
-          return [activeTheme.opener, pickedChain[0], evTurns[0], evTurns[1], pickedAsk];
+          return [activeTheme.opener, turn2, evTurns[0], evTurns[1], pickedAsk];
         }
-        return [activeTheme.opener, pickedChain[0], pickedChain[1], pickedSingle, pickedAsk];
+        return [activeTheme.opener, turn2, turn3, turn4, pickedAsk];
       }
 
       // Speech Synthesis
@@ -16525,14 +16722,19 @@
           if (turn.europeLevel) {
             badge.textContent = `🇪🇺 ステップアップ・${turn.tag || 'ヨーロッパ編'}`;
             badge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold mb-1';
+          } else if (turn.hybridStepUp) {
+            badge.textContent = `✨ ステップアップ・${turn.tag || '2穴チャレンジ'}`;
+            badge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-xs font-extrabold mb-1';
           } else {
             badge.textContent = session.index === 2 ? '💬 さっきの話からつづく質問！' : '👂 先生に英語で答えよう';
             badge.className = 'inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-xs font-extrabold mb-1';
           }
           $('teacher-prompt-area').classList.remove('hidden');
           $('ask-teacher-area').classList.add('hidden');
-          $('starter-label').textContent = turn.europeLevel ? '🇪🇺 ヨーロッパ・ステップアップ！英語で言ってみよう' : '英語で言ってみよう！';
-          starterBox.className = turn.europeLevel
+          $('starter-label').textContent = turn.europeLevel
+            ? '🇪🇺 ヨーロッパ・ステップアップ！英語で言ってみよう'
+            : (turn.hybridStepUp ? '✨ 2穴チャレンジ！英語で言ってみよう' : '英語で言ってみよう！');
+          starterBox.className = (turn.europeLevel || turn.hybridStepUp)
             ? 'bg-gradient-to-b from-indigo-50/90 to-sky-50/90 rounded-3xl p-4 sm:p-5 border-2 border-indigo-300 text-center my-auto'
             : 'bg-amber-50 rounded-3xl p-5 border-2 border-amber-300 text-center my-auto';
           $('btn-manual-done').textContent = '言えた！ ⭕';
