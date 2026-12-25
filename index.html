@@ -39895,18 +39895,23 @@
   mv_tokumoto: "./assets/images/mv_tokumoto_ready.webp",
   mv_tokumoto_spike: "./assets/images/mv_tokumoto_spike.webp",
   mv_tokumoto_block: "./assets/images/mv_tokumoto_block.webp",
+  mv_tokumoto_dive: "./assets/images/mv_tokumoto_dive.webp",
   mv_akahoshi: "./assets/images/mv_akahoshi_ready.webp",
   mv_akahoshi_toss: "./assets/images/mv_akahoshi_toss.webp",
   mv_akahoshi_block: "./assets/images/mv_akahoshi_block.webp",
+  mv_akahoshi_dive: "./assets/images/mv_akahoshi_dive.webp",
   mv_naruse: "./assets/images/mv_naruse_ready.webp",
   mv_naruse_spike: "./assets/images/mv_naruse_spike.webp",
   mv_naruse_block: "./assets/images/mv_naruse_block.webp",
+  mv_naruse_dive: "./assets/images/mv_naruse_dive.webp",
   mv_furukawa: "./assets/images/mv_furukawa_ready.webp",
   mv_furukawa_spike: "./assets/images/mv_furukawa_spike.webp",
   mv_furukawa_block: "./assets/images/mv_furukawa_block.webp",
+  mv_furukawa_dive: "./assets/images/mv_furukawa_dive.webp",
   mv_fukumura: "./assets/images/mv_fukumura_ready.webp",
   mv_fukumura_spike: "./assets/images/mv_fukumura_spike.webp",
   mv_fukumura_block: "./assets/images/mv_fukumura_block.webp",
+  mv_fukumura_dive: "./assets/images/mv_fukumura_dive.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
         wc_pig: "./assets/images/096_wc_pig_967ce43f66.webp",
@@ -57111,7 +57116,8 @@
             const bodyY = a.baseH * 0.48 * sy * _poseScale + py;
             const _isMvLeftSpike = Boolean(_isMvActor && a.spikeTex && a.sprite && a.sprite.material && a.sprite.material.map === a.spikeTex);
             const _isMvFrontBlock = Boolean(_isMvActor && a.blockTex && a.sprite && a.sprite.material && a.sprite.material.map === a.blockTex);
-            const _mvPoseFlip = (_isMvLeftSpike || _isMvFrontBlock) ? -1 : 1;
+            const _isMvLeftDive = Boolean(_isMvActor && a.diveTex && a.sprite && a.sprite.material && a.sprite.material.map === a.diveTex);
+            const _mvPoseFlip = (_isMvLeftSpike || _isMvFrontBlock || _isMvLeftDive) ? -1 : 1;
             const _effRotZ = _isServeBackHit ? (rotZ * 0.25) : ((_isMvActor && a.jumpT > 0) ? (rotZ * 0.78) : rotZ);
             a.sprite.position.y = bodyY;
             a.sprite.scale.set(a.facing * _mvPoseFlip * sx * _poseScale, sy * _poseScale, 1);
