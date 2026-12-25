@@ -15127,179 +15127,515 @@
         return EUROPE_WEEKLY_THEMES.find((t) => t.id === theme.id || t.dow === theme.dow) || EUROPE_WEEKLY_THEMES[0];
       }
 
-      // v305: Hybrid 2-blank step-up pools (NO past tense!) for Asia steps (Turns 3-5)
-      const HYBRID_NON_PAST_IDS = {
-        mon_sleep:  { answers: ['eu_m3a', 'eu_m3b', 'eu_m4'], asks: ['eu_ma2'] },
-        tue_food:   { answers: ['eu_t2a', 'eu_t2b', 'eu_t3a', 'eu_t3b', 'eu_t5'], asks: ['eu_ta2'] },
-        wed_school: { answers: ['eu_w1', 'eu_w3a', 'eu_w3b', 'eu_w4', 'eu_w5'], asks: [] },
-        thu_sports: { answers: ['eu_th1', 'eu_th2a', 'eu_th2b', 'eu_th3b', 'eu_th4', 'eu_th5'], asks: ['eu_tha1'] },
-        fri_media:   { answers: ['eu_f1', 'eu_f2a', 'eu_f2b', 'eu_f3b'], asks: ['eu_fa1'] },
-        sat_things:  { answers: ['eu_sa1', 'eu_sa2a', 'eu_sa2b', 'eu_sa3a', 'eu_sa3b', 'eu_sa4'], asks: ['eu_saa1', 'eu_saa2'] },
-        sun_family: { answers: ['eu_su2b', 'eu_su3b', 'eu_su4'], asks: ['eu_sua2'] }
-      };
-
-      const HYBRID_EXTRA_TURNS = {
+      // v306: Dedicated Asia-only 2-blank step-up pools (zero Europe reuse, zero past tense, zero comparatives!)
+      // Covers: want to / How / existing Asia patterns upgraded to 2 blanks
+      const ASIA_STEPUP_POOLS = {
         mon_sleep: {
-          answers: [],
-          asks: [
-            {
-              id: 'hy_ma2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「いつも何時に起きるの？」と英語できいてみよう！',
-              starter: 'What time ____ you ____ up?',
-              helpers: ['do', 'wake', 'get'],
-              helperGroups: [
-                { label: '① 聞くときの言葉', items: ['do'] },
-                { label: '② 起きる', items: ['wake', 'get'] }
-              ],
-              model: 'What time do you wake up?',
-              replyEn: 'I usually wake up at six thirty!',
-              replyJp: 'たいてい6時半に起きるよ！'
-            }
-          ]
-        },
-        tue_food: {
-          answers: [],
-          asks: [
-            {
-              id: 'hy_ta2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「一番すきな食べ物（や飲み物）はなに？」ときいてみよう！',
-              starter: 'What ____ do you ____ best?',
-              helpers: ['food', 'fruit', 'drink', 'like'],
-              helperGroups: [
-                { label: '① なにを聞く？', items: ['food', 'fruit', 'drink'] },
-                { label: '② 好き', items: ['like'] }
-              ],
-              model: 'What food do you like best?',
-              replyEn: 'I like sushi and curry best!',
-              replyJp: 'おすしとカレーがいちばん好きだよ！'
-            }
-          ]
-        },
-        wed_school: {
-          answers: [],
-          asks: [
-            {
-              id: 'hy_wa1', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「どの教科がいちばん好き？」と英語できいてみよう！',
-              starter: 'What subject ____ you ____ best?',
-              helpers: ['do', 'like'],
-              helperGroups: [
-                { label: '① 聞くときの言葉', items: ['do'] },
-                { label: '② 好き', items: ['like'] }
-              ],
-              model: 'What subject do you like best?',
-              replyEn: 'I like English and music best!',
-              replyJp: '英語と音楽がいちばん好きだよ！'
-            },
-            {
-              id: 'hy_wa2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「放課後はどこへ行きたい？」と英語できいてみよう！',
-              starter: 'Where ____ you ____ to go after school?',
-              helpers: ['do', 'want'],
-              helperGroups: [
-                { label: '① 聞くときの言葉', items: ['do'] },
-                { label: '② したい', items: ['want'] }
-              ],
-              model: 'Where do you want to go after school?',
-              replyEn: 'I want to go to a nice cafe!',
-              replyJp: 'すてきなカフェに行きたいな！'
-            }
-          ]
-        },
-        thu_sports: {
-          answers: [],
-          asks: [
-            {
-              id: 'hy_tha2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「どんなスポーツを見るのが好き？」ときいてみよう！',
-              starter: 'What sport ____ you ____ to watch?',
-              helpers: ['do', 'like'],
-              helperGroups: [
-                { label: '① 聞くときの言葉', items: ['do'] },
-                { label: '② 好き', items: ['like'] }
-              ],
-              model: 'What sport do you like to watch?',
-              replyEn: 'I love watching volleyball games!',
-              replyJp: 'バレーボールの試合を見るのが大好きだよ！'
-            }
-          ]
-        },
-        fri_media: {
-          answers: [],
-          asks: [
-            {
-              id: 'hy_fa2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「どんな本を読むのが好き？」と英語できいてみよう！',
-              starter: 'What ____ do you ____ to read?',
-              helpers: ['books', 'like'],
-              helperGroups: [
-                { label: '① なにを？', items: ['books'] },
-                { label: '② 好き', items: ['like'] }
-              ],
-              model: 'What books do you like to read?',
-              replyEn: 'I like to read adventure books!',
-              replyJp: '冒険の本を読むのが好きだよ！'
-            }
-          ]
-        },
-        sat_things: { answers: [], asks: [] },
-        sun_family: {
           answers: [
             {
-              id: 'hy_su1', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
-              q: 'Where do you want to go with your family?',
-              starter: 'I want to ____ to the ____ with my family!',
-              helpers: ['go', 'park', 'zoo', 'library'],
+              id: 'as_m1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'What do you want to play after school today?',
+              starter: 'I want to play ____ with ____!',
+              helpers: ['dodgeball', 'tag', 'soccer', 'my friends', 'Asei', 'Soya', 'Mayo'],
               helperGroups: [
-                { label: '① 行く', items: ['go'] },
-                { label: '② どこへ？', items: ['park', 'zoo', 'library'] }
+                { label: '① なにをする？', items: ['dodgeball', 'tag', 'soccer'] },
+                { label: '② だれと？', items: ['my friends', 'Asei', 'Soya', 'Mayo'] }
               ],
-              model: 'I want to go to the park with my family!',
-              replyEn: 'Sounds fun! Have a great time together!',
-              replyJp: '楽しそうだね！家族みんなで楽しんでね！'
+              model: 'I want to play dodgeball with my friends!',
+              replyEn: 'Cool! Have fun after school!',
+              replyJp: 'いいね！放課後も思いっきり楽しんでね！'
+            },
+            {
+              id: 'as_m2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How many hours do you sleep every night?',
+              starter: 'I ____ for ____ hours.',
+              helpers: ['sleep', 'eight', 'nine', 'ten'],
+              helperGroups: [
+                { label: '① ねる', items: ['sleep'] },
+                { label: '② 何時間？', items: ['eight', 'nine', 'ten'] }
+              ],
+              model: 'I sleep for nine hours.',
+              replyEn: 'Great! Good sleep makes you strong!',
+              replyJp: 'すごい！よく寝ると元気に強くなるよ！'
+            },
+            {
+              id: 'as_m3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'Who do you sleep with at night?',
+              starter: 'I ____ with ____.',
+              helpers: ['sleep', 'Mom', 'Dad', 'Mom and Dad', 'my family'],
+              helperGroups: [
+                { label: '① ねる', items: ['sleep'] },
+                { label: '② だれと？', items: ['Mom', 'Dad', 'Mom and Dad', 'my family'] }
+              ],
+              model: 'I sleep with Mom and Dad.',
+              replyEn: 'Oh, nice! So warm and cozy!',
+              replyJp: 'いいね！あったかくて安心だね！'
             }
           ],
           asks: [
             {
-              id: 'hy_sua1', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
-              missionJp: '先生に「日曜日はどこへ行きたい？」と英語できいてみよう！',
-              starter: 'Where ____ you ____ to go on Sunday?',
-              helpers: ['do', 'want'],
+              id: 'as_ma1', role: 'ask', tag: 'How 質問', hybridStepUp: true,
+              missionJp: '先生に「けさは元気？（調子はどう？）」ときいてみよう！',
+              starter: '____ ____ you this morning?',
+              helpers: ['How', 'are'],
               helperGroups: [
-                { label: '① 聞くときの言葉', items: ['do'] },
-                { label: '② したい', items: ['want'] }
+                { label: '① どう？', items: ['How'] },
+                { label: '② あなたは', items: ['are'] }
               ],
-              model: 'Where do you want to go on Sunday?',
-              replyEn: 'I want to go to the park on Sunday!',
-              replyJp: '日曜日は公園に行きたいな！'
+              model: 'How are you this morning?',
+              replyEn: "I'm great this morning! Thank you!",
+              replyJp: 'けさも元気いっぱいだよ！聞いてくれてありがとう！'
+            },
+            {
+              id: 'as_ma2', role: 'ask', tag: 'want to 質問', hybridStepUp: true,
+              missionJp: '先生に「きょう何をしたい？」と英語できいてみよう！',
+              starter: 'What do you ____ ____ do today?',
+              helpers: ['want', 'to'],
+              helperGroups: [
+                { label: '① したい', items: ['want'] },
+                { label: '② つなぐ言葉', items: ['to'] }
+              ],
+              model: 'What do you want to do today?',
+              replyEn: 'I want to drink coffee and read a book!',
+              replyJp: 'コーヒーを飲んで本を読みたいな！'
+            }
+          ]
+        },
+        tue_food: {
+          answers: [
+            {
+              id: 'as_t1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'What do you want to eat for dinner?',
+              starter: 'I want to ____ ____!',
+              helpers: ['eat', 'curry', 'rice balls', 'sushi', 'ramen'],
+              helperGroups: [
+                { label: '① たべる', items: ['eat'] },
+                { label: '② なにを？', items: ['curry', 'rice balls', 'sushi', 'ramen'] }
+              ],
+              model: 'I want to eat curry!',
+              replyEn: 'Yum! Curry is super delicious!',
+              replyJp: 'おいしそう！カレーって最高だよね！'
+            },
+            {
+              id: 'as_t2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How is curry? Is it good?',
+              starter: 'Yes! It is ____ and ____!',
+              helpers: ['hot', 'sweet', 'mild', 'yummy', 'good'],
+              helperGroups: [
+                { label: '① どんな味？', items: ['hot', 'sweet', 'mild'] },
+                { label: '② おいしい！', items: ['yummy', 'good'] }
+              ],
+              model: 'Yes! It is hot and yummy!',
+              replyEn: 'I love yummy curry too!',
+              replyJp: '先生もおいしいカレー大好きだよ！'
+            },
+            {
+              id: 'as_t3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'What fruit and drink do you like?',
+              starter: 'I like ____ and ____.',
+              helpers: ['apples', 'strawberries', 'grapes', 'water', 'milk', 'juice'],
+              helperGroups: [
+                { label: '① フルーツ', items: ['apples', 'strawberries', 'grapes'] },
+                { label: '② のみもの', items: ['water', 'milk', 'juice'] }
+              ],
+              model: 'I like strawberries and water.',
+              replyEn: 'Nice! Healthy and yummy!',
+              replyJp: 'いいね！体に良くておいしそう！'
+            }
+          ],
+          asks: [
+            {
+              id: 'as_ta1', role: 'ask', tag: 'want to 質問', hybridStepUp: true,
+              missionJp: '先生に「カレーを食べたい？」と英語できいてみよう！',
+              starter: 'Do you ____ to ____ curry?',
+              helpers: ['want', 'eat'],
+              helperGroups: [
+                { label: '① したい', items: ['want'] },
+                { label: '② たべる', items: ['eat'] }
+              ],
+              model: 'Do you want to eat curry?',
+              replyEn: 'Yes! I want to eat curry for dinner!',
+              replyJp: 'うん！夜ごはんにカレーを食べたいな！'
+            },
+            {
+              id: 'as_ta2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「どんな食べ物が好き？」と英語できいてみよう！',
+              starter: 'What ____ ____ you like?',
+              helpers: ['food', 'fruit', 'snack', 'do'],
+              helperGroups: [
+                { label: '① なにを聞く？', items: ['food', 'fruit', 'snack'] },
+                { label: '② 聞く言葉', items: ['do'] }
+              ],
+              model: 'What food do you like?',
+              replyEn: 'I like sushi and apples!',
+              replyJp: 'おすしとりんごが好きだよ！'
+            }
+          ]
+        },
+        wed_school: {
+          answers: [
+            {
+              id: 'as_w1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'What do you want to play at recess?',
+              starter: 'I want to ____ ____!',
+              helpers: ['play', 'dodgeball', 'tag', 'soccer'],
+              helperGroups: [
+                { label: '① あそぶ', items: ['play'] },
+                { label: '② なにを？', items: ['dodgeball', 'tag', 'soccer'] }
+              ],
+              model: 'I want to play dodgeball!',
+              replyEn: 'Awesome! Play hard with your friends!',
+              replyJp: 'いいね！友だちと元気にあそんでね！'
+            },
+            {
+              id: 'as_w2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How is school today?',
+              starter: 'School is ____ and ____!',
+              helpers: ['fun', 'good', 'busy', 'exciting', 'nice'],
+              helperGroups: [
+                { label: '① どんな感じ？', items: ['fun', 'good', 'busy'] },
+                { label: '② もうひとこと', items: ['exciting', 'nice'] }
+              ],
+              model: 'School is fun and exciting!',
+              replyEn: 'Awesome! Enjoy your day at school!',
+              replyJp: 'いいね！学校も思いっきり楽しんでね！'
+            },
+            {
+              id: 'as_w3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'Who do you play with at school?',
+              starter: 'I ____ with ____.',
+              helpers: ['play', 'my friends', 'Asei', 'Soya', 'Mayo'],
+              helperGroups: [
+                { label: '① あそぶ', items: ['play'] },
+                { label: '② だれと？', items: ['my friends', 'Asei', 'Soya', 'Mayo'] }
+              ],
+              model: 'I play with my friends.',
+              replyEn: 'That sounds so fun!',
+              replyJp: 'とっても楽しそうだね！'
+            }
+          ],
+          asks: [
+            {
+              id: 'as_wa1', role: 'ask', tag: 'How 質問', hybridStepUp: true,
+              missionJp: '先生に「どうやって学校へ行くの？」と英語できいてみよう！',
+              starter: '____ do you ____ to school?',
+              helpers: ['How', 'go'],
+              helperGroups: [
+                { label: '① どうやって', items: ['How'] },
+                { label: '② 行く', items: ['go'] }
+              ],
+              model: 'How do you go to school?',
+              replyEn: 'I go to school by train!',
+              replyJp: '先生は電車で行くよ！'
+            },
+            {
+              id: 'as_wa2', role: 'ask', tag: 'want to 質問', hybridStepUp: true,
+              missionJp: '先生に「いっしょにドッジボールしたい？」ときいてみよう！',
+              starter: 'Do you ____ to ____ dodgeball?',
+              helpers: ['want', 'play'],
+              helperGroups: [
+                { label: '① したい', items: ['want'] },
+                { label: '② あそぶ', items: ['play'] }
+              ],
+              model: 'Do you want to play dodgeball?',
+              replyEn: 'Yes! I want to play dodgeball with you!',
+              replyJp: 'うん！いっしょにドッジボールしたいな！'
+            }
+          ]
+        },
+        thu_sports: {
+          answers: [
+            {
+              id: 'as_th1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'What do you want to practice at volleyball?',
+              starter: 'I want to ____ my ____!',
+              helpers: ['practice', 'spike', 'serve', 'receive'],
+              helperGroups: [
+                { label: '① れんしゅう', items: ['practice'] },
+                { label: '② なにを？', items: ['spike', 'serve', 'receive'] }
+              ],
+              model: 'I want to practice my spike!',
+              replyEn: 'Go for it! You are getting super strong!',
+              replyJp: 'がんばれ！どんどん上手になってるよ！'
+            },
+            {
+              id: 'as_th2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How is volleyball practice?',
+              starter: 'It is ____ and ____!',
+              helpers: ['fun', 'hard', 'cool', 'awesome'],
+              helperGroups: [
+                { label: '① どんな感じ？', items: ['fun', 'hard'] },
+                { label: '② すごい！', items: ['cool', 'awesome'] }
+              ],
+              model: 'It is fun and awesome!',
+              replyEn: 'Awesome! Keep having fun!',
+              replyJp: '最高だね！これからも楽しんでね！'
+            },
+            {
+              id: 'as_th3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'When do you play sports?',
+              starter: 'I play ____ on ____!',
+              helpers: ['volleyball', 'dodgeball', 'soccer', 'Sunday', 'Saturday'],
+              helperGroups: [
+                { label: '① スポーツ', items: ['volleyball', 'dodgeball', 'soccer'] },
+                { label: '② 何曜日？', items: ['Sunday', 'Saturday'] }
+              ],
+              model: 'I play volleyball on Sunday!',
+              replyEn: 'Nice! Have a great game!',
+              replyJp: 'いいね！思いっきりプレーしてね！'
+            }
+          ],
+          asks: [
+            {
+              id: 'as_tha1', role: 'ask', tag: 'How 質問', hybridStepUp: true,
+              missionJp: '先生に「どれくらい高くジャンプできる？」ときいてみよう！',
+              starter: '____ high can you ____?',
+              helpers: ['How', 'jump'],
+              helperGroups: [
+                { label: '① どれくらい', items: ['How'] },
+                { label: '② とぶ', items: ['jump'] }
+              ],
+              model: 'How high can you jump?',
+              replyEn: 'I can jump very high! Almost to the net!',
+              replyJp: 'すごく高く跳べるよ！ネットに届きそうなくらい！'
+            },
+            {
+              id: 'as_tha2', role: 'ask', tag: 'want to 質問', hybridStepUp: true,
+              missionJp: '先生に「バレーボールをしたい？」と英語できいてみよう！',
+              starter: 'Do you ____ to ____ volleyball?',
+              helpers: ['want', 'play'],
+              helperGroups: [
+                { label: '① したい', items: ['want'] },
+                { label: '② する', items: ['play'] }
+              ],
+              model: 'Do you want to play volleyball?',
+              replyEn: 'Yes! Let us play volleyball together!',
+              replyJp: 'うん！いっしょにバレーボールしよう！'
+            }
+          ]
+        },
+        fri_media: {
+          answers: [
+            {
+              id: 'as_f1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'What do you want to watch today?',
+              starter: 'I want to watch ____ on ____!',
+              helpers: ['Doraemon', 'anime', 'volleyball', 'TV', 'YouTube'],
+              helperGroups: [
+                { label: '① なにを見る？', items: ['Doraemon', 'anime', 'volleyball'] },
+                { label: '② なにで？', items: ['TV', 'YouTube'] }
+              ],
+              model: 'I want to watch Doraemon on TV!',
+              replyEn: 'Nice! That sounds super fun!',
+              replyJp: 'いいね！すごく楽しそう！'
+            },
+            {
+              id: 'as_f2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How many books do you read in a week?',
+              starter: 'I ____ ____ books!',
+              helpers: ['read', 'two', 'three', 'five', 'many'],
+              helperGroups: [
+                { label: '① よむ', items: ['read'] },
+                { label: '② 何冊？', items: ['two', 'three', 'five', 'many'] }
+              ],
+              model: 'I read three books!',
+              replyEn: 'Wow! You love reading!',
+              replyJp: 'わあ！本を読むのが大好きなんだね！'
+            },
+            {
+              id: 'as_f3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'Who do you watch TV with at home?',
+              starter: 'I ____ TV with ____.',
+              helpers: ['watch', 'Mom', 'Dad', 'my family'],
+              helperGroups: [
+                { label: '① みる', items: ['watch'] },
+                { label: '② だれと？', items: ['Mom', 'Dad', 'my family'] }
+              ],
+              model: 'I watch TV with my family.',
+              replyEn: 'Watching together is so nice!',
+              replyJp: 'みんなで一緒に見るのって楽しいよね！'
+            }
+          ],
+          asks: [
+            {
+              id: 'as_fa1', role: 'ask', tag: 'How 質問', hybridStepUp: true,
+              missionJp: '先生に「本は何冊もっているの？」と英語できいてみよう！',
+              starter: '____ ____ books do you have?',
+              helpers: ['How', 'many'],
+              helperGroups: [
+                { label: '① どのくらい', items: ['How'] },
+                { label: '② いくつ', items: ['many'] }
+              ],
+              model: 'How many books do you have?',
+              replyEn: 'I have about fifty books at home!',
+              replyJp: 'おうちに50冊くらいあるよ！'
+            },
+            {
+              id: 'as_fa2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「ドラえもんは好き？」と英語できいてみよう！',
+              starter: '____ you ____ Doraemon?',
+              helpers: ['Do', 'like'],
+              helperGroups: [
+                { label: '① 聞く言葉', items: ['Do'] },
+                { label: '② 好き', items: ['like'] }
+              ],
+              model: 'Do you like Doraemon?',
+              replyEn: 'Yes! I love Doraemon!',
+              replyJp: 'うん！ドラえもん大好きだよ！'
+            }
+          ]
+        },
+        sat_things: {
+          answers: [
+            {
+              id: 'as_sa1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'What color shirt or bag do you want to use today?',
+              starter: 'I want to ____ a ____ one!',
+              helpers: ['wear', 'use', 'blue', 'red', 'green', 'yellow'],
+              helperGroups: [
+                { label: '① きる・つかう', items: ['wear', 'use'] },
+                { label: '② 何色？', items: ['blue', 'red', 'green', 'yellow'] }
+              ],
+              model: 'I want to use a blue one!',
+              replyEn: 'Blue looks super cool on you!',
+              replyJp: '青色とってもかっこよく似合うね！'
+            },
+            {
+              id: 'as_sa2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How many blue things do you have?',
+              starter: 'I ____ ____ blue things!',
+              helpers: ['have', 'two', 'three', 'five', 'many'],
+              helperGroups: [
+                { label: '① もっている', items: ['have'] },
+                { label: '② いくつ？', items: ['two', 'three', 'five', 'many'] }
+              ],
+              model: 'I have many blue things!',
+              replyEn: 'Wow! Blue is really your favorite color!',
+              replyJp: 'わあ！本当に青色が大好きなんだね！'
+            },
+            {
+              id: 'as_sa3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'What color is your favorite item?',
+              starter: 'My ____ is ____!',
+              helpers: ['bag', 'shirt', 'cap', 'blue', 'black', 'red'],
+              helperGroups: [
+                { label: '① もちもの', items: ['bag', 'shirt', 'cap'] },
+                { label: '② 何色？', items: ['blue', 'black', 'red'] }
+              ],
+              model: 'My bag is blue!',
+              replyEn: 'Ooh, nice color!',
+              replyJp: 'おお、すてきな色だね！'
+            }
+          ],
+          asks: [
+            {
+              id: 'as_saa1', role: 'ask', tag: 'How 質問', hybridStepUp: true,
+              missionJp: '先生に「今日の天気はどう？」と英語できいてみよう！',
+              starter: '____ is the ____ today?',
+              helpers: ['How', 'weather'],
+              helperGroups: [
+                { label: '① どう？', items: ['How'] },
+                { label: '② 天気', items: ['weather'] }
+              ],
+              model: 'How is the weather today?',
+              replyEn: 'It is sunny and very nice today!',
+              replyJp: 'きょうは晴れていてすごくいい天気だよ！'
+            },
+            {
+              id: 'as_saa2', role: 'ask', tag: '2穴 質問', hybridStepUp: true,
+              missionJp: '先生に「何色が好き？」と英語できいてみよう！',
+              starter: '____ color ____ you like?',
+              helpers: ['What', 'do'],
+              helperGroups: [
+                { label: '① なに', items: ['What'] },
+                { label: '② 聞く言葉', items: ['do'] }
+              ],
+              model: 'What color do you like?',
+              replyEn: 'I like sky blue and yellow!',
+              replyJp: '水色と黄色が好きだよ！'
+            }
+          ]
+        },
+        sun_family: {
+          answers: [
+            {
+              id: 'as_su1', role: 'answer', tag: 'want to 2穴', hybridStepUp: true,
+              q: 'Where do you want to go with your family?',
+              starter: 'I want to ____ to the ____!',
+              helpers: ['go', 'park', 'zoo', 'library', 'beach'],
+              helperGroups: [
+                { label: '① 行く', items: ['go'] },
+                { label: '② どこへ？', items: ['park', 'zoo', 'library', 'beach'] }
+              ],
+              model: 'I want to go to the park!',
+              replyEn: 'Sounds fun! Have a great Sunday!',
+              replyJp: '楽しそうだね！すてきな日曜日にしてね！'
+            },
+            {
+              id: 'as_su2', role: 'answer', tag: 'How 2穴', hybridStepUp: true,
+              q: 'How do you go to the park?',
+              starter: 'We ____ by ____!',
+              helpers: ['go', 'car', 'train', 'bus', 'bike'],
+              helperGroups: [
+                { label: '① 行く', items: ['go'] },
+                { label: '② のりもの', items: ['car', 'train', 'bus', 'bike'] }
+              ],
+              model: 'We go by car!',
+              replyEn: 'Nice! Have a safe and fun trip!',
+              replyJp: 'いいね！気をつけて楽しく行っておいで！'
+            },
+            {
+              id: 'as_su3', role: 'answer', tag: '2穴チャレンジ', hybridStepUp: true,
+              q: 'What do you want to eat with Dad and Mom?',
+              starter: 'I want to ____ ____ with my family!',
+              helpers: ['eat', 'curry', 'ramen', 'ice cream', 'yogurt'],
+              helperGroups: [
+                { label: '① たべる', items: ['eat'] },
+                { label: '② なにを？', items: ['curry', 'ramen', 'ice cream', 'yogurt'] }
+              ],
+              model: 'I want to eat curry with my family!',
+              replyEn: 'Yum! Eating with family is the best!',
+              replyJp: 'おいしそう！家族みんなで食べるのが一番だね！'
+            }
+          ],
+          asks: [
+            {
+              id: 'as_sua1', role: 'ask', tag: 'How 質問', hybridStepUp: true,
+              missionJp: '先生に「どうやって公園へ行くの？」と英語できいてみよう！',
+              starter: '____ do you ____ to the park?',
+              helpers: ['How', 'go'],
+              helperGroups: [
+                { label: '① どうやって', items: ['How'] },
+                { label: '② 行く', items: ['go'] }
+              ],
+              model: 'How do you go to the park?',
+              replyEn: 'I usually walk or go by bike!',
+              replyJp: 'たいてい歩いて行くか自転車で行くよ！'
+            },
+            {
+              id: 'as_sua2', role: 'ask', tag: 'want to 質問', hybridStepUp: true,
+              missionJp: '先生に「どこへ行きたい？」と英語できいてみよう！',
+              starter: 'Where do you ____ ____ go?',
+              helpers: ['want', 'to'],
+              helperGroups: [
+                { label: '① したい', items: ['want'] },
+                { label: '② つなぐ言葉', items: ['to'] }
+              ],
+              model: 'Where do you want to go?',
+              replyEn: 'I want to go to a big park!',
+              replyJp: 'おおきな公園に行きたいな！'
             }
           ]
         }
       };
 
       function getHybridStepUpPools(theme) {
-        const euTheme = getEuropeThemeFor(theme);
         const tid = (theme && theme.id) ? theme.id : 'mon_sleep';
-        const cfg = HYBRID_NON_PAST_IDS[tid] || { answers: [], asks: [] };
-        const extra = HYBRID_EXTRA_TURNS[tid] || { answers: [], asks: [] };
-        const euAll = [
-          euTheme.opener,
-          ...(euTheme.chains || []).flat(),
-          ...(euTheme.singles || []),
-          ...(euTheme.askPool || [])
-        ].filter(Boolean);
-        const byId = {};
-        euAll.forEach((t) => { byId[t.id] = t; });
-        const toHybrid = (t) => ({ ...t, europeLevel: false, hybridStepUp: true });
-        const answers = [
-          ...cfg.answers.map((id) => byId[id]).filter(Boolean).map(toHybrid),
-          ...(extra.answers || []).map(toHybrid)
-        ];
-        const asks = [
-          ...cfg.asks.map((id) => byId[id]).filter(Boolean).map(toHybrid),
-          ...(extra.asks || []).map(toHybrid)
-        ];
-        return { answers, asks };
+        const pool = ASIA_STEPUP_POOLS[tid] || ASIA_STEPUP_POOLS.mon_sleep;
+        return {
+          answers: (pool.answers || []).map((t) => ({ ...t })),
+          asks: (pool.asks || []).map((t) => ({ ...t }))
+        };
       }
 
       // Build 5-turn session: Opener + 1 connected follow-up chain (2 turns) + 1 single + 1 ask turn
@@ -16733,7 +17069,7 @@
           $('ask-teacher-area').classList.add('hidden');
           $('starter-label').textContent = turn.europeLevel
             ? '🇪🇺 ヨーロッパ・ステップアップ！英語で言ってみよう'
-            : (turn.hybridStepUp ? '✨ 2穴チャレンジ！英語で言ってみよう' : '英語で言ってみよう！');
+            : (turn.hybridStepUp ? '✨ 2穴で言ってみよう！' : '英語で言ってみよう！');
           starterBox.className = (turn.europeLevel || turn.hybridStepUp)
             ? 'bg-gradient-to-b from-indigo-50/90 to-sky-50/90 rounded-3xl p-4 sm:p-5 border-2 border-indigo-300 text-center my-auto'
             : 'bg-amber-50 rounded-3xl p-5 border-2 border-amber-300 text-center my-auto';
