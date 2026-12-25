@@ -51125,36 +51125,76 @@
           const { straightZ, crossZ, blockerStance, isBackAtk } = aimInfo;
           const feintZ = (blockerStance === 'block_cross') ? (crossZ * 0.52) : (straightZ * 0.52);
 
+          const isCrossBlocked = (blockerStance === 'block_cross');
+          const isStraightBlocked = (blockerStance === 'block_straight');
           const markers = [
-            { x: 5.55, z: crossZ,    label: isBackAtk ? '🚀 バック' : '🔥 クロス',    col: '#f59e0b', fill: 'rgba(245,158,11,0.24)' },
-            { x: 5.75, z: straightZ, label: '🎯 ストレート',                          col: '#ef4444', fill: 'rgba(239,68,68,0.22)' },
-            { x: 2.15, z: feintZ,    label: '🪶 フェイント',                          col: '#38bdf8', fill: 'rgba(56,189,248,0.24)' }
+            { x: 5.55, z: crossZ,    label: isCrossBlocked ? '🧱 クロス(壁)' : (isBackAtk ? '🚀 バック' : '🔥 クロス'),    col: isCrossBlocked ? '#94a3b8' : '#f59e0b', fill: isCrossBlocked ? 'rgba(15,23,42,0.34)' : 'rgba(245,158,11,0.26)', blocked: isCrossBlocked },
+            { x: 5.75, z: straightZ, label: isStraightBlocked ? '🧱 ストレート(壁)' : '🎯 ストレート',                     col: isStraightBlocked ? '#94a3b8' : '#ef4444', fill: isStraightBlocked ? 'rgba(15,23,42,0.34)' : 'rgba(239,68,68,0.24)', blocked: isStraightBlocked },
+            { x: 2.15, z: feintZ,    label: '🪶 フェイント',                                                               col: '#38bdf8', fill: 'rgba(56,189,248,0.24)', blocked: false }
           ];
 
           ctx.save();
           ctx.scale(dpr, dpr);
           ctx.clearRect(0, 0, w, h);
 
+          // v293: Draw unmistakable glowing block-barrier wall right across the net on the blocked side!
+          if (isCrossBlocked || isStraightBlocked) {
+            const blkZ = isCrossBlocked ? Math.max(-1.45, Math.min(1.45, crossZ * 0.46)) : Math.max(-1.65, Math.min(1.65, straightZ * 0.56));
+            const pNet = project3D(0.35, 2.25, blkZ, w, h);
+            if (pNet) {
+              const wallW = 92 + pulse * 6;
+              const wallH = 26;
+              ctx.save();
+              ctx.fillStyle = 'rgba(239, 68, 68, 0.28)';
+              ctx.strokeStyle = '#fca5a5';
+              ctx.lineWidth = 2.5;
+              ctx.beginPath();
+              ctx.rect(pNet.x - wallW * 0.5, pNet.y - wallH * 0.5, wallW, wallH);
+              ctx.fill();
+              ctx.stroke();
+              ctx.font = '900 11px sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#ffffff';
+              ctx.shadowColor = 'rgba(0,0,0,0.9)';
+              ctx.shadowBlur = 4;
+              ctx.fillText('🧱 BLOCK 壁!!', pNet.x, pNet.y);
+              ctx.restore();
+            }
+          }
+
           markers.forEach((m) => {
             const pt = project3D(m.x, 0.14, m.z, w, h);
             if (!pt) return;
-            const rx = 24 + pulse * 4;
-            const ry = 13 + pulse * 2.5;
+            const rx = m.blocked ? 22 : (24 + pulse * 4);
+            const ry = m.blocked ? 12 : (13 + pulse * 2.5);
 
             // Ground perspective oval target ring
             ctx.beginPath();
             ctx.ellipse(pt.x, pt.y, rx, ry, 0, 0, Math.PI * 2);
             ctx.fillStyle = m.fill;
             ctx.fill();
-            ctx.lineWidth = 2.5;
+            ctx.lineWidth = m.blocked ? 2 : 2.8;
             ctx.strokeStyle = m.col;
+            if (m.blocked) ctx.setLineDash([5, 4]);
             ctx.stroke();
+            ctx.setLineDash([]);
 
-            // Inner dot
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
-            ctx.fillStyle = '#ffffff';
-            ctx.fill();
+            if (m.blocked) {
+              // Red X cross mark indicating this course is shut by the blocker!
+              ctx.beginPath();
+              ctx.moveTo(pt.x - 10, pt.y - 6); ctx.lineTo(pt.x + 10, pt.y + 6);
+              ctx.moveTo(pt.x + 10, pt.y - 6); ctx.lineTo(pt.x - 10, pt.y + 6);
+              ctx.lineWidth = 3;
+              ctx.strokeStyle = '#ef4444';
+              ctx.stroke();
+            } else {
+              // Inner dot
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 3.5, 0, Math.PI * 2);
+              ctx.fillStyle = '#ffffff';
+              ctx.fill();
+            }
 
             // Crisp pill label above target
             ctx.font = '900 12px sans-serif';
@@ -51164,8 +51204,18 @@
             const bx = Math.max(bw * 0.5 + 8, Math.min(w - bw * 0.5 - 8, pt.x));
             const by = Math.max(22, pt.y - ry - 14);
             ctx.fillStyle = 'rgba(15,23,42,0.82)';
+            const _rx0 = bx - bw * 0.5, _ry0 = by - bh * 0.5, _rr = 11;
             ctx.beginPath();
-            ctx.roundRect(bx - bw * 0.5, by - bh * 0.5, bw, bh, 11);
+            ctx.moveTo(_rx0 + _rr, _ry0);
+            ctx.lineTo(_rx0 + bw - _rr, _ry0);
+            ctx.quadraticCurveTo(_rx0 + bw, _ry0, _rx0 + bw, _ry0 + _rr);
+            ctx.lineTo(_rx0 + bw, _ry0 + bh - _rr);
+            ctx.quadraticCurveTo(_rx0 + bw, _ry0 + bh, _rx0 + bw - _rr, _ry0 + bh);
+            ctx.lineTo(_rx0 + _rr, _ry0 + bh);
+            ctx.quadraticCurveTo(_rx0, _ry0 + bh, _rx0, _ry0 + bh - _rr);
+            ctx.lineTo(_rx0, _ry0 + _rr);
+            ctx.quadraticCurveTo(_rx0, _ry0, _rx0 + _rr, _ry0);
+            ctx.closePath();
             ctx.fill();
             ctx.lineWidth = 1.8;
             ctx.strokeStyle = m.col;
@@ -51256,6 +51306,8 @@
             banner.textContent = '🔥 古川の剛腕スパイク！赤い輪をタイミングよくタップ！';
           } else if (mvRingStyle === 'lightning') {
             banner.textContent = '⚡ 福村の稲妻サーブ！ビリビリ輪をタップ！';
+          } else if (mvRingStyle === 'chance') {
+            banner.textContent = '✨ ワンタッチ・チャンス！ゆっくり輪を合わせてタップ！';
           } else {
             banner.textContent = isFastProHint
               ? hintText
@@ -51395,6 +51447,12 @@
             ctx.strokeStyle = 'rgba(168, 85, 247, 0.78)';
             ctx.stroke();
             ctx.setLineDash([]);
+          } else if (mvRingStyle === 'chance') {
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, baseR + 9 + Math.sin(elapsed * 0.014) * 3, 0, Math.PI * 2);
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = 'rgba(52, 211, 153, 0.72)';
+            ctx.stroke();
           }
 
           // Inner tap target circle
@@ -51426,7 +51484,7 @@
           ctx.fillStyle = inSweet ? '#fef08a' : '#ffffff';
           ctx.shadowColor = 'rgba(0,0,0,0.88)';
           ctx.shadowBlur = 7;
-          ctx.fillText(inSweet ? '✨ いま！タップ！' : (isTooEarly ? '⏳ まって...' : '🏐 ここをタップ'), pt.x, pt.y);
+          ctx.fillText(inSweet ? (mvRingStyle === 'chance' ? '✨ チャンス！タップ！' : '✨ いま！タップ！') : (isTooEarly ? '⏳ まって...' : (mvRingStyle === 'chance' ? '🖐️ チャンスボール' : '🏐 ここをタップ')), pt.x, pt.y);
           ctx.shadowBlur = 0;
 
           if (missTapFlash > 0) {
@@ -51740,6 +51798,7 @@
         try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
         volleyGame.aimPending = null;
         volleyGame.spikeWindup = null;
+        volleyGame.mvRingStyle = null;
         if (volAimEl) { volAimEl.classList.remove('special'); volAimEl.classList.add('hidden'); }
         if (typeof volChoicesWrap !== 'undefined' && volChoicesWrap) volChoicesWrap.classList.remove('hidden');
       }
@@ -52514,6 +52573,7 @@
               spawnVolleyStarBurst(cpu1.x - 0.4, 2.6, cpu1.z, [0xfde047, 0x38bdf8, 0xffffff], 22, 0.18);
               triggerVolleyJuice({ hitStop: 0.05, shake: 0.45, zoom: 0.35, flash: false, speedlines: true, goldLines: true, speedDur: 340 });
               launchVolleyBall(tx, 2.65, tz, 2.95, 0.50, true, () => {
+                finishVolleySpikeArc(0.85, 0xfde047);
                 volleyGame.mvRingStyle = 'lightning';
                 presentVolleyQuestion('receive', '⚡ 福村の稲妻サーブ！リングがはやいぞ！', Math.max(0.64, _srvTimeScale - 0.16));
               }, true, 'power');
@@ -52759,6 +52819,18 @@
             peakY = 5.15;
             dur = 0.94;
           }
+        } else if (tacticalOpt && tacticalOpt.oneTouched) {
+          // v294: Normal spike clipped by CPU block -> slowed higher arc (or wide block-out chase!)
+          peakY = 4.65;
+          dur = 0.82;
+          curve = 'normal';
+          if (tacticalOpt.oneTouchWide) {
+            const wSign = (lz >= 0) ? 1 : -1;
+            lx = 4.5 + Math.random() * 1.4;
+            lz = wSign * (VOLLEY_HALF_D + 1.05);
+            peakY = 5.15;
+            dur = 0.94;
+          }
         }
         if (customCurve === 'rainbow') curve = 'rainbow';
         if (tacticalOpt && tacticalOpt.speedMult && tacticalOpt.speedMult > 1.0) {
@@ -52780,7 +52852,7 @@
         }
         const setter = (defender === cpu1) ? cpu2 : cpu1;
 
-        const isCloseLineShot = !isSpecialShot && (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
+        const isCloseLineShot = !isSpecialShot && !(tacticalOpt && tacticalOpt.oneTouched) && (shotType === 'STRAIGHT' || shotType === 'INNER_CROSS' || shotType === 'ACE' || shotType === 'BACK_ATTACK');
         // v106: Aggressive line shots can genuinely sail just OUT (real volleyball drama — not guaranteed point!)
         const isLineOut = isCloseLineShot && (Math.random() < 0.09);
         if (isLineOut) {
@@ -52918,13 +52990,13 @@
             const finishPoint = () => {
               if (isLineOut) {
                 awardVolleyPoint('cpu', '❌ LINE OUT!!', 'おしい！白線のわずかに外だった！');
-              } else if (isSpecialShot && tacticalOpt && tacticalOpt.oneTouchWide) {
-                volleyGame.stats.specials++;
+              } else if (tacticalOpt && tacticalOpt.oneTouchWide) {
+                if (isSpecialShot) volleyGame.stats.specials++;
                 volleyGame.stats.blockOuts++;
                 volleyGame.shakeT = 1.1;
                 spawnVolleyStarBurst(lx, 0.75, lz, [0xfef08a, 0x38bdf8, 0xffffff], 24, 0.18);
                 triggerVolleyImpactRing(lx, lz, 0xf97316);
-                awardVolleyPoint('you', '🖐️ BLOCK OUT!!', '必殺の威力でブロックを弾いて場外へ！');
+                awardVolleyPoint('you', '🖐️ BLOCK OUT!!', isSpecialShot ? '必殺の威力でブロックを弾いて場外へ！' : 'ブロックタッチで場外へ弾き飛ばした！');
               } else if (isSpecialShot) {
                 volleyGame.stats.specials++;
                 volleyGame.shakeT = 1.3;
@@ -52981,10 +53053,10 @@
                         ? '🚀 決まった！バックアタック！'
                         : (shotType === 'DIRECT'
                           ? '⚡ 決まった！ダイレクト一撃！'
-                          : (isSpecialShot && tacticalOpt && tacticalOpt.oneTouchWide
+                          : (tacticalOpt && tacticalOpt.oneTouchWide
                             ? '🖐️ BLOCK OUT!!'
                             : (isSpecialShot ? '🌈 決まった！必殺スパイク！' : '💥 決まった！ナイススパイク！')))))));
-              const _isSpBlkOut = Boolean(isSpecialShot && tacticalOpt && tacticalOpt.oneTouchWide);
+              const _isSpBlkOut = Boolean(tacticalOpt && tacticalOpt.oneTouchWide);
               showVolleyCallout(_landCourseTitle, isLineOut ? 'ラインの外に着弾…！' : (_isSpBlkOut ? 'ワンタッチで場外に着弾！' : 'あいてコートに着弾！'), 900);
               triggerVolleyCamShot({
                 dur: 1.05,
@@ -53163,17 +53235,22 @@
                 const youBlockProb = Math.max(0.06, Math.min(0.52, _baseYouBlk + (_blkDef - 4) * 0.055 - Math.max(0, _cpuAtkStat - 5) * 0.03));
                 const isPandaBlocker = (volleyGame.partnerId === 'panda' && youBlocker === partner && _blkDef <= 2);
                 const youBlockTriggered = Math.random() < youBlockProb;
-                if (youBlockTriggered) {
+                // v294: Dedicated fingertip one-touch chance so block touches happen frequently without inflating free shutouts!
+                const _otBase = (volleyGame.mode === 'marvelous') ? 0.22 : 0.24;
+                const youOneTouchProb = Math.max(0.12, Math.min(0.42, _otBase + (_blkDef - 4) * 0.035));
+                const youOneTouchOnly = !youBlockTriggered && (Math.random() < youOneTouchProb);
+                if (youBlockTriggered || youOneTouchOnly) {
                   const _blkJumpH = isPandaBlocker ? 1.25 : Math.min(2.40, 1.82 + _blkDef * 0.06);
                   triggerVolleyJump(youBlocker, 'block', _blkJumpH, 0, 0.72);
                   triggerVolleyCamShot({ dur: 1.45, camX: 2.8, camY: 4.55, camZ: blockZ * 0.20 + 6.8, lookX: -0.4, lookY: 2.25, lookZ: blockZ * 0.35, trackBall: 0.28, fovZoom: -2 });
                   launchVolleyBall(-0.22, 2.85, blockZ, 3.25, 0.34, true, () => {
+                    finishVolleySpikeArc(0.85, 0x38bdf8);
                     youBlocker.recoilT = 1.0;
                     triggerVolleyBlockWall(youBlocker, true);
                     triggerVolleyContactRing(-0.22, 2.82, blockZ, 1.32);
                     playVolleySfx('block');
                     volleyGame.netRippleT = 1.25;
-                    const isShutout = Math.random() < 0.60;
+                    const isShutout = !youOneTouchOnly && (Math.random() < 0.48);
                     if (isShutout) {
                       triggerVolleyJuice({ hitStop: 0.11, shake: 0.92, zoom: 0.88, flash: true, speedlines: true, goldLines: true, speedDur: 540 });
                       spawnVolleyStarBurst(-0.22, 2.75, blockZ, [0xfef08a, 0x38bdf8, 0xffffff], 22, 0.17);
@@ -53191,7 +53268,7 @@
                     } else {
                       spawnVolleyStarBurst(-0.22, 2.75, blockZ, [0x38bdf8, 0xffffff, 0xfef08a], 14, 0.13);
                       volleyGame.stats.oneTouches++;
-                      const otGoOut = Math.random() < 0.50;
+                      const otGoOut = Math.random() < 0.36;
                       if (otGoOut) {
                         const youCoverer = (youBlocker === you) ? partner : you;
                         const sideSign = (blockZ >= 0) ? 1 : -1;
@@ -53211,6 +53288,7 @@
                         launchVolleyBall(ax, 2.65, az, 5.35, 0.92, false, () => {
                           volleyGame.rally++;
                           if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
+                          volleyGame.mvRingStyle = 'chance';
                           presentVolleyQuestion('receive', '🖐️ ワンタッチ！チャンスボールを余裕でレシーブだ！', 1.25);
                         }, true, 'feint');
                       }
@@ -53239,6 +53317,7 @@
                       const _smashScale = Math.max(0.72, 0.84 - Math.max(0, _cpuAtkStat - 5) * 0.05);
                       showVolleyCallout(`💥 ${spName} の すごいスパイク!!`, 'プロの豪快スパイク！リングに集中！', 950);
                       launchVolleyBall(ax, 2.65, az, 3.25, 0.56, true, () => {
+                        finishVolleySpikeArc(0.90, 0xef4444);
                         volleyGame.rally++;
                         if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
                         volleyGame.mvRingStyle = (_mvSpiker && _mvSpiker.id === 'mv_furukawa') ? 'fire' : ((_mvSpiker && _mvSpiker.id === 'mv_fukumura') ? 'lightning' : null);
@@ -53246,6 +53325,7 @@
                       }, true, cpuCurve);
                     } else {
                       launchVolleyBall(ax, 2.65, az, cpuStrong ? 3.7 : 4.5, cpuStrong ? 0.72 : 0.88, cpuStrong, () => {
+                        finishVolleySpikeArc(0.90, 0xef4444);
                         volleyGame.rally++;
                         if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
                         volleyGame.mvRingStyle = (_mvSpiker && _mvSpiker.id === 'mv_furukawa') ? 'fire' : (_isMvSetterTip ? 'wobble' : null);
@@ -53682,7 +53762,7 @@
           if (blocker && backDef) {
             if (blockerStance === 'block_straight') {
               // v276: Pull blocker closer to net & align laterally with perspective sightline to STRAIGHT marker
-              blocker.tx = 0.72;
+              blocker.tx = 0.42;
               blocker.tz = Math.max(-1.65, Math.min(1.65, straightZ * 0.56));
               if (backDefStance === 'front_feint') {
                 backDef.tx = 2.55;
@@ -53698,7 +53778,7 @@
               triggerVolleyBlockWall(blocker, false);
               volleyBlockWall.t = (_aimDurMs / 1000) + 0.35;
             } else if (blockerStance === 'block_cross') {
-              blocker.tx = 0.72;
+              blocker.tx = 0.42;
               blocker.tz = Math.max(-1.45, Math.min(1.45, crossZ * 0.46));
               backDef.tx = 2.55;
               backDef.tz = straightZ * 0.28;
@@ -53779,7 +53859,7 @@
             const crossBtn = volAimEl.querySelector('[data-vol-aim="INNER_CROSS"]');
             const straightBtn = volAimEl.querySelector('[data-vol-aim="STRAIGHT"]');
             const feintBtn = volAimEl.querySelector('[data-vol-aim="FEINT"]');
-            [crossBtn, straightBtn, feintBtn].forEach((b) => { if (b) { b.classList.remove('panda-rec'); b.style.display = ''; } });
+            [crossBtn, straightBtn, feintBtn].forEach((b) => { if (b) { b.classList.remove('panda-rec'); b.style.display = ''; b.style.opacity = ''; } });
             if (isWildAim) {
               if (aimHdr) aimHdr.textContent = '💦 乱れトス！返すコースをえらべ！';
               if (volHintEl) volHintEl.textContent = '🐯 トスがズレた！相手後衛の位置を見て「前フェイント」か「奥ロブ」で返せ！';
@@ -53788,9 +53868,19 @@
               if (straightBtn) { straightBtn.style.order = '2'; straightBtn.textContent = '🏐 奥へロブ ⤴'; }
             } else {
               const crossIsLeft = (crossZ < 0);
-              if (crossBtn) crossBtn.style.order = crossIsLeft ? '1' : '3';
-              if (feintBtn) { feintBtn.style.order = '2'; feintBtn.textContent = '🪶 フェイント ⤵'; }
-              if (straightBtn) { straightBtn.style.order = crossIsLeft ? '3' : '1'; straightBtn.textContent = '🎯 ストレート ↑'; }
+              const _isCrossWall = (blockerStance === 'block_cross');
+              const _isStraightWall = (blockerStance === 'block_straight');
+              if (crossBtn) {
+                crossBtn.style.order = crossIsLeft ? '1' : '3';
+                crossBtn.style.opacity = _isCrossWall ? '0.68' : '';
+                if (_isCrossWall) crossBtn.textContent = (isBackAtk ? '🧱 バック(壁)' : ('🧱 クロス(壁) ' + (crossZ < 0 ? '↖' : '↗')));
+              }
+              if (feintBtn) { feintBtn.style.order = '2'; feintBtn.style.opacity = ''; feintBtn.textContent = '🪶 フェイント ⤵'; }
+              if (straightBtn) {
+                straightBtn.style.order = crossIsLeft ? '3' : '1';
+                straightBtn.style.opacity = _isStraightWall ? '0.68' : '';
+                straightBtn.textContent = _isStraightWall ? '🧱 ストレート(壁) ↑' : '🎯 ストレート ↑';
+              }
               // v208: Panda Setter Exclusive — highlight the most open winning course with golden pulse!
               if (volleyGame.partnerId === 'panda') {
                 let recBtn = null;
@@ -53936,7 +54026,7 @@
             }
 
             // Case 2: Special Straight/Cross slammed into the enemy block wall can get One-Touched & slowed down for a CPU dig!
-            if (spHitIntoBlock && blocker && Math.random() < Math.min(0.45, diff.blockRate + 0.14)) {
+            if (spHitIntoBlock && blocker && Math.random() < Math.min(0.55, diff.blockRate + 0.22)) {
               triggerVolleyCamShot({ dur: 1.75, camX: -3.4, camY: 5.05, camZ: spiker.z * 0.18, lookX: 2.2, lookY: 1.75, lookZ: spiker.tz * 0.30, trackBall: 0.24, fovZoom: -4, pov: true, noFadeIn: true });
               launchVolleyBall(0.22, 2.85, spiker.tz, 3.25, 0.34, true, () => {
                 blocker.recoilT = 1.0;
@@ -54070,9 +54160,6 @@
             volleyGame.netRippleT = 1.25;
             triggerVolleyJuice({ hitStop: _isNaruseWall ? 0.13 : 0.10, shake: _isNaruseWall ? 1.05 : 0.90, zoom: 0.85, flash: true, speedlines: true, goldLines: _isNaruseWall, speedDur: 560 });
             spawnVolleyStarBurst(0.22, 2.85, spiker.tz, _isNaruseWall ? [0x10b981, 0xfacc15, 0xffffff] : [0xfef08a, 0xffffff, 0xf97316], _isNaruseWall ? 28 : 16, _isNaruseWall ? 0.22 : 0.15);
-            if (_isNaruseWall) {
-              showVolleyCallout('🧱 #5 成瀬の鉄壁ブロック!!', '巨大な壁でシャットアウト！フェイントでかわせ！', 1100);
-            }
             const _blkSpikerAtk = (spiker === volleyGame.actors.you) ? getVolleyYouStats().atk : getVolleyBuddyStats().atk;
             const _cpuBlkWall = (blocker && blocker.buddyId) ? getVolleyBuddyStats(blocker.buddyId, false).blk : 5;
             const blockOutProb = Math.min(0.36, Math.max(0.10, 0.18 + (_blkSpikerAtk - _cpuBlkWall) * 0.04));
@@ -54083,6 +54170,7 @@
             }
             const effBlockOutProb = effectiveFast ? blockOutProb : 0;
             const suikomiProb = effectiveFast ? 0.14 : 0.10;
+            const cpuOneTouchProb = 0.34;
             const rBlk = Math.random();
             if (rBlk < effBlockOutProb) {
               // v106: Block-Touch Challenge can be TOUCH (YOU point) OR NO TOUCH (OUT -> CPU point)!
@@ -54151,6 +54239,22 @@
                 showVolleyCallout('🌀 吸い込み…！？', 'ブロックとネットの間へ落ちる！', 950);
                 sendSuikomi();
               }
+            } else if (rBlk < effBlockOutProb + suikomiProb + cpuOneTouchProb) {
+              // v294: CPU Block-Touch (One-Touch) deflects normal spike upward & slows it for a dramatic rally!
+              const cpuOtWide = Math.random() < 0.38;
+              const otFixedZ = isStraightCourse ? straightZ : (isCrossCourse ? crossZ : null);
+              showVolleyCallout(
+                cpuOtWide ? '🖐️ ワンタッチで場外へ!!' : '🖐️ ブロックタッチ!!',
+                cpuOtWide ? '指先に当たって場外へ！あいてが全力で追いかける！' : 'ブロックに触れて減速！あいてが拾うぞ！',
+                1100
+              );
+              triggerCpuReturn(false, course, 'normal', blocker, null, {
+                fastSpike: false,
+                oneTouched: true,
+                oneTouchWide: cpuOtWide,
+                missBonus: cpuOtWide ? -0.08 : -0.22,
+                fixedZ: otFixedZ
+              });
             } else {
               // Slow-Mo BLOCKED rebound back to YOU side -> Follow/Cover!
               triggerVolleySlowMo(0.88, 0.30, 0.75);
@@ -54212,14 +54316,41 @@
           const _atkSpeedMult = 0.80 + _atkS * 0.055;
           const _atkMissBonus = (_atkS - 5) * 0.04;
           const tactSpeed = (touchChain >= 3 ? 1.24 : (touchChain === 2 ? 1.12 : 1.0)) * (beatBlock ? 1.10 : 1.0) * _atkSpeedMult * (isTigerAceAttack ? 1.08 : 1.0);
-          triggerCpuReturn(
-            effectiveFast || beatBlock || course === 'BACK_ATTACK',
-            course,
-            curveChoice,
-            isNoBlock ? null : blocker,
-            null,
-            { missBonus: (isNoBlock ? 0.28 : (beatBlock ? 0.24 : 0.0)) + _atkMissBonus, speedMult: tactSpeed, fixedZ: laneZ, fastSpike: true }
-          );
+          // v294: Fingertip graze block-touch even when beating the block (when a blocker is at the net)
+          const _grazeBase = (volleyGame.mode === 'marvelous') ? 0.18 : 0.12;
+          const _grazeProb = (blocker && !isNoBlock) ? Math.min(0.36, _grazeBase + Math.max(0, _cpuBlkStat - 4) * 0.04) : 0;
+          if (_grazeProb > 0 && Math.random() < _grazeProb) {
+            const _grazeWide = Math.random() < 0.30;
+            launchVolleyBall(0.22, 2.88, spiker.tz, 3.15, 0.26, true, () => {
+              finishVolleySpikeArc(0.90, 0x38bdf8);
+              if (blocker) { blocker.recoilT = 0.85; triggerVolleyBlockWall(blocker, true); }
+              triggerVolleyContactRing(0.22, 2.88, spiker.tz, 1.35);
+              playVolleySfx('block');
+              volleyGame.netRippleT = 0.95;
+              spawnVolleyStarBurst(0.22, 2.88, spiker.tz, [0x38bdf8, 0xfef08a, 0xffffff], 14, 0.14);
+              showVolleyCallout(
+                _grazeWide ? '🖐️ 指先ワンタッチで場外へ!!' : '🖐️ ブロックタッチ!!',
+                _grazeWide ? '指先をかすめて場外方向へ！' : 'ブロッカーの指先に当たって少し減速！',
+                1050
+              );
+              triggerCpuReturn(false, course, 'normal', blocker, null, {
+                fastSpike: false,
+                oneTouched: true,
+                oneTouchWide: _grazeWide,
+                missBonus: (_grazeWide ? -0.05 : -0.14) + _atkMissBonus,
+                fixedZ: laneZ
+              });
+            }, false);
+          } else {
+            triggerCpuReturn(
+              effectiveFast || beatBlock || course === 'BACK_ATTACK',
+              course,
+              curveChoice,
+              isNoBlock ? null : blocker,
+              null,
+              { missBonus: (isNoBlock ? 0.28 : (beatBlock ? 0.24 : 0.0)) + _atkMissBonus, speedMult: tactSpeed, fixedZ: laneZ, fastSpike: true }
+            );
+          }
         }
         }, isTigerAceAttack ? 780 : 165);
       }
@@ -55278,6 +55409,7 @@
         volleyGame.rally = 0;
         volleyGame.maxRally = 0;
         volleyGame.server = 'you';
+        volleyGame.youServerRole = 'you';
         volleyGame.stats = { aces: 0, floaters: 0, netIns: 0, backAttacks: 0, lineIns: 0, feints: 0, pancakes: 0, blocks: 0, oneTouches: 0, directSpikes: 0, joustWins: 0, blockOuts: 0, suikomis: 0, outCovers: 0, liberoSaves: 0, setterTwos: 0, specials: 0 };
         stopVolleyInFlight();
         volleyGame.specialGauge = 0;
@@ -55851,11 +55983,11 @@
               sy = 1.14; sx = 0.92;
               rotZ = a.facing * 0.22;
             } else if (volleyGame.phase === 'aim' && volleyGame.aimPending && a === volleyGame.aimPending.blocker && volleyGame.aimPending.blockerStance !== 'no_block') {
-              // v126: Opponent blocker jumps up right across the net with arms raised!
-              py = 1.62 + Math.sin(nowSec * 5.8 + 0.5) * 0.08;
-              sy = 1.20; sx = 0.88;
-              rotZ = -a.facing * 0.15;
-              fwdOffX = a.facing * 0.22;
+              // v293: Blocker looms right over the net tape (hands clearly above net, body anchored at net instead of floating into background!)
+              py = 0.56 + Math.sin(nowSec * 5.8 + 0.5) * 0.07;
+              sy = 1.28; sx = 1.22;
+              rotZ = -a.facing * 0.08;
+              fwdOffX = a.facing * 0.14;
             } else if (a.jumpT > 0) {
               a.jumpT = Math.max(0, a.jumpT - simDt / Math.max(0.25, a.jumpDur || 0.58));
               const u = 1 - a.jumpT;
