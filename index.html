@@ -7,6 +7,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="おはよう！えいご旅" />
   <title>おはよう！えいご旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Oswald:ital,wght@1,700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js" onerror="(function(){var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onerror=function(){var u=document.createElement('script');u.src='https://unpkg.com/three@0.128.0/build/three.min.js';document.head.appendChild(u);};document.head.appendChild(s);})();"></script>
 <!-- === DESIGN BIBLE & WORLD TOUR ROADMAP (DEV ONLY) ===
 【アプリ概要】
@@ -2805,83 +2808,120 @@
     }
     .f25-vol-hero-stack { display: flex; flex-direction: column; gap: 11px; margin-bottom: 12px; }
     .f25-vol-hero-banner {
-      position: relative; overflow: hidden; width: 100%; min-height: 138px;
-      border-radius: 18px; padding: 14px 120px 14px 15px;
-      text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      position: relative; overflow: hidden; width: 100%; min-height: 158px;
+      border-radius: 20px; padding: 16px 136px 16px 18px;
+      text-align: left; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 7px;
       transition: transform 0.14s ease, box-shadow 0.14s ease;
       box-sizing: border-box;
     }
-    .f25-vol-hero-banner:active { transform: scale(0.975); }
+    .f25-vol-hero-banner:active { transform: scale(0.97); }
     .f25-vol-hero-banner.practice {
-      background: linear-gradient(132deg, #0369a1 0%, #0ea5e9 52%, #38bdf8 100%);
+      background:
+        radial-gradient(circle at 82% 52%, rgba(125, 211, 252, 0.55) 0%, rgba(14, 165, 233, 0.15) 42%, transparent 70%),
+        linear-gradient(126deg, #082f49 0%, #0369a1 40%, #0284c7 68%, #38bdf8 100%);
       border: 2.5px solid #bae6fd;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.34), inset 0 1px 0 rgba(255,255,255,0.45);
+      box-shadow: 0 10px 24px rgba(2, 132, 199, 0.38), inset 0 1.5px 0 rgba(255,255,255,0.52);
       color: #ffffff;
     }
     .f25-vol-hero-banner.match {
-      background: linear-gradient(132deg, #052e16 0%, #047857 48%, #0f172a 100%);
+      background:
+        radial-gradient(circle at 80% 44%, rgba(250, 204, 21, 0.42) 0%, rgba(16, 185, 129, 0.22) 38%, transparent 68%),
+        linear-gradient(126deg, #021a12 0%, #064e3b 44%, #047857 74%, #0f172a 100%);
       border: 2.5px solid #facc15;
-      box-shadow: 0 8px 22px rgba(4, 120, 87, 0.42), inset 0 1px 0 rgba(254, 240, 138, 0.5);
+      box-shadow: 0 10px 26px rgba(4, 120, 87, 0.48), inset 0 1.5px 0 rgba(254, 240, 138, 0.58);
       color: #ffffff;
     }
     .f25-vol-hero-banner::before {
       content: ''; position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(-24deg, rgba(255,255,255,0.08) 0 12px, transparent 12px 26px);
+      background:
+        linear-gradient(-62deg, transparent 0 54%, rgba(255,255,255,0.12) 54% 58%, transparent 58% 62%, rgba(255,255,255,0.07) 62% 100%),
+        repeating-linear-gradient(-26deg, rgba(255,255,255,0.06) 0 10px, transparent 10px 24px);
     }
     .f25-vol-hero-banner.match::before {
       background:
-        radial-gradient(circle at 86% 24%, rgba(250, 204, 21, 0.34), transparent 56%),
-        repeating-linear-gradient(-24deg, rgba(250, 204, 21, 0.08) 0 10px, transparent 10px 24px);
+        linear-gradient(-62deg, transparent 0 52%, rgba(250, 204, 21, 0.22) 52% 55%, transparent 55% 60%, rgba(250, 204, 21, 0.08) 60% 100%),
+        repeating-linear-gradient(-26deg, rgba(250, 204, 21, 0.06) 0 8px, transparent 8px 22px);
+    }
+    .f25-vol-hero-banner::after {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; pointer-events: none;
+      background: linear-gradient(180deg, #7dd3fc, #38bdf8, #fde047);
+    }
+    .f25-vol-hero-banner.match::after {
+      background: linear-gradient(180deg, #fef08a, #facc15, #10b981);
     }
     .f25-vol-hero-kicker {
-      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 4px; align-self: flex-start;
-      padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: 0.06em;
-      background: rgba(255,255,255,0.22); color: #fff; backdrop-filter: blur(2px);
+      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+      font-family: 'Oswald', 'Arial Narrow', sans-serif; font-style: italic;
+      font-size: 12px; font-weight: 700; letter-spacing: 0.14em; line-height: 1;
+      color: #bae6fd; text-shadow: 0 2px 6px rgba(0,0,0,0.45);
     }
     .f25-vol-hero-banner.match .f25-vol-hero-kicker {
-      background: linear-gradient(90deg, #facc15, #f59e0b); color: #1c1917;
+      color: #fde047;
     }
     .f25-vol-hero-title {
-      position: relative; z-index: 2; font-size: 20px; font-weight: 900; line-height: 1.15;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.30); letter-spacing: 0.02em;
+      position: relative; z-index: 2;
+      font-family: 'Dela Gothic One', 'Hiragino Kaku Gothic StdN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      font-size: clamp(23px, 6.2vw, 29px); font-weight: 400; line-height: 1.08;
+      letter-spacing: 0.03em; white-space: nowrap;
+      color: #ffffff; transform: skewX(-4deg); transform-origin: left center;
+      text-shadow: 0 3px 0 rgba(7, 37, 64, 0.85), 0 6px 14px rgba(0,0,0,0.45);
     }
-    .f25-vol-hero-desc {
-      position: relative; z-index: 2; font-size: 12px; font-weight: 800; opacity: 0.96; line-height: 1.3;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    .f25-vol-hero-banner.match .f25-vol-hero-title {
+      text-shadow: 0 3px 0 rgba(2, 26, 18, 0.92), 0 6px 16px rgba(0,0,0,0.55);
     }
-    .f25-vol-hero-tags {
-      position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 5px; margin-top: 2px;
+    .f25-vol-hero-emphasis {
+      position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 5px; align-self: flex-start;
+      margin-top: 3px; padding: 5px 14px 5px 12px; border-radius: 8px;
+      transform: skewX(-8deg); transform-origin: left center;
+      background: linear-gradient(90deg, #fef08a 0%, #facc15 58%, #f59e0b 100%);
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.34), 0 0 14px rgba(250, 204, 21, 0.42);
     }
-    .f25-vol-hero-tag {
-      font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.32); border: 1px solid rgba(255,255,255,0.28); color: #fff;
+    .f25-vol-hero-emphasis span {
+      display: inline-block; transform: skewX(8deg);
+      font-family: 'Dela Gothic One', 'Hiragino Kaku Gothic StdN', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      font-size: clamp(14px, 3.8vw, 17px); font-weight: 400; line-height: 1.1;
+      letter-spacing: 0.04em; color: #0c2340; white-space: nowrap;
     }
-    .f25-vol-hero-banner.match .f25-vol-hero-tag {
-      background: rgba(250, 204, 21, 0.18); border-color: rgba(250, 204, 21, 0.55); color: #fef08a;
+    .f25-vol-hero-banner.match .f25-vol-hero-emphasis {
+      background: linear-gradient(90deg, #fef9c3 0%, #facc15 52%, #eab308 100%);
+      border-color: #fef08a;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.46), 0 0 18px rgba(250, 204, 21, 0.52);
+    }
+    .f25-vol-hero-banner.match .f25-vol-hero-emphasis span {
+      color: #052e16;
     }
     .f25-vol-hero-art {
-      position: absolute; right: 6px; bottom: 0; top: 0; width: 118px; pointer-events: none; z-index: 1;
+      position: absolute; right: 0; bottom: 0; top: 0; width: 150px; pointer-events: none; z-index: 1;
     }
     .f25-vol-hero-art img {
-      position: absolute; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.32));
+      position: absolute; object-fit: contain;
     }
-    .f25-vol-hero-art .art-main { right: 2px; bottom: -4px; width: 88px; height: 112px; z-index: 2; }
-    .f25-vol-hero-art .art-sub1 { right: 56px; bottom: 4px; width: 58px; height: 74px; z-index: 1; opacity: 0.92; }
-    .f25-vol-hero-art .art-sub2 { right: -4px; top: 4px; width: 52px; height: 64px; z-index: 1; opacity: 0.88; }
+    .f25-vol-hero-art .art-main {
+      right: 0; bottom: -10px; width: 112px; height: 132px; z-index: 3;
+      filter: drop-shadow(0 0 10px rgba(255,255,255,0.45)) drop-shadow(0 6px 10px rgba(0,0,0,0.40));
+    }
+    .f25-vol-hero-art .art-sub2 {
+      right: 74px; top: 8px; width: 68px; height: 80px; z-index: 2;
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.34));
+    }
+    .f25-vol-hero-art .art-sub1 {
+      right: 78px; bottom: -4px; width: 66px; height: 78px; z-index: 2;
+      transform: rotate(4deg);
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.34));
+    }
     .f25-vol-hero-art.mv-art {
-      width: 122px; right: 0; overflow: hidden;
+      width: 162px; right: 0;
     }
-    .f25-vol-hero-art.mv-art .mv-face {
-      position: absolute; border-radius: 50%; overflow: hidden;
-      border: 2.5px solid #facc15; background: radial-gradient(circle at 50% 30%, #ecfdf5, #a7f3d0);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.42);
+    .f25-vol-hero-art.mv-art .mv-action-main {
+      right: -8px; bottom: -10px; width: 128px; height: 158px; z-index: 3;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.42)) drop-shadow(0 6px 12px rgba(0,0,0,0.58));
     }
-    .f25-vol-hero-art.mv-art .mv-face img {
-      position: static; width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%;
-      transform: scale(2.85) translateY(18%); transform-origin: 50% 10%; filter: none;
+    .f25-vol-hero-art.mv-art .mv-action-sub {
+      right: 60px; bottom: -8px; width: 106px; height: 134px; z-index: 2; opacity: 0.90;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.52));
     }
-    .f25-vol-hero-art.mv-art .mv-face.f1 { width: 74px; height: 74px; right: 10px; top: 14px; z-index: 2; }
-    .f25-vol-hero-art.mv-art .mv-face.f2 { width: 56px; height: 56px; right: 54px; bottom: 10px; z-index: 3; border-color: #fef08a; }
     .f25-vol-prep-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px;
     }
@@ -7621,30 +7661,22 @@
                         <div class="f25-vol-mode-sub">どちらの モードで あそぶ？</div>
                         <div class="f25-vol-hero-stack">
                           <button type="button" class="f25-vol-hero-banner practice" data-vol-mode="free">
-                            <span class="f25-vol-hero-kicker">PRACTICE ・ 5点さきどり</span>
-                            <span class="f25-vol-hero-title">🏐 れんしゅうモード</span>
-                            <span class="f25-vol-hero-desc">きみ＆どうぶつを どんどんレベルアップ！</span>
-                            <span class="f25-vol-hero-tags">
-                              <span class="f25-vol-hero-tag">⚡ けいけんち大UP</span>
-                              <span class="f25-vol-hero-tag">🐾 全員にEXP</span>
-                            </span>
+                            <span class="f25-vol-hero-kicker">PRACTICE</span>
+                            <span class="f25-vol-hero-title">練習モード</span>
+                            <span class="f25-vol-hero-emphasis"><span>⚡ レベルアップ！</span></span>
                             <span class="f25-vol-hero-art" aria-hidden="true">
-                              <img class="art-sub1" src="./assets/images/097_wc_elephant_9c36990066.webp" alt="">
                               <img class="art-sub2" src="./assets/images/098_wc_tiger_422af0e4fa.webp" alt="">
-                              <img class="art-main" src="./assets/images/093_wc_panda_4de216dec.webp" alt="">
+                              <img class="art-sub1" src="./assets/images/097_wc_elephant_9c36990066.webp" alt="">
+                              <img class="art-main" src="./assets/images/093_wc_panda_4de2016dec.webp" alt="">
                             </span>
                           </button>
                           <button type="button" class="f25-vol-hero-banner match" data-vol-mode="marvelous">
-                            <span class="f25-vol-hero-kicker">PRO MATCH ・ 7点さきどり</span>
-                            <span class="f25-vol-hero-title">🏆 しあいモード</span>
-                            <span class="f25-vol-hero-desc">大阪マーヴェラス 4連戦に ちょうせん！</span>
-                            <span class="f25-vol-hero-tags">
-                              <span class="f25-vol-hero-tag">🪙 勝100 / 初+200</span>
-                              <span class="f25-vol-hero-tag">🔥 負けても50コイン</span>
-                            </span>
+                            <span class="f25-vol-hero-kicker">OSAKA MARVELOUS</span>
+                            <span class="f25-vol-hero-title">試合モード</span>
+                            <span class="f25-vol-hero-emphasis"><span>🏆 選手と試合！</span></span>
                             <span class="f25-vol-hero-art mv-art" aria-hidden="true">
-                              <span class="mv-face f1"><img src="./assets/images/mv_tokumoto_ready.png" alt=""></span>
-                              <span class="mv-face f2"><img src="./assets/images/mv_furukawa_ready.png" alt=""></span>
+                              <img class="mv-action-sub" src="./assets/images/mv_tokumoto_spike.webp" alt="">
+                              <img class="mv-action-main" src="./assets/images/mv_furukawa_spike.webp" alt="">
                             </span>
                           </button>
                         </div>
@@ -7655,13 +7687,13 @@
                       <div id="f25-vol-step-prep" class="hidden">
                         <div class="f25-vol-prep-bar">
                           <button id="f25-vol-btn-mode-back" type="button" class="f25-vol-prep-back">◀ モードえらび</button>
-                          <span id="f25-vol-prep-pill" class="f25-vol-prep-pill">🏐 れんしゅうモード</span>
+                          <span id="f25-vol-prep-pill" class="f25-vol-prep-pill">🏐 練習モード</span>
                         </div>
                         <div class="f25-vol-sec-lbl">🐾 パートナーをえらぼう（試合でレベルアップ！）</div>
                         <div class="f25-vol-partners">
                           <button type="button" class="f25-vol-pbtn active" data-vol-partner="panda">
                             <span class="f25-vol-plv" data-vol-plv="panda">Lv.1</span>
-                            <img src="./assets/images/093_wc_panda_4de216dec.webp" alt="パンダ">
+                            <img src="./assets/images/093_wc_panda_4de2016dec.webp" alt="パンダ">
                             <span>パンダ</span>
                             <em class="f25-vol-pos s" style="font-style:normal;">S セッター</em>
                           </button>
@@ -7688,7 +7720,7 @@
                           </div>
                         </div>
                         <div id="f25-vol-mv-box" class="hidden">
-                          <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス 4連戦</div>
+                          <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス</div>
                           <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
                           <div id="f25-vol-mv-stat" class="f25-vol-mv-stat" aria-live="polite"></div>
                         </div>
@@ -49476,7 +49508,7 @@
           isUnlocked: (fs) => (fs.volleyWins?.hard || 0) >= 200
         },
         {
-          id: 'marvelous_green', name: 'マーヴェラス緑金', unlockTip: '大阪マーヴェラス4連戦を ぜんクリアで かいほう！',
+          id: 'marvelous_green', name: 'マーヴェラス緑金', unlockTip: '大阪マーヴェラスを 全ステージクリアで かいほう！',
           condText: (fs) => `🔒MV ${Math.min(4, fs.volleyMvCleared || 0)}/4`,
           orbBg: 'conic-gradient(#047857 0deg 115deg, #10b981 115deg 220deg, #facc15 220deg 290deg, #111827 290deg 360deg)',
           trailHex: [0x10b981, 0xfacc15], outlineHex: 0x064e3b, emissiveHex: 0x064e3b,
@@ -54159,7 +54191,7 @@
           } else if (isMv && won) {
             rewardEl.innerHTML = `🏆 #${mvBoss.num} ${mvBoss.shortName} に 勝利!!<br>🪙 <b>+${totalCoins}コイン GET!</b>`;
           } else if (isMv) {
-            rewardEl.innerHTML = `🪙 <b>+${totalCoins}コイン GET!</b>（チャレンジほうしゅう）<br><span style="font-size:11px;font-weight:800;">れんしゅうモードで どうぶつを 強くして もう1回！</span>`;
+            rewardEl.innerHTML = `🪙 <b>+${totalCoins}コイン GET!</b>（チャレンジほうしゅう）<br><span style="font-size:11px;font-weight:800;">練習モードで どうぶつを 強くして もう1回！</span>`;
           } else if (won) {
             rewardEl.innerHTML = `🏐 れんしゅう勝利！ 🪙 <b>+${totalCoins}コイン</b>`;
           } else {
@@ -56093,11 +56125,11 @@
           if ($('f25-vol-mv-box')) $('f25-vol-mv-box').classList.toggle('hidden', !_isMv);
           const pill = $('f25-vol-prep-pill');
           if (pill) {
-            pill.textContent = _isMv ? '🏆 しあいモード（7点）' : '🏐 れんしゅうモード（5点）';
+            pill.textContent = _isMv ? '🏆 試合モード（7点）' : '🏐 練習モード（5点）';
             pill.classList.toggle('mv', _isMv);
           }
           const stBtn = $('f25-vol-btn-start');
-          if (stBtn) stBtn.textContent = _isMv ? '🏆 試合スタート！' : '🏐 れんしゅうスタート！';
+          if (stBtn) stBtn.textContent = _isMv ? '🏆 試合スタート！' : '🏐 練習スタート！';
           renderVolleyPartnerBadges();
           renderVolleyPartnerStats(volleyGame.partnerId);
           if (_isMv) renderVolleyMarvelousGrid();
