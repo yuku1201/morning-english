@@ -13468,7 +13468,7 @@
             return out;
           })(),
           volleyMvCleared: (typeof raw.volleyMvCleared === 'number' && Number.isFinite(raw.volleyMvCleared))
-            ? Math.max(0, Math.min(4, Math.floor(raw.volleyMvCleared)))
+            ? Math.max(0, Math.min(20, Math.floor(raw.volleyMvCleared)))
             : 0,
           unlockedZones: Array.isArray(raw.unlockedZones)
             ? [...new Set(raw.unlockedZones.filter((z) => typeof z === 'string' && z))]
@@ -39362,6 +39362,9 @@
   mv_furukawa: "./assets/images/mv_furukawa_ready.webp",
   mv_furukawa_spike: "./assets/images/mv_furukawa_spike.webp",
   mv_furukawa_block: "./assets/images/mv_furukawa_block.webp",
+  mv_fukumura: "./assets/images/mv_fukumura_ready.webp",
+  mv_fukumura_spike: "./assets/images/mv_fukumura_spike.webp",
+  mv_fukumura_block: "./assets/images/mv_fukumura_block.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
         wc_pig: "./assets/images/096_wc_pig_967ce43f66.webp",
@@ -47991,16 +47994,18 @@
         tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 5, def: 2, srv: 4, blk: 2, tec: 2 }, trait: '◎稲妻球＆ブロック粉砕 ／ 育てて強化！', specialName: '⚡ トラ・サンダースマッシュ!!' }
       };
       const VOLLEY_MARVELOUS_PLAYERS = {
-        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🏐', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 2.56, h: 2.56, stats: { atk: 5, def: 6, srv: 4, blk: 4, tec: 4 } },
-        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 2.58, h: 2.58, stats: { atk: 4, def: 5, srv: 5, blk: 5, tec: 7 } },
-        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 6, def: 4, srv: 5, blk: 7, tec: 5 } },
-        mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 7, def: 4, srv: 6, blk: 6, tec: 5 } }
+        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🛡️', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 2.56, h: 2.56, stats: { atk: 6, def: 7, srv: 5, blk: 4, tec: 5 }, specialty: '🛡️ とくい：ねばりレシーブ（拾いまくる守備の壁）' },
+        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 2.58, h: 2.58, stats: { atk: 4, def: 6, srv: 5, blk: 5, tec: 8 }, specialty: '✨ とくい：フェイント＆ツー攻撃（ゆさぶりの壁）' },
+        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 6, def: 4, srv: 5, blk: 8, tec: 5 }, specialty: '🧱 とくい：鉄壁リードブロック（高い壁でシャット）' },
+        mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 8, def: 4, srv: 7, blk: 6, tec: 4 }, specialty: '🔥 とくい：豪快スパイク＆剛速サーブ（パワー砲台）' },
+        mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 7, def: 6, srv: 7, blk: 4, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' }
       };
       const VOLLEY_MARVELOUS_STAGES = [
         { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 2, label: 'STAGE 2', badge: 'カベ①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 3, label: 'STAGE 3', badge: 'カベ②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 1, winCoins: 100, firstCoins: 200 },
-        { stage: 4, label: 'STAGE 4', badge: 'さいしゅうボス', bossId: 'mv_furukawa', partnerId: 'mv_naruse', timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 1, winCoins: 100, firstCoins: 200 }
+        { stage: 4, label: 'STAGE 4', badge: 'カベ③',      bossId: 'mv_furukawa', partnerId: 'mv_naruse',   timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 1, winCoins: 100, firstCoins: 200 },
+        { stage: 5, label: 'STAGE 5', badge: 'さいしゅうボス', bossId: 'mv_fukumura', partnerId: 'mv_furukawa', timeSec: 6.8, cpuMistake: 0.03, blockRate: 0.62, aceThreshold: 0.30, coinMult: 1, winCoins: 100, firstCoins: 200 }
       ];
       function getVolleyWinPts() {
         return (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mode === 'marvelous') ? 7 : VOLLEY_WIN_PTS;
@@ -48261,11 +48266,15 @@
         const nextHint = isCleared
           ? '✅ クリアずみ（勝利 +100コイン）'
           : '🎁 初勝利で合計 +300コイン！';
+        const specLine = boss.specialty
+          ? `<div style="margin-top:6px;padding:4px 8px;border-radius:8px;background:#ecfdf5;border:1px solid #a7f3d0;font-size:10.5px;font-weight:900;color:#065f46;">${boss.specialty}</div>`
+          : '';
         box.innerHTML = `<div class="f25-vol-mv-stat-head">`
           + `<span class="f25-vol-mv-stat-name">${boss.emoji} #${boss.num} ${boss.name}（${boss.nick}）</span>`
           + `<span class="f25-vol-mv-stat-pos">${boss.pos} ${boss.posJa}</span>`
           + `</div>`
           + `<div class="f25-vol-stat-rows">${rowsHtml}</div>`
+          + specLine
           + `<div class="f25-vol-mv-stat-foot"><span>${st.label} ／ 制限 ${st.timeSec.toFixed(1)}秒</span><span>${nextHint}</span></div>`;
       }
       function renderVolleyPartnerStats(id) {
@@ -49510,10 +49519,10 @@
         },
         {
           id: 'marvelous_green', name: 'マーヴェラス緑金', unlockTip: '大阪マーヴェラスを 全ステージクリアで かいほう！',
-          condText: (fs) => `🔒MV ${Math.min(4, fs.volleyMvCleared || 0)}/4`,
+          condText: (fs) => `🔒MV ${Math.min(VOLLEY_MARVELOUS_STAGES.length, fs.volleyMvCleared || 0)}/${VOLLEY_MARVELOUS_STAGES.length}`,
           orbBg: 'conic-gradient(#047857 0deg 115deg, #10b981 115deg 220deg, #facc15 220deg 290deg, #111827 290deg 360deg)',
           trailHex: [0x10b981, 0xfacc15], outlineHex: 0x064e3b, emissiveHex: 0x064e3b,
-          isUnlocked: (fs) => (fs.volleyMvCleared || 0) >= 4
+          isUnlocked: (fs) => (fs.volleyMvCleared || 0) >= VOLLEY_MARVELOUS_STAGES.length
         }
       ];
       const _volleySkinTexCache = { classic: volleyBallTex };
@@ -51201,13 +51210,13 @@
         pad.classList.remove('hidden');
 
         // v285: Dedicated pro-paced timing window in Marvelous mode (decoupled from Practice diffId!)
-        const _mvStageWins = [1180, 1080, 990, 900];
+        const _mvStageWins = [1180, 1080, 990, 900, 860];
         const _mvIdx = Math.max(0, Math.min(_mvStageWins.length - 1, volleyGame.mvStageIdx || 0));
         const baseWindowMs = (volleyGame.mode === 'marvelous')
           ? _mvStageWins[_mvIdx]
           : ((volleyGame.diffId === 'easy') ? 1650 : (volleyGame.diffId === 'hard' ? 1150 : 1380));
         const eleRecBonus = (volleyGame.partnerId === 'elephant') ? 1.18 : 1.0;
-        const _minScale = (volleyGame.mode === 'marvelous') ? 0.68 : 0.84;
+        const _minScale = (volleyGame.mode === 'marvelous') ? 0.62 : 0.84;
         const windowMs = Math.round(baseWindowMs * Math.max(_minScale, Math.min(1.30, timeScale || 1.0)) * eleRecBonus);
         const startMs = performance.now();
         let finished = false;
@@ -51382,8 +51391,29 @@
           const _cpuPow = (_wallHitType === 'serve') ? _mvH.stats.srv : _mvH.stats.atk;
           const _youDef = isYouRec ? getVolleyYouStats().def : getVolleyBuddyStats().def;
           const _defGap = _cpuPow - _youDef;
-          const _wallProb = (_defGap >= 3) ? Math.min(0.28, 0.22 + (_defGap - 3) * 0.04) : (_defGap === 2 ? 0.16 : (_defGap === 1 ? 0.09 : 0));
+          const _isProSrvWall = (_wallHitType === 'serve');
+          const _wallProb = _isProSrvWall
+            ? ((_defGap >= 3) ? 0.24 : (_defGap === 2 ? 0.19 : (_defGap === 1 ? 0.14 : 0)))
+            : ((_defGap >= 3) ? Math.min(0.28, 0.22 + (_defGap - 3) * 0.04) : (_defGap === 2 ? 0.16 : (_defGap === 1 ? 0.09 : 0)));
           if (_defGap >= 1 && Math.random() < _wallProb) {
+            if (_isProSrvWall && grade !== 'EARLY' && Math.random() < 0.45) {
+              // Blown-up serve receive -> free chance ball back to Marvelous!
+              volleyGame.lastPassGrade = 'B';
+              volleyGame.phase = 'anim';
+              volleyGame.touchChain = 0;
+              updateVolleyChainBadge();
+              volleyGame.rally++;
+              if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally;
+              updateVolleyRallyBadge();
+              updateVolleyScoreUI();
+              receiver.recoilT = 0.95;
+              receiver.sandTrailT = 0.40;
+              playVolleySfx('dig');
+              spawnVolleyBurst(receiver.x, 0.85, receiver.z, 0xf97316, 12, 0.12);
+              showVolleyCallout(`⚡ #${_mvH.num} ${_mvH.shortName}のサーブに押された！`, 'チャンスボールになってしまった！しゅびを上げよう！', 1200);
+              triggerCpuReturn(false, 'CHANCE_BALL', 'feint', null, null, { guaranteedDig: true });
+              return;
+            }
             volleyGame.phase = 'anim';
             receiver.recoilT = 1.35;
             receiver.sandTrailT = 0.45;
@@ -52348,7 +52378,9 @@
             triggerVolleyCamShot({ dur: 1.25, camX: 8.6, camY: 4.8, camZ: 10.6, lookX: -2.8, lookY: 1.7, lookZ: 0.2, trackBall: 0.45 });
             cpu1.tx = 4.6; cpu1.tz = -1.6; // Sprint back onto court after serving!
             playVolleySfx(isCpuFloater ? 'hit' : 'spike');
-            if (_mvServer && !isCpuFloater && _cpuSrvStat >= 5) {
+            if (_mvServer && _mvServer.id === 'mv_fukumura' && !isCpuFloater) {
+              showVolleyCallout('⚡ #17 福村の剛速サーブ!!', 'コユミの鋭いサーブが とんでくる！', 950);
+            } else if (_mvServer && !isCpuFloater && _cpuSrvStat >= 5) {
               showVolleyCallout(`🔥 #${_mvServer.num} ${_mvServer.shortName}のすごいサーブ!!`, 'プロのジャンプサーブが とんでくる！', 900);
             } else if (isCpuFloater) {
               showVolleyCallout('🌊 FLOATER SERVE!', 'あいての変化球サーブ！', 850);
@@ -52381,7 +52413,7 @@
               const sName = _mvServer ? `#${_mvServer.num} ${_mvServer.shortName}` : 'あいて';
               showVolleyCallout(`⚡ ${sName} の はやいサーブ!!`, 'プロの剛速サーブ！リングに集中！', 950);
               launchVolleyBall(tx, 2.65, tz, 3.4, Math.max(0.52, _srvDur - 0.08), true, () => {
-                presentVolleyQuestion('receive', '⚡ すごいサーブ！リングがはやいぞ！タップでレシーブ！', Math.max(0.70, _srvTimeScale - 0.14));
+                presentVolleyQuestion('receive', '⚡ すごいサーブ！リングがはやいぞ！タップでレシーブ！', Math.max(0.64, _srvTimeScale - 0.16));
               }, true, 'power');
               return;
             }
@@ -52659,9 +52691,18 @@
           ? ((isSpecialShot ? -0.08 : -0.14) + ((defender && defender.buddyId === 'mv_tokumoto') ? -0.10 : 0))
           : 0;
         let effMissProb = Math.max(0.03, Math.min(isSpecialShot ? 0.92 : 0.86, missProb + _cpuDefAdj + _mvStickyAdj + _youSrvBonus));
+        // v289: Pro-level serve receive in Marvelous mode — pros rarely shank serves!
+        if (_isServeShot && volleyGame.mode === 'marvelous') {
+          const _srvAdvantage = Math.max(0, _activeSrvStat - _cpuDefStat);
+          if (shotType === 'FLOATER') {
+            effMissProb = Math.min(0.05, 0.015 + _srvAdvantage * 0.012);
+          } else {
+            effMissProb = Math.max(0.03, Math.min(0.15, 0.04 + _srvAdvantage * 0.032));
+          }
+        }
         // High-DEF Libero (def >= 7, e.g. Elephant) almost never gets aced by normal serves!
         if (_isServeShot && _cpuDefStat >= 7) {
-          effMissProb = Math.min(effMissProb, (volleyGame.diffId === 'easy') ? 0.14 : 0.06);
+          effMissProb = Math.min(effMissProb, (volleyGame.diffId === 'easy') ? 0.14 : 0.05);
         }
         if (tacticalOpt && tacticalOpt.guaranteedDig) {
           effMissProb = 0;
@@ -52973,6 +53014,9 @@
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_furukawa') {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
                   showVolleyCallout('🔥 #3 古川のごうかいスパイク!!', 'エースの すごい一撃が とんでくる！', 950);
+                } else if (_mvSpiker && _mvSpiker.id === 'mv_fukumura') {
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfde047, 0xffffff], 24, 0.20);
+                  showVolleyCallout('⚡ #17 福村の強烈スパイク!!', 'コユミの 鋭い一撃が とんでくる！', 950);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_naruse') {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 20, 0.18);
                   showVolleyCallout('🔥 #5 成瀬のクイックスパイク!!', 'ネットぎわからの はやい攻撃！', 950);
