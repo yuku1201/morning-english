@@ -47993,11 +47993,11 @@
         tiger:    { id: 'tiger',    emoji: '🐯', name: 'トラ',   pos: 'OH', posJa: 'エース',   artKey: 'wc_tiger',    w: 1.95, h: 2.15, stats: { atk: 5, def: 2, srv: 4, blk: 2, tec: 2 }, trait: '◎稲妻球＆ブロック粉砕 ／ 育てて強化！', specialName: '⚡ トラ・サンダースマッシュ!!' }
       };
       const VOLLEY_MARVELOUS_PLAYERS = {
-        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🛡️', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 2.56, h: 2.56, stats: { atk: 6, def: 7, srv: 5, blk: 4, tec: 5 }, specialty: '🛡️ とくい：ねばりレシーブ（拾いまくる守備の壁）' },
-        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 2.58, h: 2.58, stats: { atk: 4, def: 6, srv: 5, blk: 5, tec: 8 }, specialty: '✨ とくい：フェイント＆ツー攻撃（ゆさぶりの壁）' },
-        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 6, def: 4, srv: 5, blk: 8, tec: 5 }, specialty: '🧱 とくい：鉄壁リードブロック（高い壁でシャット）' },
+        mv_tokumoto: { id: 'mv_tokumoto', num: 18, emoji: '🛡️', name: '徳元 菜々美', shortName: '徳元', nick: 'ラナ',   pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_tokumoto', w: 2.56, h: 2.56, stats: { atk: 6, def: 6, srv: 5, blk: 4, tec: 5 }, specialty: '🛡️ とくい：ねばりレシーブ（拾いまくる守備の壁）' },
+        mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 2.58, h: 2.58, stats: { atk: 4, def: 5, srv: 5, blk: 5, tec: 7 }, specialty: '✨ とくい：フェイント＆ツー攻撃（ゆさぶりの壁）' },
+        mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 5, def: 4, srv: 5, blk: 8, tec: 6 }, specialty: '🧱 とくい：鉄壁リードブロック（高い壁でシャット）' },
         mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 8, def: 4, srv: 7, blk: 6, tec: 4 }, specialty: '🔥 とくい：豪快スパイク＆剛速サーブ（パワー砲台）' },
-        mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 7, def: 6, srv: 7, blk: 4, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' }
+        mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 6, def: 6, srv: 7, blk: 5, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' }
       };
       const VOLLEY_MARVELOUS_STAGES = [
         { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 1, winCoins: 100, firstCoins: 200 },
@@ -49837,7 +49837,11 @@
       );
       volleyBallOutline.renderOrder = 13;
       volleyBallMesh.add(volleyBallOutline);
-      volleyMatchGroup.add(volleyBallMesh);
+      const volleyBallRig = new THREE.Group();
+      volleyBallRig.add(volleyBallMesh);
+      volleyMatchGroup.add(volleyBallRig);
+      const _vBallAxisX = new THREE.Vector3(1, 0, 0);
+      const _vBallDirVec = new THREE.Vector3(1, 0, 0);
       applyVolleyBallSkin(getActiveVolleySkinObj().id);
 
       const volleyBallShadow = new THREE.Mesh(
@@ -50555,15 +50559,17 @@
         a.jumpType = type;
         a.jumpH = h;
         a.jumpFwdX = fwdX;
-        a.jumpDur = dur * 1.68;
+        a.jumpDur = (type === 'spike_release') ? (dur * 1.18) : (dur * 1.68);
         a.jumpT = 1.0;
         a.setT = 0;
         a.digT = 0;
         a.slumpT = 0;
-        spawnVolleyBurst(a.x, 0.08, a.z, 0xf3d8a3, type === 'block' ? 6 : 8, 0.065);
+        if (type !== 'spike_release') {
+          spawnVolleyBurst(a.x, 0.08, a.z, 0xf3d8a3, type === 'block' ? 6 : 8, 0.065);
+        }
         if (type === 'block') {
           triggerVolleyBlockWall(a, false);
-        } else if (type === 'spike') {
+        } else if (type === 'spike' || type === 'spike_release') {
           triggerVolleySwingArc(a.x, 2.55, a.z, a.facing, h >= 2.2);
           triggerVolleyContactRing(a.x + a.facing * 0.52, Math.max(2.65, a.baseH * 0.85 + h * 0.65), a.z, 1.18);
         } else if (type === 'feint' || type === 'floater') {
@@ -50909,6 +50915,7 @@
         netRippleT: 0,
         shakeT: 0,
         hitStopT: 0,
+        impactSquashT: 0,
         slowMoT: 0,
         slowMoScale: 1.0,
         challengeCount: 0,
@@ -51902,6 +51909,7 @@
         volleyGame.ball.t = 1;
         volleyGame.ballBounce = null;
         volleyGame.hitStopT = 0;
+        volleyGame.impactSquashT = 0;
         volleyGame.slowMoT = 0;
         volleyGame.slowMoScale = 1.0;
         volleyGame.camFocus = null;
@@ -52243,6 +52251,9 @@
               : Math.max(0.32, dur * VOLLEY_PACE_MULT));
         b.power = Boolean(power);
         b.curveType = curveType || (power ? 'power' : 'normal');
+        b.burstSpike = Boolean(
+          (b.power && b.curveType !== 'feint' && b.curveType !== 'floater' && b.curveType !== 'panda_toss') || fastSpike
+        );
         b.wobblePhase = Math.random() * Math.PI * 2;
         b.landSlowMo = Boolean(landSlowMo);
         b.onArrive = onArrive || null;
@@ -53361,27 +53372,37 @@
                 const _cpuAtkStat = (defender && defender.buddyId) ? getVolleyBuddyStats(defender.buddyId, false).atk : 5;
                 const isCpuLowAtk = (_cpuAtkStat <= 3) || _isMvSetterTip;
                 const _cpuJumpH = _isMvSetterTip ? 1.55 : (_mvSpiker ? Math.min(2.38, 1.80 + _cpuAtkStat * 0.08) : (isCpuTiger ? 2.20 : (isCpuLowAtk ? 1.15 : 1.88)));
-                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike', _cpuJumpH, isCpuLowAtk ? -0.28 : -0.70, isCpuLowAtk ? 0.52 : 0.62);
+                triggerVolleyJump(defender, isCpuLowAtk ? 'feint' : 'spike_release', _cpuJumpH, isCpuLowAtk ? -0.28 : -0.78, isCpuLowAtk ? 0.52 : 0.62);
                 playVolleySfx(isCpuLowAtk ? 'feint' : 'spike');
+                if (!isCpuLowAtk) {
+                  volleyGame.impactSquashT = 1.0;
+                  triggerVolleyContactRing(defender.x - 0.55, 2.95, defender.z, (_cpuAtkStat >= 7 || isCpuTiger) ? 1.72 : 1.38);
+                }
                 if (_isMvSetterTip) {
                   showVolleyCallout('✨ #14 赤星のフェイント!!', 'すきまに ポトリと落としてきた！', 900);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_furukawa') {
                   startVolleySpikeArc(0xef4444, true);
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0xef4444, 0xf97316, 0xfef08a], 28, 0.22);
-                  triggerVolleyJuice({ hitStop: 0.05, shake: 0.55, zoom: 0.38, flash: false, speedlines: true, goldLines: true, speedDur: 360 });
+                  triggerVolleyJuice({ hitStop: 0.14, shake: 0.68, zoom: 0.52, flash: false, speedlines: true, goldLines: true, speedDur: 420 });
                   showVolleyCallout('🔥 #3 古川の炎の剛腕スパイク!!', '真っ赤な高速リングに集中しろ！', 1000);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_fukumura') {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfde047, 0xffffff], 24, 0.20);
+                  triggerVolleyJuice({ hitStop: 0.13, shake: 0.58, zoom: 0.44, flash: false, speedlines: true, goldLines: true, speedDur: 360 });
                   showVolleyCallout('⚡ #17 福村の強烈スパイク!!', 'コユミの 鋭い一撃が とんでくる！', 950);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_naruse') {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 20, 0.18);
+                  triggerVolleyJuice({ hitStop: 0.12, shake: 0.52, zoom: 0.40, flash: false, speedlines: true, goldLines: false, speedDur: 320 });
                   showVolleyCallout('🔥 #5 成瀬のクイックスパイク!!', 'ネットぎわからの はやい攻撃！', 950);
                 } else if (_mvSpiker && _cpuAtkStat >= 6) {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 22, 0.19);
+                  triggerVolleyJuice({ hitStop: 0.11, shake: 0.48, zoom: 0.36, flash: false, speedlines: true, goldLines: false, speedDur: 300 });
                   showVolleyCallout(`🔥 #${_mvSpiker.num} ${_mvSpiker.shortName}のスパイク!!`, '大阪マーヴェラスの すごいスパイク！', 950);
                 } else if (isCpuTiger) {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, VOLLEY_RAINBOW, 22, 0.19);
+                  triggerVolleyJuice({ hitStop: 0.13, shake: 0.58, zoom: 0.46, flash: false, speedlines: true, goldLines: true, speedDur: 360 });
                   showVolleyCallout('🐯 トラのキラキラ強打!!', 'あいてのエースが すごいスパイク！', 950);
+                } else if (!isCpuLowAtk) {
+                  triggerVolleyJuice({ hitStop: 0.10, shake: 0.42, zoom: 0.32, flash: false, speedlines: false, goldLines: false, speedDur: 0 });
                 } else if (isCpuLowAtk && defender.artKey === 'wc_elephant') {
                   showVolleyCallout('🐘 ゾウのふんわり返し！', 'こうげきは やさしめ！チャンスボールだ！', 850);
                 }
@@ -53801,12 +53822,13 @@
 
         // === 2.5 DIRECT SPIKE (1-Touch Over-Dig Smash!) ===
         if (volleyGame.qMode === 'direct') {
-          triggerVolleyJump(you, 'spike', 2.28, 0.95, 0.62);
+          triggerVolleyJump(you, 'spike_release', 2.28, 0.95, 0.62);
           triggerVolleySwingArc(you.x, 3.10, you.z, 1, true);
-          triggerVolleyContactRing(you.x + 0.55, 3.10, you.z, 1.65);
+          triggerVolleyContactRing(you.x + 0.55, 3.10, you.z, 1.75);
+          volleyGame.impactSquashT = 1.0;
           playVolleySfx('spike');
           volleyGame.stats.directSpikes++;
-          triggerVolleyJuice({ hitStop: 0.10, shake: 0.85, zoom: 0.82, flash: true, speedlines: true, goldLines: true, speedDur: 520 });
+          triggerVolleyJuice({ hitStop: 0.12, shake: 0.85, zoom: 0.82, flash: true, speedlines: true, goldLines: true, speedDur: 520 });
           spawnVolleyStarBurst(you.x + 0.5, 3.0, you.z, [0xfef08a, 0x38bdf8, 0xffffff], 26, 0.20);
           showVolleyCallout('⚡ DIRECT SPIKE!!', '返球を空中でそのまま叩き込んだ！', 1150);
           startVolleySpikeArc(0xfacc15);
@@ -54142,10 +54164,6 @@
         volleyBlockWall.t = 0;
         volleyBlockWall.mesh.visible = false;
         const { spiker, coverer, blocker, backDef, isBackAtk, isTigerAceAttack, effectiveFast, diff, isSpecial, blockerStance = 'block_straight', backDefStance = 'deep_cross', straightZ = 2.25, crossZ = -2.25, touchChain = 1, passGrade = 'B', blockerPos = 'OH', backDefPos = 'OH', readCourse = null } = ap;
-        const _normCourseKey = (course === 'BACK_ATTACK') ? 'INNER_CROSS' : course;
-        const isReadRepeat = Boolean(readCourse && _normCourseKey === readCourse);
-        const isMindGameWin = Boolean(readCourse && _normCourseKey !== readCourse);
-        volleyGame.lastSpikeCourse = _normCourseKey;
         let course = chosenCourse;
         if (!course) {
           if (isBackAtk) course = 'BACK_ATTACK';
@@ -54154,6 +54172,10 @@
         } else if (course === 'INNER_CROSS' && isBackAtk) {
           course = 'BACK_ATTACK';
         }
+        const _normCourseKey = (course === 'BACK_ATTACK') ? 'INNER_CROSS' : course;
+        const isReadRepeat = Boolean(readCourse && _normCourseKey === readCourse);
+        const isMindGameWin = Boolean(readCourse && _normCourseKey !== readCourse);
+        volleyGame.lastSpikeCourse = _normCourseKey;
 
         if (isSpecial) {
           // v200: Play snappy 720ms cut-in FIRST during airborne charge, then launch AFTER cut-in clears so full laser trajectory is 100% visible!
@@ -54199,15 +54221,16 @@
             const spHitIntoBlock = !spIsNoBlock && ((blockerStance === 'block_straight' && spIsStraight) || (blockerStance === 'block_cross' && spIsCross));
             const spFixedZ = spIsStraight ? straightZ : (spIsCross ? crossZ : undefined);
 
-            triggerVolleyJump(spiker, spIsFeint ? 'feint' : 'spike', spIsFeint ? 1.95 : 2.45, (course === 'BACK_ATTACK') ? 2.0 : (spIsFeint ? 0.50 : 1.05), 0.72);
+            triggerVolleyJump(spiker, spIsFeint ? 'feint' : 'spike_release', spIsFeint ? 1.95 : 2.45, (course === 'BACK_ATTACK') ? 1.85 : (spIsFeint ? 0.50 : 1.05), 0.68);
             triggerVolleySwingArc(spiker.x, 3.05, spiker.z, 1, true);
-            triggerVolleyContactRing(spiker.x + 0.58, 3.05, spiker.z, spIsFeint ? 1.35 : 1.95);
+            triggerVolleyContactRing(spiker.x + 0.58, 3.05, spiker.z, spIsFeint ? 1.35 : 2.18);
+            if (!spIsFeint) volleyGame.impactSquashT = 1.0;
             if (blocker && !spIsNoBlock) {
               triggerVolleyJump(blocker, 'block', (spHitIntoBlock || spIsFeint) ? 2.10 : 1.75, 0, 0.74);
             }
             volleyGame.netRippleT = 1.25;
             playVolleySfx(spIsFeint ? 'feint' : 'special_spike');
-            triggerVolleyJuice({ hitStop: 0.13, shake: spIsFeint ? 0.45 : 0.95, zoom: 0.85, flash: false, speedlines: true, rainbow: true, speedDur: 720 });
+            triggerVolleyJuice({ hitStop: spIsFeint ? 0.06 : 0.15, shake: spIsFeint ? 0.45 : 1.02, zoom: 0.92, flash: false, speedlines: true, rainbow: true, speedDur: 740 });
             spawnVolleyStarBurst(spiker.x + 0.5, 3.0, spiker.z, spInfo.palette, spIsFeint ? 24 : 40, 0.26);
             startVolleySpikeArc(spIsFeint ? 0xc084fc : 0xff4d8d, !spIsFeint);
 
@@ -54357,9 +54380,10 @@
 
         addVolleyTimer(() => {
         volleyGame.spikeWindup = null;
-        triggerVolleyJump(spiker, 'spike', (course === 'BACK_ATTACK') ? 2.28 : 2.08, (course === 'BACK_ATTACK') ? 1.85 : 0.70, 0.64);
+        triggerVolleyJump(spiker, 'spike_release', (course === 'BACK_ATTACK') ? 2.28 : 2.08, (course === 'BACK_ATTACK') ? 1.75 : 0.84, 0.62);
         triggerVolleySwingArc(spiker.x, 3.05, spiker.z, 1, isTigerAceAttack || touchChain >= 3);
-        triggerVolleyContactRing(spiker.x + 0.58, 3.05, spiker.z, (beatBlock || touchChain >= 3) ? 1.55 : 1.32);
+        triggerVolleyContactRing(spiker.x + 0.58, 3.05, spiker.z, isTigerAceAttack ? 2.05 : ((beatBlock || touchChain >= 3) ? 1.68 : 1.44));
+        volleyGame.impactSquashT = 1.0;
         playVolleySfx(effectiveFast || beatBlock || course === 'BACK_ATTACK' ? 'spike' : 'hit');
         if (isTigerAceAttack) { showVolleyCallout('🐯 エースの一撃!!', 'アウトサイドヒッターの剛速スパイク！', 1100); }
         else if (course === 'BACK_ATTACK') showVolleyCallout('🚀 BACK ATTACK!!', '3mラインから豪快ジャンプ！', 900);
@@ -54547,11 +54571,11 @@
             }
           }
           if (isRainbowSpike) {
-            triggerVolleyJuice({ hitStop: 0.10, shake: 0.78, zoom: 0.72, flash: false, speedlines: true, rainbow: isTigerAceAttack, goldLines: !isTigerAceAttack, speedDur: 540 });
-            spawnVolleyStarBurst(spiker.x + 0.5, 2.9, spiker.z, [0xffd500, 0xff7a00, 0xffffff, 0xff2a6d], isTigerAceAttack ? 30 : 20, 0.21);
+            triggerVolleyJuice({ hitStop: 0.15, shake: 0.88, zoom: 0.82, flash: false, speedlines: true, rainbow: isTigerAceAttack, goldLines: !isTigerAceAttack, speedDur: 580 });
+            spawnVolleyStarBurst(spiker.x + 0.5, 2.9, spiker.z, [0xffd500, 0xff7a00, 0xffffff, 0xff2a6d], isTigerAceAttack ? 32 : 22, 0.22);
           } else {
-            // Plain crisp hit for Panda/Elephant normal spikes so Tiger & Special Spikes truly stand out!
-            triggerVolleyJuice({ hitStop: 0.05, shake: 0.34, zoom: 0.26, flash: false, speedlines: false, goldLines: false, speedDur: 0 });
+            // v303: Crisp 0.10s impact hit-stop + subtle speed burst on normal spikes!
+            triggerVolleyJuice({ hitStop: 0.10, shake: 0.50, zoom: 0.46, flash: false, speedlines: (beatBlock || course === 'BACK_ATTACK' || isMaxChain), goldLines: isMaxChain, speedDur: 340 });
           }
           const _arcHex = isRainbowSpike ? 0xf97316 : (isStraightCourse ? 0x38bdf8 : 0xfacc15);
           startVolleySpikeArc(_arcHex, isTigerAceAttack);
@@ -55837,9 +55861,20 @@
           }
         }
 
-        // Hit-Stop freeze (classic Mario impact pause!)
+        // v303: Hit-Stop freeze with visible contact pancake squash & micro-jolt at the hand!
         if (volleyGame.hitStopT > 0) {
           volleyGame.hitStopT = Math.max(0, volleyGame.hitStopT - dtSec);
+          if (volleyGame.impactSquashT > 0) {
+            const _hb = volleyGame.ball;
+            volleyBallRig.quaternion.identity();
+            volleyBallRig.scale.set(0.74, 1.24, 1.24);
+            volleyBallRig.position.set(
+              _hb.x + (Math.random() - 0.5) * 0.045,
+              _hb.y + (Math.random() - 0.5) * 0.045,
+              _hb.z
+            );
+            if (volleyGame.hitStopT <= 0) volleyGame.impactSquashT = 0;
+          }
           return;
         }
         // v98+v104: Advance Challenge Close-Up & Broadcast Multi-Angle camera timers in real time
@@ -55871,7 +55906,9 @@
             b.landSlowMo = false;
             triggerVolleySlowMo(0.78, 0.28, 0.62);
           }
-          const u = b.t;
+          const prevBX = b.x, prevBY = b.y, prevBZ = b.z;
+          // v303: Explosive launch burst easing (~1.48x initial speed) for power spikes while preserving exact total duration!
+          const u = b.burstSpike ? (1 - Math.pow(1 - b.t, 1.48)) : b.t;
           let curX = b.sx + (b.ex - b.sx) * u;
           let curZ = b.sz + (b.ez - b.sz) * u;
           const linY = b.sy + (b.ey - b.sy) * u;
@@ -55895,6 +55932,7 @@
           b.x = curX;
           b.z = curZ;
           b.y = Math.max(0.36, linY + Math.max(0, arcExtra));
+          b.vx = b.x - prevBX; b.vy = b.y - prevBY; b.vz = b.z - prevBZ;
 
           // v126: 3-Touch Ball Evolution trail (Lv.1 Blue -> Lv.2 Gold -> Lv.3 Rainbow)!
           const _tcLv = volleyGame.touchChain || 0;
@@ -55988,9 +56026,26 @@
           volleySpikeArcDots.forEach((d) => { if (d.visible) d.material.opacity = 0.88 * aFade; });
           if (volleySpikeArc.holdT <= 0) clearVolleySpikeArc();
         }
-        volleyBallMesh.visible = !_isFpAim;
+        volleyBallRig.visible = !_isFpAim;
         volleyBallShadow.visible = !_isFpAim;
-        volleyBallMesh.position.set(b.x, b.y, b.z);
+        volleyBallRig.position.set(b.x, b.y, b.z);
+        if (b.t < 1 && b.burstSpike) {
+          const _spd = Math.hypot(b.vx || 0, b.vy || 0, b.vz || 0);
+          const _stEnv = Math.sin(Math.min(1, b.t / 0.82) * Math.PI);
+          const _stMax = (b.curveType === 'rainbow') ? 0.36 : 0.26;
+          const _st = _stEnv * _stMax;
+          if (_spd > 0.001 && _st > 0.01) {
+            _vBallDirVec.set((b.vx || 0) / _spd, (b.vy || 0) / _spd, (b.vz || 0) / _spd);
+            volleyBallRig.quaternion.setFromUnitVectors(_vBallAxisX, _vBallDirVec);
+            volleyBallRig.scale.set(1 + _st, 1 - _st * 0.42, 1 - _st * 0.42);
+          } else {
+            volleyBallRig.quaternion.identity();
+            volleyBallRig.scale.set(1, 1, 1);
+          }
+        } else {
+          volleyBallRig.quaternion.identity();
+          volleyBallRig.scale.set(1, 1, 1);
+        }
         volleyBallShadow.position.set(b.x, 0.05, b.z);
         const shScale = Math.max(0.36, 1.0 - b.y * 0.11);
         volleyBallShadow.scale.set(shScale, shScale, 1);
@@ -56170,6 +56225,7 @@
             const _isMvActor = String(a.artKey || '').startsWith('mv_');
             const _isSpikePose = (
               (a.jumpT > 0 && (
+                ((a.jumpType === 'spike_release') && _jumpU < 0.80) ||
                 ((a.jumpType === 'spike' || a.jumpType === 'serve') && _jumpU >= (_isMvActor ? 0.02 : 0.14) && _jumpU < (_isMvActor ? 0.90 : 0.84)) ||
                 ((a.jumpType === 'feint' || a.jumpType === 'floater') && _jumpU < (_isMvActor ? 0.88 : 0.84))
               )) ||
@@ -56289,6 +56345,28 @@
                 } else {
                   const ld = Math.sin(((u - 0.84) / 0.16) * Math.PI);
                   sy = 1 - 0.20 * ld; sx = 1 + 0.14 * ld;
+                }
+              } else if (jType === 'spike_release') {
+                // v303: Airborne whip follow-through straight out of hit-stop (no ground re-crouch!)
+                if (u < 0.24) {
+                  const w = Math.sin((u / 0.24) * Math.PI * 0.5);
+                  py = a.jumpH * (0.98 - 0.14 * w);
+                  fwdOffX = (a.jumpFwdX || (a.facing * 0.72)) * (0.35 + 0.65 * w);
+                  rotZ = a.facing * (0.34 - 0.72 * w);
+                  sx = 0.90 + 0.28 * w;
+                  sy = 1.18 - 0.26 * w;
+                } else if (u < 0.82) {
+                  const d = (u - 0.24) / 0.58;
+                  py = a.jumpH * 0.84 * Math.pow(1 - d, 1.48);
+                  fwdOffX = (a.jumpFwdX || (a.facing * 0.72)) * (1 - d * 0.78);
+                  rotZ = a.facing * (-0.38 * (1 - d));
+                  sx = 1.18 - 0.18 * d;
+                  sy = 0.92 + 0.08 * d;
+                } else {
+                  const ld = Math.sin(((u - 0.82) / 0.18) * Math.PI);
+                  py = 0;
+                  sy = 1 - 0.22 * ld; sx = 1 + 0.15 * ld;
+                  rotZ = -a.facing * 0.08 * ld;
                 }
               } else if (jType === 'floater' || jType === 'feint') {
                 // Compact controlled hop with crisp forward tap (no exaggerated arch)
@@ -56496,7 +56574,7 @@
             a.sprite.scale.set(a.facing * _mvPoseFlip * sx * _poseScale, sy * _poseScale, 1);
             a.sprite.rotation.z = _effRotZ;
             // v292: Spawn motion afterimages during high-energy jumps, spikes, blocks & dives
-            const _wantGhost = (a.jumpT > 0.18 && (a.jumpType === 'spike' || a.jumpType === 'serve' || a.jumpType === 'block')) || (a.diveT > 0.25) || ((a.sprintSpeed || 0) >= 7.0);
+            const _wantGhost = (a.jumpT > 0.18 && (a.jumpType === 'spike' || a.jumpType === 'spike_release' || a.jumpType === 'serve' || a.jumpType === 'block')) || (a.diveT > 0.25) || ((a.sprintSpeed || 0) >= 7.0);
             if (_wantGhost) {
               a._ghostAcc = (a._ghostAcc || 0) + simDt;
               if (a._ghostAcc >= 0.055) {
