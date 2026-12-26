@@ -3451,6 +3451,7 @@
       color: #4a2e19; background: #fffdf5; border: 2px solid #f59e0b;
       box-shadow: 0 2.5px 0 #b45309; cursor: pointer; white-space: nowrap;
       text-align: center; transition: transform 0.08s ease;
+      touch-action: manipulation;
     }
     .f25-vol-aim-btn:active { transform: translateY(1.5px); box-shadow: none; }
     .f25-vol-aim-btn.feint { border-color: #38bdf8; box-shadow: 0 2px 0 #0284c7; }
@@ -3535,6 +3536,7 @@
       width: 100%; min-height: 39px; padding: 5px 10px; border-radius: 13px;
       display: flex; align-items: center; gap: 9px; text-align: left;
       font-size: 14.5px; font-weight: 900; color: #4a2e19;
+      touch-action: manipulation;
       background: linear-gradient(180deg, #ffffff 0%, #fff6e2 100%);
       border: 2px solid #c99b62;
       box-shadow: 0 3.5px 0 #b58852, 0 5px 10px rgba(74, 42, 18, 0.14);
@@ -6303,10 +6305,18 @@
           <div id="finale-reveal-ring" class="absolute inset-4 rounded-full border-2 border-rose-500/60 bg-rose-950/35 shadow-[0_0_44px_rgba(244,63,94,0.55)]"></div>
           <img id="finale-reveal-img" src="" alt="" class="relative z-10 w-56 h-56 sm:w-60 sm:h-60 object-contain reveal-img-silhouette" />
         </div>
-        <div id="finale-reveal-name-box" class="opacity-0 space-y-1.5">
+        <div id="finale-reveal-name-box" class="opacity-0 space-y-1.5 w-full">
           <span id="finale-reveal-role-tag" class="inline-block px-3 py-0.5 bg-gradient-to-r from-rose-600 to-amber-500 text-white text-[10px] font-black tracking-[0.16em] shadow-md" style="transform:skewX(-12deg);">レオの1番手</span>
           <h3 id="finale-reveal-name" class="text-3xl sm:text-4xl font-black italic tracking-wide text-white drop-shadow-[0_4px_0_rgba(0,0,0,0.95)]" style="-webkit-text-stroke:0.8px rgba(0,0,0,0.85);">？？？</h3>
           <p id="finale-reveal-sub" class="text-xs font-extrabold text-amber-200 tracking-wider drop-shadow"></p>
+          <!-- v315: Shocking reveal story dialogue (unpicked Asia companion / Leo's ace) -->
+          <div id="finale-reveal-story" class="hidden mt-2 mx-auto max-w-sm rounded-2xl bg-slate-950/90 border border-amber-400/70 px-3 py-2 text-left shadow-[0_10px_28px_rgba(0,0,0,0.75)] space-y-1.5">
+            <p id="finale-reveal-shock" class="text-[12px] font-black text-amber-300 leading-snug"></p>
+            <div class="flex items-start gap-2 pt-1 border-t border-white/10">
+              <img id="finale-reveal-leo-img" src="" alt="レオ" class="w-9 h-9 rounded-lg object-cover border border-rose-400 shrink-0 bg-slate-900 mt-0.5" />
+              <p id="finale-reveal-leo-line" class="text-[11.5px] font-bold text-rose-100 leading-snug flex-1"></p>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -9068,6 +9078,13 @@
         img_3: './assets/images/006_img_3_43ab75a6b5.jpg',
         img_4: './assets/images/007_img_4_687720bdf3.jpg'
       };
+      const LEO_POSES = {
+        normal: './assets/images/005_img_2_67d56e6c8c.jpg',
+        smirk: './assets/images/leo_smirk.webp',
+        fired: './assets/images/leo_fired.webp',
+        respect: './assets/images/leo_respect.webp',
+        saudiKey: './assets/images/saudi_finale_leo.webp'
+      };
       const KEIGO_AVATAR_IMG = './assets/images/008_img_58ecd49c23.jpg';
 
       const STORAGE_KEY = 'morning_english_app_v5';
@@ -10745,6 +10762,109 @@
                 model: 'Are you scared of high places?',
                 replyEn: 'A little scary, but so pretty!',
                 replyJp: 'ちょっとドキドキするけど、きみと見る景色は最高だよ！'
+              }
+            ]
+          };
+        }
+        if (step === 48) {
+          const childName = appState.childName || 'Keigo';
+          const leoKeyImg = LEO_POSES.saudiKey;
+          const leoSmirkImg = LEO_POSES.smirk;
+          const leoFiredImg = LEO_POSES.fired;
+          const profImg = typeof getProfessorImg === 'function' ? getProfessorImg() : TEACHER_POSES.happy;
+          const saudiBg = (typeof REGION_SCENIC_BGS !== 'undefined' && REGION_SCENIC_BGS.west_asia)
+            ? REGION_SCENIC_BGS.west_asia
+            : './assets/images/067_west_asia_d9410512b2.jpg';
+          return {
+            step: 48,
+            title: '🇸🇦 アジア最終決戦！サウジアラビアでレオと3対3！',
+            shortLabel: 'サウジアラビア・アジア最終決戦',
+            guestName: 'ライバル・レオ',
+            img: leoKeyImg,
+            flightNote: 'アジア48カ国のゴール！黄金の砂漠でライバル・レオが衝撃のチームを連れて待っている！',
+            buildTurns: () => [
+              {
+                id: 'ev_sa_0', role: 'answer', tag: '🏜️ 1/5', specialBg: true, customBg: leoKeyImg,
+                eventGuest: 'ライバル・レオ', eventImg: leoFiredImg,
+                eventIntroScenes: [
+                  {
+                    tag: '🇸🇦 アジア最終日・サウジアラビア！',
+                    mode: 'dual',
+                    emmaImg: TEACHER_POSES.happy,
+                    guestImg: profImg,
+                    badge: '🏜️ ついに48カ国目・アジア最終決戦の地！',
+                    en: `We made it to Saudi Arabia, ${childName}! This is our final stop in Asia!`,
+                    jp: `エマ先生「ついにアジア48カ国目のゴール、サウジアラビアに着いたよ！」\nアース博士「見よ、あの黄金の砂漠のむこうで……ライバルのレオが待っておるぞ！」`,
+                    btnText: '砂漠の決戦場へ！ 🏜️'
+                  },
+                  {
+                    tag: '🔥 砂嵐の中からライバル登場！',
+                    mode: 'guest',
+                    guestImg: leoKeyImg,
+                    badge: '⚡ アジア最終決戦・ライバル・レオ',
+                    en: `I waited for you, ${childName}! Do you remember the animals you did not pick?`,
+                    jp: `レオ「やっと来たな、${childName}！アジア最強を決める3対3の決戦だ！」\nレオ「……ふっ、今日はとっておきのサプライズがあるぜ。お前がアジアの旅で『仲間にしなかったアイツら』……覚えてるか？」`,
+                    btnText: 'えっ！？まさか…！ 😲'
+                  },
+                  {
+                    tag: '⚡ 衝撃の予告！',
+                    mode: 'dual',
+                    emmaImg: TEACHER_POSES.happy,
+                    guestImg: leoSmirkImg,
+                    badge: '💥 選ばなかった仲間がレオのチームに！？',
+                    en: `No way! Are they on Leo's team now?!`,
+                    jp: `エマ先生「ええっ！？あのとき仲間にしなかった動物たちが、レオのチームにいるの！？」\nレオ「おれが毎日ビシバシ鍛え上げて最強にしてやったぜ！誰が出てくるかは、バトルの瞬間までのお楽しみだ！」`,
+                    btnText: '受けて立つ！！ 🔥'
+                  }
+                ],
+                q: 'Are you ready for the final battle?',
+                jp: 'いよいよアジア最終決戦！準備はいい？',
+                starter: 'Yes, I am ____!',
+                helpers: ['ready', 'so ready', 'super ready'],
+                model: 'Yes, I am ready!',
+                replyEn: 'Awesome! Show Leo your power!',
+                replyJp: 'その意気だよ！アジアの旅で鍛えた力を全部見せよう！'
+              },
+              {
+                id: 'ev_sa_1', role: 'answer', tag: '🐪 2/5', specialBg: true, customBg: saudiBg,
+                q: 'How is the desert in Saudi Arabia?',
+                jp: 'サウジアラビアの砂漠はどんな感じ？',
+                starter: 'It is very ____!',
+                helpers: ['hot', 'big', 'sunny', 'bright'],
+                model: 'It is very hot!',
+                replyEn: 'Yes! The desert is super hot and huge!',
+                replyJp: '昼間は50℃近くになることもあるんだって！だから夜は家族みんなで遊びに出かけるよ！'
+              },
+              {
+                id: 'ev_sa_2', role: 'answer', tag: '🔥 3/5', specialBg: true, customBg: leoKeyImg,
+                eventGuest: 'ライバル・レオ', eventImg: leoFiredImg,
+                q: 'My team is super strong! How do you feel?',
+                jp: 'レオ「おれのチームは最強だぜ！今の気持ちはどうだ？」',
+                starter: 'I feel ____!',
+                helpers: ['excited', 'strong', 'brave', 'ready'],
+                model: 'I feel excited!',
+                replyEn: 'Haha, nice! Let us have a great battle!',
+                replyJp: 'レオ「へっ、いい目をしてるな！最高の3対3勝負にしようぜ！」'
+              },
+              {
+                id: 'ev_sa_3', role: 'answer', tag: '🤝 4/5', specialBg: true, customBg: saudiBg,
+                eventGuest: 'アース博士', eventImg: profImg,
+                q: 'Who do you want to win with today?',
+                jp: 'アース博士「今日は誰といっしょに勝ちたいかな？」',
+                starter: 'I want to win with ____!',
+                helpers: ['my team', 'my friends', 'my dragon'],
+                model: 'I want to win with my team!',
+                replyEn: 'Your team bond is the strongest!',
+                replyJp: 'アース博士「きみと仲間たちのキズナなら、きっとレオにも勝てるぞ！」'
+              },
+              {
+                id: 'ev_sa_4', role: 'ask', tag: '🙋 5/5', specialBg: true, customBg: leoKeyImg,
+                missionJp: 'レオに「バトルの準備はいい？」って英語できいてみよう！',
+                starter: '____ you ready to battle?',
+                helpers: ['Are', 'Are you'],
+                model: 'Are you ready to battle?',
+                replyEn: 'Born ready! Come on, let us go!',
+                replyJp: 'レオ「いつでもOKだぜ！さあ、アジア最強を決める最終決戦だ！！」'
               }
             ]
           };
@@ -25095,7 +25215,7 @@
         if ($('predict-subline')) {
           if (isFinale3v3 && leoFighter) {
             $('predict-subline').textContent = leoFighter.rivalOwner === 'レオが鍛え上げた仲間'
-              ? `レオ「お前が里に返した『${leoFighter.name}』だ！おれが最強に鍛え上げたぜ！」`
+              ? `レオ「お前が仲間にしなかった『${leoFighter.name}』だ！おれが最強に鍛え上げたぜ！」`
               : `レオ「いよいよおれの相棒『${leoFighter.name}』の出番だ！全力でこい！」`;
           } else {
             $('predict-subline').textContent = hasPlayerInMatch
@@ -25737,7 +25857,8 @@
         wind_4:          { url: './assets/images/b3d_wind4.webp',       atkUrl: './assets/images/b3d_wind4_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.52, cutinFocus: { cx: 0.82, cy: 0.51, zoom: 2.55 } },
         wind_5:          { url: './assets/images/b3d_wind5.webp',       atkUrl: './assets/images/b3d_wind5_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.54, cutinFocus: { cx: 0.79, cy: 0.55, zoom: 2.45 } },
         fire_4:          { url: './assets/images/b3d_fire4.webp',       atkUrl: './assets/images/b3d_fire4_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.56, cutinFocus: { cx: 0.79, cy: 0.62, zoom: 2.50 } },
-        fire_5:          { url: './assets/images/b3d_fire5.webp',       atkUrl: './assets/images/b3d_fire5_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.56, cutinFocus: { cx: 0.81, cy: 0.53, zoom: 2.45 } }
+        fire_5:          { url: './assets/images/b3d_fire5.webp',       atkUrl: './assets/images/b3d_fire5_atk.webp',       tier: 'L', scale: 1.15, hoverY: 0.56, cutinFocus: { cx: 0.81, cy: 0.53, zoom: 2.45 } },
+        water_5:         { url: './assets/images/b3d_water5.webp',      atkUrl: './assets/images/b3d_water5_atk.webp',      tier: 'L', scale: 1.15, hoverY: 0.42, cutinFocus: { cx: 0.78, cy: 0.36, zoom: 2.45 } }
       };
       function getBattle3DSpriteInfo(fighter) {
         if (!fighter) return { url: '', w: 3.2, h: 3.2, hoverY: 0, isCutout: false };
@@ -25756,6 +25877,7 @@
           else if (nm.includes('ヴリトラ') || img.includes('031_img_')) entry = BATTLE_3D_SPRITES.wind_5;
           else if (nm.includes('ブレイズ・ワイバーン') || img.includes('016_img_')) entry = BATTLE_3D_SPRITES.fire_4;
           else if (nm.includes('ファイヤー・ドレイク') || img.includes('017_img_')) entry = BATTLE_3D_SPRITES.fire_5;
+          else if (nm.includes('レヴィアタン') || img.includes('024_img_')) entry = BATTLE_3D_SPRITES.water_5;
         }
         if (entry) {
           const sz = BATTLE_3D_BASE_SIZE * entry.scale;
@@ -28944,7 +29066,7 @@
           euBattleStep: isEuropeFinale ? euBattleStep : 48
         };
         if ($('finale-leo-portrait')) {
-          $('finale-leo-portrait').src = (typeof SHARED_IMG_POOL !== 'undefined' && SHARED_IMG_POOL.img_2) ? SHARED_IMG_POOL.img_2 : '';
+          $('finale-leo-portrait').src = (isEuropeFinale && !isSpainPre) ? LEO_POSES.fired : LEO_POSES.smirk;
         }
         if ($('finale-order-badge')) {
           $('finale-order-badge').textContent = isSpainPre
@@ -28969,7 +29091,7 @@
               : 'レオ「約束のヨーロッパ最終決戦だ！おれの伝説幻獣＆偉人チームに勝てるかな？キミの最強3体をえらんでかかってこい！」');
           $('finale-leo-taunt').textContent = isSpainPre
             ? 'レオ「ロンドン以来だな！おれのヨーロッパチームと3対3の前哨戦だ！どっちが強いかここで試そうぜ！」'
-            : (isEuropeFinale ? icelandTaunt : 'レオ「へっ、おれの3体チームと順番は出してからのオタノシミだぜ！さあ、キミの3体の順番を決めて3対3勝負だ！」');
+            : (isEuropeFinale ? icelandTaunt : 'レオ「へっ！お前がアジアの旅で仲間にしなかったアイツらを、おれが最強に鍛え上げて連れてきたぜ！誰が何番手で出るかはオタノシミだ！さあ、キミの3体の順番を決めろ！」');
         }
         renderFinaleOrderUI();
         $('modal-leo-3v3-order').classList.remove('hidden');
@@ -29032,8 +29154,33 @@
         const roleTag = $('finale-reveal-role-tag');
         const nameEl = $('finale-reveal-name');
         const subEl = $('finale-reveal-sub');
+        const storyBox = $('finale-reveal-story');
+        const shockEl = $('finale-reveal-shock');
+        const leoImgEl = $('finale-reveal-leo-img');
+        const leoLineEl = $('finale-reveal-leo-line');
         const flashEl = $('finale-reveal-flash');
         const goBtn = $('btn-finale-reveal-go');
+
+        const isUnpickedAsia = Boolean(!tournState.isEuropeFinale && fb.rivalOwner === 'レオが鍛え上げた仲間');
+        const unpickedShownSoFar = (tournState.leoOrder || []).slice(0, roundNum).filter((x) => x && x.rivalOwner === 'レオが鍛え上げた仲間').length;
+        if (storyBox) storyBox.classList.add('hidden');
+        if (leoImgEl) leoImgEl.src = isUnpickedAsia ? LEO_POSES.smirk : LEO_POSES.fired;
+        if (shockEl && leoLineEl) {
+          if (isUnpickedAsia) {
+            shockEl.textContent = unpickedShownSoFar === 0
+              ? `😲「えっ！？あのとき仲間にしなかった『${cleanB}』だ！！」`
+              : `😱「うそっ！？もう1体の、仲間にしなかった『${cleanB}』まで！！」`;
+            leoLineEl.textContent = unpickedShownSoFar === 0
+              ? `レオ「ふっ、驚いたか！？お前が選ばなかった『${cleanB}』を、おれが特訓して最強の仲間にしてやったぜ！覚悟しろ！」`
+              : `レオ「まだまだ行くぜ！こいつもお前が仲間にしなかった『${cleanB}』だ！おれたちのキズナを見せてやるぜ！」`;
+          } else if (isAce) {
+            shockEl.textContent = `🔥「ついに来た…！レオの伝説の相棒『${cleanB}』だ！！」`;
+            leoLineEl.textContent = `レオ「いよいよ真打ち登場だ！おれの最強の相棒『${cleanB}』、全力全開でぶつかってこい！！」`;
+          } else {
+            shockEl.textContent = `⚡「レオの刺客『${cleanB}』が立ちはだかる！！」`;
+            leoLineEl.textContent = `レオ「おれが鍛え上げた『${cleanB}』だ！全力でかかってこい！」`;
+          }
+        }
 
         if (roundTag) roundTag.textContent = `最終決戦 // 第${roundNum + 1}戦`;
         if (promptEl) promptEl.textContent = `レオの${roundNum + 1}番手は……！？`;
@@ -29108,13 +29255,12 @@
             nameBox.style.opacity = '';
             nameBox.classList.add('reveal-name-slam');
           }
-          if (goBtn) goBtn.classList.remove('hidden');
+          if (storyBox) storyBox.classList.remove('hidden');
+          if (goBtn) {
+            goBtn.textContent = '⚔️ いざ対戦へ！ ▶';
+            goBtn.classList.remove('hidden');
+          }
         }, 950));
-
-        // Beat 3 (3450ms): Auto-advance smoothly into VS Stat Screen after dramatic hold!
-        _finaleRevealTimers.push(setTimeout(() => {
-          proceedToPredict();
-        }, 3450));
       }
 
       if ($('btn-complete-asia-finale')) {
@@ -29888,8 +30034,7 @@
             }
             closeTournamentModal();
 
-            const leoEv = getSpecialCountryEvent(12);
-            if ($('finale-end-leo-img') && leoEv && leoEv.img) $('finale-end-leo-img').src = leoEv.img;
+            if ($('finale-end-leo-img')) $('finale-end-leo-img').src = overallWin ? LEO_POSES.respect : LEO_POSES.smirk;
             if ($('finale-end-speaker')) { $('finale-end-speaker').textContent = '🔥 ライバル・レオ'; $('finale-end-speaker').className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black'; }
             if ($('btn-close-asia-finale-end')) {
               $('btn-close-asia-finale-end').textContent = isSpainPre
@@ -30001,7 +30146,7 @@
               if ($('finale-end-badge')) $('finale-end-badge').textContent = playerWon ? '⚡ カザフスタン再戦・勝利！！' : '🔥 カザフスタン再戦・激闘決着！';
               if ($('finale-end-headline')) $('finale-end-headline').textContent = playerWon ? 'レオにリベンジ勝利したぞ！！' : 'おしい！レオとの激闘！';
               if ($('finale-end-score')) $('finale-end-score').textContent = '1回かぎりの真剣勝負・決着！';
-              if ($('finale-end-leo-img') && leoEv && leoEv.img) $('finale-end-leo-img').src = leoEv.img;
+              if ($('finale-end-leo-img')) $('finale-end-leo-img').src = playerWon ? LEO_POSES.respect : LEO_POSES.smirk;
               if ($('finale-end-speaker')) {
                 $('finale-end-speaker').textContent = '🔥 ライバル・レオ';
                 $('finale-end-speaker').className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black';
@@ -30016,7 +30161,7 @@
               if ($('finale-end-badge')) $('finale-end-badge').textContent = playerWon ? '🔥 マレーシア初対決・勝利！！' : '🔥 マレーシア初対決・決着！';
               if ($('finale-end-headline')) $('finale-end-headline').textContent = playerWon ? 'ライバル・レオに勝ったぞ！！' : 'くやしい！レオは強いぞ！';
               if ($('finale-end-score')) $('finale-end-score').textContent = '1回かぎりの初対決・決着！';
-              if ($('finale-end-leo-img') && leoEv && leoEv.img) $('finale-end-leo-img').src = leoEv.img;
+              if ($('finale-end-leo-img')) $('finale-end-leo-img').src = playerWon ? LEO_POSES.respect : LEO_POSES.smirk;
               if ($('finale-end-speaker')) {
                 $('finale-end-speaker').textContent = '🔥 ライバル・レオ';
                 $('finale-end-speaker').className = 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black';
@@ -51636,12 +51781,13 @@
         const cv = $('f25-vol-swipe-canvas');
         const banner = $('f25-vol-swipe-banner');
         if (!pad || !cv || !aimInfo) return;
-        pad.style.pointerEvents = 'none';
+        pad.style.pointerEvents = 'auto';
         if (banner) banner.classList.add('hidden');
         pad.classList.remove('hidden');
 
         let stopped = false;
         let rafId = 0;
+        let lastAimHits = [];
         const startT = performance.now();
 
         const project3D = (wx, wy, wz, w, h) => {
@@ -51654,7 +51800,7 @@
               if (Number.isFinite(px) && Number.isFinite(py)) {
                 return {
                   x: Math.max(46, Math.min(w - 46, px)),
-                  y: Math.max(40, Math.min(h - 32, py))
+                  y: Math.max(44, Math.min(h - 68, py))
                 };
               }
             }
@@ -51683,14 +51829,21 @@
           const isCrossBlocked = (blockerStance === 'block_cross');
           const isStraightBlocked = (blockerStance === 'block_straight');
           const _readC = aimInfo.readCourse || null;
+          const _isWild = Boolean(aimInfo.isWildAim || (volleyGame.aimPending && volleyGame.aimPending.isWildToss));
           const _cLabel = isCrossBlocked ? '🖐️ ブロックアウト狙い' : ((_readC === 'INNER_CROSS' ? '⚠️ ' : '') + (isBackAtk ? '🚀 バック' : '🔥 クロス'));
-          const _sLabel = isStraightBlocked ? '🖐️ ブロックアウト狙い' : ((_readC === 'STRAIGHT' ? '⚠️ ' : '') + '🎯 ストレート');
-          const _fLabel = (_readC === 'FEINT' ? '⚠️ ' : '') + '🪶 フェイント';
-          const markers = [
-            { x: 5.55, z: crossZ,    label: _cLabel, col: isCrossBlocked ? '#fbbf24' : '#f59e0b', fill: isCrossBlocked ? 'rgba(251,191,36,0.24)' : 'rgba(245,158,11,0.26)', blocked: isCrossBlocked },
-            { x: 5.75, z: straightZ, label: _sLabel, col: isStraightBlocked ? '#fbbf24' : '#ef4444', fill: isStraightBlocked ? 'rgba(251,191,36,0.24)' : 'rgba(239,68,68,0.24)', blocked: isStraightBlocked },
-            { x: 2.15, z: feintZ,    label: _fLabel, col: '#38bdf8', fill: 'rgba(56,189,248,0.24)', blocked: false }
-          ];
+          const _sLabel = _isWild ? '🏐 奥へロブ' : (isStraightBlocked ? '🖐️ ブロックアウト狙い' : ((_readC === 'STRAIGHT' ? '⚠️ ' : '') + '🎯 ストレート'));
+          const _fLabel = _isWild ? '🪶 前へフェイント' : ((_readC === 'FEINT' ? '⚠️ ' : '') + '🪶 フェイント');
+          const markers = _isWild
+            ? [
+                { course: 'STRAIGHT', x: 5.75, z: straightZ, label: _sLabel, col: '#ef4444', fill: 'rgba(239,68,68,0.24)', blocked: false },
+                { course: 'FEINT',    x: 2.15, z: feintZ,    label: _fLabel, col: '#38bdf8', fill: 'rgba(56,189,248,0.24)', blocked: false }
+              ]
+            : [
+                { course: 'INNER_CROSS', x: 5.55, z: crossZ,    label: _cLabel, col: isCrossBlocked ? '#fbbf24' : '#f59e0b', fill: isCrossBlocked ? 'rgba(251,191,36,0.24)' : 'rgba(245,158,11,0.26)', blocked: isCrossBlocked },
+                { course: 'STRAIGHT',    x: 5.75, z: straightZ, label: _sLabel, col: isStraightBlocked ? '#fbbf24' : '#ef4444', fill: isStraightBlocked ? 'rgba(251,191,36,0.24)' : 'rgba(239,68,68,0.24)', blocked: isStraightBlocked },
+                { course: 'FEINT',       x: 2.15, z: feintZ,    label: _fLabel, col: '#38bdf8', fill: 'rgba(56,189,248,0.24)', blocked: false }
+              ];
+          const frameHits = [];
 
           ctx.save();
           ctx.scale(dpr, dpr);
@@ -51835,16 +51988,48 @@
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(m.label, bx, by);
+            frameHits.push({ course: m.course, x: pt.x, y: pt.y, bx, by, bw, bh });
           });
+          lastAimHits = frameHits;
 
           ctx.restore();
           rafId = requestAnimationFrame(draw);
+        };
+
+        // v314: Allow direct tapping on 3D court aim markers (with 180ms accidental-tap guard)
+        const onAimTap = (e) => {
+          if (stopped || volleyGame.phase !== 'aim' || !volleyGame.aimPending) return;
+          if (performance.now() - (volleyGame.aimPending.startMs || startT) < 180) return;
+          const r = pad.getBoundingClientRect();
+          const tx = e.clientX - r.left;
+          const ty = e.clientY - r.top;
+          let bestCourse = null;
+          let bestDist = Infinity;
+          for (const h of lastAimHits) {
+            const inPill = (Math.abs(tx - h.bx) <= h.bw * 0.5 + 18 && Math.abs(ty - h.by) <= h.bh * 0.5 + 18);
+            const dPt = Math.hypot(tx - h.x, ty - h.y);
+            const dPill = Math.hypot(tx - h.bx, ty - h.by);
+            if (inPill || dPt <= 58) {
+              const score = Math.min(dPt, dPill);
+              if (score < bestDist) {
+                bestDist = score;
+                bestCourse = h.course;
+              }
+            }
+          }
+          if (bestCourse) {
+            e.preventDefault();
+            unlockSpeech();
+            playSfx('tap');
+            executeVolleySpike(bestCourse);
+          }
         };
 
         const cleanup = () => {
           if (stopped) return;
           stopped = true;
           if (rafId) cancelAnimationFrame(rafId);
+          pad.removeEventListener('pointerdown', onAimTap);
           const ctx2 = cv.getContext('2d');
           if (ctx2) ctx2.clearRect(0, 0, cv.width, cv.height);
           pad.classList.add('hidden');
@@ -51852,6 +52037,7 @@
           if (banner) banner.classList.remove('hidden');
         };
         activeVolleySwipeCleanup = cleanup;
+        pad.addEventListener('pointerdown', onAimTap);
         rafId = requestAnimationFrame(draw);
       }
 
@@ -51944,6 +52130,7 @@
         let rafId = 0;
         let lastRingPt = { x: 160, y: 240, r: 48 };
         let missTapFlash = 0;
+        let missTapRipple = null;
 
         const getRingScreenPos = (w, h) => {
           try {
@@ -51956,12 +52143,15 @@
               v.project(camera);
               const px = (v.x * 0.5 + 0.5) * w;
               const py = (-v.y * 0.5 + 0.5) * h;
-              if (Number.isFinite(px) && Number.isFinite(py) && px > 46 && px < w - 46 && py > 54 && py < h - 72) {
-                return { x: px, y: py };
+              if (Number.isFinite(px) && Number.isFinite(py) && v.z < 1.0) {
+                return {
+                  x: Math.max(54, Math.min(w - 54, px)),
+                  y: Math.max(54, Math.min(h - 72, py))
+                };
               }
             }
           } catch (_) {}
-          return { x: w * 0.34, y: h * 0.62 };
+          return { x: w * 0.34, y: Math.min(h - 72, h * 0.62) };
         };
 
         const cleanup = () => {
@@ -52099,6 +52289,17 @@
           ctx.fillText(inSweet ? (mvRingStyle === 'chance' ? '✨ チャンス！タップ！' : '✨ いま！タップ！') : (isTooEarly ? '⏳ まって...' : (mvRingStyle === 'chance' ? '🖐️ チャンスボール' : '🏐 ここをタップ')), pt.x, pt.y);
           ctx.shadowBlur = 0;
 
+          if (missTapRipple && missTapRipple.life > 0) {
+            const p = 1 - (missTapRipple.life / missTapRipple.maxLife);
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(missTapRipple.x, missTapRipple.y, 12 + p * 30, 0, Math.PI * 2);
+            ctx.lineWidth = 3 * (1 - p);
+            ctx.strokeStyle = `rgba(253, 224, 71, ${(1 - p) * 0.85})`;
+            ctx.stroke();
+            ctx.restore();
+            missTapRipple.life--;
+          }
           if (missTapFlash > 0) {
             missTapFlash--;
             ctx.font = '900 13px sans-serif';
@@ -52114,21 +52315,28 @@
           if (finished) return;
           e.preventDefault();
           unlockSpeech();
+          // v314: 120ms accidental-tap guard so carryover taps never trigger instant EARLY miss
+          const tapElapsed = performance.now() - startMs;
+          if (tapElapsed < 120) return;
           const r = pad.getBoundingClientRect();
           const tx = e.clientX - r.left;
           const ty = e.clientY - r.top;
           const dist = Math.hypot(tx - lastRingPt.x, ty - lastRingPt.y);
           // Generous direct-tap zone around the ball ring (2.1x radius so 2nd grader never feels cheated!)
           if (dist <= lastRingPt.r * 2.15) {
-            const prog = Math.min(1, (performance.now() - startMs) / windowMs);
+            const prog = Math.min(1, tapElapsed / windowMs);
             const _defTap = Math.max(getVolleyYouStats().def, (volleyGame.partnerId === 'elephant') ? getVolleyBuddyStats().def : 0);
             const _defTapPad = Math.max(-0.04, (_defTap - 5) * 0.038);
             const grade = (prog < 0.25)
               ? 'EARLY'
               : ((prog >= Math.max(0.25, 0.32 - _defTapPad) && prog <= Math.min(0.96, 0.84 + _defTapPad * 0.6)) ? 'A' : 'B');
+            if (volleyGame.ball) {
+              triggerVolleyContactRing(volleyGame.ball.x, Math.max(0.45, volleyGame.ball.y), volleyGame.ball.z, grade === 'A' ? 1.35 : 1.05);
+            }
             finishReceive(grade, prog);
           } else {
             missTapFlash = 22;
+            missTapRipple = { x: tx, y: ty, life: 16, maxLife: 16 };
             playSfx('tap');
           }
         };
@@ -52458,6 +52666,7 @@
         volleyGame.ballBounce = null;
         volleyGame.hitStopT = 0;
         volleyGame.impactSquashT = 0;
+        volleyGame.outChaseTouch2 = false;
         volleyGame.slowMoT = 0;
         volleyGame.slowMoScale = 1.0;
         volleyGame.camFocus = null;
@@ -52637,6 +52846,7 @@
           a.setT = 0; a.digT = 0; a.recoilT = 0; a.slumpT = 0; a.stepSandAcc = 0;
           a.diveT = 0; a.rollT = 0; a.slideVX = 0; a.slideVZ = 0; a.sandTrailT = 0; a.sprintSpeed = 0;
           a.celebT = 0; a.mvCeleb = null; a.mvCelebT = 0; a.squashT = 0; a.posePopT = 0;
+          a._runBlend = 0; a._smoothRotZ = 0;
         };
         if (volleyGame.server === 'you') {
           const _srvA = (volleyGame.youServerRole === 'partner') ? partner : you;
@@ -54692,7 +54902,7 @@
             fovZoom: _hasBlockWall ? (_aimNarrow ? -8 : -4) : (_aimNarrow ? -13 : -9),
             pov: true
           });
-          startVolleyAimMarkers({ straightZ, crossZ, blockerStance, isBackAtk, readCourse, isMbWall: (blockerPos === 'MB') });
+          startVolleyAimMarkers({ straightZ, crossZ, blockerStance, isBackAtk, readCourse, isMbWall: (blockerPos === 'MB'), isWildAim });
         }
       }
 
@@ -54938,6 +55148,7 @@
 
         if (blocker && Math.random() < effBlockProb) {
           const _isNaruseWall = Boolean(blocker && blocker.buddyId === 'mv_naruse');
+          triggerVolleyJuice({ hitStop: 0.08, shake: 0.34, zoom: 0.28, flash: false, speedlines: false, goldLines: false, speedDur: 0 });
           triggerVolleyJump(blocker, 'block', _isNaruseWall ? 2.55 : 2.12, 0, _isNaruseWall ? 0.84 : 0.76);
           startVolleySpikeArc(_isNaruseWall ? 0x10b981 : 0xf97316);
           triggerVolleyCamShot({ dur: 1.55, camX: -3.2, camY: 4.85, camZ: spiker.z * 0.20, lookX: 1.2, lookY: 2.1, lookZ: spiker.tz * 0.35, trackBall: 0.22, fovZoom: -3, pov: true, noFadeIn: true });
@@ -56260,6 +56471,7 @@
         volleyGame.ironGuardNextOpen = false;
         volleyGame.reboundNextOpen = false;
         volleyGame.lastSpikeCourse = null;
+        volleyGame.outChaseTouch2 = false;
         volleyGame.qPool = [];
         volleyGame.revengeQueue = [];
         volleyGame.curIsRevenge = false;
@@ -56425,6 +56637,7 @@
           }
           return;
         }
+        if (volleyGame.impactSquashT > 0) volleyGame.impactSquashT = 0;
         // v98+v104: Advance Challenge Close-Up & Broadcast Multi-Angle camera timers in real time
         if (volleyGame.camFocus && volleyGame.camFocus.t > 0) {
           volleyGame.camFocus.t = Math.max(0, volleyGame.camFocus.t - dtSec);
@@ -57027,35 +57240,47 @@
               const sl = Math.sin(Math.min(1, a.slumpT) * Math.PI);
               sy = 1 - 0.14 * sl; sx = 1 + 0.08 * sl;
               rotZ = -a.facing * 0.13 * sl;
-            } else if (moveSpd > 1.35) {
-              // Beach sand sprint footwork: lean into run + quick step hop + sand footstep puffs!
-              const stride = Math.abs(Math.sin(nowSec * 17 + idx * 2.1));
-              py = stride * 0.16;
-              sy = 0.96 + stride * 0.06;
-              rotZ = -Math.sign(dx || a.facing) * Math.min(0.16, moveSpd * 0.022);
-              a.stepSandAcc = (a.stepSandAcc || 0) + simDt;
-              if (a.stepSandAcc > 0.11) {
-                a.stepSandAcc = 0;
-                spawnVolleyBurst(a.x, 0.06, a.z, 0xf3d8a3, 2, 0.045);
-              }
             } else {
-              // v292: Athletic live split-step ready stance & lively breathing motion
+              // v312: Smooth continuous low-center-of-gravity footwork (no jerky 5.4Hz V-bounce or 1.35 threshold snap!)
+              const targetRunBlend = Math.min(1, Math.max(0, (moveSpd - 0.35) / 2.2));
+              const blendAlpha = 1 - Math.exp(-10.0 * simDt);
+              a._runBlend = (a._runBlend || 0) + (targetRunBlend - (a._runBlend || 0)) * blendAlpha;
+              const rb = a._runBlend;
+
+              // Smooth C1 cosine stride (no sharp Math.abs(sin) V-bounce!)
+              const smoothStride = 0.5 - 0.5 * Math.cos(nowSec * 10.5 + idx * 2.1);
               const isAlert = (a.facing > 0) ? isYouDefAlert : isCpuDefAlert;
-              if (isAlert && volleyGame.phase !== 'setup' && volleyGame.phase !== 'point' && volleyGame.phase !== 'result') {
-                const split = Math.abs(Math.sin(nowSec * 5.6 + idx * 1.5));
-                const sway = Math.sin(nowSec * 2.8 + idx * 1.7);
-                py = split * 0.085;
-                sy = 0.88 + split * 0.06;
-                sx = 1.08 - split * 0.04;
-                rotZ = -a.facing * (0.11 + sway * 0.045);
-                fwdOffX += sway * 0.06;
-              } else {
-                const br = Math.sin(nowSec * 3.6 + idx * 1.4);
-                const step = Math.abs(Math.sin(nowSec * 4.8 + idx * 1.4));
-                py = step * 0.095;
-                sy = 0.97 + br * 0.03;
-                sx = 1.02 - br * 0.02;
-                rotZ = Math.sin(nowSec * 2.4 + idx) * 0.035;
+              const inRallyAlert = isAlert && volleyGame.phase !== 'setup' && volleyGame.phase !== 'point' && volleyGame.phase !== 'result';
+
+              // Idle / ready stance (feet grounded, smooth breathing & subtle lateral readiness)
+              const br = Math.sin(nowSec * 3.0 + idx * 1.4);
+              const sway = Math.sin(nowSec * 2.4 + idx * 1.7);
+              const idlePy = 0;
+              const idleSy = inRallyAlert ? (0.92 + br * 0.018) : (0.985 + br * 0.018);
+              const idleSx = inRallyAlert ? (1.05 - br * 0.014) : (1.01 - br * 0.014);
+              const idleRotZ = inRallyAlert ? (-a.facing * (0.09 + sway * 0.025)) : (Math.sin(nowSec * 2.0 + idx) * 0.018);
+
+              // Running stance (low glide with gentle smooth stride & forward lean)
+              const runPy = smoothStride * 0.055;
+              const runSy = 0.96 + smoothStride * 0.035;
+              const runSx = 1.03 - smoothStride * 0.02;
+              const runDir = (Math.abs(dx) > 0.08) ? Math.sign(dx) : a.facing;
+              const runRotZ = -runDir * Math.min(0.14, moveSpd * 0.020);
+
+              py = idlePy * (1 - rb) + runPy * rb;
+              sy = idleSy * (1 - rb) + runSy * rb;
+              sx = idleSx * (1 - rb) + runSx * rb;
+              const targetRotZ = idleRotZ * (1 - rb) + runRotZ * rb;
+              a._smoothRotZ = (a._smoothRotZ || 0) + (targetRotZ - (a._smoothRotZ || 0)) * blendAlpha;
+              rotZ = a._smoothRotZ;
+              if (inRallyAlert && rb < 0.35) fwdOffX += sway * 0.04 * (1 - rb);
+
+              if (rb > 0.45) {
+                a.stepSandAcc = (a.stepSandAcc || 0) + simDt;
+                if (a.stepSandAcc > 0.14) {
+                  a.stepSandAcc = 0;
+                  spawnVolleyBurst(a.x, 0.06, a.z, 0xf3d8a3, 2, 0.042);
+                }
               }
             }
 
@@ -57481,7 +57706,10 @@
         volAimEl.querySelectorAll('[data-vol-aim]').forEach((btn) => {
           btn.addEventListener('click', () => {
             const c = btn.getAttribute('data-vol-aim');
-            if (volleyGame.phase === 'aim' && volleyGame.aimPending) executeVolleySpike(c);
+            if (volleyGame.phase === 'aim' && volleyGame.aimPending) {
+              if (performance.now() - (volleyGame.aimPending.startMs || 0) < 180) return;
+              executeVolleySpike(c);
+            }
           });
         });
       }
