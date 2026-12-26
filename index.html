@@ -16533,7 +16533,7 @@
         if (daySel) {
           const prevVal = daySel.value;
           const nextStepDef = Math.min(ALL_COUNTRIES.length, (appState.stamps ? appState.stamps.length : 0) + 1);
-          if (daySel.options.length !== ALL_COUNTRIES.length) {
+          if (daySel.options.length !== ALL_COUNTRIES.length + 1) {
             daySel.innerHTML = '';
             ALL_COUNTRIES.forEach((c) => {
               const opt = document.createElement('option');
@@ -16542,6 +16542,12 @@
               const areaTag = c.step > ASIA_COUNTRIES.length ? ' [欧州]' : '';
               opt.textContent = `${c.step}日目 ${c.flag} ${c.jp}${areaTag}${hasEv ? ' ⭐イベント' : ''}`;
               daySel.appendChild(opt);
+              if (c.step === ASIA_COUNTRIES.length) {
+                const restOpt = document.createElement('option');
+                restOpt.value = 'asia_rest';
+                restOpt.textContent = '間の1日 🏝️ のんびり休養日（博士の緊急電話） ⭐イベント';
+                daySel.appendChild(restOpt);
+              }
             });
           }
           daySel.value = prevVal || String(nextStepDef);
@@ -16753,8 +16759,12 @@
           if (typeof setWorldSceneBackdrop === 'function') {
             setWorldSceneBackdrop({ bgImg: ASIA_CLEAR_IMG, theme: 'town' });
           }
-          switchView('view-practice');
-          loadTurn();
+          const firstTurn = session.turns[0];
+          if (firstTurn && firstTurn.eventIntroScenes && firstTurn.eventIntroScenes.length) {
+            playEventStoryIntro(firstTurn.eventIntroScenes, () => loadCurrentTurn());
+          } else {
+            loadCurrentTurn();
+          }
           return;
         }
 
@@ -20342,6 +20352,11 @@
         $('btn-preview-any-day').addEventListener('click', () => {
           playSfx('tap');
           const sel = $('select-preview-day');
+          if (sel && sel.value === 'asia_rest') {
+            if ($('modal-settings')) $('modal-settings').classList.add('hidden');
+            startSession(null, { previewAsiaRestDay: true });
+            return;
+          }
           const chosenStep = Math.max(1, Math.min(ALL_COUNTRIES.length, Number(sel ? sel.value : 1) || 1));
           startSession(chosenStep, { fullDayPreview: true });
         });
