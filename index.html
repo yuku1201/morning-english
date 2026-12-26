@@ -5776,7 +5776,7 @@
             </div>
             <div class="pt-2 border-t border-slate-200 space-y-2">
               <button id="btn-test-tournament" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-xs font-black shadow-sm active:scale-95 transition">
-                🏆 最強王トーナメント体験テスト（アジア編7体）
+                🏆 最強王トーナメント体験テスト（アジア編7体＋偉人5名）
               </button>
               <button id="btn-test-day30-leo" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 ⚡ カザフスタン・レオ戦だけ即テスト（風・ゾウ・トラ vs 炎竜）
@@ -23058,9 +23058,9 @@
       function getAllPreviewTournamentFighters() {
         const rawTop = BUDDY_STAGES[BUDDY_STAGES.length - 1];
         const buddyTop = { ...rawTop, name: getBuddyDisplayName(rawTop, true), isPlayerBuddy: true };
-        const asiaWorldDex = WORLD_ENCOUNTER_DEX.filter((w) => w.continentKey !== 'europe');
-        // Never spoil the 3rd starter dragon even in preview test (only Player's Dragon + Leo's Dragon + 5 Asian animals = 7)
-        return [buddyTop, ...getRivalFighters(false), ...asiaWorldDex];
+        // Preview-only pool: Player's Dragon + Leo's Dragon + 5 Asian animals + 5 European heroes = 12
+        // (Story mode uses getUnlockedTournamentFighters() which strictly requires total >= minStamps)
+        return [buddyTop, ...getRivalFighters(false), ...WORLD_ENCOUNTER_DEX];
       }
 
       // Build 4 to 8 fighter seeded bracket (power-of-2 slots with evenly spread BYEs)
@@ -30635,6 +30635,22 @@
             });
             presetWrap.appendChild(btn);
           });
+          if (isPreview) {
+            const heroIds = pool.filter((f) => f.continentKey === 'europe').map((f) => f.id);
+            if (heroIds.length >= 2) {
+              const isHeroOnly = selCount === heroIds.length && heroIds.every((id) => selectedIds.has(id));
+              const heroBtn = document.createElement('button');
+              heroBtn.type = 'button';
+              heroBtn.className = `tourn-preset-btn ${isHeroOnly ? 'is-active' : ''}`;
+              heroBtn.textContent = `偉人${heroIds.length}名`;
+              heroBtn.addEventListener('click', () => {
+                playSfx('tap');
+                tournSetupState.selectedIds = new Set(heroIds);
+                renderTournamentSetup();
+              });
+              presetWrap.appendChild(heroBtn);
+            }
+          }
           const allBtn = document.createElement('button');
           allBtn.type = 'button';
           allBtn.className = `tourn-preset-btn ${selCount === pool.length ? 'is-active' : ''}`;
@@ -30665,6 +30681,11 @@
             const base = (n || '').replace(/（.*）/, '');
             if (base === 'ジャイアントパンダ') return 'パンダ';
             if (base === 'ファイヤー・ドレイク') return 'F・ドレイク';
+            if (base.includes('アレクサンドロス')) return 'アレクサンドロス';
+            if (base.includes('ダ・ヴィンチ')) return 'ダ・ヴィンチ';
+            if (base.includes('コペルニクス')) return 'コペルニクス';
+            if (base.includes('ナポレオン')) return 'ナポレオン';
+            if (base.includes('ノーベル')) return 'ノーベル';
             return base;
           };
           const accentColors = {
@@ -30675,7 +30696,12 @@
             poison: 'linear-gradient(90deg, #a855f7, #a3e635)',
             earth: 'linear-gradient(90deg, #fbbf24, #d97706)',
             claw: 'linear-gradient(90deg, #fde047, #f97316)',
-            lightning: 'linear-gradient(90deg, #facc15, #38bdf8)'
+            lightning: 'linear-gradient(90deg, #facc15, #38bdf8)',
+            sword: 'linear-gradient(90deg, #fde047, #f59e0b)',
+            cannon: 'linear-gradient(90deg, #fb923c, #dc2626)',
+            gear: 'linear-gradient(90deg, #fef08a, #d97706)',
+            cosmos: 'linear-gradient(90deg, #93c5fd, #4f46e5)',
+            blast: 'linear-gradient(90deg, #facc15, #ea580c)'
           };
           pool.forEach((f) => {
             const isSel = selectedIds.has(f.id);
@@ -30828,6 +30854,7 @@
       if ($('btn-test-tournament')) {
         $('btn-test-tournament').addEventListener('click', () => {
           playSfx('tap');
+          if ($('modal-settings')) $('modal-settings').classList.add('hidden');
           openTournament(true);
         });
       }
