@@ -8433,7 +8433,17 @@
             <div class="det-hdr-title">🔍 雲の島・えいご名探偵</div>
             <div id="det-header-sub" class="det-hdr-sub">File 01：きえた ハチミツパンケーキじけん</div>
           </div>
-          <button id="btn-det-close" type="button" class="tp-icon-btn" title="とじる">✕</button>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-det-quit" type="button" class="hidden px-2.5 py-1 rounded-full bg-rose-500/90 hover:bg-rose-600 text-white text-[11px] font-black border border-rose-200/70 shadow active:scale-95 transition whitespace-nowrap" title="捜査をとちゅうでやめる">🚪 やめる</button>
+            <button id="btn-det-close" type="button" class="tp-icon-btn" title="とじる">✕</button>
+          </div>
+        </div>
+        <div id="det-quit-confirm" class="hidden px-3 py-2 bg-rose-50 border-b-2 border-rose-200 flex items-center justify-between gap-2 text-[11.5px] font-extrabold text-rose-900">
+          <span>捜査をとちゅうでやめる？（あとでまた始められるよ）</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-det-quit-no" type="button" class="px-2.5 py-1 rounded-full bg-white border border-slate-300 text-slate-700 text-[11px] font-black active:scale-95">つづける</button>
+            <button id="btn-det-quit-yes" type="button" class="px-2.5 py-1 rounded-full bg-rose-600 text-white text-[11px] font-black shadow active:scale-95">やめる</button>
+          </div>
         </div>
         <div id="det-tabs" class="det-tabs">
           <button type="button" class="det-tab on" data-tab="board">📋 手がかり</button>
@@ -10706,15 +10716,14 @@
         }
         if (step === 45) {
           const childName = appState.childName || 'Keigo';
-          const profImg = typeof getProfessorImg === 'function' ? getProfessorImg() : TEACHER_POSES.happy;
           const dubaiImg = './assets/images/051_img_0dcafbe3bc.jpg';
           return {
             step: 45,
-            title: '🏢 828mの世界一ビル＆最終決戦カウントダウン！',
-            shortLabel: 'ドバイ＆最終決戦前夜',
+            title: '🏢 828mの世界一ビル・ドバイ観光！',
+            shortLabel: 'ドバイ・世界一ビル',
             guestName: 'ドバイ（ブルジュ・ハリファ）',
             img: dubaiImg,
-            flightNote: '世界一高い828mのビルに登ろう！アジア制覇まであとたった3カ国！',
+            flightNote: '未来都市ドバイで、世界一高い828mのビルに登ってみよう！',
             buildTurns: () => [
               {
                 id: 'ev_ae_0', role: 'answer', tag: '🏙️ 1/5', specialBg: true, customBg: dubaiImg,
@@ -10749,26 +10758,24 @@
                 replyJp: '本当に鳥になったみたいだね！砂漠も海もぜんぶ見えるよ！'
               },
               {
-                id: 'ev_ae_2', role: 'answer', tag: '🔬 3/5', specialBg: true, customBg: dubaiImg,
-                eventGuest: 'アース博士', eventImg: profImg,
-                q: 'Only 3 days left in Asia! How do you feel?',
-                jp: 'アース博士「アジア制覇まであと3日！いまの気持ちはどうじゃ？」',
-                starter: 'I am ____!',
-                helpers: ['excited', 'ready', 'happy', 'strong'],
-                model: 'I am excited!',
-                replyEn: 'Your English is so good now!',
-                replyJp: '毎朝の英語で本当によくここまで来たのう！'
+                id: 'ev_ae_2', role: 'answer', tag: '👀 3/5', specialBg: true, customBg: dubaiImg,
+                q: 'Look down! What can you see from the top?',
+                jp: '下を見てごらん！てっぺんから何が見える？（海？砂漠？ちいさい車？雲？）',
+                starter: 'I can see ____!',
+                helpers: ['the sea', 'the desert', 'tiny cars', 'clouds'],
+                model: 'I can see the sea!',
+                replyEn: 'Wow, everything looks so small from up here!',
+                replyJp: 'わあ、ここから見るとぜんぶミニチュアみたいに小さく見えるね！'
               },
               {
-                id: 'ev_ae_3', role: 'answer', tag: '👑 4/5', specialBg: true, customBg: dubaiImg,
-                eventGuest: 'アース博士', eventImg: profImg,
-                q: 'Leo is waiting for a 3-on-3 battle! Ready?',
-                jp: '最終日はレオとの3対3決戦じゃ！全力で挑むぞ！',
+                id: 'ev_ae_3', role: 'answer', tag: '📸 4/5', specialBg: true, customBg: dubaiImg,
+                q: 'Do you want to take a picture up here?',
+                jp: 'せっかくだから、世界一のビルのてっぺんで記念写真をとろうか？',
                 starter: 'Yes, ____!',
-                helpers: ['we will win', 'I am ready', "let's do it"],
-                model: 'Yes, we will win!',
-                replyEn: 'Nice! Only 3 countries left!',
-                replyJp: 'その意気じゃ！あと3カ国、駆けぬけよう！'
+                helpers: ["let's take one", 'please', 'with you', 'cheese'],
+                model: "Yes, let's take one!",
+                replyEn: 'Say cheese! What a great memory in Dubai!',
+                replyJp: 'はいチーズ！ドバイのすてきな思い出になったね！'
               },
               {
                 id: 'ev_ae_4', role: 'ask', tag: '🙋 5/5', specialBg: true, customBg: dubaiImg,
@@ -11222,69 +11229,53 @@
                     btnText: 'ナポレオンと話す！ 👑'
                   }
                 ],
-                q: 'Nothing is impossible! Do you try hard every day?',
-                jp: '「できないことはない！」きみも毎日がんばってるかい？（全文で答えよう！）',
-                starter: 'Yes, I ____ hard every ____!',
-                helpers: ['try', 'study', 'day'],
-                helperGroups: [
-                  { label: '① 動詞', items: ['try', 'study'] },
-                  { label: '② いつ？', items: ['day'] }
-                ],
-                model: 'Yes, I try hard every day!',
-                replyEn: 'Wonderful! That is the spirit of a great leader!',
-                replyJp: 'すばらしい！それが立派なリーダーの心意気だ！'
+                q: 'Do you try hard every day?',
+                jp: 'きみは まいにち がんばっているかい？',
+                starter: 'Yes, I ____ hard!',
+                helpers: ['try', 'study', 'practice'],
+                model: 'Yes, I try hard!',
+                replyEn: 'Wonderful! That is great!',
+                replyJp: 'すばらしい！毎日コツコツがんばるのはカッコいいぞ！'
               },
               {
                 id: 'ev_fr_2', role: 'answer', tag: '⛰️ 2/5', specialBg: true,
                 eventGuest: 'ナポレオン', eventImg: heroImg,
                 q: 'I went over snowy mountains! What do you think?',
                 jp: '高い雪山をこえていったんだ！どう思う？',
-                starter: 'I think you are ____ and ____!',
-                helpers: ['brave', 'strong', 'smart', 'cool'],
-                helperGroups: [
-                  { label: '① 言葉1', items: ['brave', 'smart'] },
-                  { label: '② 言葉2', items: ['strong', 'cool'] }
-                ],
-                model: 'I think you are brave and strong!',
+                starter: 'You are so ____!',
+                helpers: ['cool', 'strong', 'brave', 'smart'],
+                model: 'You are so cool!',
                 replyEn: 'Haha, thanks! Good ideas help!',
                 replyJp: 'ハハッ！ありがとう！いい作戦があれば勝てるんだ！'
               },
               {
                 id: 'ev_fr_3', role: 'answer', tag: '🔥 3/5', specialBg: true,
                 eventGuest: 'ナポレオン', eventImg: heroImg,
-                q: 'When something is hard, what do you say to yourself?',
-                jp: 'むずかしいことにぶつかった時、自分に何て言う？（全文で言ってみよう！）',
-                starter: 'I will ____ give ____!',
-                helpers: ['never', 'up'],
-                helperGroups: [
-                  { label: '① けっして〜ない', items: ['never'] },
-                  { label: '② あきらめる', items: ['up'] }
-                ],
-                model: 'I will never give up!',
-                replyEn: 'Yes! Never give up! Nice!',
-                replyJp: 'その通り！あきらめない心、すごく気に入ったぞ！'
+                q: 'What do you try hard at?',
+                jp: 'きみが まいにち がんばっていることは なに？',
+                starter: 'I try hard at ____!',
+                helpers: ['English', 'volleyball', 'sports', 'school'],
+                model: 'I try hard at English!',
+                replyEn: 'Nice! Keep going!',
+                replyJp: 'いいね！そのまま続けたらきっと強くなるぞ！'
               },
               {
                 id: 'ev_fr_4', role: 'answer', tag: '✨ 4/5', specialBg: true,
                 eventGuest: 'ナポレオン', eventImg: heroImg,
-                q: 'Can you say my famous motto with me?',
-                jp: 'ぼくの合言葉「ぼくならできる！」を一緒に言ってみよう！（全文で言おう！）',
+                q: 'Say my motto with me!',
+                jp: 'ぼくの合言葉「ぼくならできる！」をいっしょに言ってみよう！',
                 starter: 'I can do it!',
                 helpers: ['I can do it!'],
                 model: 'I can do it!',
-                replyEn: 'Bravo! You are so brave!',
+                replyEn: 'Bravo! You are a challenger!',
                 replyJp: 'ブラボー！きみは本物のチャレンジャーだ！'
               },
               {
                 id: 'ev_fr_5', role: 'ask', tag: '🙋 5/5', specialBg: true,
-                missionJp: 'エマ先生に「ナポレオンはかしこかった？」と過去形で英語できいてみよう！',
-                starter: '____ Napoleon ____?',
-                helpers: ['Was', 'smart'],
-                helperGroups: [
-                  { label: '① 過去形', items: ['Was'] },
-                  { label: '② かしこい', items: ['smart'] }
-                ],
-                model: 'Was Napoleon smart?',
+                missionJp: 'エマ先生に「ナポレオンはかしこい？」と英語できいてみよう！',
+                starter: 'Is Napoleon ____?',
+                helpers: ['smart', 'strong', 'brave'],
+                model: 'Is Napoleon smart?',
                 replyEn: 'Yes! He is very smart!',
                 replyJp: 'うん！作戦もルールづくりも超かしこいリーダーだよ！'
               }
@@ -11909,14 +11900,10 @@
                 id: 'ev_be_5', role: 'answer', tag: '😋 5/5', specialBg: true,
                 eventGuest: 'ワッフル屋さんの店員', eventImg: TEACHER_POSES.happy,
                 q: 'How is it?',
-                jp: 'ひと口食べてみたよ！どう？（全文で感想を言おう！）',
-                starter: 'It is ____! It is sweeter than ____!',
-                helpers: ['yummy', 'delicious', 'bread', 'toast'],
-                helperGroups: [
-                  { label: '① 感想', items: ['yummy', 'delicious'] },
-                  { label: '② 比較', items: ['bread', 'toast'] }
-                ],
-                model: 'It is yummy! It is sweeter than toast!',
+                jp: 'ひと口食べてみたよ！どう？（1こと入れて感想を言おう！）',
+                starter: 'It is so ____! I love it!',
+                helpers: ['yummy', 'sweet', 'warm', 'delicious'],
+                model: 'It is so yummy! I love it!',
                 replyEn: 'Yay! Have a nice trip!',
                 replyJp: 'やったー！うれしいな！よい旅をね！'
               }
@@ -11955,17 +11942,13 @@
                 replyJp: 'ぼくも！ドラゴンはこの街の守り神なんだよ！'
               },
               {
-                id: 'ev_si_2', role: 'answer', tag: '✨ 2/5', specialBg: true,
+                id: 'ev_si_2', role: 'answer', tag: '🚀 2/5', specialBg: true,
                 eventGuest: 'スロベニアのキッズ', eventImg: TEACHER_POSES.happy,
                 q: 'Really? Show me your partner!',
-                jp: 'ほんとに？キミの相棒を見せてよ！（全文で呼び出そう！）',
-                starter: 'Look! My partner is ____ than ____!',
-                helpers: ['cooler', 'stronger', 'that statue', 'a lion'],
-                helperGroups: [
-                  { label: '① 比較級', items: ['cooler', 'stronger'] },
-                  { label: '② くらべる相手', items: ['that statue', 'a lion'] }
-                ],
-                model: 'Look! My partner is cooler than that statue!',
+                jp: 'ほんとに？キミの相棒はこれからどうなる？（未来の will で言おう！）',
+                starter: 'Look! My partner will ____!',
+                helpers: ['win', 'fly high', 'grow strong', 'shine'],
+                model: 'Look! My partner will win!',
                 replyEn: 'Whoa!! Your partner is awesome!',
                 replyJp: 'うわぁっ！！キミの相棒、めちゃくちゃすごいね！'
               },
@@ -15764,23 +15747,67 @@
 
       // Build 5-turn session: Opener + 1 connected follow-up chain (2 turns) + 1 single + 1 ask turn
       // On Europe (step >= 49), non-event countries automatically use EUROPE_WEEKLY_THEMES (Eiken 5->4 bridge)!
+      function isTurnAllowedForEuropeStep(turnObj, stepNum) {
+        if (!turnObj || !stepNum || stepNum < 50) return true;
+        const txt = `${turnObj.tag || ''} ${turnObj.starter || ''} ${turnObj.model || ''} ${turnObj.q || ''}`;
+        const hasComp = /比較|最上|(than|better|best|bigger|taller|faster|older|sweeter|cooler|stronger|biggest|tallest|fastest|most)/i.test(txt);
+        const hasFut = /未来|(will|won't|going to)/i.test(txt);
+        if (stepNum <= 60) return !hasFut && !hasComp;
+        if (stepNum <= 72) return !hasComp;
+        return true;
+      }
+
       function buildSessionTurns(theme, destCountry) {
         const isEuropeStep = Boolean(destCountry && destCountry.step >= 50);
+        const euStep = isEuropeStep ? Number(destCountry.step || 50) : 0;
         const activeTheme = isEuropeStep ? getEuropeThemeFor(theme) : theme;
         const recentKey = isEuropeStep ? `eu_${activeTheme.id}` : activeTheme.id;
         const recentIds = appState.recentIdsByTheme[recentKey] || [];
 
-        // Pick a connected 2-turn chain (alternating weekly)
-        const freshChains = shuffle(activeTheme.chains.filter((pair) => !recentIds.includes(pair[0].id)));
-        const pickedChain = freshChains.length ? freshChains[0] : shuffle(activeTheme.chains)[0];
+        let pickedChain, pickedSingle, pickedOpener = activeTheme.opener;
+        if (isEuropeStep) {
+          const allEuThemes = [activeTheme, ...EUROPE_WEEKLY_THEMES.filter((t) => t.id !== activeTheme.id)];
+          if (!isTurnAllowedForEuropeStep(pickedOpener, euStep)) {
+            const altOp = allEuThemes.map((t) => t.opener).find((o) => isTurnAllowedForEuropeStep(o, euStep));
+            if (altOp) pickedOpener = altOp;
+          }
+          const allowedChains = [];
+          allEuThemes.forEach((t) => {
+            (t.chains || []).forEach((pair) => {
+              if (isTurnAllowedForEuropeStep(pair[0], euStep) && isTurnAllowedForEuropeStep(pair[1], euStep)) {
+                allowedChains.push(pair);
+              }
+            });
+          });
+          const themeChains = (activeTheme.chains || []).filter((pair) => isTurnAllowedForEuropeStep(pair[0], euStep) && isTurnAllowedForEuropeStep(pair[1], euStep));
+          const chainSrc = themeChains.length ? themeChains : (allowedChains.length ? allowedChains : activeTheme.chains);
+          const freshChains = shuffle(chainSrc.filter((pair) => !recentIds.includes(pair[0].id)));
+          pickedChain = freshChains.length ? freshChains[0] : shuffle(chainSrc)[0];
 
-        // Pick 1 single turn (including custom ones)
-        const customExtras = isEuropeStep ? [] : (appState.customPoolByTheme[theme.id] || []);
-        const singlePool = [...customExtras, ...activeTheme.singles];
-        const freshSingles = shuffle(singlePool.filter((q) => !recentIds.includes(q.id)));
-        const pickedSingle = freshSingles.length ? freshSingles[0] : shuffle(singlePool)[0];
+          const allowedSingles = [];
+          allEuThemes.forEach((t) => {
+            (t.singles || []).forEach((q) => {
+              if (isTurnAllowedForEuropeStep(q, euStep)) allowedSingles.push(q);
+            });
+          });
+          const themeSingles = (activeTheme.singles || []).filter((q) => isTurnAllowedForEuropeStep(q, euStep));
+          const singlePool = themeSingles.length ? themeSingles : (allowedSingles.length ? allowedSingles : activeTheme.singles);
+          const freshSingles = shuffle(singlePool.filter((q) => !recentIds.includes(q.id)));
+          pickedSingle = freshSingles.length ? freshSingles[0] : shuffle(singlePool)[0];
+        } else {
+          // Pick a connected 2-turn chain (alternating weekly)
+          const freshChains = shuffle(activeTheme.chains.filter((pair) => !recentIds.includes(pair[0].id)));
+          pickedChain = freshChains.length ? freshChains[0] : shuffle(activeTheme.chains)[0];
+
+          // Pick 1 single turn (including custom ones)
+          const customExtras = appState.customPoolByTheme[theme.id] || [];
+          const singlePool = [...customExtras, ...activeTheme.singles];
+          const freshSingles = shuffle(singlePool.filter((q) => !recentIds.includes(q.id)));
+          pickedSingle = freshSingles.length ? freshSingles[0] : shuffle(singlePool)[0];
+        }
 
         // v305: Hybrid mode for Asia steps (Turns 1-2: 1-blank warm-up, Turns 3-5: non-past 2-blank step-up!)
+        const customExtras = isEuropeStep ? [] : (appState.customPoolByTheme[theme.id] || []);
         let turn3 = pickedChain[1];
         let turn4 = pickedSingle;
         let pickedAsk;
@@ -15799,8 +15826,16 @@
           const freshHyAsk = shuffle(askSrc.filter((q) => !recentIds.includes(q.id)));
           pickedAsk = freshHyAsk.length ? freshHyAsk[0] : shuffle(askSrc)[0];
         } else {
-          const freshAsk = shuffle(activeTheme.askPool.filter((q) => !recentIds.includes(q.id)));
-          pickedAsk = freshAsk.length ? freshAsk[0] : shuffle(activeTheme.askPool)[0];
+          const allEuAsks = [];
+          [activeTheme, ...EUROPE_WEEKLY_THEMES.filter((t) => t.id !== activeTheme.id)].forEach((t) => {
+            (t.askPool || []).forEach((q) => {
+              if (isTurnAllowedForEuropeStep(q, euStep)) allEuAsks.push(q);
+            });
+          });
+          const themeAsks = (activeTheme.askPool || []).filter((q) => isTurnAllowedForEuropeStep(q, euStep));
+          const askSrc = themeAsks.length ? themeAsks : (allEuAsks.length ? allEuAsks : activeTheme.askPool);
+          const freshAsk = shuffle(askSrc.filter((q) => !recentIds.includes(q.id)));
+          pickedAsk = freshAsk.length ? freshAsk[0] : shuffle(askSrc)[0];
         }
 
         // Preserve any parent-added custom question in Turn 2 when present on Asia steps
@@ -15820,7 +15855,7 @@
           }
           return [activeTheme.opener, turn2, evTurns[0], evTurns[1], pickedAsk];
         }
-        return [activeTheme.opener, turn2, turn3, turn4, pickedAsk];
+        return [pickedOpener, turn2, turn3, turn4, pickedAsk];
       }
 
       // Speech Synthesis
@@ -20944,66 +20979,79 @@
       //   Day 44-88 (45 days): Essential Irregular verbs (Eiken 4 full core)
       // =====================================================================
       const PROF_PAST_TENSE_LESSONS = [
-        // --- Part 1: Basic +ed (3 days: Day 30 - Day 32) ---
-        { base: 'play', past: 'played', rule: 'ed', baseJa: 'する・あそぶ', pastJa: 'した・あそんだ', en: 'I played volleyball.', jp: 'わたしはバレーボールをしたよ。', tip: 'うしろに「ed」をつけるだけで「〜した」になるぞ！' },
-        { base: 'watch', past: 'watched', rule: 'ed', baseJa: 'みる', pastJa: 'みた', en: 'I watched TV.', jp: 'わたしはテレビをみたよ。', tip: 'watch ＋ ed ＝ watched！「テレビをみた」の定番じゃ！' },
-        { base: 'walk', past: 'walked', rule: 'ed', baseJa: 'あるく', pastJa: 'あるいた', en: 'I walked to school.', jp: 'わたしは学校まであるいたよ。', tip: 'walk に「ed」で「あるいた」になるぞ！' },
+        // --- Day 30-35 (Already learned! Keep exact order) ---
+        { cat: 'past', base: 'play', past: 'played', rule: 'ed', baseJa: 'する・あそぶ', pastJa: 'した・あそんだ', en: 'I played volleyball.', jp: 'わたしはバレーボールをしたよ。', tip: 'うしろに「ed」をつけるだけで「〜した」になるぞ！' },
+        { cat: 'past', base: 'watch', past: 'watched', rule: 'ed', baseJa: 'みる', pastJa: 'みた', en: 'I watched TV.', jp: 'わたしはテレビをみたよ。', tip: 'watch ＋ ed ＝ watched！「テレビをみた」の定番じゃ！' },
+        { cat: 'past', base: 'walk', past: 'walked', rule: 'ed', baseJa: 'あるく', pastJa: 'あるいた', en: 'I walked to school.', jp: 'わたしは学校まであるいたよ。', tip: 'walk に「ed」で「あるいた」になるぞ！' },
+        { cat: 'past', base: 'study', past: 'studied', rule: 'ied', baseJa: 'べんきょうする', pastJa: 'べんきょうした', en: 'I studied English.', jp: 'わたしは英語をべんきょうしたよ。', tip: '「y」を「i」にかえて「ed」→ studied じゃ！' },
+        { cat: 'past', base: 'try', past: 'tried', rule: 'ied', baseJa: 'やってみる', pastJa: 'やってみた', en: 'I tried my best.', jp: 'わたしは全力でやってみたよ。', tip: 'try も「y」を「i」にかえて「ed」→ tried！かっこいいぞ！' },
+        { cat: 'past', base: 'carry', past: 'carried', rule: 'ied', baseJa: 'はこぶ', pastJa: 'はこんだ', en: 'I carried a bag.', jp: 'わたしはふくろをはこんだよ。', tip: 'carry も「y → ied」で carried じゃ！' },
 
-        // --- Part 2: Spelling-change regular verbs (7 days: Day 37 - Day 43) ---
-        { base: 'study', past: 'studied', rule: 'ied', baseJa: 'べんきょうする', pastJa: 'べんきょうした', en: 'I studied English.', jp: 'わたしは英語をべんきょうしたよ。', tip: 'ここからちょっと変身！「y」を「i」にかえて「ed」→ studied じゃ！' },
-        { base: 'try', past: 'tried', rule: 'ied', baseJa: 'やってみる', pastJa: 'やってみた', en: 'I tried my best.', jp: 'わたしは全力でやってみたよ。', tip: 'try も「y」を「i」にかえて「ed」→ tried！かっこいい表現じゃ！' },
-        { base: 'carry', past: 'carried', rule: 'ied', baseJa: 'はこぶ', pastJa: 'はこんだ', en: 'I carried a bag.', jp: 'わたしはふくろをはこんだよ。', tip: 'carry も「y → ied」で carried！スーパーでお手伝いしたときに使えるぞ！' },
-        { base: 'like', past: 'liked', rule: 'd', baseJa: 'すきだ', pastJa: 'すきだった', en: 'I liked the movie.', jp: 'わたしはその映画がすきだったよ。', tip: 'さいごが「e」で終わる言葉は「d」だけつければOKじゃ！' },
-        { base: 'use', past: 'used', rule: 'd', baseJa: 'つかう', pastJa: 'つかった', en: 'I used my blue pen.', jp: 'わたしは青いペンをつかったよ。', tip: 'use も「e」で終わるから「d」だけつけて used じゃ！' },
-        { base: 'stop', past: 'stopped', rule: 'double', baseJa: 'とまる', pastJa: 'とまった', en: 'The bus stopped here.', jp: 'バスがここでとまったよ。', tip: '短い言葉はさいごの「p」を2回かさねて「pped」になるぞ！' },
-        { base: 'drop', past: 'dropped', rule: 'double', baseJa: 'おとす', pastJa: 'おとした', en: 'I dropped my pen.', jp: 'わたしはペンをおとしたよ。', tip: 'drop も「p」を2回かさねて dropped！これで規則ルールは制覇じゃ！' },
+        // --- Day 36-60 (25 days: Essential Eiken 4 Past Tense Core) ---
+        { cat: 'past', base: 'like', past: 'liked', rule: 'd', baseJa: 'すきだ', pastJa: 'すきだった', en: 'I liked the movie.', jp: 'わたしはその映画がすきだったよ。', tip: 'さいごが「e」で終わる言葉は「d」だけつければOKじゃ！' },
+        { cat: 'past', base: 'use', past: 'used', rule: 'd', baseJa: 'つかう', pastJa: 'つかった', en: 'I used my blue pen.', jp: 'わたしは青いペンをつかったよ。', tip: 'use も「e」で終わるから「d」だけつけて used じゃ！' },
+        { cat: 'past', base: 'stop', past: 'stopped', rule: 'double', baseJa: 'とまる', pastJa: 'とまった', en: 'The bus stopped here.', jp: 'バスがここでとまったよ。', tip: '短い言葉はさいごの「p」を2回かさねて「pped」になるぞ！' },
+        { cat: 'past', base: 'go', past: 'went', rule: 'irr', baseJa: 'いく', pastJa: 'いった', en: 'I went to the park.', jp: 'わたしは公園へいったよ。', tip: 'きょうからガラッと大変身ワザ！go は「went（ウェント）」になるぞ！' },
+        { cat: 'past', base: 'eat', past: 'ate', rule: 'irr', baseJa: 'たべる', pastJa: 'たべた', en: 'I ate rice balls.', jp: 'わたしはおにぎりをたべたよ。', tip: 'eat → ate（エイト）！数字の8と同じ音でおぼえやすいぞ！' },
+        { cat: 'past', base: 'is / am', past: 'was', rule: 'irr', baseJa: '〜です（いま）', pastJa: '〜だった（きのう）', en: 'It was fun!', jp: 'それはたのしかったよ！', tip: 'いま楽しいは「It is fun!」、きのう楽しかったは「It was fun!」じゃ！is が was（ワズ）に変身するぞ！' },
+        { cat: 'past', base: 'are', past: 'were', rule: 'irr', baseJa: '〜です（ふたり以上）', pastJa: '〜だった（ふたり以上）', en: 'We were happy.', jp: 'わたしたちはうれしかったよ。', tip: 'ふたり以上の「〜だった」は are → were（ワー）！We や You とセットじゃ！' },
+        { cat: 'past', base: 'see', past: 'saw', rule: 'irr', baseJa: 'みる', pastJa: 'みた', en: 'I saw a panda.', jp: 'わたしはパンダをみたよ。', tip: 'see → saw（ソー）！パッと目に入ったときに使うぞ！' },
+        { cat: 'past', base: 'have', past: 'had', rule: 'irr', baseJa: 'もつ・たべる', pastJa: 'もった・たべた', en: 'I had yogurt.', jp: 'わたしはヨーグルトをたべたよ。', tip: 'have → had（ハッド）！ごはんを食べたときにもよく使うぞ！' },
+        { cat: 'past', base: 'do', past: 'did', rule: 'irr', baseJa: 'する', pastJa: 'した', en: 'I did my homework.', jp: 'わたしは宿題をしたよ。', tip: 'do → did（ディド）！超よく出るから一発でおぼえよう！' },
+        { cat: 'past', base: 'make', past: 'made', rule: 'irr', baseJa: 'つくる', pastJa: 'つくった', en: 'I made a robot.', jp: 'わたしはロボットをつくったよ。', tip: 'make → made（メイド）！工作や料理のときに使えるぞ！' },
+        { cat: 'past', base: 'come', past: 'came', rule: 'irr', baseJa: 'くる', pastJa: 'きた', en: 'My friend came home.', jp: '友だちが家にきたよ。', tip: 'come の「o」が「a」にかわって came（ケイム）になるぞ！' },
+        { cat: 'past', base: 'get', past: 'got', rule: 'irr', baseJa: 'もらう・手に入れる', pastJa: 'もらった・手に入れた', en: 'I got a blue hat.', jp: 'わたしは青いぼうしをもらったよ。', tip: 'get → got（ゴット）！「手に入れた！」の定番じゃ！' },
+        { cat: 'past', base: 'take', past: 'took', rule: 'irr', baseJa: 'とる・のる', pastJa: 'とった・のった', en: 'I took a train.', jp: 'わたしは電車にのったよ。', tip: 'take → took（トゥック）！写真をとったときにも使えるぞ！' },
+        { cat: 'past', base: 'give', past: 'gave', rule: 'irr', baseJa: 'あげる', pastJa: 'あげた', en: 'I gave him a card.', jp: 'かれにカードをあげたよ。', tip: 'give の「i」が「a」にかわって gave（ゲイヴ）になるぞ！' },
+        { cat: 'past', base: 'run', past: 'ran', rule: 'irr', baseJa: 'はしる', pastJa: 'はしった', en: 'I ran very fast.', jp: 'わたしはとても速くはしったよ。', tip: 'run の「u」が「a」にかわって ran（ラン）じゃ！' },
+        { cat: 'past', base: 'swim', past: 'swam', rule: 'irr', baseJa: 'およぐ', pastJa: 'およいだ', en: 'I swam in the pool.', jp: 'わたしはプールでおよいだよ。', tip: 'swim の「i」が「a」にかわって swam（スワム）！スッキリじゃ！' },
+        { cat: 'past', base: 'drink', past: 'drank', rule: 'irr', baseJa: 'のむ', pastJa: 'のんだ', en: 'I drank cold water.', jp: 'わたしは冷たい水をのんだよ。', tip: 'drink の「i」が「a」にかわって drank（ドランク）になるぞ！' },
+        { cat: 'past', base: 'read', past: 'read', rule: 'irr', baseJa: 'よむ', pastJa: 'よんだ', en: 'I read a book.', jp: 'わたしは本をよんだよ。', tip: 'つづりは同じじゃが、きのうの「よんだ」は赤色の「レッド（read）」と読むぞ！' },
+        { cat: 'past', base: 'write', past: 'wrote', rule: 'irr', baseJa: 'かく', pastJa: 'かいた', en: 'I wrote my name.', jp: 'わたしは自分の名前をかいたよ。', tip: 'write → wrote（ロウト）！文字や手紙をかいたときに使うぞ！' },
+        { cat: 'past', base: 'buy', past: 'bought', rule: 'irr', baseJa: 'かう', pastJa: 'かった', en: 'We bought fruit.', jp: 'わたしたちはフルーツをかったよ。', tip: 'buy → bought（ボート）！お買い物したときに使えるぞ！' },
+        { cat: 'past', base: 'win', past: 'won', rule: 'irr', baseJa: 'かつ', pastJa: 'かった', en: 'My team won!', jp: 'わたしのチームがかったよ！', tip: 'win → won（ワン）！数字の1と同じ音じゃ！覚えやすいぞ！' },
+        { cat: 'past', base: 'say', past: 'said', rule: 'irr', baseJa: 'いう', pastJa: 'いった', en: 'She said hello.', jp: 'かのじょは「こんにちは」といったよ。', tip: 'say → said（セッド）！会話で超よく出るぞ！' },
+        { cat: 'past', base: 'meet', past: 'met', rule: 'irr', baseJa: 'あう', pastJa: 'あった', en: 'I met my friend.', jp: 'わたしは友だちにあったよ。', tip: 'meet の「e」が1つ減って met（メット）になるぞ！' },
+        { cat: 'past', base: 'think', past: 'thought', rule: 'irr', baseJa: 'おもう', pastJa: 'おもった', en: 'I thought so!', jp: 'わたしもそうおもったよ！', tip: 'think → thought（ソート）！これで過去形マスター完了じゃ！' },
 
-        // --- Part 3: Irregular verbs (30 days: Day 44 - Day 73) ---
-        { base: 'go', past: 'went', rule: 'irr', baseJa: 'いく', pastJa: 'いった', en: 'I went to the library.', jp: 'わたしは図書館へいったよ。', tip: 'きょうから不規則（大変身）パターン！go は「went」になるぞ！' },
-        { base: 'eat', past: 'ate', rule: 'irr', baseJa: 'たべる', pastJa: 'たべた', en: 'I ate rice balls.', jp: 'わたしはおにぎりをたべたよ。', tip: 'eat → ate（エイト）！数字の8と同じ発音じゃぞ！' },
-        { base: 'see', past: 'saw', rule: 'irr', baseJa: 'みる', pastJa: 'みた', en: 'I saw a panda.', jp: 'わたしはパンダをみたよ。', tip: 'see → saw（ソー）！パッと目に入ったときに使うぞ！' },
-        { base: 'have', past: 'had', rule: 'irr', baseJa: 'もつ・たべる', pastJa: 'もった・たべた', en: 'I had yogurt.', jp: 'わたしはヨーグルトをたべたよ。', tip: 'have → had！ごはんを食べたときにもよく使うぞ！' },
-        { base: 'do', past: 'did', rule: 'irr', baseJa: 'する', pastJa: 'した', en: 'I did my homework.', jp: 'わたしは宿題をしたよ。', tip: 'do → did！超よく出るから一発でおぼえよう！' },
-        { base: 'make', past: 'made', rule: 'irr', baseJa: 'つくる', pastJa: 'つくった', en: 'I made a robot.', jp: 'わたしはロボットをつくったよ。', tip: 'make → made（メイド）！工作や料理のときに使えるぞ！' },
-        { base: 'come', past: 'came', rule: 'irr', baseJa: 'くる', pastJa: 'きた', en: 'My friend came home.', jp: '友だちが家にきたよ。', tip: 'come の「o」が「a」にかわって came になるぞ！' },
-        { base: 'get', past: 'got', rule: 'irr', baseJa: 'もらう・える', pastJa: 'もらった・とった', en: 'I got a blue hat.', jp: 'わたしは青いぼうしをもらったよ。', tip: 'get → got！「手に入れた！」の定番じゃ！' },
-        { base: 'take', past: 'took', rule: 'irr', baseJa: 'とる・のる', pastJa: 'とった・のった', en: 'I took a train.', jp: 'わたしは電車にのったよ。', tip: 'take → took（トゥック）！写真を撮ったときにも使えるぞ！' },
-        { base: 'give', past: 'gave', rule: 'irr', baseJa: 'あげる', pastJa: 'あげた', en: 'I gave him a card.', jp: 'かれにカードをあげたよ。', tip: 'give の「i」が「a」にかわって gave になるぞ！' },
-        { base: 'run', past: 'ran', rule: 'irr', baseJa: 'はしる', pastJa: 'はしった', en: 'I ran very fast.', jp: 'わたしはとても速くはしったよ。', tip: 'run の「u」が「a」にかわって ran じゃ！' },
-        { base: 'swim', past: 'swam', rule: 'irr', baseJa: 'およぐ', pastJa: 'およいだ', en: 'I swam in the pool.', jp: 'わたしはプールでおよいだよ。', tip: 'swim の「i」が「a」にかわって swam！スッキリじゃ！' },
-        { base: 'drink', past: 'drank', rule: 'irr', baseJa: 'のむ', pastJa: 'のんだ', en: 'I drank cold water.', jp: 'わたしは冷たい水をのんだよ。', tip: 'drink の「i」が「a」にかわって drank になるぞ！' },
-        { base: 'sing', past: 'sang', rule: 'irr', baseJa: 'うたう', pastJa: 'うたった', en: 'We sang a song.', jp: 'わたしたちは歌をうたったよ。', tip: 'sing → sang！これも「i」が「a」に変身じゃ！' },
-        { base: 'read', past: 'read', rule: 'irr', baseJa: 'よむ', pastJa: 'よんだ', en: 'I read a book.', jp: 'わたしは本をよんだよ。', tip: 'つづりは同じじゃが、過去形は赤の「レッド（read）」と読むぞ！' },
-        { base: 'write', past: 'wrote', rule: 'irr', baseJa: 'かく', pastJa: 'かいた', en: 'I wrote my name.', jp: 'わたしは自分の名前をかいたよ。', tip: 'write → wrote（ロウト）！文字をかいたときに使うぞ！' },
-        { base: 'buy', past: 'bought', rule: 'irr', baseJa: 'かう', pastJa: 'かった', en: 'We bought fruit.', jp: 'わたしたちはフルーツをかったよ。', tip: 'buy → bought（ボート）！スーパーで買ったときに使えるぞ！' },
-        { base: 'sleep', past: 'slept', rule: 'irr', baseJa: 'ねる', pastJa: 'ねた', en: 'I slept well.', jp: 'わたしはぐっすりねたよ。', tip: 'sleep → slept！朝よく眠れたときに言ってみよう！' },
-        { base: 'wake', past: 'woke', rule: 'irr', baseJa: 'おきる', pastJa: 'おきた', en: 'I woke up early.', jp: 'わたしは早くおきたよ。', tip: 'wake → woke！「I woke up at 6:30.」でバッチリじゃ！' },
-        { base: 'wear', past: 'wore', rule: 'irr', baseJa: 'きる', pastJa: 'きた', en: 'I wore a blue shirt.', jp: 'わたしは青いシャツをきたよ。', tip: 'wear → wore（ウォー）！着ていた服を言えるぞ！' },
-        { base: 'win', past: 'won', rule: 'irr', baseJa: 'かつ', pastJa: 'かった', en: 'My team won!', jp: 'わたしのチームがかったよ！', tip: 'win → won（ワン）！数字の1と同じ発音じゃ！' },
-        { base: 'find', past: 'found', rule: 'irr', baseJa: 'みつける', pastJa: 'みつけた', en: 'I found a coin.', jp: 'わたしはコインをみつけたよ。', tip: 'find → found（ファウンド）！発見したときに使えるぞ！' },
-        { base: 'say', past: 'said', rule: 'irr', baseJa: 'いう', pastJa: 'いった', en: 'She said hello.', jp: 'かのじょは「こんにちは」といったよ。', tip: 'say → said（セッド）！会話で超よく出るぞ！' },
-        { base: 'tell', past: 'told', rule: 'irr', baseJa: 'つたえる・はなす', pastJa: 'つたえた・はなした', en: 'Dad told a funny story.', jp: 'パパがおもしろい話をしたよ。', tip: 'tell → told（トールド）！お話を聞かせるときに使うぞ！' },
-        { base: 'meet', past: 'met', rule: 'irr', baseJa: 'あう', pastJa: 'あった', en: 'I met my friend.', jp: 'わたしは友だちにあったよ。', tip: 'meet の「e」が1つ減って met（メット）になるぞ！' },
-        { base: 'sit', past: 'sat', rule: 'irr', baseJa: 'すわる', pastJa: 'すわった', en: 'I sat on the chair.', jp: 'わたしはイスにすわったよ。', tip: 'sit の「i」が「a」にかわって sat じゃ！' },
-        { base: 'stand', past: 'stood', rule: 'irr', baseJa: 'たつ', pastJa: 'たった', en: 'I stood up.', jp: 'わたしは立ちあがったよ。', tip: 'stand → stood（ストゥッド）！立ち上がったときに使うぞ！' },
-        { base: 'know', past: 'knew', rule: 'irr', baseJa: 'しっている', pastJa: 'しっていた', en: 'I knew the answer!', jp: 'わたしは答えをしっていたよ！', tip: 'know → knew（ニュー）！クイズがわかったときに使えるぞ！' },
-        { base: 'fly', past: 'flew', rule: 'irr', baseJa: 'とぶ', pastJa: 'とんだ', en: 'A bird flew high.', jp: '鳥が高くへとんだよ。', tip: 'fly → flew（フルー）！飛行機や鳥が飛んだときに使うぞ！' },
-        { base: 'is / am', past: 'was', rule: 'irr', baseJa: '〜です', pastJa: '〜だった', en: 'It was fun!', jp: 'それはたのしかったよ！', tip: 'is と am の過去形はどちらも「was（ワズ）」になるぞ！' },
-        { base: 'are', past: 'were', rule: 'irr', baseJa: '〜です（ふたり以上）', pastJa: '〜だった（ふたり以上）', en: 'We were happy.', jp: 'わたしたちはうれしかったよ。', tip: 'are の過去形は「were（ワー）」！We や You とセットじゃ！' },
-        { base: 'speak', past: 'spoke', rule: 'irr', baseJa: 'はなす', pastJa: 'はなした', en: 'I spoke English.', jp: 'わたしは英語をはなしたよ。', tip: 'speak → spoke（スポーク）！英語を話したときに使えるぞ！' },
-        { base: 'think', past: 'thought', rule: 'irr', baseJa: 'おもう・かんがえる', pastJa: 'おもった・かんがえた', en: 'I thought so!', jp: 'わたしもそうおもったよ！', tip: 'think → thought（ソート）！つづりは長いが発音はスッキリじゃ！' },
-        { base: 'hear', past: 'heard', rule: 'irr', baseJa: 'きこえる・きく', pastJa: 'きこえた・きいた', en: 'I heard a sound.', jp: 'わたしは音がきこえたよ。', tip: 'hear に d をつけて「ハード（heard）」と読むぞ！' },
-        { base: 'feel', past: 'felt', rule: 'irr', baseJa: 'かんじる', pastJa: 'かんじた', en: 'I felt great!', jp: 'とてもいい気分だったよ！', tip: 'feel → felt（フェルト）！そのときの気持ちを伝えられるぞ！' },
-        { base: 'catch', past: 'caught', rule: 'irr', baseJa: 'つかまえる・うけとめる', pastJa: 'キャッチした', en: 'I caught the ball!', jp: 'わたしはボールをキャッチしたよ！', tip: 'catch → caught（コート）！バレーや遊びで大かつやくじゃ！' },
-        { base: 'throw', past: 'threw', rule: 'irr', baseJa: 'なげる', pastJa: 'なげた', en: 'I threw the ball.', jp: 'わたしはボールをなげたよ。', tip: 'throw の「o」が「e」にかわって threw（スルー）になるぞ！' },
-        { base: 'lose', past: 'lost', rule: 'irr', baseJa: 'まける・なくす', pastJa: 'まけた・なくした', en: 'We lost the game.', jp: 'わたしたちは試合にまけたよ。', tip: 'lose → lost（ロスト）！次は勝つぞ、というときに使うぞ！' },
-        { base: 'draw', past: 'drew', rule: 'irr', baseJa: 'えをかく', pastJa: 'えをかいた', en: 'I drew a panda.', jp: 'わたしはパンダの絵をかいたよ。', tip: 'draw の「a」が「e」にかわって drew（ドルー）じゃ！' },
-        { base: 'ride', past: 'rode', rule: 'irr', baseJa: 'のる', pastJa: 'のった', en: 'I rode a train.', jp: 'わたしは電車にのったよ。', tip: 'ride の「i」が「o」にかわって rode（ロード）になるぞ！' },
-        { base: 'bring', past: 'brought', rule: 'irr', baseJa: 'もってくる', pastJa: 'もってきた', en: 'I brought my blue bottle.', jp: 'わたしは青い水筒をもってきたよ。', tip: 'bring → brought（ブロート）！buy → bought とそっくりじゃ！' },
-        { base: 'teach', past: 'taught', rule: 'irr', baseJa: 'おしえる', pastJa: 'おしえた', en: 'Emma taught us English.', jp: 'エマ先生が英語をおしえてくれたよ。', tip: 'teach → taught（トート）！catch → caught と同じリズムじゃ！' },
-        { base: 'leave', past: 'left', rule: 'irr', baseJa: 'しゅっぱつする・でる', pastJa: 'しゅっぱつした・でた', en: 'We left home at eight.', jp: 'わたしたちは8時に家を出たよ。', tip: 'leave → left（レフト）！左の left と同じつづりじゃぞ！' },
-        { base: 'send', past: 'sent', rule: 'irr', baseJa: 'おくる', pastJa: 'おくった', en: 'I sent a card.', jp: 'わたしはカードをおくったよ。', tip: 'send のさいごの「d」が「t」にかわって sent になるぞ！' },
-        { base: 'put', past: 'put', rule: 'irr', baseJa: 'おく', pastJa: 'おいた', en: 'I put my hat here.', jp: 'わたしはここにぼうしをおいたよ。', tip: 'put は過去形でもそのまま「put」！かわらないラッキー単語じゃ！' }
+        // --- Day 61-72 (12 days: 🚀 これからワザ・未来形マスター) ---
+        { cat: 'future', base: 'play', past: 'will play', rule: 'will', baseJa: 'する（ふつう）', pastJa: 'これからするよ！', en: 'I will play volleyball.', jp: 'わたしはバレーボールをするよ！', tip: 'まえに「will（ウィル）」をつけるだけ！単語が変身しないから過去形よりカンタンじゃぞ！' },
+        { cat: 'future', base: 'go', past: 'will go', rule: 'will', baseJa: 'いく', pastJa: 'これからいくよ！', en: 'I will go to Spain.', jp: 'わたしはスペインへいくよ！', tip: 'go のまえに「will」をつけるだけで「これから行くよ！」になるぞ！' },
+        { cat: 'future', base: 'visit', past: 'will visit', rule: 'will', baseJa: 'たずねる・いく', pastJa: 'おとずれるよ！', en: 'We will visit Italy.', jp: 'わたしたちはイタリアに行くよ！', tip: '旅行のとき大かつやく！will ＋ visit で「これから行くよ！」じゃ！' },
+        { cat: 'future', base: 'try', past: 'will try', rule: 'will', baseJa: 'やってみる', pastJa: 'チャレンジするよ！', en: 'I will try my best!', jp: 'わたしは全力でチャレンジするよ！', tip: '「よし、やってみるぞ！」って決めたときは「I will try!」がカッコいいぞ！' },
+        { cat: 'future', base: 'will not', past: "won't", rule: 'will', baseJa: 'しないよ', pastJa: '〜しないよ（合体！）', en: "I won't give up!", jp: 'わたしはあきらめないよ！', tip: "will と not がギュッと合体して「won't（ウォント）」になるんじゃ！" },
+        { cat: 'future', base: 'you will', past: 'Will you ~?', rule: 'will', baseJa: 'きみは〜する', pastJa: '〜してくれる？／する？', en: 'Will you play with me?', jp: 'いっしょにあそんでくれる？', tip: '「will」を一番まえに出すだけで「〜してくれる？」の質問になるぞ！' },
+        { cat: 'future', base: 'I play', past: "I'm going to play", rule: 'going_to', baseJa: 'する', pastJa: 'する予定だよ！', en: "I'm going to play soccer.", jp: 'わたしはサッカーをする予定だよ！', tip: "まえから決まっている予定は「I'm going to 〜」を1セットの魔法フレーズでおぼえるぞ！" },
+        { cat: 'future', base: 'I go', past: "I'm going to go", rule: 'going_to', baseJa: 'いく', pastJa: 'いく予定だよ！', en: "I'm going to go to the zoo.", jp: 'わたしは動物園にいく予定だよ！', tip: "「I'm going to」のうしろに「go」をつけるだけで「行く予定だよ！」じゃ！" },
+        { cat: 'future', base: 'I eat', past: "I'm going to eat", rule: 'going_to', baseJa: 'たべる', pastJa: 'たべる予定だよ！', en: "I'm going to eat curry.", jp: 'わたしはカレーをたべる予定だよ！', tip: '「きょうはカレーを食べる予定！」みたいに楽しみな予定を言えるぞ！' },
+        { cat: 'future', base: 'We visit', past: "We're going to visit", rule: 'going_to', baseJa: 'わたしたちは行く', pastJa: '行く予定だよ！', en: "We're going to visit Greece.", jp: 'わたしたちはギリシャに行く予定だよ！', tip: "みんなでの予定は「We're going to 〜（ウィア ゴーイング トゥ）」じゃ！" },
+        { cat: 'future', base: 'You are', past: 'Are you going to ~?', rule: 'going_to', baseJa: 'きみは〜する予定', pastJa: '〜する予定なの？', en: 'Are you going to watch TV?', jp: 'テレビをみる予定なの？', tip: '「Are you going to 〜?」で、友だちの予定をきけるようになるぞ！' },
+        { cat: 'future', base: 'will / going to', past: 'tomorrow / next week', rule: 'going_to', baseJa: 'これからの合図', pastJa: 'あした・来週', en: 'I will play tomorrow!', jp: 'あした遊ぶよ！', tip: 'いま決めた「やるぞ！」は will、まえからの予定は going to！あした（tomorrow）と相性バッチリじゃ！' },
+
+        // --- Day 73-84 (12 days: ⚖️ くらべっこ＆👑 最強王ワザ) ---
+        { cat: 'comp', base: 'big', past: 'bigger than', rule: 'er', baseJa: '大きい', pastJa: '〜より大きい！', en: 'An elephant is bigger than a panda.', jp: 'ゾウはパンダより大きいよ！', tip: 'うしろに「er」をつけると「もっと〜」にパワーアップ！比べる相手のまえには「than（〜より）」じゃ！' },
+        { cat: 'comp', base: 'tall', past: 'taller than', rule: 'er', baseJa: 'せが高い', pastJa: '〜より高い！', en: 'A giraffe is taller than a lion.', jp: 'キリンはライオンよりせが高いよ！', tip: 'tall ＋ er ＝ taller！「〜より高い！」で背くらべができるぞ！' },
+        { cat: 'comp', base: 'fast', past: 'faster than', rule: 'er', baseJa: '速い', pastJa: '〜より速い！', en: 'A cheetah is faster than a tiger.', jp: 'チーターはトラより速いよ！', tip: 'fast ＋ er ＝ faster！最強王みたいなスピードくらべにピッタリじゃ！' },
+        { cat: 'comp', base: 'old', past: 'older than', rule: 'er', baseJa: '年上・古い', pastJa: '〜より年上・古い！', en: 'My brother is older than me.', jp: 'お兄ちゃんはぼくより年上だよ！', tip: 'old ＋ er ＝ older！お城の古さや年れいを比べるときに使えるぞ！' },
+        { cat: 'comp', base: 'happy', past: 'happier than', rule: 'er', baseJa: 'うれしい・楽しい', pastJa: '〜よりうれしい！', en: 'I am happier today!', jp: 'きょうの方がもっとうれしいよ！', tip: 'さいごが「y」のときは「i」に変えて「ier」→ happier になるぞ！' },
+        { cat: 'comp', base: 'famous', past: 'more famous than', rule: 'more', baseJa: 'ゆうめい', pastJa: '〜よりゆうめい！', en: 'Pizza is more famous than bread.', jp: 'ピザはパンよりゆうめいだよ！', tip: 'famous みたいに長い言葉は「er」をつけると噛みそうじゃろ？だからまえに「more（もっと）」をつけるだけじゃ！' },
+        { cat: 'comp', base: 'fast', past: 'the fastest', rule: 'est', baseJa: '速い', pastJa: '👑 いちばん速い！', en: 'A cheetah is the fastest!', jp: 'チーターがいちばん速いよ！', tip: 'ここから最強王ワザ！1番だけの王冠「the」と、うしろに「est」をつければ「いちばん〜」じゃ！' },
+        { cat: 'comp', base: 'big', past: 'the biggest', rule: 'est', baseJa: '大きい', pastJa: '👑 いちばん大きい！', en: 'An elephant is the biggest!', jp: 'ゾウがいちばん大きいよ！', tip: '王冠の「the」＋ biggest で「いちばん大きい！」になるぞ！' },
+        { cat: 'comp', base: 'tall', past: 'the tallest', rule: 'est', baseJa: '高い', pastJa: '👑 いちばん高い！', en: 'Mt. Fuji is the tallest in Japan.', jp: '富士山は日本でいちばん高いよ！', tip: 'the tallest（ザ トーレスト）！日本一・世界一を言えるワザじゃ！' },
+        { cat: 'comp', base: 'famous', past: 'the most famous', rule: 'most', baseJa: 'ゆうめい', pastJa: '👑 いちばんゆうめい！', en: 'It is the most famous tower.', jp: 'それはいちばんゆうめいな塔だよ。', tip: '長い言葉の1番は「the most（ザ モースト）」をまえにつけるだけじゃ！' },
+        { cat: 'comp', base: 'good', past: 'better / the best', rule: 'comp_irr', baseJa: 'よい・すごい', pastJa: 'もっとよい ／ 👑 さいこう！', en: 'Volleyball is the best!', jp: 'バレーボールがさいこうだよ！', tip: 'good は特別変身！もっと良いは「better」、1番は日本語でも使う「best（ベスト）」じゃ！' },
+        { cat: 'comp', base: 'A or B?', past: 'Which is faster?', rule: 'comp_q', baseJa: 'どっちが〜？', pastJa: 'どっちが速い？', en: 'Which is faster, a tiger or a bear?', jp: 'トラとクマ、どっちが速い？', tip: '「どっちが〜？」ときくときは「Which is 〜er?」でバッチリじゃ！' },
+
+        // --- Day 85-93 (9 days: 🏆 英検4級 総ふくしゅうミックス) ---
+        { cat: 'review', base: 'go → went', past: 'きのう行った！', rule: 'review', baseJa: '過去形のふくしゅう', pastJa: '大変身ワザ', en: 'I went to France.', jp: 'わたしはフランスへ行ったよ。', tip: 'きょうからは総ふくしゅう！まずは超よく出る go → went を声に出してみよう！' },
+        { cat: 'review', base: 'is → was', past: '〜だった！', rule: 'review', baseJa: '過去形のふくしゅう', pastJa: 'きのうの感想', en: 'The trip was amazing!', jp: 'その旅はすごかったよ！', tip: '旅の感想をいうときの最強フレーズ「It was 〜!」おぼえておったか？' },
+        { cat: 'review', base: 'will', past: 'これから〜するよ！', rule: 'review', baseJa: 'これからのふくしゅう', pastJa: 'まえにつけるだけ', en: 'I will win the match!', jp: '試合に勝つぞ！', tip: '「やるぞ！」と決めたときの魔法ワード will！シンプルで使いやすいぞ！' },
+        { cat: 'review', base: 'going to', past: '〜する予定だよ！', rule: 'review', baseJa: 'これからのふくしゅう', pastJa: '決まってる予定', en: "I'm going to visit Sweden.", jp: 'スウェーデンに行く予定だよ！', tip: "予定をいうときの「I'm going to 〜」、もうスラスラ言えるのう！" },
+        { cat: 'review', base: '-er than', past: '〜より大きい！', rule: 'review', baseJa: 'くらべっこふくしゅう', pastJa: 'パワーアップワザ', en: 'A lion is stronger than a dog.', jp: 'ライオンは犬より強いよ！', tip: 'うしろに「er」＋「than」のくらべっこワザ、バッチリじゃな！' },
+        { cat: 'review', base: 'the -est', past: '👑 いちばん〜！', rule: 'review', baseJa: '最強王ワザふくしゅう', pastJa: 'ナンバーワン', en: 'You are the fastest runner!', jp: 'きみがいちばん速いランナーだ！', tip: '王冠の「the」＋「est」でナンバーワン！カッコよく言えるのう！' },
+        { cat: 'review', base: 'good → best', past: 'better / the best', rule: 'review', baseJa: '特別変身ふくしゅう', pastJa: 'もっとよい・さいこう', en: 'My partner is the best!', jp: 'ぼくの相棒がさいこうだよ！', tip: 'good → better → the best！もう完璧に使いこなせておるな！' },
+        { cat: 'review', base: 'did / saw / ate', past: 'きのうの3大ワザ', rule: 'review', baseJa: '過去形のまとめ', pastJa: 'した・みた・たべた', en: 'I saw a cool castle!', jp: 'カッコいいお城をみたよ！', tip: 'did・saw・ate は英検4級でも超エース級の言葉じゃ！バッチリじゃぞ！' },
+        { cat: 'review', base: '過去・未来・比較', past: '英検4級マスター！', rule: 'review', baseJa: '3大ワザ完全制覇', pastJa: '世界へ羽ばたけ！', en: 'I tried hard and I will win!', jp: '全力でがんばった、そして勝つよ！', tip: '過去形も、これからの英語も、くらべっこワザもぜんぶ制覇じゃ！キミはもう立派な英語マスターじゃぞ！' }
       ];
 
       function getProfessorPastTenseLessonForDay(dayNum) {
@@ -21013,15 +21061,27 @@
         const prevItem = offset > 0 ? PROF_PAST_TENSE_LESSONS[(offset - 1) % PROF_PAST_TENSE_LESSONS.length] : null;
         const lessonNo = (offset % PROF_PAST_TENSE_LESSONS.length) + 1;
         const isReviewLoop = offset >= PROF_PAST_TENSE_LESSONS.length;
+        const cat = item.cat || 'past';
         const ruleBadgeMap = {
-          ed: `🔤 基本 +ed #${lessonNo}`,
-          d: `🔤 変化 +d #${lessonNo}`,
-          ied: `🔤 変化 y→ied #${lessonNo}`,
-          double: `🔤 変化 重ねてed #${lessonNo}`,
-          irr: `⚡ 不規則パターン #${lessonNo}`
+          ed: `⏰ 過去形 +ed #${lessonNo}`,
+          d: `⏰ 過去形 +d #${lessonNo}`,
+          ied: `⏰ 過去形 y→ied #${lessonNo}`,
+          double: `⏰ 過去形 かさねワザ #${lessonNo}`,
+          irr: `⚡ 過去形 大変身 #${lessonNo}`,
+          will: `🚀 これから will #${lessonNo}`,
+          going_to: `🚀 予定 going to #${lessonNo}`,
+          er: `⚖️ くらべっこ -er #${lessonNo}`,
+          more: `⚖️ くらべっこ more #${lessonNo}`,
+          est: `👑 最強王 the -est #${lessonNo}`,
+          most: `👑 最強王 the most #${lessonNo}`,
+          comp_irr: `👑 特別変身 best #${lessonNo}`,
+          comp_q: `⚖️ どっちが？ Which #${lessonNo}`,
+          review: `🏆 英検4級ふくしゅう #${lessonNo}`
         };
         return {
           kind: 'past_tense',
+          cat,
+          dayNum,
           lessonNo,
           isReviewLoop,
           prev: prevItem,
@@ -21033,7 +21093,7 @@
           en: item.en,
           jp: item.jp,
           tip: item.tip,
-          badgeText: isReviewLoop ? `🔁 ふくしゅう #${lessonNo}` : (ruleBadgeMap[item.rule] || `🎓 過去形 #${lessonNo}`)
+          badgeText: isReviewLoop ? `🔁 ふくしゅう #${lessonNo}` : (ruleBadgeMap[item.rule] || `🎓 ワンポイント #${lessonNo}`)
         };
       }
 
@@ -21416,8 +21476,121 @@
             }
           ];
           const nonMilestoneIdx = Array.from({ length: d }, (_, i) => i + 1).filter((x) => !milestoneDays.has(x)).length - 1;
+          const dailyTemplatesDay36Plus = [
+            {
+              title: `✈️ マイブーム：最強の紙ひこうき！`,
+              body: `おはよう、${childName}くん！きょうは${curC.jp}へ出発じゃな！
+博士の最近のマイブームは「世界一飛ぶ紙ひこうきの折り方」の研究なんじゃ！きのう公園で飛ばしたら、風に乗ってなんと25メートルも飛んだぞ！
+キミの英語の飛行機も、きょうもグングン遠くまで飛ぶぞ！`
+            },
+            {
+              title: `🫧 街の公園で巨大しゃぼん玉大会！`,
+              body: `やあ、${childName}くん！${curC.jp}の旅へ出発じゃな！
+きょう博士の街の公園で「巨大しゃぼん玉大会」があるんじゃよ！人より大きいしゃぼん玉を作る名人が来るらしくて、昼から見に行こうと思っておるんじゃ！
+さあ、まずは${curC.jp}で楽しい5分英語じゃ！`
+            },
+            {
+              title: `🍅 ベランダの「トマ吉」ニュース！`,
+              body: `おはよう、${childName}くん！きょうも元気そうじゃな！
+博士は最近ベランダでミニトマトを育てておってな、名前を「トマ吉」とつけたぞ！今朝ついに1つだけ真っ赤になって、なんだか応援されてる気分じゃ！
+${curC.jp}の旅、きょうも元気にいってらっしゃい！`
+            },
+            {
+              title: `🎯 商店街スタンプラリーに挑戦中！`,
+              body: `もしもし、${childName}くん！きょうは${curC.jp}じゃな！
+博士の街の駅前商店街で「スタンプラリー」が始まってな、わしも毎日スタンプを集めておるんじゃ！キミの世界スタンプと競争じゃな！
+きょうの英語もバッチリ決めて、スタンプをゲットしてこいよ！`
+            },
+            {
+              title: `🪀 けん玉「もしかめ」新記録！`,
+              body: `おおっ、${childName}くん！聞いてくれ！
+博士の最近のマイブームは「けん玉のもしかめ」なんじゃが、きのうついに新記録の18回が出たぞ！次は30回をめざしておるんじゃ！
+毎日ちょっとずつ続けると急にうまくなるよな！きょうの${curC.jp}も楽しんでこい！`
+            },
+            {
+              title: `📚 図書館の「世界のふしぎ図鑑展」`,
+              body: `おはよう、${childName}くん！${curC.jp}へ出発まえにひとことじゃ！
+街の図書館で「世界のふしぎ図鑑展」をやっておってな、きのう2時間も読みふけってしまったわい！世界中の動物や建物のヒミツってワクワクするよな！
+きょうの${curC.jp}でも面白い発見をしてこいよ！`
+            },
+            {
+              title: `🍙 珍しいおにぎりの具を研究中！`,
+              body: `やあ、${childName}くん！きょうは${curC.jp}の旅じゃな！
+博士は今「いちばんウマい変わり種おにぎり」を研究中なんじゃ！きのうはチーズとコーンを入れて焼いてみたら、これが意外と大ヒットじゃったぞ！
+キミはどんなおにぎりが好きかのう？きょうも元気にいってらっしゃい！`
+            },
+            {
+              title: `🎰 商店街の福引きで「たわし」4個！？`,
+              body: `もしもし、${childName}くん！聞いてくれよ……
+きのう商店街の福引きを4回ひいたら、なんと4回とも白玉の「たわし」が当たってしまったんじゃ！研究室の流し台がたわしだらけじゃわい！ガハハ！
+まあ笑い話じゃな！きょうの${curC.jp}も楽しくいこう！`
+            },
+            {
+              title: `🦕 折り紙でティラノサウルスに挑戦！`,
+              body: `おはよう、${childName}くん！きょうは${curC.jp}じゃな！
+最近むずかしい折り紙にハマっておってな、きのうはティラノサウルスを折ってみたんじゃ！……ちょっと首が長くなってブラキオサウルスっぽくなったが、まあカッコいいぞ！
+工夫してチャレンジするのが楽しいよな！英語も楽しんでこい！`
+            },
+            {
+              title: `🥐 パン屋さんの新メニュー情報！`,
+              body: `おおっ、${childName}くん！博士の街の坂の下のパン屋さんで、今週から「カレーメロンパン」というふしぎな新メニューが出たんじゃよ！
+甘いのか辛いのか気になって、きょうの昼ごはんに買ってみるつもりじゃ！
+キミは${curC.jp}へ出発じゃな！元気に行ってらっしゃい！`
+            },
+            {
+              title: `☁️ 雲のかたちコレクション！`,
+              body: `おはよう、${childName}くん！きょうの空はどんな感じじゃ？
+博士のマイブームは「おもしろい形の雲を写真にとること」なんじゃ！今朝はソフトクリームそっくりの雲を見つけて、なんだか得した気分じゃぞ！
+きょうも${curC.jp}の大空へ、ひとっ飛びじゃ！`
+            },
+            {
+              title: `🧩 ルービックキューブ1面だけ完成！`,
+              body: `やあ、${childName}くん！${d}日目の${curC.jp}へ出発じゃな！
+博士は最近ルービックキューブに挑戦しておるんじゃが、やっと青い1面だけそろえられるようになったぞ！6面ぜんぶそろうのは来年になりそうじゃわい！
+コツコツやれば必ず進むぞ！きょうの5分英語も楽しんでな！`
+            },
+            {
+              title: `📻 早朝ラジオ体操の常連になったぞ！`,
+              body: `おはよう、${childName}くん！きょうも早起きバッチリじゃな！
+博士も最近は公園の早朝ラジオ体操に通っておるんじゃ！近所のおじいちゃんたちと仲良くなって、きのうはみかんを2個もらったぞ！
+朝のいいリズムで、きょうの${curC.jp}もスッキリ楽しもう！`
+            },
+            {
+              title: `🎁 旅のおみやげ選びで迷った思い出`,
+              body: `もしもし、${childName}くん！きょう行く${curC.jp}、楽しみじゃな！
+博士は昔、外国の空港でおみやげのキーホルダーをどれにするか30分も迷って、あやうく飛行機に乗りおくれそうになったことがあるんじゃ！
+キミは${curC.jp}の「${curC.tag}」、しっかりチェックしてこいよ！`
+            },
+            {
+              title: `🐈 ミケが新しい友だちを連れてきた！`,
+              body: `おはよう、${childName}くん！研究室ニュースじゃ！
+毎朝あそびに来るネコのミケが、きょうは真っ黒な子ネコを1ぴき連れてきたんじゃよ！2ひき並んで日なたぼっこしておって、すごく平和な朝じゃ！
+さあ、${curC.jp}へ出発じゃ！${nextHint}`
+            },
+            {
+              title: `🎲 博士からのゆる2択クイズ！`,
+              body: `やあ、${childName}くん！出発まえにゆる2択じゃ！
+「空を飛べるクツ」と「どんな動物とも話せるイヤホン」、どっちがほしい？
+博士は動物と話せるイヤホンにして、ミケが毎日なにを考えてるのか聞いてみたいぞ！きょうの${curC.jp}も楽しんでこい！`
+            },
+            {
+              title: `🌍 世界のあいさつ練習中！`,
+              body: `おはよう、${childName}くん！きょうは${curC.jp}へ出発じゃな！
+博士も最近はいろんな国の「こんにちは」を声に出して練習しておるんじゃよ。言葉が1つわかるだけで、その国がぐっと近く感じるから不思議じゃな！
+きょうの英語も、元気な声で話してこいよ！`
+            },
+            {
+              title: `🚲 街のサイクリング大会のうわさ`,
+              body: `もしもし、${childName}くん！きょうの街ニュースじゃ！
+来週、川ぞいの道で「のんびりサイクリング大会」があるらしくてな、博士のキーコキーコ号で出ようか迷っておるんじゃ！まずは油をささねばのう！
+キミは${curC.jp}へひとっ飛びじゃ！いってらっしゃい！`
+            }
+          ];
           let tpl;
-          if (d >= 20) {
+          if (d >= 36) {
+            const d36Idx = Array.from({ length: d - 35 }, (_, i) => i + 36).filter((x) => !milestoneDays.has(x)).length - 1;
+            tpl = dailyTemplatesDay36Plus[d36Idx % dailyTemplatesDay36Plus.length];
+          } else if (d >= 20) {
             const afterIndiaIdx = Array.from({ length: d - 19 }, (_, i) => i + 20).filter((x) => !milestoneDays.has(x)).length - 1;
             tpl = dailyTemplatesAfterIndia[afterIndiaIdx % dailyTemplatesAfterIndia.length];
           } else {
@@ -21852,6 +22025,21 @@
         if (r === 'double' && p.length >= 4) {
           return `${p.slice(0, -3)}<span class="text-amber-300 underline decoration-2">${p.slice(-3)}</span>`;
         }
+        if (r === 'will') {
+          return p.replace(/(will|Will|won't)/g, '<span class="text-sky-300 underline decoration-2">$1</span>');
+        }
+        if (r === 'going_to') {
+          return p.replace(/(going to|tomorrow|next week)/g, '<span class="text-sky-300 underline decoration-2">$1</span>');
+        }
+        if (r === 'er') {
+          return p.replace(/(er|than)/g, '<span class="text-emerald-300 underline decoration-2">$1</span>');
+        }
+        if (r === 'more' || r === 'comp_q') {
+          return p.replace(/(more|than|Which)/g, '<span class="text-emerald-300 underline decoration-2">$1</span>');
+        }
+        if (r === 'est' || r === 'most' || r === 'comp_irr') {
+          return p.replace(/(the most|the|est|better|best)/g, '<span class="text-amber-300 underline decoration-2">$1</span>');
+        }
         return p;
       }
 
@@ -21887,9 +22075,38 @@
             text: 'おお、基本の「ed」を3日クリアじゃな！もう「ed」のイメージはバッチリじゃろ？きょうからは、さいごの文字がちょっと変身するワザをおしえるぞ！',
             emotion: 'surprised'
           });
-        } else if (!isLoop && lNo === 11) {
+        } else if (!isLoop && lNo === 10) {
           steps.push({
-            text: 'すごいぞ、ここまで10こクリアじゃ！「ed」も変身ワザもバッチリじゃな！きょうからは「ed」をつけないでガラッと大変身するレア過去形じゃぞ！',
+            text: 'すごいぞ、ここまで9こクリアじゃ！「ed」の仲間はもうバッチリじゃな！きょうからは「ed」をつけないでガラッと大変身するレア過去形じゃぞ！',
+            emotion: 'surprised'
+          });
+        } else if (!isLoop && pt.dayNum === 61) {
+          steps.push({
+            text: 'おおっ！過去形31こ完全クリアおめでとう！！きょうからは新章「これからのこと（あした・つぎに〜するよ！）」を言うワザじゃ！',
+            emotion: 'surprised'
+          });
+          steps.push({
+            text: 'しかも過去形よりカンタンじゃぞ！まえに魔法ワード「will」をつけるだけで単語が変身しないんじゃ！',
+            emotion: 'laugh'
+          });
+        } else if (!isLoop && pt.dayNum === 67) {
+          steps.push({
+            text: '「will」の6日間バッチリじゃな！きょうからはもう1つのこれからワザ、「まえから決まってる予定」を言う魔法フレーズ「going to」じゃぞ！',
+            emotion: 'surprised'
+          });
+        } else if (!isLoop && pt.dayNum === 73) {
+          steps.push({
+            text: 'すごいぞ！これからの英語もマスターじゃな！きょうからは新章「どっちが強い？くらべっこワザ」を伝授するぞ！',
+            emotion: 'surprised'
+          });
+        } else if (!isLoop && pt.dayNum === 79) {
+          steps.push({
+            text: 'くらべっこワザもバッチリじゃな！きょうからは「いちばん速い！いちばん大きい！」を言えるナンバーワン最強王ワザじゃぞ！',
+            emotion: 'surprised'
+          });
+        } else if (!isLoop && pt.dayNum === 85) {
+          steps.push({
+            text: 'ついに過去形・これからワザ・くらべっこワザの3大ワザを全部クリアじゃ！！ここからは総ふくしゅうで英検4級レベルを完璧に仕上げるぞ！',
             emotion: 'surprised'
           });
         } else if (prev) {
@@ -21910,9 +22127,12 @@
           });
         }
 
-        // Step 2: Word transformation ONLY (`play -> played`) + Professor's 1-line tip
+        // Step 2: Word transformation ONLY + Professor's kid-friendly 1-line tip
+        const step2Prefix = pt.cat === 'review'
+          ? `きょうのふくしゅうは「${pt.base}」じゃ！${pt.tip}`
+          : `「${pt.baseJa}」を「${pt.pastJa}」にするときはな……${pt.tip}`;
         steps.push({
-          text: `「${pt.baseJa}」を「${pt.pastJa}」にするときはな……${pt.tip}`,
+          text: step2Prefix,
           emotion: 'serious',
           pastStep: 'word',
           pastData: pt
@@ -21994,9 +22214,11 @@
           bodyEl.classList.add('subtitle-fade-in');
         }
         if ($('prof-call-line-counter')) {
+          const catIcon = pastData && pastData.cat === 'future' ? '🚀' : (pastData && pastData.cat === 'comp' ? '⚖️' : (pastData && pastData.cat === 'review' ? '🏆' : '⏰'));
+          const catWordLabel = pastData && pastData.cat === 'future' ? '🚀 これからワザ' : (pastData && pastData.cat === 'comp' ? '⚖️ くらべっこワザ' : (pastData && pastData.cat === 'review' ? '🏆 総ふくしゅう' : '⏰ きょうの単語'));
           $('prof-call-line-counter').textContent = pastStep === 'word'
-            ? '⏰ きょうの単語'
-            : (pastStep === 'example' ? '⏰ シンプル例文' : `${profCallLineIdx + 1} / ${profCallLines.length}`);
+            ? catWordLabel
+            : (pastStep === 'example' ? `${catIcon} シンプル例文` : `${profCallLineIdx + 1} / ${profCallLines.length}`);
         }
 
         // Toggle minimal 1-item inline card for word / example steps
@@ -59554,8 +59776,10 @@
         if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('detective', false);
         clearDetSuspenseTimer();
         clearDetHintTimer();
+        try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (_) {}
         detRevealedHints = {};
         detUi.showdownStage = '';
+        if ($('det-quit-confirm')) $('det-quit-confirm').classList.add('hidden');
         const m = $('modal-detective');
         if (m) m.classList.add('hidden');
         detLastViewKey = '';
@@ -59564,6 +59788,22 @@
           window.Farm25D.resume();
         }
       }
+
+      function quitDetectiveEvent() {
+        const fs = getFarmState();
+        const c1 = ensureDetectiveCase1(false);
+        const wasEverSolved = Boolean(fs.detective25d && Array.isArray(fs.detective25d.solvedCases) && fs.detective25d.solvedCases.includes('case1'));
+        c1.started = false;
+        c1.solved = wasEverSolved;
+        c1.clues = [false, false, false];
+        c1.interviews = [false, false, false];
+        c1.marks = [0, 0, 0];
+        saveState();
+        detTone('tick');
+        detUi = { tab: 'board', introStep: -1, freshClueIdx: -1, activeQuizSlot: -1, quizAnswered: false, quizFromIsland: false, orderPicked: [], quizMsg: '', quizErr: false, pickSuspect: -1, pickClue: -1, solveMsg: '', showdownStage: '', revealStep: -1 };
+        closeDetectiveModal();
+      }
+      window.quitDetectiveEvent = quitDetectiveEvent;
 
       function openDetectiveEventModal(mode) {
         if (typeof window.setFarmBgmMinigamePause === 'function') window.setFarmBgmMinigamePause('detective', true);
@@ -59658,6 +59898,12 @@
         const cast = [0, 1, 2].map((i) => detResolveSuspect(c1.suspects[i], i));
         const clueN = c1.clues.filter(Boolean).length;
         const intN = c1.interviews.filter(Boolean).length;
+        const quitBtn = $('btn-det-quit');
+        if (quitBtn) {
+          const canQuit = Boolean(c1 && c1.started && !c1.solved);
+          quitBtn.classList.toggle('hidden', !canQuit);
+          if (!canQuit && $('det-quit-confirm')) $('det-quit-confirm').classList.add('hidden');
+        }
         const allReady = (clueN === 3 && intN === 3);
         const inScene = detUi.introStep >= 0 || detUi.freshClueIdx >= 0 || detUi.activeQuizSlot >= 0 || Boolean(detUi.showdownStage) || detUi.revealStep >= 0;
         const viewKey = detUi.introStep >= 0 ? ('intro:' + detUi.introStep)
@@ -60421,6 +60667,19 @@
 
       (() => {
         if ($('btn-det-close')) $('btn-det-close').onclick = closeDetectiveModal;
+        if ($('btn-det-quit')) {
+          $('btn-det-quit').onclick = () => {
+            detTone('tick');
+            if ($('det-quit-confirm')) $('det-quit-confirm').classList.toggle('hidden');
+          };
+        }
+        if ($('btn-det-quit-no')) {
+          $('btn-det-quit-no').onclick = () => {
+            detTone('tick');
+            if ($('det-quit-confirm')) $('det-quit-confirm').classList.add('hidden');
+          };
+        }
+        if ($('btn-det-quit-yes')) $('btn-det-quit-yes').onclick = quitDetectiveEvent;
         if ($('det-tabs')) {
           $('det-tabs').onclick = (ev) => {
             const btn = ev.target.closest('.det-tab'); if (!btn) return;
