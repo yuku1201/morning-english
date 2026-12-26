@@ -6073,51 +6073,59 @@
     </div>
 
     <!-- Europe Continent 3-Mythical-Egg Selection Modal (Day 49+) -->
-    <div id="modal-eu-starter-select" class="hidden fixed inset-0 bg-gradient-to-b from-indigo-100 via-sky-50 to-amber-50 z-50 flex flex-col items-center justify-between px-4 py-5 text-center text-slate-800 overflow-hidden">
-      <div class="w-full max-w-md flex-1 min-h-0 flex flex-col items-center justify-between">
-        <div class="space-y-2 w-full">
-          <span class="inline-block px-3 py-0.5 rounded-full bg-indigo-100 border border-indigo-300 text-indigo-800 text-[11px] font-black tracking-wider">🏰 ヨーロッパ編・伝説の幻獣タマゴ ✨</span>
-          <h2 class="text-2xl font-black leading-snug text-slate-900">ヨーロッパのタマゴを<br>1つ えらぼう！</h2>
-          <div class="flex items-center gap-2.5 bg-white/90 border border-indigo-200 rounded-2xl px-3 py-2 text-left shadow-sm">
-            <img src="./assets/images/001_starter_pick_prof_img_bcebbfb869.jpg" alt="アース博士" class="w-11 h-11 rounded-full object-cover border-2 border-indigo-300 shrink-0 bg-white" />
-            <p class="text-[11px] sm:text-xs font-bold text-slate-700 leading-snug">
-              <span class="font-black text-indigo-700">アース博士：</span>ヨーロッパ神話に伝わる3つの伝説タマゴじゃ！アジアの相棒もそのまま残るから安心して1つえらぶのじゃ！
-            </p>
+    <div id="modal-eu-starter-select" class="hidden fixed inset-0 bg-gradient-to-b from-slate-950 via-indigo-950 to-slate-950 z-[60] flex flex-col items-center justify-between px-4 py-5 text-center text-white overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 opacity-25 bg-cover bg-center blur-sm scale-105" style="background-image:url('./assets/images/eu_mystery_eggs_alert.webp');"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/75 via-indigo-950/60 to-slate-950/90"></div>
+      <div class="relative z-10 w-full max-w-md flex-1 min-h-0 flex flex-col items-center justify-between gap-2.5">
+        <div class="space-y-1 w-full shrink-0">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-[11px] font-black tracking-widest">✨ 古代の石の祭壇・運命の選択 ✨</span>
+          <h2 class="text-[22px] font-black leading-tight text-white drop-shadow">直感で 1つ えらぼう！</h2>
+          <p class="text-[11px] font-bold text-sky-200/90">アジアの相棒もそのまま残るよ！気になるタマゴをタップ！</p>
+        </div>
+
+        <!-- Spotlight Preview Stage -->
+        <div id="eu-egg-spotlight-stage" class="relative w-full flex-1 min-h-[180px] flex flex-col items-center justify-center gap-2 rounded-3xl bg-white/5 border border-white/15 px-4 py-3 backdrop-blur-sm overflow-hidden">
+          <div id="eu-egg-spotlight-aura" class="pointer-events-none absolute w-48 h-48 rounded-full bg-amber-400/25 blur-3xl transition-all duration-300"></div>
+          <div id="eu-egg-spotlight-empty" class="relative z-10 flex flex-col items-center gap-2 py-4">
+            <div class="w-24 h-24 rounded-full bg-indigo-500/20 border-2 border-dashed border-amber-300/60 flex items-center justify-center text-4xl animate-pulse shadow-lg">🥚</div>
+            <p class="text-xs font-extrabold text-amber-200">👇 下の3つのタマゴから気配をたしかめよう！</p>
+          </div>
+          <div id="eu-egg-spotlight-active" class="hidden relative z-10 flex flex-col items-center gap-2 w-full">
+            <div id="eu-egg-spotlight-frame" class="w-36 h-36 sm:w-40 sm:h-40 rounded-3xl overflow-hidden border-[3px] border-amber-300 shadow-[0_0_32px_rgba(251,191,36,0.55)] bg-slate-900 float-bob">
+              <img id="eu-egg-spotlight-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="えらんだタマゴ" class="w-full h-full object-cover" />
+            </div>
+            <p id="eu-egg-spotlight-name" class="text-base font-black text-amber-200 tracking-wide drop-shadow"></p>
+            <p id="eu-starter-selected-hint" class="text-xs font-bold text-slate-100 leading-relaxed max-w-xs"></p>
           </div>
         </div>
 
-        <div class="w-full grid grid-cols-3 gap-2.5 my-3">
-          <button type="button" data-eu-starter="phoenix" class="eu-starter-egg-card rounded-2xl bg-white/95 border-2 border-rose-300 p-2 flex flex-col items-center gap-2 transition active:scale-95 shadow-md">
-            <div class="w-full aspect-square rounded-xl overflow-hidden bg-rose-50 border border-rose-200">
-              <img id="eu-egg-img-phoenix" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ほのおの羽タマゴ" class="w-full h-full object-cover" />
+        <!-- 3 Egg Cards (No type or stat spoilers!) -->
+        <div class="w-full grid grid-cols-3 gap-2.5 shrink-0">
+          <button type="button" data-eu-starter="phoenix" class="eu-starter-egg-card rounded-2xl bg-slate-900/80 border-2 border-rose-400/70 p-2 flex flex-col items-center gap-1.5 transition duration-200 active:scale-95 shadow-lg">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-950 border border-rose-400/40">
+              <img id="eu-egg-img-phoenix" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="ほのおの羽もよう" class="w-full h-full object-cover" />
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black whitespace-nowrap">🔥 炎タイプ</span>
-            <span class="text-[11px] font-black text-rose-700 whitespace-nowrap">⚡ すばやさ高</span>
+            <span class="text-[11px] font-black text-rose-200 whitespace-nowrap">🔥 羽根もよう</span>
           </button>
 
-          <button type="button" data-eu-starter="hydra" class="eu-starter-egg-card rounded-2xl bg-white/95 border-2 border-sky-300 p-2 flex flex-col items-center gap-2 transition active:scale-95 shadow-md">
-            <div class="w-full aspect-square rounded-xl overflow-hidden bg-sky-50 border border-sky-200">
-              <img id="eu-egg-img-hydra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="しんかいのウロコタマゴ" class="w-full h-full object-cover" />
+          <button type="button" data-eu-starter="hydra" class="eu-starter-egg-card rounded-2xl bg-slate-900/80 border-2 border-cyan-400/70 p-2 flex flex-col items-center gap-1.5 transition duration-200 active:scale-95 shadow-lg">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-950 border border-cyan-400/40">
+              <img id="eu-egg-img-hydra" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="しんかいのウロコもよう" class="w-full h-full object-cover" />
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-black whitespace-nowrap">💧 水タイプ</span>
-            <span class="text-[11px] font-black text-sky-700 whitespace-nowrap">💥 こうげき高</span>
+            <span class="text-[11px] font-black text-cyan-200 whitespace-nowrap">🌊 ウロコもよう</span>
           </button>
 
-          <button type="button" data-eu-starter="griffin" class="eu-starter-egg-card rounded-2xl bg-white/95 border-2 border-emerald-300 p-2 flex flex-col items-center gap-2 transition active:scale-95 shadow-md">
-            <div class="w-full aspect-square rounded-xl overflow-hidden bg-emerald-50 border border-emerald-200">
-              <img id="eu-egg-img-griffin" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="おうごんの翼タマゴ" class="w-full h-full object-cover" />
+          <button type="button" data-eu-starter="griffin" class="eu-starter-egg-card rounded-2xl bg-slate-900/80 border-2 border-amber-400/70 p-2 flex flex-col items-center gap-1.5 transition duration-200 active:scale-95 shadow-lg">
+            <div class="w-full aspect-square rounded-xl overflow-hidden bg-slate-950 border border-amber-400/40">
+              <img id="eu-egg-img-griffin" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="おうごんの翼もよう" class="w-full h-full object-cover" />
             </div>
-            <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-black whitespace-nowrap">🌪️ 風タイプ</span>
-            <span class="text-[11px] font-black text-emerald-700 whitespace-nowrap">🛡️ ぼうぎょ高</span>
+            <span class="text-[11px] font-black text-amber-200 whitespace-nowrap">✨ 翼もよう</span>
           </button>
         </div>
 
-        <div class="w-full space-y-2">
-          <p id="eu-starter-selected-hint" class="text-xs font-extrabold text-indigo-800 min-h-[18px]">気になる伝説タマゴをタップしてね！</p>
-          <button id="btn-confirm-eu-starter" type="button" disabled class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-500 via-sky-500 to-teal-500 text-white font-black text-lg shadow-xl disabled:opacity-40 active:scale-95 transition">
-            この伝説タマゴにする！ ✨
-          </button>
-        </div>
+        <button id="btn-confirm-eu-starter" type="button" disabled class="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white font-black text-lg shadow-[0_8px_28px_rgba(245,158,11,0.45)] disabled:opacity-35 disabled:shadow-none active:scale-95 transition shrink-0">
+          ✨ この伝説タマゴにきめた！！
+        </button>
       </div>
     </div>
 
@@ -9303,7 +9311,7 @@
           {
             id: 'eu_phoenix_1', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-01', continent: 'ヨーロッパ編', minStamps: 50, level: 1,
             name: 'ほのおの羽タマゴ', type: '炎・幻獣タマゴ', height: '0.35 m', weight: '2.1 kg',
-            stats: { hp: 20, atk: 14, def: 18, spd: 16, int: 14 },
+            stats: { hp: 16, atk: 20, def: 12, spd: 20, int: 16 },
             skill: '52日目（フランス）でパカッと誕生！',
             ability: 'ヨーロッパの旅をつづけると、伝説の不死鳥のタマゴが孵化するよ！',
             desc: '黄金と真紅の羽根模様がきらめく伝説のタマゴ。あたたかな炎のオーラに包まれているよ！',
@@ -9312,7 +9320,7 @@
           {
             id: 'eu_phoenix_2', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-02', continent: 'ヨーロッパ編', minStamps: 52, level: 2,
             name: 'ひのこフェニックス', type: '炎・ひな鳥', height: '0.5 m', weight: '3.2 kg',
-            stats: { hp: 40, atk: 44, def: 32, spd: 52, int: 42 },
+            stats: { hp: 40, atk: 52, def: 28, spd: 50, int: 44 },
             skill: '🔥 フレイム・フェザー',
             ability: 'タマゴから生まれた不死鳥のヒナ！きらめく炎の羽で元気に飛びまわるよ！',
             desc: 'ふわりと炎の羽根を広げる不死鳥の赤ちゃん！これからのヨーロッパ大冒険が楽しみだね！',
@@ -9321,7 +9329,7 @@
           {
             id: 'eu_phoenix_3', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-03', continent: 'ヨーロッパ編', minStamps: 64, level: 3,
             name: 'ブレイズ・フェニックス', type: '炎・紅蓮の鳥', height: '2.4 m', weight: '48 kg',
-            stats: { hp: 62, atk: 72, def: 54, spd: 82, int: 68 },
+            stats: { hp: 60, atk: 78, def: 44, spd: 76, int: 70 },
             skill: '🔥 紅蓮ダイブ',
             ability: '大きく成長した不死鳥！燃えさかる翼で空を駆けぬけるよ！',
             desc: '美しい炎の尾を引きながらヨーロッパの空を舞う若き不死鳥！バトルでも大活躍だ！',
@@ -9330,7 +9338,7 @@
           {
             id: 'eu_phoenix_4', starterId: 'phoenix', continentKey: 'europe', elemType: 'fire', dexNo: 'EP-04', continent: 'ヨーロッパ編', minStamps: 79, level: 4,
             name: '伝説の不死鳥・フェニックス', type: '炎・伝説の幻獣', height: '12 m', weight: '420 kg',
-            stats: { hp: 78, atk: 88, def: 66, spd: 92, int: 81 },
+            stats: { hp: 76, atk: 96, def: 56, spd: 92, int: 86 },
             skill: '🔥 太陽のフェニックス・フレア',
             ability: 'ヨーロッパ神話の伝説の不死鳥に最終進化！まばゆい太陽の炎で敵を圧倒するよ！',
             desc: '何度でもよみがえる永遠の命を持つ伝説の不死鳥！黄金の炎の翼でヨーロッパの空を照らす王者だ！',
@@ -9343,7 +9351,7 @@
           {
             id: 'eu_hydra_1', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-01', continent: 'ヨーロッパ編', minStamps: 50, level: 1,
             name: 'しんかいのウロコタマゴ', type: '水・幻獣タマゴ', height: '0.35 m', weight: '2.5 kg',
-            stats: { hp: 22, atk: 16, def: 20, spd: 12, int: 12 },
+            stats: { hp: 25, atk: 16, def: 20, spd: 10, int: 14 },
             skill: '52日目（フランス）でパカッと誕生！',
             ability: 'ヨーロッパの旅をつづけると、伝説の多頭水竜のタマゴが孵化するよ！',
             desc: '深い海色のウロコ模様がかがやく神秘的なタマゴ。水のパワーが秘められているよ！',
@@ -9352,7 +9360,7 @@
           {
             id: 'eu_hydra_2', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-02', continent: 'ヨーロッパ編', minStamps: 52, level: 2,
             name: 'ちびヒュドラ', type: '水・あかちゃん', height: '0.6 m', weight: '4.5 kg',
-            stats: { hp: 44, atk: 46, def: 38, spd: 36, int: 38 },
+            stats: { hp: 52, atk: 44, def: 44, spd: 28, int: 38 },
             skill: '💧 ツイン・スプラッシュ',
             ability: 'タマゴから生まれたヒュドラの赤ちゃん！元気な水しぶきでアタックするよ！',
             desc: '仲良しの頭をぴょこぴょこ動かすかわいい水竜の赤ちゃん！これからの大冒険が楽しみだね！',
@@ -9361,7 +9369,7 @@
           {
             id: 'eu_hydra_3', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-03', continent: 'ヨーロッパ編', minStamps: 64, level: 3,
             name: 'タイダル・ヒュドラ', type: '水・多頭水竜', height: '4.8 m', weight: '260 kg',
-            stats: { hp: 70, atk: 74, def: 62, spd: 56, int: 64 },
+            stats: { hp: 80, atk: 70, def: 70, spd: 44, int: 64 },
             skill: '💧 トライデント・ウェーブ',
             ability: '大きく成長した多頭水竜！息の合った連続水撃で相手を圧倒するよ！',
             desc: '荒波を操る力強い若きヒュドラ！海辺のバトルでは無類の強さを誇るよ！',
@@ -9370,7 +9378,7 @@
           {
             id: 'eu_hydra_4', starterId: 'hydra', continentKey: 'europe', elemType: 'water', dexNo: 'EH-04', continent: 'ヨーロッパ編', minStamps: 79, level: 4,
             name: '伝説の水竜・ヒュドラ', type: '水・伝説の幻獣', height: '18 m', weight: '1800 kg',
-            stats: { hp: 88, atk: 92, def: 78, spd: 68, int: 79 },
+            stats: { hp: 99, atk: 88, def: 88, spd: 55, int: 80 },
             skill: '🌊 グランド・ハイドロ・ストーム',
             ability: 'ギリシャ神話の伝説の多頭水竜に最終進化！圧倒的な大波で敵を吹き飛ばすよ！',
             desc: 'ギリシャ神話に伝わる伝説の多頭水竜！すべての頭から放つ大水流はどんな強敵も寄せつけない！',
@@ -9383,7 +9391,7 @@
           {
             id: 'eu_griffin_1', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-01', continent: 'ヨーロッパ編', minStamps: 50, level: 1,
             name: 'おうごんの翼タマゴ', type: '風・幻獣タマゴ', height: '0.35 m', weight: '2.2 kg',
-            stats: { hp: 20, atk: 14, def: 22, spd: 14, int: 12 },
+            stats: { hp: 18, atk: 16, def: 16, spd: 18, int: 14 },
             skill: '52日目（フランス）でパカッと誕生！',
             ability: 'ヨーロッパの旅をつづけると、伝説の有翼獅子のタマゴが孵化するよ！',
             desc: '黄金の翼の彫刻のような模様がかがやく気高いタマゴ。アルプスの風に守られているよ！',
@@ -9392,7 +9400,7 @@
           {
             id: 'eu_griffin_2', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-02', continent: 'ヨーロッパ編', minStamps: 52, level: 2,
             name: 'ひよこグリフォン', type: '風・あかちゃん', height: '0.55 m', weight: '4.0 kg',
-            stats: { hp: 42, atk: 40, def: 44, spd: 44, int: 40 },
+            stats: { hp: 42, atk: 44, def: 44, spd: 48, int: 32 },
             skill: '🍃 フェザー・ダッシュ',
             ability: 'タマゴから生まれたグリフォンの赤ちゃん！ふわふわの羽で元気にはねるよ！',
             desc: '大きな瞳ともふもふの翼がかわいいグリフォンの赤ちゃん！これからの大冒険が楽しみだね！',
@@ -9401,7 +9409,7 @@
           {
             id: 'eu_griffin_3', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-03', continent: 'ヨーロッパ編', minStamps: 64, level: 3,
             name: 'スカイ・グリフォン', type: '風・若き翼獣', height: '2.2 m', weight: '140 kg',
-            stats: { hp: 64, atk: 68, def: 66, spd: 76, int: 62 },
+            stats: { hp: 64, atk: 68, def: 68, spd: 74, int: 52 },
             skill: '🌪️ ウィンド・クロー',
             ability: '大きく成長したグリフォン！鋭いツメと風を切る翼で空を翔けるよ！',
             desc: '草原と岩山を自在に駆けぬける若きグリフォン！スピードと守りのバランスが抜群だ！',
@@ -9410,7 +9418,7 @@
           {
             id: 'eu_griffin_4', starterId: 'griffin', continentKey: 'europe', elemType: 'wind', dexNo: 'EG-04', continent: 'ヨーロッパ編', minStamps: 79, level: 4,
             name: '伝説の天空王・グリフォン', type: '風・伝説の幻獣', height: '4.5 m', weight: '580 kg',
-            stats: { hp: 82, atk: 84, def: 84, spd: 80, int: 75 },
+            stats: { hp: 80, atk: 84, def: 84, spd: 90, int: 64 },
             skill: '🌪️ ゴールデン・テンペスト',
             ability: '黄金の鎧をまとう伝説のグリフォンに最終進化！天空の嵐で勝利をつかむよ！',
             desc: 'ワシの頭と翼、ライオンの体を持つ伝説の幻獣！黄金のオーラをまとい、ヨーロッパの空を守る王者だ！',
@@ -9497,7 +9505,7 @@
         {
           id: 'eu_napoleon', continentKey: 'europe', elemType: 'earth', dexNo: 'EU-01', continent: 'フランス（52日目）', minStamps: 52,
           name: 'ナポレオン', type: '土・ヨーロッパの英雄', height: '1.68 m', weight: '65 kg',
-          stats: { hp: 66, atk: 74, def: 66, spd: 62, int: 96 },
+          stats: { hp: 74, atk: 82, def: 86, spd: 50, int: 76 },
           skill: '👑 皇帝の電撃戦',
           ability: '52日目のフランスに到着するとずかんに登録されるよ！',
           desc: '「余の辞書に不可能の文字はない」で有名なフランスの英雄！アルプス越えを成しとげた鋭い戦術と頭脳でヨーロッパを席巻したリーダーだ！',
@@ -9508,7 +9516,7 @@
         {
           id: 'eu_davinci', continentKey: 'europe', elemType: 'wind', dexNo: 'EU-02', continent: 'イタリア（63日目）', minStamps: 63,
           name: 'ダ・ヴィンチ', type: '風・万能の天才', height: '1.75 m', weight: '68 kg',
-          stats: { hp: 62, atk: 68, def: 64, spd: 72, int: 99 },
+          stats: { hp: 58, atk: 60, def: 64, spd: 85, int: 99 },
           skill: '🎨 ルネサンス大発明',
           ability: '63日目のイタリアに到着するとずかんに登録されるよ！',
           desc: '『モナ・リザ』を描いた大画家であり、飛行機やロボットの設計図まで考えた史上最高の万能の天才だ！',
@@ -9519,7 +9527,7 @@
         {
           id: 'eu_alexander', continentKey: 'europe', elemType: 'fire', dexNo: 'EU-03', continent: 'ギリシャ（73日目）', minStamps: 73,
           name: 'アレクサンドロス大王', type: '炎・無敗の若き王', height: '1.72 m', weight: '70 kg',
-          stats: { hp: 70, atk: 78, def: 64, spd: 68, int: 95 },
+          stats: { hp: 78, atk: 92, def: 64, spd: 83, int: 58 },
           skill: '⚔️ ファランクス突撃',
           ability: '73日目のギリシャに到着するとずかんに登録されるよ！',
           desc: '20歳で王となり、一度も戦いに負けることなく大帝国を築いた伝説の若き大王！',
@@ -9530,7 +9538,7 @@
         {
           id: 'eu_copernicus', continentKey: 'europe', elemType: 'water', dexNo: 'EU-04', continent: 'ポーランド（84日目）', minStamps: 84,
           name: 'コペルニクス', type: '水・宇宙の探求者', height: '1.70 m', weight: '62 kg',
-          stats: { hp: 60, atk: 66, def: 68, spd: 66, int: 98 },
+          stats: { hp: 72, atk: 54, def: 84, spd: 52, int: 96 },
           skill: '🔭 地動説のひらめき',
           ability: '84日目のポーランドに到着するとずかんに登録されるよ！',
           desc: '「地球が太陽のまわりを回っている！」という地動説をとなえ、世界の常識をくつがえしたポーランドの天文学者だ！',
@@ -9541,7 +9549,7 @@
         {
           id: 'eu_nobel', continentKey: 'europe', elemType: 'fire', dexNo: 'EU-05', continent: 'スウェーデン（90日目）', minStamps: 90,
           name: 'ノーベル', type: '炎・世界平和の発明家', height: '1.71 m', weight: '64 kg',
-          stats: { hp: 62, atk: 72, def: 64, spd: 64, int: 97 },
+          stats: { hp: 54, atk: 94, def: 48, spd: 76, int: 90 },
           skill: '🏆 ノーベル・スパーク',
           ability: '90日目のスウェーデンに到着するとずかんに登録されるよ！',
           desc: '世界最高峰の賞「ノーベル賞」をつくったスウェーデンの大発明家！科学の力で人類の未来を切りひらいたぞ！',
@@ -10921,37 +10929,6 @@
               {
                 id: 'ev_uk_1', role: 'answer', tag: '🚌 1/5', specialBg: true,
                 eventGuest: 'ライバル・レオ', eventImg: LEO_POSES.smirk,
-                eventIntroScenes: [
-                  {
-                    tag: '🇬🇧 50日目・イギリス到着！！',
-                    mode: 'guest',
-                    wideImg: true,
-                    guestImg: EU_MYSTERY_EGGS_IMG,
-                    badge: '✨ 古代の石の祭壇で3つのタマゴが光ってる！！',
-                    en: `Welcome to the UK, ${childName}! Look at those three glowing eggs!`,
-                    jp: `エマ先生「ついに50日目・イギリスに到着したよ！見て、博士が言っていた3つの『なぞの伝説タマゴ』が本当に光ってる！！」\nアース博士「おおっ、間に合ったか！さあ${childName}くん、キミの直感で1つだけ運命のタマゴをえらぶのじゃ！！」`,
-                    btnText: '🥚 運命のタマゴをえらぶ！！',
-                    triggerEuStarterSelect: true
-                  },
-                  {
-                    tag: '🚌 ビッグベン前・ライバル乱入！',
-                    mode: 'guest',
-                    guestImg: LEO_POSES.smirk,
-                    badge: '🔥 赤い二階建てバスから飛び降りたのは…！',
-                    en: `Hey, ${childName}! I got a glowing egg too!`,
-                    jp: `レオ「おそいぜ、${childName}！おれもさっき光るタマゴを1つゲットしたんだ！\nヨーロッパでどっちのタマゴが先に強くなるか、ここから勝負だぜ！」`,
-                    btnText: '受けて立つ！ 🔥'
-                  },
-                  {
-                    tag: '🇬🇧 ロンドン名所ツアー＆英語対決！',
-                    mode: 'emma',
-                    emmaImg: TEACHER_POSES.happy,
-                    badge: '🕰️ さっそく英語で掛け合いスタート！',
-                    en: 'Let us tour London and have an English showdown!',
-                    jp: `エマ先生「新しいタマゴといっしょに、ビッグベンやバッキンガム宮殿をめぐりながらレオと英語で勝負しよう！」`,
-                    btnText: 'スタート！ ▶'
-                  }
-                ],
                 q: 'Welcome to London! Are you ready for Europe?',
                 jp: 'ロンドンへようこそ！ヨーロッパの旅、準備はいいか？',
                 starter: 'Yes, I am ____! Let us ____!',
@@ -16823,6 +16800,11 @@
             clearTimeout(flightTimerId);
             flightTimerId = null;
           }
+          if (destCountry && destCountry.step === 50 && typeof openUkArrivalStory === 'function') {
+            openUkArrivalStory(Boolean(session.isPreviewEvent), () => loadCurrentTurn());
+            modal.classList.add('hidden');
+            return;
+          }
           modal.classList.add('hidden');
           const firstEvIdx = session.turns.findIndex((t) => t && t.eventIntroScenes);
           if (session.isPreviewEvent && !session.isFullTomorrowPreview && firstEvIdx >= 0) {
@@ -20213,10 +20195,28 @@
       // Europe Continent Mythical Beast Egg Selection Logic (Day 49+)
       let pendingEuStarterPick = null;
       let pendingEuStarterAfterCb = null;
-      const EU_STARTER_HINTS = {
-        phoenix: '🔥 炎タイプ：黄金と真紅の羽根模様！すばやさが高い伝説の幻獣だよ！',
-        hydra:   '💧 水タイプ：深い海色のウロコ模様！こうげき力が高い伝説の幻獣だよ！',
-        griffin: '🌪️ 風タイプ：黄金の翼の彫刻模様！ぼうぎょとバランスが高い伝説の幻獣だよ！'
+      const EU_STARTER_MYSTERY = {
+        phoenix: {
+          title: '🔥 ほのおの羽もようのタマゴ',
+          vibe: '「さわるとポカポカ熱い！まぶしい羽根の光がうかびあがる不思議なタマゴ…」',
+          auraCls: 'bg-rose-500/45',
+          frameCls: 'border-rose-400 shadow-[0_0_36px_rgba(244,63,94,0.65)]',
+          ringCls: 'ring-rose-400'
+        },
+        hydra: {
+          title: '🌊 しんかいのウロコもようのタマゴ',
+          vibe: '「ひんやり冷たくてズッシリ重い！深い海の波の音がきこえる不思議なタマゴ…」',
+          auraCls: 'bg-cyan-400/45',
+          frameCls: 'border-cyan-300 shadow-[0_0_36px_rgba(34,211,238,0.65)]',
+          ringCls: 'ring-cyan-300'
+        },
+        griffin: {
+          title: '✨ おうごんの翼もようのタマゴ',
+          vibe: '「キラキラまぶしく光ってる！すずしい風がくるくる回る不思議なタマゴ…」',
+          auraCls: 'bg-amber-400/45',
+          frameCls: 'border-amber-300 shadow-[0_0_36px_rgba(251,191,36,0.70)]',
+          ringCls: 'ring-amber-300'
+        }
       };
 
       let pendingEuStarterPreview = false;
@@ -20229,25 +20229,40 @@
         pendingEuStarterAfterCb = typeof onDone === 'function' ? onDone : null;
         const btnConfirm = $('btn-confirm-eu-starter');
         if (btnConfirm) btnConfirm.disabled = true;
-        if ($('eu-starter-selected-hint')) $('eu-starter-selected-hint').textContent = '気になる伝説タマゴをタップしてね！';
+        if ($('eu-egg-spotlight-empty')) $('eu-egg-spotlight-empty').classList.remove('hidden');
+        if ($('eu-egg-spotlight-active')) $('eu-egg-spotlight-active').classList.add('hidden');
+        if ($('eu-egg-spotlight-aura')) $('eu-egg-spotlight-aura').className = 'pointer-events-none absolute w-48 h-48 rounded-full bg-amber-400/25 blur-3xl transition-all duration-300';
         document.querySelectorAll('.eu-starter-egg-card').forEach((c) => {
-          c.classList.remove('ring-4', 'ring-indigo-400', 'scale-[1.04]', 'bg-indigo-50');
+          c.classList.remove('ring-4', 'ring-rose-400', 'ring-cyan-300', 'ring-amber-300', '-translate-y-1.5', 'scale-[1.05]', 'bg-white/20');
         });
         if ($('modal-eu-starter-select')) $('modal-eu-starter-select').classList.remove('hidden');
       }
 
       document.querySelectorAll('.eu-starter-egg-card').forEach((card) => {
         card.addEventListener('click', () => {
-          playSfx('tap');
           pendingEuStarterPick = card.getAttribute('data-eu-starter');
+          const info = EU_STARTER_MYSTERY[pendingEuStarterPick];
+          if (!info) return;
+          if (typeof playEmergencyCallSfx === 'function') playEmergencyCallSfx('mystery');
+          else playSfx('tap');
           document.querySelectorAll('.eu-starter-egg-card').forEach((c) => {
-            const active = c === card;
-            c.classList.toggle('ring-4', active);
-            c.classList.toggle('ring-indigo-400', active);
-            c.classList.toggle('scale-[1.04]', active);
-            c.classList.toggle('bg-indigo-50', active);
+            c.classList.remove('ring-4', 'ring-rose-400', 'ring-cyan-300', 'ring-amber-300', '-translate-y-1.5', 'scale-[1.05]', 'bg-white/20');
+            if (c === card) {
+              c.classList.add('ring-4', info.ringCls, '-translate-y-1.5', 'scale-[1.05]', 'bg-white/20');
+            }
           });
-          if ($('eu-starter-selected-hint')) $('eu-starter-selected-hint').textContent = EU_STARTER_HINTS[pendingEuStarterPick] || '';
+          if ($('eu-egg-spotlight-empty')) $('eu-egg-spotlight-empty').classList.add('hidden');
+          if ($('eu-egg-spotlight-active')) {
+            $('eu-egg-spotlight-active').classList.remove('hidden');
+            $('eu-egg-spotlight-active').classList.remove('pop-in');
+            void $('eu-egg-spotlight-active').offsetWidth;
+            $('eu-egg-spotlight-active').classList.add('pop-in');
+          }
+          if ($('eu-egg-spotlight-img')) $('eu-egg-spotlight-img').src = EUROPE_STARTER_LINES[pendingEuStarterPick][0].img;
+          if ($('eu-egg-spotlight-name')) $('eu-egg-spotlight-name').textContent = info.title;
+          if ($('eu-starter-selected-hint')) $('eu-starter-selected-hint').textContent = info.vibe;
+          if ($('eu-egg-spotlight-aura')) $('eu-egg-spotlight-aura').className = `pointer-events-none absolute w-56 h-56 rounded-full ${info.auraCls} blur-3xl transition-all duration-300`;
+          if ($('eu-egg-spotlight-frame')) $('eu-egg-spotlight-frame').className = `w-36 h-36 sm:w-40 sm:h-40 rounded-3xl overflow-hidden border-[3px] ${info.frameCls} bg-slate-900 float-bob`;
           if ($('btn-confirm-eu-starter')) $('btn-confirm-eu-starter').disabled = false;
         });
       });
@@ -29732,8 +29747,67 @@
         ];
       }
 
+      let ukArrivalDoneCb = null;
+      function getUkArrivalScenes() {
+        const name = appState.childName || 'Keigo';
+        return [
+          {
+            stepPrefix: '🇬🇧 50日目・イギリス到着',
+            fxBanner: '✨ ANCIENT ALTAR // 3つの伝説タマゴ発見！！',
+            fxBannerCls: 'bg-indigo-600 text-amber-200 border border-indigo-300',
+            bgCls: 'bg-gradient-to-b from-slate-950 via-indigo-950 to-sky-950 text-white',
+            glowCls: 'bg-amber-400/35',
+            frameAnim: '',
+            sfx: 'mystery',
+            flash: true,
+            speaker: '👩‍🏫 エマ先生＆アース博士',
+            speakerCls: 'inline-block whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
+            title: '🥚 3つのタマゴが本当に光ってる！！',
+            body: `「ついに50日目・イギリスに到着したよ！見て、古代の石の祭壇で3つの『なぞの伝説タマゴ』が本当に光ってる！！」\nアース博士「おおっ、間に合ったか！さあ${name}くん、キミの直感で1つだけ運命のタマゴをえらぶのじゃ！！」`,
+            img: EU_MYSTERY_EGGS_IMG,
+            wideImg: true,
+            ringCls: 'ring-amber-400',
+            badge: '✨',
+            btnText: '🥚 運命のタマゴをえらぶ！！',
+            btnCls: 'bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500',
+            triggerEuStarterSelect: true
+          },
+          {
+            stepPrefix: '🔥 ロンドン・ライバル登場',
+            fxBanner: '🔥 RIVAL APPEARED // ライバル・レオ乱入！！',
+            fxBannerCls: 'bg-gradient-to-r from-rose-600 to-amber-500 text-white border border-amber-200',
+            bgCls: 'bg-gradient-to-b from-rose-950 via-orange-950 to-slate-950 text-white',
+            glowCls: 'bg-orange-500/45',
+            frameAnim: 'eu-anim-hijack',
+            sfx: 'hijack',
+            flash: true,
+            speaker: '🔥 ライバル・レオ',
+            speakerCls: 'inline-block whitespace-nowrap shrink-0 px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black',
+            title: '🔥 おそいぜ！おれもゲットしたぞ！',
+            body: `「おそいぜ、${name}！おれもさっき光るタマゴを1つゲットしたんだ！ヨーロッパでどっちのタマゴが先に強くなるか、まずはここロンドンで英語勝負だぜ！！」`,
+            img: LEO_POSES.smirk,
+            wideImg: false,
+            ringCls: 'ring-rose-500',
+            badge: '🔥',
+            finalBtn: '🔥 受けて立つ！ロンドン英語勝負へ！！',
+            btnCls: 'bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500'
+          }
+        ];
+      }
+
+      function openUkArrivalStory(isPreview = false, onDone = null) {
+        euStoryMode = 'uk_arrival';
+        euStoryIsPreview = Boolean(isPreview);
+        ukArrivalDoneCb = typeof onDone === 'function' ? onDone : null;
+        euStoryIdx = 0;
+        if ($('modal-europe-unlock')) $('modal-europe-unlock').classList.remove('hidden');
+        renderEuropeUnlockScene();
+      }
+
       function getActiveEuStoryScenes() {
-        return euStoryMode === 'asia_clear' ? getAsiaClearScenes() : getEuropeUnlockScenes();
+        if (euStoryMode === 'asia_clear') return getAsiaClearScenes();
+        if (euStoryMode === 'uk_arrival') return getUkArrivalScenes();
+        return getEuropeUnlockScenes();
       }
 
       function renderEuropeUnlockScene() {
@@ -29838,6 +29912,22 @@
       if ($('btn-eu-story-next')) {
         $('btn-eu-story-next').addEventListener('click', () => {
           const scenes = getActiveEuStoryScenes();
+          const curSc = scenes[euStoryIdx];
+          if (curSc && curSc.triggerEuStarterSelect) {
+            playSfx('tap');
+            const goNextScene = () => {
+              if (euStoryIdx < scenes.length - 1) {
+                euStoryIdx++;
+                renderEuropeUnlockScene();
+              }
+            };
+            if (!euStoryIsPreview && appState.euStarterId) {
+              goNextScene();
+            } else {
+              openEuStarterSelectModal(() => goNextScene(), { isPreview: euStoryIsPreview });
+            }
+            return;
+          }
           if (euStoryIdx < scenes.length - 1) {
             playSfx('tap');
             euStoryIdx++;
@@ -29845,6 +29935,12 @@
           } else {
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
             $('modal-europe-unlock').classList.add('hidden');
+            if (euStoryMode === 'uk_arrival') {
+              const cb = ukArrivalDoneCb;
+              ukArrivalDoneCb = null;
+              if (typeof cb === 'function') cb();
+              return;
+            }
             if (euStoryMode === 'asia_clear') {
               renderHome();
               switchView('view-home');
