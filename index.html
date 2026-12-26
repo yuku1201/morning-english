@@ -9569,6 +9569,41 @@
         }
       ];
 
+      // v330: Bulletproof auto-resolver for hero_*.jpg images (handles ASCII/full-width/NBSP/narrow-NBSP double extensions & clean fallbacks)
+      (function installHeroImageFallback() {
+        const HERO_KEYS = ['alexander', 'copernicus', 'davinci', 'napoleon', 'nobel'];
+        window.addEventListener('error', (ev) => {
+          const el = ev && ev.target;
+          if (!el || el.tagName !== 'IMG') return;
+          const rawSrc = el.getAttribute('src') || '';
+          if (!rawSrc.includes('hero_')) return;
+          const m = rawSrc.match(/assets\/images\/(hero_(alexander|copernicus|davinci|napoleon|nobel)(?:_win|_lose)?)/i);
+          if (!m) return;
+          const stem = m[1];
+          const heroKey = m[2].toLowerCase();
+          if (!HERO_KEYS.includes(heroKey)) return;
+          const candidates = [
+            `./assets/images/${stem}.jpg%20.jpg`,
+            `./assets/images/${stem}.jpg%E3%80%80.jpg`,
+            `./assets/images/${stem}.jpg%C2%A0.jpg`,
+            `./assets/images/${stem}.jpg%E2%80%AF.jpg`,
+            `./assets/images/${stem}.jpg%20%20.jpg`,
+            `./assets/images/${stem}.jpg`,
+            `./assets/images/${stem}.jpg.jpg`,
+            `./assets/images/hero_${heroKey}.jpg`,
+            `./assets/images/hero_${heroKey}_win.jpg`,
+            `./assets/images/b3d_${heroKey}.webp`
+          ];
+          const tried = (el.dataset.heroTried || '').split('|').filter(Boolean);
+          if (!tried.includes(rawSrc)) tried.push(rawSrc);
+          const next = candidates.find((c) => !tried.includes(c));
+          if (!next) return;
+          tried.push(next);
+          el.dataset.heroTried = tried.join('|');
+          el.src = next;
+        }, true);
+      })();
+
       // Lv.5 Special Bonus Theme ("Dragon World Adventure")
       const BONUS_DRAGON_THEME = {
         id: 'bonus_dragon',
