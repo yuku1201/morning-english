@@ -10828,6 +10828,7 @@
                   {
                     tag: '🔥 砂嵐の中からライバル登場！',
                     mode: 'guest',
+                    wideImg: true,
                     guestImg: leoKeyImg,
                     badge: '⚡ アジア最終決戦・ライバル・レオ',
                     en: `I waited for you, ${childName}! Do you remember the animals you did not pick?`,
@@ -10864,24 +10865,32 @@
                 replyJp: '昼間は50℃近くになることもあるんだって！だから夜は家族みんなで遊びに出かけるよ！'
               },
               {
-                id: 'ev_sa_2', role: 'answer', tag: '🔥 3/5', specialBg: true, customBg: leoKeyImg,
+                id: 'ev_sa_2', role: 'answer', tag: 'want to 2穴', hybridStepUp: true, specialBg: true, customBg: leoKeyImg,
                 eventGuest: 'ライバル・レオ', eventImg: leoFiredImg,
-                q: 'My team is super strong! How do you feel?',
-                jp: 'レオ「おれのチームは最強だぜ！今の気持ちはどうだ？」',
-                starter: 'I feel ____!',
-                helpers: ['excited', 'strong', 'brave', 'ready'],
-                model: 'I feel excited!',
+                q: 'What do you want to do?',
+                jp: 'レオ「おれのチームは最強だぜ！お前はどう戦う？」',
+                starter: 'I want to ____ with ____!',
+                helpers: ['win', 'battle', 'try hard', 'my team', 'my dragon', 'my friends'],
+                helperGroups: [
+                  { label: '① どうする？', items: ['win', 'battle', 'try hard'] },
+                  { label: '② だれと？', items: ['my team', 'my dragon', 'my friends'] }
+                ],
+                model: 'I want to win with my team!',
                 replyEn: 'Haha, nice! Let us have a great battle!',
                 replyJp: 'レオ「へっ、いい目をしてるな！最高の3対3勝負にしようぜ！」'
               },
               {
-                id: 'ev_sa_3', role: 'answer', tag: '🤝 4/5', specialBg: true, customBg: saudiBg,
+                id: 'ev_sa_3', role: 'answer', tag: 'How 2穴', hybridStepUp: true, specialBg: true, customBg: saudiBg,
                 eventGuest: 'アース博士', eventImg: profImg,
-                q: 'Who do you want to win with today?',
-                jp: 'アース博士「今日は誰といっしょに勝ちたいかな？」',
-                starter: 'I want to win with ____!',
-                helpers: ['my team', 'my friends', 'my dragon'],
-                model: 'I want to win with my team!',
+                q: 'How is your team today?',
+                jp: 'アース博士「今日のチームの調子はどうかな？」',
+                starter: 'My ____ is very ____!',
+                helpers: ['team', 'dragon', 'partner', 'strong', 'fast', 'brave', 'ready'],
+                helperGroups: [
+                  { label: '① だれが？', items: ['team', 'dragon', 'partner'] },
+                  { label: '② どんな？', items: ['strong', 'fast', 'brave', 'ready'] }
+                ],
+                model: 'My team is very strong!',
                 replyEn: 'Your team bond is the strongest!',
                 replyJp: 'アース博士「きみと仲間たちのキズナなら、きっとレオにも勝てるぞ！」'
               },
@@ -17132,7 +17141,9 @@
           imgEmma.classList.add('hidden');
           plusEl.classList.add('hidden');
           imgGuest.src = sc.guestImg || TEACHER_POSES.wave;
-          imgGuest.className = 'w-32 h-32 rounded-full object-cover border-4 border-amber-400 shadow-lg ring-4 ring-amber-200/70';
+          imgGuest.className = sc.wideImg
+            ? 'w-full max-w-[300px] h-48 sm:h-52 rounded-2xl object-cover border-4 border-amber-400 shadow-lg ring-4 ring-amber-200/70'
+            : 'w-32 h-32 rounded-full object-cover border-4 border-amber-400 shadow-lg ring-4 ring-amber-200/70';
           imgGuest.classList.remove('hidden');
         }
 
@@ -17562,7 +17573,7 @@
             appState.asiaRestDayDate = today;
             saveState();
           }
-          renderHomeView();
+          renderHome();
           switchView('view-home');
           openEuropeUnlockStory(Boolean(session.isPreviewEvent));
           return;
@@ -22870,6 +22881,7 @@
               {
                 tag: '🏝️ アジア制覇・のんびり休養日',
                 mode: 'guest',
+                wideImg: true,
                 guestImg: ASIA_CLEAR_IMG,
                 badge: '☕ きょうはどこにも行かない日！',
                 en: `Good morning, ${childName}! Let us relax on the island today!`,
@@ -22887,7 +22899,7 @@
           },
           {
             id: 'asia_rest_1', role: 'answer', tag: '🎉 2/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
-            q: 'How do you feel after 48 countries?',
+            q: 'How do you feel today?',
             jp: '48カ国ぜんぶ制覇した今の気持ちは？',
             starter: 'I feel ____!',
             helpers: ['happy', 'great', 'proud', 'good'],
@@ -22896,22 +22908,30 @@
             replyJp: '本当にすごいよ！みんなでお祝いしよう！'
           },
           {
-            id: 'asia_rest_2', role: 'answer', tag: '🎂 3/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
-            q: 'What do you want to eat at the party?',
-            jp: 'お祝いパーティーで何を食べたい？',
-            starter: 'I want to eat ____!',
-            helpers: ['cake', 'curry', 'fruit', 'pizza'],
-            model: 'I want to eat cake!',
+            id: 'asia_rest_2', role: 'answer', tag: 'want to 2穴', hybridStepUp: true, specialBg: true, customBg: ASIA_CLEAR_IMG,
+            q: 'What do you want to eat?',
+            jp: 'お祝いパーティーでだれと何を食べたい？',
+            starter: 'I want to eat ____ with ____!',
+            helpers: ['cake', 'curry', 'fruit', 'pizza', 'my dragon', 'my friends', 'everyone'],
+            helperGroups: [
+              { label: '① なにをたべる？', items: ['cake', 'curry', 'fruit', 'pizza'] },
+              { label: '② だれと？', items: ['my dragon', 'my friends', 'everyone'] }
+            ],
+            model: 'I want to eat cake with my dragon!',
             replyEn: 'Yummy! Let us eat together!',
             replyJp: 'おいしそう！ドラゴンや動物たちと一緒に食べよう！'
           },
           {
-            id: 'asia_rest_3', role: 'answer', tag: '☕ 4/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
-            q: 'What do you want to do today?',
-            jp: 'きょうの休養日は何してのんびりする？',
-            starter: 'I want to ____!',
-            helpers: ['relax', 'play', 'sleep', 'read'],
-            model: 'I want to relax!',
+            id: 'asia_rest_3', role: 'answer', tag: 'want to 2穴', hybridStepUp: true, specialBg: true, customBg: ASIA_CLEAR_IMG,
+            q: 'What do you want to do?',
+            jp: 'きょうの休養日はどこで何してのんびりする？',
+            starter: 'I want to ____ at ____!',
+            helpers: ['relax', 'play', 'sleep', 'read', 'the island', 'home', 'the beach'],
+            helperGroups: [
+              { label: '① なにをする？', items: ['relax', 'play', 'sleep', 'read'] },
+              { label: '② どこで？', items: ['the island', 'home', 'the beach'] }
+            ],
+            model: 'I want to relax at the island!',
             replyEn: 'Nice! Take a good rest today!',
             replyJp: 'いいね！ゆっくり体を休めようね！'
           },
@@ -29739,7 +29759,7 @@
           $('eu-story-img').src = sc.img;
           const rCls = sc.ringCls || (sc.wideImg ? 'ring-amber-400' : 'ring-indigo-300');
           $('eu-story-img').className = sc.wideImg
-            ? `w-72 h-52 sm:w-80 sm:h-60 rounded-3xl object-cover border-4 border-white ring-4 ${rCls} bg-white shadow-2xl`
+            ? `w-full max-w-[340px] h-56 sm:h-64 rounded-2xl object-cover border-4 border-white ring-4 ${rCls} bg-white shadow-2xl`
             : `w-40 h-40 rounded-full object-cover border-4 border-white ring-4 ${rCls} bg-white shadow-xl`;
         }
         if ($('eu-story-badge')) $('eu-story-badge').textContent = sc.badge;
@@ -29792,7 +29812,7 @@
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
             $('modal-europe-unlock').classList.add('hidden');
             if (euStoryMode === 'asia_clear') {
-              renderHomeView();
+              renderHome();
               switchView('view-home');
               showToast('👑 アジア全48カ国制覇おめでとう！あしたはのんびり休養日だよ☕');
               return;
