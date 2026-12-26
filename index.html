@@ -5784,6 +5784,9 @@
               <button id="btn-test-day48-leo" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 via-rose-500 to-purple-600 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 👑 Day 48 アジア決勝 3対3 レオ戦即テスト（風・ゾウ・トラ vs 炎竜組）
               </button>
+              <button id="btn-test-asia-rest-day" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-teal-500 via-emerald-500 to-sky-500 text-white text-xs font-black shadow-sm active:scale-95 transition">
+                🏝️ 間の1日（のんびり休養日→博士緊急電話）即テスト
+              </button>
               <button id="btn-preview-tomorrow" type="button" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-600 text-white text-xs font-black shadow-sm active:scale-95 transition">
                 👀 あしたのレッスンをテストプレイ（記録は増えません）
               </button>
@@ -9085,6 +9088,7 @@
         respect: './assets/images/leo_respect.webp',
         saudiKey: './assets/images/saudi_finale_leo.webp'
       };
+      const ASIA_CLEAR_IMG = './assets/images/asia_clear_celebration.webp';
       const KEIGO_AVATAR_IMG = './assets/images/008_img_58ecd49c23.jpg';
 
       const STORAGE_KEY = 'morning_english_app_v5';
@@ -13743,6 +13747,8 @@
           quizCorrectSteps: [],
           partyAnimalIds: [],
           asiaFinaleDone: false,
+          asiaRestDayDone: false,
+          asiaRestDayDate: '',
           europeFinaleDone: false,
         euSpainDone: false,
         euSpainLeoResult: null,
@@ -13788,6 +13794,8 @@
             quizCorrectSteps: Array.isArray(parsed.quizCorrectSteps) ? parsed.quizCorrectSteps : [],
             partyAnimalIds: Array.isArray(parsed.partyAnimalIds) ? parsed.partyAnimalIds.slice(0, 2) : [],
             asiaFinaleDone: Boolean(parsed.asiaFinaleDone),
+            asiaRestDayDone: Boolean(parsed.asiaRestDayDone),
+            asiaRestDayDate: typeof parsed.asiaRestDayDate === 'string' ? parsed.asiaRestDayDate : '',
             europeFinaleDone: Boolean(parsed.europeFinaleDone),
           euSpainDone: Boolean(parsed.euSpainDone),
           euSpainLeoResult: parsed.euSpainLeoResult || null,
@@ -16456,10 +16464,16 @@
           const progressed = Math.max(0, totalStamps - current.minStamps);
           pct = progressed === 0 ? 5 : Math.max(10, Math.min(100, Math.round((progressed / span) * 100)));
         }
+        const restPendingToday = isAsiaRestDayPending() && !appState.stamps.includes(getTodayKey());
+        const restDoneToday = (appState.asiaRestDayDate === getTodayKey());
         const hideEuNext = nextC && nextC.step > ASIA_COUNTRIES.length && !appState.europeStorySeen;
-        $('buddy-next-text').textContent = hideEuNext
-          ? '👑 アジア全48カ国を制覇！'
-          : (nextC ? `つぎは ${nextC.flag} ${nextC.jp}` : '👑 世界一周クリア！');
+        $('buddy-next-text').textContent = restPendingToday
+          ? '🏝️ きょうはアジア制覇・のんびり休養日！'
+          : (restDoneToday
+            ? '🏰 あしたから 🇬🇧 イギリス（ヨーロッパ編）へ出発！'
+            : (hideEuNext
+              ? '👑 アジア全48カ国を制覇！あしたはのんびり休養日☕'
+              : (nextC ? `つぎは ${nextC.flag} ${nextC.jp}` : '👑 世界一周クリア！')));
         $('buddy-progress-bar').style.width = `${pct}%`;
 
         $('home-greeting-en').textContent = `Good morning, ${appState.childName}!`;
@@ -16674,12 +16688,18 @@
 
         // Determine departure & destination countries (supports both Asia & Europe)
         const total = appState.stamps.length;
-        const alreadyStampedToday = appState.stamps.includes(getTodayKey());
+        const todayKey = getTodayKey();
+        const alreadyStampedToday = appState.stamps.includes(todayKey) || (appState.asiaRestDayDate === todayKey);
+        const isPreviewRestDay = Boolean(opts && opts.previewAsiaRestDay);
+        const isRealRestDay = !previewEventStep && !isPreviewRestDay && isAsiaRestDayPending() && !appState.stamps.includes(todayKey);
+        const isAsiaRestDay = isPreviewRestDay || isRealRestDay;
         const previewCountry = previewEventStep ? ALL_COUNTRIES.find((c) => c.step === previewEventStep) : null;
-        const destCountry = previewCountry || (alreadyStampedToday
-          ? getCurrentCountry(total)
-          : (getNextCountry(total) || getCurrentCountry(total)));
-        if (!previewEventStep && destCountry && destCountry.step >= 49 && !appState.euStarterId) {
+        const destCountry = isAsiaRestDay
+          ? { step: 48, flag: '🏝️', jp: '雲の島（のんびり休養日）', en: 'Cloud Island', region: 'アジア制覇お祝い', fact: 'アジア全48カ国を制覇したお祝い休養日！' }
+          : (previewCountry || (alreadyStampedToday
+            ? getCurrentCountry(total)
+            : (getNextCountry(total) || getCurrentCountry(total))));
+        if (!isAsiaRestDay && !previewEventStep && destCountry && destCountry.step >= 49 && !appState.euStarterId) {
           openEuStarterSelectModal(() => startSession(previewEventStep, opts));
           return;
         }
@@ -16688,11 +16708,12 @@
           : (total > 0 ? getCurrentCountry(alreadyStampedToday ? Math.max(1, total - 1) : total) : ASIA_COUNTRIES[0]);
 
         session.theme = theme;
-        session.isPreviewEvent = Boolean(previewCountry);
+        session.isPreviewEvent = Boolean(previewCountry) || isPreviewRestDay;
+        session.isAsiaRestDay = isAsiaRestDay;
         session.isFullTomorrowPreview = isFullTomorrow || isFullDayPreview;
         session.isFullDayPreview = isFullDayPreview;
         session.targetCountry = destCountry;
-        session.turns = buildSessionTurns(theme, destCountry);
+        session.turns = isAsiaRestDay ? buildAsiaRestDayTurns() : buildSessionTurns(theme, destCountry);
         session.index = 0;
         session.combo = 0;
         session.noHintCount = 0;
@@ -16702,7 +16723,16 @@
         const qSecond = Math.random() < 0.5 ? 3 : 4;
         session.fbQuizTurnIndices = [qFirst, qSecond];
 
-        const specialEv = getSpecialCountryEvent(destCountry.step);
+        const specialEv = isAsiaRestDay ? null : getSpecialCountryEvent(destCountry.step);
+
+        if (isAsiaRestDay) {
+          if (typeof setWorldSceneBackdrop === 'function') {
+            setWorldSceneBackdrop({ bgImg: ASIA_CLEAR_IMG, theme: 'town' });
+          }
+          switchView('view-practice');
+          loadTurn();
+          return;
+        }
 
         // Play Flight Departure Animation!
         const modal = $('modal-flight');
@@ -17492,6 +17522,17 @@
 
       function finishSession() {
         const today = getTodayKey();
+        if (session.isAsiaRestDay) {
+          if (!session.isPreviewEvent) {
+            appState.asiaRestDayDone = true;
+            appState.asiaRestDayDate = today;
+            saveState();
+          }
+          renderHomeView();
+          switchView('view-home');
+          openEuropeUnlockStory(Boolean(session.isPreviewEvent));
+          return;
+        }
         const prevCount = appState.stamps.length;
         const prevBuddy = getBuddyInfo(prevCount).current;
 
@@ -20239,6 +20280,8 @@
           if (newStep < 30) appState.leoDuel30Done = false;
           if (newStep < 48) {
             appState.asiaFinaleDone = false;
+            appState.asiaRestDayDone = false;
+            appState.asiaRestDayDate = '';
             appState.europeStorySeen = false;
           }
           if (newStep < 92) {
@@ -20355,6 +20398,8 @@
           quizCorrectSteps: Array.isArray(parsed.quizCorrectSteps) ? parsed.quizCorrectSteps : [],
           partyAnimalIds: Array.isArray(parsed.partyAnimalIds) ? parsed.partyAnimalIds.slice(0, 2) : [],
           asiaFinaleDone: Boolean(parsed.asiaFinaleDone),
+            asiaRestDayDone: Boolean(parsed.asiaRestDayDone),
+            asiaRestDayDate: typeof parsed.asiaRestDayDate === 'string' ? parsed.asiaRestDayDate : '',
           europeFinaleDone: Boolean(parsed.europeFinaleDone),
           euSpainDone: Boolean(parsed.euSpainDone),
           euSpainLeoResult: parsed.euSpainLeoResult || null,
@@ -22767,6 +22812,80 @@
 
       function isAsiaCleared() {
         return appState.stamps.length >= ASIA_COUNTRIES.length;
+      }
+      function isAsiaRestDayPending() {
+        return isAsiaCleared() && appState.stamps.length === ASIA_COUNTRIES.length && !appState.asiaRestDayDone;
+      }
+      function isAsiaRestDayToday() {
+        const today = getTodayKey();
+        if (appState.asiaRestDayDate === today) return true;
+        return isAsiaRestDayPending() && !appState.stamps.includes(today);
+      }
+      function buildAsiaRestDayTurns() {
+        const childName = appState.childName || 'Keigo';
+        return [
+          {
+            id: 'asia_rest_0', role: 'answer', tag: '🏝️ 1/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
+            eventGuest: 'エマ先生', eventImg: TEACHER_POSES.happy,
+            eventIntroScenes: [
+              {
+                tag: '🏝️ アジア制覇・のんびり休養日',
+                mode: 'guest',
+                guestImg: ASIA_CLEAR_IMG,
+                badge: '☕ きょうはどこにも行かない日！',
+                en: `Good morning, ${childName}! Let us relax on the island today!`,
+                jp: `エマ先生「おはよう、${childName}くん！今日はどこにも出かけず、アジア48カ国制覇のお祝いをしながら雲の島でのんびり過ごそうね！」`,
+                btnText: 'のんびりおしゃべり！ ☕'
+              }
+            ],
+            q: 'Which country in Asia do you like?',
+            jp: 'アジア48カ国の旅、どの国が好きだった？',
+            starter: 'I like ____!',
+            helpers: ['Japan', 'Thailand', 'India', 'Saudi Arabia'],
+            model: 'I like Japan!',
+            replyEn: 'That is a wonderful country!',
+            replyJp: 'すてきな思い出がいっぱいできたね！'
+          },
+          {
+            id: 'asia_rest_1', role: 'answer', tag: '🎉 2/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
+            q: 'How do you feel after 48 countries?',
+            jp: '48カ国ぜんぶ制覇した今の気持ちは？',
+            starter: 'I feel ____!',
+            helpers: ['happy', 'great', 'proud', 'good'],
+            model: 'I feel happy!',
+            replyEn: 'You did an amazing job!',
+            replyJp: '本当にすごいよ！みんなでお祝いしよう！'
+          },
+          {
+            id: 'asia_rest_2', role: 'answer', tag: '🎂 3/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
+            q: 'What do you want to eat at the party?',
+            jp: 'お祝いパーティーで何を食べたい？',
+            starter: 'I want to eat ____!',
+            helpers: ['cake', 'curry', 'fruit', 'pizza'],
+            model: 'I want to eat cake!',
+            replyEn: 'Yummy! Let us eat together!',
+            replyJp: 'おいしそう！ドラゴンや動物たちと一緒に食べよう！'
+          },
+          {
+            id: 'asia_rest_3', role: 'answer', tag: '☕ 4/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
+            q: 'What do you want to do today?',
+            jp: 'きょうの休養日は何してのんびりする？',
+            starter: 'I want to ____!',
+            helpers: ['relax', 'play', 'sleep', 'read'],
+            model: 'I want to relax!',
+            replyEn: 'Nice! Take a good rest today!',
+            replyJp: 'いいね！ゆっくり体を休めようね！'
+          },
+          {
+            id: 'asia_rest_4', role: 'ask', tag: '🙋 5/5', specialBg: true, customBg: ASIA_CLEAR_IMG,
+            missionJp: 'エマ先生に「ケーキを食べたい？」って英語できいてみよう！',
+            starter: '____ you want to eat cake?',
+            helpers: ['Do', 'Do you'],
+            model: 'Do you want to eat cake?',
+            replyEn: 'Yes, I do! Wait... is that a phone ringing?!',
+            replyJp: 'エマ先生「もちろん！……あれ？ちょっと待って、電話が鳴ってるよ！？」'
+          }
+        ];
       }
 
       function selectTournamentRoster(pool) {
@@ -29332,57 +29451,132 @@
         });
       }
       let euStoryIdx = 0;
+      let euStoryMode = 'europe_call';
+      let euStoryIsPreview = false;
+
+      function getAsiaClearScenes() {
+        const name = appState.childName || 'Keigo';
+        return [
+          {
+            stepPrefix: '👑 アジア完全制覇！',
+            speaker: '🎉 雲の島のみんな',
+            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
+            title: '👑 アジア全48カ国 完全制覇おめでとう！！',
+            body: `おめでとう、${name}くん！ついにアジア全48カ国を完全制覇したよ！！相棒のドラゴンも動物たちも、みんな大よろこびでお祝いしているよ！`,
+            img: ASIA_CLEAR_IMG,
+            wideImg: true,
+            badge: '🏆',
+            finalBtn: 'つぎへ ▶'
+          },
+          {
+            stepPrefix: '👑 アジア完全制覇！',
+            speaker: '👩‍🏫 エマ先生',
+            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-black',
+            title: '🏝️ あしたはのんびり休養日！',
+            body: '48カ国の長い旅、本当によくがんばったね！あしたはどこにも出かけず、雲の島でのんびりお祝いパーティーをして過ごそうね！',
+            img: TEACHER_POSES.happy,
+            wideImg: false,
+            badge: '☕',
+            finalBtn: '🏝️ お祝いして島へもどる！'
+          }
+        ];
+      }
 
       function getEuropeUnlockScenes() {
         const name = appState.childName || 'Keigo';
         const profImg = typeof getProfessorImg === 'function' ? getProfessorImg() : TEACHER_POSES.happy;
         return [
           {
-            speaker: '🧑‍🔬 アース博士',
-            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
-            title: '👑 アジア全48カ国制覇！',
-            body: `おめでとう、${name}くん！ついにアジア全48カ国を完全制覇したのじゃ！キミと相棒の英語パワーはもう世界レベルじゃな！`,
+            stepPrefix: '📞 緊急電話！！',
+            speaker: '📞 アース博士からの電話',
+            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black',
+            title: '📞 プルルルル…！緊急着信！！',
+            body: `雲の島でのんびりくつろいでいると、急にアース博士から緊急電話が鳴った！「あ、${name}くん！休んでいるところすまんのじゃ！」`,
             img: profImg,
-            badge: '👑'
+            wideImg: false,
+            badge: '📞',
+            finalBtn: 'つぎへ ▶'
           },
           {
+            stepPrefix: '📞 緊急電話！！',
+            speaker: '🧑‍🔬 アース博士',
+            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
+            title: '🥚 ヨーロッパで新タマゴ発見！！',
+            body: '「たった今、ヨーロッパで見たこともない『新しい伝説の幻獣タマゴ』が見つかったという大ニュースが入ったのじゃ！急でわるいが、ヨーロッパへ調査に行ってくれんか！？」',
+            img: profImg,
+            wideImg: false,
+            badge: '🥚',
+            finalBtn: 'つぎへ ▶'
+          },
+          {
+            stepPrefix: '📞 緊急電話！！',
+            speaker: '🔥 ライバル情報！',
+            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black',
+            title: '🔥 レオももう出発した！？',
+            body: '「しかもライバルのレオも情報を聞きつけて、もうイギリスへ向かったそうじゃ！あしたの朝からヨーロッパ編スタートじゃぞ！」',
+            img: LEO_POSES.fired,
+            wideImg: false,
+            badge: '🔥',
+            finalBtn: 'つぎへ ▶'
+          },
+          {
+            stepPrefix: '✨ 新大陸かいきん！',
             speaker: '👩‍🏫 エマ先生',
             speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-black',
-            title: '🏰 新大陸「ヨーロッパ」解禁！',
-            body: 'そしてなんと……次の冒険の舞台は「ヨーロッパ」だよ！イギリス・フランス・イタリア・スペインなど、あこがれの全44カ国が待っているよ！',
+            title: '🏰 あしたからヨーロッパへ出発！',
+            body: '「急な展開だけどワクワクするね！まずはヨーロッパへ連れていく『新しい伝説のタマゴ』をえらんで、あしたのイギリス出発にそなえよう！」',
             img: TEACHER_POSES.happy,
-            badge: '🏰'
-          },
-          {
-            speaker: '🧑‍🔬 アース博士',
-            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
-            title: '✈️ ヨーロッパ編へ出発！',
-            body: 'ライバルのレオも、もうヨーロッパへ旅立ったそうじゃ！地図の「？？？？？」のとびらが開いたぞ！さあ、あたらしい大陸「ヨーロッパ編」へ出発じゃ！',
-            img: profImg,
-            badge: '✈️'
+            wideImg: false,
+            badge: '🏰',
+            finalBtn: '🥚 ヨーロッパ編をひらく！'
           }
         ];
       }
 
+      function getActiveEuStoryScenes() {
+        return euStoryMode === 'asia_clear' ? getAsiaClearScenes() : getEuropeUnlockScenes();
+      }
+
       function renderEuropeUnlockScene() {
-        const scenes = getEuropeUnlockScenes();
+        const scenes = getActiveEuStoryScenes();
         const sc = scenes[euStoryIdx] || scenes[0];
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-        if ($('eu-story-step')) $('eu-story-step').textContent = `✨ 新大陸かいきん！ ${euStoryIdx + 1} / ${scenes.length}`;
+        if ($('eu-story-step')) $('eu-story-step').textContent = `${sc.stepPrefix || '✨ ストーリー'} ${euStoryIdx + 1} / ${scenes.length}`;
         if ($('eu-story-speaker')) {
           $('eu-story-speaker').textContent = sc.speaker;
           $('eu-story-speaker').className = sc.speakerCls;
         }
         if ($('eu-story-title')) $('eu-story-title').textContent = sc.title;
         if ($('eu-story-body')) $('eu-story-body').textContent = sc.body;
-        if ($('eu-story-img')) $('eu-story-img').src = sc.img;
+        if ($('eu-story-img')) {
+          $('eu-story-img').src = sc.img;
+          $('eu-story-img').className = sc.wideImg
+            ? 'w-72 h-52 sm:w-80 sm:h-60 rounded-3xl object-cover border-4 border-white ring-4 ring-amber-400 bg-white shadow-2xl'
+            : 'w-40 h-40 rounded-full object-cover border-4 border-white ring-4 ring-indigo-300 bg-white shadow-xl';
+        }
         if ($('eu-story-badge')) $('eu-story-badge').textContent = sc.badge;
         if ($('btn-eu-story-next')) {
-          $('btn-eu-story-next').textContent = euStoryIdx === scenes.length - 1 ? '🏰 ヨーロッパ編をひらく！' : 'つぎへ ▶';
+          $('btn-eu-story-next').textContent = euStoryIdx === scenes.length - 1 ? (sc.finalBtn || 'つぎへ ▶') : 'つぎへ ▶';
         }
       }
 
-      function openEuropeUnlockStory() {
+      function openAsiaClearCelebration(isPreview = false) {
+        euStoryMode = 'asia_clear';
+        euStoryIsPreview = Boolean(isPreview);
+        euStoryIdx = 0;
+        renderEuropeUnlockScene();
+        if ($('modal-europe-unlock')) $('modal-europe-unlock').classList.remove('hidden');
+        playSfx('fanfare');
+        try {
+          if (typeof confetti === 'function') {
+            confetti({ particleCount: 110, spread: 85, origin: { y: 0.55 } });
+          }
+        } catch (e) {}
+      }
+
+      function openEuropeUnlockStory(isPreview = false) {
+        euStoryMode = 'europe_call';
+        euStoryIsPreview = Boolean(isPreview);
         euStoryIdx = 0;
         renderEuropeUnlockScene();
         if ($('modal-europe-unlock')) $('modal-europe-unlock').classList.remove('hidden');
@@ -29392,28 +29586,39 @@
       if ($('btn-eu-story-read')) {
         $('btn-eu-story-read').addEventListener('click', () => {
           unlockSpeech();
-          const sc = getEuropeUnlockScenes()[euStoryIdx];
+          const sc = getActiveEuStoryScenes()[euStoryIdx];
           if (sc) speakJapanese(sc.body);
         });
       }
       if ($('btn-eu-story-next')) {
         $('btn-eu-story-next').addEventListener('click', () => {
-          const scenes = getEuropeUnlockScenes();
+          const scenes = getActiveEuStoryScenes();
           if (euStoryIdx < scenes.length - 1) {
             playSfx('tap');
             euStoryIdx++;
             renderEuropeUnlockScene();
           } else {
             try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
-            appState.europeStorySeen = true;
-            saveState();
             $('modal-europe-unlock').classList.add('hidden');
-            activeMapContinent = 'europe';
-            switchView('view-stamps');
-            playSfx('clear');
-            showToast('🏰 新大陸「ヨーロッパ編」が解禁されました！');
-            if (!appState.euStarterId) {
-              setTimeout(() => openEuStarterSelectModal(), 650);
+            if (euStoryMode === 'asia_clear') {
+              renderHomeView();
+              switchView('view-home');
+              showToast('👑 アジア全48カ国制覇おめでとう！あしたはのんびり休養日だよ☕');
+              return;
+            }
+            if (!euStoryIsPreview) {
+              appState.europeStorySeen = true;
+              saveState();
+              activeMapContinent = 'europe';
+              switchView('view-stamps');
+              playSfx('clear');
+              showToast('🏰 新大陸「ヨーロッパ編」が解禁されました！あしたからイギリスへ出発！');
+              if (!appState.euStarterId) {
+                setTimeout(() => openEuStarterSelectModal(), 650);
+              }
+            } else {
+              playSfx('clear');
+              showToast('🧪 テスト完了！本番ではここからヨーロッパのタマゴ選択へ進みます');
             }
           }
         });
@@ -29446,8 +29651,10 @@
         $('btn-close-asia-finale-end').addEventListener('click', () => {
           playSfx('tap');
           $('modal-asia-finale-end').classList.add('hidden');
-          if (!(finaleOrderState && finaleOrderState.isPreviewFinale) && isAsiaCleared() && !appState.europeStorySeen) {
-            openEuropeUnlockStory();
+          const isEuFinOrder = Boolean(finaleOrderState && finaleOrderState.isEuropeFinale);
+          const isPrevFin = Boolean(finaleOrderState && finaleOrderState.isPreviewFinale);
+          if (!isEuFinOrder && (isPrevFin || (isAsiaCleared() && !appState.asiaRestDayDone))) {
+            openAsiaClearCelebration(isPrevFin);
           }
         });
       }
@@ -29838,6 +30045,13 @@
           openLeoThreeOnThreeOrderModal(true, false);
         });
       }
+      if ($('btn-test-asia-rest-day')) {
+        $('btn-test-asia-rest-day').addEventListener('click', () => {
+          playSfx('tap');
+          if ($('modal-settings')) $('modal-settings').classList.add('hidden');
+          startSession(null, { previewAsiaRestDay: true });
+        });
+      }
       if ($('btn-test-tournament')) {
         $('btn-test-tournament').addEventListener('click', () => {
           playSfx('tap');
@@ -30217,6 +30431,8 @@
           quizCorrectSteps: [],
           partyAnimalIds: [],
           asiaFinaleDone: false,
+          asiaRestDayDone: false,
+          asiaRestDayDate: '',
           europeFinaleDone: false,
         euSpainDone: false,
         euSpainLeoResult: null,
