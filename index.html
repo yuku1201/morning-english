@@ -6361,15 +6361,17 @@
     </div>
 
     <!-- New Continent Unlock Story Modal (Triggered upon clearing all 48 Asian countries!) -->
-    <div id="modal-europe-unlock" class="hidden fixed inset-0 bg-gradient-to-b from-sky-100 via-indigo-50 to-amber-50 z-50 flex flex-col items-center justify-between px-5 py-6 text-center text-slate-800 overflow-hidden">
-      <div class="w-full max-w-md flex items-center justify-between shrink-0">
+    <div id="modal-europe-unlock" class="hidden fixed inset-0 bg-gradient-to-b from-sky-100 via-indigo-50 to-amber-50 z-50 flex flex-col items-center justify-between px-5 py-6 text-center text-slate-800 overflow-hidden transition-colors duration-300">
+      <div id="eu-story-flash" class="hidden pointer-events-none absolute inset-0 bg-white z-30"></div>
+      <div class="relative z-10 w-full max-w-md flex items-center justify-between shrink-0">
         <span id="eu-story-step" class="px-3 py-1 rounded-full bg-white/90 border border-indigo-300 text-indigo-800 text-[11px] font-black shadow-sm">✨ 新大陸かいきん！ 1 / 3</span>
         <button id="btn-eu-story-read" type="button" class="px-3 py-1 rounded-full bg-white/90 border border-sky-300 text-sky-800 text-[11px] font-extrabold active:scale-95">🔊 よみあげる</button>
       </div>
 
-      <div class="relative my-auto flex flex-col items-center justify-center pop-in" id="eu-story-visual">
-        <div class="w-52 h-52 rounded-full bg-amber-200/60 blur-2xl absolute pointer-events-none"></div>
-        <div class="relative">
+      <div class="relative z-10 my-auto flex flex-col items-center justify-center gap-3 pop-in" id="eu-story-visual">
+        <div id="eu-story-fx-banner" class="hidden px-3.5 py-1 rounded-full text-[10.5px] font-black tracking-[0.14em] uppercase shadow-lg"></div>
+        <div id="eu-story-glow" class="w-56 h-56 rounded-full bg-amber-200/60 blur-2xl absolute pointer-events-none"></div>
+        <div id="eu-story-frame" class="relative">
           <img id="eu-story-img" src="" alt="" class="w-40 h-40 rounded-full object-cover border-4 border-white ring-4 ring-indigo-300 bg-white shadow-xl" />
           <span id="eu-story-badge" class="absolute -bottom-1 -right-1 w-11 h-11 rounded-full bg-white border-2 border-indigo-300 flex items-center justify-center text-xl shadow-md">✈️</span>
         </div>
@@ -7844,7 +7846,28 @@
                           rgba(255, 255, 255, 0) 2.4deg 10.5deg
                         );
                     }
-                  </style>
+                    @keyframes euRingShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-4px, -2px) rotate(-4deg); }
+      30% { transform: translate(4px, 2px) rotate(4deg); }
+      45% { transform: translate(-4px, 1px) rotate(-3deg); }
+      60% { transform: translate(4px, -2px) rotate(3deg); }
+      75% { transform: translate(-2px, 1px) rotate(-2deg); }
+    }
+    @keyframes euGlitchSlam {
+      0% { transform: scale(1.16) skewX(-8deg); filter: brightness(2.1) contrast(1.5); }
+      35% { transform: scale(0.96) skewX(5deg); filter: brightness(1.3); }
+      70% { transform: scale(1.03) skewX(-2deg); filter: brightness(1.08); }
+      100% { transform: scale(1) skewX(0deg); filter: none; }
+    }
+    @keyframes euFlashFade {
+      0% { opacity: 0.92; }
+      100% { opacity: 0; }
+    }
+    .eu-anim-ring { animation: euRingShake 0.42s ease-in-out infinite; }
+    .eu-anim-hijack { animation: euGlitchSlam 0.42s cubic-bezier(0.2, 0.9, 0.3, 1) both; }
+    .eu-anim-flash { animation: euFlashFade 0.38s ease-out forwards; }
+  </style>
                   <div id="f25-wc-paper" class="f25-wc-paper" aria-hidden="true"></div>
                   <div id="f25-wc-vignette" class="f25-wc-vignette" aria-hidden="true"></div>
                   <div id="f25-callout-box" class="f25-callout hidden">
@@ -9089,6 +9112,7 @@
         saudiKey: './assets/images/saudi_finale_leo.webp'
       };
       const ASIA_CLEAR_IMG = './assets/images/asia_clear_celebration.webp';
+      const EU_MYSTERY_EGGS_IMG = './assets/images/eu_mystery_eggs_alert.webp';
       const KEIGO_AVATAR_IMG = './assets/images/008_img_58ecd49c23.jpg';
 
       const STORAGE_KEY = 'morning_english_app_v5';
@@ -29482,53 +29506,159 @@
         ];
       }
 
+      function playEmergencyCallSfx(kind) {
+        if (typeof appState !== 'undefined' && appState.sfxEnabled === false) return;
+        try {
+          const ctx = (typeof getAudioCtx === 'function') ? getAudioCtx() : null;
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          if (kind === 'ring') {
+            // Classic urgent double-burst telephone bell (ジリリリリ…！)
+            for (let b = 0; b < 2; b++) {
+              const base = now + b * 0.42;
+              for (let i = 0; i < 6; i++) {
+                const t = base + i * 0.045;
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(i % 2 === 0 ? 1180 : 1480, t);
+                g.gain.setValueAtTime(0.06, t);
+                g.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+                osc.connect(g); g.connect(ctx.destination);
+                osc.start(t); osc.stop(t + 0.042);
+              }
+            }
+          } else if (kind === 'mystery') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+              const t = now + idx * 0.08;
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, t);
+              g.gain.setValueAtTime(0.08, t);
+              g.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
+              osc.connect(g); g.connect(ctx.destination);
+              osc.start(t); osc.stop(t + 0.45);
+            });
+          } else if (kind === 'hijack') {
+            // Dramatic signal-hijack static zap + bass slam
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(220, now);
+            osc.frequency.exponentialRampToValueAtTime(52, now + 0.28);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.30);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.32);
+          }
+        } catch (_) {}
+      }
+
       function getEuropeUnlockScenes() {
         const name = appState.childName || 'Keigo';
         const profImg = typeof getProfessorImg === 'function' ? getProfessorImg() : TEACHER_POSES.happy;
         return [
           {
-            stepPrefix: '📞 緊急電話！！',
-            speaker: '📞 アース博士からの電話',
+            stepPrefix: '🚨 緊急着信！！',
+            fxBanner: '🔴 INCOMING VIDEO CALL // 緊急着信！！',
+            fxBannerCls: 'bg-rose-600 text-white border border-rose-300 animate-pulse',
+            bgCls: 'bg-gradient-to-b from-rose-950 via-red-950 to-slate-950 text-white',
+            glowCls: 'bg-rose-500/45',
+            frameAnim: 'eu-anim-ring',
+            sfx: 'ring',
+            flash: true,
+            speaker: '👩‍🏫 エマ先生',
             speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black',
-            title: '📞 プルルルル…！緊急着信！！',
-            body: `雲の島でのんびりくつろいでいると、急にアース博士から緊急電話が鳴った！「あ、${name}くん！休んでいるところすまんのじゃ！」`,
+            title: '🚨 ジリリリリ！！',
+            body: '「キャッ！？なにこの警報みたいな着信音！？アース博士から緊急ビデオ通話だよ！！」',
             img: profImg,
             wideImg: false,
+            ringCls: 'ring-rose-500',
             badge: '📞',
-            finalBtn: 'つぎへ ▶'
+            btnText: '📞 電話に出る！！',
+            btnCls: 'bg-gradient-to-r from-emerald-500 via-teal-500 to-green-600'
           },
           {
-            stepPrefix: '📞 緊急電話！！',
+            stepPrefix: '📡 緊急スクープ！',
+            fxBanner: '📡 EUROPE RADAR // なぞのタマゴ3つ反応！！',
+            fxBannerCls: 'bg-indigo-600 text-amber-200 border border-indigo-300',
+            bgCls: 'bg-gradient-to-b from-slate-950 via-indigo-950 to-sky-950 text-white',
+            glowCls: 'bg-amber-400/35',
+            frameAnim: '',
+            sfx: 'mystery',
+            flash: true,
+            speaker: '🧑‍🔬 アース博士（大興奮）',
+            speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
+            title: '🥚 なぞの伝説タマゴが3つ同時に光った！！',
+            body: `「たいへんじゃ、${name}くん！！のんびりしとる場合じゃなくなったぞ！たった今、ヨーロッパで見たこともない3つの『なぞの伝説タマゴ』が同時に光りだしたのじゃ！！」`,
+            img: EU_MYSTERY_EGGS_IMG,
+            wideImg: true,
+            ringCls: 'ring-amber-400',
+            badge: '✨',
+            btnText: 'えっ！？何が生まれるの！？ ▶',
+            btnCls: 'bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-500'
+          },
+          {
+            stepPrefix: '⚡ 極秘スクープ！',
+            fxBanner: '⚡ TOP SECRET // 時空をこえた超人たち！？',
+            fxBannerCls: 'bg-purple-700 text-amber-200 border border-purple-300',
+            bgCls: 'bg-gradient-to-b from-indigo-950 via-purple-950 to-slate-950 text-white',
+            glowCls: 'bg-purple-400/40',
+            frameAnim: '',
+            sfx: 'mystery',
+            flash: false,
             speaker: '🧑‍🔬 アース博士',
             speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-black',
-            title: '🥚 ヨーロッパで新タマゴ発見！！',
-            body: '「たった今、ヨーロッパで見たこともない『新しい伝説の幻獣タマゴ』が見つかったという大ニュースが入ったのじゃ！急でわるいが、ヨーロッパへ調査に行ってくれんか！？」',
+            title: '⚡ 最強の戦士＆スーパー天才もいる！？',
+            body: '「アジアの最強王ドラゴンに負けない伝説のモンスターが眠っているらしいぞ！しかもヨーロッパには、時空をこえて現れた『最強の戦士』や『スーパー天才』たちもいるらしい！動物とはぜんぜんちがう、とんでもないヒミツのワザを使うんじゃって！！」',
             img: profImg,
             wideImg: false,
-            badge: '🥚',
-            finalBtn: 'つぎへ ▶'
+            ringCls: 'ring-amber-400',
+            badge: '⚡',
+            btnText: 'すげぇ！！つぎへ ▶',
+            btnCls: 'bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500'
           },
           {
-            stepPrefix: '📞 緊急電話！！',
-            speaker: '🔥 ライバル情報！',
+            stepPrefix: '⚠️ 電波割り込み！',
+            fxBanner: '⚠️ SIGNAL HIJACKED // ライバル・レオ乱入！！',
+            fxBannerCls: 'bg-gradient-to-r from-rose-600 to-amber-500 text-white border border-amber-200',
+            bgCls: 'bg-gradient-to-b from-rose-950 via-orange-950 to-slate-950 text-white',
+            glowCls: 'bg-orange-500/45',
+            frameAnim: 'eu-anim-hijack',
+            sfx: 'hijack',
+            flash: true,
+            speaker: '🔥 ライバル・レオ（画面に乱入！）',
             speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-black',
-            title: '🔥 レオももう出発した！？',
-            body: '「しかもライバルのレオも情報を聞きつけて、もうイギリスへ向かったそうじゃ！あしたの朝からヨーロッパ編スタートじゃぞ！」',
+            title: '🔥 おれはもうロンドンへ飛んだぜ！！',
+            body: `「わりぃな博士、通話に割り込んだぜ！おい${name}！おれはもう一足先にイギリス・ロンドンへ飛び立ったぜ！ヨーロッパ最強のチームを先に作るのはおれだ！明日ロンドンで待ってるからな！！」`,
             img: LEO_POSES.fired,
             wideImg: false,
+            ringCls: 'ring-rose-500',
             badge: '🔥',
-            finalBtn: 'つぎへ ▶'
+            btnText: '負けてられない！！ ▶',
+            btnCls: 'bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500'
           },
           {
             stepPrefix: '✨ 新大陸かいきん！',
+            fxBanner: '🏰 NEW CONTINENT // ヨーロッパ編 スタート！',
+            fxBannerCls: 'bg-indigo-600 text-white border border-indigo-200',
+            bgCls: 'bg-gradient-to-b from-sky-100 via-indigo-50 to-amber-50 text-slate-800',
+            glowCls: 'bg-amber-200/60',
+            frameAnim: '',
+            sfx: 'fanfare',
+            flash: false,
+            confetti: true,
             speaker: '👩‍🏫 エマ先生',
             speakerCls: 'inline-block px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800 text-[11px] font-black',
-            title: '🏰 あしたからヨーロッパへ出発！',
-            body: '「急な展開だけどワクワクするね！まずはヨーロッパへ連れていく『新しい伝説のタマゴ』をえらんで、あしたのイギリス出発にそなえよう！」',
+            title: '🏰 運命のタマゴをえらんで出発だ！！',
+            body: `「レオくん、もう向かってるなんてずるいよ！${name}くん、負けてられないね！今すぐヨーロッパへ連れていく『運命のタマゴ』をえらんで、あしたの朝イチでロンドンへ飛び立とう！！」`,
             img: TEACHER_POSES.happy,
             wideImg: false,
+            ringCls: 'ring-indigo-300',
             badge: '🏰',
-            finalBtn: '🥚 ヨーロッパ編をひらく！'
+            finalBtn: '🥚 運命のタマゴをえらぶ！！',
+            btnCls: 'bg-gradient-to-r from-indigo-500 via-purple-500 to-amber-500'
           }
         ];
       }
@@ -29541,6 +29671,48 @@
         const scenes = getActiveEuStoryScenes();
         const sc = scenes[euStoryIdx] || scenes[0];
         try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+
+        const modalEl = $('modal-europe-unlock');
+        if (modalEl) {
+          const baseBg = sc.bgCls || 'bg-gradient-to-b from-sky-100 via-indigo-50 to-amber-50 text-slate-800';
+          modalEl.className = `fixed inset-0 z-50 flex flex-col items-center justify-between px-5 py-6 text-center overflow-hidden transition-colors duration-300 ${baseBg}`;
+        }
+        const fxBanner = $('eu-story-fx-banner');
+        if (fxBanner) {
+          if (sc.fxBanner) {
+            fxBanner.textContent = sc.fxBanner;
+            fxBanner.className = `px-3.5 py-1 rounded-full text-[10.5px] font-black tracking-[0.12em] shadow-lg ${sc.fxBannerCls || 'bg-indigo-600 text-white'}`;
+          } else {
+            fxBanner.className = 'hidden';
+          }
+        }
+        const glowEl = $('eu-story-glow');
+        if (glowEl) glowEl.className = `w-56 h-56 rounded-full blur-2xl absolute pointer-events-none ${sc.glowCls || 'bg-amber-200/60'}`;
+        const frameEl = $('eu-story-frame');
+        if (frameEl) {
+          frameEl.className = 'relative';
+          if (sc.frameAnim) {
+            void frameEl.offsetWidth;
+            frameEl.classList.add(sc.frameAnim);
+          }
+        }
+        const flashEl = $('eu-story-flash');
+        if (flashEl) {
+          if (sc.flash) {
+            flashEl.classList.remove('hidden', 'eu-anim-flash');
+            void flashEl.offsetWidth;
+            flashEl.classList.add('eu-anim-flash');
+            setTimeout(() => { if (flashEl) flashEl.classList.add('hidden'); }, 390);
+          } else {
+            flashEl.classList.add('hidden');
+          }
+        }
+        if (sc.sfx === 'fanfare') playSfx('fanfare');
+        else if (sc.sfx) playEmergencyCallSfx(sc.sfx);
+        if (sc.confetti) {
+          try { if (typeof confetti === 'function') confetti({ particleCount: 95, spread: 80, origin: { y: 0.55 } }); } catch (_) {}
+        }
+
         if ($('eu-story-step')) $('eu-story-step').textContent = `${sc.stepPrefix || '✨ ストーリー'} ${euStoryIdx + 1} / ${scenes.length}`;
         if ($('eu-story-speaker')) {
           $('eu-story-speaker').textContent = sc.speaker;
@@ -29550,13 +29722,18 @@
         if ($('eu-story-body')) $('eu-story-body').textContent = sc.body;
         if ($('eu-story-img')) {
           $('eu-story-img').src = sc.img;
+          const rCls = sc.ringCls || (sc.wideImg ? 'ring-amber-400' : 'ring-indigo-300');
           $('eu-story-img').className = sc.wideImg
-            ? 'w-72 h-52 sm:w-80 sm:h-60 rounded-3xl object-cover border-4 border-white ring-4 ring-amber-400 bg-white shadow-2xl'
-            : 'w-40 h-40 rounded-full object-cover border-4 border-white ring-4 ring-indigo-300 bg-white shadow-xl';
+            ? `w-72 h-52 sm:w-80 sm:h-60 rounded-3xl object-cover border-4 border-white ring-4 ${rCls} bg-white shadow-2xl`
+            : `w-40 h-40 rounded-full object-cover border-4 border-white ring-4 ${rCls} bg-white shadow-xl`;
         }
         if ($('eu-story-badge')) $('eu-story-badge').textContent = sc.badge;
         if ($('btn-eu-story-next')) {
-          $('btn-eu-story-next').textContent = euStoryIdx === scenes.length - 1 ? (sc.finalBtn || 'つぎへ ▶') : 'つぎへ ▶';
+          const isLast = euStoryIdx === scenes.length - 1;
+          $('btn-eu-story-next').textContent = isLast ? (sc.finalBtn || 'つぎへ ▶') : (sc.btnText || 'つぎへ ▶');
+          if (sc.btnCls) {
+            $('btn-eu-story-next').className = `w-full py-4 rounded-2xl ${sc.btnCls} text-white font-black text-base shadow-xl active:scale-95 transition`;
+          }
         }
       }
 
@@ -29578,9 +29755,8 @@
         euStoryMode = 'europe_call';
         euStoryIsPreview = Boolean(isPreview);
         euStoryIdx = 0;
-        renderEuropeUnlockScene();
         if ($('modal-europe-unlock')) $('modal-europe-unlock').classList.remove('hidden');
-        playSfx('fanfare');
+        renderEuropeUnlockScene();
       }
 
       if ($('btn-eu-story-read')) {
