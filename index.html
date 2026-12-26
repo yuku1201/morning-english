@@ -27139,6 +27139,101 @@
           } else if (style === 'lightning') {
             spawnLightningBolt(defX, defY, pal, isSpec || isKo);
             spawnGlowBurst(defX, defY, 0.42, pal, Math.round(28 * mult), 6.2 * mult, 0.32, false, 4.5);
+          } else if (style === 'sword') {
+            // ⚔️ Alexander: Radiant golden cross-slash impact + royal light rays!
+            const crossAngles = isKo || isSpec ? [-0.78, 0.78, 0.0, 1.57] : [-0.75, 0.75];
+            crossAngles.forEach((ang, idx) => {
+              const sGeo = new THREE.PlaneGeometry((isSpec || isKo ? 4.4 : 3.2) * mult, (0.34 + (idx % 2) * 0.14) * mult);
+              const sMat = new THREE.MeshBasicMaterial({
+                map: slashTex, color: idx % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.98,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const sl = new THREE.Mesh(sGeo, sMat);
+              sl.position.set(defX, defY, 0.60 + idx * 0.015);
+              sl.rotation.z = ang;
+              fxGroup.add(sl);
+              customFx.push({ mesh: sl, t: -idx * 0.025, dur: 0.36 * mult, kind: 'ray', vx: Math.cos(ang) * 1.4, vy: Math.sin(ang) * 1.4 });
+            });
+            spawnShockwave(defX, defY, 0.56, pal.mid, 0.35, 3.6 * mult, 0.34);
+            spawnGlowBurst(defX, defY, 0.48, pal, Math.round(26 * mult), 5.8 * mult, 0.34, false, 3.8);
+          } else if (style === 'cannon') {
+            // 💣 Napoleon: Artillery explosion fire-column + double crimson-gold shockwaves!
+            const blastCols = isKo ? 14 : (isSpec ? 11 : 7);
+            for (let i = 0; i < blastCols; i++) {
+              const mat = new THREE.SpriteMaterial({
+                map: flameTex, color: i % 3 === 0 ? pal.core : (i % 3 === 1 ? pal.mid : pal.outer),
+                transparent: true, opacity: 0.94, blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const w = (0.9 + Math.random() * 0.7) * mult;
+              const h = (1.5 + Math.random() * 1.3) * mult;
+              sp.scale.set(w, h, 1);
+              sp.position.set(defX + (Math.random() - 0.5) * 1.2 * mult, 0.35 + Math.random() * 0.6, 0.48);
+              fxGroup.add(sp);
+              customFx.push({ mesh: sp, t: -i * 0.016, dur: 0.48 * mult, kind: 'pillar', vy: (3.0 + Math.random() * 2.2) * mult, baseW: w, baseH: h });
+            }
+            spawnShockwave(defX, defY, 0.56, pal.outer, 0.42, 4.0 * mult, 0.38);
+            spawnShockwave(defX, defY, 0.52, pal.mid, 0.32, 4.8 * mult, 0.46);
+            spawnGlowBurst(defX, defY, 0.46, pal, Math.round(30 * mult), 6.2 * mult, 0.36, false, 7.5);
+          } else if (style === 'gear') {
+            // ⚙️ Da Vinci: Counter-rotating golden mechanical rings + geometric sparks!
+            const rings = isKo || isSpec ? 5 : 3;
+            for (let i = 0; i < rings; i++) {
+              const sz = (1.6 + i * 0.65) * mult;
+              const rGeo = new THREE.PlaneGeometry(sz, sz);
+              const rMat = new THREE.MeshBasicMaterial({
+                map: i % 2 === 0 ? ringTex : crescentTex, color: i % 2 === 0 ? pal.core : pal.mid,
+                transparent: true, opacity: 0.92, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const ring = new THREE.Mesh(rGeo, rMat);
+              ring.position.set(defX, defY, 0.52 + i * 0.02);
+              fxGroup.add(ring);
+              customFx.push({
+                mesh: ring, t: -i * 0.03, dur: 0.52 * mult, kind: 'tornado',
+                vy: 0.25, spin: (i % 2 === 0 ? 14 : -14), swayAmp: 0.06, swayPh: i, baseX: defX
+              });
+            }
+            spawnGlowBurst(defX, defY, 0.46, pal, Math.round(28 * mult), 5.6 * mult, 0.34, false, 2.2);
+          } else if (style === 'cosmos') {
+            // 🌌 Copernicus: Tilted celestial orbital rings + rising starlight halo!
+            const orbits = isKo || isSpec ? 5 : 3;
+            for (let i = 0; i < orbits; i++) {
+              const rGeo = new THREE.PlaneGeometry((2.4 + i * 0.75) * mult, (1.1 + i * 0.3) * mult);
+              const rMat = new THREE.MeshBasicMaterial({
+                map: ringTex, color: i % 2 === 0 ? pal.core : pal.mid, transparent: true, opacity: 0.94,
+                blending: THREE.AdditiveBlending, side: THREE.DoubleSide, depthWrite: false
+              });
+              const orb = new THREE.Mesh(rGeo, rMat);
+              orb.position.set(defX, defY - 0.3 + i * 0.42, 0.50 + i * 0.02);
+              orb.rotation.x = Math.PI * 0.36;
+              fxGroup.add(orb);
+              customFx.push({
+                mesh: orb, t: -i * 0.03, dur: 0.58 * mult, kind: 'tornado',
+                vy: 1.4 * mult, spin: (i % 2 === 0 ? 10 : -9), swayAmp: 0.12, swayPh: i * 0.8, baseX: defX
+              });
+            }
+            spawnGlowBurst(defX, defY, 0.48, pal, Math.round(34 * mult), 5.4 * mult, 0.36, false, -2.6);
+          } else if (style === 'blast') {
+            // 💥 Nobel: Huge golden-orange chemical shockwave detonation + spark shower!
+            spawnShockwave(defX, defY, 0.60, 0xffffff, 0.45, 4.2 * mult, 0.32);
+            spawnShockwave(defX, defY, 0.56, pal.mid, 0.38, 5.2 * mult, 0.40);
+            spawnShockwave(defX, defY, 0.52, pal.outer, 0.30, 6.0 * mult, 0.48);
+            const cols = isKo ? 16 : (isSpec ? 12 : 8);
+            for (let i = 0; i < cols; i++) {
+              const mat = new THREE.SpriteMaterial({
+                map: i % 2 === 0 ? flameTex : glowTex,
+                color: i % 3 === 0 ? 0xffffff : (i % 3 === 1 ? pal.mid : pal.outer),
+                transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false
+              });
+              const sp = new THREE.Sprite(mat);
+              const w = (0.95 + Math.random() * 0.75) * mult;
+              const h = (1.6 + Math.random() * 1.4) * mult;
+              sp.scale.set(w, h, 1);
+              sp.position.set(defX + (Math.random() - 0.5) * 1.4 * mult, 0.4 + Math.random() * 0.6, 0.52);
+              fxGroup.add(sp);
+              customFx.push({ mesh: sp, t: -i * 0.015, dur: 0.46 * mult, kind: 'pillar', vy: (3.6 + Math.random() * 2.5) * mult, baseW: w, baseH: h });
+            }
+            spawnGlowBurst(defX, defY, 0.50, pal, Math.round(38 * mult), 7.2 * mult, 0.42, false, 6.8);
           } else {
             spawnGlowBurst(defX, defY, 0.38, pal, Math.round(26 * mult), 5.0 * mult, 0.46, false, 6.2);
           }
@@ -27442,7 +27537,7 @@
             }
           } else if (style === 'sword') {
             // ⚔️ Alexander: Heroic broadsword dash + intersecting golden cross-slashes!
-            att.state = 'dash'; att.stateT = 0; att.stateDur = isSpec ? 0.54 : 0.44;
+            att.state = 'sword_slash'; att.stateT = 0; att.stateDur = isSpec ? 0.56 : 0.46;
             att.ghostCooldown = 0;
             const angles = isSpec ? [-0.78, 0.78, -0.35, 0.35, 0.0] : [-0.72, 0.72];
             angles.forEach((ang, k) => {
@@ -27468,7 +27563,7 @@
             }
           } else if (style === 'cannon') {
             // 💣 Napoleon: Stationary commander stance + parabolic artillery barrage!
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.54;
+            att.state = 'command'; att.stateT = 0; att.stateDur = isSpec ? 0.62 : 0.50;
             const shots = isSpec ? 3 : 1;
             for (let s = 0; s < shots; s++) {
               spawnShockwave(sxBase + dir * 0.25, syBase + 0.15, 0.42, pal.mid, 0.35, isSpec ? 1.85 : 1.35, 0.24);
@@ -27505,7 +27600,7 @@
             }
           } else if (style === 'gear') {
             // ⚙️ Da Vinci: Stationary inventor stance + spinning golden gears & blueprint rays!
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.52;
+            att.state = 'invent'; att.stateT = 0; att.stateDur = isSpec ? 0.60 : 0.50;
             spawnShockwave(sxBase, syBase, 0.42, pal.mid, 0.40, isSpec ? 2.4 : 1.5, 0.30);
             const gears = isSpec ? 7 : 4;
             for (let i = 0; i < gears; i++) {
@@ -27545,7 +27640,7 @@
             }
           } else if (style === 'cosmos') {
             // 🌌 Copernicus: Celestial orbital ring + raining cosmic starlight meteors!
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.54;
+            att.state = 'astronomy'; att.stateT = 0; att.stateDur = isSpec ? 0.64 : 0.54;
             spawnShockwave(def.x, defY + 1.45, 0.45, pal.mid, 0.65, isSpec ? 3.1 : 2.1, 0.42);
             const meteors = isSpec ? 9 : 5;
             for (let i = 0; i < meteors; i++) {
@@ -27569,7 +27664,7 @@
             }
           } else if (style === 'blast') {
             // 💥 Nobel: Thrown glowing golden chemical flasks + huge shockwave burst!
-            att.state = 'cast'; att.stateT = 0; att.stateDur = 0.54;
+            att.state = 'throw_flask'; att.stateT = 0; att.stateDur = isSpec ? 0.58 : 0.48;
             const flasks = isSpec ? 3 : 1;
             for (let f = 0; f < flasks; f++) {
               const mat = new THREE.SpriteMaterial({
@@ -27801,7 +27896,7 @@
 
             // v223: Swap between idle & attack pose texture seamlessly
             if (f.atkPoseT > 0) f.atkPoseT = Math.max(0, f.atkPoseT - dt);
-            const wantAtk = (f.state === 'windup' || f.state === 'dash' || f.state === 'cast' || f.state === 'clash' || f.atkPoseT > 0) && !f.ko && f.state !== 'hit';
+            const wantAtk = (f.state === 'windup' || f.state === 'dash' || f.state === 'cast' || f.state === 'clash' || f.state === 'sword_slash' || f.state === 'command' || f.state === 'invent' || f.state === 'astronomy' || f.state === 'throw_flask' || f.atkPoseT > 0) && !f.ko && f.state !== 'hit';
             if (f.poseHolder) {
               const targetPose = (wantAtk && f.poseHolder.atkTex) ? 'atk' : 'idle';
               if (f.poseHolder.curPose !== targetPose) {
@@ -27876,6 +27971,91 @@
               oy = floatBob + s * 0.36;
               scY = 1.0 + s * 0.07;
               rot = -dir * s * 0.14;
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'sword_slash') {
+              // ⚔️ Alexander: Fast royal forward charge + crisp slash follow-through + gold afterimages
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              const dist = Math.max(1.75, baseXSpan * 1.38);
+              if (p < 0.45) {
+                const fp = p / 0.45;
+                const ease = 1 - Math.pow(1 - fp, 2);
+                ox = f.baseX + dir * ease * dist;
+                oy = floatBob + Math.sin(fp * Math.PI) * 0.38;
+                rot = -dir * ease * 0.22;
+                scXMul = 1.0 + ease * 0.08;
+              } else {
+                const bp = (p - 0.45) / 0.55;
+                ox = f.baseX + dir * (1 - bp) * dist;
+                oy = floatBob + Math.sin(bp * Math.PI) * 0.18;
+                rot = -dir * (1 - bp) * 0.16;
+              }
+              f.ghostCooldown -= dt;
+              if (f.ghostCooldown <= 0 && p > 0.06 && p < 0.65) {
+                f.ghostCooldown = 0.065;
+                spawnAfterimage(f, 0xfde047);
+              }
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'command') {
+              // 💣 Napoleon: Grounded authoritative commander stance + crisp forward order & artillery recoil
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              if (p < 0.32) {
+                const lp = p / 0.32;
+                ox = f.baseX + dir * lp * 0.30;
+                rot = -dir * lp * 0.11;
+                scY = 1.0 + lp * 0.05;
+              } else {
+                const rp = (p - 0.32) / 0.68;
+                const kick = Math.sin(rp * Math.PI);
+                ox = f.baseX + dir * (0.30 * (1 - rp) - kick * 0.24);
+                rot = dir * kick * 0.09;
+                scY = 1.0 + (1 - rp) * 0.03;
+              }
+              oy = floatBob * 0.35; // Stay firmly planted on the ground
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'invent') {
+              // ⚙️ Da Vinci: Smooth inspiration float + golden aura pulse
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              const s = Math.sin(p * Math.PI);
+              ox = f.baseX + dir * s * 0.18;
+              oy = floatBob + s * 0.24;
+              rot = -dir * Math.sin(p * Math.PI * 2) * 0.07;
+              scXMul = 1.0 + s * 0.05;
+              scY = 1.0 + s * 0.05;
+              f.auraMat.color.setHex(0xf59e0b);
+              f.auraMat.opacity = Math.max(f.auraMat.opacity, s * 0.72);
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'astronomy') {
+              // 🌌 Copernicus: Calm mystic levitation rise + indigo-blue celestial glow
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              const s = Math.sin(p * Math.PI);
+              ox = f.baseX - dir * s * 0.10;
+              oy = floatBob + s * 0.46;
+              rot = dir * s * 0.06;
+              scY = 1.0 + s * 0.06;
+              f.auraMat.color.setHex(0x60a5fa);
+              f.auraMat.opacity = Math.max(f.auraMat.opacity, s * 0.80);
+              if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
+            } else if (f.state === 'throw_flask') {
+              // 💥 Nobel: Crisp wind-back then snappy forward throw follow-through!
+              f.stateT += dt;
+              const p = Math.min(1, f.stateT / f.stateDur);
+              if (p < 0.28) {
+                const wp = p / 0.28;
+                ox = f.baseX - dir * wp * 0.34;
+                rot = dir * wp * 0.18;
+                scY = 1.0 - wp * 0.06;
+              } else {
+                const tp = (p - 0.28) / 0.72;
+                const snap = Math.sin(tp * Math.PI);
+                ox = f.baseX + dir * (snap * 0.56 - (1 - tp) * 0.12);
+                oy = floatBob + snap * 0.22;
+                rot = -dir * snap * 0.22;
+                scXMul = 1.0 + snap * 0.07;
+              }
               if (p >= 1) { f.state = 'idle'; f.auraMat.opacity = 0; }
             } else if (f.state === 'hit') {
               f.stateT += dt;
