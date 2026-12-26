@@ -699,17 +699,20 @@
     .tourn-preset-btn {
       flex: 1 1 0;
       min-width: 0;
-      padding: 6px 4px;
+      padding: 6px 2px;
       border-radius: 8px;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 900;
-      letter-spacing: 0.03em;
+      letter-spacing: 0;
       text-align: center;
       white-space: nowrap;
       border: 1px solid rgba(100,116,139,0.55);
       background: linear-gradient(180deg, #1e293b, #0f172a);
       color: #cbd5e1;
       transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .tourn-preset-btn.is-hero {
+      flex: 1.42 1 0;
     }
     .tourn-preset-btn:active { transform: scale(0.95); }
     .tourn-preset-btn.is-active {
@@ -719,14 +722,19 @@
       box-shadow: 0 0 12px rgba(251,191,36,0.55);
     }
     .tourn-preset-btn.is-clear {
-      flex: 0.78 1 0;
+      flex: 0.85 1 0;
       background: rgba(15,23,42,0.85);
       border-color: rgba(71,85,105,0.65);
       color: #94a3b8;
     }
+    #tourn-setup-grid {
+      grid-auto-rows: max-content;
+    }
     .tourn-roster-card {
       position: relative;
-      aspect-ratio: 3 / 4;
+      width: 100%;
+      height: 0;
+      padding-bottom: 133.333%;
       border-radius: 12px;
       overflow: hidden;
       background: #090d16;
@@ -745,6 +753,8 @@
       opacity: 0.54;
     }
     .tourn-roster-card img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -9510,8 +9520,8 @@
           ability: '52日目のフランスに到着するとずかんに登録されるよ！',
           desc: '「余の辞書に不可能の文字はない」で有名なフランスの英雄！アルプス越えを成しとげた鋭い戦術と頭脳でヨーロッパを席巻したリーダーだ！',
           img: './assets/images/hero_napoleon.jpg',
-          winImg: './assets/images/hero_napoleon_win.jpg',
-          loseImg: './assets/images/hero_napoleon_lose.jpg'
+          winImg: './assets/images/hero_napoleon_win.jpg%20.jpg',
+          loseImg: './assets/images/hero_napoleon_lose.jpg%20.jpg'
         },
         {
           id: 'eu_davinci', continentKey: 'europe', elemType: 'wind', dexNo: 'EU-02', continent: 'イタリア（63日目）', minStamps: 63,
@@ -9520,9 +9530,9 @@
           skill: '🎨 ルネサンス大発明',
           ability: '63日目のイタリアに到着するとずかんに登録されるよ！',
           desc: '『モナ・リザ』を描いた大画家であり、飛行機やロボットの設計図まで考えた史上最高の万能の天才だ！',
-          img: './assets/images/hero_davinci.jpg',
+          img: './assets/images/hero_davinci.jpg%20.jpg',
           winImg: './assets/images/hero_davinci_win.jpg',
-          loseImg: './assets/images/hero_davinci_lose.jpg'
+          loseImg: './assets/images/hero_davinci_lose.jpg%20.jpg'
         },
         {
           id: 'eu_alexander', continentKey: 'europe', elemType: 'fire', dexNo: 'EU-03', continent: 'ギリシャ（73日目）', minStamps: 73,
@@ -9531,9 +9541,9 @@
           skill: '⚔️ ファランクス突撃',
           ability: '73日目のギリシャに到着するとずかんに登録されるよ！',
           desc: '20歳で王となり、一度も戦いに負けることなく大帝国を築いた伝説の若き大王！',
-          img: './assets/images/hero_alexander.jpg',
+          img: './assets/images/hero_alexander.jpg%20.jpg',
           winImg: './assets/images/hero_alexander_win.jpg',
-          loseImg: './assets/images/hero_alexander_lose.jpg'
+          loseImg: './assets/images/hero_alexander_lose.jpg%20.jpg'
         },
         {
           id: 'eu_copernicus', continentKey: 'europe', elemType: 'water', dexNo: 'EU-04', continent: 'ポーランド（84日目）', minStamps: 84,
@@ -9542,9 +9552,9 @@
           skill: '🔭 地動説のひらめき',
           ability: '84日目のポーランドに到着するとずかんに登録されるよ！',
           desc: '「地球が太陽のまわりを回っている！」という地動説をとなえ、世界の常識をくつがえしたポーランドの天文学者だ！',
-          img: './assets/images/hero_copernicus.jpg',
+          img: './assets/images/hero_copernicus.jpg%20.jpg',
           winImg: './assets/images/hero_copernicus_win.jpg',
-          loseImg: './assets/images/hero_copernicus_lose.jpg'
+          loseImg: './assets/images/hero_copernicus_lose.jpg%20.jpg'
         },
         {
           id: 'eu_nobel', continentKey: 'europe', elemType: 'fire', dexNo: 'EU-05', continent: 'スウェーデン（90日目）', minStamps: 90,
@@ -9553,9 +9563,9 @@
           skill: '🏆 ノーベル・スパーク',
           ability: '90日目のスウェーデンに到着するとずかんに登録されるよ！',
           desc: '世界最高峰の賞「ノーベル賞」をつくったスウェーデンの大発明家！科学の力で人類の未来を切りひらいたぞ！',
-          img: './assets/images/hero_nobel.jpg',
+          img: './assets/images/hero_nobel.jpg%20.jpg',
           winImg: './assets/images/hero_nobel_win.jpg',
-          loseImg: './assets/images/hero_nobel_lose.jpg'
+          loseImg: './assets/images/hero_nobel_lose.jpg%20.jpg'
         }
       ];
 
@@ -11313,7 +11323,7 @@
         }
         if (step === 63) {
           const childName = appState.childName || 'Keigo';
-          const heroImg = './assets/images/hero_davinci.jpg';
+          const heroImg = './assets/images/hero_davinci.jpg%20.jpg';
           return {
             step: 63,
             title: '🎨 万能の天才！ダ・ヴィンチと出会おう！',
@@ -11427,7 +11437,7 @@
         }
         if (step === 73) {
           const childName = appState.childName || 'Keigo';
-          const heroImg = './assets/images/hero_alexander.jpg';
+          const heroImg = './assets/images/hero_alexander.jpg%20.jpg';
           return {
             step: 73,
             title: '⚔️ 世界をつないだ冒険王！アレクサンドロス大王！',
@@ -11541,7 +11551,7 @@
         }
         if (step === 84) {
           const childName = appState.childName || 'Keigo';
-          const heroImg = './assets/images/hero_copernicus.jpg';
+          const heroImg = './assets/images/hero_copernicus.jpg%20.jpg';
           return {
             step: 84,
             title: '🔭 宇宙の常識をくつがえした！コペルニクス！',
@@ -11656,7 +11666,7 @@
         }
         if (step === 90) {
           const childName = appState.childName || 'Keigo';
-          const heroImg = './assets/images/hero_nobel.jpg';
+          const heroImg = './assets/images/hero_nobel.jpg%20.jpg';
           return {
             step: 90,
             title: '🏆 ノーベル賞をつくった発明家！ノーベル！',
@@ -28764,9 +28774,13 @@
             });
             if (rivalAdded) saveState();
           }
-          $('result-win-img').src = sim.winner.winImg || sim.winner.img;
+          const rwImg = $('result-win-img');
+          rwImg.onerror = () => { rwImg.onerror = null; if (sim.winner.img && rwImg.src !== sim.winner.img) rwImg.src = sim.winner.img; };
+          rwImg.src = sim.winner.winImg || sim.winner.img;
           $('result-win-name').textContent = sim.winner.name;
-          $('result-lose-img').src = sim.loser.loseImg || sim.loser.img;
+          const rlImg = $('result-lose-img');
+          rlImg.onerror = () => { rlImg.onerror = null; if (sim.loser.img && rlImg.src !== sim.loser.img) rlImg.src = sim.loser.img; };
+          rlImg.src = sim.loser.loseImg || sim.loser.img;
           $('result-lose-name').textContent = sim.loser.name;
           $('result-reason-text').textContent = sim.reason;
 
@@ -29364,7 +29378,9 @@
             : `👑 通算 ${totalWins}回目の最強王！！`;
         }
         $('champ-name').textContent = champ.name;
-        $('champ-img').src = champ.winImg || champ.img;
+        const chImg = $('champ-img');
+        chImg.onerror = () => { chImg.onerror = null; if (champ.img && chImg.src !== champ.img) chImg.src = champ.img; };
+        chImg.src = champ.winImg || champ.img;
         $('champ-comment').textContent = `${champ.name}が全試合を勝ちぬいて、きょうの最強王に輝いたよ！！`;
         showTournamentPhase('tourn-phase-champion');
         playSfx('fanfare');
@@ -30641,7 +30657,7 @@
               const isHeroOnly = selCount === heroIds.length && heroIds.every((id) => selectedIds.has(id));
               const heroBtn = document.createElement('button');
               heroBtn.type = 'button';
-              heroBtn.className = `tourn-preset-btn ${isHeroOnly ? 'is-active' : ''}`;
+              heroBtn.className = `tourn-preset-btn is-hero ${isHeroOnly ? 'is-active' : ''}`;
               heroBtn.textContent = `偉人${heroIds.length}名`;
               heroBtn.addEventListener('click', () => {
                 playSfx('tap');
