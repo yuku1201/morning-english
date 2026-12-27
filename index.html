@@ -47698,28 +47698,28 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           rules: [
             {
               tag: 'ステップ①',
-              body: 'まず <b>「うごきのことば」</b> があるか見よう！',
-              sub: 'play（する）・like（すき）・study（べんきょう）みたいな「うごき」が <b>ない→Is</b>、<b>ある→Do / Does</b> だよ！',
-              ex: 'うごきなし ＝ Is ／ うごきあり ＝ Do か Does',
+              body: '<b>play・like・want・study</b> があるか見よう！',
+              sub: '「〜する・すき・ほしい」のことば（動詞）が <b>ない→Is</b>、<b>ある→Do / Does</b> だよ！',
+              ex: 'なし ＝ Is ／ play・like などあり ＝ Do か Does',
               say: ''
             },
             {
               tag: 'Is',
-              body: 'うごきが <b>ない</b> とき（「〜ですか？」）',
-              sub: 'きもち・なまえ・ばしょを聞くときは <b>Is</b> を使うよ！',
+              body: '<b>「〜ですか？」だけ</b> のとき',
+              sub: 'play や like がなく、ようす・なまえ・ばしょを聞くときは <b>Is</b> を使うよ！',
               ex: 'Is he happy?（かれは うれしいですか？）',
               say: 'Is he happy?'
             },
             {
               tag: 'Does',
-              body: '<b>1人（he / she / 名前）</b> ＋ うごき',
+              body: '<b>1人（he / she / 名前）</b> ＋ play / like など',
               sub: '「かれ・かのじょ・あせい」など <b>1人</b> のときは、<b>sがつく Does</b> になるよ！',
               ex: 'Does she play volleyball?（かのじょは バレーをしますか？）',
               say: 'Does she play volleyball?'
             },
             {
               tag: 'Do',
-              body: '<b>you / they / 2人以上</b> ＋ うごき',
+              body: '<b>you / they（2人以上）</b> ＋ play / like など',
               sub: '「あなた（you）」や「2人以上（they）」のときは <b>Do</b>！これで3つ全部スッキリ！',
               ex: 'Do you like curry?（あなたは カレーがすきですか？）',
               say: 'Do you like curry?'
@@ -47727,19 +47727,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           ],
           groups: [
             [
-              { q: '(   ) he a good player?', ja: 'かれは じょうずな 選手ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'うごきのことばがないので Is！' },
-              { q: '(   ) she from Osaka?', ja: 'かのじょは 大阪の 出身ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'うごきのことばがないので Is！' },
-              { q: '(   ) it cold today?', ja: 'きょうは さむいですか？', a: 'Is', d: ['Do', 'Does'], tip: 'うごきのことばがないので Is！' }
+              { q: '(   ) he a good player?', ja: 'かれは じょうずな 選手ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'play や like がない「〜ですか？」の文なので Is！' },
+              { q: '(   ) she from Osaka?', ja: 'かのじょは 大阪の 出身ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'play や like がない「〜ですか？」の文なので Is！' },
+              { q: '(   ) it cold today?', ja: 'きょうは さむいですか？', a: 'Is', d: ['Do', 'Does'], tip: 'play や like がない「〜ですか？」の文なので Is！' }
             ],
             [
-              { q: '(   ) she play volleyball?', ja: 'かのじょは バレーを しますか？', a: 'Does', d: ['Do', 'Is'], tip: 'she（1人）＋ play（うごき）なので Does！' },
-              { q: '(   ) your brother like curry?', ja: 'おとうとは カレーが すきですか？', a: 'Does', d: ['Do', 'Is'], tip: 'your brother（1人）＋ like（うごき）なので Does！' },
-              { q: '(   ) Asei study English on Saturday?', ja: 'あせいくんは 土曜日に 英語を べんきょうしますか？', a: 'Does', d: ['Do', 'Is'], tip: 'Asei（1人）＋ study（うごき）なので Does！' }
+              { q: '(   ) she play volleyball?', ja: 'かのじょは バレーを しますか？', a: 'Does', d: ['Do', 'Is'], tip: 'she（1人）＋ play なので Does！' },
+              { q: '(   ) your brother like curry?', ja: 'おとうとは カレーが すきですか？', a: 'Does', d: ['Do', 'Is'], tip: 'your brother（1人）＋ like なので Does！' },
+              { q: '(   ) Asei study English on Saturday?', ja: 'あせいくんは 土曜日に 英語を べんきょうしますか？', a: 'Does', d: ['Do', 'Is'], tip: 'Asei（1人）＋ study なので Does！' }
             ],
             [
-              { q: '(   ) you like pandas?', ja: 'あなたは パンダが すきですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ like（うごき）なので Do！' },
-              { q: '(   ) they play soccer after school?', ja: 'かれらは 放課後に サッカーを しますか？', a: 'Do', d: ['Does', 'Is'], tip: 'they（2人以上）＋ play（うごき）なので Do！' },
-              { q: '(   ) you want to win?', ja: 'あなたは かちたいですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ want（うごき）なので Do！' }
+              { q: '(   ) you like pandas?', ja: 'あなたは パンダが すきですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ like なので Do！' },
+              { q: '(   ) they play soccer after school?', ja: 'かれらは 放課後に サッカーを しますか？', a: 'Do', d: ['Does', 'Is'], tip: 'they（2人以上）＋ play なので Do！' },
+              { q: '(   ) you want to win?', ja: 'あなたは かちたいですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ want なので Do！' }
             ]
           ]
         }
@@ -48120,7 +48120,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             <div class="f25-vol-camp-choices">
               <button type="button" class="f25-vol-camp-opt primary" id="f25-camp-pick-host">
                 <div class="f25-vol-camp-face xs"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
-                <div><div>🔥 ${host.shortName}選手（${host.nick}）と特訓する！</div><div style="font-size:11.5px;color:#92400e;">✨ きみ＆どうぶつがパワーアップ！（何が上がるかはお楽しみ）</div></div>
+                <div style="font-size:15px;">🔥 #${host.num} ${host.nick}（${host.shortName}選手）と特訓する！</div>
               </button>
               <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-pick-other">
                 <span style="font-size:18px;">👀</span>
@@ -48174,10 +48174,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             const p = VOLLEY_MARVELOUS_PLAYERS[cid];
             return `<button type="button" class="f25-vol-camp-opt" data-camp-coach="${cid}">
               <div class="f25-vol-camp-face xs"><img src="${ART[p.artKey] || ''}" alt="${p.name}"></div>
-              <div>
-                <div>#${p.num} ${p.nick}（${p.shortName}選手）</div>
-                <div style="font-size:11.5px;color:#34d399;">✨ きみ＆どうぶつと特別特訓！（何が上がるかはお楽しみ）</div>
-              </div>
+              <div style="font-size:15px;">#${p.num} ${p.nick}（${p.shortName}選手）</div>
             </button>`;
           }).join('');
           card.innerHTML = `
@@ -48213,10 +48210,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             const sel = (volleyCampState.buddyId === bid);
             return `<button type="button" class="f25-vol-camp-opt${sel ? ' primary' : ''}" data-camp-buddy="${bid}">
               <div class="f25-vol-camp-face xs animal"><img src="${ART[b.artKey] || ''}" alt="${b.name}"></div>
-              <div>
-                <div>${b.name}</div>
-                <div style="font-size:11.5px;color:${sel ? '#92400e' : '#94a3b8'};">きみと一緒に 特別特訓をうける！</div>
-              </div>
+              <div style="font-size:15px;">${b.name}</div>
             </button>`;
           }).join('');
           card.innerHTML = `
