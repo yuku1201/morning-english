@@ -5417,7 +5417,9 @@
 }
 .f25-vol-camp-banner {
   position: relative;
-  background: linear-gradient(125deg, #064e3b 0%, #059669 58%, #047857 100%);
+  background:
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.05) 0 10px, transparent 10px 20px),
+    linear-gradient(125deg, #064e3b 0%, #059669 55%, #047857 100%);
   border-bottom: 3px solid #f59e0b;
   padding: 10px 14px;
   display: flex;
@@ -47844,22 +47846,28 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       const VOLLEY_MV_CAMP_STAT_MAP = {
         mv_furukawa: { stat: 'atk', statJa: 'アタック（ATK）', shortJa: 'アタック特訓',
           drillMenu: 'コーチのトスを 3Dスパイクで打ちぬけ！', drillColor: '#ef4444',
-          greet: 'やった！あたしを選んでくれたんだ！よし、コートでトス上げるから全力でスパイク打ちこもう！！' },
+          greet: 'やった！あたしを選んでくれたんだ！よし、いっしょに特訓するどうぶつを1ぴき連れておいで！',
+          clearMsg: 'ナイス特訓！！きみたち、もっと強くなったね！コートに応援フラッグも立てておいたよ！' },
         mv_naruse:   { stat: 'blk', statJa: 'ブロック（BLK）', shortJa: 'ブロック特訓',
           drillMenu: 'コーチのスパイクを ネット前でドシャット！', drillColor: '#10b981',
-          greet: 'ふふ、アイリから聞いたよ！あたしがスパイク打つから、高い壁ブロックのコツをつかもうね！' },
+          greet: 'ふふ、アイリから聞いたよ！選んでくれてうれしいな。いっしょに特訓するどうぶつをえらんでね！',
+          clearMsg: 'すごい吸収力だね！次の強敵にも絶対負けないよ！コートに応援フラッグも立てておいたよ！' },
         mv_akahoshi: { stat: 'tec', statJa: 'テク（TEC）',     shortJa: 'テク特訓',
           drillMenu: 'コーチのフェイントに反応して テク返し！', drillColor: '#38bdf8',
-          greet: 'おっ、アイリじゃなくあたしを指名してくれたんだ！コートで揺さぶるから、フェイント返しの極意を覚えよう！' },
+          greet: 'おっ、アイリじゃなくあたしを指名してくれたんだ！いいセンスしてるね！いっしょに特訓するどうぶつはだれにする？',
+          clearMsg: 'バッチリ！その調子ならもっと上までいけるよ！コートに応援フラッグも立てておいたよ！' },
         mv_tokumoto: { stat: 'def', statJa: 'しゅび（DEF）',   shortJa: '守備特訓',
           drillMenu: 'コーチの強打を ダイブレシーブで拾え！', drillColor: '#eab308',
-          greet: 'わぁ、ありがとう！あたしが強打を打つから、どんなボールも拾うねばりレシーブを練習しよう！' },
+          greet: 'わぁ、あたしを選んでくれたんだ！ありがとう！いっしょにがんばるどうぶつを1ぴきえらんでね！',
+          clearMsg: '最後まであきらめない姿、すごくかっこよかったよ！コートに応援フラッグも立てておいたよ！' },
         mv_fukumura: { stat: 'srv', statJa: 'サーブ（SRV）',   shortJa: 'サーブ特訓',
           drillMenu: 'コートの奥へ 剛速ジャンプサーブを決めろ！', drillColor: '#facc15',
-          greet: 'よし、あたしが相手コートで待つよ！きみと仲間の剛速サーブ、思いきり打ちこんできて！' },
+          greet: 'よし、あたしと特訓だね！いっしょにコートへ行くどうぶつを1ぴきえらんでおいで！',
+          clearMsg: 'ナイスショット連発だったね！コートに応援フラッグも立てておいたよ！' },
         mv_glayce:   { stat: 'atk', statJa: 'アタック（ATK）', shortJa: '超高打点特訓',
           drillMenu: 'コーチのトスを 超高打点スパイクで決めろ！', drillColor: '#f59e0b',
-          greet: 'やったね！187cmのパワースパイクのひみつ、3Dコートで特別に教えてあげる！' }
+          greet: 'やったね！いっしょに特訓するどうぶつを1ぴきえらんで、コートへ行こう！',
+          clearMsg: 'ファンタスティック！！きみたち最高だよ！コートに応援フラッグも立てておいたよ！' }
       };
 
       const VOLLEY_MV_CAMP_LESSONS = {
@@ -47869,13 +47877,13 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           rules: [
             {
               kind: 'fork',
-              title: 'まず play・like・want・study があるか見よう！',
-              leftTop: 'play / like が なし',
+              title: 'まず どっちの文か 見分けよう！',
+              leftTop: 'それ以外',
               leftBig: 'Is',
-              leftSub: '「〜ですか？」だけ',
-              rightTop: 'play / like が あり',
+              leftSub: 'うれしい・さむい・だれ・どこ',
+              rightTop: 'うごき・好き・ほしい・持ってる',
               rightBig: 'Do / Does',
-              rightSub: '〜する・すき・ほしい',
+              rightSub: 'する・行く・食べる・好き…',
               say: ''
             },
             {
@@ -47883,8 +47891,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               kwClass: 'kw-is', hlClass: 'hl-is',
               kw: 'Is',
               mid: 'he / she / it',
-              end: 'happy / from Osaka?',
-              note: 'play や like がない「ようす・ばしょ」を聞くとき！',
+              end: 'それ以外（うれしい・どこ…）',
+              note: 'うごき・好き・ほしい・持ってる 以外は Is！',
               enHtml: '<span class="hl-is">Is</span> he happy?',
               ja: 'かれは うれしいですか？',
               say: 'Is he happy?'
@@ -47893,8 +47901,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               kind: 'formula',
               kwClass: 'kw-does', hlClass: 'hl-does',
               kw: 'Does',
-              mid: '1人（she / 名前）',
-              end: 'play / like / study',
+              mid: '1人（he / she / 名前）',
+              end: 'うごき・好き・ほしい・持ってる',
               note: '1人のときは s がつく Does！',
               enHtml: '<span class="hl-does">Does</span> she play volleyball?',
               ja: 'かのじょは バレーをしますか？',
@@ -47904,8 +47912,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               kind: 'formula',
               kwClass: 'kw-do', hlClass: 'hl-do',
               kw: 'Do',
-              mid: 'you / they（2人以上）',
-              end: 'like / play / want',
+              mid: 'you / 2人以上（they）',
+              end: 'うごき・好き・ほしい・持ってる',
               note: 'you や 2人以上のときは Do！',
               enHtml: '<span class="hl-do">Do</span> you like curry?',
               ja: 'あなたは カレーがすきですか？',
@@ -47914,19 +47922,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           ],
           groups: [
             [
-              { q: '(   ) he a good player?', ja: 'かれは じょうずな 選手ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'play や like がない「〜ですか？」の文なので Is！' },
-              { q: '(   ) she from Osaka?', ja: 'かのじょは 大阪の 出身ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'play や like がない「〜ですか？」の文なので Is！' },
-              { q: '(   ) it cold today?', ja: 'きょうは さむいですか？', a: 'Is', d: ['Do', 'Does'], tip: 'play や like がない「〜ですか？」の文なので Is！' }
+              { q: '(   ) he a good player?', ja: 'かれは じょうずな 選手ですか？', a: 'Is', d: ['Do', 'Does'], tip: '「だれ・どんな人」（それ以外）なので Is！' },
+              { q: '(   ) she from Osaka?', ja: 'かのじょは 大阪の 出身ですか？', a: 'Is', d: ['Do', 'Does'], tip: '「どこ出身」（それ以外）なので Is！' },
+              { q: '(   ) it cold today?', ja: 'きょうは さむいですか？', a: 'Is', d: ['Do', 'Does'], tip: '「さむい」（それ以外）なので Is！' }
             ],
             [
-              { q: '(   ) she play volleyball?', ja: 'かのじょは バレーを しますか？', a: 'Does', d: ['Do', 'Is'], tip: 'she（1人）＋ play なので Does！' },
-              { q: '(   ) your brother like curry?', ja: 'おとうとは カレーが すきですか？', a: 'Does', d: ['Do', 'Is'], tip: 'your brother（1人）＋ like なので Does！' },
-              { q: '(   ) Asei study English on Saturday?', ja: 'あせいくんは 土曜日に 英語を べんきょうしますか？', a: 'Does', d: ['Do', 'Is'], tip: 'Asei（1人）＋ study なので Does！' }
+              { q: '(   ) she play volleyball?', ja: 'かのじょは バレーを しますか？', a: 'Does', d: ['Do', 'Is'], tip: 'she（1人）＋ うごき（play）なので Does！' },
+              { q: '(   ) your brother like curry?', ja: 'おとうとは カレーが すきですか？', a: 'Does', d: ['Do', 'Is'], tip: 'your brother（1人）＋ 好き（like）なので Does！' },
+              { q: '(   ) Asei study English on Saturday?', ja: 'あせいくんは 土曜日に 英語を べんきょうしますか？', a: 'Does', d: ['Do', 'Is'], tip: 'Asei（1人）＋ うごき（study）なので Does！' }
             ],
             [
-              { q: '(   ) you like pandas?', ja: 'あなたは パンダが すきですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ like なので Do！' },
-              { q: '(   ) they play soccer after school?', ja: 'かれらは 放課後に サッカーを しますか？', a: 'Do', d: ['Does', 'Is'], tip: 'they（2人以上）＋ play なので Do！' },
-              { q: '(   ) you want to win?', ja: 'あなたは かちたいですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ want なので Do！' }
+              { q: '(   ) you like pandas?', ja: 'あなたは パンダが すきですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ 好き（like）なので Do！' },
+              { q: '(   ) they play soccer after school?', ja: 'かれらは 放課後に サッカーを しますか？', a: 'Do', d: ['Does', 'Is'], tip: 'they（2人以上）＋ うごき（play）なので Do！' },
+              { q: '(   ) you want to win?', ja: 'あなたは かちたいですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ ほしい・したい（want）なので Do！' }
             ]
           ]
         }
@@ -47942,11 +47950,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           coachIds: ['mv_furukawa', 'mv_naruse', 'mv_akahoshi', 'mv_tokumoto'],
           otherLabel: 'ほかの3人（ラナ・ナナセ・ナル）から えらぶ…',
           pitchSlides: [
-            'すごいじゃん！ここまで <b>4人</b> に勝つなんて、ほんとに強くなったね！',
-            'よかったら、あたしが特別に <b style="color:#d97706;">スペシャル特訓</b> してあげよっか？',
-            '……あ、でも、もし <b style="color:#059669;">ラナ・ナナセ・ナル</b> の方がよければ、そっち呼んでくるけど……どうする？'
+            'うわ〜っ、負けちゃった！ここまで <b>4人</b> ぬくなんて、きみたち本当にすごいじゃん！',
+            'よかったら、このあとあたしが <b style="color:#d97706;">特別な練習</b> つきあってあげよっか？',
+            '……あ、でも、もし <b style="color:#059669;">ラナ・ナナセ・ナル</b> の方がいいなら、そっち呼んでくるけど……どうする？'
           ],
-          hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね！だれと特訓する？'
+          hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね。だれと特訓する？'
         }
       ];
 
@@ -48525,7 +48533,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             <div class="f25-vol-camp-banner">
               <div class="f25-vol-camp-banner-title">
                 <span class="f25-vol-camp-num">${ballNum}/${need}球</span>
-                🏐 ${coachMeta.shortJa}（${actorLabel}）
+                🏐 ${coach.nick}と特訓（${actorLabel}）
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
                 <button type="button" id="f25-camp-review-tip" style="padding:2px 8px;border-radius:999px;border:1px solid #facc15;background:rgba(15,23,42,0.45);color:#fef08a;font-size:11px;font-weight:800;cursor:pointer;">📖 コツ</button>
@@ -48623,7 +48631,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 <div class="f25-vol-camp-face sm"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
                 <div class="f25-vol-camp-speech" style="font-size:13px;padding:9px 11px;">
                   <div class="speaker">#${coach.num} ${coach.nick}</div>
-                  ナイス特訓！！これで次の強敵にも負けないね！応援フラッグも立てておいたよ！
+                  ${coachMeta.clearMsg || 'ナイス特訓！！コートに応援フラッグも立てておいたよ！'}
                 </div>
               </div>
               <div style="text-align:center;font-size:12px;font-weight:900;color:#fde047;margin-bottom:6px;">⚡ ${coachMeta.statJa} がアップ！</div>
