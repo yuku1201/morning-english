@@ -5197,6 +5197,177 @@
   text-align: center;
 }
 .f25-vol-camp-btn:active { transform: scale(0.98); }
+/* v367: Visual color-coded English lesson diagrams & RPG Power-Up cards */
+.f25-vol-camp-modal.camp-3d-dock .f25-vol-camp-card {
+  max-height: 46dvh;
+  display: flex;
+  flex-direction: column;
+}
+.f25-vol-camp-modal.camp-3d-dock .f25-vol-camp-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 9px 12px 10px;
+}
+.f25-vol-camp-banner-face {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid #facc15;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: radial-gradient(circle at 50% 35%, #34d399 0%, #065f46 100%);
+}
+.f25-vol-camp-banner-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 11%;
+  transform: scale(3.4);
+  transform-origin: 50% 14%;
+  display: block;
+}
+.f25-vol-fork-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.f25-vol-fork-card {
+  border-radius: 14px;
+  padding: 9px 8px;
+  text-align: center;
+  border: 2px solid;
+  animation: f25CampSlideIn 0.2s ease-out;
+}
+.f25-vol-fork-card.is-c {
+  background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+  border-color: #0284c7;
+  color: #0c4a6e;
+}
+.f25-vol-fork-card.do-c {
+  background: linear-gradient(180deg, #ffedd5 0%, #fed7aa 100%);
+  border-color: #ea580c;
+  color: #7c2d12;
+}
+.f25-vol-fork-big {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+}
+.f25-vol-formula-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 7px;
+}
+.f25-vol-fchip {
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.f25-vol-fchip.kw-is   { background: linear-gradient(135deg, #0284c7, #38bdf8); color: #fff; font-size: 16px; box-shadow: 0 3px 8px rgba(2,132,199,0.35); }
+.f25-vol-fchip.kw-does { background: linear-gradient(135deg, #ea580c, #fb923c); color: #fff; font-size: 16px; box-shadow: 0 3px 8px rgba(234,88,12,0.35); }
+.f25-vol-fchip.kw-do   { background: linear-gradient(135deg, #059669, #10b981); color: #fff; font-size: 16px; box-shadow: 0 3px 8px rgba(5,150,105,0.35); }
+.f25-vol-fchip.sub     { background: #fef3c7; color: #92400e; border: 1.5px solid #f59e0b; }
+.f25-vol-fchip.verb    { background: #e0e7ff; color: #3730a3; border: 1.5px solid #818cf8; }
+.f25-vol-fplus {
+  font-size: 13px;
+  font-weight: 900;
+  color: #64748b;
+}
+.f25-vol-ex-box {
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 12px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f25-vol-ex-en {
+  font-size: 15.5px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+}
+.f25-vol-ex-en .hl-is   { color: #38bdf8; text-decoration: underline; text-underline-offset: 3px; }
+.f25-vol-ex-en .hl-does { color: #fb923c; text-decoration: underline; text-underline-offset: 3px; }
+.f25-vol-ex-en .hl-do   { color: #34d399; text-decoration: underline; text-underline-offset: 3px; }
+.f25-vol-ex-ja {
+  font-size: 11.5px;
+  color: #cbd5e1;
+  font-weight: 700;
+  margin-top: 2px;
+}
+.f25-vol-pow-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 4px 0 12px;
+}
+.f25-vol-pow-card {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 2px solid #f59e0b;
+  border-radius: 16px;
+  padding: 10px 8px 11px;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 12px rgba(245, 158, 11, 0.2) inset;
+  animation: f25CampSlideIn 0.28s ease-out;
+}
+.f25-vol-pow-ava {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 6px;
+  border-radius: 14px;
+  border: 2.5px solid #facc15;
+  background: radial-gradient(circle at 50% 35%, #fef08a 0%, #f59e0b 85%);
+  overflow: hidden;
+}
+.f25-vol-pow-ava img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+  transform: scale(1.85);
+  transform-origin: 50% 24%;
+  display: block;
+}
+.f25-vol-pow-ava.boy img {
+  object-position: 50% 16%;
+  transform: scale(2.45);
+  transform-origin: 50% 18%;
+}
+.f25-vol-pow-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #f8fafc;
+  margin-bottom: 5px;
+}
+.f25-vol-pow-stat {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f59e0b 0%, #facc15 100%);
+  color: #451a03;
+  font-size: 12.5px;
+  font-weight: 900;
+  margin-bottom: 5px;
+}
+.f25-vol-pow-exp {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid #38bdf8;
+  color: #7dd3fc;
+  font-size: 11px;
+  font-weight: 900;
+}
 .f25-vol-camp-done-pill {
   margin-top: 6px;
   padding: 6px 10px;
@@ -47697,31 +47868,47 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           intro: '試合でもよく出る3つの聞き方だよ！コツを覚えたら、すぐ3球チャレンジしよう！',
           rules: [
             {
-              tag: 'ステップ①',
-              body: '<b>play・like・want・study</b> があるか見よう！',
-              sub: '「〜する・すき・ほしい」のことば（動詞）が <b>ない→Is</b>、<b>ある→Do / Does</b> だよ！',
-              ex: 'なし ＝ Is ／ play・like などあり ＝ Do か Does',
+              kind: 'fork',
+              title: 'まず play・like・want・study があるか見よう！',
+              leftTop: 'play / like が なし',
+              leftBig: 'Is',
+              leftSub: '「〜ですか？」だけ',
+              rightTop: 'play / like が あり',
+              rightBig: 'Do / Does',
+              rightSub: '〜する・すき・ほしい',
               say: ''
             },
             {
-              tag: 'Is',
-              body: '<b>「〜ですか？」だけ</b> のとき',
-              sub: 'play や like がなく、ようす・なまえ・ばしょを聞くときは <b>Is</b> を使うよ！',
-              ex: 'Is he happy?（かれは うれしいですか？）',
+              kind: 'formula',
+              kwClass: 'kw-is', hlClass: 'hl-is',
+              kw: 'Is',
+              mid: 'he / she / it',
+              end: 'happy / from Osaka?',
+              note: 'play や like がない「ようす・ばしょ」を聞くとき！',
+              enHtml: '<span class="hl-is">Is</span> he happy?',
+              ja: 'かれは うれしいですか？',
               say: 'Is he happy?'
             },
             {
-              tag: 'Does',
-              body: '<b>1人（he / she / 名前）</b> ＋ play / like など',
-              sub: '「かれ・かのじょ・あせい」など <b>1人</b> のときは、<b>sがつく Does</b> になるよ！',
-              ex: 'Does she play volleyball?（かのじょは バレーをしますか？）',
+              kind: 'formula',
+              kwClass: 'kw-does', hlClass: 'hl-does',
+              kw: 'Does',
+              mid: '1人（she / 名前）',
+              end: 'play / like / study',
+              note: '1人のときは s がつく Does！',
+              enHtml: '<span class="hl-does">Does</span> she play volleyball?',
+              ja: 'かのじょは バレーをしますか？',
               say: 'Does she play volleyball?'
             },
             {
-              tag: 'Do',
-              body: '<b>you / they（2人以上）</b> ＋ play / like など',
-              sub: '「あなた（you）」や「2人以上（they）」のときは <b>Do</b>！これで3つ全部スッキリ！',
-              ex: 'Do you like curry?（あなたは カレーがすきですか？）',
+              kind: 'formula',
+              kwClass: 'kw-do', hlClass: 'hl-do',
+              kw: 'Do',
+              mid: 'you / they（2人以上）',
+              end: 'like / play / want',
+              note: 'you や 2人以上のときは Do！',
+              enHtml: '<span class="hl-do">Do</span> you like curry?',
+              ja: 'あなたは カレーがすきですか？',
               say: 'Do you like curry?'
             }
           ],
@@ -48258,33 +48445,51 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const lIdx = Math.max(0, Math.min(rules.length - 1, volleyCampState.lessonSlide || 0));
           const r = rules[lIdx];
           const isLast = (lIdx === rules.length - 1);
+          const slideBodyHtml = (r.kind === 'fork') ? `
+            <div style="font-size:13px;font-weight:900;color:#fef08a;text-align:center;">${r.title}</div>
+            <div class="f25-vol-fork-grid">
+              <div class="f25-vol-fork-card is-c">
+                <div style="font-size:11px;font-weight:900;">${r.leftTop}</div>
+                <div class="f25-vol-fork-big">${r.leftBig}</div>
+                <div style="font-size:11px;font-weight:800;opacity:.9;">${r.leftSub}</div>
+              </div>
+              <div class="f25-vol-fork-card do-c">
+                <div style="font-size:11px;font-weight:900;">${r.rightTop}</div>
+                <div class="f25-vol-fork-big">${r.rightBig}</div>
+                <div style="font-size:11px;font-weight:800;opacity:.9;">${r.rightSub}</div>
+              </div>
+            </div>` : `
+            <div class="f25-vol-lesson-slide" style="padding:9px 10px;">
+              <div class="f25-vol-formula-bar">
+                <span class="f25-vol-fchip ${r.kwClass}">${r.kw}</span>
+                <span class="f25-vol-fplus">＋</span>
+                <span class="f25-vol-fchip sub">${r.mid}</span>
+                <span class="f25-vol-fplus">＋</span>
+                <span class="f25-vol-fchip verb">${r.end}</span>
+              </div>
+              <div style="font-size:12px;font-weight:900;color:#334155;margin-bottom:6px;">💡 ${r.note}</div>
+              <div class="f25-vol-ex-box">
+                <div style="text-align:left;">
+                  <div class="f25-vol-ex-en">${r.enHtml}</div>
+                  <div class="f25-vol-ex-ja">${r.ja}</div>
+                </div>
+                ${r.say ? '<button type="button" id="f25-camp-say-cur" style="flex-shrink:0;padding:6px 11px;border-radius:999px;border:1.5px solid #38bdf8;background:#1e293b;color:#7dd3fc;font-size:13px;font-weight:900;cursor:pointer;">🔊</button>' : ''}
+              </div>
+            </div>`;
           card.innerHTML = `
-            <div class="f25-vol-camp-banner">
+            <div class="f25-vol-camp-banner" style="padding:7px 12px;">
               <div class="f25-vol-camp-banner-title">
-                <span class="f25-vol-camp-num">#${coach.num}</span>
-                📖 ${coach.nick}のワンポイント（${lIdx + 1} / ${rules.length}）
+                <div class="f25-vol-camp-banner-face"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+                <span>📖 ${coach.nick}の英語コツ（${lIdx + 1}/${rules.length}）</span>
               </div>
               <button type="button" id="f25-camp-abort" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
             </div>
             <div class="f25-vol-camp-body">
-              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
-                <div class="f25-vol-camp-face sm"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
-                <div class="f25-vol-lesson-slide" style="flex:1;text-align:left;padding:9px 11px;">
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <span class="f25-vol-lesson-kw">${r.tag}</span>
-                    <span class="f25-vol-lesson-point" style="margin-top:0;">${r.body}</span>
-                  </div>
-                  ${r.sub ? `<div style="margin-top:4px;font-size:12px;font-weight:800;color:#334155;line-height:1.45;">${r.sub}</div>` : ''}
-                  <div class="f25-vol-lesson-ex" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                    <span>${r.ex}</span>
-                    ${r.say ? '<button type="button" id="f25-camp-say-cur" style="flex-shrink:0;padding:4px 9px;border-radius:999px;border:1.5px solid #60a5fa;background:#fff;color:#1d4ed8;font-size:12px;font-weight:900;cursor:pointer;">🔊</button>' : ''}
-                  </div>
-                </div>
-              </div>
+              ${slideBodyHtml}
               ${renderVolleyCampDots(lIdx, rules.length)}
-              <div class="f25-vol-camp-nav">
+              <div class="f25-vol-camp-nav" style="margin-top:4px;">
                 ${lIdx > 0 ? '<button type="button" class="back" id="f25-camp-lesson-prev">← もどる</button>' : ''}
-                <button type="button" class="f25-vol-camp-btn" id="f25-camp-lesson-next">${isLast ? '🔥 わかった！3球チャレンジへ！' : `つぎのコツへ（${lIdx + 2}/${rules.length}）▶`}</button>
+                <button type="button" class="f25-vol-camp-btn" id="f25-camp-lesson-next" style="padding:10px 12px;">${isLast ? '🔥 わかった！3球チャレンジへ！' : `つぎへ（${lIdx + 2}/${rules.length}）▶`}</button>
               </div>
             </div>`;
           const abL = document.getElementById('f25-camp-abort');
@@ -48405,22 +48610,36 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const bInfo = VOLLEY_BUDDIES[volleyCampState.buddyId] || VOLLEY_BUDDIES.panda;
           const rY = volleyCampState.resYou;
           const rB = volleyCampState.resBuddy;
+          const statLbl = coachMeta.stat.toUpperCase();
+          const youStatTxt = rY.statUp ? `${statLbl} ${Math.max(1, rY.afterVal - 1)} → ${rY.afterVal} (+1)` : 'SP +1 UP!';
+          const budStatTxt = rB.statUp ? `${statLbl} ${Math.max(1, rB.afterVal - 1)} → ${rB.afterVal} (+1)` : 'SP +1 UP!';
           try { playVolleySfx('win'); } catch (_) {}
           card.innerHTML = `
             <div class="f25-vol-camp-banner">
-              <div class="f25-vol-camp-banner-title">🎉 ${camp.title} クリア！！${volleyCampState.isTest ? '（🧪テスト）' : ''}</div>
+              <div class="f25-vol-camp-banner-title">🏆 特訓クリア！パワーアップ！！${volleyCampState.isTest ? '（🧪テスト）' : ''}</div>
             </div>
             <div class="f25-vol-camp-body">
-              <div class="f25-vol-camp-hero">
-                <div class="f25-vol-camp-face"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
-                <div class="f25-vol-camp-speech" style="font-size:13.5px;">
-                  <div class="speaker">#${coach.num} ${coach.name}（${coach.nick}）</div>
-                  ナイス特訓！！これで次の強敵にも負けないね！コートに応援フラッグも立てておいたよ！
+              <div class="f25-vol-camp-hero" style="margin-bottom:10px;">
+                <div class="f25-vol-camp-face sm"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+                <div class="f25-vol-camp-speech" style="font-size:13px;padding:9px 11px;">
+                  <div class="speaker">#${coach.num} ${coach.nick}</div>
+                  ナイス特訓！！これで次の強敵にも負けないね！応援フラッグも立てておいたよ！
                 </div>
               </div>
-              <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:2px solid #f59e0b;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;line-height:1.8;color:#78350f;margin-bottom:10px;">
-                <div>👦 <b>きみ</b>：${rY.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rY.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rY.expRes && rY.expRes.leveledUp ? ` 🎊Lv.${rY.expRes.afterLv}！` : ''}</div>
-                <div style="display:flex;align-items:center;gap:8px;margin-top:4px;"><div class="f25-vol-camp-face xs animal" style="width:30px;height:30px;border-radius:8px;"><img src="${ART[bInfo.artKey] || ''}" alt="${bInfo.name}"></div><span><b>${bInfo.name}</b>：${rB.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rB.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}！` : ''}</span></div>
+              <div style="text-align:center;font-size:12px;font-weight:900;color:#fde047;margin-bottom:6px;">⚡ ${coachMeta.statJa} がアップ！</div>
+              <div class="f25-vol-pow-grid">
+                <div class="f25-vol-pow-card">
+                  <div class="f25-vol-pow-ava boy"><img src="${ART['wc_boy_side'] || ''}" alt="きみ"></div>
+                  <div class="f25-vol-pow-name">きみ</div>
+                  <div class="f25-vol-pow-stat">${youStatTxt}</div><br>
+                  <div class="f25-vol-pow-exp">EXP +80${rY.expRes && rY.expRes.leveledUp ? ` 🎊Lv.${rY.expRes.afterLv}` : ''}</div>
+                </div>
+                <div class="f25-vol-pow-card">
+                  <div class="f25-vol-pow-ava"><img src="${ART[bInfo.artKey] || ''}" alt="${bInfo.name}"></div>
+                  <div class="f25-vol-pow-name">${bInfo.name}</div>
+                  <div class="f25-vol-pow-stat">${budStatTxt}</div><br>
+                  <div class="f25-vol-pow-exp">EXP +80${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}` : ''}</div>
+                </div>
               </div>
               <button type="button" class="f25-vol-camp-btn" id="f25-camp-finish">✨ ありがとう！コートへもどる</button>
             </div>`;
