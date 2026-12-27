@@ -5368,6 +5368,53 @@
   font-size: 11px;
   font-weight: 900;
 }
+.f25-vol-camp-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 220px;
+  overflow: hidden;
+  border-bottom: 3px solid #f59e0b;
+  background: #064e3b;
+}
+.f25-vol-camp-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  display: block;
+}
+.f25-vol-camp-visual::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 23, 0.34) 0%, rgba(2, 6, 23, 0) 32%);
+  pointer-events: none;
+}
+.f25-vol-camp-visual-bar {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 8px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f25-vol-camp-visual-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #fef08a;
+  background: rgba(6, 78, 59, 0.84);
+  border: 1px solid rgba(253, 224, 71, 0.6);
+  padding: 3px 10px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
 .f25-vol-camp-done-pill {
   margin-top: 6px;
   padding: 6px 10px;
@@ -39184,6 +39231,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
   mv_glayce_spike: "./assets/images/mv_glayce_spike.webp",
   mv_glayce_block: "./assets/images/mv_glayce_block.webp",
   mv_glayce_dive: "./assets/images/mv_glayce_dive.webp",
+  mv_camp_gym: "./assets/images/mv_camp_gym.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
         wc_pig: "./assets/images/096_wc_pig_967ce43f66.webp",
@@ -48315,9 +48363,12 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               <button type="button" class="f25-vol-camp-btn" id="f25-camp-pitch-next">つぎへ ▶</button>
             </div>`;
           card.innerHTML = `
-            <div class="f25-vol-camp-banner">
-              <div class="f25-vol-camp-banner-title"><span class="f25-vol-camp-num">#${host.num}</span> 👑 ${camp.title}</div>
-              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-pitch" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
+            <div class="f25-vol-camp-visual">
+              <img src="${ART.mv_camp_gym || ''}" alt="雲の島 マーヴェラス特訓コート">
+              <div class="f25-vol-camp-visual-bar">
+                <div class="f25-vol-camp-visual-title"><span class="f25-vol-camp-num">#${host.num}</span> 👑 ${camp.title}</div>
+                ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-pitch" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.5);background:rgba(15,23,42,0.65);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
+              </div>
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero">
@@ -48361,9 +48412,12 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             </button>`;
           }).join('');
           card.innerHTML = `
-            <div class="f25-vol-camp-banner">
-              <div class="f25-vol-camp-banner-title">👑 コーチを 1人えらぼう</div>
-              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-coach" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
+            <div class="f25-vol-camp-visual">
+              <img src="${ART.mv_camp_gym || ''}" alt="雲の島 マーヴェラス特訓コート">
+              <div class="f25-vol-camp-visual-bar">
+                <div class="f25-vol-camp-visual-title">👑 コーチを 1人えらぼう</div>
+                ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-coach" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.5);background:rgba(15,23,42,0.65);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
+              </div>
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero">
@@ -48397,9 +48451,12 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             </button>`;
           }).join('');
           card.innerHTML = `
-            <div class="f25-vol-camp-banner">
-              <div class="f25-vol-camp-banner-title"><span class="f25-vol-camp-num">#${coach.num}</span> 🔥 いっしょに特訓する どうぶつ</div>
-              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-buddy" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
+            <div class="f25-vol-camp-visual">
+              <img src="${ART.mv_camp_gym || ''}" alt="雲の島 マーヴェラス特訓コート">
+              <div class="f25-vol-camp-visual-bar">
+                <div class="f25-vol-camp-visual-title"><span class="f25-vol-camp-num">#${coach.num}</span> 🔥 いっしょに特訓する どうぶつ</div>
+                ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-buddy" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.5);background:rgba(15,23,42,0.65);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
+              </div>
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero">
@@ -48611,8 +48668,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const budStatTxt = rB.statUp ? `${statLbl} ${Math.max(1, rB.afterVal - 1)} → ${rB.afterVal} (+1)` : 'SP +1 UP!';
           try { playVolleySfx('win'); } catch (_) {}
           card.innerHTML = `
-            <div class="f25-vol-camp-banner">
-              <div class="f25-vol-camp-banner-title">🏆 特訓クリア！パワーアップ！！${volleyCampState.isTest ? '（🧪テスト）' : ''}</div>
+            <div class="f25-vol-camp-visual">
+              <img src="${ART.mv_camp_gym || ''}" alt="雲の島 マーヴェラス特訓コート">
+              <div class="f25-vol-camp-visual-bar">
+                <div class="f25-vol-camp-visual-title">🏆 特訓クリア！パワーアップ！！${volleyCampState.isTest ? '（🧪テスト）' : ''}</div>
+              </div>
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero" style="margin-bottom:10px;">
