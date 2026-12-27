@@ -6278,9 +6278,6 @@
                 🔄 雲の島初期化
               </button>
             </div>
-            <button id="btn-settings-test-volley-camp" type="button" class="w-full py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold active:scale-95 transition">
-              🧪 マーヴェラス特別特訓テスト（3Dコート直行）
-            </button>
           </div>
 
           <!-- 7-Day Weekly Schedule Selector -->
@@ -37712,16 +37709,6 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           openWorldFarmModal('field', true);
         });
       }
-      if ($('btn-settings-test-volley-camp')) {
-        $('btn-settings-test-volley-camp').addEventListener('click', () => {
-          openWorldFarmModal('field', true);
-          setTimeout(() => {
-            if (window.Farm25D && typeof window.Farm25D.openVolleyCampTest === 'function') {
-              window.Farm25D.openVolleyCampTest();
-            }
-          }, 260);
-        });
-      }
       if ($('btn-settings-reset-world-farm')) {
         $('btn-settings-reset-world-farm').addEventListener('click', () => {
           playSfx('tap');
@@ -47846,20 +47833,20 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       const VOLLEY_MV_CAMP_STAT_MAP = {
         mv_furukawa: { stat: 'atk', statJa: 'アタック（ATK）', shortJa: 'アタック特訓',
           drillMenu: 'コーチのトスを 3Dスパイクで打ちぬけ！', drillColor: '#ef4444',
-          greet: 'やった！あたしを選んでくれたんだ！よし、いっしょに特訓するどうぶつを1ぴき連れておいで！',
-          clearMsg: 'ナイス特訓！！きみたち、もっと強くなったね！コートに応援フラッグも立てておいたよ！' },
+          greet: 'やった！あたしを選んでくれたんだ！よし、いっしょに練習するどうぶつを1ぴき連れておいで！',
+          clearMsg: 'ナイス特訓！！滋賀から来てよかった〜って思えるくらい楽しかったよ！応援フラッグも立てておいたからね！' },
         mv_naruse:   { stat: 'blk', statJa: 'ブロック（BLK）', shortJa: 'ブロック特訓',
           drillMenu: 'コーチのスパイクを ネット前でドシャット！', drillColor: '#10b981',
-          greet: 'ふふ、アイリから聞いたよ！選んでくれてうれしいな。いっしょに特訓するどうぶつをえらんでね！',
-          clearMsg: 'すごい吸収力だね！次の強敵にも絶対負けないよ！コートに応援フラッグも立てておいたよ！' },
+          greet: 'ふふ、アイリから聞いたよ！あたしを選んでくれてうれしいな。いっしょに特訓するどうぶつをえらんでね！',
+          clearMsg: 'すごい吸収力だね！これからの強敵も、きみたちならきっと乗りこえられるよ！応援フラッグも立てておいたからね！' },
         mv_akahoshi: { stat: 'tec', statJa: 'テク（TEC）',     shortJa: 'テク特訓',
           drillMenu: 'コーチのフェイントに反応して テク返し！', drillColor: '#38bdf8',
-          greet: 'おっ、アイリじゃなくあたしを指名してくれたんだ！いいセンスしてるね！いっしょに特訓するどうぶつはだれにする？',
-          clearMsg: 'バッチリ！その調子ならもっと上までいけるよ！コートに応援フラッグも立てておいたよ！' },
+          greet: 'おっ、アイリじゃなくあたしを指名してくれたんだ！あたしがマーヴェラスにいるあいだに、大事なコツぜんぶ教えるよ！どうぶつはだれにする？',
+          clearMsg: 'バッチリ！この時間、あたしにとっても宝物になったよ！応援フラッグも立てておいたからね！' },
         mv_tokumoto: { stat: 'def', statJa: 'しゅび（DEF）',   shortJa: '守備特訓',
           drillMenu: 'コーチの強打を ダイブレシーブで拾え！', drillColor: '#eab308',
-          greet: 'わぁ、あたしを選んでくれたんだ！ありがとう！いっしょにがんばるどうぶつを1ぴきえらんでね！',
-          clearMsg: '最後まであきらめない姿、すごくかっこよかったよ！コートに応援フラッグも立てておいたよ！' },
+          greet: 'わぁ、あたしを選んでくれたんだ！えへへ、試合じゃリリーフサーブでネットにひっかけちゃうこともあるけど……特訓はまかせて！どうぶつを1ぴきえらんでね！',
+          clearMsg: '最後まであきらめずに追う姿、すごくかっこよかったよ！応援フラッグも立てておいたからね！' },
         mv_fukumura: { stat: 'srv', statJa: 'サーブ（SRV）',   shortJa: 'サーブ特訓',
           drillMenu: 'コートの奥へ 剛速ジャンプサーブを決めろ！', drillColor: '#facc15',
           greet: 'よし、あたしと特訓だね！いっしょにコートへ行くどうぶつを1ぴきえらんでおいで！',
@@ -47951,7 +47938,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           otherLabel: 'ほかの3人（ラナ・ナナセ・ナル）から えらぶ…',
           pitchSlides: [
             'うわ〜っ、負けちゃった！ここまで <b>4人</b> ぬくなんて、きみたち本当にすごいじゃん！',
-            'よかったら、このあとあたしが <b style="color:#d97706;">特別な練習</b> つきあってあげよっか？',
+            '守備をガッチリ固めてねばる戦い方、めちゃくちゃ手強かったよ！……でもね、これから先は <b style="color:#d97706;">自分から決めきるスパイク力</b> もぜったい必要になるんだ。',
+            'あたしも滋賀から大阪に来て、毎日ガンガン練習してるとこなの！よかったら、あたしが特別に練習つきあってあげよっか？',
             '……あ、でも、もし <b style="color:#059669;">ラナ・ナナセ・ナル</b> の方がいいなら、そっち呼んでくるけど……どうする？'
           ],
           hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね。だれと特訓する？'
@@ -48893,12 +48881,9 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             const c = VOLLEY_MARVELOUS_PLAYERS[done.mv_camp_1.coachId];
             html += `<div class="f25-vol-camp-done-pill">✅ 第1回 マーヴェラス特別特訓 クリア済み（${c ? `#${c.num} ${c.shortName}コーチ` : '完了'}）</div>`;
           }
-          html += `<button type="button" id="f25-vol-mv-camp-test" style="margin-top:6px;width:100%;padding:7px 10px;border-radius:10px;border:1.5px dashed #64748b;background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">🧪 特別特訓テスト（何度でも可・セーブ消費なし）</button>`;
           campBanner.innerHTML = html;
           const ob = document.getElementById('f25-vol-mv-camp-open');
           if (ob && avail) ob.onclick = () => openVolleyMvCampModal(avail, false);
-          const tb = document.getElementById('f25-vol-mv-camp-test');
-          if (tb) tb.onclick = () => openVolleyMvCampModal(VOLLEY_MV_CAMPS[0], true);
         }
         try { refreshVolleyCourtDecor(); } catch (_) {}
       }
