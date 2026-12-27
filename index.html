@@ -5179,6 +5179,211 @@
       cursor: pointer;
     }
     .f25-res-btn-close:active { transform: scale(0.96); }
+
+/* === v357: Marvelous 4-Stage Milestone Special Training Camp === */
+.f25-vol-camp-btn {
+  width: 100%;
+  margin: 8px 0 4px;
+  padding: 11px 14px;
+  border: 2px solid #f59e0b;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 52%, #fbbf24 100%);
+  color: #78350f;
+  font-weight: 900;
+  font-size: 13.5px;
+  line-height: 1.35;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.32);
+  cursor: pointer;
+  text-align: center;
+}
+.f25-vol-camp-btn:active { transform: scale(0.98); }
+.f25-vol-camp-done-pill {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1.5px solid #6ee7b7;
+  color: #065f46;
+  font-size: 11.5px;
+  font-weight: 800;
+  text-align: center;
+}
+.f25-vol-camp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 12050;
+  background: rgba(15, 23, 42, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.f25-vol-camp-modal.hidden { display: none !important; }
+.f25-vol-camp-card {
+  width: min(440px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  border: 3px solid #10b981;
+  border-radius: 22px;
+  padding: 16px 16px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  color: #0f172a;
+}
+.f25-vol-camp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.f25-vol-camp-ava {
+  width: 74px;
+  height: 94px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
+  border: 2px solid #10b981;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+.f25-vol-camp-ava img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.f25-vol-camp-bubble {
+  flex: 1;
+  background: #f0fdf4;
+  border: 2px solid #86efac;
+  border-radius: 14px;
+  padding: 10px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: #14532d;
+}
+.f25-vol-camp-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+.f25-vol-camp-opt {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 13.5px;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.f25-vol-camp-opt.primary {
+  border-color: #f59e0b;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  color: #78350f;
+}
+.f25-vol-camp-opt.subtle {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12.5px;
+}
+.f25-vol-camp-opt img {
+  width: 38px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.f25-vol-camp-qbox {
+  background: #eff6ff;
+  border: 2px solid #93c5fd;
+  border-radius: 14px;
+  padding: 12px;
+  margin: 8px 0 10px;
+  text-align: center;
+}
+.f25-vol-camp-qtxt {
+  font-size: 17px;
+  font-weight: 900;
+  color: #1e3a8a;
+  margin-bottom: 6px;
+}
+.f25-vol-camp-fb {
+  margin-top: 8px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+.f25-vol-camp-fb.ok { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
+.f25-vol-camp-fb.ng { background: #fef2f2; color: #991b1b; border: 1.5px solid #fca5a5; }
+.f25-vol-camp-modal.camp-3d-dock {
+  background: transparent;
+  align-items: flex-end;
+  padding: 8px 10px 10px;
+  pointer-events: none;
+}
+.f25-vol-camp-modal.camp-3d-dock .f25-vol-camp-card {
+  pointer-events: auto;
+  width: min(460px, 100%);
+  max-height: 46vh;
+  padding: 10px 13px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+.f25-vol-camp-modal.camp-3d-dock.camp-playing .f25-vol-camp-card {
+  max-height: none;
+  padding: 9px 14px;
+  background: rgba(15, 23, 42, 0.88);
+  border-color: #f59e0b;
+  color: #fef08a;
+  text-align: center;
+}
+.f25-vol-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.f25-vol-lesson-rule {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-left: 5px solid #10b981;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.4;
+}
+.f25-vol-lesson-rule .ex {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+  color: #1d4ed8;
+}
+.f25-vol-camp-choices.row3 {
+  flex-direction: row;
+  gap: 8px;
+}
+.f25-vol-camp-choices.row3 .f25-vol-camp-opt {
+  flex: 1;
+  justify-content: center;
+  padding: 11px 6px;
+  font-size: 16px;
+}
+
 </style>
 </head>
 <body class="h-dvh text-slate-800 antialiased overflow-hidden">
@@ -7756,6 +7961,7 @@
                           <div class="f25-vol-sec-lbl">🏆 大阪マーヴェラス</div>
                           <div id="f25-vol-mv-grid" class="f25-vol-mv-grid"></div>
                           <div id="f25-vol-mv-stat" class="f25-vol-mv-stat" aria-live="polite"></div>
+                          <div id="f25-vol-mv-camp-banner"></div>
                         </div>
                         <div class="f25-vol-sec-lbl">🎨 ボールスキン（3D）</div>
                         <div id="f25-vol-skins" class="f25-vol-skins" role="group" aria-label="ボールスキンえらび"></div>
@@ -7797,6 +8003,7 @@
                       </div>
                       <div id="f25-vol-res-reward" class="f25-vol-res-reward"></div>
                       <div id="f25-vol-res-sp" class="f25-vol-res-sp hidden"></div>
+                      <button id="f25-vol-res-camp" type="button" class="f25-vol-camp-btn hidden"></button>
                       <button id="f25-vol-res-stepup" type="button" class="f25-vol-stepup-btn hidden"></button>
                       <div id="f25-vol-res-stats" class="f25-vol-res-stats"></div>
                       <div class="f25-vol-actions">
@@ -38648,6 +38855,10 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
   mv_fukumura_spike: "./assets/images/mv_fukumura_spike.webp",
   mv_fukumura_block: "./assets/images/mv_fukumura_block.webp",
   mv_fukumura_dive: "./assets/images/mv_fukumura_dive.webp",
+  mv_glayce: "./assets/images/mv_glayce_ready.webp",
+  mv_glayce_spike: "./assets/images/mv_glayce_spike.webp",
+  mv_glayce_block: "./assets/images/mv_glayce_block.webp",
+  mv_glayce_dive: "./assets/images/mv_glayce_dive.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
         wc_pig: "./assets/images/096_wc_pig_967ce43f66.webp",
@@ -47281,15 +47492,660 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         mv_akahoshi: { id: 'mv_akahoshi', num: 14, emoji: '✨', name: '赤星 七星',   shortName: '赤星', nick: 'ナナセ', pos: 'S',  posJa: 'セッター',             artKey: 'mv_akahoshi', w: 2.58, h: 2.58, stats: { atk: 4, def: 5, srv: 5, blk: 5, tec: 7 }, specialty: '✨ とくい：フェイント＆ツー攻撃（ゆさぶりの壁）' },
         mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 5, def: 4, srv: 5, blk: 8, tec: 6 }, specialty: '🧱 とくい：鉄壁リードブロック（高い壁でシャット）' },
         mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 8, def: 4, srv: 7, blk: 6, tec: 4 }, specialty: '🔥 とくい：豪快スパイク＆剛速サーブ（パワー砲台）' },
-        mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 6, def: 6, srv: 7, blk: 5, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' }
+        mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 6, def: 6, srv: 7, blk: 5, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' },
+        mv_glayce:   { id: 'mv_glayce',   num: 15, emoji: '👑', name: 'グレイシー・ヴァスコンセロス', shortName: 'グレイシー', nick: 'グレイシー', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_glayce', w: 2.78, h: 2.78, stats: { atk: 8, def: 4, srv: 6, blk: 7, tec: 5 }, specialty: '👑 とくい：187cm超高打点スパイク＆高いブロック（世界のエース）' }
       };
       const VOLLEY_MARVELOUS_STAGES = [
         { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 2, label: 'STAGE 2', badge: 'カベ①',      bossId: 'mv_akahoshi', partnerId: 'mv_tokumoto', timeSec: 8.0, cpuMistake: 0.09, blockRate: 0.44, aceThreshold: 0.35, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 3, label: 'STAGE 3', badge: 'カベ②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 4, label: 'STAGE 4', badge: 'カベ③',      bossId: 'mv_furukawa', partnerId: 'mv_naruse',   timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 1, winCoins: 100, firstCoins: 200 },
-        { stage: 5, label: 'STAGE 5', badge: 'さいしゅうボス', bossId: 'mv_fukumura', partnerId: 'mv_furukawa', timeSec: 6.8, cpuMistake: 0.03, blockRate: 0.62, aceThreshold: 0.30, coinMult: 1, winCoins: 100, firstCoins: 200 }
+        { stage: 5, label: 'STAGE 5', badge: 'カベ④',      bossId: 'mv_fukumura', partnerId: 'mv_furukawa', timeSec: 6.8, cpuMistake: 0.03, blockRate: 0.62, aceThreshold: 0.30, coinMult: 1, winCoins: 100, firstCoins: 200 },
+        { stage: 6, label: 'STAGE 6', badge: 'さいしゅうボス', bossId: 'mv_glayce',   partnerId: 'mv_fukumura', timeSec: 6.5, cpuMistake: 0.02, blockRate: 0.65, aceThreshold: 0.29, coinMult: 1, winCoins: 120, firstCoins: 300 }
       ];
+
+      // === v358: Marvelous 4-Player Milestone Special Training Camp (Nicknames + Timing Drill) ===
+      const VOLLEY_MV_CAMP_STAT_MAP = {
+        mv_furukawa: { stat: 'atk', statJa: 'アタック（ATK）', shortJa: 'アタック特訓',
+          drillMenu: 'コーチのトスを 3Dスパイクで打ちぬけ！', drillColor: '#ef4444',
+          greet: 'やった！あたしを選んでくれたんだ！よし、コートでトス上げるから全力でスパイク打ちこもう！！' },
+        mv_naruse:   { stat: 'blk', statJa: 'ブロック（BLK）', shortJa: 'ブロック特訓',
+          drillMenu: 'コーチのスパイクを ネット前でドシャット！', drillColor: '#10b981',
+          greet: 'ふふ、アイリから聞いたよ！あたしがスパイク打つから、高い壁ブロックのコツをつかもうね！' },
+        mv_akahoshi: { stat: 'tec', statJa: 'テク（TEC）',     shortJa: 'テク特訓',
+          drillMenu: 'コーチのフェイントに反応して テク返し！', drillColor: '#38bdf8',
+          greet: 'おっ、アイリじゃなくあたしを指名してくれたんだ！コートで揺さぶるから、フェイント返しの極意を覚えよう！' },
+        mv_tokumoto: { stat: 'def', statJa: 'しゅび（DEF）',   shortJa: '守備特訓',
+          drillMenu: 'コーチの強打を ダイブレシーブで拾え！', drillColor: '#eab308',
+          greet: 'わぁ、ありがとう！あたしが強打を打つから、どんなボールも拾うねばりレシーブを練習しよう！' },
+        mv_fukumura: { stat: 'srv', statJa: 'サーブ（SRV）',   shortJa: 'サーブ特訓',
+          drillMenu: 'コートの奥へ 剛速ジャンプサーブを決めろ！', drillColor: '#facc15',
+          greet: 'よし、あたしが相手コートで待つよ！きみと仲間の剛速サーブ、思いきり打ちこんできて！' },
+        mv_glayce:   { stat: 'atk', statJa: 'アタック（ATK）', shortJa: '超高打点特訓',
+          drillMenu: 'コーチのトスを 超高打点スパイクで決めろ！', drillColor: '#f59e0b',
+          greet: 'やったね！187cmのパワースパイクのひみつ、3Dコートで特別に教えてあげる！' }
+      };
+
+      const VOLLEY_MV_CAMP_LESSONS = {
+        do_does_is: {
+          title: 'Do・Does・Is の使い分け！',
+          intro: '試合でもよく出る3つの聞き方だよ！コツを覚えたら、すぐ3球チャレンジしよう！',
+          rules: [
+            { tag: 'Is',   body: 'うごきのことばが <b>ない</b> とき', ex: 'Is he happy?（かれは うれしいですか？）', say: 'Is he happy?' },
+            { tag: 'Does', body: '<b>1人（he / she / 名前）</b> ＋ うごき', ex: 'Does she play tennis?（かのじょは テニスをしますか？）', say: 'Does she play tennis?' },
+            { tag: 'Do',   body: '<b>you / they / 2人以上</b> ＋ うごき', ex: 'Do you like curry?（あなたは カレーがすきですか？）', say: 'Do you like curry?' }
+          ],
+          groups: [
+            [
+              { q: '(   ) he a good player?', ja: 'かれは じょうずな 選手ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'うごきのことばがないので Is！' },
+              { q: '(   ) she from Osaka?', ja: 'かのじょは 大阪の 出身ですか？', a: 'Is', d: ['Do', 'Does'], tip: 'うごきのことばがないので Is！' },
+              { q: '(   ) it cold today?', ja: 'きょうは さむいですか？', a: 'Is', d: ['Do', 'Does'], tip: 'うごきのことばがないので Is！' }
+            ],
+            [
+              { q: '(   ) she play volleyball?', ja: 'かのじょは バレーを しますか？', a: 'Does', d: ['Do', 'Is'], tip: 'she（1人）＋ play（うごき）なので Does！' },
+              { q: '(   ) your brother like curry?', ja: 'おとうとは カレーが すきですか？', a: 'Does', d: ['Do', 'Is'], tip: 'your brother（1人）＋ like（うごき）なので Does！' },
+              { q: '(   ) Asei study English on Saturday?', ja: 'あせいくんは 土曜日に 英語を べんきょうしますか？', a: 'Does', d: ['Do', 'Is'], tip: 'Asei（1人）＋ study（うごき）なので Does！' }
+            ],
+            [
+              { q: '(   ) you like pandas?', ja: 'あなたは パンダが すきですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ like（うごき）なので Do！' },
+              { q: '(   ) they play soccer after school?', ja: 'かれらは 放課後に サッカーを しますか？', a: 'Do', d: ['Does', 'Is'], tip: 'they（2人以上）＋ play（うごき）なので Do！' },
+              { q: '(   ) you want to win?', ja: 'あなたは かちたいですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ want（うごき）なので Do！' }
+            ]
+          ]
+        }
+      };
+
+      const VOLLEY_MV_CAMPS = [
+        {
+          id: 'mv_camp_1',
+          title: '第1回 マーヴェラス特別特訓',
+          lessonId: 'do_does_is',
+          reqCleared: 4,
+          hostId: 'mv_furukawa',
+          coachIds: ['mv_furukawa', 'mv_naruse', 'mv_akahoshi', 'mv_tokumoto'],
+          otherLabel: 'ほかの3人（ラナ・ナナセ・ナル）から えらぶ…',
+          hostPitch: 'すごいじゃん！ここまで4人に勝つなんて、ほんとに強くなったね！<br>よかったら、あたしが特別に <b>アタック特訓（ATK +1）</b> してあげよっか？<br><span style="color:#64748b;font-size:12px;">……あ、でも、もし <b>ラナ・ナナセ・ナル</b> の方がよければ、そっち呼んでくるけど……どうする？</span>',
+          hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね！だれと特訓する？'
+        }
+      ];
+
+      function getVolleyMvCampsDone() {
+        const fs = ensureFarmState();
+        if (!fs.volleyMvCampsDone || typeof fs.volleyMvCampsDone !== 'object') fs.volleyMvCampsDone = {};
+        return fs.volleyMvCampsDone;
+      }
+      function getAvailableVolleyMvCamp() {
+        const cleared = getVolleyMvCleared();
+        const done = getVolleyMvCampsDone();
+        return VOLLEY_MV_CAMPS.find((c) => cleared >= c.reqCleared && !done[c.id]) || null;
+      }
+      const volleyCampState = {
+        camp: null, step: 'pitch', coachId: null, buddyId: 'panda',
+        pool: [], qIdx: 0, okCnt: 0, answered: false, isTest: false,
+        in3DCourt: false, campTimers: [], prevSetupVis: false, prevResultVis: false
+      };
+
+      function clearVolleyCampTimers() {
+        if (Array.isArray(volleyCampState.campTimers)) {
+          volleyCampState.campTimers.forEach((tid) => clearTimeout(tid));
+          volleyCampState.campTimers = [];
+        }
+      }
+      function addVolleyCampTimer(fn, ms) {
+        const tid = setTimeout(fn, ms);
+        volleyCampState.campTimers.push(tid);
+        return tid;
+      }
+      function buildVolleyCampLessonPool(lessonId) {
+        const lesson = VOLLEY_MV_CAMP_LESSONS[lessonId] || VOLLEY_MV_CAMP_LESSONS.do_does_is;
+        const picked = lesson.groups.map((grp) => _vPick(grp));
+        return _vShuffle(picked);
+      }
+
+      function setVolleyCampActorPos(a, x, z) {
+        if (!a) return;
+        a.x = a.tx = x; a.z = a.tz = z; a.y = 0;
+        a.jumpT = 0; a.jumpFwdX = 0; a.setT = 0; a.digT = 0; a.slumpT = 0; a.celebT = 0;
+        a.sprintSpeed = 4.6;
+        if (a.group) a.group.position.set(x, 0, z);
+      }
+
+      function positionVolleyCampActors(statKey) {
+        if (!volleyGame || !volleyGame.actors) return;
+        const { you, partner, cpu1 } = volleyGame.actors;
+        if (statKey === 'atk') {
+          setVolleyCampActorPos(cpu1, -1.65, -1.55);
+          setVolleyCampActorPos(you, -4.55, 1.35);
+          setVolleyCampActorPos(partner, -4.35, -0.45);
+          volleyGame.ball.x = -1.4; volleyGame.ball.y = 1.65; volleyGame.ball.z = -1.35; volleyGame.ball.t = 1;
+        } else if (statKey === 'def') {
+          setVolleyCampActorPos(cpu1, 2.35, 0.0);
+          setVolleyCampActorPos(you, -4.75, 1.15);
+          setVolleyCampActorPos(partner, -4.65, -1.15);
+          volleyGame.ball.x = 2.1; volleyGame.ball.y = 1.8; volleyGame.ball.z = 0.0; volleyGame.ball.t = 1;
+        } else if (statKey === 'blk') {
+          setVolleyCampActorPos(cpu1, 2.25, 0.15);
+          setVolleyCampActorPos(you, -1.15, 0.95);
+          setVolleyCampActorPos(partner, -1.15, -0.75);
+          volleyGame.ball.x = 2.0; volleyGame.ball.y = 1.8; volleyGame.ball.z = 0.15; volleyGame.ball.t = 1;
+        } else if (statKey === 'srv') {
+          setVolleyCampActorPos(cpu1, 5.2, 0.3);
+          setVolleyCampActorPos(you, -7.0, 0.65);
+          setVolleyCampActorPos(partner, -6.8, -1.25);
+          volleyGame.ball.x = -6.5; volleyGame.ball.y = 1.6; volleyGame.ball.z = 0.65; volleyGame.ball.t = 1;
+        } else {
+          setVolleyCampActorPos(cpu1, 2.1, -0.2);
+          setVolleyCampActorPos(you, -3.9, 1.1);
+          setVolleyCampActorPos(partner, -3.9, -1.1);
+          volleyGame.ball.x = 1.85; volleyGame.ball.y = 1.75; volleyGame.ball.z = -0.2; volleyGame.ball.t = 1;
+        }
+      }
+
+      function enterVolleyCamp3DCourt(coach, buddyId, statKey) {
+        clearVolleyCampTimers();
+        if (!volleyCampState.in3DCourt) {
+          volleyCampState.prevSetupVis = Boolean(volSetupEl && !volSetupEl.classList.contains('hidden'));
+          volleyCampState.prevResultVis = Boolean(volResultEl && !volResultEl.classList.contains('hidden'));
+        }
+        volleyCampState.in3DCourt = true;
+        if (typeof stopVolleyInFlight === 'function') stopVolleyInFlight();
+        volleyGame.active = true;
+        volleyGame.phase = 'camp';
+        volleyMatchGroup.visible = true;
+        volleyIdleBall.visible = false;
+        keigoObj.group.visible = false;
+        if (volOverlayEl) volOverlayEl.classList.remove('hidden');
+        if (volSetupEl) volSetupEl.classList.add('hidden');
+        if (volResultEl) volResultEl.classList.add('hidden');
+        if (volHudEl) volHudEl.classList.add('hidden');
+        const wf = $('modal-world-farm');
+        if (wf) wf.classList.add('volley-match-active');
+        const stg = $('farm-scene-stage');
+        if (stg) stg.classList.add('volley-compact');
+
+        clearVolleyActors();
+        const pInfo = VOLLEY_BUDDIES[buddyId] || VOLLEY_BUDDIES.panda;
+        const you = makeVolleyActor('wc_boy_side', 1.75, 2.55, 'きみ', true);
+        you.buddyId = 'you';
+        const partner = makeVolleyActor(pInfo.artKey, pInfo.w, pInfo.h, pInfo.name, true);
+        partner.buddyId = pInfo.id;
+        const coachIsYouSide = (statKey === 'atk');
+        const cpu1 = makeVolleyActor(coach.artKey, coach.w, coach.h, coach.nick, coachIsYouSide);
+        cpu1.buddyId = coach.id;
+        volleyGame.actors = { you, partner, cpu1 };
+        positionVolleyCampActors(statKey);
+
+        const m = document.getElementById('f25-vol-camp-modal');
+        if (m) {
+          m.classList.add('camp-3d-dock');
+          m.classList.remove('camp-playing');
+        }
+        try { refreshVolleyCourtDecor(); } catch (_) {}
+        requestAnimationFrame(() => { try { resize25D(); } catch (_) {} });
+      }
+
+      function exitVolleyCamp3DCourt() {
+        clearVolleyCampTimers();
+        const m = document.getElementById('f25-vol-camp-modal');
+        if (m) {
+          m.classList.remove('camp-3d-dock');
+          m.classList.remove('camp-playing');
+        }
+        if (!volleyCampState.in3DCourt) return;
+        volleyCampState.in3DCourt = false;
+        if (typeof stopVolleyInFlight === 'function') stopVolleyInFlight();
+        const wf = $('modal-world-farm');
+        if (wf) wf.classList.remove('volley-match-active');
+        const stg = $('farm-scene-stage');
+        if (stg) stg.classList.remove('volley-compact');
+        volleyGame.phase = 'setup';
+        buildVolleyActors();
+        if (volleyCampState.prevResultVis && volResultEl) {
+          volResultEl.classList.remove('hidden');
+        } else if (volSetupEl) {
+          volSetupEl.classList.remove('hidden');
+        }
+        requestAnimationFrame(() => { try { resize25D(); } catch (_) {} });
+      }
+
+      function playVolleyCamp3DDrill(statKey, coach, coachMeta, ballNum, onDone) {
+        if (!volleyGame || !volleyGame.actors) { if (onDone) onDone(); return; }
+        clearVolleyCampTimers();
+        positionVolleyCampActors(statKey);
+        const { you, partner, cpu1 } = volleyGame.actors;
+        const isFinal = (ballNum >= 3);
+        const actor = (ballNum === 2) ? partner : you;
+        const buddyName = (actor === partner) ? ((VOLLEY_BUDDIES[volleyCampState.buddyId] || VOLLEY_BUDDIES.panda).name) : 'きみ';
+
+        if (statKey === 'atk') {
+          triggerVolleySet(cpu1);
+          try { playVolleySfx('toss'); } catch (_) {}
+          showVolleyCallout(`🏐 ${coach.nick}のトス！`, `${buddyName} いくよ！`, 750);
+          const spkX = -2.15, spkZ = (actor === partner) ? -0.35 : 0.85;
+          actor.tx = spkX; actor.tz = spkZ; actor.sprintSpeed = 6.2;
+          launchVolleyBall(spkX + 0.35, 2.95, spkZ, 3.65, 0.34, false, () => {
+            if (!volleyCampState.in3DCourt) return;
+            triggerVolleyJump(actor, 'spike', 2.25, 0.85, 0.52);
+            if (isFinal) triggerVolleyJump(actor === you ? partner : you, 'spike', 1.6, 0.4, 0.52);
+            try { playVolleySfx(isFinal ? 'special_spike' : 'spike'); } catch (_) {}
+            startVolleySpikeArc(isFinal ? 0xfacc15 : 0xf97316, isFinal);
+            triggerVolleyJuice({ hitStop: 0.08, shake: 0.85, zoom: 0.75, flash: true, speedlines: true, goldLines: isFinal });
+            showVolleyCallout(isFinal ? '🔥 完璧スパイク！！' : '💥 ナイススパイク！', `${buddyName}の豪快な一撃！`, 1050);
+            launchVolleyBall(5.85, 0.28, (ballNum === 2 ? -1.4 : 1.3), 3.15, 0.36, true, () => {
+              finishVolleySpikeArc(0.95);
+              spawnVolleyStarBurst(5.85, 0.35, (ballNum === 2 ? -1.4 : 1.3), [0xfef08a, 0xf97316, 0xffffff], 18, 0.16);
+              try { playVolleySfx('point_you'); } catch (_) {}
+              actor.celebT = 1.0;
+              addVolleyCampTimer(() => { if (onDone) onDone(); }, 420);
+            }, true, 'power', false, true);
+          }, false, 'panda_toss');
+          return;
+        }
+
+        if (statKey === 'def') {
+          triggerVolleyJump(cpu1, 'spike', 2.1, -0.65, 0.52);
+          try { playVolleySfx('spike'); } catch (_) {}
+          showVolleyCallout(`🔥 ${coach.nick}の強打！`, `${buddyName} 拾って！`, 750);
+          const rx = -5.15, rz = (actor === partner) ? -1.05 : 1.05;
+          actor.tx = rx; actor.tz = rz; actor.sprintSpeed = 6.5;
+          launchVolleyBall(rx, 0.72, rz, 2.85, 0.40, true, () => {
+            if (!volleyCampState.in3DCourt) return;
+            triggerVolleyDig(actor);
+            try { playVolleySfx('dig'); } catch (_) {}
+            triggerVolleyJuice({ hitStop: 0.07, shake: 0.7, zoom: 0.6, flash: true, speedlines: true, goldLines: isFinal });
+            spawnVolleyStarBurst(rx, 0.85, rz, [0xfef08a, 0x38bdf8, 0xffffff], 15, 0.14);
+            showVolleyCallout(isFinal ? '🛡️ 神レシーブ！！' : '🛡️ ナイスレシーブ！', `${buddyName} きれいに返した！`, 1050);
+            launchVolleyBall(-1.6, 2.95, 0.0, 4.15, 0.44, false, () => {
+              try { playVolleySfx('point_you'); } catch (_) {}
+              actor.celebT = 1.0;
+              addVolleyCampTimer(() => { if (onDone) onDone(); }, 350);
+            }, false, 'normal');
+          }, true, 'power', false, true);
+          return;
+        }
+
+        if (statKey === 'blk') {
+          triggerVolleyJump(cpu1, 'spike', 2.1, -0.55, 0.52);
+          try { playVolleySfx('spike'); } catch (_) {}
+          showVolleyCallout(`🧱 ${coach.nick}のスパイク！`, 'ネット前で止めろ！', 700);
+          launchVolleyBall(0.05, 2.72, 0.15, 3.0, 0.30, true, () => {
+            if (!volleyCampState.in3DCourt) return;
+            triggerVolleyJump(you, 'block', 2.2, 0.25, 0.56);
+            triggerVolleyJump(partner, 'block', 2.1, 0.25, 0.56);
+            triggerVolleyBlockWall(actor, true);
+            try { playVolleySfx('block'); } catch (_) {}
+            triggerVolleyJuice({ hitStop: 0.09, shake: 0.9, zoom: 0.8, flash: true, speedlines: true, goldLines: isFinal });
+            spawnVolleyStarBurst(0.05, 2.72, 0.15, [0x34d399, 0xfef08a, 0xffffff], 18, 0.16);
+            showVolleyCallout(isFinal ? '🧱 完全ドシャット！！' : '🧱 ナイスブロック！', '高い壁ではね返した！', 1050);
+            launchVolleyBall(2.75, 0.24, 0.35, 2.75, 0.32, true, () => {
+              spawnVolleyBurst(2.75, 0.24, 0.35, 0x34d399, 14, 0.14);
+              try { playVolleySfx('point_you'); } catch (_) {}
+              you.celebT = 1.0; partner.celebT = 1.0;
+              addVolleyCampTimer(() => { if (onDone) onDone(); }, 420);
+            }, true, 'power', false, true);
+          }, false, 'power', false, true);
+          return;
+        }
+
+        if (statKey === 'srv') {
+          triggerVolleyJump(actor, 'spike', 1.95, 0.65, 0.52);
+          try { playVolleySfx(isFinal ? 'special_spike' : 'spike'); } catch (_) {}
+          startVolleySpikeArc(isFinal ? 0xfacc15 : 0x38bdf8, isFinal);
+          triggerVolleyJuice({ hitStop: 0.07, shake: 0.75, zoom: 0.7, flash: true, speedlines: true, goldLines: isFinal });
+          showVolleyCallout(isFinal ? '⚡ 剛速エース！！' : '⚡ ナイスサーブ！', `${buddyName} ライン際へズドン！`, 1050);
+          const tz = (ballNum === 2) ? 1.85 : -1.75;
+          launchVolleyBall(5.75, 0.28, tz, 3.25, 0.44, true, () => {
+            finishVolleySpikeArc(0.95);
+            spawnVolleyStarBurst(5.75, 0.32, tz, [0xfacc15, 0x38bdf8, 0xffffff], 18, 0.16);
+            try { playVolleySfx('point_you'); } catch (_) {}
+            actor.celebT = 1.0;
+            addVolleyCampTimer(() => { if (onDone) onDone(); }, 420);
+          }, true, 'power', false, true);
+          return;
+        }
+
+        triggerVolleyJump(cpu1, 'feint', 1.35, -0.3, 0.44);
+        try { playVolleySfx('feint'); } catch (_) {}
+        showVolleyCallout(`✨ ${coach.nick}のフェイント！`, `${buddyName} 前へダッシュ！`, 750);
+        const fx = -2.25, fz = (actor === partner) ? -1.15 : 1.15;
+        actor.tx = fx; actor.tz = fz; actor.sprintSpeed = 6.8;
+        launchVolleyBall(fx, 0.75, fz, 3.0, 0.40, false, () => {
+          if (!volleyCampState.in3DCourt) return;
+          triggerVolleyDig(actor);
+          try { playVolleySfx('toss'); } catch (_) {}
+          triggerVolleyJuice({ hitStop: 0.06, shake: 0.55, zoom: 0.55, flash: true, speedlines: false, goldLines: isFinal });
+          showVolleyCallout(isFinal ? '✨ テクニカル返し！！' : '✨ ナイスフェイント！', '相手コートのスキマへ落とした！', 1050);
+          const oz = (ballNum === 2) ? -2.0 : 2.0;
+          launchVolleyBall(2.45, 0.26, oz, 3.3, 0.42, false, () => {
+            spawnVolleyStarBurst(2.45, 0.32, oz, [0x38bdf8, 0xfef08a, 0xffffff], 16, 0.15);
+            try { playVolleySfx('point_you'); } catch (_) {}
+            actor.celebT = 1.0;
+            addVolleyCampTimer(() => { if (onDone) onDone(); }, 420);
+          }, true, 'feint');
+        }, true, 'feint');
+      }
+
+      function closeVolleyMvCampModal() {
+        exitVolleyCamp3DCourt();
+        const m = document.getElementById('f25-vol-camp-modal');
+        if (m) m.classList.add('hidden');
+        try { renderVolleyMarvelousGrid(); } catch (_) {}
+        try { renderVolleyPartnerStats(); } catch (_) {}
+        try { refreshVolleyCourtDecor(); } catch (_) {}
+      }
+      function openVolleyMvCampModal(camp, isTest = false) {
+        if (!camp) return;
+        exitVolleyCamp3DCourt();
+        volleyCampState.camp = camp;
+        volleyCampState.isTest = Boolean(isTest);
+        volleyCampState.step = 'pitch';
+        volleyCampState.coachId = camp.hostId;
+        volleyCampState.buddyId = (typeof volleyGame !== 'undefined' && volleyGame && VOLLEY_BUDDIES[volleyGame.partnerId]) ? volleyGame.partnerId : 'panda';
+        volleyCampState.pool = [];
+        volleyCampState.qIdx = 0;
+        volleyCampState.okCnt = 0;
+        volleyCampState.answered = false;
+        const m = document.getElementById('f25-vol-camp-modal');
+        if (m) m.classList.remove('hidden');
+        renderVolleyMvCampStep();
+      }
+      function finishVolleyCampAndReward(camp, coach, coachMeta) {
+        exitVolleyCamp3DCourt();
+        const statKey = coachMeta.stat;
+        if (volleyCampState.isTest) {
+          const previewBoost = (id) => {
+            const curSt = getVolleyBuddyStats(id);
+            const statUp = (curSt[statKey] || 0) < VOLLEY_STAT_MAX;
+            return { statUp, expRes: null, afterVal: Math.min(VOLLEY_STAT_MAX, (curSt[statKey] || 0) + (statUp ? 1 : 0)) };
+          };
+          volleyCampState.resYou = previewBoost('you');
+          volleyCampState.resBuddy = previewBoost(volleyCampState.buddyId);
+        } else {
+          const applyBoost = (id) => {
+            const prog = ensureVolleyBuddyProg(id);
+            const curSt = getVolleyBuddyStats(id);
+            let statUp = false;
+            if ((curSt[statKey] || 0) < VOLLEY_STAT_MAX) {
+              prog.bonus[statKey] = (prog.bonus[statKey] || 0) + 1;
+              statUp = true;
+            } else {
+              prog.sp = (prog.sp || 0) + 1;
+            }
+            const expRes = grantVolleyBuddyExp(id, 80);
+            return { statUp, expRes, afterVal: getVolleyBuddyStats(id)[statKey] };
+          };
+          volleyCampState.resYou = applyBoost('you');
+          volleyCampState.resBuddy = applyBoost(volleyCampState.buddyId);
+          const done = getVolleyMvCampsDone();
+          done[camp.id] = { coachId: coach.id, buddyId: volleyCampState.buddyId, stat: statKey };
+          try { if (typeof saveState === 'function') saveState(); } catch (_) {}
+        }
+        volleyCampState.step = 'done';
+        renderVolleyMvCampStep();
+      }
+
+      function renderVolleyMvCampStep() {
+        const modal = document.getElementById('f25-vol-camp-modal');
+        const card = document.getElementById('f25-vol-camp-card');
+        const camp = volleyCampState.camp;
+        if (!card || !camp) return;
+        const host = VOLLEY_MARVELOUS_PLAYERS[camp.hostId];
+        const hostMeta = VOLLEY_MV_CAMP_STAT_MAP[camp.hostId];
+        const coach = VOLLEY_MARVELOUS_PLAYERS[volleyCampState.coachId] || host;
+        const coachMeta = VOLLEY_MV_CAMP_STAT_MAP[coach.id] || hostMeta;
+        const lesson = VOLLEY_MV_CAMP_LESSONS[camp.lessonId] || VOLLEY_MV_CAMP_LESSONS.do_does_is;
+
+        if (volleyCampState.step === 'pitch') {
+          card.innerHTML = `
+            <div style="font-size:12px;font-weight:900;color:#059669;margin-bottom:6px;">👑 4人突破イベント・${camp.title}</div>
+            <div class="f25-vol-camp-head">
+              <div class="f25-vol-camp-ava"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
+              <div class="f25-vol-camp-bubble">
+                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${host.num} ${host.name}（${host.nick}）</div>
+                ${camp.hostPitch}
+              </div>
+            </div>
+            <div class="f25-vol-camp-choices">
+              <button type="button" class="f25-vol-camp-opt primary" id="f25-camp-pick-host">
+                <img src="${ART[host.artKey] || ''}" alt="">
+                <div><div>🔥 ${host.shortName}選手と特訓する！</div><div style="font-size:11.5px;color:#92400e;">きみ＆どうぶつの ${hostMeta.statJa} +1 ＆ EXP +80</div></div>
+              </button>
+              <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-pick-other">
+                <span>👀</span>
+                <div>${camp.otherLabel || 'ほかの3人から えらぶ…'}</div>
+              </button>
+              <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-close-later" style="justify-content:center;">あとで特訓する（とじる）</button>
+            </div>`;
+          document.getElementById('f25-camp-pick-host').onclick = () => {
+            volleyCampState.coachId = camp.hostId;
+            volleyCampState.step = 'buddy';
+            renderVolleyMvCampStep();
+          };
+          document.getElementById('f25-camp-pick-other').onclick = () => {
+            volleyCampState.step = 'choose_coach';
+            renderVolleyMvCampStep();
+          };
+          document.getElementById('f25-camp-close-later').onclick = closeVolleyMvCampModal;
+          return;
+        }
+
+        if (volleyCampState.step === 'choose_coach') {
+          const optsHtml = camp.coachIds.map((cid) => {
+            const p = VOLLEY_MARVELOUS_PLAYERS[cid];
+            const cm = VOLLEY_MV_CAMP_STAT_MAP[cid];
+            const isHost = (cid === camp.hostId);
+            return `<button type="button" class="f25-vol-camp-opt${isHost ? ' primary' : ''}" data-camp-coach="${cid}">
+              <img src="${ART[p.artKey] || ''}" alt="">
+              <div>
+                <div>${p.emoji} #${p.num} ${p.name}（${p.nick}）${isHost ? ' ※やっぱりアイリ！' : ''}</div>
+                <div style="font-size:11.5px;color:#059669;">${cm.shortJa}：きみ＆どうぶつの ${cm.statJa} +1 ＆ EXP +80</div>
+              </div>
+            </button>`;
+          }).join('');
+          card.innerHTML = `
+            <div style="font-size:12px;font-weight:900;color:#059669;margin-bottom:6px;">👑 コーチを 1人えらぼう</div>
+            <div class="f25-vol-camp-head">
+              <div class="f25-vol-camp-ava"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
+              <div class="f25-vol-camp-bubble">
+                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${host.num} ${host.name}（${host.nick}）</div>
+                ${camp.hostGuilt}
+              </div>
+            </div>
+            <div class="f25-vol-camp-choices">${optsHtml}</div>`;
+          card.querySelectorAll('[data-camp-coach]').forEach((b) => {
+            b.onclick = () => {
+              volleyCampState.coachId = b.getAttribute('data-camp-coach');
+              volleyCampState.step = 'buddy';
+              renderVolleyMvCampStep();
+            };
+          });
+          return;
+        }
+
+        if (volleyCampState.step === 'buddy') {
+          const buddyBtns = Object.keys(VOLLEY_BUDDIES).map((bid) => {
+            const b = VOLLEY_BUDDIES[bid];
+            const st = getVolleyBuddyStats(bid);
+            const curVal = st[coachMeta.stat] || 3;
+            const sel = (volleyCampState.buddyId === bid);
+            return `<button type="button" class="f25-vol-camp-opt${sel ? ' primary' : ''}" data-camp-buddy="${bid}">
+              <span style="font-size:24px;">${b.emoji}</span>
+              <div>
+                <div>${b.name}（${coachMeta.stat.toUpperCase()} ${curVal} → ${Math.min(VOLLEY_STAT_MAX, curVal + 1)}）</div>
+                <div style="font-size:11.5px;color:#475569;">きみと一緒に ${coachMeta.shortJa}を うける！</div>
+              </div>
+            </button>`;
+          }).join('');
+          card.innerHTML = `
+            <div style="font-size:12px;font-weight:900;color:#059669;margin-bottom:6px;">🔥 いっしょに特訓する どうぶつを えらぼう</div>
+            <div class="f25-vol-camp-head">
+              <div class="f25-vol-camp-ava"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+              <div class="f25-vol-camp-bubble">
+                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${coach.num} ${coach.name}（${coach.nick}）</div>
+                ${coachMeta.greet}
+              </div>
+            </div>
+            <div class="f25-vol-camp-choices">
+              ${buddyBtns}
+              <button type="button" class="f25-vol-camp-btn" id="f25-camp-start-lesson">🏐 3Dコートで特訓スタート！</button>
+              <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-back-coach" style="justify-content:center;">← コーチを選びなおす</button>
+            </div>`;
+          card.querySelectorAll('[data-camp-buddy]').forEach((b) => {
+            b.onclick = () => {
+              volleyCampState.buddyId = b.getAttribute('data-camp-buddy');
+              renderVolleyMvCampStep();
+            };
+          });
+          document.getElementById('f25-camp-back-coach').onclick = () => {
+            volleyCampState.step = 'choose_coach';
+            renderVolleyMvCampStep();
+          };
+          document.getElementById('f25-camp-start-lesson').onclick = () => {
+            volleyCampState.pool = buildVolleyCampLessonPool(camp.lessonId);
+            volleyCampState.qIdx = 0;
+            volleyCampState.okCnt = 0;
+            volleyCampState.answered = false;
+            enterVolleyCamp3DCourt(coach, volleyCampState.buddyId, coachMeta.stat);
+            volleyCampState.step = 'lesson';
+            renderVolleyMvCampStep();
+          };
+          return;
+        }
+
+        if (volleyCampState.step === 'lesson') {
+          if (modal) modal.classList.remove('camp-playing');
+          const rulesHtml = lesson.rules.map((r, idx) => `
+            <div class="f25-vol-lesson-rule">
+              <span style="color:#059669;font-size:14px;">${r.tag}</span>：${r.body}
+              <span class="ex">例）${r.ex} <button type="button" data-camp-say="${idx}" style="margin-left:4px;padding:1px 7px;border-radius:999px;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;cursor:pointer;">🔊</button></span>
+            </div>`).join('');
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:900;color:#059669;">📖 #${coach.num} ${coach.nick}のワンポイントレッスン</span>
+              <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:11.5px;font-weight:900;color:#d97706;">${coachMeta.shortJa}</span><button type="button" id="f25-camp-abort" style="padding:2px 8px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;">✕</button></div>
+            </div>
+            <div style="font-size:14px;font-weight:900;color:#0f172a;margin-bottom:4px;">💡 ${lesson.title}</div>
+            <div style="font-size:12px;color:#475569;font-weight:700;">${lesson.intro}</div>
+            <div class="f25-vol-lesson-list">${rulesHtml}</div>
+            <button type="button" class="f25-vol-camp-btn" id="f25-camp-go-3balls">🔥 わかった！3球チャレンジへ！</button>`;
+          card.querySelectorAll('[data-camp-say]').forEach((b) => {
+            b.onclick = () => {
+              const r = lesson.rules[Number(b.getAttribute('data-camp-say'))];
+              if (r && r.say) { try { speakVolleyLine(r.say); } catch (_) {} }
+            };
+          });
+          const abL = document.getElementById('f25-camp-abort');
+          if (abL) abL.onclick = closeVolleyMvCampModal;
+          document.getElementById('f25-camp-go-3balls').onclick = () => {
+            volleyCampState.step = 'quiz';
+            renderVolleyMvCampStep();
+          };
+          return;
+        }
+
+        if (volleyCampState.step === 'quiz') {
+          if (modal) modal.classList.remove('camp-playing');
+          if (!volleyCampState.pool.length) volleyCampState.pool = buildVolleyCampLessonPool(camp.lessonId);
+          const qObj = volleyCampState.pool[volleyCampState.qIdx % volleyCampState.pool.length];
+          const choices = _vShuffle([qObj.a, qObj.d[0], qObj.d[1]]);
+          const need = 3;
+          const ballNum = volleyCampState.okCnt + 1;
+          const actorLabel = (ballNum === 2)
+            ? `${(VOLLEY_BUDDIES[volleyCampState.buddyId] || VOLLEY_BUDDIES.panda).name}の番！`
+            : (ballNum === 3 ? 'きみ＆どうぶつ 仕上げの1球！' : 'きみの番！');
+          card.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+              <span style="font-size:12px;font-weight:900;color:#059669;">🏐 ${coachMeta.shortJa}・${ballNum}球目（${actorLabel}）</span>
+              <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:900;color:#d97706;">成功 ${volleyCampState.okCnt} / ${need} 球</span><button type="button" id="f25-camp-abort-q" style="padding:2px 8px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;">✕</button></div>
+            </div>
+            <div style="font-size:11.5px;color:#475569;font-weight:800;margin-bottom:6px;">${coachMeta.drillMenu}</div>
+            <div class="f25-vol-camp-qbox" style="margin:0 0 8px;padding:9px 10px;">
+              <div class="f25-vol-camp-qtxt" style="font-size:16px;">${qObj.q}</div>
+              <div style="font-size:12px;color:#475569;font-weight:700;margin:2px 0 6px;">${qObj.ja || ''}</div>
+              <div style="display:flex;justify-content:center;gap:8px;">
+                <button type="button" id="f25-camp-speak" style="padding:4px 11px;border-radius:999px;border:1.5px solid #60a5fa;background:#fff;color:#1d4ed8;font-weight:800;font-size:11.5px;cursor:pointer;">🔊 聞く</button>
+                <button type="button" id="f25-camp-review-tip" style="padding:4px 11px;border-radius:999px;border:1.5px solid #34d399;background:#ecfdf5;color:#047857;font-weight:800;font-size:11.5px;cursor:pointer;">📖 コツを見る</button>
+              </div>
+            </div>
+            <div class="f25-vol-camp-choices row3" id="f25-camp-ans-list">
+              ${choices.map((ch, idx) => `<button type="button" class="f25-vol-camp-opt" data-camp-ans="${idx}">${ch}</button>`).join('')}
+            </div>
+            <div id="f25-camp-fb-slot"></div>`;
+          try { speakVolleyLine(qObj.q); } catch (_) {}
+          const abQ = document.getElementById('f25-camp-abort-q');
+          if (abQ) abQ.onclick = closeVolleyMvCampModal;
+          document.getElementById('f25-camp-speak').onclick = () => {
+            try { speakVolleyLine(qObj.q); } catch (_) {}
+          };
+          document.getElementById('f25-camp-review-tip').onclick = () => {
+            volleyCampState.step = 'lesson';
+            renderVolleyMvCampStep();
+          };
+          card.querySelectorAll('[data-camp-ans]').forEach((b) => {
+            b.onclick = () => {
+              if (volleyCampState.answered) return;
+              const picked = choices[Number(b.getAttribute('data-camp-ans'))];
+              const isOk = (picked === qObj.a);
+              const fbSlot = document.getElementById('f25-camp-fb-slot');
+              if (isOk) {
+                volleyCampState.answered = true;
+                volleyCampState.okCnt++;
+                const doneNum = volleyCampState.okCnt;
+                const fullSentence = qObj.q.replace(/\(\s*\)/g, qObj.a);
+                try { speakVolleyLine(fullSentence); } catch (_) {}
+                if (modal) modal.classList.add('camp-playing');
+                card.innerHTML = `<div style="font-size:14px;font-weight:900;">⭕ 正解！<b>${fullSentence}</b><br><span style="font-size:12px;color:#e2e8f0;">🏐 3Dコートで特訓ショット炸裂！！</span></div>`;
+                playVolleyCamp3DDrill(coachMeta.stat, coach, coachMeta, doneNum, () => {
+                  if (!volleyCampState.in3DCourt) return;
+                  if (modal) modal.classList.remove('camp-playing');
+                  card.innerHTML = `
+                    <div class="f25-vol-camp-fb ok" style="margin-top:0;">⭕ ナイスプレー！（${doneNum} / ${need} 球成功）<br><b>${fullSentence}</b><br><span style="font-size:11.5px;">💡 ${qObj.tip || ''}</span></div>
+                    <button type="button" class="f25-vol-camp-btn" id="f25-camp-next">${doneNum >= need ? '🎉 3球クリア！パワーアップを受け取る！' : 'つぎの1球へ →'}</button>`;
+                  const nb = document.getElementById('f25-camp-next');
+                  if (nb) nb.onclick = () => {
+                    volleyCampState.qIdx++;
+                    volleyCampState.answered = false;
+                    if (doneNum >= need) {
+                      finishVolleyCampAndReward(camp, coach, coachMeta);
+                    } else {
+                      renderVolleyMvCampStep();
+                    }
+                  };
+                });
+              } else {
+                try { playVolleySfx('crowd_ooh'); } catch (_) {}
+                if (fbSlot) {
+                  fbSlot.innerHTML = `<div class="f25-vol-camp-fb ng" style="margin-top:8px;">💦 もう1回！ヒント：<b>${qObj.tip || ''}</b></div>`;
+                }
+              }
+            };
+          });
+          return;
+        }
+
+        if (volleyCampState.step === 'done') {
+          const bInfo = VOLLEY_BUDDIES[volleyCampState.buddyId] || VOLLEY_BUDDIES.panda;
+          const rY = volleyCampState.resYou;
+          const rB = volleyCampState.resBuddy;
+          try { playVolleySfx('win'); } catch (_) {}
+          card.innerHTML = `
+            <div style="font-size:14px;font-weight:900;color:#059669;text-align:center;margin-bottom:8px;">🎉 ${camp.title} クリア！！${volleyCampState.isTest ? '（🧪テスト：セーブ消費なし）' : ''}</div>
+            <div class="f25-vol-camp-head">
+              <div class="f25-vol-camp-ava"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+              <div class="f25-vol-camp-bubble">
+                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${coach.num} ${coach.name}（${coach.nick}）</div>
+                ナイス特訓！！これで次の強敵にも負けないね！コートにマーヴェラスの応援フラッグも立てておいたよ！
+              </div>
+            </div>
+            <div style="background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:12px;font-size:13px;font-weight:800;line-height:1.7;color:#78350f;">
+              <div>👦 <b>きみ</b>：${rY.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rY.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rY.expRes && rY.expRes.leveledUp ? ` 🎊Lv.${rY.expRes.afterLv}！` : ''}</div>
+              <div>${bInfo.emoji} <b>${bInfo.name}</b>：${rB.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rB.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}！` : ''}</div>
+            </div>
+            <button type="button" class="f25-vol-camp-btn" id="f25-camp-finish">✨ ありがとう！コートへもどる</button>`;
+          document.getElementById('f25-camp-finish').onclick = closeVolleyMvCampModal;
+        }
+      }
+
       function getVolleyWinPts() {
         return (typeof volleyGame !== 'undefined' && volleyGame && volleyGame.mode === 'marvelous') ? 7 : VOLLEY_WIN_PTS;
       }
@@ -47516,6 +48372,26 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           });
         });
         renderVolleyMarvelousStats(cleared, maxUnlockedIdx);
+        const campBanner = document.getElementById('f25-vol-mv-camp-banner');
+        if (campBanner) {
+          const avail = getAvailableVolleyMvCamp();
+          const done = getVolleyMvCampsDone();
+          let html = '';
+          if (avail) {
+            const h = VOLLEY_MARVELOUS_PLAYERS[avail.hostId];
+            html += `<button type="button" class="f25-vol-camp-btn" id="f25-vol-mv-camp-open">👑 4人突破イベント！#${h.num} ${h.shortName}選手が 特別特訓に誘っているよ！</button>`;
+          } else if (done.mv_camp_1) {
+            const c = VOLLEY_MARVELOUS_PLAYERS[done.mv_camp_1.coachId];
+            html += `<div class="f25-vol-camp-done-pill">✅ 第1回 マーヴェラス特別特訓 クリア済み（${c ? `#${c.num} ${c.shortName}コーチ` : '完了'}）</div>`;
+          }
+          html += `<button type="button" id="f25-vol-mv-camp-test" style="margin-top:6px;width:100%;padding:7px 10px;border-radius:10px;border:1.5px dashed #64748b;background:#f8fafc;color:#334155;font-size:12px;font-weight:800;cursor:pointer;">🧪 特別特訓テスト（何度でも可・セーブ消費なし）</button>`;
+          campBanner.innerHTML = html;
+          const ob = document.getElementById('f25-vol-mv-camp-open');
+          if (ob && avail) ob.onclick = () => openVolleyMvCampModal(avail, false);
+          const tb = document.getElementById('f25-vol-mv-camp-test');
+          if (tb) tb.onclick = () => openVolleyMvCampModal(VOLLEY_MV_CAMPS[0], true);
+        }
+        try { refreshVolleyCourtDecor(); } catch (_) {}
       }
       function renderVolleyMarvelousStats(clearedOpt, maxUnlockedOpt) {
         const box = document.getElementById('f25-vol-mv-stat');
@@ -49065,6 +49941,49 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         umbTop.rotation.z = 0.12;
         volleyCourtGroup.add(umbTop);
       })();
+
+      // v357: Court upgrade decor — 4 Osaka Marvelous cheer flags unlocked after clearing 4 Marvelous players!
+      const volleyMvFlagGroup = new THREE.Group();
+      volleyCourtGroup.add(volleyMvFlagGroup);
+      (function buildVolleyMvFlags() {
+        const flagCv = document.createElement('canvas');
+        flagCv.width = 256; flagCv.height = 160;
+        const fg = flagCv.getContext('2d');
+        fg.fillStyle = '#0f172a';
+        fg.fillRect(0, 0, 256, 160);
+        fg.fillStyle = '#10b981';
+        fg.fillRect(0, 0, 256, 22);
+        fg.fillRect(0, 138, 256, 22);
+        fg.fillStyle = '#facc15';
+        fg.fillRect(0, 22, 256, 6);
+        fg.fillRect(0, 132, 256, 6);
+        fg.fillStyle = '#ffffff';
+        fg.font = 'bold 34px sans-serif';
+        fg.textAlign = 'center';
+        fg.textBaseline = 'middle';
+        fg.fillText('OSAKA', 128, 64);
+        fg.fillStyle = '#facc15';
+        fg.font = 'bold 30px sans-serif';
+        fg.fillText('MARVELOUS', 128, 102);
+        const flagTex = new THREE.CanvasTexture(flagCv);
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.35, roughness: 0.4 });
+        const flagMat = new THREE.MeshBasicMaterial({ map: flagTex, side: THREE.DoubleSide });
+        [-6.4, -2.2, 2.2, 6.4].forEach((fx) => {
+          const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 4.2, 8), poleMat);
+          pole.position.set(fx, 2.1, -5.05);
+          volleyMvFlagGroup.add(pole);
+          const banner = new THREE.Mesh(new THREE.PlaneGeometry(1.65, 1.02), flagMat);
+          banner.position.set(fx + 0.85, 3.55, -5.05);
+          volleyMvFlagGroup.add(banner);
+        });
+      })();
+      function refreshVolleyCourtDecor() {
+        let cleared = 0;
+        try { if (typeof getFarmState === 'function') cleared = getFarmState().volleyMvCleared || 0; } catch (_) {}
+        volleyMvFlagGroup.visible = (cleared >= 4);
+      }
+      refreshVolleyCourtDecor();
+
 
       // Mikasa-style blue/yellow/white 3D volleyball texture
       function makeVolleyballTex() {
@@ -51777,9 +52696,35 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       }
 
       // Keep teammates cleanly spaced so they never visually clump/overlap
+      // v354: 2v2 role split — higher (blk - def) (tiebreak: higher blk) = front blocker, other = back defender
+      function getVolleyYouRoles() {
+        if (!volleyGame.actors) return { front: null, back: null };
+        const { you, partner } = volleyGame.actors;
+        const ySt = getVolleyYouStats();
+        const pSt = getVolleyBuddyStats();
+        const yScore = (ySt.blk - ySt.def) * 10 + ySt.blk;
+        const pScore = (pSt.blk - pSt.def) * 10 + pSt.blk;
+        const front = (pScore >= yScore) ? partner : you;
+        const back  = (front === partner) ? you : partner;
+        return { front, back };
+      }
+      function getVolleyCpuRoles() {
+        if (!volleyGame.actors) return { front: null, back: null };
+        const { cpu1, cpu2 } = volleyGame.actors;
+        const c1St = (cpu1 && cpu1.buddyId) ? getVolleyBuddyStats(cpu1.buddyId, false) : { blk: 4, def: 4 };
+        const c2St = (cpu2 && cpu2.buddyId) ? getVolleyBuddyStats(cpu2.buddyId, false) : { blk: 4, def: 4 };
+        const c1Score = (c1St.blk - c1St.def) * 10 + c1St.blk;
+        const c2Score = (c2St.blk - c2St.def) * 10 + c2St.blk;
+        const front = (c1Score >= c2Score) ? cpu1 : cpu2;
+        const back  = (front === cpu1) ? cpu2 : cpu1;
+        return { front, back };
+      }
+
       function resetVolleyFormation() {
         if (!volleyGame.actors) return;
         const { you, partner, cpu1, cpu2 } = volleyGame.actors;
+        const { front: youFront, back: youBack } = getVolleyYouRoles();
+        const { front: cpuFront, back: cpuBack } = getVolleyCpuRoles();
         const setPos = (a, x, z) => {
           a.x = a.tx = x; a.z = a.tz = z; a.y = 0;
           a.jumpT = 0; a.jumpFwdX = 0; a.jumpType = 'spike'; a.jumpDur = 0.58;
@@ -51791,24 +52736,22 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (volleyGame.server === 'you') {
           const _srvA = (volleyGame.youServerRole === 'partner') ? partner : you;
           const _netA = (_srvA === partner) ? you : partner;
-          setPos(_srvA, -7.4, 1.8);     // Behind left endline ready for serve run-up
-          setPos(_netA, -2.5, -1.9);    // Front-left net coverage
-          setPos(cpu1, 2.35, -2.15);    // Right-court front-top receiver (clear X separation!)
-          setPos(cpu2, 5.85, 1.95);     // Right-court deep-bottom receiver
+          setPos(_srvA, -7.4, 1.8);        // Behind left endline ready for serve run-up
+          setPos(_netA, -2.5, -1.9);       // Front-left net coverage
+          setPos(cpuFront, 2.35, -2.15);   // Right-court front blocker
+          setPos(cpuBack,  5.85, 1.95);    // Right-court deep back defender
         } else {
-          setPos(you, -5.2, 1.85);      // Left-court deep receiver
-          setPos(partner, -2.6, -1.95); // Left-court front-top receiver
-          setPos(cpu1, 7.4, -1.8);      // Behind right endline ready to serve
-          setPos(cpu2, 2.6, 1.9);       // Front-right net coverage
+          setPos(youBack,  -5.2, 1.85);    // Left-court deep back defender
+          setPos(youFront, -2.6, -1.95);   // Left-court front blocker
+          setPos(cpu1, 7.4, -1.8);         // Behind right endline ready to serve
+          setPos(cpu2, 2.6, 1.9);          // Front-right net coverage
         }
       }
 
-      // Real 2v2 defense shift: 1 front blocker at net + 1 deep back-court digger in opposite lane!
+      // Real 2v2 defense shift: designated front blocker at net + designated back defender in deep diagonal lane!
       function shiftCpuBlockFormation(attackZ) {
         if (!volleyGame.actors) return { blocker: null, backDef: null };
-        const { cpu1, cpu2 } = volleyGame.actors;
-        const blocker = (Math.abs(cpu1.z - attackZ) <= Math.abs(cpu2.z - attackZ)) ? cpu1 : cpu2;
-        const backDef = (blocker === cpu1) ? cpu2 : cpu1;
+        const { front: blocker, back: backDef } = getVolleyCpuRoles();
         blocker.tx = 0.82;
         blocker.tz = Math.max(-2.2, Math.min(2.2, attackZ * 0.78));
         backDef.tx = 5.80;
@@ -51908,9 +52851,10 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
 
       function shiftYouReceiveFormation(targetX, targetZ, keepCovererPos = false) {
         if (!volleyGame.actors) return { receiver: null, coverer: null };
-        const { you, partner } = volleyGame.actors;
-        const receiver = (targetZ >= 0) ? you : partner;
-        const coverer  = (receiver === you) ? partner : you;
+        const { you } = volleyGame.actors;
+        const { front, back } = getVolleyYouRoles();
+        const receiver = back;
+        const coverer  = front;
         volleyGame.expectedReceiverKey = (receiver === you) ? 'you' : 'partner';
         // v197+v205: Brief 220ms human reaction delay + sand dust trail (preserve net blocker when keepCovererPos=true!)
         addVolleyTimer(() => {
@@ -53082,6 +54026,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 }
                 if (_isMvSetterTip) {
                   showVolleyCallout('✨ #14 赤星のフェイント!!', 'すきまに ポトリと落としてきた！', 900);
+                } else if (_mvSpiker && _mvSpiker.id === 'mv_glayce') {
+                  startVolleySpikeArc(0xfacc15, true);
+                  spawnVolleyStarBurst(defender.x - 0.5, 3.05, defender.z, [0xfacc15, 0x10b981, 0xffffff], 30, 0.23);
+                  triggerVolleyJuice({ hitStop: 0.15, shake: 0.72, zoom: 0.55, flash: false, speedlines: true, goldLines: true, speedDur: 440 });
+                  showVolleyCallout('👑 #15 グレイシーの超高打点スパイク!!', '187cmの高さから 強烈な一撃が とんでくる！', 1050);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_furukawa') {
                   startVolleySpikeArc(0xef4444, true);
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0xef4444, 0xf97316, 0xfef08a], 28, 0.22);
@@ -53229,7 +54178,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                         finishVolleySpikeArc(0.90, 0xef4444);
                         volleyGame.rally++;
                         if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
-                        volleyGame.mvRingStyle = (_mvSpiker && _mvSpiker.id === 'mv_furukawa') ? 'fire' : ((_mvSpiker && _mvSpiker.id === 'mv_fukumura') ? 'lightning' : null);
+                        volleyGame.mvRingStyle = (_mvSpiker && (_mvSpiker.id === 'mv_furukawa' || _mvSpiker.id === 'mv_glayce')) ? 'fire' : ((_mvSpiker && _mvSpiker.id === 'mv_fukumura') ? 'lightning' : null);
                         presentVolleyQuestion('receive', '💥 すごいスパイク！リングがはやいぞ！タップでレシーブ！', _smashScale);
                       }, true, cpuCurve);
                     } else {
@@ -53237,7 +54186,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                         finishVolleySpikeArc(0.90, 0xef4444);
                         volleyGame.rally++;
                         if (volleyGame.rally > volleyGame.maxRally) volleyGame.maxRally = volleyGame.rally; updateVolleyRallyBadge();
-                        volleyGame.mvRingStyle = (_mvSpiker && _mvSpiker.id === 'mv_furukawa') ? 'fire' : (_isMvSetterTip ? 'wobble' : null);
+                        volleyGame.mvRingStyle = (_mvSpiker && (_mvSpiker.id === 'mv_furukawa' || _mvSpiker.id === 'mv_glayce')) ? 'fire' : (_isMvSetterTip ? 'wobble' : null);
                         presentVolleyQuestion('receive', isCpuTiger ? '🐯 トラのキラキラ強打！タップでレシーブだ！' : '🏐 あいてのアタック！タップでレシーブだ！', cpuStrong ? 0.92 : 1.0);
                       }, true, cpuCurve);
                     }
@@ -53957,8 +54906,9 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 triggerVolleySlowMo(0.85, 0.30, 0.76);
                 const fx = -3.8;
                 const fz = -spiker.tz * 0.45;
-                if (blocker && blocker.buddyId === 'mv_naruse') {
-                  showVolleyCallout('🧱 #5 成瀬のてっぺきブロック!!', 'フェイントを読まれた！こたえてカバーだ！', 1200);
+                if (blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_glayce')) {
+                  const _wLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+                  showVolleyCallout(`🧱 ${_wLabel}のてっぺきブロック!!`, 'フェイントを読まれた！こたえてカバーだ！', 1200);
                 } else {
                   showVolleyCallout('🧱 フェイントを読まれた!!', '必殺フェイントがブロックに当たった！カバーだ！', 1200);
                 }
@@ -54051,18 +55001,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             spawnVolleyStarBurst(0.22, 2.85, spiker.tz, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
             if (Math.random() < 0.50) {
               triggerVolleyJuice({ hitStop: 0.13, shake: 1.0, zoom: 0.85, flash: true, speedlines: true, goldLines: true, speedDur: 540 });
-              showVolleyCallout('🧱 #5 成瀬の長い手が届いた!!', 'フェイントも高い壁には通じない！叩き落とされた！', 1200);
+              const _fwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+              showVolleyCallout(`🧱 ${_fwLabel}の長い手が届いた!!`, 'フェイントも高い壁には通じない！叩き落とされた！', 1200);
               const _slamZ = Math.max(-2.1, Math.min(2.1, spiker.tz * 0.65));
               launchVolleyBall(-2.25, 0.28, _slamZ, 3.05, 0.44, true, () => {
                 playVolleySfx('spike_land');
                 spawnVolleyBurst(-2.25, 0.15, _slamZ, 0x10b981, 20, 0.15);
                 triggerVolleyImpactRing(-2.25, _slamZ, 0xef4444);
-                awardVolleyPoint('cpu', '🧱 #5 成瀬 ドシャット!!', 'フェイントまで高いブロックで叩き落とされた！');
+                awardVolleyPoint('cpu', `🧱 ${_fwLabel} ドシャット!!`, 'フェイントまで高いブロックで叩き落とされた！');
               }, true, 'power', true);
               return;
             } else {
               triggerVolleyJuice({ hitStop: 0.08, shake: 0.52, zoom: 0.60, flash: false, speedlines: true, goldLines: true, speedDur: 380 });
-              showVolleyCallout('🧱 #5 成瀬がフェイントに反応！', '長い指先でワンタッチ！後衛にラクに拾われた！', 1150);
+              showVolleyCallout(`🧱 ${(blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬'}がフェイントに反応！`, '長い指先でワンタッチ！後衛にラクに拾われた！', 1150);
               triggerCpuReturn(false, 'FEINT', 'feint', blocker, null, { missBonus: -0.45, oneTouched: true });
               return;
             }
@@ -54257,13 +55208,14 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               const _naruDirectKillProb = _isNaruseWall ? Math.max(0.22, (hitIntoBlock ? 0.55 : 0.35) - (_blkSpikerAtk >= 7 ? 0.10 : 0)) : 0;
               if (_isNaruseWall && Math.random() < _naruDirectKillProb) {
                 const _killZ = Math.max(-2.15, Math.min(2.15, spiker.tz * 0.65));
-                showVolleyCallout('🧱 #5 成瀬 ドシャット!!', 'これぞ大阪マーヴェラスの壁！足元へ叩き落とされた！', 1250);
+                const _kwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+                showVolleyCallout(`🧱 ${_kwLabel} ドシャット!!`, 'これぞ大阪マーヴェラスの壁！足元へ叩き落とされた！', 1250);
                 triggerVolleyCamShot({ dur: 1.35, camX: -3.2, camY: 4.2, camZ: _killZ + 3.6, lookX: -1.6, lookY: 0.9, lookZ: _killZ, trackBall: 0.45 });
                 launchVolleyBall(-2.15, 0.26, _killZ, 3.0, 0.42, true, () => {
                   playVolleySfx('spike_land');
                   spawnVolleyBurst(-2.15, 0.15, _killZ, 0x10b981, 24, 0.16);
                   triggerVolleyImpactRing(-2.15, _killZ, 0xef4444);
-                  awardVolleyPoint('cpu', '🧱 #5 成瀬 ドシャット!!', '鉄壁のリードブロックで叩き落とされた！');
+                  awardVolleyPoint('cpu', `🧱 ${_kwLabel} ドシャット!!`, '高い鉄壁ブロックで叩き落とされた！');
                 }, true, 'power', true);
                 return;
               }
@@ -54273,8 +55225,9 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               const _gSign = (spiker.tz >= 0) ? -1 : 1;
               const fx = goOut ? -5.3 : -3.8;
               const fz = goOut ? (_gSign * (VOLLEY_HALF_D + 2.25)) : (-spiker.tz * 0.45);
-              if (blocker && blocker.buddyId === 'mv_naruse') {
-                showVolleyCallout(goOut ? '🧱 #5 成瀬のブロック!! 場外へ！' : '🧱 #5 成瀬のてっぺきブロック!!', 'たかい カベにはねかえされた！コート外までカバーだ！', 1200);
+              if (blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_glayce')) {
+                const _bwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+                showVolleyCallout(goOut ? `🧱 ${_bwLabel}のブロック!! 場外へ！` : `🧱 ${_bwLabel}のてっぺきブロック!!`, '高い壁にはねかえされた！コート外までカバーだ！', 1200);
               } else {
                 showVolleyCallout(goOut ? '🧱 BLOCKED! 場外へ！' : '🧱 BLOCKED! FOLLOW!', goOut ? 'コート外へ跳ね返った！全力ダッシュで追え！' : 'スローで跳ね返った！こたえてカバーだ！', 1200);
               }
@@ -54611,6 +55564,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           }
         }
         renderVolleyResultSpBox(volleyGame.partnerId);
+        const campResBtn = $('f25-vol-res-camp');
+        if (campResBtn) {
+          const availCamp = (isMv && won) ? getAvailableVolleyMvCamp() : null;
+          if (availCamp) {
+            const hostP = VOLLEY_MARVELOUS_PLAYERS[availCamp.hostId];
+            campResBtn.textContent = `🔥 #${hostP.num} ${hostP.shortName}選手が 話しかけてきた！（特別特訓へ）`;
+            campResBtn.classList.remove('hidden');
+            campResBtn.onclick = () => openVolleyMvCampModal(availCamp);
+          } else {
+            campResBtn.classList.add('hidden');
+          }
+        }
+        try { refreshVolleyCourtDecor(); } catch (_) {}
         const stepBtn = $('f25-vol-res-stepup');
         if (stepBtn) {
           if (isMv && won && mvStage && mvStage.stage < VOLLEY_MARVELOUS_STAGES.length) {
@@ -55485,6 +56451,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       }
 
       function exitVolleyGame() {
+        try { if (typeof closeVolleyMvCampModal === 'function') closeVolleyMvCampModal(); } catch (_) {}
         hideVolleyMissModal();
         hideVolleySpecialCutin();
         stopVolleyInFlight();
@@ -55930,6 +56897,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (volleyGame.actors) {
           // Resolve teammate separation on target coordinates (tx, tz) BEFORE moveLerp so actors settle smoothly with zero jitter!
           const separateTargets = (a, b, minX, maxX) => {
+            if (!a || !b) return;
             // v299: Never pull an out-of-court sprinter back inside the sidelines!
             const aOut = Math.abs(a.tz) > VOLLEY_HALF_D + 0.15 || Math.abs(a.tx) > VOLLEY_HALF_W + 0.15;
             const bOut = Math.abs(b.tz) > VOLLEY_HALF_D + 0.15 || Math.abs(b.tx) > VOLLEY_HALF_W + 0.15;
@@ -56072,7 +57040,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               // v301: Looming spiker-POV block wall — arms & face fill the blocked side right over the net tape!
               const _blU = Math.max(0, Math.min(1, (performance.now() - volleyGame.aimPending.startMs) / Math.max(800, volleyGame.aimPending.durMs)));
               const _blE = 1 - Math.pow(1 - _blU, 2.1);
-              const _isMbBlk = Boolean(volleyGame.aimPending.blockerPos === 'MB' || a.buddyId === 'mv_naruse');
+              const _isMbBlk = Boolean(volleyGame.aimPending.blockerPos === 'MB' || a.buddyId === 'mv_naruse' || a.buddyId === 'mv_glayce');
               py = 0.06 + _blE * (_isMbBlk ? 0.58 : 0.44);
               sx = (_isMbBlk ? 1.56 : 1.40) + _blE * 0.16;
               sy = (_isMbBlk ? 1.66 : 1.48) + _blE * 0.18;
@@ -56347,7 +57315,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               if (a._ghostAcc >= 0.055) {
                 a._ghostAcc = 0;
                 const _gCol = _isMvActor
-                  ? ((a.buddyId === 'mv_furukawa') ? 0xf97316 : ((a.buddyId === 'mv_fukumura') ? 0xfde047 : 0x34d399))
+                  ? ((a.buddyId === 'mv_glayce') ? 0xfacc15 : ((a.buddyId === 'mv_furukawa') ? 0xf97316 : ((a.buddyId === 'mv_fukumura') ? 0xfde047 : 0x34d399)))
                   : 0x38bdf8;
                 spawnVolleyAfterimage(a, _gCol, 0.24);
               }
@@ -64676,5 +65644,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
 
     })();
   </script>
+
+  <div id="f25-vol-camp-modal" class="f25-vol-camp-modal hidden" role="dialog" aria-modal="true"><div id="f25-vol-camp-card" class="f25-vol-camp-card"></div></div>
 </body>
 </html>
