@@ -5298,10 +5298,19 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 14%;
-  transform: scale(2.45);
-  transform-origin: 50% 17%;
+  object-position: 50% 11%;
+  transform: scale(3.45);
+  transform-origin: 50% 14%;
   display: block;
+}
+.f25-vol-camp-face.animal {
+  background: radial-gradient(circle at 50% 40%, #fef9c3 0%, #fde68a 70%, #f59e0b 100%);
+  border-color: #f59e0b;
+}
+.f25-vol-camp-face.animal img {
+  object-position: 50% 24%;
+  transform: scale(1.75);
+  transform-origin: 50% 28%;
 }
 .f25-vol-camp-face.sm {
   width: 54px;
@@ -47687,9 +47696,34 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           title: 'Do・Does・Is の使い分け！',
           intro: '試合でもよく出る3つの聞き方だよ！コツを覚えたら、すぐ3球チャレンジしよう！',
           rules: [
-            { tag: 'Is',   body: 'うごきのことばが <b>ない</b> とき', ex: 'Is he happy?（かれは うれしいですか？）', say: 'Is he happy?' },
-            { tag: 'Does', body: '<b>1人（he / she / 名前）</b> ＋ うごき', ex: 'Does she play tennis?（かのじょは テニスをしますか？）', say: 'Does she play tennis?' },
-            { tag: 'Do',   body: '<b>you / they / 2人以上</b> ＋ うごき', ex: 'Do you like curry?（あなたは カレーがすきですか？）', say: 'Do you like curry?' }
+            {
+              tag: 'ステップ①',
+              body: 'まず <b>「うごきのことば」</b> があるか見よう！',
+              sub: 'play（する）・like（すき）・study（べんきょう）みたいな「うごき」が <b>ない→Is</b>、<b>ある→Do / Does</b> だよ！',
+              ex: 'うごきなし ＝ Is ／ うごきあり ＝ Do か Does',
+              say: ''
+            },
+            {
+              tag: 'Is',
+              body: 'うごきが <b>ない</b> とき（「〜ですか？」）',
+              sub: 'きもち・なまえ・ばしょを聞くときは <b>Is</b> を使うよ！',
+              ex: 'Is he happy?（かれは うれしいですか？）',
+              say: 'Is he happy?'
+            },
+            {
+              tag: 'Does',
+              body: '<b>1人（he / she / 名前）</b> ＋ うごき',
+              sub: '「かれ・かのじょ・あせい」など <b>1人</b> のときは、<b>sがつく Does</b> になるよ！',
+              ex: 'Does she play volleyball?（かのじょは バレーをしますか？）',
+              say: 'Does she play volleyball?'
+            },
+            {
+              tag: 'Do',
+              body: '<b>you / they / 2人以上</b> ＋ うごき',
+              sub: '「あなた（you）」や「2人以上（they）」のときは <b>Do</b>！これで3つ全部スッキリ！',
+              ex: 'Do you like curry?（あなたは カレーがすきですか？）',
+              say: 'Do you like curry?'
+            }
           ],
           groups: [
             [
@@ -47722,7 +47756,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           otherLabel: 'ほかの3人（ラナ・ナナセ・ナル）から えらぶ…',
           pitchSlides: [
             'すごいじゃん！ここまで <b>4人</b> に勝つなんて、ほんとに強くなったね！',
-            'よかったら、あたしが特別に <b style="color:#d97706;">アタック特訓（ATK +1）</b> してあげよっか？',
+            'よかったら、あたしが特別に <b style="color:#d97706;">スペシャル特訓</b> してあげよっか？',
             '……あ、でも、もし <b style="color:#059669;">ラナ・ナナセ・ナル</b> の方がよければ、そっち呼んでくるけど……どうする？'
           ],
           hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね！だれと特訓する？'
@@ -48086,13 +48120,12 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             <div class="f25-vol-camp-choices">
               <button type="button" class="f25-vol-camp-opt primary" id="f25-camp-pick-host">
                 <div class="f25-vol-camp-face xs"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
-                <div><div>🔥 ${host.shortName}選手と特訓する！</div><div style="font-size:11.5px;color:#92400e;">きみ＆どうぶつの ${hostMeta.statJa} +1 ＆ EXP +80</div></div>
+                <div><div>🔥 ${host.shortName}選手（${host.nick}）と特訓する！</div><div style="font-size:11.5px;color:#92400e;">✨ きみ＆どうぶつがパワーアップ！（何が上がるかはお楽しみ）</div></div>
               </button>
               <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-pick-other">
                 <span style="font-size:18px;">👀</span>
                 <div>${camp.otherLabel || 'ほかの3人から えらぶ…'}</div>
               </button>
-              <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-close-later" style="justify-content:center;">あとで特訓する（とじる）</button>
             </div>` : `
             <div class="f25-vol-camp-nav">
               ${sIdx > 0 ? '<button type="button" class="back" id="f25-camp-pitch-prev">← もどる</button>' : ''}
@@ -48131,21 +48164,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               volleyCampState.step = 'choose_coach';
               renderVolleyMvCampStep();
             };
-            document.getElementById('f25-camp-close-later').onclick = closeVolleyMvCampModal;
           }
           return;
         }
 
         if (volleyCampState.step === 'choose_coach') {
-          const optsHtml = camp.coachIds.map((cid) => {
+          const otherIds = camp.coachIds.filter((cid) => cid !== camp.hostId);
+          const optsHtml = otherIds.map((cid) => {
             const p = VOLLEY_MARVELOUS_PLAYERS[cid];
-            const cm = VOLLEY_MV_CAMP_STAT_MAP[cid];
-            const isHost = (cid === camp.hostId);
-            return `<button type="button" class="f25-vol-camp-opt${isHost ? ' primary' : ''}" data-camp-coach="${cid}">
+            return `<button type="button" class="f25-vol-camp-opt" data-camp-coach="${cid}">
               <div class="f25-vol-camp-face xs"><img src="${ART[p.artKey] || ''}" alt="${p.name}"></div>
               <div>
-                <div>${p.emoji} #${p.num} ${p.nick}（${p.shortName}）${isHost ? ' ※やっぱり！' : ''}</div>
-                <div style="font-size:11.5px;color:${isHost ? '#92400e' : '#34d399'};">${cm.shortJa}：${cm.statJa} +1 ＆ EXP +80</div>
+                <div>#${p.num} ${p.nick}（${p.shortName}選手）</div>
+                <div style="font-size:11.5px;color:#34d399;">✨ きみ＆どうぶつと特別特訓！（何が上がるかはお楽しみ）</div>
               </div>
             </button>`;
           }).join('');
@@ -48179,21 +48210,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (volleyCampState.step === 'buddy') {
           const buddyBtns = Object.keys(VOLLEY_BUDDIES).map((bid) => {
             const b = VOLLEY_BUDDIES[bid];
-            const st = getVolleyBuddyStats(bid);
-            const curVal = st[coachMeta.stat] || 3;
             const sel = (volleyCampState.buddyId === bid);
             return `<button type="button" class="f25-vol-camp-opt${sel ? ' primary' : ''}" data-camp-buddy="${bid}">
-              <span style="font-size:26px;width:36px;text-align:center;">${b.emoji}</span>
+              <div class="f25-vol-camp-face xs animal"><img src="${ART[b.artKey] || ''}" alt="${b.name}"></div>
               <div>
-                <div>${b.name}（${coachMeta.stat.toUpperCase()} ${curVal} → ${Math.min(VOLLEY_STAT_MAX, curVal + 1)}）</div>
-                <div style="font-size:11.5px;color:${sel ? '#92400e' : '#94a3b8'};">きみと一緒に ${coachMeta.shortJa}！</div>
+                <div>${b.name}</div>
+                <div style="font-size:11.5px;color:${sel ? '#92400e' : '#94a3b8'};">きみと一緒に 特別特訓をうける！</div>
               </div>
             </button>`;
           }).join('');
           card.innerHTML = `
             <div class="f25-vol-camp-banner">
               <div class="f25-vol-camp-banner-title"><span class="f25-vol-camp-num">#${coach.num}</span> 🔥 いっしょに特訓する どうぶつ</div>
-              <button type="button" id="f25-camp-x-buddy" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-buddy" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero">
@@ -48206,7 +48235,6 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               <div class="f25-vol-camp-choices">
                 ${buddyBtns}
                 <button type="button" class="f25-vol-camp-btn" id="f25-camp-start-lesson">🏐 3Dコートで特訓スタート！</button>
-                <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-back-coach" style="justify-content:center;">← コーチを選びなおす</button>
               </div>
             </div>`;
           const xb = document.getElementById('f25-camp-x-buddy');
@@ -48217,10 +48245,6 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               renderVolleyMvCampStep();
             };
           });
-          document.getElementById('f25-camp-back-coach').onclick = () => {
-            volleyCampState.step = 'choose_coach';
-            renderVolleyMvCampStep();
-          };
           document.getElementById('f25-camp-start-lesson').onclick = () => {
             volleyCampState.pool = buildVolleyCampLessonPool(camp.lessonId);
             volleyCampState.qIdx = 0;
@@ -48256,9 +48280,10 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                     <span class="f25-vol-lesson-kw">${r.tag}</span>
                     <span class="f25-vol-lesson-point" style="margin-top:0;">${r.body}</span>
                   </div>
+                  ${r.sub ? `<div style="margin-top:4px;font-size:12px;font-weight:800;color:#334155;line-height:1.45;">${r.sub}</div>` : ''}
                   <div class="f25-vol-lesson-ex" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
                     <span>${r.ex}</span>
-                    <button type="button" id="f25-camp-say-cur" style="flex-shrink:0;padding:4px 9px;border-radius:999px;border:1.5px solid #60a5fa;background:#fff;color:#1d4ed8;font-size:12px;font-weight:900;cursor:pointer;">🔊</button>
+                    ${r.say ? '<button type="button" id="f25-camp-say-cur" style="flex-shrink:0;padding:4px 9px;border-radius:999px;border:1.5px solid #60a5fa;background:#fff;color:#1d4ed8;font-size:12px;font-weight:900;cursor:pointer;">🔊</button>' : ''}
                   </div>
                 </div>
               </div>
@@ -48401,7 +48426,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               </div>
               <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:2px solid #f59e0b;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;line-height:1.8;color:#78350f;margin-bottom:10px;">
                 <div>👦 <b>きみ</b>：${rY.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rY.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rY.expRes && rY.expRes.leveledUp ? ` 🎊Lv.${rY.expRes.afterLv}！` : ''}</div>
-                <div>${bInfo.emoji} <b>${bInfo.name}</b>：${rB.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rB.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}！` : ''}</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:4px;"><div class="f25-vol-camp-face xs animal" style="width:30px;height:30px;border-radius:8px;"><img src="${ART[bInfo.artKey] || ''}" alt="${bInfo.name}"></div><span><b>${bInfo.name}</b>：${rB.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rB.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}！` : ''}</span></div>
               </div>
               <button type="button" class="f25-vol-camp-btn" id="f25-camp-finish">✨ ありがとう！コートへもどる</button>
             </div>`;
@@ -55828,16 +55853,14 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         }
         renderVolleyResultSpBox(volleyGame.partnerId);
         const campResBtn = $('f25-vol-res-camp');
-        if (campResBtn) {
-          const availCamp = (isMv && won) ? getAvailableVolleyMvCamp() : null;
-          if (availCamp) {
-            const hostP = VOLLEY_MARVELOUS_PLAYERS[availCamp.hostId];
-            campResBtn.textContent = `🔥 #${hostP.num} ${hostP.shortName}選手が 話しかけてきた！（特別特訓へ）`;
-            campResBtn.classList.remove('hidden');
-            campResBtn.onclick = () => openVolleyMvCampModal(availCamp);
-          } else {
-            campResBtn.classList.add('hidden');
-          }
+        if (campResBtn) campResBtn.classList.add('hidden');
+        const availCamp = (isMv && won) ? getAvailableVolleyMvCamp() : null;
+        if (availCamp) {
+          setTimeout(() => {
+            if (volleyGame.active && getAvailableVolleyMvCamp()) {
+              openVolleyMvCampModal(availCamp, false);
+            }
+          }, 1250);
         }
         try { refreshVolleyCourtDecor(); } catch (_) {}
         const stepBtn = $('f25-vol-res-stepup');
