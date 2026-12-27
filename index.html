@@ -47994,30 +47994,30 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (!volleyGame || !volleyGame.actors) return;
         const { you, partner, cpu1 } = volleyGame.actors;
         if (statKey === 'atk') {
-          setVolleyCampActorPos(cpu1, -1.65, -1.55);
-          setVolleyCampActorPos(you, -4.55, 1.35);
-          setVolleyCampActorPos(partner, -4.35, -0.45);
-          volleyGame.ball.x = -1.4; volleyGame.ball.y = 1.65; volleyGame.ball.z = -1.35; volleyGame.ball.t = 1;
+          setVolleyCampActorPos(cpu1, -1.25, -1.45);
+          setVolleyCampActorPos(you, -3.15, 1.25);
+          setVolleyCampActorPos(partner, -2.85, -0.55);
+          volleyGame.ball.x = -0.75; volleyGame.ball.y = 0.72; volleyGame.ball.z = -1.05; volleyGame.ball.t = 1;
         } else if (statKey === 'def') {
-          setVolleyCampActorPos(cpu1, 2.35, 0.0);
-          setVolleyCampActorPos(you, -4.75, 1.15);
-          setVolleyCampActorPos(partner, -4.65, -1.15);
-          volleyGame.ball.x = 2.1; volleyGame.ball.y = 1.8; volleyGame.ball.z = 0.0; volleyGame.ball.t = 1;
+          setVolleyCampActorPos(cpu1, 2.15, 0.0);
+          setVolleyCampActorPos(you, -3.15, 1.15);
+          setVolleyCampActorPos(partner, -3.05, -1.15);
+          volleyGame.ball.x = 1.45; volleyGame.ball.y = 0.72; volleyGame.ball.z = 0.65; volleyGame.ball.t = 1;
         } else if (statKey === 'blk') {
-          setVolleyCampActorPos(cpu1, 2.25, 0.15);
+          setVolleyCampActorPos(cpu1, 2.15, 0.15);
           setVolleyCampActorPos(you, -1.15, 0.95);
           setVolleyCampActorPos(partner, -1.15, -0.75);
-          volleyGame.ball.x = 2.0; volleyGame.ball.y = 1.8; volleyGame.ball.z = 0.15; volleyGame.ball.t = 1;
+          volleyGame.ball.x = 1.45; volleyGame.ball.y = 0.72; volleyGame.ball.z = 0.75; volleyGame.ball.t = 1;
         } else if (statKey === 'srv') {
-          setVolleyCampActorPos(cpu1, 5.2, 0.3);
-          setVolleyCampActorPos(you, -7.0, 0.65);
-          setVolleyCampActorPos(partner, -6.8, -1.25);
-          volleyGame.ball.x = -6.5; volleyGame.ball.y = 1.6; volleyGame.ball.z = 0.65; volleyGame.ball.t = 1;
+          setVolleyCampActorPos(cpu1, 2.85, 0.25);
+          setVolleyCampActorPos(you, -3.25, 0.85);
+          setVolleyCampActorPos(partner, -3.05, -1.15);
+          volleyGame.ball.x = -2.55; volleyGame.ball.y = 0.72; volleyGame.ball.z = 1.25; volleyGame.ball.t = 1;
         } else {
-          setVolleyCampActorPos(cpu1, 2.1, -0.2);
-          setVolleyCampActorPos(you, -3.9, 1.1);
-          setVolleyCampActorPos(partner, -3.9, -1.1);
-          volleyGame.ball.x = 1.85; volleyGame.ball.y = 1.75; volleyGame.ball.z = -0.2; volleyGame.ball.t = 1;
+          setVolleyCampActorPos(cpu1, 2.05, -0.15);
+          setVolleyCampActorPos(you, -2.95, 1.1);
+          setVolleyCampActorPos(partner, -2.95, -1.1);
+          volleyGame.ball.x = 1.35; volleyGame.ball.y = 0.72; volleyGame.ball.z = 0.55; volleyGame.ball.t = 1;
         }
       }
 
@@ -48126,7 +48126,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           triggerVolleyJump(cpu1, 'spike', 2.1, -0.65, 0.52);
           try { playVolleySfx('spike'); } catch (_) {}
           showVolleyCallout(`🔥 ${coach.nick}の強打！`, `${buddyName} 拾って！`, 750);
-          const rx = -5.15, rz = (actor === partner) ? -1.05 : 1.05;
+          const rx = -3.35, rz = (actor === partner) ? -1.05 : 1.05;
           actor.tx = rx; actor.tz = rz; actor.sprintSpeed = 6.5;
           launchVolleyBall(rx, 0.72, rz, 2.85, 0.40, true, () => {
             if (!volleyCampState.in3DCourt) return;
@@ -48317,7 +48317,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           card.innerHTML = `
             <div class="f25-vol-camp-banner">
               <div class="f25-vol-camp-banner-title"><span class="f25-vol-camp-num">#${host.num}</span> 👑 ${camp.title}</div>
-              <button type="button" id="f25-camp-x-pitch" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-pitch" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero">
@@ -48363,7 +48363,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           card.innerHTML = `
             <div class="f25-vol-camp-banner">
               <div class="f25-vol-camp-banner-title">👑 コーチを 1人えらぼう</div>
-              <button type="button" id="f25-camp-x-coach" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-x-coach" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
             </div>
             <div class="f25-vol-camp-body">
               <div class="f25-vol-camp-hero">
@@ -48478,7 +48478,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 <div class="f25-vol-camp-banner-face"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
                 <span>📖 ${coach.nick}の英語コツ（${lIdx + 1}/${rules.length}）</span>
               </div>
-              <button type="button" id="f25-camp-abort" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+              ${volleyCampState.isTest ? '<button type="button" id="f25-camp-abort" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
             </div>
             <div class="f25-vol-camp-body">
               ${slideBodyHtml}
@@ -48525,7 +48525,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
                 <button type="button" id="f25-camp-review-tip" style="padding:2px 8px;border-radius:999px;border:1px solid #facc15;background:rgba(15,23,42,0.45);color:#fef08a;font-size:11px;font-weight:800;cursor:pointer;">📖 コツ</button>
-                <button type="button" id="f25-camp-abort-q" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+                ${volleyCampState.isTest ? '<button type="button" id="f25-camp-abort-q" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
               </div>
             </div>
             <div class="f25-vol-camp-body">
@@ -48572,7 +48572,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                   card.innerHTML = `
                     <div class="f25-vol-camp-banner">
                       <div class="f25-vol-camp-banner-title">⭕ ナイスプレー！（${doneNum} / ${need} 球成功）</div>
-                      <button type="button" id="f25-camp-abort-fb" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+                      ${volleyCampState.isTest ? '<button type="button" id="f25-camp-abort-fb" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>' : ''}
                     </div>
                     <div class="f25-vol-camp-body">
                       <div class="f25-vol-camp-fb ok" style="margin-top:0;margin-bottom:10px;"><b>${fullSentence}</b><br><span style="font-size:12px;">💡 ${qObj.tip || ''}</span></div>
@@ -48622,7 +48622,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                   ${coachMeta.clearMsg || 'ナイス特訓！！コートに応援フラッグも立てておいたよ！'}
                 </div>
               </div>
-              <div style="text-align:center;font-size:12px;font-weight:900;color:#fde047;margin-bottom:6px;">⚡ ${coachMeta.statJa} がアップ！</div>
+              <div style="text-align:center;font-size:12px;font-weight:900;color:#fde047;margin-bottom:6px;">⚡ ${(!rY.statUp && !rB.statUp) ? 'スキルポイント（SP）' : coachMeta.statJa} がアップ！</div>
               <div class="f25-vol-pow-grid">
                 <div class="f25-vol-pow-card">
                   <div class="f25-vol-pow-ava boy"><img src="${ART['wc_boy_side'] || ''}" alt="きみ"></div>
@@ -56062,8 +56062,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (campResBtn) campResBtn.classList.add('hidden');
         const availCamp = (isMv && won) ? getAvailableVolleyMvCamp() : null;
         if (availCamp) {
-          setTimeout(() => {
-            if (volleyGame.active && getAvailableVolleyMvCamp()) {
+          addVolleyTimer(() => {
+            if (volleyGame.active && volleyGame.phase === 'result' && getAvailableVolleyMvCamp()) {
               openVolleyMvCampModal(availCamp, false);
             }
           }, 1250);
