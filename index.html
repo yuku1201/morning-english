@@ -5208,11 +5208,22 @@
   font-weight: 800;
   text-align: center;
 }
+@keyframes f25CampSlideIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+#farm-scene-stage.volley-camp-top {
+  flex: 0 0 54dvh !important;
+  height: 54dvh !important;
+  min-height: 220px !important;
+}
 .f25-vol-camp-modal {
   position: fixed;
   inset: 0;
   z-index: 12050;
-  background: rgba(15, 23, 42, 0.78);
+  background: rgba(2, 6, 23, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -5222,62 +5233,138 @@
 .f25-vol-camp-modal.hidden { display: none !important; }
 .f25-vol-camp-card {
   width: min(440px, 100%);
-  max-height: 90vh;
+  max-height: 88dvh;
   overflow-y: auto;
-  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-  border: 3px solid #10b981;
+  background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  border: 2.5px solid #10b981;
   border-radius: 22px;
-  padding: 16px 16px 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-  color: #0f172a;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(250, 204, 21, 0.25) inset;
+  color: #f8fafc;
+  animation: f25CampSlideIn 0.22s ease-out;
 }
-.f25-vol-camp-head {
+.f25-vol-camp-banner {
+  position: relative;
+  background: linear-gradient(125deg, #064e3b 0%, #059669 58%, #047857 100%);
+  border-bottom: 3px solid #f59e0b;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.f25-vol-camp-banner-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  color: #fef08a;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.f25-vol-camp-num {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: #f59e0b;
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 900;
+}
+.f25-vol-camp-body {
+  padding: 14px 15px 15px;
+  max-height: 76dvh;
+  overflow-y: auto;
+}
+.f25-vol-camp-hero {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
-.f25-vol-camp-ava {
-  width: 74px;
-  height: 94px;
+.f25-vol-camp-face {
+  width: 86px;
+  height: 86px;
   flex-shrink: 0;
-  border-radius: 14px;
-  background: linear-gradient(180deg, #ecfdf5 0%, #d1fae5 100%);
-  border: 2px solid #10b981;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 35%, #34d399 0%, #065f46 72%, #022c22 100%);
+  border: 2.5px solid #facc15;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
   overflow: hidden;
+  position: relative;
 }
-.f25-vol-camp-ava img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+.f25-vol-camp-face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 14%;
+  transform: scale(2.45);
+  transform-origin: 50% 17%;
+  display: block;
 }
-.f25-vol-camp-bubble {
-  flex: 1;
-  background: #f0fdf4;
-  border: 2px solid #86efac;
+.f25-vol-camp-face.sm {
+  width: 54px;
+  height: 54px;
   border-radius: 14px;
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1.5;
-  color: #14532d;
+  border-width: 2px;
+}
+.f25-vol-camp-face.xs {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border-width: 2px;
+}
+.f25-vol-camp-speech {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.97);
+  color: #0f172a;
+  border-radius: 16px;
+  padding: 11px 13px;
+  font-size: 14.5px;
+  font-weight: 900;
+  line-height: 1.55;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  position: relative;
+  animation: f25CampSlideIn 0.2s ease-out;
+}
+.f25-vol-camp-speech .speaker {
+  font-size: 11px;
+  font-weight: 900;
+  color: #059669;
+  margin-bottom: 3px;
+}
+.f25-vol-camp-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: 8px 0 10px;
+}
+.f25-vol-camp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #475569;
+  transition: all 0.2s;
+}
+.f25-vol-camp-dot.active {
+  width: 22px;
+  background: #facc15;
 }
 .f25-vol-camp-choices {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .f25-vol-camp-opt {
   width: 100%;
-  padding: 11px 12px;
-  border-radius: 13px;
-  border: 2px solid #cbd5e1;
-  background: #ffffff;
-  color: #0f172a;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
   font-size: 13.5px;
   font-weight: 900;
   text-align: left;
@@ -5285,92 +5372,134 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  transition: transform 0.08s;
 }
+.f25-vol-camp-opt:active { transform: scale(0.98); }
 .f25-vol-camp-opt.primary {
   border-color: #f59e0b;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
   color: #78350f;
 }
 .f25-vol-camp-opt.subtle {
-  border-color: #cbd5e1;
-  background: #f8fafc;
-  color: #475569;
+  border-color: #475569;
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
   font-size: 12.5px;
 }
-.f25-vol-camp-opt img {
-  width: 38px;
-  height: 48px;
-  object-fit: contain;
-  flex-shrink: 0;
+.f25-vol-camp-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+  border-bottom: 3px solid #b45309;
+  background: linear-gradient(135deg, #f59e0b 0%, #facc15 100%);
+  color: #451a03;
+  font-size: 14.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+}
+.f25-vol-camp-btn:active { transform: translateY(1px); }
+.f25-vol-camp-nav {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+.f25-vol-camp-nav .back {
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1.5px solid #475569;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
 }
 .f25-vol-camp-qbox {
-  background: #eff6ff;
-  border: 2px solid #93c5fd;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #38bdf8;
   border-radius: 14px;
-  padding: 12px;
-  margin: 8px 0 10px;
+  padding: 10px 12px;
+  margin: 0 0 8px;
   text-align: center;
+  color: #0f172a;
 }
 .f25-vol-camp-qtxt {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 900;
   color: #1e3a8a;
-  margin-bottom: 6px;
+  margin-bottom: 2px;
 }
 .f25-vol-camp-fb {
   margin-top: 8px;
-  padding: 9px 11px;
+  padding: 9px 12px;
   border-radius: 12px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 800;
   line-height: 1.45;
 }
-.f25-vol-camp-fb.ok { background: #dcfce7; color: #166534; border: 1.5px solid #4ade80; }
-.f25-vol-camp-fb.ng { background: #fef2f2; color: #991b1b; border: 1.5px solid #fca5a5; }
+.f25-vol-camp-fb.ok { background: #dcfce7; color: #14532d; border: 2px solid #4ade80; }
+.f25-vol-camp-fb.ng { background: #fee2e2; color: #991b1b; border: 2px solid #f87171; }
 .f25-vol-camp-modal.camp-3d-dock {
   background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   align-items: flex-end;
-  padding: 8px 10px 10px;
+  padding: 0 10px max(10px, env(safe-area-inset-bottom));
   pointer-events: none;
 }
 .f25-vol-camp-modal.camp-3d-dock .f25-vol-camp-card {
   pointer-events: auto;
   width: min(460px, 100%);
-  max-height: 46vh;
-  padding: 10px 13px 12px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
+  max-height: 44dvh;
+  border-radius: 20px;
+  box-shadow: 0 -4px 28px rgba(0, 0, 0, 0.55);
+}
+.f25-vol-camp-modal.camp-3d-dock .f25-vol-camp-body {
+  padding: 10px 13px 11px;
+  max-height: 36dvh;
 }
 .f25-vol-camp-modal.camp-3d-dock.camp-playing .f25-vol-camp-card {
   max-height: none;
-  padding: 9px 14px;
-  background: rgba(15, 23, 42, 0.88);
   border-color: #f59e0b;
-  color: #fef08a;
+  background: rgba(15, 23, 42, 0.92);
+  padding: 10px 14px;
   text-align: center;
 }
-.f25-vol-lesson-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin: 8px 0 10px;
-}
-.f25-vol-lesson-rule {
-  background: #f8fafc;
-  border: 1.5px solid #cbd5e1;
-  border-left: 5px solid #10b981;
-  border-radius: 10px;
-  padding: 7px 10px;
-  font-size: 12.5px;
-  font-weight: 800;
+.f25-vol-lesson-slide {
+  background: rgba(255, 255, 255, 0.97);
   color: #0f172a;
-  line-height: 1.4;
+  border-radius: 15px;
+  padding: 11px 13px;
+  text-align: center;
+  animation: f25CampSlideIn 0.2s ease-out;
 }
-.f25-vol-lesson-rule .ex {
-  display: block;
-  margin-top: 2px;
-  font-size: 12px;
+.f25-vol-lesson-kw {
+  display: inline-block;
+  padding: 3px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  box-shadow: 0 4px 10px rgba(16, 185, 129, 0.35);
+}
+.f25-vol-lesson-point {
+  margin-top: 6px;
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #0f172a;
+}
+.f25-vol-lesson-ex {
+  margin-top: 6px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  font-size: 14px;
+  font-weight: 900;
   color: #1d4ed8;
 }
 .f25-vol-camp-choices.row3 {
@@ -5380,8 +5509,22 @@
 .f25-vol-camp-choices.row3 .f25-vol-camp-opt {
   flex: 1;
   justify-content: center;
-  padding: 11px 6px;
-  font-size: 16px;
+  padding: 12px 6px;
+  font-size: 17px;
+  background: #ffffff;
+  color: #0f172a;
+  border-color: #94a3b8;
+}
+.f25-vol-camp-done-pill {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #ecfdf5;
+  border: 1.5px solid #34d399;
+  color: #065f46;
+  font-size: 12px;
+  font-weight: 900;
+  text-align: center;
 }
 
 </style>
@@ -47577,7 +47720,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           hostId: 'mv_furukawa',
           coachIds: ['mv_furukawa', 'mv_naruse', 'mv_akahoshi', 'mv_tokumoto'],
           otherLabel: 'ほかの3人（ラナ・ナナセ・ナル）から えらぶ…',
-          hostPitch: 'すごいじゃん！ここまで4人に勝つなんて、ほんとに強くなったね！<br>よかったら、あたしが特別に <b>アタック特訓（ATK +1）</b> してあげよっか？<br><span style="color:#64748b;font-size:12px;">……あ、でも、もし <b>ラナ・ナナセ・ナル</b> の方がよければ、そっち呼んでくるけど……どうする？</span>',
+          pitchSlides: [
+            'すごいじゃん！ここまで <b>4人</b> に勝つなんて、ほんとに強くなったね！',
+            'よかったら、あたしが特別に <b style="color:#d97706;">アタック特訓（ATK +1）</b> してあげよっか？',
+            '……あ、でも、もし <b style="color:#059669;">ラナ・ナナセ・ナル</b> の方がよければ、そっち呼んでくるけど……どうする？'
+          ],
           hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね！だれと特訓する？'
         }
       ];
@@ -47596,6 +47743,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       }
       const volleyCampState = {
         camp: null, step: 'pitch', coachId: null, buddyId: 'panda',
+        pitchSlide: 0, lessonSlide: 0,
         pool: [], qIdx: 0, okCnt: 0, answered: false, isTest: false,
         in3DCourt: false, campTimers: [], prevSetupVis: false, prevResultVis: false
       };
@@ -47676,7 +47824,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         const wf = $('modal-world-farm');
         if (wf) wf.classList.add('volley-match-active');
         const stg = $('farm-scene-stage');
-        if (stg) stg.classList.add('volley-compact');
+        if (stg) { stg.classList.add('volley-compact'); stg.classList.add('volley-camp-top'); }
 
         clearVolleyActors();
         const pInfo = VOLLEY_BUDDIES[buddyId] || VOLLEY_BUDDIES.panda;
@@ -47712,7 +47860,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         const wf = $('modal-world-farm');
         if (wf) wf.classList.remove('volley-match-active');
         const stg = $('farm-scene-stage');
-        if (stg) stg.classList.remove('volley-compact');
+        if (stg) { stg.classList.remove('volley-compact'); stg.classList.remove('volley-camp-top'); }
         volleyGame.phase = 'setup';
         buildVolleyActors();
         if (volleyCampState.prevResultVis && volResultEl) {
@@ -47840,6 +47988,16 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         }, true, 'feint');
       }
 
+      function setVolleyCampPlayingUI(isPlaying) {
+        const modal = document.getElementById('f25-vol-camp-modal');
+        const stg = $('farm-scene-stage');
+        if (modal) modal.classList.toggle('camp-playing', Boolean(isPlaying));
+        if (stg && volleyCampState.in3DCourt) {
+          stg.classList.toggle('volley-camp-top', !isPlaying);
+          requestAnimationFrame(() => { try { resize25D(); } catch (_) {} });
+        }
+      }
+
       function closeVolleyMvCampModal() {
         exitVolleyCamp3DCourt();
         const m = document.getElementById('f25-vol-camp-modal');
@@ -47854,6 +48012,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         volleyCampState.camp = camp;
         volleyCampState.isTest = Boolean(isTest);
         volleyCampState.step = 'pitch';
+        volleyCampState.pitchSlide = 0;
+        volleyCampState.lessonSlide = 0;
         volleyCampState.coachId = camp.hostId;
         volleyCampState.buddyId = (typeof volleyGame !== 'undefined' && volleyGame && VOLLEY_BUDDIES[volleyGame.partnerId]) ? volleyGame.partnerId : 'panda';
         volleyCampState.pool = [];
@@ -47899,8 +48059,16 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         renderVolleyMvCampStep();
       }
 
+      function renderVolleyCampDots(cur, total) {
+        let html = '<div class="f25-vol-camp-dots">';
+        for (let i = 0; i < total; i++) {
+          html += `<span class="f25-vol-camp-dot${i === cur ? ' active' : ''}"></span>`;
+        }
+        html += '</div>';
+        return html;
+      }
+
       function renderVolleyMvCampStep() {
-        const modal = document.getElementById('f25-vol-camp-modal');
         const card = document.getElementById('f25-vol-camp-card');
         const camp = volleyCampState.camp;
         if (!card || !camp) return;
@@ -47911,36 +48079,60 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         const lesson = VOLLEY_MV_CAMP_LESSONS[camp.lessonId] || VOLLEY_MV_CAMP_LESSONS.do_does_is;
 
         if (volleyCampState.step === 'pitch') {
-          card.innerHTML = `
-            <div style="font-size:12px;font-weight:900;color:#059669;margin-bottom:6px;">👑 4人突破イベント・${camp.title}</div>
-            <div class="f25-vol-camp-head">
-              <div class="f25-vol-camp-ava"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
-              <div class="f25-vol-camp-bubble">
-                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${host.num} ${host.name}（${host.nick}）</div>
-                ${camp.hostPitch}
-              </div>
-            </div>
+          const slides = camp.pitchSlides || ['特訓しよう！'];
+          const sIdx = Math.max(0, Math.min(slides.length - 1, volleyCampState.pitchSlide || 0));
+          const isLast = (sIdx === slides.length - 1);
+          const actionHtml = isLast ? `
             <div class="f25-vol-camp-choices">
               <button type="button" class="f25-vol-camp-opt primary" id="f25-camp-pick-host">
-                <img src="${ART[host.artKey] || ''}" alt="">
+                <div class="f25-vol-camp-face xs"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
                 <div><div>🔥 ${host.shortName}選手と特訓する！</div><div style="font-size:11.5px;color:#92400e;">きみ＆どうぶつの ${hostMeta.statJa} +1 ＆ EXP +80</div></div>
               </button>
               <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-pick-other">
-                <span>👀</span>
+                <span style="font-size:18px;">👀</span>
                 <div>${camp.otherLabel || 'ほかの3人から えらぶ…'}</div>
               </button>
               <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-close-later" style="justify-content:center;">あとで特訓する（とじる）</button>
+            </div>` : `
+            <div class="f25-vol-camp-nav">
+              ${sIdx > 0 ? '<button type="button" class="back" id="f25-camp-pitch-prev">← もどる</button>' : ''}
+              <button type="button" class="f25-vol-camp-btn" id="f25-camp-pitch-next">つぎへ ▶</button>
             </div>`;
-          document.getElementById('f25-camp-pick-host').onclick = () => {
-            volleyCampState.coachId = camp.hostId;
-            volleyCampState.step = 'buddy';
-            renderVolleyMvCampStep();
-          };
-          document.getElementById('f25-camp-pick-other').onclick = () => {
-            volleyCampState.step = 'choose_coach';
-            renderVolleyMvCampStep();
-          };
-          document.getElementById('f25-camp-close-later').onclick = closeVolleyMvCampModal;
+          card.innerHTML = `
+            <div class="f25-vol-camp-banner">
+              <div class="f25-vol-camp-banner-title"><span class="f25-vol-camp-num">#${host.num}</span> 👑 ${camp.title}</div>
+              <button type="button" id="f25-camp-x-pitch" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+            </div>
+            <div class="f25-vol-camp-body">
+              <div class="f25-vol-camp-hero">
+                <div class="f25-vol-camp-face"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
+                <div class="f25-vol-camp-speech">
+                  <div class="speaker">#${host.num} ${host.name}（${host.nick}）</div>
+                  ${slides[sIdx]}
+                </div>
+              </div>
+              ${renderVolleyCampDots(sIdx, slides.length)}
+              ${actionHtml}
+            </div>`;
+          const xp = document.getElementById('f25-camp-x-pitch');
+          if (xp) xp.onclick = closeVolleyMvCampModal;
+          if (!isLast) {
+            const nxt = document.getElementById('f25-camp-pitch-next');
+            if (nxt) nxt.onclick = () => { volleyCampState.pitchSlide = sIdx + 1; renderVolleyMvCampStep(); };
+            const prv = document.getElementById('f25-camp-pitch-prev');
+            if (prv) prv.onclick = () => { volleyCampState.pitchSlide = Math.max(0, sIdx - 1); renderVolleyMvCampStep(); };
+          } else {
+            document.getElementById('f25-camp-pick-host').onclick = () => {
+              volleyCampState.coachId = camp.hostId;
+              volleyCampState.step = 'buddy';
+              renderVolleyMvCampStep();
+            };
+            document.getElementById('f25-camp-pick-other').onclick = () => {
+              volleyCampState.step = 'choose_coach';
+              renderVolleyMvCampStep();
+            };
+            document.getElementById('f25-camp-close-later').onclick = closeVolleyMvCampModal;
+          }
           return;
         }
 
@@ -47950,23 +48142,30 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             const cm = VOLLEY_MV_CAMP_STAT_MAP[cid];
             const isHost = (cid === camp.hostId);
             return `<button type="button" class="f25-vol-camp-opt${isHost ? ' primary' : ''}" data-camp-coach="${cid}">
-              <img src="${ART[p.artKey] || ''}" alt="">
+              <div class="f25-vol-camp-face xs"><img src="${ART[p.artKey] || ''}" alt="${p.name}"></div>
               <div>
-                <div>${p.emoji} #${p.num} ${p.name}（${p.nick}）${isHost ? ' ※やっぱりアイリ！' : ''}</div>
-                <div style="font-size:11.5px;color:#059669;">${cm.shortJa}：きみ＆どうぶつの ${cm.statJa} +1 ＆ EXP +80</div>
+                <div>${p.emoji} #${p.num} ${p.nick}（${p.shortName}）${isHost ? ' ※やっぱり！' : ''}</div>
+                <div style="font-size:11.5px;color:${isHost ? '#92400e' : '#34d399'};">${cm.shortJa}：${cm.statJa} +1 ＆ EXP +80</div>
               </div>
             </button>`;
           }).join('');
           card.innerHTML = `
-            <div style="font-size:12px;font-weight:900;color:#059669;margin-bottom:6px;">👑 コーチを 1人えらぼう</div>
-            <div class="f25-vol-camp-head">
-              <div class="f25-vol-camp-ava"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
-              <div class="f25-vol-camp-bubble">
-                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${host.num} ${host.name}（${host.nick}）</div>
-                ${camp.hostGuilt}
-              </div>
+            <div class="f25-vol-camp-banner">
+              <div class="f25-vol-camp-banner-title">👑 コーチを 1人えらぼう</div>
+              <button type="button" id="f25-camp-x-coach" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
             </div>
-            <div class="f25-vol-camp-choices">${optsHtml}</div>`;
+            <div class="f25-vol-camp-body">
+              <div class="f25-vol-camp-hero">
+                <div class="f25-vol-camp-face sm"><img src="${ART[host.artKey] || ''}" alt="${host.name}"></div>
+                <div class="f25-vol-camp-speech" style="font-size:13.5px;">
+                  <div class="speaker">#${host.num} ${host.nick}</div>
+                  ${camp.hostGuilt}
+                </div>
+              </div>
+              <div class="f25-vol-camp-choices">${optsHtml}</div>
+            </div>`;
+          const xc = document.getElementById('f25-camp-x-coach');
+          if (xc) xc.onclick = closeVolleyMvCampModal;
           card.querySelectorAll('[data-camp-coach]').forEach((b) => {
             b.onclick = () => {
               volleyCampState.coachId = b.getAttribute('data-camp-coach');
@@ -47984,27 +48183,34 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             const curVal = st[coachMeta.stat] || 3;
             const sel = (volleyCampState.buddyId === bid);
             return `<button type="button" class="f25-vol-camp-opt${sel ? ' primary' : ''}" data-camp-buddy="${bid}">
-              <span style="font-size:24px;">${b.emoji}</span>
+              <span style="font-size:26px;width:36px;text-align:center;">${b.emoji}</span>
               <div>
                 <div>${b.name}（${coachMeta.stat.toUpperCase()} ${curVal} → ${Math.min(VOLLEY_STAT_MAX, curVal + 1)}）</div>
-                <div style="font-size:11.5px;color:#475569;">きみと一緒に ${coachMeta.shortJa}を うける！</div>
+                <div style="font-size:11.5px;color:${sel ? '#92400e' : '#94a3b8'};">きみと一緒に ${coachMeta.shortJa}！</div>
               </div>
             </button>`;
           }).join('');
           card.innerHTML = `
-            <div style="font-size:12px;font-weight:900;color:#059669;margin-bottom:6px;">🔥 いっしょに特訓する どうぶつを えらぼう</div>
-            <div class="f25-vol-camp-head">
-              <div class="f25-vol-camp-ava"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
-              <div class="f25-vol-camp-bubble">
-                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${coach.num} ${coach.name}（${coach.nick}）</div>
-                ${coachMeta.greet}
-              </div>
+            <div class="f25-vol-camp-banner">
+              <div class="f25-vol-camp-banner-title"><span class="f25-vol-camp-num">#${coach.num}</span> 🔥 いっしょに特訓する どうぶつ</div>
+              <button type="button" id="f25-camp-x-buddy" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
             </div>
-            <div class="f25-vol-camp-choices">
-              ${buddyBtns}
-              <button type="button" class="f25-vol-camp-btn" id="f25-camp-start-lesson">🏐 3Dコートで特訓スタート！</button>
-              <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-back-coach" style="justify-content:center;">← コーチを選びなおす</button>
+            <div class="f25-vol-camp-body">
+              <div class="f25-vol-camp-hero">
+                <div class="f25-vol-camp-face"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+                <div class="f25-vol-camp-speech" style="font-size:13.5px;">
+                  <div class="speaker">#${coach.num} ${coach.name}（${coach.nick}）</div>
+                  ${coachMeta.greet}
+                </div>
+              </div>
+              <div class="f25-vol-camp-choices">
+                ${buddyBtns}
+                <button type="button" class="f25-vol-camp-btn" id="f25-camp-start-lesson">🏐 3Dコートで特訓スタート！</button>
+                <button type="button" class="f25-vol-camp-opt subtle" id="f25-camp-back-coach" style="justify-content:center;">← コーチを選びなおす</button>
+              </div>
             </div>`;
+          const xb = document.getElementById('f25-camp-x-buddy');
+          if (xb) xb.onclick = closeVolleyMvCampModal;
           card.querySelectorAll('[data-camp-buddy]').forEach((b) => {
             b.onclick = () => {
               volleyCampState.buddyId = b.getAttribute('data-camp-buddy');
@@ -48020,6 +48226,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             volleyCampState.qIdx = 0;
             volleyCampState.okCnt = 0;
             volleyCampState.answered = false;
+            volleyCampState.lessonSlide = 0;
             enterVolleyCamp3DCourt(coach, volleyCampState.buddyId, coachMeta.stat);
             volleyCampState.step = 'lesson';
             renderVolleyMvCampStep();
@@ -48028,38 +48235,60 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         }
 
         if (volleyCampState.step === 'lesson') {
-          if (modal) modal.classList.remove('camp-playing');
-          const rulesHtml = lesson.rules.map((r, idx) => `
-            <div class="f25-vol-lesson-rule">
-              <span style="color:#059669;font-size:14px;">${r.tag}</span>：${r.body}
-              <span class="ex">例）${r.ex} <button type="button" data-camp-say="${idx}" style="margin-left:4px;padding:1px 7px;border-radius:999px;border:1px solid #93c5fd;background:#eff6ff;color:#1d4ed8;font-size:11px;font-weight:800;cursor:pointer;">🔊</button></span>
-            </div>`).join('');
+          setVolleyCampPlayingUI(false);
+          const rules = lesson.rules || [];
+          const lIdx = Math.max(0, Math.min(rules.length - 1, volleyCampState.lessonSlide || 0));
+          const r = rules[lIdx];
+          const isLast = (lIdx === rules.length - 1);
           card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <span style="font-size:12px;font-weight:900;color:#059669;">📖 #${coach.num} ${coach.nick}のワンポイントレッスン</span>
-              <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:11.5px;font-weight:900;color:#d97706;">${coachMeta.shortJa}</span><button type="button" id="f25-camp-abort" style="padding:2px 8px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;">✕</button></div>
+            <div class="f25-vol-camp-banner">
+              <div class="f25-vol-camp-banner-title">
+                <span class="f25-vol-camp-num">#${coach.num}</span>
+                📖 ${coach.nick}のワンポイント（${lIdx + 1} / ${rules.length}）
+              </div>
+              <button type="button" id="f25-camp-abort" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
             </div>
-            <div style="font-size:14px;font-weight:900;color:#0f172a;margin-bottom:4px;">💡 ${lesson.title}</div>
-            <div style="font-size:12px;color:#475569;font-weight:700;">${lesson.intro}</div>
-            <div class="f25-vol-lesson-list">${rulesHtml}</div>
-            <button type="button" class="f25-vol-camp-btn" id="f25-camp-go-3balls">🔥 わかった！3球チャレンジへ！</button>`;
-          card.querySelectorAll('[data-camp-say]').forEach((b) => {
-            b.onclick = () => {
-              const r = lesson.rules[Number(b.getAttribute('data-camp-say'))];
-              if (r && r.say) { try { speakVolleyLine(r.say); } catch (_) {} }
-            };
-          });
+            <div class="f25-vol-camp-body">
+              <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                <div class="f25-vol-camp-face sm"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+                <div class="f25-vol-lesson-slide" style="flex:1;text-align:left;padding:9px 11px;">
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span class="f25-vol-lesson-kw">${r.tag}</span>
+                    <span class="f25-vol-lesson-point" style="margin-top:0;">${r.body}</span>
+                  </div>
+                  <div class="f25-vol-lesson-ex" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                    <span>${r.ex}</span>
+                    <button type="button" id="f25-camp-say-cur" style="flex-shrink:0;padding:4px 9px;border-radius:999px;border:1.5px solid #60a5fa;background:#fff;color:#1d4ed8;font-size:12px;font-weight:900;cursor:pointer;">🔊</button>
+                  </div>
+                </div>
+              </div>
+              ${renderVolleyCampDots(lIdx, rules.length)}
+              <div class="f25-vol-camp-nav">
+                ${lIdx > 0 ? '<button type="button" class="back" id="f25-camp-lesson-prev">← もどる</button>' : ''}
+                <button type="button" class="f25-vol-camp-btn" id="f25-camp-lesson-next">${isLast ? '🔥 わかった！3球チャレンジへ！' : `つぎのコツへ（${lIdx + 2}/${rules.length}）▶`}</button>
+              </div>
+            </div>`;
           const abL = document.getElementById('f25-camp-abort');
           if (abL) abL.onclick = closeVolleyMvCampModal;
-          document.getElementById('f25-camp-go-3balls').onclick = () => {
-            volleyCampState.step = 'quiz';
+          const sayBtn = document.getElementById('f25-camp-say-cur');
+          if (sayBtn && r && r.say) {
+            sayBtn.onclick = () => { try { speakVolleyLine(r.say); } catch (_) {} };
+          }
+          const prvL = document.getElementById('f25-camp-lesson-prev');
+          if (prvL) prvL.onclick = () => { volleyCampState.lessonSlide = Math.max(0, lIdx - 1); renderVolleyMvCampStep(); };
+          document.getElementById('f25-camp-lesson-next').onclick = () => {
+            if (isLast) {
+              volleyCampState.step = 'quiz';
+            } else {
+              volleyCampState.lessonSlide = lIdx + 1;
+            }
             renderVolleyMvCampStep();
           };
           return;
         }
 
         if (volleyCampState.step === 'quiz') {
-          if (modal) modal.classList.remove('camp-playing');
+          setVolleyCampPlayingUI(false);
           if (!volleyCampState.pool.length) volleyCampState.pool = buildVolleyCampLessonPool(camp.lessonId);
           const qObj = volleyCampState.pool[volleyCampState.qIdx % volleyCampState.pool.length];
           const choices = _vShuffle([qObj.a, qObj.d[0], qObj.d[1]]);
@@ -48067,25 +48296,31 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const ballNum = volleyCampState.okCnt + 1;
           const actorLabel = (ballNum === 2)
             ? `${(VOLLEY_BUDDIES[volleyCampState.buddyId] || VOLLEY_BUDDIES.panda).name}の番！`
-            : (ballNum === 3 ? 'きみ＆どうぶつ 仕上げの1球！' : 'きみの番！');
+            : (ballNum === 3 ? '仕上げの1球！' : 'きみの番！');
           card.innerHTML = `
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-              <span style="font-size:12px;font-weight:900;color:#059669;">🏐 ${coachMeta.shortJa}・${ballNum}球目（${actorLabel}）</span>
-              <div style="display:flex;align-items:center;gap:6px;"><span style="font-size:12px;font-weight:900;color:#d97706;">成功 ${volleyCampState.okCnt} / ${need} 球</span><button type="button" id="f25-camp-abort-q" style="padding:2px 8px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#475569;font-size:11px;font-weight:800;cursor:pointer;">✕</button></div>
-            </div>
-            <div style="font-size:11.5px;color:#475569;font-weight:800;margin-bottom:6px;">${coachMeta.drillMenu}</div>
-            <div class="f25-vol-camp-qbox" style="margin:0 0 8px;padding:9px 10px;">
-              <div class="f25-vol-camp-qtxt" style="font-size:16px;">${qObj.q}</div>
-              <div style="font-size:12px;color:#475569;font-weight:700;margin:2px 0 6px;">${qObj.ja || ''}</div>
-              <div style="display:flex;justify-content:center;gap:8px;">
-                <button type="button" id="f25-camp-speak" style="padding:4px 11px;border-radius:999px;border:1.5px solid #60a5fa;background:#fff;color:#1d4ed8;font-weight:800;font-size:11.5px;cursor:pointer;">🔊 聞く</button>
-                <button type="button" id="f25-camp-review-tip" style="padding:4px 11px;border-radius:999px;border:1.5px solid #34d399;background:#ecfdf5;color:#047857;font-weight:800;font-size:11.5px;cursor:pointer;">📖 コツを見る</button>
+            <div class="f25-vol-camp-banner">
+              <div class="f25-vol-camp-banner-title">
+                <span class="f25-vol-camp-num">${ballNum}/${need}球</span>
+                🏐 ${coachMeta.shortJa}（${actorLabel}）
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" id="f25-camp-review-tip" style="padding:2px 8px;border-radius:999px;border:1px solid #facc15;background:rgba(15,23,42,0.45);color:#fef08a;font-size:11px;font-weight:800;cursor:pointer;">📖 コツ</button>
+                <button type="button" id="f25-camp-abort-q" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
               </div>
             </div>
-            <div class="f25-vol-camp-choices row3" id="f25-camp-ans-list">
-              ${choices.map((ch, idx) => `<button type="button" class="f25-vol-camp-opt" data-camp-ans="${idx}">${ch}</button>`).join('')}
-            </div>
-            <div id="f25-camp-fb-slot"></div>`;
+            <div class="f25-vol-camp-body">
+              <div class="f25-vol-camp-qbox">
+                <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+                  <div class="f25-vol-camp-qtxt">${qObj.q}</div>
+                  <button type="button" id="f25-camp-speak" style="padding:3px 9px;border-radius:999px;border:1.5px solid #60a5fa;background:#eff6ff;color:#1d4ed8;font-weight:900;font-size:12px;cursor:pointer;">🔊</button>
+                </div>
+                <div style="font-size:12px;color:#475569;font-weight:800;">${qObj.ja || ''}</div>
+              </div>
+              <div class="f25-vol-camp-choices row3" id="f25-camp-ans-list">
+                ${choices.map((ch, idx) => `<button type="button" class="f25-vol-camp-opt" data-camp-ans="${idx}">${ch}</button>`).join('')}
+              </div>
+              <div id="f25-camp-fb-slot"></div>
+            </div>`;
           try { speakVolleyLine(qObj.q); } catch (_) {}
           const abQ = document.getElementById('f25-camp-abort-q');
           if (abQ) abQ.onclick = closeVolleyMvCampModal;
@@ -48093,6 +48328,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             try { speakVolleyLine(qObj.q); } catch (_) {}
           };
           document.getElementById('f25-camp-review-tip').onclick = () => {
+            volleyCampState.lessonSlide = 0;
             volleyCampState.step = 'lesson';
             renderVolleyMvCampStep();
           };
@@ -48108,14 +48344,22 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 const doneNum = volleyCampState.okCnt;
                 const fullSentence = qObj.q.replace(/\(\s*\)/g, qObj.a);
                 try { speakVolleyLine(fullSentence); } catch (_) {}
-                if (modal) modal.classList.add('camp-playing');
-                card.innerHTML = `<div style="font-size:14px;font-weight:900;">⭕ 正解！<b>${fullSentence}</b><br><span style="font-size:12px;color:#e2e8f0;">🏐 3Dコートで特訓ショット炸裂！！</span></div>`;
+                setVolleyCampPlayingUI(true);
+                card.innerHTML = `<div style="font-size:14.5px;font-weight:900;color:#fef08a;">⭕ 正解！<b>${fullSentence}</b><br><span style="font-size:12px;color:#e2e8f0;">🏐 3Dコートで特訓ショット炸裂！！</span></div>`;
                 playVolleyCamp3DDrill(coachMeta.stat, coach, coachMeta, doneNum, () => {
                   if (!volleyCampState.in3DCourt) return;
-                  if (modal) modal.classList.remove('camp-playing');
+                  setVolleyCampPlayingUI(false);
                   card.innerHTML = `
-                    <div class="f25-vol-camp-fb ok" style="margin-top:0;">⭕ ナイスプレー！（${doneNum} / ${need} 球成功）<br><b>${fullSentence}</b><br><span style="font-size:11.5px;">💡 ${qObj.tip || ''}</span></div>
-                    <button type="button" class="f25-vol-camp-btn" id="f25-camp-next">${doneNum >= need ? '🎉 3球クリア！パワーアップを受け取る！' : 'つぎの1球へ →'}</button>`;
+                    <div class="f25-vol-camp-banner">
+                      <div class="f25-vol-camp-banner-title">⭕ ナイスプレー！（${doneNum} / ${need} 球成功）</div>
+                      <button type="button" id="f25-camp-abort-fb" style="padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,0.35);background:rgba(15,23,42,0.35);color:#fff;font-size:11px;font-weight:800;cursor:pointer;">✕</button>
+                    </div>
+                    <div class="f25-vol-camp-body">
+                      <div class="f25-vol-camp-fb ok" style="margin-top:0;margin-bottom:10px;"><b>${fullSentence}</b><br><span style="font-size:12px;">💡 ${qObj.tip || ''}</span></div>
+                      <button type="button" class="f25-vol-camp-btn" id="f25-camp-next">${doneNum >= need ? '🎉 3球クリア！パワーアップを受け取る！' : 'つぎの1球へ ▶'}</button>
+                    </div>`;
+                  const abFb = document.getElementById('f25-camp-abort-fb');
+                  if (abFb) abFb.onclick = closeVolleyMvCampModal;
                   const nb = document.getElementById('f25-camp-next');
                   if (nb) nb.onclick = () => {
                     volleyCampState.qIdx++;
@@ -48130,7 +48374,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               } else {
                 try { playVolleySfx('crowd_ooh'); } catch (_) {}
                 if (fbSlot) {
-                  fbSlot.innerHTML = `<div class="f25-vol-camp-fb ng" style="margin-top:8px;">💦 もう1回！ヒント：<b>${qObj.tip || ''}</b></div>`;
+                  fbSlot.innerHTML = `<div class="f25-vol-camp-fb ng">💦 もう1回！ヒント：<b>${qObj.tip || ''}</b></div>`;
                 }
               }
             };
@@ -48144,19 +48388,23 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const rB = volleyCampState.resBuddy;
           try { playVolleySfx('win'); } catch (_) {}
           card.innerHTML = `
-            <div style="font-size:14px;font-weight:900;color:#059669;text-align:center;margin-bottom:8px;">🎉 ${camp.title} クリア！！${volleyCampState.isTest ? '（🧪テスト：セーブ消費なし）' : ''}</div>
-            <div class="f25-vol-camp-head">
-              <div class="f25-vol-camp-ava"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
-              <div class="f25-vol-camp-bubble">
-                <div style="font-size:11px;color:#059669;margin-bottom:2px;">#${coach.num} ${coach.name}（${coach.nick}）</div>
-                ナイス特訓！！これで次の強敵にも負けないね！コートにマーヴェラスの応援フラッグも立てておいたよ！
+            <div class="f25-vol-camp-banner">
+              <div class="f25-vol-camp-banner-title">🎉 ${camp.title} クリア！！${volleyCampState.isTest ? '（🧪テスト）' : ''}</div>
+            </div>
+            <div class="f25-vol-camp-body">
+              <div class="f25-vol-camp-hero">
+                <div class="f25-vol-camp-face"><img src="${ART[coach.artKey] || ''}" alt="${coach.name}"></div>
+                <div class="f25-vol-camp-speech" style="font-size:13.5px;">
+                  <div class="speaker">#${coach.num} ${coach.name}（${coach.nick}）</div>
+                  ナイス特訓！！これで次の強敵にも負けないね！コートに応援フラッグも立てておいたよ！
+                </div>
               </div>
-            </div>
-            <div style="background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:12px;font-size:13px;font-weight:800;line-height:1.7;color:#78350f;">
-              <div>👦 <b>きみ</b>：${rY.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rY.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rY.expRes && rY.expRes.leveledUp ? ` 🎊Lv.${rY.expRes.afterLv}！` : ''}</div>
-              <div>${bInfo.emoji} <b>${bInfo.name}</b>：${rB.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rB.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}！` : ''}</div>
-            </div>
-            <button type="button" class="f25-vol-camp-btn" id="f25-camp-finish">✨ ありがとう！コートへもどる</button>`;
+              <div style="background:linear-gradient(135deg,#fffbeb 0%,#fef3c7 100%);border:2px solid #f59e0b;border-radius:14px;padding:12px;font-size:13.5px;font-weight:900;line-height:1.8;color:#78350f;margin-bottom:10px;">
+                <div>👦 <b>きみ</b>：${rY.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rY.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rY.expRes && rY.expRes.leveledUp ? ` 🎊Lv.${rY.expRes.afterLv}！` : ''}</div>
+                <div>${bInfo.emoji} <b>${bInfo.name}</b>：${rB.statUp ? `${coachMeta.statJa} <b>+1</b>（→${rB.afterVal}）` : 'SP <b>+1</b>'} ＆ <b>EXP +80</b>${rB.expRes && rB.expRes.leveledUp ? ` 🎊Lv.${rB.expRes.afterLv}！` : ''}</div>
+              </div>
+              <button type="button" class="f25-vol-camp-btn" id="f25-camp-finish">✨ ありがとう！コートへもどる</button>
+            </div>`;
           document.getElementById('f25-camp-finish').onclick = closeVolleyMvCampModal;
         }
       }
