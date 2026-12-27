@@ -18494,7 +18494,7 @@
           'きょうはすごく混んでるから、少し待っててね！',
           'デザートに甘いフルーツもあるよ！',
           'おかわりしたくなったらいつでも言ってね！',
-          'ちょっと辛いけど大丈夫かな？'
+          'ちょっとからいけど大丈夫かな？'
         ],
         sports: [
           '次の試合はあしたの午後からなんだって！',
@@ -21241,7 +21241,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             {
               title: `🥐 パン屋さんの新メニュー情報！`,
               body: `おおっ、${childName}くん！博士の街の坂の下のパン屋さんで、今週から「カレーメロンパン」というふしぎな新メニューが出たんじゃよ！
-甘いのか辛いのか気になって、きょうの昼ごはんに買ってみるつもりじゃ！
+甘いのかからいのか気になって、きょうの昼ごはんに買ってみるつもりじゃ！
 キミは${curC.jp}へ出発じゃな！元気に行ってらっしゃい！`
             },
             {
@@ -37612,7 +37612,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             badge: '🌟 まさかの大化け！',
             icon: '🍲',
             name: 'まぼろしの旨辛クリーム煮',
-            desc: 'えっ！？辛い唐辛子とミルクが奇跡のハーモニー！まろやか激うまの一品に大化けしたよ！'
+            desc: 'えっ！？からい唐辛子とミルクが奇跡のハーモニー！まろやか激うまの一品に大化けしたよ！'
           };
         }
         if (has('cacao') && has('meat')) {
@@ -47448,6 +47448,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           ];
           return `<div style="${idx > 0 ? 'margin-top:8px;padding-top:7px;border-top:1px dashed #fcd34d;' : ''}">` +
             `<div class="f25-vol-res-sp-hd"><span>⚡ ${b.emoji} ${b.name} パワーアップ！</span><span>のこりSP ${sp}</span></div>` +
+            `<div style="font-size:10px;font-weight:900;color:#b45309;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:8px;padding:3px 7px;margin:0 0 6px;text-align:center;">⚠️ 一度ふりわけた SP は もうふりなおせません！よく考えて えらぼう</div>` +
             `<div class="f25-vol-res-sp-grid">` +
             items.map((it) => {
               const maxed = it.val >= VOLLEY_STAT_MAX;
@@ -47596,19 +47597,18 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           for (let i = 1; i <= VOLLEY_STAT_MAX; i++) {
             segs += `<span class="f25-vol-stat-seg${i <= v ? ' ' + cls : ''}"></span>`;
           }
-          const canSub = (bon[r.key] || 0) > 0;
           const canAdd = sp > 0 && v < VOLLEY_STAT_MAX;
-          return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span><button type="button" class="f25-vol-sp-btn minus" data-vol-sp-sub="${r.key}"${canSub ? '' : ' disabled'} aria-label="${r.lbl}を1もどす">−</button><button type="button" class="f25-vol-sp-btn" data-vol-sp-stat="${r.key}"${canAdd ? '' : ' disabled'} aria-label="${r.lbl}を1上げる">+</button></div>`;
+          return `<div class="f25-vol-stat-row"><span class="f25-vol-stat-lbl">${r.lbl}</span><div class="f25-vol-stat-segs">${segs}</div><span class="f25-vol-stat-num">${v}<em>/${VOLLEY_STAT_MAX}</em></span><button type="button" class="f25-vol-sp-btn" data-vol-sp-stat="${r.key}"${canAdd ? '' : ' disabled'} aria-label="${r.lbl}を1上げる">+</button></div>`;
         }).join('');
         const tabsHtml = `<div class="f25-vol-stat-tabs">`
           + `<button type="button" class="f25-vol-stat-tab${isYouView ? ' active' : ''}" data-vol-stat-who="you">👦 きみ <em class="${youSp > 0 ? 'has-sp' : ''}">${youSp > 0 ? `Lv.${youProg.lv} +${youSp}` : `Lv.${youProg.lv}`}</em></button>`
           + `<button type="button" class="f25-vol-stat-tab${!isYouView ? ' active' : ''}" data-vol-stat-who="${pMeta.id}">${pMeta.emoji} ${pMeta.name} <em class="${partSp > 0 ? 'has-sp' : ''}">${partSp > 0 ? `Lv.${partProg.lv} +${partSp}` : `Lv.${partProg.lv}`}</em></button>`
           + `</div>`;
         const spPill = `<span class="f25-vol-sp-pill${sp > 0 ? '' : ' zero'}">${sp > 0 ? `✨ のこりSP ${sp}` : 'SP 0'}</span>`;
-        const resetBtn = `<button type="button" class="f25-vol-sp-reset" data-vol-sp-reset="1"${totalBonus > 0 ? '' : ' disabled'}>↺ ふりなおし</button>`;
+        const noResetNote = `<div style="font-size:10px;font-weight:900;color:#b45309;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:8px;padding:3px 7px;margin:4px 0 5px;text-align:center;">⚠️ これからは 一度ふりわけた SP は ふりなおせません！よく考えて えらぼう</div>`;
         const expRow = `<div class="f25-vol-exp-row"><div class="f25-vol-exp-bar"><div class="f25-vol-exp-fill" style="width:${expPct}%"></div></div><span class="f25-vol-exp-txt">${isMaxLv ? `MAX Lv.${VOLLEY_LV_MAX}` : `EXP ${prog.exp || 0}/${nextExp}`}</span></div>`;
         const spHtml = b.specialName ? `<div class="f25-vol-stat-sp"><span>⚡ ひっさつわざ</span><span class="f25-vol-stat-sp-val">${b.specialName}</span></div>` : '';
-        panel.innerHTML = `${tabsHtml}<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}${resetBtn}</div></div>${expRow}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
+        panel.innerHTML = `${tabsHtml}<div class="f25-vol-stat-head"><span class="f25-vol-stat-name">${b.emoji || '🐾'} ${b.name}（${b.pos} ${b.posJa}）</span><div class="f25-vol-lv-wrap"><span class="f25-vol-lv-pill">Lv.${lv}</span>${spPill}</div></div>${expRow}${noResetNote}<div class="f25-vol-stat-rows">${rowsHtml}</div>${spHtml}`;
         panel.querySelectorAll('[data-vol-stat-who]').forEach((tabBtn) => {
           tabBtn.addEventListener('click', () => {
             renderVolleyPartnerStats(tabBtn.getAttribute('data-vol-stat-who'));
@@ -48260,20 +48260,17 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         },
         wh_how_old: () => {
           const p = _vPick([
-            { en: 'your little brother', ja: 'おとうと', sub: 'He is', fine: 'He is fine.' },
-            { en: 'your little sister', ja: 'いもうと', sub: 'She is', fine: 'She is fine.' },
-            { en: 'your dog', ja: 'きみの いぬ', sub: 'It is', fine: 'It is fine.' },
-            { en: 'your friend Asei', ja: 'ともだちの あせい', sub: 'He is', fine: 'He is fine.' }
+            { en: 'your little brother', ja: '弟', sub: 'He is', fine: 'He is fine.', ages: [{ en: 'five', ja: '5歳' }, { en: 'six', ja: '6歳' }] },
+            { en: 'your little sister', ja: '妹', sub: 'She is', fine: 'She is fine.', ages: [{ en: 'five', ja: '5歳' }, { en: 'six', ja: '6歳' }] },
+            { en: 'your dog', ja: 'きみの 犬', sub: 'It is', fine: 'It is fine.', ages: [{ en: 'three', ja: '3歳' }, { en: 'five', ja: '5歳' }, { en: 'six', ja: '6歳' }] },
+            { en: 'your friend Asei', ja: '友達の あせい', sub: 'He is', fine: 'He is fine.', ages: [{ en: 'eight', ja: '8歳' }] }
           ]);
-          const age = _vPick([
-            { en: 'five', ja: '5さい' }, { en: 'six', ja: '6さい' },
-            { en: 'eight', ja: '8さい' }, { en: 'ten', ja: '10さい' }
-          ]);
+          const age = _vPick(p.ages);
           const ans = `${p.sub} ${age.en}.`;
           return { cat: 'wh', rule: 'wh_how_old', easy: true,
-            q: `How old is ${p.en}?`, qJa: `${p.ja}は なんさい？`,
+            q: `How old is ${p.en}?`, qJa: `${p.ja}は 何歳？`,
             a: ans, aJa: `${age.ja}だよ。`, d: _vWhDistractors(['count'], ans, p.fine),
-            tip: `「How old」＝なんさい？ → ねんれいのかず（${ans}）！（fine＝げんき とまちがえないで！）` };
+            tip: `「How old」＝何歳？ → 年齢の数（${ans}）！（fine＝元気 と まちがえないで！）` };
         },
         wh_how_get: () => {
           const dest = _vPick([
@@ -48461,6 +48458,344 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           ]);
           return { cat: 'daily', rule: 'daily_home', easy: true, ...it,
             d: _vPick2(_V_DAILY_DISTRACTORS, [it.a, 'Good night.']) };
+        },
+        // === v350: Eiken Grade 4 Expansion (want to / How / Frequency & Time / Place Prepositions) ===
+        wh_want_to_do: () => {
+          const it = _vPick([
+            { q: 'What do you want to eat for dinner?', qJa: '晩ごはんに 何を 食べたい？', a: 'I want to eat curry.', aJa: 'カレーを 食べたいよ。',
+              dPool: ['I want to play volleyball.', 'I want to go to the park.', 'I want to be a pilot.', 'Yes, I do.'] },
+            { q: 'What do you want to eat for lunch?', qJa: '昼ごはんに 何を 食べたい？', a: 'I want to eat sushi.', aJa: 'おすしを 食べたいよ。',
+              dPool: ['I want to read a book.', 'I want to go to the zoo.', 'I want to be a doctor.', 'Yes, I want to.'] },
+            { q: 'What do you want to drink now?', qJa: '今、何を 飲みたい？', a: 'I want to drink cold water.', aJa: '冷たい 水を 飲みたいよ。',
+              dPool: ['I want to play soccer.', 'I want to go to Kyoto.', 'I want to eat yogurt.', 'Yes, I do.'] },
+            { q: 'What sport do you want to play?', qJa: '何の スポーツを したい？', a: 'I want to play volleyball.', aJa: 'バレーボールを したいよ。',
+              dPool: ['I want to eat curry.', 'I want to go to the library.', 'I want to read a comic book.', 'Every Sunday.'] },
+            { q: 'What do you want to read tonight?', qJa: '今夜、何を 読みたい？', a: 'I want to read a comic book.', aJa: 'まんがを 読みたいよ。',
+              dPool: ['I want to eat rice balls.', 'I want to go to the beach.', 'I want to play volleyball.', 'About ten minutes.'] }
+          ]);
+          return { cat: 'wh', rule: 'wh_want_to_do', easy: false, q: it.q, qJa: it.qJa, a: it.a, aJa: it.aJa,
+            d: _vPick2(it.dPool, [it.a]),
+            tip: '「What ＋ want to 〜?」は 質問の 動き（eat・drink・play・read）に 合う 答えを えらぼう！' };
+        },
+        wh_want_to_go: () => {
+          const it = _vPick([
+            { q: 'Where do you want to go this weekend?', qJa: '週末、どこに 行きたい？', a: 'I want to go to the zoo.', aJa: '動物園に 行きたいよ。' },
+            { q: 'Where do you want to go next summer?', qJa: '次の 夏、どこに 行きたい？', a: 'I want to go to the beach.', aJa: '海に 行きたいよ。' },
+            { q: 'Where do you want to go on your trip?', qJa: '旅行で どこに 行きたい？', a: 'I want to go to Kyoto.', aJa: '京都に 行きたいよ。' },
+            { q: 'Where do you want to go after school?', qJa: '放課後、どこに 行きたい？', a: 'I want to go to the library.', aJa: '図書館に 行きたいよ。' },
+            { q: 'Where does Ken want to go today?', qJa: 'ケンは 今日、どこに 行きたいの？', a: 'He wants to go to the park.', aJa: '公園に 行きたいんだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_want_to_go', easy: false, ...it,
+            d: _vPick2(['I want to eat curry.', 'I want to play volleyball.', 'I want to be a doctor.', 'Yes, I do.', 'Every Sunday.'], [it.a]),
+            tip: '「Where（どこ）＋ want to go（行きたい）」だから、食べ物や 仕事ではなく「go to ＋ 場所」を えらぼう！' };
+        },
+        wh_want_to_be: () => {
+          const it = _vPick([
+            { q: 'What do you want to be in the future?', qJa: '将来、何に なりたい？', a: 'I want to be a volleyball player.', aJa: 'バレー選手に なりたいよ。' },
+            { q: 'What do you want to be when you grow up?', qJa: '大きくなったら、何に なりたい？', a: 'I want to be a pilot.', aJa: 'パイロットに なりたいよ。' },
+            { q: 'What does your friend want to be?', qJa: '友達は 何に なりたいの？', a: 'He wants to be a doctor.', aJa: 'お医者さんに なりたいんだよ。' },
+            { q: 'What does Mayo want to be?', qJa: 'マヨは 何に なりたいの？', a: 'She wants to be a teacher.', aJa: '先生に なりたいんだよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_want_to_be', easy: false, ...it,
+            d: _vPick2(['I want to go to the beach.', 'I want to eat sushi.', 'I want to play soccer.', 'Yes, I am.', 'About ten minutes.'], [it.a]),
+            tip: '「want to be（〜になりたい）」ときかれたら、場所や 食べ物ではなく「want(s) to be a ＋ 仕事」を えらぼう！' };
+        },
+        reply_want_to: () => {
+          const it = _vPick([
+            { en: 'play volleyball with me', ja: 'いっしょに バレーを したい' },
+            { en: 'watch a movie tonight', ja: '今夜、映画を 見たい' },
+            { en: 'go to the park after school', ja: '放課後、公園に 行きたい' },
+            { en: 'eat curry for dinner', ja: '晩ごはんに カレーを 食べたい' },
+            { en: 'read this book', ja: 'この 本を 読みたい' }
+          ]);
+          return _mkReply('reply_want_to', false, `Do you want to ${it.en}?`, `${it.ja}？`,
+            'Yes, I do.', 'うん、したいよ！', "No, I don't.", 'ううん、今は いいよ。',
+            ['Yes, I am.', 'Yes, I can.', 'Yes, I want.'],
+            ["No, I'm not.", "No, I can't.", "No, I didn't."],
+            '「Do you want to 〜?（〜したい？）」は「Do」で 聞かれているから「Yes, I do.」で 答えよう！',
+            "「Do you want to 〜?」の No は「No, I don't.」！（I'm not や can't は ちがうよ）");
+        },
+        wh_how_often: () => {
+          const it = _vPick([
+            { q: 'How often do you play volleyball?', qJa: 'どのくらいよく バレーを する？', a: 'Every Sunday.', aJa: '毎週 日曜日だよ。' },
+            { q: 'How often do you study English?', qJa: 'どのくらいよく 英語を 勉強する？', a: 'Every day.', aJa: '毎日 だよ。' },
+            { q: 'How often do you go to the library?', qJa: 'どのくらいよく 図書館に 行く？', a: 'Once a week.', aJa: '週に 1回 だよ。' },
+            { q: 'How often do you go to abacus class?', qJa: 'どのくらいよく そろばんに 行く？', a: 'Twice a week.', aJa: '週に 2回 だよ。' },
+            { q: 'How often do you eat curry?', qJa: 'どのくらいよく カレーを 食べる？', a: 'Once a week.', aJa: '週に 1回 だよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_often', easy: false, ...it,
+            d: _vPick2(['About ten minutes.', 'About one kilometer.', 'It was great!', 'By train.', 'Sounds great!'], [it.a]),
+            tip: '「How often（どのくらいよく？）」は 時間や 距離ではなく「Every day（毎日）」「Once / Twice a week（週1・2回）」の 回数で 答えよう！' };
+        },
+        wh_how_long: () => {
+          const it = _vPick([
+            { q: 'How long does it take to get to school?', qJa: '学校まで どのくらい 時間が かかる？', a: 'About ten minutes.', aJa: '約 10分 だよ。' },
+            { q: 'How long does it take to get to the station?', qJa: '駅まで どのくらい 時間が かかる？', a: 'About fifteen minutes.', aJa: '約 15分 だよ。' },
+            { q: 'How long do you practice volleyball?', qJa: 'バレーの 練習は どのくらい する？', a: 'About two hours.', aJa: '約 2時間 だよ。' },
+            { q: 'How long does it take by train?', qJa: '電車で どのくらい かかる？', a: 'About thirty minutes.', aJa: '約 30分 だよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_long', easy: false, ...it,
+            d: _vPick2(['Every Sunday.', 'Twice a week.', 'About 500 meters.', 'At seven o\'clock.', 'By bus.'], [it.a]),
+            tip: '「How long（どのくらい 時間が かかる？）」は 回数や 距離ではなく「〜 minutes（〜分）」「〜 hours（〜時間）」で 答えよう！' };
+        },
+        wh_how_far: () => {
+          const it = _vPick([
+            { q: 'How far is it to the station?', qJa: '駅まで どのくらい 遠い？', a: 'About one kilometer.', aJa: '約 1キロメートル だよ。' },
+            { q: 'How far is the park from here?', qJa: 'ここから 公園まで どのくらい 遠い？', a: 'About 500 meters.', aJa: '約 500メートル だよ。' },
+            { q: 'How far is your school?', qJa: '学校まで どのくらい 遠い？', a: "It's very close.", aJa: 'とても 近いよ。' },
+            { q: 'How far is the gym from your house?', qJa: '家から 体育館まで どのくらい 遠い？', a: 'About two kilometers.', aJa: '約 2キロメートル だよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_far', easy: false, ...it,
+            d: _vPick2(['About ten minutes.', 'Once a week.', 'It was super fun!', 'At eight o\'clock.', 'By bike.'], [it.a]),
+            tip: '「How far（どのくらい 遠い？）」は 時間や 回数ではなく「meters / kilometer / close（近い）」の 距離で 答えよう！' };
+        },
+        wh_how_about: () => {
+          const it = _vPick([
+            { q: 'How about playing soccer?', qJa: 'サッカーするのは どう？', a: 'Sounds great!', aJa: 'いいね！' },
+            { q: 'How about curry for lunch?', qJa: '昼ごはんに カレーは どう？', a: 'Sounds great!', aJa: 'いいね！' },
+            { q: 'How about some cold water?', qJa: '冷たい お水は どう？', a: 'Yes, please.', aJa: 'はい、お願いします。' },
+            { q: 'How about going to the park?', qJa: '公園に 行くのは どう？', a: 'Good idea!', aJa: 'いい 考えだね！' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_about', easy: false, ...it,
+            d: _vPick2(['It was great!', 'About ten minutes.', 'Every Sunday.', 'About 500 meters.', 'By train.'], [it.a]),
+            tip: '「How about 〜?（〜は どう？）」と さそわれたら「Sounds great!（いいね！）」「Good idea!」「Yes, please.」で 返そう！（It was は 昨日の 感想だよ）' };
+        },
+        wh_how_was: () => {
+          const it = _vPick([
+            { q: 'How was the volleyball game?', qJa: 'バレーの 試合は どうだった？', a: 'It was super fun!', aJa: 'すごく 楽しかったよ！' },
+            { q: 'How was your weekend?', qJa: '週末は どうだった？', a: 'It was great!', aJa: '最高 だったよ！' },
+            { q: 'How was your lunch today?', qJa: '今日の 昼ごはんは どうだった？', a: 'It was delicious!', aJa: 'おいしかったよ！' },
+            { q: 'How was school today?', qJa: '今日の 学校は どうだった？', a: 'It was exciting!', aJa: 'ワクワク したよ！' }
+          ]);
+          return { cat: 'wh', rule: 'wh_how_was', easy: false, ...it,
+            d: _vPick2(['Sounds great!', 'Good idea!', 'About two hours.', 'Every Sunday.', 'Yes, I was.'], [it.a]),
+            tip: '「How was 〜?（〜は どうだった？）」は「It was ＋ 感想（楽しかった・おいしかった）」で 答えよう！（Sounds great! は さそわれたときだよ）' };
+        },
+        wh_prep_next_to: () => {
+          const it = _vPick([
+            { q: 'The library is next (   ) the park.', qJa: '図書館は 公園の となりに あるよ。', a: 'to', aJa: 'to（next to＝となり）', d: ['of', 'on'] },
+            { q: 'The gym is next (   ) the pool.', qJa: '体育館は プールの となりに あるよ。', a: 'to', aJa: 'to（next to＝となり）', d: ['at', 'of'] },
+            { q: 'The cafe is in (   ) of the station.', qJa: 'カフェは 駅の 前に あるよ。', a: 'front', aJa: 'front（in front of＝前）', d: ['next', 'behind'] },
+            { q: 'The bus stop is in (   ) of the school.', qJa: 'バス停は 学校の 前に あるよ。', a: 'front', aJa: 'front（in front of＝前）', d: ['under', 'between'] }
+          ]);
+          return { cat: 'wh', rule: 'wh_prep_next_to', easy: false, q: it.q, qJa: it.qJa, a: it.a, aJa: it.aJa, d: it.d,
+            tip: 'セットで 覚えよう！「next to 〜（〜の となり）」「in front of 〜（〜の 前）」！' };
+        },
+        wh_prep_between: () => {
+          const it = _vPick([
+            { q: 'The post office is (   ) the park and the school.', qJa: '郵便局は 公園と 学校の 間に あるよ。', a: 'between', aJa: 'between（AとBの 間）', d: ['next to', 'under'] },
+            { q: 'The bakery is (   ) the station and the library.', qJa: 'パン屋さんは 駅と 図書館の 間に あるよ。', a: 'between', aJa: 'between（AとBの 間）', d: ['in front of', 'on'] },
+            { q: 'My desk is (   ) the door and the window.', qJa: 'ぼくの つくえは ドアと 窓の 間に あるよ。', a: 'between', aJa: 'between（AとBの 間）', d: ['behind', 'under'] },
+            { q: 'The hospital is (   ) the cafe and the gym.', qJa: '病院は カフェと 体育館の 間に あるよ。', a: 'between', aJa: 'between（AとBの 間）', d: ['next to', 'on'] }
+          ]);
+          return { cat: 'wh', rule: 'wh_prep_between', easy: false, q: it.q, qJa: it.qJa, a: it.a, aJa: it.aJa, d: it.d,
+            tip: '「A and B（Aと B）」が 出てきたら、「between（〜の 間）」が ぴったりだよ！' };
+        },
+        wh_prep_room: () => {
+          const it = _vPick([
+            { q: 'Where is the volleyball?', qJa: 'バレーボールは どこに ある？', a: "It's under the desk.", aJa: 'つくえの 下に あるよ。' },
+            { q: 'Where is my blue backpack?', qJa: '青い リュックは どこに ある？', a: "It's on the chair.", aJa: 'いすの 上に あるよ。' },
+            { q: 'Where is the cat?', qJa: 'ねこは どこに いる？', a: "It's behind the door.", aJa: 'ドアの 後ろに いるよ。' },
+            { q: 'Where is your notebook?', qJa: 'ノートは どこに ある？', a: "It's in front of the TV.", aJa: 'テレビの 前に あるよ。' }
+          ]);
+          return { cat: 'wh', rule: 'wh_prep_room', easy: false, ...it,
+            d: _vPick2(['It was super fun!', "It's seven o'clock.", "It's very close.", "It's five hundred yen.", 'Yes, it is.'], [it.a]),
+            tip: '「Where（どこ？）」には 時間や 感想ではなく「under（下）・on（上）・behind（後ろ）・in front of（前）」の 場所で 答えよう！' };
+        },
+        // === v352: Do / Does / Is / Are 使い分け穴埋め（選択肢の重複で暗記防止） ===
+        reply_fill_does: () => {
+          const it = _vPick([
+            { q: '(   ) your sister play volleyball?', qJa: '妹は バレーを する？', a: 'Does', aJa: 'Does（1人＋動き）' },
+            { q: '(   ) Ken like curry?', qJa: 'ケンは カレーが 好き？', a: 'Does', aJa: 'Does（1人＋動き）' },
+            { q: '(   ) she walk to school?', qJa: '彼女は 歩いて 学校に 行く？', a: 'Does', aJa: 'Does（1人＋動き）' },
+            { q: '(   ) he have a blue bag?', qJa: '彼は 青い カバンを 持っている？', a: 'Does', aJa: 'Does（1人＋動き）' },
+            { q: '(   ) this dog run fast?', qJa: 'この 犬は 速く 走る？', a: 'Does', aJa: 'Does（1匹＋動き）' }
+          ]);
+          return { cat: 'reply', rule: 'reply_fill_does', easy: false, ...it,
+            d: ['Do', 'Is'],
+            tip: 'he・she や 1人（Ken など）＋ 動き（play・like・have）を 聞くときは「Does」！（Do や Is は ちがうよ）' };
+        },
+        reply_fill_is_vs_does: () => {
+          const it = _vPick([
+            { q: '(   ) Ken a good player?', qJa: 'ケンは 上手な 選手？', a: 'Is', aJa: 'Is（〜です？ だから）' },
+            { q: '(   ) she at home now?', qJa: '彼女は 今、家に いる？', a: 'Is', aJa: 'Is（〜に いる？ だから）' },
+            { q: '(   ) he hungry now?', qJa: '彼は 今、おなかが すいている？', a: 'Is', aJa: 'Is（〜かな？ だから）' },
+            { q: '(   ) your teacher kind?', qJa: '先生は やさしい？', a: 'Is', aJa: 'Is（〜かな？ だから）' },
+            { q: '(   ) this panda big?', qJa: 'この パンダは 大きい？', a: 'Is', aJa: 'Is（〜かな？ だから）' }
+          ]);
+          return { cat: 'reply', rule: 'reply_fill_is_vs_does', easy: false, ...it,
+            d: ['Does', 'Do'],
+            tip: 'play や like のような「動き」が ないとき（〜です？／〜に いる？）は「Is」だよ！（Does じゃないよ）' };
+        },
+        reply_fill_do_vs_does: () => {
+          const it = _vPick([
+            { q: '(   ) they like spicy curry?', qJa: '彼らは からい カレーが 好き？', a: 'Do', aJa: 'Do（2人以上＋動き）' },
+            { q: '(   ) you play volleyball on Sunday?', qJa: 'きみは 日曜日に バレーを する？', a: 'Do', aJa: 'Do（you＋動き）' },
+            { q: '(   ) Ken and Mayo study English?', qJa: 'ケンと マヨは 英語を 勉強する？', a: 'Do', aJa: 'Do（2人＋動き）' },
+            { q: '(   ) pandas eat bamboo?', qJa: 'パンダは 竹を 食べる？', a: 'Do', aJa: 'Do（たくさん＋動き）' }
+          ]);
+          return { cat: 'reply', rule: 'reply_fill_do_vs_does', easy: false, ...it,
+            d: ['Does', 'Are'],
+            tip: 'you や they（2人以上）＋ 動き（like・play）のときは「Do」！（Does は 1人のときだけ、Are は 動きがないときだよ）' };
+        },
+        reply_fill_are_vs_do: () => {
+          const it = _vPick([
+            { q: '(   ) they at the park now?', qJa: '彼らは 今、公園に いる？', a: 'Are', aJa: 'Are（2人以上・動きなし）' },
+            { q: '(   ) you hungry now?', qJa: 'きみは 今、おなかが すいている？', a: 'Are', aJa: 'Are（you・動きなし）' },
+            { q: '(   ) Ken and Mayo good friends?', qJa: 'ケンと マヨは 仲のよい 友達？', a: 'Are', aJa: 'Are（2人・動きなし）' },
+            { q: '(   ) those pandas sleepy?', qJa: 'あの パンダたちは ねむい？', a: 'Are', aJa: 'Are（たくさん・動きなし）' }
+          ]);
+          return { cat: 'reply', rule: 'reply_fill_are_vs_do', easy: false, ...it,
+            d: ['Do', 'Does'],
+            tip: 'you や 2人以上で「動き」が ないとき（〜です？／〜に いる？）は「Are」だよ！（Do や Does じゃないよ）' };
+        },
+        reply_fill_does_not: () => {
+          const mode = _vPick(['does', 'does', 'do', 'is']);
+          if (mode === 'does') {
+            const it = _vPick([
+              { q: 'He (   ) not like spicy curry.', qJa: '彼は からい カレーが 好きじゃないよ。', a: 'does', aJa: 'does（1人＋動きの「〜しない」）' },
+              { q: 'She (   ) not play soccer.', qJa: '彼女は サッカーを しないよ。', a: 'does', aJa: 'does（1人＋動きの「〜しない」）' },
+              { q: 'My brother (   ) not eat tomatoes.', qJa: '弟は トマトを 食べないよ。', a: 'does', aJa: 'does（1人＋動きの「〜しない」）' },
+              { q: 'Ken (   ) not have a bike.', qJa: 'ケンは 自転車を 持っていないよ。', a: 'does', aJa: 'does（1人＋動きの「〜しない」）' }
+            ]);
+            return { cat: 'reply', rule: 'reply_fill_does_not', easy: false, ...it,
+              d: ['do', 'is'],
+              tip: 'he・she や 1人 ＋ 動き の「〜しない」は「does not」！（do や is は ちがうよ）' };
+          }
+          if (mode === 'do') {
+            const it = _vPick([
+              { q: 'They (   ) not play soccer.', qJa: '彼らは サッカーを しないよ。', a: 'do', aJa: 'do（2人以上＋動きの「〜しない」）' },
+              { q: 'I (   ) not eat spicy curry.', qJa: 'ぼくは からい カレーを 食べないよ。', a: 'do', aJa: 'do（I＋動きの「〜しない」）' },
+              { q: 'Ken and Mayo (   ) not have a dog.', qJa: 'ケンと マヨは 犬を かっていないよ。', a: 'do', aJa: 'do（2人＋動きの「〜しない」）' }
+            ]);
+            return { cat: 'reply', rule: 'reply_fill_does_not', easy: false, ...it,
+              d: ['does', 'is'],
+              tip: 'I や they（2人以上）＋ 動き の「〜しない」は「do not」！（does は 1人のときだけだよ）' };
+          }
+          const it = _vPick([
+            { q: 'She (   ) not at home now.', qJa: '彼女は 今、家に いないよ。', a: 'is', aJa: 'is（1人・動きなし）' },
+            { q: 'He (   ) not sleepy now.', qJa: '彼は 今、ねむくないよ。', a: 'is', aJa: 'is（1人・動きなし）' },
+            { q: 'Ken (   ) not late today.', qJa: 'ケンは 今日、おくれていないよ。', a: 'is', aJa: 'is（1人・動きなし）' }
+          ]);
+          return { cat: 'reply', rule: 'reply_fill_does_not', easy: false, ...it,
+            d: ['does', 'do'],
+            tip: 'play や like のような「動き」が ないときの「〜じゃない／いない」は「is not」だよ！（does じゃないよ）' };
+        },
+        // === v352: was / were / did 強化（同じ3択 {Were, Did, Was} / {was, were, did} で暗記防止） ===
+        reply_fill_were_you: () => {
+          const mode = _vPick(['were', 'were', 'did', 'was']);
+          if (mode === 'were') {
+            const it = _vPick([
+              { q: '(   ) you at home last night?', qJa: '昨日の 夜、家に いた？', a: 'Were', aJa: 'Were（you・動きなし）' },
+              { q: '(   ) you sleepy this morning?', qJa: '今朝、ねむかった？', a: 'Were', aJa: 'Were（you・動きなし）' },
+              { q: '(   ) you happy after the game?', qJa: '試合の 後、うれしかった？', a: 'Were', aJa: 'Were（you・動きなし）' },
+              { q: '(   ) you at the park yesterday?', qJa: '昨日、公園に いた？', a: 'Were', aJa: 'Were（you・動きなし）' }
+            ]);
+            return { cat: 'reply', rule: 'reply_fill_were_you', easy: false, ...it,
+              d: ['Did', 'Was'],
+              tip: '「昨日〜に いた？／〜だった？」を you に 聞くときは「Were you 〜?」！（動きが ないから Did じゃないよ）' };
+          }
+          if (mode === 'did') {
+            const it = _vPick([
+              { q: '(   ) you play volleyball yesterday?', qJa: '昨日、バレーボールを した？', a: 'Did', aJa: 'Did（昨日＋動き）' },
+              { q: '(   ) you watch TV last night?', qJa: '昨日の 夜、テレビを 見た？', a: 'Did', aJa: 'Did（昨日＋動き）' },
+              { q: '(   ) you eat curry yesterday?', qJa: '昨日、カレーを 食べた？', a: 'Did', aJa: 'Did（昨日＋動き）' }
+            ]);
+            return { cat: 'reply', rule: 'reply_fill_were_you', easy: false, ...it,
+              d: ['Were', 'Was'],
+              tip: 'play・watch・eat のような「動き」を 昨日したか 聞くときは「Did」だよ！（Were や Was じゃないよ）' };
+          }
+          const it = _vPick([
+            { q: '(   ) he at the gym yesterday?', qJa: '彼は 昨日、体育館に いた？', a: 'Was', aJa: 'Was（1人・動きなし）' },
+            { q: '(   ) she happy after the game?', qJa: '彼女は 試合の 後、うれしかった？', a: 'Was', aJa: 'Was（1人・動きなし）' },
+            { q: '(   ) the game fun yesterday?', qJa: '昨日の 試合は 楽しかった？', a: 'Was', aJa: 'Was（1つ・動きなし）' }
+          ]);
+          return { cat: 'reply', rule: 'reply_fill_were_you', easy: false, ...it,
+            d: ['Were', 'Did'],
+            tip: 'he・she・1つのこと で「動き」が ない 昨日の 質問は「Was」！（Were は you や 2人以上のときだよ）' };
+        },
+        reply_fill_i_was: () => {
+          const isYes = Math.random() < 0.5;
+          const mode = _vPick(['were_you', 'were_you', 'did_you', 'were_they']);
+          if (mode === 'were_you') {
+            const st = _vPick([
+              { en: 'at the park', ja: '公園に いた？' },
+              { en: 'sleepy this morning', ja: '今朝 ねむかった？' },
+              { en: 'happy after the game', ja: '試合の 後 うれしかった？' },
+              { en: 'at home last night', ja: '昨日の 夜 家に いた？' }
+            ]);
+            return isYes
+              ? { cat: 'reply', rule: 'reply_fill_i_was', easy: false,
+                  q: `Were you ${st.en}? — Yes, I (   ).`, qJa: `${st.ja} — うん、そうだったよ。`,
+                  a: 'was', aJa: 'was（I のときは was！）', d: ['were', 'did'],
+                  tip: '「Were you 〜?」は「I（わたし）」で 答えるから「Yes, I was.」に かわるよ！（were じゃないよ）' }
+              : { cat: 'reply', rule: 'reply_fill_i_was', easy: false,
+                  q: `Were you ${st.en}? — No, I (   ).`, qJa: `${st.ja} — ううん、ちがうよ。`,
+                  a: "wasn't", aJa: "wasn't（I のときは wasn't！）", d: ["weren't", "didn't"],
+                  tip: "「Were you 〜?」の No は「I（わたし）」だから「No, I wasn't.」に かわるよ！（weren't じゃないよ）" };
+          }
+          if (mode === 'did_you') {
+            const st = _vPick([
+              { en: 'play volleyball', ja: 'バレーを した？' },
+              { en: 'study English', ja: '英語を 勉強した？' },
+              { en: 'go to the park', ja: '公園に 行った？' }
+            ]);
+            return isYes
+              ? { cat: 'reply', rule: 'reply_fill_i_was', easy: false,
+                  q: `Did you ${st.en}? — Yes, I (   ).`, qJa: `${st.ja} — うん、したよ。`,
+                  a: 'did', aJa: 'did（Did で聞かれたから did！）', d: ['was', 'were'],
+                  tip: '「Did you 〜?」で 聞かれたら、おなじ「did」で 返そう！（was じゃないよ）' }
+              : { cat: 'reply', rule: 'reply_fill_i_was', easy: false,
+                  q: `Did you ${st.en}? — No, I (   ).`, qJa: `${st.ja} — ううん、していないよ。`,
+                  a: "didn't", aJa: "didn't（Did の No は didn't！）", d: ["wasn't", "weren't"],
+                  tip: "「Did you 〜?」の No は「No, I didn't.」！（wasn't じゃないよ）" };
+          }
+          const st = _vPick([
+            { en: 'at the gym', ja: '体育館に いた？' },
+            { en: 'at the beach', ja: '海に いた？' },
+            { en: 'happy', ja: 'うれしかった？' }
+          ]);
+          return isYes
+            ? { cat: 'reply', rule: 'reply_fill_i_was', easy: false,
+                q: `Were they ${st.en}? — Yes, they (   ).`, qJa: `彼らは ${st.ja} — うん、そうだったよ。`,
+                a: 'were', aJa: 'were（they は were のまま！）', d: ['was', 'did'],
+                tip: '「Were they 〜?」は 2人以上 だから「were」のまま 返そう！（was じゃないよ）' }
+            : { cat: 'reply', rule: 'reply_fill_i_was', easy: false,
+                q: `Were they ${st.en}? — No, they (   ).`, qJa: `彼らは ${st.ja} — ううん、ちがうよ。`,
+                a: "weren't", aJa: "weren't（they は weren't のまま！）", d: ["wasn't", "didn't"],
+                tip: "「Were they 〜?」の No は 2人以上 だから「weren't」のまま 返そう！（wasn't じゃないよ）" };
+        },
+        reply_was_he_she: () => {
+          const who = _vPick([
+            { en: 'he', ja: '彼は' },
+            { en: 'she', ja: '彼女は' }
+          ]);
+          const st = _vPick([
+            { en: 'at the gym yesterday', ja: '昨日 体育館に いた' },
+            { en: 'happy after the game', ja: '試合の 後 うれしかった' },
+            { en: 'sleepy this morning', ja: '今朝 ねむかった' },
+            { en: 'at home last night', ja: '昨日の 夜 家に いた' }
+          ]);
+          return _mkReply('reply_was_he_she', false, `Was ${who.en} ${st.en}?`, `${who.ja} ${st.ja}？`,
+            `Yes, ${who.en} was.`, 'はい、そうだったよ。', `No, ${who.en} wasn't.`, 'いいえ、ちがったよ。',
+            [`Yes, ${who.en} did.`, `Yes, ${who.en} is.`, `Yes, ${who.en} were.`],
+            [`No, ${who.en} didn't.`, `No, ${who.en} isn't.`, `No, ${who.en} weren't.`],
+            `「Was ${who.en} 〜?」で 聞かれたら、おなじ「was」で 返そう！（did や is は ちがうよ）`,
+            `「Was ${who.en} 〜?」の No は「wasn't」で 返そう！（didn't や isn't は ちがうよ）`);
+        },
+        reply_were_they: () => {
+          const st = _vPick([
+            { en: 'at the beach on Sunday', ja: '日曜日に 海に いた' },
+            { en: 'excited about the game', ja: '試合に ワクワクしていた' },
+            { en: 'at the park yesterday', ja: '昨日 公園に いた' },
+            { en: 'tired after practice', ja: '練習の 後 つかれていた' }
+          ]);
+          return _mkReply('reply_were_they', false, `Were they ${st.en}?`, `彼らは ${st.ja}？`,
+            'Yes, they were.', 'はい、そうだったよ。', "No, they weren't.", 'いいえ、ちがったよ。',
+            ['Yes, they was.', 'Yes, they did.', 'Yes, they are.'],
+            ["No, they wasn't.", "No, they didn't.", "No, they aren't."],
+            '「Were they 〜?」は 2人以上 だから「Yes, they were.」で 返そう！（was じゃないよ）',
+            "「Were they 〜?」の No は 2人以上 だから「No, they weren't.」！（wasn't じゃないよ）");
         }
       };
 
@@ -48471,12 +48806,24 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       };
 
       function buildVolleyDynamicPool(catId, diffId) {
-        const rules = (catId === 'mix')
+        const rawRules = (catId === 'mix')
           ? [...VOLLEY_CAT_RULES.reply, ...VOLLEY_CAT_RULES.wh, ...VOLLEY_CAT_RULES.daily]
           : (VOLLEY_CAT_RULES[catId] || VOLLEY_CAT_RULES.reply);
+        // v351: Trim repetitive `reply_can_*` (5 rules) on normal/hard, and weight Grade 4 / was-were / Do-Does-Is on hard (incl. Marvelous)
+        let rules = rawRules.slice();
+        if (diffId === 'normal') {
+          const canKeys = rules.filter((k) => k.startsWith('reply_can_'));
+          if (canKeys.length > 1) {
+            const keepCan = _vPick(canKeys);
+            rules = rules.filter((k) => !k.startsWith('reply_can_') || k === keepCan);
+          }
+        } else if (diffId === 'hard') {
+          rules = rules.filter((k) => !k.startsWith('reply_can_'));
+        }
         const generated = [];
         const seenQ = new Set();
         const rounds = (catId === 'mix') ? 1 : 2;
+        const easyKeepProb = (diffId === 'hard' && catId !== 'daily') ? 0.28 : 1.0;
         for (let r = 0; r < rounds; r++) {
           for (const ruleKey of _vShuffle(rules)) {
             const fn = VOLLEY_RULE_GENERATORS[ruleKey];
@@ -48485,6 +48832,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             for (let attempt = 0; attempt < 5; attempt++) {
               const cand = fn();
               if (diffId === 'easy' && cand.easy === false) { item = null; break; }
+              if (diffId === 'hard' && cand.easy !== false && Math.random() > easyKeepProb) { item = null; break; }
               if (!seenQ.has(cand.q)) { item = cand; break; }
               item = cand;
             }
@@ -50092,13 +50440,14 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       function speakVolleyLine(text) {
         try {
           if (!text) return;
+          const cleanText = String(text).replace(/\(\s*_*\s*\)|_{2,}/g, ', ... ,').replace(/\s*—\s*/g, ', ');
           if (typeof speakEnglish === 'function') {
-            speakEnglish(text, null, 0.60);
+            speakEnglish(cleanText, null, 0.60);
             return;
           }
           if (window.speechSynthesis) {
             window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(text);
+            const u = new SpeechSynthesisUtterance(cleanText);
             u.lang = 'en-US'; u.rate = 0.60;
             window.speechSynthesis.speak(u);
           }
@@ -51802,7 +52151,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         }
         if (mSpeak) {
           mSpeak.onclick = () => {
-            if (qObj) speakVolleyLine(`${qObj.q} ... ${qObj.a}`);
+            if (!qObj) return;
+            const spoken = /\(\s*_*\s*\)/.test(qObj.q)
+              ? qObj.q.replace(/\(\s*_*\s*\)/, qObj.a)
+              : `${qObj.q} ... ${qObj.a}`;
+            speakVolleyLine(spoken);
           };
         }
         if (mNext) {
