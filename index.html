@@ -39231,6 +39231,10 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
   mv_glayce_spike: "./assets/images/mv_glayce_spike.webp",
   mv_glayce_block: "./assets/images/mv_glayce_block.webp",
   mv_glayce_dive: "./assets/images/mv_glayce_dive.webp",
+  mv_aoyagi: "./assets/images/mv_aoyagi_ready.webp",
+  mv_aoyagi_spike: "./assets/images/mv_aoyagi_spike.webp",
+  mv_aoyagi_block: "./assets/images/mv_aoyagi_block.webp",
+  mv_aoyagi_dive: "./assets/images/mv_aoyagi_dive.webp",
   mv_camp_gym: "./assets/images/mv_camp_gym.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
@@ -47866,7 +47870,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         mv_naruse:   { id: 'mv_naruse',   num: 5,  emoji: '🧱', name: '成瀬 ももか', shortName: '成瀬', nick: 'ナル',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_naruse',   w: 2.64, h: 2.64, stats: { atk: 5, def: 4, srv: 5, blk: 8, tec: 6 }, specialty: '🧱 とくい：鉄壁リードブロック（高い壁でシャット）' },
         mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 8, def: 4, srv: 7, blk: 6, tec: 4 }, specialty: '🔥 とくい：豪快スパイク＆剛速サーブ（パワー砲台）' },
         mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 6, def: 6, srv: 7, blk: 5, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' },
-        mv_glayce:   { id: 'mv_glayce',   num: 15, emoji: '👑', name: 'グレイシー・ヴァスコンセロス', shortName: 'グレイシー', nick: 'グレイシー', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_glayce', w: 2.78, h: 2.78, stats: { atk: 8, def: 4, srv: 6, blk: 7, tec: 5 }, specialty: '👑 とくい：187cm超高打点スパイク＆高いブロック（世界のエース）' }
+        mv_glayce:   { id: 'mv_glayce',   num: 15, emoji: '👑', name: 'グレイシー・ヴァスコンセロス', shortName: 'グレイシー', nick: 'グレイシー', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_glayce', w: 2.78, h: 2.78, stats: { atk: 8, def: 4, srv: 6, blk: 7, tec: 5 }, specialty: '👑 とくい：187cm超高打点スパイク＆高いブロック（世界のエース）' },
+        mv_aoyagi:   { id: 'mv_aoyagi',   num: 1,  emoji: '🌟', name: '青柳 京古',   shortName: '青柳', nick: 'アイ',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_aoyagi', w: 2.72, h: 2.72, stats: { atk: 6, def: 5, srv: 6, blk: 8, tec: 6 }, specialty: '🌟 とくい：183cm鉄壁ブロック＆速攻クイック（頼れるベテランの壁）' }
       };
       const VOLLEY_MARVELOUS_STAGES = [
         { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 1, winCoins: 100, firstCoins: 200 },
@@ -47874,7 +47879,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         { stage: 3, label: 'STAGE 3', badge: 'カベ②',      bossId: 'mv_naruse',   partnerId: 'mv_akahoshi', timeSec: 7.5, cpuMistake: 0.06, blockRate: 0.54, aceThreshold: 0.33, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 4, label: 'STAGE 4', badge: 'カベ③',      bossId: 'mv_furukawa', partnerId: 'mv_naruse',   timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 5, label: 'STAGE 5', badge: 'カベ④',      bossId: 'mv_fukumura', partnerId: 'mv_furukawa', timeSec: 6.8, cpuMistake: 0.03, blockRate: 0.62, aceThreshold: 0.30, coinMult: 1, winCoins: 100, firstCoins: 200 },
-        { stage: 6, label: 'STAGE 6', badge: 'さいしゅうボス', bossId: 'mv_glayce',   partnerId: 'mv_fukumura', timeSec: 6.5, cpuMistake: 0.02, blockRate: 0.65, aceThreshold: 0.29, coinMult: 1, winCoins: 120, firstCoins: 300 }
+        { stage: 6, label: 'STAGE 6', badge: 'カベ⑤',        bossId: 'mv_glayce',   partnerId: 'mv_fukumura', timeSec: 6.5, cpuMistake: 0.02, blockRate: 0.65, aceThreshold: 0.29, coinMult: 1, winCoins: 120, firstCoins: 300 },
+        { stage: 7, label: 'STAGE 7', badge: 'さいしゅうボス', bossId: 'mv_aoyagi',   partnerId: 'mv_glayce',   timeSec: 6.3, cpuMistake: 0.02, blockRate: 0.67, aceThreshold: 0.28, coinMult: 1, winCoins: 140, firstCoins: 350 }
       ];
 
       // === v358: Marvelous 4-Player Milestone Special Training Camp (Nicknames + Timing Drill) ===
@@ -47902,7 +47908,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         mv_glayce:   { stat: 'atk', statJa: 'アタック（ATK）', shortJa: '超高打点特訓',
           drillMenu: 'コーチのトスを 超高打点スパイクで決めろ！', drillColor: '#f59e0b',
           greet: 'やったね！いっしょに特訓するどうぶつを1ぴきえらんで、コートへ行こう！',
-          clearMsg: 'ファンタスティック！！きみたち最高だよ！コートに応援フラッグも立てておいたよ！' }
+          clearMsg: 'ファンタスティック！！きみたち最高だよ！コートに応援フラッグも立てておいたよ！' },
+        mv_aoyagi:   { stat: 'blk', statJa: 'ブロック（BLK）', shortJa: 'ブロック＆速攻特訓',
+          drillMenu: 'コーチのスパイクを ネット前でドシャット！', drillColor: '#10b981',
+          greet: 'よし、あたしと特訓だね！いっしょにコートへ行くどうぶつを1ぴきえらんでおいで！',
+          clearMsg: 'ナイスブロック＆速攻！！頼もしくなったね！コートに応援フラッグも立てておいたよ！' }
       };
 
       const VOLLEY_MV_CAMP_LESSONS = {
@@ -54594,6 +54604,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfde047, 0xffffff], 24, 0.20);
                   triggerVolleyJuice({ hitStop: 0.13, shake: 0.58, zoom: 0.44, flash: false, speedlines: true, goldLines: true, speedDur: 360 });
                   showVolleyCallout('⚡ #17 福村の強烈スパイク!!', 'コユミの 鋭い一撃が とんでくる！', 950);
+                } else if (_mvSpiker && _mvSpiker.id === 'mv_aoyagi') {
+                  startVolleySpikeArc(0x10b981, true);
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.95, defender.z, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
+                  triggerVolleyJuice({ hitStop: 0.13, shake: 0.58, zoom: 0.45, flash: false, speedlines: true, goldLines: true, speedDur: 360 });
+                  showVolleyCallout('🌟 #1 青柳の高速クイック!!', '183cmからの 鋭い速攻が とんでくる！', 980);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_naruse') {
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfef08a, 0xffffff], 20, 0.18);
                   triggerVolleyJuice({ hitStop: 0.12, shake: 0.52, zoom: 0.40, flash: false, speedlines: true, goldLines: false, speedDur: 320 });
@@ -55157,7 +55172,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const backDefPos = _defMv ? _defMv.pos : (backDef && backDef.buddyId === 'panda' ? 'S' : (backDef && backDef.buddyId === 'elephant' ? 'L' : 'OH'));
           const readCourse = volleyGame.lastSpikeCourse || null;
           const _isMvMode = (volleyGame.mode === 'marvelous');
-          const _isNaruFront = Boolean(_isMvMode && blocker && blocker.buddyId === 'mv_naruse');
+          const _isNaruFront = Boolean(_isMvMode && blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_aoyagi'));
           const baseNoBlk = _isNaruFront
             ? 0.05
             : (_isMvMode ? 0.14 : ((volleyGame.diffId === 'easy') ? 0.38 : (volleyGame.diffId === 'hard' ? 0.16 : 0.24)));
@@ -55460,8 +55475,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 triggerVolleySlowMo(0.85, 0.30, 0.76);
                 const fx = -3.8;
                 const fz = -spiker.tz * 0.45;
-                if (blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_glayce')) {
-                  const _wLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+                if (blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_glayce' || blocker.buddyId === 'mv_aoyagi')) {
+                  const _wLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : ((blocker.buddyId === 'mv_aoyagi') ? '#1 青柳' : '#5 成瀬');
                   showVolleyCallout(`🧱 ${_wLabel}のてっぺきブロック!!`, 'フェイントを読まれた！こたえてカバーだ！', 1200);
                 } else {
                   showVolleyCallout('🧱 フェイントを読まれた!!', '必殺フェイントがブロックに当たった！カバーだ！', 1200);
@@ -55546,7 +55561,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (course === 'FEINT') {
           const vsJumpingBlock = (blockerStance !== 'no_block');
           triggerVolleyJump(spiker, 'feint', 1.80, 0.42, 0.56);
-          const _isNaruFeintWall = Boolean(volleyGame.mode === 'marvelous' && vsJumpingBlock && blocker && blocker.buddyId === 'mv_naruse');
+          const _isNaruFeintWall = Boolean(volleyGame.mode === 'marvelous' && vsJumpingBlock && blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_aoyagi'));
           const _naruFeintProb = isReadRepeat ? 0.42 : 0.26;
           if (_isNaruFeintWall && Math.random() < _naruFeintProb) {
             triggerVolleyJump(blocker, 'block', 2.55, 0, 0.84);
@@ -55555,7 +55570,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             spawnVolleyStarBurst(0.22, 2.85, spiker.tz, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
             if (Math.random() < 0.50) {
               triggerVolleyJuice({ hitStop: 0.13, shake: 1.0, zoom: 0.85, flash: true, speedlines: true, goldLines: true, speedDur: 540 });
-              const _fwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+              const _fwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : ((blocker.buddyId === 'mv_aoyagi') ? '#1 青柳' : '#5 成瀬');
               showVolleyCallout(`🧱 ${_fwLabel}の長い手が届いた!!`, 'フェイントも高い壁には通じない！叩き落とされた！', 1200);
               const _slamZ = Math.max(-2.1, Math.min(2.1, spiker.tz * 0.65));
               launchVolleyBall(-2.25, 0.28, _slamZ, 3.05, 0.44, true, () => {
@@ -55567,7 +55582,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               return;
             } else {
               triggerVolleyJuice({ hitStop: 0.08, shake: 0.52, zoom: 0.60, flash: false, speedlines: true, goldLines: true, speedDur: 380 });
-              showVolleyCallout(`🧱 ${(blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬'}がフェイントに反応！`, '長い指先でワンタッチ！後衛にラクに拾われた！', 1150);
+              showVolleyCallout(`🧱 ${(blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : ((blocker.buddyId === 'mv_aoyagi') ? '#1 青柳' : '#5 成瀬')}がフェイントに反応！`, '長い指先でワンタッチ！後衛にラクに拾われた！', 1150);
               triggerCpuReturn(false, 'FEINT', 'feint', blocker, null, { missBonus: -0.45, oneTouched: true });
               return;
             }
@@ -55629,7 +55644,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         else if (course === 'BACK_ATTACK') showVolleyCallout('🚀 BACK ATTACK!!', '3mラインから豪快ジャンプ！', 900);
 
         if (blocker && Math.random() < effBlockProb) {
-          const _isNaruseWall = Boolean(blocker && blocker.buddyId === 'mv_naruse');
+          const _isNaruseWall = Boolean(blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_aoyagi'));
           triggerVolleyJuice({ hitStop: 0.08, shake: 0.34, zoom: 0.28, flash: false, speedlines: false, goldLines: false, speedDur: 0 });
           triggerVolleyJump(blocker, 'block', _isNaruseWall ? 2.55 : 2.12, 0, _isNaruseWall ? 0.84 : 0.76);
           startVolleySpikeArc(_isNaruseWall ? 0x10b981 : 0xf97316);
@@ -55762,7 +55777,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               const _naruDirectKillProb = _isNaruseWall ? Math.max(0.22, (hitIntoBlock ? 0.55 : 0.35) - (_blkSpikerAtk >= 7 ? 0.10 : 0)) : 0;
               if (_isNaruseWall && Math.random() < _naruDirectKillProb) {
                 const _killZ = Math.max(-2.15, Math.min(2.15, spiker.tz * 0.65));
-                const _kwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+                const _kwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : ((blocker.buddyId === 'mv_aoyagi') ? '#1 青柳' : '#5 成瀬');
                 showVolleyCallout(`🧱 ${_kwLabel} ドシャット!!`, 'これぞ大阪マーヴェラスの壁！足元へ叩き落とされた！', 1250);
                 triggerVolleyCamShot({ dur: 1.35, camX: -3.2, camY: 4.2, camZ: _killZ + 3.6, lookX: -1.6, lookY: 0.9, lookZ: _killZ, trackBall: 0.45 });
                 launchVolleyBall(-2.15, 0.26, _killZ, 3.0, 0.42, true, () => {
@@ -55779,8 +55794,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               const _gSign = (spiker.tz >= 0) ? -1 : 1;
               const fx = goOut ? -5.3 : -3.8;
               const fz = goOut ? (_gSign * (VOLLEY_HALF_D + 2.25)) : (-spiker.tz * 0.45);
-              if (blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_glayce')) {
-                const _bwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : '#5 成瀬';
+              if (blocker && (blocker.buddyId === 'mv_naruse' || blocker.buddyId === 'mv_glayce' || blocker.buddyId === 'mv_aoyagi')) {
+                const _bwLabel = (blocker.buddyId === 'mv_glayce') ? '#15 グレイシー' : ((blocker.buddyId === 'mv_aoyagi') ? '#1 青柳' : '#5 成瀬');
                 showVolleyCallout(goOut ? `🧱 ${_bwLabel}のブロック!! 場外へ！` : `🧱 ${_bwLabel}のてっぺきブロック!!`, '高い壁にはねかえされた！コート外までカバーだ！', 1200);
               } else {
                 showVolleyCallout(goOut ? '🧱 BLOCKED! 場外へ！' : '🧱 BLOCKED! FOLLOW!', goOut ? 'コート外へ跳ね返った！全力ダッシュで追え！' : 'スローで跳ね返った！こたえてカバーだ！', 1200);
@@ -57592,7 +57607,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               // v301: Looming spiker-POV block wall — arms & face fill the blocked side right over the net tape!
               const _blU = Math.max(0, Math.min(1, (performance.now() - volleyGame.aimPending.startMs) / Math.max(800, volleyGame.aimPending.durMs)));
               const _blE = 1 - Math.pow(1 - _blU, 2.1);
-              const _isMbBlk = Boolean(volleyGame.aimPending.blockerPos === 'MB' || a.buddyId === 'mv_naruse' || a.buddyId === 'mv_glayce');
+              const _isMbBlk = Boolean(volleyGame.aimPending.blockerPos === 'MB' || a.buddyId === 'mv_naruse' || a.buddyId === 'mv_glayce' || a.buddyId === 'mv_aoyagi');
               py = 0.06 + _blE * (_isMbBlk ? 0.58 : 0.44);
               sx = (_isMbBlk ? 1.56 : 1.40) + _blE * 0.16;
               sy = (_isMbBlk ? 1.66 : 1.48) + _blE * 0.18;
