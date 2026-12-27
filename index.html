@@ -2230,7 +2230,7 @@
     .farm-special-halo { animation: farm-special-spin 4.5s linear infinite; }
   
     /* === 2.5D Hybrid Watercolor Cloud Continent (#farm-25d-viewport) === */
-    #farm-25d-viewport { position: relative; width: 100%; height: 100%; overflow: hidden; background: #c5ebff; touch-action: none; user-select: none; -webkit-user-select: none; }
+    #farm-25d-viewport { position: absolute; inset: 0; width: 100%; height: 100%; max-width: 100%; box-sizing: border-box; overflow: hidden; background: #c5ebff; touch-action: none; user-select: none; -webkit-user-select: none; }
     #f25-canvas-wrap { position: absolute; inset: 0; touch-action: none; }
     #f25-canvas-wrap canvas { display: block; width: 100% !important; height: 100% !important; }
     #f25-vignette { position: absolute; inset: 0; z-index: 6; pointer-events: none; box-shadow: inset 0 0 28px rgba(255,253,246,0.42), inset 0 0 8px rgba(255,255,255,0.32); }
@@ -2239,7 +2239,7 @@
     #farm-25d-viewport .f25-pill { pointer-events: auto; background: rgba(255,253,246,0.78); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1.5px solid rgba(212,169,106,0.72); border-radius: 999px; padding: 3px 8px; font-size: 10px; font-weight: 800; color: #543318; box-shadow: 0 2px 6px rgba(74,46,25,0.10); display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; line-height: 1.25; }
     #farm-25d-viewport .f25-btn-pill { cursor: pointer; transition: transform 0.1s, background 0.15s; }
     #farm-25d-viewport .f25-btn-pill:active { transform: scale(0.92); background: rgba(255,253,246,0.95); }
-    #farm-25d-viewport .f25-hud-right { display: flex; flex-direction: row; gap: 4px; align-items: center; }
+    #farm-25d-viewport .f25-hud-right { display: flex; flex-direction: row; gap: 4px; align-items: center; flex-shrink: 0; }
     #farm-25d-viewport .f25-icon-chip { padding: 4px 7px; font-size: 11px; min-height: 26px; }
     #f25-joy-base { position: absolute; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,253,246,0.16); border: 1.5px solid rgba(255,255,255,0.52); box-shadow: 0 2px 8px rgba(74,46,25,0.08); pointer-events: none; z-index: 22; transform: translate(-50%,-50%); display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.12s ease; }
     #f25-joy-base.dragging { opacity: 0.78; }
@@ -7555,9 +7555,9 @@
         </div>
 
         <!-- Main Scroll-Safe Body -->
-        <div class="flex-1 min-h-0 overflow-y-auto flex flex-col">
+        <div class="flex-1 min-h-0 w-full max-w-full min-w-0 overflow-y-auto overflow-x-hidden flex flex-col">
           <!-- TAB 1: Storybook Watercolor Isometric Farm Scene + Seed Pouch -->
-          <div id="farm-panel-field" class="flex-1 min-h-0 flex flex-col">
+          <div id="farm-panel-field" class="flex-1 min-h-0 w-full max-w-full min-w-0 overflow-x-hidden flex flex-col">
             <!-- Tall Full-Height Watercolor Illustrated Farmyard + Seamless Side-Scrolling Ranch Stage -->
                   <div id="f25-volley-hud" class="hidden">
                     <div class="f25-vol-top">
@@ -7596,7 +7596,7 @@
                     </div>
 
                   </div>
-            <div id="farm-scene-stage" class="relative w-full flex-1 min-h-[340px] overflow-hidden bg-[#C5EBFF] select-none">
+            <div id="farm-scene-stage" class="relative w-full max-w-full min-w-0 flex-1 min-h-[340px] overflow-hidden bg-[#C5EBFF] select-none">
               <!-- 2.5D Hybrid Watercolor Cloud Continent Viewport -->
               <div id="farm-25d-viewport">
                 <div id="f25-canvas-wrap"></div>
@@ -8061,14 +8061,14 @@
             </div>
 
             <!-- Compact Seed Pouch Dock -->
-            <div id="farm-seed-section" class="px-2.5 py-1.5 bg-gradient-to-b from-[#F5E7C9] to-[#EBD5AA] space-y-1.5 shrink-0">
+            <div id="farm-seed-section" class="w-full max-w-full min-w-0 overflow-hidden px-2.5 py-1.5 bg-gradient-to-b from-[#F5E7C9] to-[#EBD5AA] space-y-1.5 shrink-0">
               <div class="flex items-center justify-between gap-1.5">
                 <p id="farm-seed-guide" class="text-[11px] font-black text-[#6B4423] truncate flex-1 min-w-0">🌱 Seeds</p>
                 <button id="btn-farm-decor-mode" type="button" class="hidden relative px-2.5 py-0.5 rounded-full bg-rose-100 hover:bg-rose-200 border border-rose-300 text-[10px] font-black text-rose-900 active:scale-95 transition whitespace-nowrap shadow-sm">🎨 Decor</button>
                 <button id="btn-farm-debug-reset-volley" type="button" class="hidden px-2.5 py-0.5 rounded-full bg-sky-100 hover:bg-sky-200 border border-sky-300 text-[10px] font-black text-sky-900 active:scale-95 transition whitespace-nowrap shadow-sm">🏐 未解放テスト</button>
                 <button id="btn-farm-debug-next-day" type="button" class="px-2.5 py-0.5 rounded-full bg-gradient-to-b from-amber-300 to-amber-400 border border-amber-200 border-b-2 border-b-amber-600 text-[10px] font-black text-amber-950 active:scale-95 transition whitespace-nowrap shadow-sm">⏩ +1 Day (Test)</button>
               </div>
-              <div id="farm-seed-tray" class="flex gap-1.5 overflow-x-auto pb-0.5"></div>
+              <div id="farm-seed-tray" class="w-full max-w-full min-w-0 flex gap-1.5 overflow-x-auto pb-0.5"></div>
             </div>
           </div>
 
@@ -55172,6 +55172,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (mmWrap) mmWrap.classList.remove('hidden');
         if ($('f25-hint-bar')) $('f25-hint-bar').classList.remove('hidden');
         requestAnimationFrame(() => resize25D());
+        setTimeout(() => { if (typeof resize25D === 'function') resize25D(); }, 180);
       }
 
       function updateVolley3D(dtSec, nowSec) {
