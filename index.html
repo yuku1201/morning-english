@@ -5953,6 +5953,9 @@
                 🔄 雲の島初期化
               </button>
             </div>
+            <button id="btn-settings-test-volley-camp" type="button" class="w-full py-2 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-extrabold active:scale-95 transition">
+              🧪 マーヴェラス特別特訓テスト（3Dコート直行）
+            </button>
           </div>
 
           <!-- 7-Day Weekly Schedule Selector -->
@@ -37384,6 +37387,16 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           openWorldFarmModal('field', true);
         });
       }
+      if ($('btn-settings-test-volley-camp')) {
+        $('btn-settings-test-volley-camp').addEventListener('click', () => {
+          openWorldFarmModal('field', true);
+          setTimeout(() => {
+            if (window.Farm25D && typeof window.Farm25D.openVolleyCampTest === 'function') {
+              window.Farm25D.openVolleyCampTest();
+            }
+          }, 260);
+        });
+      }
       if ($('btn-settings-reset-world-farm')) {
         $('btn-settings-reset-world-farm').addEventListener('click', () => {
           playSfx('tap');
@@ -47570,12 +47583,14 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
       ];
 
       function getVolleyMvCampsDone() {
-        const fs = ensureFarmState();
+        const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        if (!fs) return {};
         if (!fs.volleyMvCampsDone || typeof fs.volleyMvCampsDone !== 'object') fs.volleyMvCampsDone = {};
         return fs.volleyMvCampsDone;
       }
       function getAvailableVolleyMvCamp() {
-        const cleared = getVolleyMvCleared();
+        const fs = (typeof getFarmState === 'function') ? getFarmState() : null;
+        const cleared = (fs && fs.volleyMvCleared) ? fs.volleyMvCleared : 0;
         const done = getVolleyMvCampsDone();
         return VOLLEY_MV_CAMPS.find((c) => cleared >= c.reqCleared && !done[c.id]) || null;
       }
@@ -60382,6 +60397,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         exitVolley() {
           if (volleyGame.active) exitVolleyGame();
           if (volleyQuestState.active) closeVolleyQuest();
+        },
+        openVolleyCampTest() {
+          if (typeof openVolleyMvCampModal === 'function' && VOLLEY_MV_CAMPS && VOLLEY_MV_CAMPS[0]) {
+            openVolleyMvCampModal(VOLLEY_MV_CAMPS[0], true);
+          }
         },
         getWatercolorAsset(k) {
           return (ART && ART[k]) || '';
