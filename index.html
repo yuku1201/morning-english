@@ -53300,14 +53300,22 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           const blockerPos = _blkMv ? _blkMv.pos : (blocker && blocker.buddyId === 'panda' ? 'S' : (blocker && blocker.buddyId === 'elephant' ? 'L' : 'OH'));
           const backDefPos = _defMv ? _defMv.pos : (backDef && backDef.buddyId === 'panda' ? 'S' : (backDef && backDef.buddyId === 'elephant' ? 'L' : 'OH'));
           const readCourse = volleyGame.lastSpikeCourse || null;
-          const baseNoBlk = (volleyGame.diffId === 'easy') ? 0.38 : (volleyGame.diffId === 'hard' ? 0.16 : 0.24);
+          const _isMvMode = (volleyGame.mode === 'marvelous');
+          const _isNaruFront = Boolean(_isMvMode && blocker && blocker.buddyId === 'mv_naruse');
+          const baseNoBlk = _isNaruFront
+            ? 0.05
+            : (_isMvMode ? 0.14 : ((volleyGame.diffId === 'easy') ? 0.38 : (volleyGame.diffId === 'hard' ? 0.16 : 0.24)));
           const _tecS = (spiker === you) ? getVolleyBuddyStats().tec : getVolleyYouStats().tec;
           const _ironGuardBoost = Boolean(volleyGame.ironGuardNextOpen && spiker === you);
           if (_ironGuardBoost) volleyGame.ironGuardNextOpen = false;
-          const tecNoBlkBonus = (passGrade === 'C') ? -0.18 : ((_tecS - 5) * 0.09 + (volleyGame.partnerId === 'panda' ? 0.08 : 0));
+          const tecNoBlkBonus = (passGrade === 'C')
+            ? -0.18
+            : ((_tecS - 5) * (_isNaruFront ? 0.045 : 0.09) + (volleyGame.partnerId === 'panda' ? (_isNaruFront ? 0.04 : 0.08) : 0));
+          const _aPassNoBlk = _isNaruFront ? (baseNoBlk + 0.16) : (_isMvMode ? Math.min(0.46, baseNoBlk + 0.24) : Math.min(0.65, baseNoBlk + 0.34));
+          const _maxNoBlk = _isNaruFront ? 0.32 : (_isMvMode ? 0.52 : 0.85);
           const noBlkChance = (_ironGuardBoost || _reboundBoost)
             ? 1.0
-            : Math.max(0.06, Math.min(0.85, (passGrade === 'A' ? Math.min(0.65, baseNoBlk + 0.34) : baseNoBlk) + tecNoBlkBonus));
+            : Math.max(0.04, Math.min(_maxNoBlk, (passGrade === 'A' ? _aPassNoBlk : baseNoBlk) + tecNoBlkBonus));
           const rStance = Math.random();
           let blockerStance = 'no_block';
           let backDefStance = 'deep_both'; // 'deep_both' | 'deep_cross' | 'front_feint'
@@ -53681,6 +53689,31 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         if (course === 'FEINT') {
           const vsJumpingBlock = (blockerStance !== 'no_block');
           triggerVolleyJump(spiker, 'feint', 1.80, 0.42, 0.56);
+          const _isNaruFeintWall = Boolean(volleyGame.mode === 'marvelous' && vsJumpingBlock && blocker && blocker.buddyId === 'mv_naruse');
+          const _naruFeintProb = isReadRepeat ? 0.42 : 0.26;
+          if (_isNaruFeintWall && Math.random() < _naruFeintProb) {
+            triggerVolleyJump(blocker, 'block', 2.55, 0, 0.84);
+            playVolleySfx('block');
+            triggerVolleyContactRing(0.22, 2.95, spiker.tz, 2.05);
+            spawnVolleyStarBurst(0.22, 2.85, spiker.tz, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
+            if (Math.random() < 0.50) {
+              triggerVolleyJuice({ hitStop: 0.13, shake: 1.0, zoom: 0.85, flash: true, speedlines: true, goldLines: true, speedDur: 540 });
+              showVolleyCallout('🧱 #5 成瀬の長い手が届いた!!', 'フェイントも高い壁には通じない！叩き落とされた！', 1200);
+              const _slamZ = Math.max(-2.1, Math.min(2.1, spiker.tz * 0.65));
+              launchVolleyBall(-2.25, 0.28, _slamZ, 3.05, 0.44, true, () => {
+                playVolleySfx('spike_land');
+                spawnVolleyBurst(-2.25, 0.15, _slamZ, 0x10b981, 20, 0.15);
+                triggerVolleyImpactRing(-2.25, _slamZ, 0xef4444);
+                awardVolleyPoint('cpu', '🧱 #5 成瀬 ドシャット!!', 'フェイントまで高いブロックで叩き落とされた！');
+              }, true, 'power', true);
+              return;
+            } else {
+              triggerVolleyJuice({ hitStop: 0.08, shake: 0.52, zoom: 0.60, flash: false, speedlines: true, goldLines: true, speedDur: 380 });
+              showVolleyCallout('🧱 #5 成瀬がフェイントに反応！', '長い指先でワンタッチ！後衛にラクに拾われた！', 1150);
+              triggerCpuReturn(false, 'FEINT', 'feint', blocker, null, { missBonus: -0.45, oneTouched: true });
+              return;
+            }
+          }
           if (blocker && vsJumpingBlock) triggerVolleyJump(blocker, 'block', 2.05, 0, 0.70);
           playVolleySfx('feint');
           spawnVolleyStarBurst(spiker.x + 0.4, 2.8, spiker.z, [0xffffff, 0xe9d5ff, 0xfef08a], vsJumpingBlock ? 16 : 8, 0.12);
@@ -53758,16 +53791,18 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             const _posBoAdj = (blockerPos === 'MB') ? -0.14 : (blockerPos === 'S' ? 0.12 : (blockerPos === 'OP' ? -0.04 : 0.04));
             const _passBoAdj = (passGrade === 'A') ? 0.10 : (passGrade === 'C' ? -0.12 : 0.0);
             const _boBase = hitIntoBlock ? 0.34 : 0.22;
-            const blockOutProb = Math.min(0.65, Math.max(0.12, _boBase + (_blkSpikerAtk - _cpuBlkWall) * 0.035 + (_blkSpikerTec - 5) * 0.025 + _posBoAdj + _passBoAdj + (effectiveFast ? 0.06 : 0)));
+            const _naruBoPenalty = _isNaruseWall ? -0.08 : 0;
+            const _boMin = _isNaruseWall ? 0.06 : 0.12;
+            const blockOutProb = Math.min(0.65, Math.max(_boMin, _boBase + (_blkSpikerAtk - _cpuBlkWall) * 0.035 + (_blkSpikerTec - 5) * 0.025 + _posBoAdj + _passBoAdj + _naruBoPenalty + (effectiveFast ? 0.06 : 0)));
             if (isTigerAceAttack && blocker) {
               blocker.recoilT = 1.55;
               blocker.tx = Math.min(5.2, blocker.x + 1.35);
               blocker.sandTrailT = 0.50;
             }
             const effBlockOutProb = blockOutProb;
-            const suikomiProb = effectiveFast ? 0.10 : 0.06;
-            const cpuOneTouchProb = 0.20;
-            const reboundPlayProb = hitIntoBlock ? (passGrade === 'C' ? 0.28 : 0.22) : 0.10;
+            const suikomiProb = _isNaruseWall ? 0.03 : (effectiveFast ? 0.10 : 0.06);
+            const cpuOneTouchProb = _isNaruseWall ? 0.14 : 0.20;
+            const reboundPlayProb = _isNaruseWall ? (hitIntoBlock ? 0.10 : 0.05) : (hitIntoBlock ? (passGrade === 'C' ? 0.28 : 0.22) : 0.10);
             const rBlk = Math.random();
             if (rBlk < effBlockOutProb) {
               // v106: Block-Touch Challenge can be TOUCH (YOU point) OR NO TOUCH (OUT -> CPU point)!
@@ -53866,6 +53901,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 presentVolleyQuestion('follow', '🔄 リバウンド！落ち着いてカバーすれば次はノーブロックだ！', 1.25);
               }, true, 'feint');
             } else {
+              const _naruDirectKillProb = _isNaruseWall ? Math.max(0.22, (hitIntoBlock ? 0.55 : 0.35) - (_blkSpikerAtk >= 7 ? 0.10 : 0)) : 0;
+              if (_isNaruseWall && Math.random() < _naruDirectKillProb) {
+                const _killZ = Math.max(-2.15, Math.min(2.15, spiker.tz * 0.65));
+                showVolleyCallout('🧱 #5 成瀬 ドシャット!!', 'これぞ大阪マーヴェラスの壁！足元へ叩き落とされた！', 1250);
+                triggerVolleyCamShot({ dur: 1.35, camX: -3.2, camY: 4.2, camZ: _killZ + 3.6, lookX: -1.6, lookY: 0.9, lookZ: _killZ, trackBall: 0.45 });
+                launchVolleyBall(-2.15, 0.26, _killZ, 3.0, 0.42, true, () => {
+                  playVolleySfx('spike_land');
+                  spawnVolleyBurst(-2.15, 0.15, _killZ, 0x10b981, 24, 0.16);
+                  triggerVolleyImpactRing(-2.15, _killZ, 0xef4444);
+                  awardVolleyPoint('cpu', '🧱 #5 成瀬 ドシャット!!', '鉄壁のリードブロックで叩き落とされた！');
+                }, true, 'power', true);
+                return;
+              }
               // Slow-Mo BLOCKED rebound back to YOU side -> Follow/Cover!
               triggerVolleySlowMo(0.88, 0.30, 0.75);
               const goOut = Math.random() < 0.50;
@@ -53883,7 +53931,7 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                 coverer.sandTrailT = 1.15;
                 triggerVolleyCamShot({ dur: 1.55, camX: fx - 1.5, camY: 4.15, camZ: fz + (_gSign * 4.2), lookX: fx + 1.0, lookY: 1.65, lookZ: fz * 0.84, trackBall: 0.55 });
               }
-              const _blkOutCanReach = !goOut || (Math.random() < 0.78);
+              const _blkOutCanReach = !goOut || (Math.random() < (_isNaruseWall ? 0.62 : 0.78));
               if (_blkOutCanReach) {
                 launchVolleyBall(fx, 2.65, fz, goOut ? 5.2 : 4.1, goOut ? 1.06 : 0.80, false, () => {
                   presentVolleyQuestion('follow', goOut ? '🏃 コート外へ飛んだ！タップで必死のカバーだ！' : '🧱 ブロックされた！こたえてフォロー（カバー）だ！', 0.96);
