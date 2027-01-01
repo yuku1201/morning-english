@@ -39235,6 +39235,10 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
   mv_aoyagi_spike: "./assets/images/mv_aoyagi_spike.webp",
   mv_aoyagi_block: "./assets/images/mv_aoyagi_block.webp",
   mv_aoyagi_dive: "./assets/images/mv_aoyagi_dive.webp",
+  mv_meguro: "./assets/images/mv_meguro_ready.webp",
+  mv_meguro_spike: "./assets/images/mv_meguro_spike.webp",
+  mv_meguro_block: "./assets/images/mv_meguro_block.webp",
+  mv_meguro_dive: "./assets/images/mv_meguro_dive.webp",
   mv_camp_gym: "./assets/images/mv_camp_gym.webp",
         wc_chicken: "./assets/images/094_wc_chicken_99e45f6197.webp",
         wc_cow: "./assets/images/095_wc_cow_1af68bd4d1.webp",
@@ -47871,7 +47875,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         mv_furukawa: { id: 'mv_furukawa', num: 3,  emoji: '🔥', name: '古川 愛梨',   shortName: '古川', nick: 'アイリ', pos: 'OP', posJa: 'オポジット',           artKey: 'mv_furukawa', w: 2.70, h: 2.70, stats: { atk: 8, def: 4, srv: 7, blk: 6, tec: 4 }, specialty: '🔥 とくい：豪快スパイク＆剛速サーブ（パワー砲台）' },
         mv_fukumura: { id: 'mv_fukumura', num: 17, emoji: '⚡', name: '福村 心優美', shortName: '福村', nick: 'コユミ', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_fukumura', w: 2.66, h: 2.66, stats: { atk: 6, def: 6, srv: 7, blk: 5, tec: 5 }, specialty: '⚡ とくい：剛速サーブ＆強打（サーブで崩す壁）' },
         mv_glayce:   { id: 'mv_glayce',   num: 15, emoji: '👑', name: 'グレイシー・ヴァスコンセロス', shortName: 'グレイシー', nick: 'グレイシー', pos: 'OH', posJa: 'アウトサイドヒッター', artKey: 'mv_glayce', w: 2.78, h: 2.78, stats: { atk: 8, def: 4, srv: 6, blk: 7, tec: 5 }, specialty: '👑 とくい：187cm超高打点スパイク＆高いブロック（世界のエース）' },
-        mv_aoyagi:   { id: 'mv_aoyagi',   num: 1,  emoji: '🌟', name: '青柳 京古',   shortName: '青柳', nick: 'アイ',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_aoyagi', w: 2.72, h: 2.72, stats: { atk: 6, def: 5, srv: 6, blk: 8, tec: 6 }, specialty: '🌟 とくい：183cm鉄壁ブロック＆速攻クイック（頼れるベテランの壁）' }
+        mv_aoyagi:   { id: 'mv_aoyagi',   num: 1,  emoji: '🌟', name: '青柳 京古',   shortName: '青柳', nick: 'アイ',   pos: 'MB', posJa: 'ミドルブロッカー',     artKey: 'mv_aoyagi', w: 2.72, h: 2.72, stats: { atk: 6, def: 5, srv: 6, blk: 8, tec: 6 }, specialty: '🌟 とくい：183cm鉄壁ブロック＆速攻クイック（頼れるベテランの壁）' },
+        mv_meguro:   { id: 'mv_meguro',   num: 11, emoji: '🛡️', name: '目黒 優佳',   shortName: '目黒', nick: 'ユウカ', pos: 'L',  posJa: 'リベロ',               artKey: 'mv_meguro', w: 2.58, h: 2.58, stats: { atk: 6, def: 8, srv: 5, blk: 5, tec: 7 }, specialty: '🛡️ とくい：超鉄壁レシーブ＆元OHの鋭い返し（何でも拾う守護神）' }
       };
       const VOLLEY_MARVELOUS_STAGES = [
         { stage: 1, label: 'STAGE 1', badge: 'はじめの1戦', bossId: 'mv_tokumoto', partnerId: 'panda',       timeSec: 8.5, cpuMistake: 0.16, blockRate: 0.34, aceThreshold: 0.38, coinMult: 1, winCoins: 100, firstCoins: 200 },
@@ -47880,7 +47885,8 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
         { stage: 4, label: 'STAGE 4', badge: 'カベ③',      bossId: 'mv_furukawa', partnerId: 'mv_naruse',   timeSec: 7.0, cpuMistake: 0.04, blockRate: 0.60, aceThreshold: 0.31, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 5, label: 'STAGE 5', badge: 'カベ④',      bossId: 'mv_fukumura', partnerId: 'mv_furukawa', timeSec: 6.8, cpuMistake: 0.03, blockRate: 0.62, aceThreshold: 0.30, coinMult: 1, winCoins: 100, firstCoins: 200 },
         { stage: 6, label: 'STAGE 6', badge: 'カベ⑤',        bossId: 'mv_glayce',   partnerId: 'mv_fukumura', timeSec: 6.5, cpuMistake: 0.02, blockRate: 0.65, aceThreshold: 0.29, coinMult: 1, winCoins: 120, firstCoins: 300 },
-        { stage: 7, label: 'STAGE 7', badge: 'さいしゅうボス', bossId: 'mv_aoyagi',   partnerId: 'mv_glayce',   timeSec: 6.3, cpuMistake: 0.02, blockRate: 0.67, aceThreshold: 0.28, coinMult: 1, winCoins: 140, firstCoins: 350 }
+        { stage: 7, label: 'STAGE 7', badge: 'カベ⑥',        bossId: 'mv_aoyagi',   partnerId: 'mv_glayce',   timeSec: 6.3, cpuMistake: 0.02, blockRate: 0.67, aceThreshold: 0.28, coinMult: 1, winCoins: 140, firstCoins: 350 },
+        { stage: 8, label: 'STAGE 8', badge: 'さいしゅうボス', bossId: 'mv_meguro',   partnerId: 'mv_aoyagi',   timeSec: 6.2, cpuMistake: 0.015, blockRate: 0.68, aceThreshold: 0.27, coinMult: 1, winCoins: 150, firstCoins: 400 }
       ];
 
       // === v358: Marvelous 4-Player Milestone Special Training Camp (Nicknames + Timing Drill) ===
@@ -47903,16 +47909,20 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           clearMsg: '最後まであきらめずに追う姿、すごくかっこよかったよ！応援フラッグも立てておいたからね！' },
         mv_fukumura: { stat: 'srv', statJa: 'サーブ（SRV）',   shortJa: 'サーブ特訓',
           drillMenu: 'コートの奥へ 剛速ジャンプサーブを決めろ！', drillColor: '#facc15',
-          greet: 'よし、あたしと特訓だね！いっしょにコートへ行くどうぶつを1ぴきえらんでおいで！',
-          clearMsg: 'ナイスショット連発だったね！コートに応援フラッグも立てておいたよ！' },
+          greet: 'ほほーい♪ あたしを選んでくれたんだ〜！ちょっとしんちゃん風に言ってみたよ！よーし、いっしょに特訓するどうぶつを1ぴきえらんでね！',
+          clearMsg: 'ほほーい♪ すごいサーブが打てるようになったね〜！つぎの試合もガンガンいこう！応援フラッグも立てておいたよ！' },
         mv_glayce:   { stat: 'atk', statJa: 'アタック（ATK）', shortJa: '超高打点特訓',
           drillMenu: 'コーチのトスを 超高打点スパイクで決めろ！', drillColor: '#f59e0b',
-          greet: 'やったね！いっしょに特訓するどうぶつを1ぴきえらんで、コートへ行こう！',
-          clearMsg: 'ファンタスティック！！きみたち最高だよ！コートに応援フラッグも立てておいたよ！' },
+          greet: 'オブリガーダ！あたしを選んでくれてうれしいよ！ブラジル流のパワフル特訓いくよー！ヴァモス！どうぶつはだれにする？',
+          clearMsg: 'ファンタスティック！！ブラジルでもびっくりするくらい最高のスパイクだったよ！オブリガーダ！応援フラッグも立てておいたよ！' },
         mv_aoyagi:   { stat: 'blk', statJa: 'ブロック（BLK）', shortJa: 'ブロック＆速攻特訓',
           drillMenu: 'コーチのスパイクを ネット前でドシャット！', drillColor: '#10b981',
-          greet: 'よし、あたしと特訓だね！いっしょにコートへ行くどうぶつを1ぴきえらんでおいで！',
-          clearMsg: 'ナイスブロック＆速攻！！頼もしくなったね！コートに応援フラッグも立てておいたよ！' }
+          greet: 'ふふ、あたしを選んでくれてありがとう！今シーズンからマーヴェラスに来たばかりだけど、ベテランのワザぜんぶ教えるよ！どうぶつを1ぴきえらんでね！',
+          clearMsg: 'すばらしい集中力だったよ！移籍してきてよかったって思える最高の特訓だった！応援フラッグも立てておいたからね！' },
+        mv_meguro:   { stat: 'def', statJa: 'しゅび（DEF）', shortJa: '守護神レシーブ特訓',
+          drillMenu: 'コーチの強打を ダイブレシーブで拾え！', drillColor: '#10b981',
+          greet: 'わぁ、あたしを選んでくれたんだ！うれしいな、けいごくん！いっしょに守備をみがくどうぶつを1ぴき連れておいで！',
+          clearMsg: 'ナイスレシーブ連発だったよ、けいごくん！！マーヴェラスひとすじのあたしも太鼓判！応援フラッグも増やしておいたからね！' }
       };
 
       const VOLLEY_MV_CAMP_LESSONS = {
@@ -47982,6 +47992,73 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
               { q: '(   ) you want to win?', ja: 'あなたは かちたいですか？', a: 'Do', d: ['Does', 'Is'], tip: 'you ＋ ほしい・したい（want）なので Do！' }
             ]
           ]
+        },
+        past_tense: {
+          title: 'きのう・まえの話（過去形）のコツ！',
+          intro: '英検4級でよく出る「きのう・まえの話」だよ！合図を見つけたら、すぐ3球チャレンジしよう！',
+          rules: [
+            {
+              kind: 'fork',
+              title: 'まず「いつの話か」合図をさがそう！',
+              leftTop: 'いま・まいにち',
+              leftBig: 'Do / Does',
+              leftSub: 'today / every day',
+              rightTop: 'きのう・まえの話',
+              rightBig: 'Did / 〜ed',
+              rightSub: 'yesterday / last ...',
+              say: ''
+            },
+            {
+              kind: 'formula',
+              kwClass: 'kw-does', hlClass: 'hl-does',
+              kw: 'Did',
+              mid: 'だれでも（you / he / she）',
+              end: 'もとの形（play / go）',
+              note: '質問はぜんぶ Did！うしろはもとの形にもどるよ！',
+              enHtml: '<span class="hl-does">Did</span> you play volleyball yesterday?',
+              ja: 'きのう バレーをしましたか？',
+              say: 'Did you play volleyball yesterday?'
+            },
+            {
+              kind: 'formula',
+              kwClass: 'kw-do', hlClass: 'hl-do',
+              kw: '〜ed',
+              mid: 'play → played',
+              end: 'yesterday / last Sunday',
+              note: 'きのう・まえの話は うごきに ed をつけるよ！',
+              enHtml: 'I <span class="hl-do">played</span> volleyball yesterday.',
+              ja: 'わたしは きのう バレーをしました。',
+              say: 'I played volleyball yesterday.'
+            },
+            {
+              kind: 'formula',
+              kwClass: 'kw-is', hlClass: 'hl-is',
+              kw: '特別3つ',
+              mid: 'go→went / eat→ate',
+              end: 'see → saw',
+              note: 'よく出る3つ（行った・食べた・見た）はそのまま覚えよう！',
+              enHtml: 'He <span class="hl-is">went</span> to Osaka last week.',
+              ja: 'かれは 先週 大阪へ行きました。',
+              say: 'He went to Osaka last week.'
+            }
+          ],
+          groups: [
+            [
+              { q: '(   ) you play volleyball yesterday?', ja: 'あなたは きのう バレーをしましたか？', a: 'Did', d: ['Do', 'Does'], tip: 'yesterday（きのう）があるので 質問は Did！' },
+              { q: '(   ) she watch the game last night?', ja: 'かのじょは きのうの夜 試合を見ましたか？', a: 'Did', d: ['Do', 'Does'], tip: 'last night（きのうの夜）があるので 質問は Did！' },
+              { q: 'Did he (   ) to the park yesterday?', ja: 'かれは きのう 公園へ行きましたか？', a: 'go', d: ['went', 'goes'], tip: 'Did が前についているので、うしろはもとの形 go！' }
+            ],
+            [
+              { q: 'I (   ) volleyball with my friends yesterday.', ja: 'わたしは きのう 友だちと バレーをしました。', a: 'played', d: ['play', 'plays'], tip: 'yesterday（きのう）があるので ed をつけて played！' },
+              { q: 'She (   ) English last Saturday.', ja: 'かのじょは 先週の土曜に 英語を勉強しました。', a: 'studied', d: ['study', 'studies'], tip: 'last Saturday（先週の土曜）があるので 過去形 studied！' },
+              { q: 'We (   ) the Marvelous match last Sunday.', ja: 'わたしたちは 先週の日曜に マーヴェラスの試合を見ました。', a: 'watched', d: ['watch', 'watches'], tip: 'last Sunday（先週の日曜）があるので ed をつけて watched！' }
+            ],
+            [
+              { q: 'I (   ) curry for dinner yesterday.', ja: 'わたしは きのう ばんごはんに カレーを食べました。', a: 'ate', d: ['eat', 'eats'], tip: 'yesterday（きのう）があるので eat → ate（食べた）！' },
+              { q: 'He (   ) to Osaka last week.', ja: 'かれは 先週 大阪へ行きました。', a: 'went', d: ['go', 'goes'], tip: 'last week（先週）があるので go → went（行った）！' },
+              { q: 'We (   ) a big panda at the zoo yesterday.', ja: 'わたしたちは きのう 動物園で 大きなパンダを見ました。', a: 'saw', d: ['see', 'sees'], tip: 'yesterday（きのう）があるので see → saw（見た）！' }
+            ]
+          ]
         }
       };
 
@@ -48001,6 +48078,22 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             '……あ、でも、もし <b style="color:#059669;">ラナ・ナナセ・ナル</b> の方がいいなら、そっち呼んでくるけど……どうする？'
           ],
           hostGuilt: 'そっか〜……ちょっとさみしいけど、いいよ！<br><b>ラナ・ナナセ・ナル</b>を 呼んでくるね。だれと特訓する？'
+        },
+        {
+          id: 'mv_camp_2',
+          title: '第2回 マーヴェラス特別特訓',
+          lessonId: 'past_tense',
+          reqCleared: 8,
+          hostId: 'mv_meguro',
+          coachIds: ['mv_meguro', 'mv_fukumura', 'mv_glayce', 'mv_aoyagi'],
+          otherLabel: 'ほかの3人（コユミ・グレイシー・アイ）から えらぶ…',
+          pitchSlides: [
+            'わぁ、負けちゃった！<b>けいごくん</b>、ここまで <b>8人</b> ぬくなんて本当にすごいね！いつも応援してくれてるの、ちゃんと知ってるよ！',
+            'あたしはマーヴェラスひとすじでずっとやってきたけど、こんなにねばり強く戦える小学生にははじめて会ったよ！',
+            'これから先はもっと手強い選手が待ってるからね。どんな強打も拾いあげる <b style="color:#059669;">リベロの守備とねばり</b>、あたしが特別に伝授してあげようか？',
+            '……もちろん、ほかに気になる選手がいたら <b style="color:#d97706;">コユミ・グレイシー・アイ</b> を呼んでくるよ！だれと特訓したい？'
+          ],
+          hostGuilt: 'おっけー！マーヴェラスの自慢の仲間だもんね！<br><b>コユミ・グレイシー・アイ</b>を呼んでくるよ。だれと特訓する？'
         }
       ];
 
@@ -48946,11 +49039,14 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
           let html = '';
           if (avail) {
             const h = VOLLEY_MARVELOUS_PLAYERS[avail.hostId];
-            html += `<button type="button" class="f25-vol-camp-btn" id="f25-vol-mv-camp-open">👑 4人突破イベント！#${h.num} ${h.shortName}選手が 特別特訓に誘っているよ！</button>`;
-          } else if (done.mv_camp_1) {
-            const c = VOLLEY_MARVELOUS_PLAYERS[done.mv_camp_1.coachId];
-            html += `<div class="f25-vol-camp-done-pill">✅ 第1回 マーヴェラス特別特訓 クリア済み（${c ? `#${c.num} ${c.shortName}コーチ` : '完了'}）</div>`;
+            html += `<button type="button" class="f25-vol-camp-btn" id="f25-vol-mv-camp-open">👑 ${avail.reqCleared}人突破イベント！#${h.num} ${h.shortName}選手が 特別特訓に誘っているよ！</button>`;
           }
+          VOLLEY_MV_CAMPS.forEach((cp) => {
+            if (done[cp.id]) {
+              const c = VOLLEY_MARVELOUS_PLAYERS[done[cp.id].coachId];
+              html += `<div class="f25-vol-camp-done-pill">✅ ${cp.title} クリア済み（${c ? `#${c.num} ${c.shortName}コーチ` : '完了'}）</div>`;
+            }
+          });
           campBanner.innerHTML = html;
           const ob = document.getElementById('f25-vol-mv-camp-open');
           if (ob && avail) ob.onclick = () => openVolleyMvCampModal(avail, false);
@@ -53415,11 +53511,19 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
 
       function shiftYouReceiveFormation(targetX, targetZ, keepCovererPos = false) {
         if (!volleyGame.actors) return { receiver: null, coverer: null };
-        const { you } = volleyGame.actors;
+        const { you, partner } = volleyGame.actors;
         const { front, back } = getVolleyYouRoles();
-        const receiver = back;
-        const coverer  = front;
+        // v379: Split incoming serves & spikes ~50/50 between Keigo and partner (with mild anti-streak) so both get to spike!
+        let receiver = back;
+        let coverer  = front;
+        if (you && partner) {
+          const pYou = (volleyGame._lastYouRecKey === 'you') ? 0.40 : ((volleyGame._lastYouRecKey === 'partner') ? 0.60 : 0.50);
+          const pickYou = (Math.random() < pYou);
+          receiver = pickYou ? you : partner;
+          coverer  = pickYou ? partner : you;
+        }
         volleyGame.expectedReceiverKey = (receiver === you) ? 'you' : 'partner';
+        volleyGame._lastYouRecKey = volleyGame.expectedReceiverKey;
         // v197+v205: Brief 220ms human reaction delay + sand dust trail (preserve net blocker when keepCovererPos=true!)
         addVolleyTimer(() => {
           if (!volleyGame.active || !volleyGame.actors) return;
@@ -53993,7 +54097,6 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
             volleyGame.youServerRole = (volleyGame.youServerRole === 'partner') ? 'you' : 'partner';
           }
           volleyGame.server = 'you';
-        volleyGame.youServerRole = 'you';
         } else {
           volleyGame.cpuScore++;
           playVolleySfx('point_cpu');
@@ -54604,6 +54707,11 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
                   spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0xfde047, 0xffffff], 24, 0.20);
                   triggerVolleyJuice({ hitStop: 0.13, shake: 0.58, zoom: 0.44, flash: false, speedlines: true, goldLines: true, speedDur: 360 });
                   showVolleyCallout('⚡ #17 福村の強烈スパイク!!', 'コユミの 鋭い一撃が とんでくる！', 950);
+                } else if (_mvSpiker && _mvSpiker.id === 'mv_meguro') {
+                  startVolleySpikeArc(0x10b981, true);
+                  spawnVolleyStarBurst(defender.x - 0.5, 2.9, defender.z, [0x10b981, 0x34d399, 0xffffff], 22, 0.19);
+                  triggerVolleyJuice({ hitStop: 0.12, shake: 0.54, zoom: 0.42, flash: false, speedlines: true, goldLines: false, speedDur: 340 });
+                  showVolleyCallout('🛡️ #11 目黒の元OH強打!!', 'リベロなのに 鋭いスパイクが とんでくる！', 960);
                 } else if (_mvSpiker && _mvSpiker.id === 'mv_aoyagi') {
                   startVolleySpikeArc(0x10b981, true);
                   spawnVolleyStarBurst(defender.x - 0.5, 2.95, defender.z, [0x10b981, 0xfacc15, 0xffffff], 24, 0.20);
@@ -54913,7 +55021,9 @@ ${curC.jp}の旅、きょうも元気にいってらっしゃい！`
 
         // === 2. RECEIVE / FOLLOW (Pancake Slide Save / Out-of-Court Cover / Back Attack Setup!) ===
         if (volleyGame.qMode === 'receive' || volleyGame.qMode === 'follow') {
-          const isYouRec = (Math.hypot(volleyGame.ball.x - you.x, volleyGame.ball.z - you.z) <= Math.hypot(volleyGame.ball.x - partner.x, volleyGame.ball.z - partner.z));
+          const isYouRec = volleyGame.expectedReceiverKey
+            ? (volleyGame.expectedReceiverKey === 'you')
+            : (Math.hypot(volleyGame.ball.x - you.x, volleyGame.ball.z - you.z) <= Math.hypot(volleyGame.ball.x - partner.x, volleyGame.ball.z - partner.z));
           const receiver = isYouRec ? you : partner;
           const setter   = isYouRec ? partner : you;
           const spiker   = receiver; // Strict alternating: 1st receiver -> 2nd setter -> 3rd spiker!
